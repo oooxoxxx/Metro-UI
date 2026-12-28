@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swap chain scaling and overlays - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="hh452744(v=win.10).html">Develop games</a><span class="oa-sep">&rsaquo;</span><span>Prepare your Windows Store DirectX game programming environment</span><span class="oa-sep">&rsaquo;</span><a href="hh465149(v=win.10).html">DirectX game development and sample walkthroughs</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a oa-ancestor" href="hh452744(v=win.10).html">Develop games</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Prepare your Windows Store DirectX game programming environment</span><ul class="oa-lvl"><li><a class="oa-a" href="dn166876(v=win.10).html">Prepare your Windows Store DirectX game programming environment</a></li><li><a class="oa-a" href="dn166862(v=win.10).html">Add Windows Store features for DirectX 11 games</a></li><li><a class="oa-a" href="hh452788(v=win.10).html">Prepare your Windows game for publishing</a></li><li><a class="oa-a" href="dn166872(v=win.10).html">Port from DirectX 9 to Windows Store</a></li><li><a class="oa-a" href="dn166874(v=win.10).html">Port from OpenGL ES 2.0 to Direct3D 11.1</a></li><li><a class="oa-a oa-ancestor" href="hh465149(v=win.10).html">DirectX game development and sample walkthroughs</a><ul class="oa-lvl"><li><a class="oa-a" href="jj554502(v=win.10).html">Get started with DirectX game development</a></li><li><a class="oa-a" href="hh780567(v=win.10).html">Walkthrough: create a simple Windows Store game with DirectX</a></li><li><a class="oa-a oa-current" href="dn448913(v=win.10).html" aria-current="page">Swap chain scaling and overlays</a></li><li><a class="oa-a" href="dn448914(v=win.10).html">Reduce latency with DXGI 1.3 swap chains</a></li><li><a class="oa-a" href="dn458384(v=win.10).html">Multisampling in Windows Store apps</a></li><li><a class="oa-a" href="dn458383(v=win.10).html">Handling device removed scenarios in Direct3D 11</a></li></ul></li><li><a class="oa-a" href="hh465158(v=win.10).html">JavaScript support for Windows Store games</a></li><li><a class="oa-a" href="jj712230(v=win.10).html">Reversi, a Windows Store game in XAML, C#, and C++</a></li><li><a class="oa-a" href="dn194515(v=win.10).html">Additional game programming resources</a></li><li><a class="oa-a" href="dn344644(v=win.10).html">Windows 8.1 x86 and x64 graphics driver availability status</a></li></ul></li></ul></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Swap chain scaling and overlays</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Learn how to create scaled swap chains for faster rendering on mobile devices, and use overlay swap chains (when available) to increase visual quality.</p>
+<h2 id="swap-chains-in-directx-112">Swap chains in DirectX 11.2</h2>
+<p>Direct3D 11.2 allows you to create Windows Store apps with swap chains that are scaled up from non-native (reduced) resolutions, enabling faster fill rates. Direct3D 11.2 also includes APIs for rendering with hardware overlays so that you can present a UI in another swap chain at native resolution. This allows your game to draw UI at full native resolution while maintaining a high framerate, thereby making the best use of mobile devices and high DPI displays (such as 3840 by 2160). This article explains how to use overlapping swap chains.</p>
+<p>Direct3D 11.2 also introduces a new feature for reduced latency with flip model swap chains. See <a href="dn448914(v=win.10).html" data-linktype="relative-path">Reduce latency with DXGI 1.3 swap chains</a>.</p>
+<p>This walkthrough uses code from the <a href="https://code.msdn.microsoft.com/windowsapps/directx-foreground-swap-6c20f2bb" data-linktype="external">DirectX Foreground Swap Chains sample</a>.</p>
+<h2 id="use-swap-chain-scaling">Use swap chain scaling</h2>
+<p>When your game is running on downlevel hardware - or hardware optimized for power savings - it can be beneficial to render real-time game content at a lower resolution than the display is natively capable of. To do this, the swap chain used for rendering game content must be smaller than the native resolution, or a subregion of the swapchain must be used.</p>
+<ol>
+<li><p>First, create a swap chain at full native resolution.</p>
+<pre><code class="lang-cpp">DXGI_SWAP_CHAIN_DESC1 swapChainDesc = {0};
+
+swapChainDesc.Width = static_cast&lt;UINT&gt;(m_d3dRenderTargetSize.Width); // Match the size of the window.
+swapChainDesc.Height = static_cast&lt;UINT&gt;(m_d3dRenderTargetSize.Height);
+swapChainDesc.Format = DXGI_FORMAT_B8G8R8A8_UNORM; // This is the most common swap chain format.
+swapChainDesc.Stereo = false;
+swapChainDesc.SampleDesc.Count = 1; // Don't use multi-sampling.
+swapChainDesc.SampleDesc.Quality = 0;
+swapChainDesc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+swapChainDesc.BufferCount = 2; // Use double-buffering to minimize latency.
+swapChainDesc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL; // All Windows Store apps must use this SwapEffect.
+swapChainDesc.Flags = 0;
+swapChainDesc.Scaling = DXGI_SCALING_STRETCH;
+
+// This sequence obtains the DXGI factory that was used to create the Direct3D device above.
+ComPtr&lt;IDXGIDevice3&gt; dxgiDevice;
+DX::ThrowIfFailed(
+    m_d3dDevice.As(&amp;dxgiDevice)
+    );
+
+ComPtr&lt;IDXGIAdapter&gt; dxgiAdapter;
+DX::ThrowIfFailed(
+    dxgiDevice-&gt;GetAdapter(&amp;dxgiAdapter)
+    );
+
+ComPtr&lt;IDXGIFactory2&gt; dxgiFactory;
+DX::ThrowIfFailed(
+    dxgiAdapter-&gt;GetParent(IID_PPV_ARGS(&amp;dxgiFactory))
+    );
+
+ComPtr&lt;IDXGISwapChain1&gt; swapChain;
+DX::ThrowIfFailed(
+    dxgiFactory-&gt;CreateSwapChainForCoreWindow(
+        m_d3dDevice.Get(),
+        reinterpret_cast&lt;IUnknown*&gt;(m_window.Get()),
+        &amp;swapChainDesc,
+        nullptr,
+        &amp;swapChain
+        )
+    );
+
+DX::ThrowIfFailed(
+    swapChain.As(&amp;m_swapChain)
+    );
+</code></pre>
+</li>
+<li><p>Then, choose a subregion of the swap chain to scale up by setting the source size to a reduced resolution.</p>
+<p>The DX Foreground Swap Chains sample calculates a reduced size based on a percentage:</p>
+<pre><code class="lang-cpp">m_d3dRenderSizePercentage = percentage;
+
+UINT renderWidth = static_cast&lt;UINT&gt;(m_d3dRenderTargetSize.Width * percentage + 0.5f);
+UINT renderHeight = static_cast&lt;UINT&gt;(m_d3dRenderTargetSize.Height * percentage + 0.5f);
+
+// Change the region of the swap chain that will be presented to the screen.
+DX::ThrowIfFailed(
+    m_swapChain-&gt;SetSourceSize(
+        renderWidth,
+        renderHeight
+        )
+    );
+</code></pre>
+</li>
+<li><p>Create a viewport to match the subregion of the swap chain.</p>
+<pre><code class="lang-cpp">// In Direct3D, change the Viewport to match the region of the swap
+// chain that will now be presented from.
+m_screenViewport = CD3D11_VIEWPORT(
+    0.0f,
+    0.0f,
+    static_cast&lt;float&gt;(renderWidth),
+    static_cast&lt;float&gt;(renderHeight)
+    );
+
+m_d3dContext-&gt;RSSetViewports(1, &amp;m_screenViewport);
+</code></pre>
+</li>
+<li><p>If Direct2D is being used, the rotation transform needs to be adjusted to compensate for the source region.</p>
+</li>
+</ol>
+<h2 id="create-a-hardware-overlay-swap-chain-for-ui-elements">Create a hardware overlay swap chain for UI elements</h2>
+<p>When using swap chain scaling, there is an inherent disadvantage in that the UI is also scaled down, potentially making it blurry and harder to use. On devices with hardware support for overlay swap chains, this problem is alleviated entirely by rendering the UI at native resolution in a swap chain that's separate from the real-time game content. Note that this technique applies only to <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> swap chains - it cannot be used with XAML interop.</p>
+<p>Use the following steps to create a foreground swap chain that uses hardware overlay capability. These steps are performed after first creating a swap chain for real-time game content as described above.</p>
+<ol>
+<li><p>First, determine whether the DXGI adapter supports overlays. Get the DXGI output adapter from the swap chain:</p>
+<pre><code class="lang-cpp">ComPtr&lt;IDXGIAdapter&gt; outputDxgiAdapter;
+DX::ThrowIfFailed(
+    dxgiFactory-&gt;EnumAdapters(0, &amp;outputDxgiAdapter)
+    );
+
+ComPtr&lt;IDXGIOutput&gt; dxgiOutput;
+DX::ThrowIfFailed(
+    outputDxgiAdapter-&gt;EnumOutputs(0, &amp;dxgiOutput)
+    );
+
+ComPtr&lt;IDXGIOutput2&gt; dxgiOutput2;
+DX::ThrowIfFailed(
+    dxgiOutput.As(&amp;dxgiOutput2)
+    );
+</code></pre>
+<p>The DXGI adapter supports overlays if the output adapter returns True for <a href="https://msdn.microsoft.com/en-us/library/Dn280411" data-linktype="external"><strong>SupportsOverlays</strong></a>.</p>
+<pre><code class="lang-cpp">m_overlaySupportExists = dxgiOutput2-&gt;SupportsOverlays() ? true : false;
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;If the DXGI adapter supports overlays, continue to the next step. If the device does not support overlays, rendering with multiple swap chains will not be efficient. Instead, render the UI at reduced resolution in the same swap chain as real-time game content. See the <a href="https://code.msdn.microsoft.com/windowsapps/directx-foreground-swap-6c20f2bb" data-linktype="external">DirectX Foreground Swap Chains sample</a> for an example of how to fall back to a single swap chain.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>Create the foreground swap chain with <a href="https://msdn.microsoft.com/en-us/library/Hh404559" data-linktype="external"><strong>IDXGIFactory2::CreateSwapChainForCoreWindow</strong></a>. The following options must be set in the <a href="https://msdn.microsoft.com/en-us/library/Hh404528" data-linktype="external"><strong>DXGI_SWAP_CHAIN_DESC1</strong></a> supplied to the <em>pDesc</em> parameter:</p>
+<ul>
+<li>Specify the <a href="https://msdn.microsoft.com/en-us/library/Bb173076" data-linktype="external"><strong>DXGI_SWAP_CHAIN_FLAG_FOREGROUND_LAYER</strong></a> swap chain flag to indicate a foreground swap chain.</li>
+<li>Use the <a href="https://msdn.microsoft.com/en-us/library/Hh404496" data-linktype="external"><strong>DXGI_ALPHA_MODE_PREMULTIPLIED</strong></a> alpha mode flag. Foreground swap chains are always premultiplied.</li>
+<li>Set the <a href="https://msdn.microsoft.com/en-us/library/Hh404526" data-linktype="external"><strong>DXGI_SCALING_NONE</strong></a> flag. Foreground swap chains always run at native resolution.</li>
+</ul>
+<!-- end list -->
+<pre><code class="lang-cpp"> foregroundSwapChainDesc.Flags = DXGI_SWAP_CHAIN_FLAG_FOREGROUND_LAYER;
+ foregroundSwapChainDesc.Scaling = DXGI_SCALING_NONE;
+ foregroundSwapChainDesc.AlphaMode = DXGI_ALPHA_MODE_PREMULTIPLIED; // Foreground swap chain alpha values must be premultiplied.
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;Set the <a href="https://msdn.microsoft.com/en-us/library/Bb173076" data-linktype="external"><strong>DXGI_SWAP_CHAIN_FLAG_FOREGROUND_LAYER</strong></a> again every time the swap chain is resized.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-cpp">HRESULT hr = m_foregroundSwapChain-&gt;ResizeBuffers(
+    2, // Double-buffered swap chain.
+    static_cast&lt;UINT&gt;(m_d3dRenderTargetSize.Width),
+    static_cast&lt;UINT&gt;(m_d3dRenderTargetSize.Height),
+    DXGI_FORMAT_B8G8R8A8_UNORM,
+    DXGI_SWAP_CHAIN_FLAG_FOREGROUND_LAYER // The FOREGROUND_LAYER flag cannot be removed with ResizeBuffers.
+    );
+</code></pre>
+</li>
+<li><p>When two swap chains are being used, increase the maximum frame latency to 2 so that the DXGI adapter has time to present both swap chains simultaneously (within the same VSync interval).</p>
+<pre><code class="lang-cpp">// Create a render target view of the foreground swap chain's back buffer.
+if (m_foregroundSwapChain)
+{
+    ComPtr&lt;ID3D11Texture2D&gt; foregroundBackBuffer;
+    DX::ThrowIfFailed(
+        m_foregroundSwapChain-&gt;GetBuffer(0, IID_PPV_ARGS(&amp;foregroundBackBuffer))
+        );
+
+    DX::ThrowIfFailed(
+        m_d3dDevice-&gt;CreateRenderTargetView(
+            foregroundBackBuffer.Get(),
+            nullptr,
+            &amp;m_d3dForegroundRenderTargetView
+            )
+        );
+}
+</code></pre>
+</li>
+<li><p>Foreground swap chains always use premultiplied alpha. Each pixel's color values are expected to be already multiplied by the alpha value before the frame is presented. For example, a 100% white BGRA pixel at 50% alpha is set to (0.5, 0.5, 0.5, 0.5).</p>
+<p>The alpha premultiplication step can be done in the output-merger stage by applying an app blend state (see <a href="https://msdn.microsoft.com/en-us/library/Ff476349" data-linktype="external"><strong>ID3D11BlendState</strong></a>) with the <a href="https://msdn.microsoft.com/en-us/library/Ff476200" data-linktype="external"><strong>D3D11_RENDER_TARGET_BLEND_DESC</strong></a> structure's <strong>SrcBlend</strong> field set to <strong>D3D11_SRC_ALPHA</strong>. Assets with pre-multiplied alpha values can also be used.</p>
+<p>If the alpha premultiplication step is not done, colors on the foreground swap chain will be brighter than expected.</p>
+</li>
+<li><p>Depending on whether the foreground swap chain was created, the Direct2D drawing surface for UI elements might need be associated with the foreground swap chain.</p>
+<p>Creating render target views:</p>
+<pre><code class="lang-cpp">// Create a render target view of the foreground swap chain's back buffer.
+if (m_foregroundSwapChain)
+{
+    ComPtr&lt;ID3D11Texture2D&gt; foregroundBackBuffer;
+    DX::ThrowIfFailed(
+        m_foregroundSwapChain-&gt;GetBuffer(0, IID_PPV_ARGS(&amp;foregroundBackBuffer))
+        );
+
+    DX::ThrowIfFailed(
+        m_d3dDevice-&gt;CreateRenderTargetView(
+            foregroundBackBuffer.Get(),
+            nullptr,
+            &amp;m_d3dForegroundRenderTargetView
+            )
+        );
+}
+</code></pre>
+<pre><code class="lang-cpp">// Create a render target view of the swap chain's back buffer.
+ComPtr&lt;ID3D11Texture2D&gt; backBuffer;
+DX::ThrowIfFailed(
+    m_swapChain-&gt;GetBuffer(0, IID_PPV_ARGS(&amp;backBuffer))
+    );
+
+DX::ThrowIfFailed(
+    m_d3dDevice-&gt;CreateRenderTargetView(
+        backBuffer.Get(),
+        nullptr,
+        &amp;m_d3dRenderTargetView
+        )
+    );
+</code></pre>
+<p>Creating the Direct2D drawing surface:</p>
+<pre><code class="lang-cpp">if (m_foregroundSwapChain)
+{
+    // Create Direct2D target bitmap for foreground swap chain.
+    ComPtr&lt;IDXGISurface2&gt; dxgiForegroundSwapChainBackBuffer;
+    DX::ThrowIfFailed(
+        m_foregroundSwapChain-&gt;GetBuffer(0, IID_PPV_ARGS(&amp;dxgiForegroundSwapChainBackBuffer))
+        );
+
+    DX::ThrowIfFailed(
+        m_d2dContext-&gt;CreateBitmapFromDxgiSurface(
+            dxgiForegroundSwapChainBackBuffer.Get(),
+            &amp;bitmapProperties,
+            &amp;m_d2dTargetBitmap
+            )
+        );
+}
+else
+{
+    // Create Direct2D target bitmap for swap chain.
+    ComPtr&lt;IDXGISurface2&gt; dxgiSwapChainBackBuffer;
+    DX::ThrowIfFailed(
+        m_swapChain-&gt;GetBuffer(0, IID_PPV_ARGS(&amp;dxgiSwapChainBackBuffer))
+        );
+
+    DX::ThrowIfFailed(
+        m_d2dContext-&gt;CreateBitmapFromDxgiSurface(
+            dxgiSwapChainBackBuffer.Get(),
+            &amp;bitmapProperties,
+            &amp;m_d2dTargetBitmap
+            )
+        );
+}
+
+m_d2dContext-&gt;SetTarget(m_d2dTargetBitmap.Get());
+</code></pre>
+</li>
+<li><p>Present the foreground swap chain together with the scaled swap chain used for real-time game content. Since frame latency was set to 2 for both swap chains, DXGI can present them both within the same VSync interval.</p>
+<p>The DirectX Foreground Swap Chains sample modifies DeviceResources.cpp as follows to present the foreground swap chain:</p>
+<pre><code class="lang-cpp">// Present the contents of the swap chain to the screen.
+void DX::DeviceResources::Present()
+{
+    // The first argument instructs DXGI to block until VSync, putting the application
+    // to sleep until the next VSync. This ensures we don't waste any cycles rendering
+    // frames that will never be displayed to the screen.
+    HRESULT hr = m_swapChain-&gt;Present(1, 0);
+
+    if (SUCCEEDED(hr) &amp;&amp; m_foregroundSwapChain)
+    {
+        m_foregroundSwapChain-&gt;Present(1, 0);
+    }
+
+    // Discard the contents of the render targets.
+    // This is a valid operation only when the existing contents will be entirely
+    // overwritten. If dirty or scroll rects are used, this call should be removed.
+    m_d3dContext-&gt;DiscardView(m_d3dRenderTargetView.Get());
+    if (m_foregroundSwapChain)
+    {
+        m_d3dContext-&gt;DiscardView(m_d3dForegroundRenderTargetView.Get());
+    }
+
+    // Discard the contents of the depth stencil.
+    m_d3dContext-&gt;DiscardView(m_d3dDepthStencilView.Get());
+
+    // If the device was removed either by a disconnection or a driver upgrade, we
+    // must recreate all device resources.
+    if (hr == DXGI_ERROR_DEVICE_REMOVED)
+    {
+        HandleDeviceLost();
+    }
+    else
+    {
+        DX::ThrowIfFailed(hr);
+    }
+}
+</code></pre>
+</li>
+</ol>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn448913(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn448913(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn448913(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

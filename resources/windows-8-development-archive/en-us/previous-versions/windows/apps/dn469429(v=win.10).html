@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensor data and display orientation - Sensor data and display orientation (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a><span class="oa-sep">&rsaquo;</span><span>Responding to light sensors</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a oa-ancestor" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Enabling and disabling device capabilities</span></li><li><span class="oa-a oa-nolink">Enumerating devices</span></li><li><span class="oa-a oa-nolink">Communicating with peripheral devices</span></li><li><span class="oa-a oa-nolink">Printing</span></li><li><span class="oa-a oa-ancestor oa-nolink">Responding to light sensors</span><ul class="oa-lvl"><li><a class="oa-a" href="hh768218(v=win.10).html">Choosing the right sensors to use</a></li><li><a class="oa-a oa-current" href="dn469429(v=win.10).html" aria-current="page">Sensor data and display orientation</a></li><li><a class="oa-a" href="dn363375(v=win.10).html">Sensor calibration</a></li><li><a class="oa-a" href="hh465294(v=win.10).html">Responding to motion and orientation sensors</a></li><li><a class="oa-a" href="hh465287(v=win.10).html">Responding to light sensors</a></li></ul></li><li><span class="oa-a oa-nolink">Detect location</span></li><li><span class="oa-a oa-nolink">Battery and power</span></li><li><span class="oa-a oa-nolink">Maps and directions</span></li><li><span class="oa-a oa-nolink">Accessing content on removable storage</span></li></ul></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Sensor data and display orientation (XAML)</h1>
+
+					<p>Sensor data from the <a href="https://msdn.microsoft.com/library/br225687" data-linktype="external"><strong>Accelerometer</strong></a>, <a href="https://msdn.microsoft.com/library/br225718" data-linktype="external"><strong>Gyrometer</strong></a>, <a href="https://msdn.microsoft.com/library/br225705" data-linktype="external"><strong>Compass</strong></a>, <a href="https://msdn.microsoft.com/library/br225766" data-linktype="external"><strong>Inclinometer</strong></a>, and <a href="https://msdn.microsoft.com/library/br206371" data-linktype="external"><strong>OrientationSensor</strong></a> classes is defined by their reference axes. These axes are defined by the device's landscape orientation and rotate with the device as the user turns it. If your app supports automatic rotation&amp;#;that is, if it reorients itself to accommodate the device as the user rotates it&amp;#;you must adjust your sensor data for the rotation before using it.</p>
+<h2 id="display-orientation-vs-device-orientation">Display orientation vs device orientation</h2>
+<p>In order to understand the reference axes for sensors, you need to distinguish display orientation from device orientation. Display orientation is the direction text and images are displayed on the screen whereas device orientation is the physical positioning of the device. In the following picture, both the device and display orientation are in <strong>Landscape</strong>.</p>
+<p><img src="images/dn469429.accelerometer_axis_orientation_landscape_with_text(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The following picture shows both the display and device orientation in <strong>LandscapeFlipped</strong>.</p>
+<p><img src="images/dn469429.accelerometer_axis_orientation_landscape_180_with_text(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The next picture shows the display orientation in Landscape while the device orientation is LandscapeFlipped.</p>
+<p><img src="images/dn469429.accelerometer_axis_orientation_landscape_180_with_text_inverted(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>You can query the orientation values through the <a href="https://msdn.microsoft.com/en-us/library/Dn264258" data-linktype="external"><strong>DisplayInformation</strong></a> class by using the <a href="https://msdn.microsoft.com/en-us/library/Dn264265" data-linktype="external"><strong>GetForCurrentView</strong></a> method with the <a href="https://msdn.microsoft.com/en-us/library/Dn264261" data-linktype="external"><strong>CurrentOrientation</strong></a> property. Then you can create logic by comparing against the <a href="https://msdn.microsoft.com/library/br226142" data-linktype="external"><strong>DisplayOrientations</strong></a> enumeration. Remember that for every orientation you support, you have to support a conversion of the reference axes to that orientation.</p>
+<h2 id="landscape-first-vs-portrait-first-devices">Landscape-first vs portrait-first devices</h2>
+<p>Manufacturers are now producing both landscape-first and portrait-first devices. When manufacturers integrate components into devices, they do so in a unified and consistent way so that all devices operate within the same reference frame. The following table shows the sensor axes for both landscape-first and portrait first devices.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Orientation</td>
+<td>Landscape-first</td>
+<td>Portrait-first</td>
+</tr>
+<tr class="even">
+<td><p><strong>Landscape</strong></p></td>
+<td><img src="images/dn469429.accelerometer_axis_orientation_landscape(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/dn469429.accelerometer_axis_orientation_portrait_270(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="odd">
+<td><p><strong>Portrait</strong></p></td>
+<td><img src="images/dn469429.accelerometer_axis_orientation_landscape_90(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/dn469429.accelerometer_axis_orientation_portrait(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="even">
+<td><p><strong>LandscapeFlipped</strong></p></td>
+<td><img src="images/dn469429.accelerometer_axis_orientation_landscape_180(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/dn469429.accelerometer_axis_orientation_portrait_90(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="odd">
+<td><p><strong>PortraitFlipped</strong></p></td>
+<td><img src="images/dn469429.accelerometer_axis_orientation_landscape_270(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/dn469429.accelerometer_axis_orientation_portrait_180(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="devices-broadcasting-display-and-headless-devices">Devices broadcasting display and headless devices</h2>
+<p>Some devices have the ability to broadcast the display to another device. For example, you could take a tablet and broadcast the display to a projector that will be in landscape orientation. In this scenario, it is important to keep in mind that the device orientation is based on the original device, not the one presenting the display. So an accelerometer would report data for the tablet.</p>
+<p>Furthermore, some devices do not have a display. With these devices, the default orientation for these devices is portrait.</p>
+<h2 id="display-orientation-and-compass-heading">Display orientation and compass heading</h2>
+<p>Compass heading depends upon the reference axes and so it changes with the device orientation. You compensate based on the this table (assume the user is facing north).</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Display orientation</th>
+<th>Reference axis for compass heading</th>
+<th>API compass heading when facing north</th>
+<th>Compass heading compensation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><strong>Landscape</strong></p></td>
+<td><p>-Z</p></td>
+<td><p>0</p></td>
+<td><p>Heading</p></td>
+</tr>
+<tr class="even">
+<td><p><strong>Portrait</strong></p></td>
+<td><p>Y</p></td>
+<td><p>90</p></td>
+<td><p>(Heading + 270) % 360</p></td>
+</tr>
+<tr class="odd">
+<td><p><strong>LandscapeFlipped</strong></p></td>
+<td><p>Z</p></td>
+<td><p>180</p></td>
+<td><p>(Heading + 180) % 360</p></td>
+</tr>
+<tr class="even">
+<td><p><strong>PortraitFlipped</strong></p></td>
+<td><p>Y</p></td>
+<td><p>270</p></td>
+<td><p>(Heading + 90) % 360</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Modify the compass heading as shown in the table in order to correctly display the heading, as shown here.</p>
+<pre><code class="lang-csharp">private void ReadingChanged(object sender, CompassReadingChangedEventArgs e)
+{
+    double heading = e.Reading.HeadingMagneticNorth;        
+    double displayOffset;
+    
+    // Calculate the compass heading offset based on
+    // the current display orientation.
+    DisplayInformation displayInfo = DisplayInformation.GetForCurrentView();
+    
+    switch (displayInfo.CurrentOrientation) 
+    { 
+        case DisplayOrientations.Landscape: 
+            displayOffset = 0; 
+            break;
+        case DisplayOrientations.Portrait: 
+            displayOffset = 270; 
+            break; 
+        case DisplayOrientations.LandscapeFlipped: 
+            displayOffset = 180; 
+            break; 
+        case DisplayOrientations.PortraitFlipped: 
+            displayOffset = 90; 
+            break; 
+     } 
+    
+
+    double displayCompensatedHeading = (heading + displayOffset) % 360;
+    
+    // Update the UI...
+}
+</code></pre>
+<h2 id="display-orientation-with-the-accelerometer-and-gyrometer">Display orientation with the accelerometer and gyrometer</h2>
+<p>This table converts accelerometer and gyrometer data for display orientation.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Reference axes</th>
+<th>X</th>
+<th>Y</th>
+<th>Z</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><strong>Landscape</strong></p></td>
+<td><p>X</p></td>
+<td><p>Y</p></td>
+<td><p>Z</p></td>
+</tr>
+<tr class="even">
+<td><p><strong>Portrait</strong></p></td>
+<td><p>Y</p></td>
+<td><p>-X</p></td>
+<td><p>Z</p></td>
+</tr>
+<tr class="odd">
+<td><p><strong>LandscapeFlipped</strong></p></td>
+<td><p>-X</p></td>
+<td><p>-Y</p></td>
+<td><p>Z</p></td>
+</tr>
+<tr class="even">
+<td><p><strong>PortraitFlipped</strong></p></td>
+<td><p>-Y</p></td>
+<td><p>X</p></td>
+<td><p>Z</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Here's a code example that applies these conversions to the gyrometer.</p>
+<pre><code class="lang-javascript">private void ReadingChanged(object sender, GyrometerReadingChangedEventArgs e)
+{
+    GyrometerReading reading = e.Reading;  
+    
+    // Calculate the gyrometer axes based on
+    // the current display orientation.
+    DisplayInformation displayInfo = DisplayInformation.GetForCurrentView();
+    switch (displayInfo.CurrentOrientation) 
+    { 
+        case DisplayOrientations.Landscape: 
+            x_Axis = reading.AngularVelocityX;
+            y_Axis = reading.AngularVelocityY;
+            z_Axis = reading.AngularVelocityZ;
+            break;
+        case DisplayOrientations.Portrait: 
+            x_Axis = reading.AngularVelocityY;
+            y_Axis = -1 * reading.AngularVelocityX;
+            z_Axis = reading.AngularVelocityZ;
+            break; 
+        case DisplayOrientations.LandscapeFlipped: 
+            x_Axis = -1 * reading.AngularVelocityX;
+            y_Axis = -1 * reading.AngularVelocityY;
+            z_Axis = reading.AngularVelocityZ;
+            break; 
+        case DisplayOrientations.PortraitFlipped: 
+            x_Axis = -1 * reading.AngularVelocityY;
+            y_Axis = reading.AngularVelocityX;
+            z_Axis = reading.AngularVelocityZ;
+            break; 
+     } 
+    
+    
+    // Update the UI...
+}
+</code></pre>
+<h2 id="display-orientation-and-device-orientation">Display orientation and device orientation</h2>
+<p>The <a href="https://msdn.microsoft.com/library/br206371" data-linktype="external"><strong>OrientationSensor</strong></a> data must be changed in a different way. Think of these different orientations as rotations counterclockwise to the Z axis, so we need to reverse the rotation to get back the user’s orientation. For quaternion data, we can use Euler’s formula to define a rotation with a reference quaternion, and we can also use a reference rotation matrix.</p>
+<p><img src="images/dn469429.eulers_formula(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>To get the relative orientation you want, multiply the reference object against the absolute object. Note that this math is not commutative.</p>
+<p><img src="images/dn469429.orientation_formula(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>In the preceding expression, the absolute object is returned by the sensor data.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Display orientation</th>
+<th>Counterclockwise rotation around Z</th>
+<th>Reference quaternion (reverse rotation)</th>
+<th>Reference rotation matrix (reverse rotation)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><strong>Landscape</strong></p></td>
+<td><p>0</p></td>
+<td><p>1 + 0i + 0j + 0k</p></td>
+<td><p>[1 0 0</p>
+<p>0 1 0</p>
+<p>0 0 1]</p></td>
+</tr>
+<tr class="even">
+<td><p><strong>Portrait</strong></p></td>
+<td><p>90</p></td>
+<td><p>cos(-45⁰) + (i + j + k)*sin(-45⁰)</p></td>
+<td><p>[0 1 0</p>
+<p>-1 0 0</p>
+<p>0 0 1]</p></td>
+</tr>
+<tr class="odd">
+<td><p><strong>LandscapeFlipped</strong></p></td>
+<td><p>180</p></td>
+<td><p>0 - i - j - k</p></td>
+<td><p>[1 0 0</p>
+<p>0 1 0</p>
+<p>0 0 1]</p></td>
+</tr>
+<tr class="even">
+<td><p><strong>PortraitFlipped</strong></p></td>
+<td><p>270</p></td>
+<td><p>cos(-135⁰) + (i + j + k)*sin(-135⁰)</p></td>
+<td><p>[0 -1 0</p>
+<p>1 0 0</p>
+<p>0 0 1]</p></td>
+</tr>
+</tbody>
+</table>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn469429(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn469429(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn469429(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

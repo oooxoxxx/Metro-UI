@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responding to touch input - Responding to touch input (DirectX and C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><span>How tos (DirectX)</span><span class="oa-sep">&rsaquo;</span><a href="jj262109(v=win.10).html">How tos (DirectX)</a><span class="oa-sep">&rsaquo;</span><a href="hh994932(v=win.10).html">Responding to user interaction</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-ancestor oa-nolink">How tos (DirectX)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj262109(v=win.10).html">How tos (DirectX)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994923(v=win.10).html">Developing for feature levels</a></li><li><a class="oa-a" href="hh994935(v=win.10).html">Writing code for Windows Store apps</a></li><li><a class="oa-a" href="hh994920(v=win.10).html">Creating a UI</a></li><li><a class="oa-a oa-ancestor" href="hh994932(v=win.10).html">Responding to user interaction</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994926(v=win.10).html">Guidelines for user interaction</a></li><li><a class="oa-a oa-current" href="hh994931(v=win.10).html" aria-current="page">Responding to touch input</a></li><li><a class="oa-a" href="hh994925(v=win.10).html">Developing mouse controls</a></li><li><a class="oa-a" href="jj262112(v=win.10).html">Supporting screen orientation</a></li></ul></li><li><a class="oa-a" href="hh994930(v=win.10).html">Launching and resuming apps</a></li><li><a class="oa-a" href="jj852088(v=win.10).html">Direct2D printing from apps</a></li></ul></li></ul></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Responding to touch input (DirectX and C++)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Touch events are handled in the same way as mouse and stylus events: by a generic input type called a <em>pointer</em>. This pointer represents screen position data from the current active input source. Here we talk about how you can support touch input in your Windows Runtime app using DirectX with C++.</p>
+<h2 id="introduction">Introduction</h2>
+<p>Here are the four basic pointer events on the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> that your app can handle. For our purposes here, we'll treat these pointer events as touch input events.</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br208276" data-linktype="external"><strong>PointerMoved</strong></a>. The user has moved their finger over the input surface.</li>
+<li><a href="https://msdn.microsoft.com/library/br208278" data-linktype="external"><strong>PointerPressed</strong></a>. The user's finger has made contact with the input surface.</li>
+<li><a href="https://msdn.microsoft.com/library/br208279" data-linktype="external"><strong>PointerReleased</strong></a>. The user has stopped contact with the input surface.</li>
+<li><a href="https://msdn.microsoft.com/library/br208275" data-linktype="external"><strong>PointerExited</strong></a>. The user's finger has moved outside the bounding box of the window.</li>
+</ul>
+<p>If you use <a href="hh825871(v=win.10).html" data-linktype="relative-path">DirectX and XAML interop</a>, use the touch events provided by the XAML framework, which operate on individual XAML elements. These events are provided as part of the <a href="https://msdn.microsoft.com/en-us/library/BR208911" data-linktype="external"><strong>Windows::UI::Xaml::UIElement</strong></a> type.</p>
+<p>There are also more advanced input types defined in <a href="https://msdn.microsoft.com/library/br242084" data-linktype="external"><strong>Windows::UI::Input</strong></a> that deal with gestures and manipulations, which are sequences of events interpreted by the <a href="https://msdn.microsoft.com/library/br241937" data-linktype="external"><strong>GestureRecognizer</strong></a> type. These input types include dragging, sliding, cross-sliding, and holding gestures.</p>
+<h2 id="handling-the-basic-touch-events">Handling the basic touch events</h2>
+<p>Let's look at handlers for the three most common basic touch events:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br208278" data-linktype="external"><strong>PointerPressed</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br208276" data-linktype="external"><strong>PointerMoved</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br208279" data-linktype="external"><strong>PointerReleased</strong></a></li>
+</ul>
+<p>In this section, we assume that you've created a view provider for your Windows Runtime app using DirectX. If you haven't done this, see <a href="hh465077(v=win.10).html" data-linktype="relative-path">How to set up your Windows Runtime app to display a DirectX view</a>.</p>
+<p>First, let's populate the touch pointer event handlers. In the first event handler, <strong>OnPointerPressed</strong>, we get the x-y coordinates of the pointer from the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> that manages our display when the user touches the screen or clicks the mouse. Set the handlers up in your implementations of <a href="https://msdn.microsoft.com/library/hh700495" data-linktype="external"><strong>IFrameworkView::Initialize</strong></a> or <a href="https://msdn.microsoft.com/library/hh700509" data-linktype="external"><strong>IFrameworkView::SetWindow</strong></a>. (The example here uses <strong>SetWindow</strong>.)</p>
+<pre><code class="lang-cpp">void MyTouchApp::SetWindow(
+    _In_ CoreWindow^ window
+    )
+{
+    // .. Other window event initialization here ...
+
+    window-&gt;PointerPressed +=
+        ref new TypedEventHandler&lt;CoreWindow^, PointerEventArgs^&gt;(this, &amp;CoreWindowEvents::OnPointerPressed);
+    window-&gt;PointerReleased +=
+        ref new TypedEventHandler&lt;CoreWindow^, PointerEventArgs^&gt;(this, &amp;CoreWindowEvents::OnPointerReleased);
+    window-&gt;PointerMoved +=
+        ref new TypedEventHandler&lt;CoreWindow^, PointerEventArgs^&gt;(this, &amp;CoreWindowEvents::OnPointerMoved);
+    
+        }
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;If you're using <a href="hh825871(v=win.10).html" data-linktype="relative-path">DirectX and XAML interop</a>, XAML provides its own view (<a href="https://msdn.microsoft.com/en-us/library/Hh702076" data-linktype="external"><strong>FrameworkView</strong></a>). Register for the pointer events provided on the <a href="https://msdn.microsoft.com/en-us/library/BR208911" data-linktype="external"><strong>UIElement</strong></a> types for the XAML elements in your layout instead. For more info, see <a href="jj150606(v=win.10).html" data-linktype="relative-path">Quickstart: Handling pointer input</a>.</p>
+<p>&nbsp;</p>
+<p>Now, create the corresponding callbacks to obtain and handle the pointer data. If your app doesn't use <a href="https://msdn.microsoft.com/library/br241937" data-linktype="external"><strong>GestureRecognizer</strong></a> to interpret these pointer events and data, track the pointer ID values to distinguish between pointers on multi-touch devices. (Most touch surfaces are multi-touch input, which means that many pointers can be in play at the same time.) Track the ID and position of the pointer for each event so you can take the correct action for the movement or gesture associated with that pointer.</p>
+<p><strong>OnPointerPressed</strong></p>
+<pre><code class="lang-cpp">void MyTouchApp::OnPointerPressed(
+                                           _In_ CoreWindow^ sender,
+                                           _In_ PointerEventArgs^ args)
+{
+    // get the current pointer position
+    uint32 pointerID = args-&gt;CurrentPoint-&gt;PointerId;
+    XMFLOAT2 position = XMFLOAT2( args-&gt;CurrentPoint-&gt;Position.X, args-&gt;CurrentPoint-&gt;Position.Y );
+
+    auto device = args-&gt;CurrentPoint-&gt;PointerDevice;
+    auto deviceType = device-&gt;PointerDeviceType;
+    
+
+       // If the pointer press event is in a specific control, set the control to active 
+    // if the control is activated by a press.
+    // Set the tracking variables for this control to the pointer ID and starting position.
+
+}
+        
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;XMFLOAT2 is defined in DirectXMath.h.</p>
+<p>&nbsp;</p>
+<p>The <strong>OnPointerMoved</strong> event handler fires whenever the pointer moves, at every tick that the user drags it on the screen. Use the next code example to keep the app aware of the current location of the moving pointer:</p>
+<p><strong>OnPointerMoved</strong></p>
+<pre><code class="lang-cpp">void MyTouchApp::OnPointerMoved(
+                                        _In_ CoreWindow ^sender,
+                                        _In_ PointerEventArgs ^args)
+{
+    uint32 pointerID = args-&gt;CurrentPoint-&gt;PointerId;
+    XMFLOAT2 position = XMFLOAT2( args-&gt;CurrentPoint-&gt;Position.X, args-&gt;CurrentPoint-&gt;Position.Y );
+
+    // Update the position in any tracking variables for this pointer ID. 
+}
+</code></pre>
+<p>Finally, we need to stop recording the touch input and possibly interpret the movement when the user stops touching the screen.</p>
+<p><strong>OnPointerReleased</strong></p>
+<pre><code class="lang-cpp">void MyTouchApp::OnPointerReleased(
+                                             _In_ CoreWindow ^sender,
+                                             _In_ PointerEventArgs ^args)
+{
+    uint32 pointerID = args-&gt;CurrentPoint-&gt;PointerId;
+    XMFLOAT2 position = XMFLOAT2( args-&gt;CurrentPoint-&gt;Position.X, args-&gt;CurrentPoint-&gt;Position.Y );
+
+    // Process the touch input results here. Set the tracking variable pointer ID value 
+    // to 0 when you're done.
+   
+}
+</code></pre>
+<p>In this example, the code simply retrieves the current pointer ID value and the position for that pointer. It's up to you to interpret that data. For control activation, handling the <a href="https://msdn.microsoft.com/library/br208278" data-linktype="external"><strong>PointerPressed</strong></a> event suffices. For more complex touch actions, you must create some variables or methods to capture the pointer ID and initial position for the touch gesture, and to update those variables or call those methods as the pointer moves and is released.</p>
+<h2 id="turning-touch-events-into-gestures">Turning touch events into gestures</h2>
+<p>Now that your app can detect touch input with callbacks for the basic touch events, your app must interpret those events. One way to do this is to use the <a href="https://msdn.microsoft.com/library/br241937" data-linktype="external"><strong>GestureRecognizer</strong></a>class. A <strong>GestureRecognizer</strong> object takes pointer events (such as <a href="https://msdn.microsoft.com/library/br208278" data-linktype="external"><strong>PointerPressed</strong></a>, <a href="https://msdn.microsoft.com/library/br208276" data-linktype="external"><strong>PointerMoved</strong></a>, and <a href="https://msdn.microsoft.com/library/br208279" data-linktype="external"><strong>PointerReleased</strong></a>), processes them, and provides events of its own (such as <a href="https://msdn.microsoft.com/library/br241970" data-linktype="external"><strong>Tapped</strong></a>, <a href="https://msdn.microsoft.com/library/br241946" data-linktype="external"><strong>Holding</strong></a>, or <a href="https://msdn.microsoft.com/library/br241943" data-linktype="external"><strong>Dragging</strong></a>). These higher-level events are called <em>gestures</em>, and they are designed to fulfill apps’ most common user-interaction requirements.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;If your scene has multiple objects or controls that need to be independently manipulated at the same time, consider using a separate <a href="https://msdn.microsoft.com/library/br241937" data-linktype="external"><strong>GestureRecognizer</strong></a> for each of them.</p>
+<p>&nbsp;</p>
+<p>Here's how to use <a href="https://msdn.microsoft.com/library/br241937" data-linktype="external"><strong>GestureRecognizer</strong></a> with the touch events you processed in the previous section.</p>
+<ol>
+<li><p>Create at least one <a href="https://msdn.microsoft.com/library/br241937" data-linktype="external"><strong>GestureRecognizer</strong></a> object for your app and initialize its <a href="https://msdn.microsoft.com/library/br241971" data-linktype="external"><strong>GestureSettings</strong></a> for each gesture you want to support. Some gestures include:</p>
+<ul>
+<li>Tap. The user single-taps or double-taps the touch surface.</li>
+<li>Hold. The user presses on the surface and holds the press for some length of time.</li>
+<li>Drag. The user presses on the surface and moves the press in some direction.</li>
+<li>Manipulate. The user makes a slide, pinch, or stretch gesture to scale, zoom, or rotate the display or an object.</li>
+</ul>
+<p>There are a set of events on the <a href="https://msdn.microsoft.com/library/br241937" data-linktype="external"><strong>GestureRecognizer</strong></a> that you can handle for these gestures, including:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br241970" data-linktype="external"><strong>GestureRecognizer::Tapped</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br241946" data-linktype="external"><strong>GestureRecognizer::Holding</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br241943" data-linktype="external"><strong>GestureRecognizer::Dragging</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br241942" data-linktype="external"><strong>GestureRecognizer::CrossSliding</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br241957" data-linktype="external"><strong>GestureRecognizer::ManipulationStarted</strong></a>,<a href="https://msdn.microsoft.com/library/br241958" data-linktype="external"><strong>GestureRecognizer::ManipulationUpdated</strong></a> and <a href="https://msdn.microsoft.com/library/br241955" data-linktype="external"><strong>GestureRecognizer::ManipulationCompleted</strong></a></li>
+</ul>
+<p>Let's look at how to register for these events, and provide the <a href="https://msdn.microsoft.com/library/br241937" data-linktype="external"><strong>GestureRecognizer</strong></a> with the touch input data it needs to identify these events. In this example, you add the following code to your implementation of <a href="https://msdn.microsoft.com/library/hh700509" data-linktype="external"><strong>IFrameworkView::SetWindow</strong></a> to create a <strong>GestureRecognizer</strong> for the double tap gesture and to register a handler for the <a href="https://msdn.microsoft.com/library/br241970" data-linktype="external"><strong>GestureRecognizer::Tapped</strong></a> event. The gesture recognizer is declared as:</p>
+<p><code>Platform::Agile&lt;Windows::UI::Input::GestureRecognizer&gt;          m_gestureRecognizer;</code></p>
+<pre><code class="lang-cpp">m_gestureRecognizer = ref new GestureRecognizer(); 
+
+m_gestureRecognizer-&gt;GestureSettings = 
+        GestureSettings::DoubleTap; 
+
+m_gestureRecognizer-&gt;Tapped += 
+        ref new TypedEventHandler&lt;GestureRecognizer^, TappedEventArgs^&gt;(this, &amp;CommandListRenderer::OnTapped); 
+
+</code></pre>
+</li>
+<li><p>Create handlers in your app for the gestures you want to interpret, and hook them up to the <a href="https://msdn.microsoft.com/library/br241937" data-linktype="external"><strong>GestureRecognizer</strong></a>’s events. In the example, you create a single handler on the view provider class, <strong>OnTapped</strong>, to handle the tap event:</p>
+<pre><code class="lang-cpp">void MyTouchApp::OnTapped( 
+    _In_ GestureRecognizer^ gestureRecognizer, 
+    _In_ TappedEventArgs^ args 
+    ) 
+{ 
+    if (args-&gt;TapCount == 2) // the tap event is a double tap
+    { 
+        HandlePointerDoubleTapped(args-&gt;Position); 
+    } 
+} 
+
+void MyTouchApp::HandlePointerDoubleTapped(Point position) 
+{ 
+    // Recenter the object around the screen location of the first tap of the 
+    //double tap gesture.
+    m_recenter = true; 
+    m_recenterStartPosition.x = m_viewPosition.X; 
+    m_recenterStartPosition.y = m_viewPosition.Y; 
+    m_recenterStartZoom = m_zoom; 
+} 
+</code></pre>
+</li>
+<li><p>However, for the <a href="https://msdn.microsoft.com/library/br241937" data-linktype="external"><strong>GestureRecognizer</strong></a> object to get the touch input data for these events, you must provide it by passing the pointer data to it from your basic touch input event handlers (like <strong>OnPointerPressed</strong> in our previous example).</p>
+<p>To do that, instruct your app’s handlers for the basic input events (<a href="https://msdn.microsoft.com/library/br208278" data-linktype="external"><strong>PointerPressed</strong></a>, <a href="https://msdn.microsoft.com/library/br208279" data-linktype="external"><strong>PointerReleased</strong></a>, and <a href="https://msdn.microsoft.com/library/br208276" data-linktype="external"><strong>PointerMoved</strong></a>) to call the corresponding <a href="https://msdn.microsoft.com/library/br241963" data-linktype="external"><strong>ProcessDownEvent</strong></a>, <a href="https://msdn.microsoft.com/library/br241967" data-linktype="external"><strong>ProcessUpEvent</strong></a>, and <a href="https://msdn.microsoft.com/library/br241966" data-linktype="external"><strong>ProcessMoveEvents</strong></a> methods on your <a href="https://msdn.microsoft.com/library/br241937" data-linktype="external"><strong>GestureRecognizer</strong></a>.</p>
+<pre><code class="lang-cpp">void MyTouchApp::OnPointerPressed( 
+    _In_ CoreWindow^ window, 
+    _In_ PointerEventArgs^ args 
+    ) 
+{ 
+    m_gestureRecognizer-&gt;ProcessDownEvent(args-&gt;CurrentPoint); 
+} 
+
+void MyTouchApp::OnPointerReleased( 
+    _In_ CoreWindow^ window, 
+    _In_ PointerEventArgs^ args 
+    ) 
+{ 
+    m_gestureRecognizer-&gt;ProcessUpEvent(args-&gt;CurrentPoint); 
+} 
+
+// We don't need to provide pointer move event data if we're just looking for double
+// taps, but  we'll do so anyhow just because many apps will need this data.
+void MyTouchApp::OnPointerMoved( 
+    _In_ CoreWindow^ window, 
+    _In_ PointerEventArgs^ args 
+    ) 
+{ 
+    m_gestureRecognizer-&gt;ProcessMoveEvents(args-&gt;GetIntermediatePoints()); 
+} 
+
+</code></pre>
+<p>Now, the <a href="https://msdn.microsoft.com/library/br241937" data-linktype="external"><strong>GestureRecognizer</strong></a> can track the sequence of inputs and, when it encounters a set of inputs that match a gesture, raise an event—in this case, the <a href="https://msdn.microsoft.com/library/br241970" data-linktype="external"><strong>GestureRecognizer::Tapped</strong></a> event.</p>
+</li>
+</ol>
+<p>In more complex scenarios, especially ones that have more than one <a href="https://msdn.microsoft.com/library/br241937" data-linktype="external"><strong>GestureRecognizer</strong></a>, you need to determine which <strong>GestureRecognizer</strong> instances are active based on touch-hit testing.</p>
+<h2 id="dispatching-event-messages">Dispatching event messages</h2>
+<p>In the <a href="https://msdn.microsoft.com/library/hh700505" data-linktype="external"><strong>IFrameworkView::Run</strong></a> method you implemented on the view provider for your app, you created your main processing loop. Inside that loop, call <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreEventDispatcher::ProcessEvents</strong></a> for the event dispatcher on your app's <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a>, like this:</p>
+<p><code>CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(CoreProcessEventsOption::ProcessAllIfPresent);</code></p>
+<p>The <a href="https://msdn.microsoft.com/library/br208217" data-linktype="external"><strong>CoreProcessEventsOption::ProcessAllIfPresent</strong></a> enumeration value tells <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>ProcessEvents</strong></a> to dispatch the callbacks for each event in the message queue at the time <strong>ProcessEvents</strong> is called. By doing this, your app handles the changes in the user's touch input and updates your pointer data such that it's synced to the rendering, keeping the feedback smooth. Use this <strong>CoreProcessEventsOption</strong> value if your app has a constantly running, timer-driven render loop and you want to process your input events on a timer or with every iteration of the loop. Again, you must call this on every iteration of the loop, or on each timer interval.</p>
+<p>Alternatively, your app might go into a pause or background state where rendering is suspended. In this case, when you enter the state, call <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>ProcessEvents</strong></a> with <a href="https://msdn.microsoft.com/library/br208217" data-linktype="external"><strong>CoreProcessEventsOption::ProcessOneAndAllPending</strong></a>, which processes any current and pending event messages as your app is paused or suspended.</p>
+<p>The following code sample for an implementation of <a href="https://msdn.microsoft.com/library/hh700505" data-linktype="external"><strong>IFrameworkView::Run</strong></a> chooses between the two <a href="https://msdn.microsoft.com/library/br208217" data-linktype="external"><strong>CoreProcessEventsOption</strong></a> values for <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>ProcessEvents</strong></a> based on app state:</p>
+<pre><code class="lang-cpp">void MyTouchApp::Run()
+{
+    while (!m_coreWindowClosed)
+    {
+        switch (m_updateState)
+        {
+            case UpdateEngineState::Deactivated: // the app's process is not active (it's suspended)
+            case UpdateEngineState::Snapped: // the app's window is snapped
+                if (!m_renderNeeded)
+                {
+                    CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;
+                        ProcessEvents(CoreProcessEventsOption::ProcessOneAndAllPending);
+                    break;
+                }
+            default: // the app is active and not snapped
+                    CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;
+                        ProcessEvents(CoreProcessEventsOption::ProcessAllIfPresent);
+                    m_myGameObject-&gt;Render();
+                    m_myGameObject-&gt;PresentSwapChain(); // calls IDXGISwapChain::Present()
+                    m_renderNeeded = false;
+                }
+        }
+    }
+}
+</code></pre>
+<p>For more info about dispatching event messages, see <a href="hh994934(v=win.10).html" data-linktype="relative-path">Working with event messaging and CoreWindow (DirectX and C++)</a>.</p>
+<h2 id="touch-input-directx-samples">Touch input DirectX samples</h2>
+<p>Here are some complete code samples to walk you through touch input and gesture support for your Windows Runtime app using DirectX</p>
+<ul>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=258344" data-linktype="external">DirectX touch input sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=258374" data-linktype="external">Direct2D command list sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=258347" data-linktype="external">Input: Manipulations and gestures (C++) sample</a></li>
+</ul>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="jj150606(v=win.10).html" data-linktype="relative-path">Quickstart: Handling pointer input</a></p>
+<p><a href="hh994932(v=win.10).html" data-linktype="relative-path">Responding to user interaction (DirectX and C++)</a></p>
+<p><a href="hh994934(v=win.10).html" data-linktype="relative-path">Working with event messaging and CoreWindow (DirectX and C++)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994931(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994931(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh994931(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

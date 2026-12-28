@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementing online media extensibility in a Windows Phone Silverlight 8.1 app - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a oa-ancestor" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642080(v=vs.105).html">Supported features for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn642084(v=vs.105).html">Platform compatibility and breaking changes for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn655124(v=vs.105).html">Differences in Windows Phone 8.1 feature behavior for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn642081(v=vs.105).html">Upgrade Windows Phone 8 apps to Windows Phone Silverlight 8.1</a></li><li><a class="oa-a" href="dn655122(v=vs.105).html">Prepare your Windows Phone Silverlight 8.1 app for publishing</a></li><li><a class="oa-a" href="dn642083(v=vs.105).html">Implementing contact bindings in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a oa-current" href="dn642079(v=vs.105).html" aria-current="page">Implementing online media extensibility in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn744304(v=vs.105).html">Integrating with the Me card in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn642086(v=vs.105).html">Continue your Windows Phone Silverlight 8.1 app after calling a file picker</a></li><li><a class="oa-a" href="dn642085(v=vs.105).html">Choosing MPNS or WNS for a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn655125(v=vs.105).html">Implementing a Share target in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn655123(v=vs.105).html">Implementing appointment provider activation in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn655126(v=vs.105).html">Using MediaCapturePreviewSink to preview video in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn643752(v=vs.105).html">Upgrade calls from cellular to VoIP in a Windows Phone Silverlight 8.1 app</a></li></ul></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Implementing online media extensibility in a Windows Phone Silverlight 8.1 app</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<h2 id="example-walkthrough">Example walkthrough</h2>
+<p>This topic walks you through an example app that implements online media extensibility. This example includes a little bit of code in your main app, but most of the work is done in a background agent. To make the sample code here more concise and readable, the code uses some helper methods for common tasks that are not described in detail. To view the complete, working sample, including all of the helper methods, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=393319" data-linktype="external">Online Media Sample</a>.</p>
+<h3 id="adding-the-online-media-extension-to-the-app-manifest">Adding the online media extension to the app manifest</h3>
+<p>Before you can use online media extensibility in your app you must add the Photos extension to your app manifest. In <strong>Solution Explorer</strong>, under <strong>Properties</strong>, right-click WMAppManifest.xml, and then click <strong>View Code</strong>. If an Extensions element doesn’t already exist in the file, create one after the Tokens element, and then add the Photos extension and supply the GUID shown in the following example.</p>
+<pre><code>&lt;Extensions&gt;
+  &lt;Extension ExtensionName="Photos" ConsumerID="{bedab396-3404-490c-822e-13309c687e97}" TaskID="_default" /&gt;
+&lt;/Extensions&gt;
+</code></pre>
+<h3 id="provisioning-and-deprovisioning-your-app">Provisioning and deprovisioning your app</h3>
+<p>Before you can register or download online media items, you must provision your app with the system by calling the <a href="https://msdn.microsoft.com/en-us/library/windows.phone.socialinformation.onlinemedia.onlinemediamanager.provisionasync.htm(v=VS.105)" data-linktype="external">ProvisionAsync()()()</a> method. You should call this method when the user signs into your service through your app. Also, when the user signs out of your service, you should deregister with the system by calling the <a href="https://msdn.microsoft.com/en-us/library/windows.phone.socialinformation.onlinemedia.onlinemediamanager.deprovisionasync.htm(v=VS.105)" data-linktype="external">DeprovisionAsync()()()</a> method. This causes the system to delete all online media content associated with the app. This example uses two buttons to simulate signing in and out. The Click event handlers for the sign-in and sign-out buttons in the code-behind page is where you provision and deprovision your app. The actual sign-in logic is omitted from this example. Be sure to add a using directive for the <a href="https://msdn.microsoft.com/en-us/library/windows.phone.socialinformation.onlinemedia.htm(v=VS.105)" data-linktype="external">Windows.Phone.SocialInformation.OnlineMedia</a> namespace to the file.</p>
+<pre><code class="lang-csharp">using Windows.Phone.SocialInformation.OnlineMedia;
+</code></pre>
+<h3 id="handling-navigation-from-the-photos-hub">Handling navigation from the Photos Hub</h3>
+<p>When the user views an online media item from your app in the Photos Hub, a tile that the user can use to launch your app to view the item is displayed. This example simply displays the URL passed to your app in the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.page.onnavigatedto(system.windows.navigation.navigationeventargs)(v=VS.105)" data-linktype="external">OnNavigatedTo(NavigationEventArgs)</a> event handler.</p>
+<pre><code class="lang-csharp">protected override void OnNavigatedTo(System.Windows.Navigation.NavigationEventArgs e)
+{
+    uriNavigationText.Text = "Navigation URI:\n" + e.Uri.ToString();
+    base.OnNavigatedTo(e);
+}
+</code></pre>
+<h3 id="setting-up-the-background-agent">Setting up the background agent</h3>
+<p>The logic for actually downloading and registering online media is performed in a background agent. This task is launched by the system on an as-needed basis as the user navigates through your app’s media in the Photos Hub. You must use a Silverlight <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.scheduler.scheduledtaskagent(v=VS.105)" data-linktype="external">ScheduledTaskAgent</a> class for this feature; you can’t use a WinRT background task as described in <a href="hh977046(v=win.10).html" data-linktype="external">Supporting your app with background tasks</a>. To add a new background agent, in <strong>Solution Explorer</strong>, right-click your solution, click <strong>Add</strong>, and then click <strong>New Project</strong>. In the <strong>Add New Project</strong> dialog, select <strong>Windows Phone App</strong>s in the left pane and then select the <strong>Scheduled Task Agent (Windows Phone Silverlight)</strong> project type. You will need to reference the name of the new project when you register the background agent. For this example, the new project is named OnlineMediaAgent. Click <strong>OK</strong>. In the version selector dialog, be sure to select <strong>Windows Phone 8.1</strong>.</p>
+<p>In your main app, add a reference to the background agent project. In <strong>Solution Explorer</strong>, right-click <strong>References</strong> and then click <strong>Add Reference…</strong> In the <strong>Reference Manager</strong> dialog, click <strong>Solution</strong>, in the left pane click <strong>Projects</strong>, and then check the box next to your background agent project. Click <strong>OK</strong>.</p>
+<p>Update your app’s manifest file to register the background agent with the system. In WMAppManifest.xml, inside the Tasks element and after the DefaultTask element, add the ExtendedTask element as shown here. Note that the attribute names should reflect the name you gave your background agent when you created it.</p>
+<pre><code>&lt;ExtendedTask Name="BackgroundTask"&gt;
+  &lt;BackgroundServiceAgent Specifier="ScheduledTaskAgent" Name="OnlineMediaAgent" Source="OnlineMediaAgent" Type="OnlineMediaAgent.ScheduledAgent" /&gt;
+&lt;/ExtendedTask&gt;
+</code></pre>
+<p>In the following sections we’ll l walk through the code for the background agent in the ScheduledAgent.cs file created as part of the background agent project. Be sure to add a using directive for the <a href="https://go.microsoft.com/fwlink/p/?linkid=394917" data-linktype="external">Windows.Phone.SocialInformation</a> namespace and the <a href="https://go.microsoft.com/fwlink/p/?linkid=394941" data-linktype="external">Windows.Phone.SocialInformation.OnlineMedia</a> namespaces to the file. Also, declare a class variable to hold the <a href="https://go.microsoft.com/fwlink/p/?linkid=394886" data-linktype="external">OnlineMediaManager</a> class that will be central to all of the online media operations.</p>
+<pre><code class="lang-csharp">private OnlineMediaManager manager;
+</code></pre>
+<h3 id="implementing-the-oninvoke-method">Implementing the OnInvoke method</h3>
+<p>Every background agent needs to override the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.scheduler.scheduledtaskagent.oninvoke(microsoft.phone.scheduler.scheduledtask)(v=VS.105)" data-linktype="external">OnInvoke(ScheduledTask)</a> method. This is the method that the operating system calls whenever the background agent is triggered. Because the same background agent can be used for multiple tasks, the first thing you need to do is look for the name of the ScheduledTask that is passed in. The task name for an online media agent will be ExtensibilityTaskAgent. Next, you should get an instance of the <a href="https://go.microsoft.com/fwlink/p/?linkid=394886" data-linktype="external">OnlineMediaManager</a>class by calling the <a href="https://go.microsoft.com/fwlink/p/?linkid=394903" data-linktype="external">RequestMediaManagerAsync</a> method and save it as a private member so it can be shared by the private ProcessOperation methods shown later in this topic. Next, get the queue of operations that the operating system is requesting the agent to perform by calling the <a href="https://go.microsoft.com/fwlink/p/?linkid=394892" data-linktype="external">GetOperationQueueAsync</a> method. When you have the queue, iterate through each operation and handle each one. This example implements a few overloads of a ProcessOperation helper method that each handle a different social operation.</p>
+<pre><code class="lang-csharp">async protected override void OnInvoke(ScheduledTask task)
+{
+
+    // Use the name of the task to differentiate between the ExtensibilityTaskAgent 
+    // and the ScheduledTaskAgent
+    if (task.Name == "ExtensibilityTaskAgent")
+    {
+        this.manager = await OnlineMediaManager.RequestMediaManagerAsync();
+
+        List&lt;Task&gt; inprogressOperations = new List&lt;Task&gt;();
+
+        OperationQueue operationQueue = await SocialManager.GetOperationQueueAsync();
+        ISocialOperation socialOperation = await operationQueue.GetNextOperationAsync();
+
+        while (null != socialOperation)
+        {
+            try
+            {
+                switch (socialOperation.Type)
+                {
+                    case SocialOperationType.DownloadAlbumItems:
+                        await ProcessOperation(socialOperation as DownloadAlbumItemsOperation);
+                        break;
+
+                    case SocialOperationType.DownloadAlbumCover:
+                        await ProcessOperation(socialOperation as DownloadAlbumCoverOperation);
+                        break;
+
+                    case SocialOperationType.DownloadImage:
+                        // Improve performance by downloading the image binaries in parallel.
+                        // The app is limitted to a maximum of 8 simultaneous network requests.
+                        // Optimally, the maximum number of parallel operations is between 4-8.
+                        // Throttle to 4 parallel image downloads.
+                        if (inprogressOperations.Count &gt;= 4)
+                        {
+                            Task completed = await Task.WhenAny(inprogressOperations);
+                            inprogressOperations.Remove(completed);
+                        }
+
+                        // Don't wait, download in parallel 
+                        inprogressOperations.Add(ProcessOperation(socialOperation as DownloadImageOperation));
+                        break;
+
+                    default:
+                        // This should never happen
+                        await ProcessOperation(socialOperation);
+                        break;
+                }
+
+
+                // The agent can only use up to 20 MB
+                // Logging the memory usage information for debugging purposes
+                Logger.Log("Agent", string.Format("Completed operation {0}, memusage: {1}kb/{2}kb",
+                   socialOperation.ToString(),
+                   (int)((long)DeviceExtendedProperties.GetValue("ApplicationCurrentMemoryUsage")) / 1024,
+                   (int)((long)DeviceExtendedProperties.GetValue("ApplicationPeakMemoryUsage")) / 1024));
+
+
+                // This can block for up to 1 minute. Don't expect to run instantly every time.
+                socialOperation = await operationQueue.GetNextOperationAsync();
+            }
+            catch (Exception e)
+            {
+                //Helpers.HandleException(e);
+            }
+        }
+
+        // wait for all the operations to complete
+        if (inprogressOperations.Count &gt; 0)
+        {
+            await Task.WhenAll(inprogressOperations);
+            inprogressOperations.Clear();
+        }
+    }
+
+    NotifyComplete();
+}
+</code></pre>
+<p>Note that for the <a href="https://go.microsoft.com/fwlink/p/?linkid=394898" data-linktype="external">DownloadImageOperation</a> operation, up to four operations are processed at a time. This is a performance optimization that results in a more responsive user experience. Also, background agents have a memory cap they cannot exceed or they will be terminated. This example uses a helper class to log memory usage for debugging. When all operations are completed, your agent must let the system know that it is done working by calling the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.backgroundagent.notifycomplete(v=VS.105)" data-linktype="external">NotifyComplete()()()</a> method.</p>
+<h3 id="handling-the-downloadalbumitemsoperation">Handling the DownloadAlbumItemsOperation</h3>
+<p>Next, your agent should handle the <a href="https://go.microsoft.com/fwlink/p/?linkid=394905" data-linktype="external">DownloadAlbumItemsOperation</a>. This operation is invoked by the system so you can sync an album by retrieving metadata for its images from the server and save it to the system. If your albums are created with the <a href="https://go.microsoft.com/fwlink/p/?linkid=394920" data-linktype="external">RequiresAuthentication</a> property set to false, the system automatically retrieves your images from the URIs you supply when they are needed. If your albums are created with the <a href="https://go.microsoft.com/fwlink/p/?linkid=394920" data-linktype="external">RequiresAuthentication</a> property set to true, your app needs to download the binary image data and pass it to the system in a different operation described later in this topic. The basic premise of this operation is that the system passes you an album and you want to query your service and update the album by adding any new images and deleting any images that are no longer present on the server. This method contains a lot of code, but if you look at the individual tasks performed it’s easier to see what’s going on. This section walks you through the example method shown below.</p>
+<p>First the method checks to see if the album being requested by the system is the root album. You know it’s the root album when the <a href="https://go.microsoft.com/fwlink/p/?linkid=394869" data-linktype="external">ParentAlbumId</a> property of the operation is null. You get the ID of the root album by calling the <a href="https://go.microsoft.com/fwlink/p/?linkid=394907" data-linktype="external">GetRootPictureAlbumAsync</a> method. Because you are syncing the root album, you should retrieve all of the top-level albums from your service. For each album retrieved, you call the <a href="https://go.microsoft.com/fwlink/p/?linkid=394915" data-linktype="external">CreatePictureAlbum</a> method to create a new album, providing the new album ID and the ID of the parent album, which in this case is the root album.</p>
+<p>If the album being requested isn’t the root album, you want to retrieve the album to compare its contents to the server contents. You get the album by calling the <a href="https://go.microsoft.com/fwlink/p/?linkid=394890" data-linktype="external">GetPictureByRemoteIdAsync</a> method, passing in the ID supplied in the <a href="https://go.microsoft.com/fwlink/p/?linkid=394869" data-linktype="external">ParentAlbumId</a> property of the operation. After retrieving the album, you should check its <a href="https://go.microsoft.com/fwlink/p/?linkid=394876" data-linktype="external">VersionStamp</a> property. The format of the version stamp is determined by your app. It is not used by the system at all. You should compare the version stored locally with the version from the server and only perform a complete sync if the album is not up-to-date.</p>
+<p>When you have determined that the album needs to be synced, you should get all of the items in the album by calling the <a href="https://go.microsoft.com/fwlink/p/?linkid=394933" data-linktype="external">GetContentsQuery</a> method and <a href="https://go.microsoft.com/fwlink/p/?linkid=394871" data-linktype="external">GetItemsAsync</a> on the result. This method maintains a list of which items from the album will be deleted at the end of the method. Initially, add all of the images to the list. As the album is processed, images that are still valid are removed from it.</p>
+<p>Next, retrieve all of the photo data for the album from the server. As you loop through each picture from the server, check to see if it already exists locally by calling <a href="https://go.microsoft.com/fwlink/p/?linkid=394890" data-linktype="external">GetPictureByRemoteIdAsync</a>. If the result is null, you know it is a new picture and you should create a new <a href="https://go.microsoft.com/fwlink/p/?linkid=394906" data-linktype="external">OnlinePicture</a> object, passing in the image ID and the album ID, and populate it with the picture data. Note that the <a href="https://go.microsoft.com/fwlink/p/?linkid=394879" data-linktype="external">CreationTime</a> property for each image should be set to the date from the server. The system uses this data to sort images by date. As each image is created, save it to a list that will be saved all at once after the whole album has been processed. Also, if an image exists both locally and on the server, it’s removed from the list of pictures to be deleted.</p>
+<p>After processing the contents of the album, the <a href="https://go.microsoft.com/fwlink/p/?linkid=394896" data-linktype="external">CoverImageUrl</a> property is updated with a recent image, the version stamp is updated, and the changes are saved using the <a href="https://go.microsoft.com/fwlink/p/?linkid=394914" data-linktype="external">SavePictureAlbumAsync</a> method. <a href="https://go.microsoft.com/fwlink/p/?linkid=394914" data-linktype="external">SavePictureAlbumAsync</a> causes the entire picture album page to flicker, so for a good user experience you should only call the method when the album has actually been updated. Next, the newly created image list is saved with the <a href="https://go.microsoft.com/fwlink/p/?linkid=394939" data-linktype="external">SaveMediaItemsAsync</a> method and then each item in the deleted images list is deleted with the <a href="https://go.microsoft.com/fwlink/p/?linkid=394901" data-linktype="external">DeleteMediaItemAsync</a> method.</p>
+<p>At the end of the operation, <a href="https://go.microsoft.com/fwlink/p/?linkid=394930" data-linktype="external">NotifyCompletion</a> is called to let the system know that the operation is complete.</p>
+<pre><code class="lang-csharp">private async Task ProcessOperation(DownloadAlbumItemsOperation operation)
+{
+    try
+    {
+
+
+        if (string.IsNullOrEmpty(operation.ParentAlbumId))
+        {
+            // An empty ParentAlbumId means that we need to populate the root album
+            OnlinePictureAlbum rootAlbum = await manager.GetRootPictureAlbumAsync();
+
+            // Add the top level albums
+            List&lt;MyPhotoApi.Album&gt; topLevelAlbums = MyPhotoApi.GetAlbums();
+            foreach (MyPhotoApi.Album newAlbum in topLevelAlbums)
+            {
+                OnlinePictureAlbum album = await manager.GetPictureAlbumByRemoteIdAsync(newAlbum.id);
+                if (null == album)
+                {
+                    album = manager.CreatePictureAlbum(newAlbum.id, rootAlbum.Id);
+                    album.Title = newAlbum.title;
+
+                    // The albums that have the RequiresAuthentication flag set will 
+                    // trigger a DownloadImageOperation every time the Photos app needs
+                    // to display an image that hasn't already been downloaded.
+                    album.RequiresAuthentication = newAlbum.authRequired;
+
+                    await manager.SavePictureAlbumAsync(album);
+                }
+            }
+        }
+        else
+        {
+            // ParentAlbumId is the remote id of the album that we need to populate
+            OnlinePictureAlbum album = await manager.GetPictureAlbumByRemoteIdAsync(operation.ParentAlbumId);
+
+            // Make a network call to get the most recent VersionStamp
+            string newVersionStamp = await MyPhotoApi.GetVersionStampAsync(operation.ParentAlbumId);
+
+            // Is up to the app to use the VersionStamp on the album to best suit its needs.
+            // The OS does not use this value. The app can use it to determine if the album is
+            // up to date. Only trigger a full sync if the album is not up to date.
+            if (album.VersionStamp != newVersionStamp)
+            {
+                // Get all the pictures that are currently in the album
+                OnlineMediaItemQueryResult query = album.GetContentsQuery();
+                IList&lt;IOnlineMediaItem&gt; oldPictures = await query.GetItemsAsync();
+
+                // Mark all current pictures for deletion
+                Dictionary&lt;string, OnlinePicture&gt; photosToDelete = new Dictionary&lt;string, OnlinePicture&gt;();
+                foreach (IOnlineMediaItem item in oldPictures)
+                {
+                    OnlinePicture onlinePicture = item as OnlinePicture;
+                    if (null != onlinePicture)
+                    {
+                        photosToDelete.Add(onlinePicture.RemoteId, onlinePicture);
+                    }
+                }
+
+                // Contact server to download the metadata for all the items in the album
+                List&lt;MyPhotoApi.Photo&gt; newPhotos = await MyPhotoApi.GetAllPhotosMetadataAsync(operation.ParentAlbumId);
+
+                // Fill with new photos
+                List&lt;OnlinePicture&gt; photosToSave = new List&lt;OnlinePicture&gt;();
+                // Save a reference to the most recent photo among the new photos to use it as the cover for the album
+                OnlinePicture mostRecent = null;
+                foreach (MyPhotoApi.Photo newPhoto in newPhotos)
+                {
+                    OnlinePicture onlinePicture = await manager.GetPictureByRemoteIdAsync(newPhoto.id);
+                    if (null == onlinePicture)
+                    {
+                        OnlinePicture localPhoto = manager.CreatePicture(newPhoto.id, album.Id);
+                        localPhoto.Title = newPhoto.title;
+                        localPhoto.CreationTime = newPhoto.timestamp;
+                        localPhoto.ThumbnailSmallUrl = new Uri(newPhoto.smallThumbnailUrl); // required
+                        localPhoto.ThumbnailLargeUrl = new Uri(newPhoto.largeThumbnailUrl); // required
+                        //localPhoto.ContentUrl = new Uri(newPhoto.fullSizeUrl); // optional
+                        photosToSave.Add(localPhoto);
+
+                        // Check if the current photo is the most recent one
+                        if (null == mostRecent || (localPhoto.CreationTime &gt; mostRecent.CreationTime))
+                        {
+                            mostRecent = localPhoto;
+                        }
+
+                        if (photosToSave.Count &gt; 500)
+                        {
+                            // Save the photos in one bulk transaction, note the transaction can't be larger than 1000,
+                            // but we break it into 500 for good measure
+                            await manager.SaveMediaItemsAsync(photosToSave);
+
+                            photosToSave.Clear();
+                        }
+                    }
+                    else
+                    {
+                        // The photo is still on the server. Keep it.
+                        photosToDelete.Remove(newPhoto.id);
+                    }
+                }
+
+                // Most server APIs will provide a distinct cover image
+                // Here we use the most recent photo update the cover image
+                if (null != mostRecent &amp;&amp;
+                    album.CoverImageUrl != mostRecent.ThumbnailSmallUrl)
+                {
+                    await album.SetCoverImageAsync(null);
+                    album.CoverImageUrl = mostRecent.ThumbnailSmallUrl;
+                }
+
+                // Update last modified time
+                album.VersionStamp = newVersionStamp;
+
+                // Calling SavePictureAlbumAsync will flicker the entire album page.
+                // It can produce a poor user experience if called everytime 
+                // we receive a newDownloadAlbumItemsOperation.
+                // For that reason, we only call this when the album has been updated.
+                // So, we always check if the VersionStamp has been updated.
+                await manager.SavePictureAlbumAsync(album);
+
+                // Save all the photos in one bulk transaction:
+                if (photosToSave.Count &gt; 0)
+                {
+                    await manager.SaveMediaItemsAsync(photosToSave);
+                }
+
+                // Purge old photos
+                if (null != photosToDelete)
+                {
+                    foreach (OnlinePicture photo in photosToDelete.Values)
+                    {
+                        await manager.DeleteMediaItemAsync(photo);
+                    }
+                }
+
+            }
+        }
+
+    }
+    catch (Exception e)
+    {
+        // Handle exception
+    }
+    finally
+    {
+        try
+        {
+            operation.NotifyCompletion(true);
+        }
+        catch
+        {
+            // Failures here are not actionable
+        }
+    }
+}
+</code></pre>
+<h3 id="handling-the-downloadalbumcoveroperation">Handling the DownloadAlbumCoverOperation</h3>
+<p>The next operation your agent needs to handle is the <a href="https://go.microsoft.com/fwlink/p/?linkid=394949" data-linktype="external">DownloadAlbumCoverOperation</a>. Use this operation to download the binary image data for the album cover. This is invoked by the system when the user is browsing albums, the system does not have binary data for the album cover, and the album has the <a href="https://go.microsoft.com/fwlink/p/?linkid=394920" data-linktype="external">RequiresAuthentication</a> property set to true. If <a href="https://go.microsoft.com/fwlink/p/?linkid=394920" data-linktype="external">RequiresAuthentication</a> is set to false, the system automatically retrieves the image data using the address supplied in the <a href="https://go.microsoft.com/fwlink/p/?linkid=394896" data-linktype="external">CoverImageUrl</a> property.</p>
+<p>When this operation occurs, call <a href="https://go.microsoft.com/fwlink/p/?linkid=394918" data-linktype="external">GetPictureAlbumByRemoteIdAsync</a> to retrieve the album. Then get the image URL from the <a href="https://go.microsoft.com/fwlink/p/?linkid=394896" data-linktype="external">CoverImageUrl</a> property. Obtain a stream from the URL and call <a href="https://go.microsoft.com/fwlink/p/?linkid=394887" data-linktype="external">SetCoverImageAsync</a> with the stream. Finally, save the album with <a href="https://go.microsoft.com/fwlink/p/?linkid=394914" data-linktype="external">SavePictureAlbumAsync</a> and call <a href="https://go.microsoft.com/fwlink/p/?linkid=394916" data-linktype="external">NotifyCompletion</a> to let the system know you are done retrieving the image.</p>
+<pre><code class="lang-csharp">private async Task ProcessOperation(DownloadAlbumCoverOperation operation)
+{
+    try
+    {
+        OnlinePictureAlbum album = await manager.GetPictureAlbumByRemoteIdAsync(operation.AlbumId);
+        if ((null != album.CoverImageUrl) &amp;&amp;
+            (!string.IsNullOrEmpty(album.CoverImageUrl.AbsolutePath)))
+        {
+            await album.SetCoverImageAsync(await Helpers.MakeStreamFromUrl(album.CoverImageUrl));
+            await manager.SavePictureAlbumAsync(album);
+        }
+    }
+    catch (Exception e)
+    {
+        Helpers.HandleException(e);
+    }
+    finally
+    {
+        try
+        {
+            operation.NotifyCompletion(true);
+        }
+        catch
+        {
+            // Failures here are not actionable
+        }
+    }
+}
+</code></pre>
+<h3 id="handling-the-downloadimageoperation">Handling the DownloadImageOperation</h3>
+<p>The final operation you need to handle is the <a href="https://go.microsoft.com/fwlink/p/?linkid=394898" data-linktype="external">DownloadImageOperation</a>. This operation is invoked when the system doesn’t have binary data for an image, and the containing album has <a href="https://go.microsoft.com/fwlink/p/?linkid=394920" data-linktype="external">RequiresAuthentication</a> set to true, meaning that the URL provided by the app requires authentication, so the system can’t use it to download the image directly and the app must supply the binary image data instead.</p>
+<p>When this operation occurs, call <a href="https://go.microsoft.com/fwlink/p/?linkid=394918" data-linktype="external">GetPictureAlbumByRemoteIdAsync</a> to get the <a href="https://go.microsoft.com/fwlink/p/?linkid=394906" data-linktype="external">OnlinePicture</a> object that contains the data for the requested image. Check the <a href="https://go.microsoft.com/fwlink/p/?linkid=394909" data-linktype="external">DesiredImageType</a> property of the operation to determine whether the full-size image, the large image, or the small thumbnail is being requested. Get the URL for the image from the corresponding property (<a href="https://go.microsoft.com/fwlink/p/?linkid=394891" data-linktype="external">ThumbnailLargeUrl</a>, <a href="https://go.microsoft.com/fwlink/p/?linkid=394910" data-linktype="external">ThumbnailSmallUrl</a>, or <a href="https://go.microsoft.com/fwlink/p/?linkid=394908" data-linktype="external">ContentUrl</a>).&nbsp; Create a stream from the provided URL and bind the image data to the system by calling SetContentAsync. Call the <a href="https://go.microsoft.com/fwlink/p/?linkid=394939" data-linktype="external">SaveMediaItemAsync</a> method, passing in the image to save. Finally, call <a href="https://go.microsoft.com/fwlink/p/?linkid=394945" data-linktype="external">NotifyCompletion</a> to let the system know you are done retrieving the image.</p>
+<pre><code class="lang-csharp">private async Task ProcessOperation(DownloadImageOperation operation)
+{
+    Logger.Log("Agent", "DownloadImageOperation(" + operation.PhotoId + ", " + operation.DesiredImageType + ")");
+
+    try
+    {
+        OnlinePicture image = await manager.GetPictureByRemoteIdAsync(operation.PhotoId);
+
+        // Download according to the desired image type
+        if (operation.DesiredImageType == ImageType.SmallThumbnail)
+        {
+            await image.SetThumbnailSmallAsync(await Helpers.MakeStreamFromUrl(image.ThumbnailSmallUrl));
+        }
+        else if (operation.DesiredImageType == ImageType.LargeThumbnail)
+        {
+            await image.SetThumbnailLargeAsync(await Helpers.MakeStreamFromUrl(image.ThumbnailLargeUrl));
+        }
+        else if (operation.DesiredImageType == ImageType.FullSize)
+        {
+            await image.SetContentAsync(await Helpers.MakeStreamFromUrl(image.ContentUrl));
+        }
+
+        await manager.SaveMediaItemAsync(image);
+
+    }
+    catch (Exception e)
+    {
+        Helpers.HandleException(e);
+    }
+    finally
+    {
+        try
+        {
+            operation.NotifyCompletion(true);
+        }
+        catch
+        {
+            // Failures here are not actionable
+        }
+    }
+}
+</code></pre>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn642079(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn642079(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn642079(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

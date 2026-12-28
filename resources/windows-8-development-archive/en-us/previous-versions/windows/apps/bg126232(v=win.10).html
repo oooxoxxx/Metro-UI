@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing developer packages on Windows RT - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="bg161304(v=win.10).html">Debugging and testing apps</a><span class="oa-sep">&rsaquo;</span><span>Debugging DLL load failures with the Event Viewer</span><span class="oa-sep">&rsaquo;</span><a href="bg126235(v=win.10).html">Debugging and testing on Windows RT PCs</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a oa-ancestor" href="bg161304(v=win.10).html">Debugging and testing apps</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Debugging DLL load failures with the Event Viewer</span><ul class="oa-lvl"><li><a class="oa-a" href="dn363373(v=win.10).html">Debugging DLL load failures with the Event Viewer</a></li><li><a class="oa-a oa-ancestor" href="bg126235(v=win.10).html">Debugging and testing on Windows RT PCs</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="bg126232(v=win.10).html" aria-current="page">Installing developer packages on Windows RT</a></li><li><a class="oa-a" href="bg126233(v=win.10).html">Windows App Certification Kit for Windows RT</a></li></ul></li><li><a class="oa-a" href="dn275879(v=win.10).html">Windows Store app test cases</a></li><li><a class="oa-a" href="dn629256(v=win.10).html">Testing Windows Phone apps</a></li><li><a class="oa-a" href="dn832612(v=win.10).html">Beta test your app</a></li><li><a class="oa-a" href="hh694081(v=win.10).html">Using the Windows App Certification Kit</a></li></ul></li></ul></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Installing developer packages on Windows RT</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>You can install Windows Store apps on your Windows&nbsp;RT PC for testing without using the Windows Store, and without using Microsoft Visual Studio remote debugging tools.</p>
+<h2 id="understanding-app-package-installation-concepts-and-requirements">Understanding app package installation concepts and requirements</h2>
+<p>To install an app package on your Windows&nbsp;RT PC, the Windows&nbsp;RT PC must meet these requirements:</p>
+<ul>
+<li>Windows PowerShell installed. (It should already be installed.)</li>
+<li>A developer license installed. If you have followed the steps to enable remote debugging, you may already have a developer license installed. Otherwise, you can use a PowerShell cmdlet as described in the Obtaining or renewing your developer license process later in this document.</li>
+<li>For an app package that is not signed by Microsoft, you must also install the certificate that was created by the app-packaging process as a trusted root certificate.</li>
+</ul>
+<p>The remainder of this topic describes how to install the app as a series of steps. Because it's possible that you have already met some of the requirements or performed some of these steps before, there may be steps you can skip.</p>
+<h2 id="creating-the-app-package">Creating the app package</h2>
+<p>Although you may already have deployed an app as part of remote debugging on the Windows&nbsp;RT PC, this does not result in an app package that is suitable for installation using the steps described in this topic. To create this app package, you must use the <strong>Store</strong> menu in Visual Studio.</p>
+<ol>
+<li>On your development machine, open Visual Studio. Open the project for the app that you want to create the app package for.</li>
+<li>In <strong>Solution Explorer</strong>, right-click your <em>project</em>. Select <strong>Store</strong>, and then click <strong>Create App Package</strong>. This starts the Create App Package wizard.</li>
+<li>For <strong>Do you want to build a package to upload to the Windows Store?</strong>, choose <strong>No</strong>, and then click <strong>Next</strong>.</li>
+<li>The next page is titled <strong>Specify the package settings</strong>. You typically leave the default settings for Version:, but if your app has a particular versioning scheme, you can change this value. The more important information is in Build configurations to package. What you select here depends on which language you used to create your app.
+<ul>
+<li>For an app written in JavaScript, C# or Microsoft Visual Basic, you typically select <strong>Neutral</strong> in the <strong>Platform column</strong>, because the same package can be installed to any Windows&nbsp;8 or Windows&nbsp;RT PC. The exception to this is if your app depends on any native components.</li>
+<li>For an app written in C++, the package always contains native components, and you must select each of the platforms you are targeting in order to create separate native app packages. For purposes of installing an app package to Windows&nbsp;RT, as we are describing in this topic, select <strong>ARM</strong> in the <strong>Platform column</strong>. (You can also select the other platform items to create test packages for other platforms.)</li>
+<li>For an app that is written primarily in one language but that also has native components or dependencies, you may have to create separate packages so that the native components are properly identified.</li>
+<li>Regardless of platform, you can choose which solution configurations to build. Whether you choose <strong>Debug</strong> or <strong>Release</strong> configurations depends on where you are in the development cycle. If you choose <strong>Debug</strong>, be sure to also build symbols (Include public symbol files should be checked).</li>
+</ul>
+</li>
+<li>Click <strong>Create</strong>. This creates the package and displays a link that you can click to open the folder where the app packages were created.</li>
+</ol>
+<h2 id="providing-access-to-the-app-package">Providing access to the app package</h2>
+<p>The Windows&nbsp;RT PC can't be domain joined. This makes it necessary to plan ahead to provide access to the app package from the Windows&nbsp;RT PC on which you intend to install the app package:</p>
+<ul>
+<li>If you have your Windows&nbsp;RT PC connected to your network either through a wireless network or an Ethernet connection, you can probably access the development machine remotely as long as you provide your network credentials when you connect.</li>
+<li>If you don't have the Windows&nbsp;RT PC connected so that it can access network shares, put the app package on a USB drive. Make sure you copy the whole <em>AppPackages</em> folder, or at least the subfolder that includes "_ARM_" in the name, including the <em>.resources</em> subfolder and the certificate. You will need these components as part of the package installation process; it's not enough to just copy the .appx file itself. Then, connect the USB drive to the Windows&nbsp;RT PC</li>
+</ul>
+<h2 id="installing-the-app-package-using-the-visual-studio-generated-powershell-script">Installing the app package using the Visual Studio-generated PowerShell script</h2>
+<p>When a package is built using Visual Studio, the project’s <em>AppPackages</em> directory contains the necessary .appx and certificate files, and also an "Add-AppDevPackage.ps1" script to install the app package.</p>
+<ol>
+<li>Go to the <strong>Start</strong> screen for the Windows&nbsp;RT PC.</li>
+<li>Using Windows Explorer, open the <strong>AppPackages</strong> subfolder that contains the app package that you want to install.</li>
+<li>Place the pointer over the "Add-AppDevPackage.ps1" file, and press and hold. From the <strong>menu</strong>, choose <strong>Run with PowerShell</strong>.</li>
+</ol>
+<p>This script runs a series of PowerShell commands that acquire a developer license (if needed) and install both the app’s signing certificate and the app itself. Progress is shown in the PowerShell window. At certain points, such as when requesting the sign-in information for a Windows developer license, dialogs appear in which you must provide information before the script can continue.</p>
+<p>This procedure is the easiest way to install an app package that you have built yourself, and is also the best way to share an app package with partners. You just need to share your project's AppPackages output. However, you may also want to install app packages where the "Add-AppDevPackage.ps1" script isn't provided, or where policies prevent scripts from running. The remainder of this topic describes how to check the developer license, install the certificate, and install the app, all as discrete steps that you perform yourself instead of running a script that combines the actions.</p>
+<h2 id="installing-the-app-package-without-using-a-visual-studio-script">Installing the app package without using a Visual Studio script</h2>
+<p>You can omit the next procedure if you are sure that you already have a current developer license on the Windows&nbsp;RT PC.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Obtaining or renewing your developer license</strong></p>
+<ol>
+<li>Run PowerShell from the <strong>Start screen</strong>, as an administrator. To do this, swipe up over the <strong>PowerShell tile</strong> until the app bar appears, and tap <strong>Run as administrator</strong>. Tap <strong>OK</strong> to confirm the User Account Control (UAC) dialog.
+<ul>
+<li>If you don't see the <strong>PowerShell tile</strong>, swipe up from the bottom of the Start screen to display the <strong>app bar</strong> and tap <strong>All apps</strong>. Or search for "PowerShell".</li>
+<li>If you can't display the <strong>Run as Administrator</strong> option, enter the following in the non-elevated PowerShell window: "start-process powershell.exe -verb runas". This will start a new, elevated PowerShell process.</li>
+</ul>
+</li>
+<li>Display the <strong>On-Screen Keyboard</strong> so you can type at the PowerShell prompt. Type the following into the PowerShell window: "Show-WindowsDeveloperLicenseRegistration" and tap the <strong>Enter key</strong>.</li>
+<li>A developer license pop-up window appears. Tap <strong>I Agree</strong>.</li>
+<li>A <strong>Windows developer sign-in window</strong> appears. Sign in with your Windows developer account; enter your information and tap <strong>Sign In</strong>.</li>
+<li>Tap <strong>Close</strong>. The developer license is now valid for sign-in on the Windows&nbsp;RT PC.</li>
+<li>Leave the <strong>PowerShell window</strong> open; you will need it to install the app package.</li>
+</ol>
+<p>The app package folder contains a certificate (.cer file) that was used to sign the app package. Before you can install the app package, your Windows&nbsp;RT PC must have this particular certificate in its set of trusted root certificates.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;If you are installing an app that is signed by Microsoft, a Microsoft certificate already exists in the certificate store and you do not need to install a separate certificate.</p>
+<p>&nbsp;</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Installing the certificate</strong></p>
+<ol>
+<li>From the Windows&nbsp;RT PC, either map the network share or connect the USB drive where you can access the AppPackages folder that contains the app package to install. Use Windows Explorer to open that folder.</li>
+<li>Double-tap the <strong>certificate file</strong> in the folder and then tap <strong>Install Certificate</strong>. This displays the <strong>Certificate Import Wizard</strong>.</li>
+<li>In the <strong>Store Location</strong> group, tap the radio button to change the selected option to <strong>Local Machine</strong>.</li>
+<li>Click <strong>Next</strong>. Tap <strong>OK</strong> to confirm the UAC dialog.</li>
+<li>In the next screen of the <strong>Certificate Import Wizard</strong>, change the selected option to <strong>Place all certificates in the following store</strong>.</li>
+<li>Tap the <strong>Browse</strong> button. In the <strong>Select Certificate Store</strong> pop-up window, scroll down and select <strong>Trusted People</strong>, and then tap <strong>OK</strong>.</li>
+<li>Tap the <strong>Next</strong> button; a new screen appears. Tap the <strong>Finish</strong> button.</li>
+<li>A <strong>confirmation dialog</strong> should appear; if so, click <strong>OK</strong>. (If a different dialog indicates that there is some problem with the certificate, you may need to do some certificate troubleshooting. However, describing what to do in that case is beyond the scope of this topic.)</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Installing the app package</strong></p>
+<ol>
+<li>In the <strong>PowerShell window</strong>, change the current directory of the prompt so that it points to the location of the app package that you want to install.</li>
+<li>At the <strong>PowerShell prompt</strong>, type "Add-AppxPackage" and then the name of the file in this folder that has the file extension ".appx". Usually this file has version, platform, and build-configuration strings as part of its name. For example: "Add-AppxPackage MyTestApp_1.0.0-_AnyCPU_Debug.appx".</li>
+<li>If the app package installation is successful, no status message is displayed in the <strong>PowerShell window</strong>; you just get a new prompt. If there's a problem with the app-package installation, however, the <strong>PowerShell window</strong> displays a message in red. If this happens, you may be able to get more info about how to fix the problem in the <a href="https://go.microsoft.com/fwlink/p/?linkid=215769" data-linktype="external">Add-appxpackage documentation</a> on Microsoft TechNet.
+<ul>
+<li>This procedure installs only a single package, so if your app uses component libraries (for example, Windows Library for JavaScript), include them when you install your app. The correct set of dependencies is automatically included in the <em>Dependencies</em> folder created by Visual Studio as part of the project structure. Add the "-DependencyPath" argument after the .appx file name, and reference the path and name of the dependency package. For example: "Add-AppxPackage MyTestApp_1.0.0-_AnyCPU_Debug.appx –DependencyPath .\Dependencies\Microsoft.WinJS.1.0.RC.appx"</li>
+</ul>
+</li>
+<li>Go to the <strong>Start screen</strong>. You should now see a tile there for the installed app. Tap the <strong>app tile</strong> to start the app. If the app runs, you've successfully installed the app package to your Windows&nbsp;RT PC.</li>
+</ol>
+<h2 id="more-info-about-add-appxpackage-and-related-powershell-cmdlets">More info about Add-AppxPackage and related PowerShell cmdlets</h2>
+<p>The Add-AppxPackage cmdlet has more options that aren't documented here. For example, you can explicitly specify path or disable development mode. For more info, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=215769" data-linktype="external">Add-appxpackage documentation</a> on Microsoft TechNet.</p>
+<p>There are also additional PowerShell cmdlets in the same module that perform actions such as removing apps, reading installation logs, and getting info about app packages that have already been installed. For more info, see <a href="https://go.microsoft.com/fwlink/p/?linkid=243074" data-linktype="external">App Installation Cmdlets</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="dn832613(v=win.10).html" data-linktype="relative-path">Developer sideloading Windows Store apps</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/bg126232(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/bg126232(v=win.10)</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

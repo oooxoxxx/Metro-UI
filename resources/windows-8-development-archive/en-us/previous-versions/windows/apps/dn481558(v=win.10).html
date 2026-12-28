@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using content ratings - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Content-restriction ratings</span><span class="oa-sep">&rsaquo;</span><a href="dn481554(v=win.10).html">Content-restriction ratings</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Tiles, badges, and notifications</span></li><li><span class="oa-a oa-nolink">Testing your app for accessibility (Windows Phone)</span></li><li><span class="oa-a oa-ancestor oa-nolink">Content-restriction ratings</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn481554(v=win.10).html">Content-restriction ratings</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn481558(v=win.10).html" aria-current="page">Using content ratings</a></li><li><a class="oa-a" href="dn481556(v=win.10).html">Store age ratings</a></li><li><a class="oa-a" href="dn481557(v=win.10).html">Supported content-rating boards</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Using content ratings</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>For every piece of content to be used by an app in <a href="https://msdn.microsoft.com/en-us/library/Dn265010" data-linktype="external"><strong>GetRestrictionLevelAsync</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Dn265011" data-linktype="external"><strong>RequestContentAccessAsync</strong></a> methods, the app must provide a <a href="https://msdn.microsoft.com/en-us/library/Dn363385" data-linktype="external"><strong>RatedContentDescription.Ratings</strong></a> value that reflects the age for which that content is appropriate.</p>
+<p><strong>Important</strong>&nbsp;&nbsp;This topic refers specifically to the <a href="https://msdn.microsoft.com/en-us/library/Dn265013" data-linktype="external"><strong>ContentRestrictions</strong></a> API. For info about the age rating process used when submitting apps to the Windows Store, see <a href="https://msdn.microsoft.com/en-us/library/Mt148562" data-linktype="external">Age ratings</a>.</p>
+<p>&nbsp;</p>
+<p>When determining the <a href="https://msdn.microsoft.com/en-us/library/Dn363385" data-linktype="external"><strong>Ratings</strong></a> for a your content, apply these guidelines:</p>
+<ul>
+<li><p>If the content has any existing third-party board ratings, provide those ratings in the <strong>Ratings</strong> property. <a href="https://msdn.microsoft.com/en-us/library/ms711750" data-linktype="external">Family Safety</a> uses the <a href="https://msdn.microsoft.com/en-us/library/Dn363377" data-linktype="external"><strong>ContentRestrictionBrowsePolicy.GeographicRegion</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Dn363381" data-linktype="external"><strong>RatedContentDescription.Category</strong></a> properties to determine the appropriate rating board, by region and by content category. If <strong>RatedContentDescription.Ratings</strong> contains the board's rating, that rating is used by the API as the rating for the content, to determine whether the user can use it.</p>
+</li>
+<li><p>If the content doesn’t have an existing third-party rating for its content category in the Family Safety settings region, and if the content’s age suitability is known, you can provide a Store age. The rating must most accurately reflect age appropriateness of the content.</p>
+</li>
+<li><p>If the content doesn’t have an existing third-party rating for its content category, and if the content’s age suitability isn't known, ensure that <strong>RatedContentDescription.Ratings</strong> does not contain any rating values.</p>
+</li>
+<li><p>If no third-party rating board is defined for the <a href="https://msdn.microsoft.com/en-us/library/Dn363377" data-linktype="external"><strong>ContentRestrictionBrowsePolicy.GeographicRegion</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Dn363381" data-linktype="external"><strong>RatedContentDescription.Category</strong></a> properties, you can provide the following ratings for your app's content:</p>
+<ul>
+<li><p>Game and app content categories: PEGI rating. (For more info, see <a href="dn481557(v=win.10).html" data-linktype="relative-path">Supported content-rating boards</a>.)</p>
+</li>
+<li><p>All content categories: Store age rating. See <a href="dn481556(v=win.10).html" data-linktype="relative-path">Store age ratings</a></p>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="content-ratings-json-file">Content ratings JSON file</h2>
+<p>The monikers for the ratings used in the <strong>RatedContentDescription.Ratings</strong> property are defined by the <a href="https://go.microsoft.com/fwlink/p/?linkid=325292" data-linktype="external">content ratings</a> JavaScript Object Notation (JSON) file. The file has this structure.</p>
+<h3 id="version-value">version value</h3>
+<p>Provides the <em>YYYY.MM</em> date stamp that indicates when the JavaScript Object Notation (JSON) file was created. The JSON file is updated when the ratings data is changed.</p>
+<h3 id="regions-object">regions object</h3>
+<p>Lists details about the rating boards by region. This object represents info provided by <a href="dn481557(v=win.10).html" data-linktype="relative-path">Supported content-rating boards</a>.</p>
+<pre><code>"regions": {
+…
+"AR": {
+    "tv": ["INCAA"],
+    "movie": ["INCAA"]
+    },
+…
+"US": {
+    "movie": ["MPAA"],
+    "tv": ["TVPG"],
+    "game": ["ESRB"],
+    "music": ["RIAA"],
+    "application": ["Microsoft", "ESRB"]
+    },
+...
+}
+</code></pre>
+<p>Every region that has one or more third-party rating boards for content categories supported by the <a href="https://msdn.microsoft.com/en-us/library/Dn265013" data-linktype="external"><strong>ContentRestrictions</strong></a> API is represented by an object. This object lists content categories and corresponding rating boards to be used for the regions. Argentina (AR) lists rating boards for <strong>tv</strong> and <strong>movie</strong> content categories; the United States (US) has rating boards defined for more content types, such as <strong>movie</strong>, <strong>tv</strong>, <strong>game</strong>, <strong>application</strong>, and <strong>music</strong>. It’s possible for a content category to have more than one rating board. The rating of any listed board can be used to indicate that content of the listed content type is age appropriate in the region.</p>
+<h3 id="unlisted-object">unlisted object</h3>
+<p>The <strong>unlisted</strong> object represents rating boards, by content category, to be used for any region that is not represented by an object in "regions". For example, Zimbabwe is not listed as a region, so its game and app rating boards are defined by this object.</p>
+<p>If a region is represented by an object in "regions", but doesn’t explicitly list a particular content category, use the rating board or boards listed in the <strong>unlisted</strong> object for that content category. For example, Argentina (AR) doesn’t list the <strong>game</strong> content category, so PEGI ratings are to be used for Argentina.</p>
+<pre><code>"unlisted": {
+    "game": ["PEGI"],
+    "application": ["Microsoft", "PEGI"]
+},
+</code></pre>
+<h3 id="defaults-object">defaults object</h3>
+<p>The <strong>defaults</strong> object lists rating boards, by content category, that are to be used if:</p>
+<ul>
+<li>The content doesn’t have a rating in the region’s rating board for the content category. For example, if a game in the US doesn’t have an ESRB rating, use the Store age rating (“Microsoft”).</li>
+<li>The region doesn’t have a rating board for the content category, even after the <strong>unlisted</strong> object values are taken into account. For example, there is no rating system for the <strong>music</strong> content category in Argentina, so you use the Store age ratings (“Microsoft”).</li>
+</ul>
+<!-- end list -->
+<pre><code>"defaults": {
+    "game": "Microsoft",
+    "tv": "Microsoft",
+    "movie": "Microsoft",
+    "music": "Microsoft",
+    "general": "Microsoft"
+},
+</code></pre>
+<h3 id="systems-object">systems object</h3>
+<p>The <strong>systems</strong> object lists supported rating boards. For each rating board, an array of supported rating monikers is provided.</p>
+<pre><code>"systems": {
+…
+"OFLC-NZ": [
+    "OFLC-NZ:G",
+    "OFLC-NZ:PG",
+    "OFLC-NZ:R13",
+    "OFLC-NZ:R15",
+    "OFLC-NZ:R16",
+    "OFLC-NZ:M",
+    "OFLC-NZ:R18",
+    "OFLC-NZ:R"
+],…..
+</code></pre>
+<p>The Store age ratings are represented by these values.</p>
+<pre><code>"Microsoft": [
+    "Microsoft:3",
+    "Microsoft:7",
+    "Microsoft:12",
+    "Microsoft:16",
+    "Microsoft:18"
+  ],
+</code></pre>
+<h3 id="ageratings-object">ageRatings object</h3>
+<p>The <strong>ageRatings</strong> object lists both ratings for all supported rating boards and the age suitability for each rating. Each rating property has this format.</p>
+<p>&lt;<em>rating moniker</em>&gt;:&lt;<em>age suitability of content with that rating</em>&gt;</p>
+<p>In this representation, <em>&lt;rating moniker&gt;</em> is <em>&lt;rating board&gt;:&lt;rating&gt;</em>. Here are examples of age rating info in that format.</p>
+<pre><code>"ageRatings": {
+…..
+"OFLC-NZ:G": 1,
+"OFLC-NZ:PG": 8,
+"OFLC-NZ:R13": 13,
+"OFLC-NZ:R15": 15,
+"OFLC-NZ:R16": 16,
+"OFLC-NZ:M": 16,
+"OFLC-NZ:R18": 18,
+"OFLC-NZ:R": 18,
+…
+"Microsoft:3": 0,
+"Microsoft:7": 7,
+"Microsoft:12": 12,
+"Microsoft:16": 16,
+"Microsoft:18": 18,
+….
+},
+</code></pre>
+<p>For example, an OFLC-NZ:G rating is suitable for users aged 1 and older. G stands for “General – Unrestricted”. A Microsoft:7 rating is suitable for users 7 and older, and represents Store age rating “7+”.</p>
+<h3 id="excludedratings-object">excludedRatings object</h3>
+<p>The <strong>excludedRatings</strong> object lists ratings that are not applicable to the one or more content categories. This info is in the following format.</p>
+<p><em>&lt;rating moniker&gt; : &lt;array of content categories for which this rating is not applicable&gt;</em></p>
+<p>In this representation, an empty array indicates that the rating is not applicable to any categories.</p>
+<p>You use a rating exclusion in these circumstances:</p>
+<ul>
+<li>Some rating boards are covering several content categories with different ratings per content category. The ability to exclude a rating from a content category allows us to accomplish this. For example, New Zealand (NZ) Office of Film and Literature Classification board defines rating that cover <strong>game</strong>, <strong>movie</strong>, and <strong>tv</strong> content categories. R13-Restricted and R15-Restricted ratings are applicable to <strong>game</strong> and <strong>movie</strong> content, but not <strong>tv</strong> content.</li>
+<li>A rating gets deprecated. For example, the Spain (ES) movie-rating system (ICAA) ratings no longer contain rating “15”. This movie rating for ES is supported by the <a href="https://msdn.microsoft.com/en-us/library/Dn265013" data-linktype="external"><strong>ContentRestrictions</strong></a> API, but rgw "15" rating no longer appears in the content settings UI as a supported rating.</li>
+</ul>
+<!-- end list -->
+<pre><code>"excludedRatings": {
+….
+    "OFLC-NZ:R13": ["tv"],
+    "OFLC-NZ:R15": ["tv”],
+       "ICAA:15": [],
+….
+},
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="dn481557(v=win.10).html" data-linktype="relative-path">Supported content-rating boards</a></p>
+<p><a href="dn481556(v=win.10).html" data-linktype="relative-path">Store age ratings</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn265013" data-linktype="external"><strong>ContentRestrictions</strong></a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn481558(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn481558(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn481558(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

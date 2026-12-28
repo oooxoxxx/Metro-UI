@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understand the Reversi app structure - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="hh452744(v=win.10).html">Develop games</a><span class="oa-sep">&rsaquo;</span><span>Prepare your Windows Store DirectX game programming environment</span><span class="oa-sep">&rsaquo;</span><a href="jj712230(v=win.10).html">Reversi, a Windows Store game in XAML, C#, and C++</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a oa-ancestor" href="hh452744(v=win.10).html">Develop games</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Prepare your Windows Store DirectX game programming environment</span><ul class="oa-lvl"><li><a class="oa-a" href="dn166876(v=win.10).html">Prepare your Windows Store DirectX game programming environment</a></li><li><a class="oa-a" href="dn166862(v=win.10).html">Add Windows Store features for DirectX 11 games</a></li><li><a class="oa-a" href="hh452788(v=win.10).html">Prepare your Windows game for publishing</a></li><li><a class="oa-a" href="dn166872(v=win.10).html">Port from DirectX 9 to Windows Store</a></li><li><a class="oa-a" href="dn166874(v=win.10).html">Port from OpenGL ES 2.0 to Direct3D 11.1</a></li><li><a class="oa-a" href="hh465149(v=win.10).html">DirectX game development and sample walkthroughs</a></li><li><a class="oa-a" href="hh465158(v=win.10).html">JavaScript support for Windows Store games</a></li><li><a class="oa-a oa-ancestor" href="jj712230(v=win.10).html">Reversi, a Windows Store game in XAML, C#, and C++</a><ul class="oa-lvl"><li><a class="oa-a" href="jj883732(v=win.10).html">Use the Model-View-ViewModel (MVVM) pattern</a></li><li><a class="oa-a" href="jj712233(v=win.10).html">Learn how the Reversi sample uses Windows Store app features</a></li><li><a class="oa-a oa-current" href="jj712232(v=win.10).html" aria-current="page">Understand the Reversi app structure</a></li><li><a class="oa-a" href="dn342942(v=win.10).html">Learn about the Reversi C++ game engine</a></li></ul></li><li><a class="oa-a" href="dn194515(v=win.10).html">Additional game programming resources</a></li><li><a class="oa-a" href="dn344644(v=win.10).html">Windows 8.1 x86 and x64 graphics driver availability status</a></li></ul></li></ul></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Understand the Reversi app structure</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>The Reversi sample uses a layered structure known as the <em>Model-View-ViewModel (MVVM) pattern</em>. This structure separates UI from non-UI code, which can simplify debugging, testing, and future development. This topic describes each layer in the sample, the parts in each layer, and how all the parts work together.</p>
+<p>The Reversi sample differs from simpler XAML samples that put most of their non-XAML code in code-behind files. Reversi adds code to code-behind files in a few cases, but moves most of its non-XAML code to other layers and uses data binding to connect those layers to the UI.</p>
+<p>The Reversi sample also differs from more complex XAML samples that use more advanced techniques, including separate MVVM frameworks. Such frameworks are useful for increasingly complex apps, but the Reversi sample shows that there are benefits to even a simple layered structure built using standard XAML.</p>
+<p>For a short intro to MVVM, see <a href="jj883732(v=win.10).html" data-linktype="relative-path">Use the Model-View-ViewModel (MVVM) pattern</a>.</p>
+<p>This topic assumes that you already know XAML and C#. If you are not familiar with these technologies, see <a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Store app using C# or Visual Basic</a>. If you understand C++, you can also benefit from the C++ version of the Reversi game engine, although this is not required to understand the rest of the sample.</p>
+<p>For a general introduction to the sample, see <a href="jj712230(v=win.10).html" data-linktype="relative-path">Reversi, a Windows Store game in XAML, C#, and C++</a>. To see how specific features are used in the sample, see <a href="jj712233(v=win.10).html" data-linktype="relative-path">Learn how the Reversi sample uses Windows Store app features</a>. To learn how the original C# game engine was ported to C++, see <a href="dn342942(v=win.10).html" data-linktype="relative-path">Learn about the Reversi C++ game engine</a>.</p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=264997" data-linktype="external">Download the Reversi sample app</a> or <a href="https://go.microsoft.com/fwlink/p/?linkid=267546" data-linktype="external">browse the source code</a>.</p>
+<h2 id="app-layers">App layers</h2>
+<p>The Reversi app is divided into the following layers:</p>
+<ul>
+<li>The <strong>model</strong> layer includes the core game code that represents the game rules, game state, and artificial intelligence (AI), and is completely independent of the UI. The majority of the model code is in the <code>ReversiGameComponentCS</code> project for the C# version and the <code>ReversiGameComponentCPP</code> project for the C++ version of the game engine.</li>
+<li>The <strong>view</strong> layer is implemented by the Views folder in the <code>Reversi</code> project. This code provides the game UI, which is defined in XAML with extensive use of data binding.</li>
+<li>The <strong>view model</strong> layer is implemented by the ViewModels folder in the <code>Reversi</code> project. This code provides UI binding targets and handles all user interactions, but is otherwise completely independent of the UI.</li>
+</ul>
+<h2 id="the-model-layer">The model layer</h2>
+<p>The Reversi sample includes two different implementations of the model layer:</p>
+<ul>
+<li>The original C# version is in the <code>ReversiGameComponentCS</code> project.</li>
+<li>The performance-enhanced C++ version is in the <code>ReversiGameComponentCPP</code> project.</li>
+</ul>
+<p>There is also a <code>ReversiGameModel</code> project that contains interfaces and support classes used to decouple the app and unit tests from the game component implementation. The <code>Reversi</code> and unit test projects have dependencies only on these interfaces and support classes, and do not have any direct dependencies on the game component implementations.</p>
+<p>The <code>ReversiGameComponentCS</code> project implements the game model interface directly. The <code>ReversiGameComponentCPP</code> project, however, cannot implement .NET interfaces. Therefore, the <code>Reversi</code> project includes a <code>CLRSerializableCPPGame</code> class in the Models folder. This class implements the game interface and provides a .NET wrapper around the C++ component. In this way, the unit tests and the main app can consume either the C# or the C++ component, including serializing the game objects to disk when the app is suspended.</p>
+<p>Of course, the app is not designed to use both game engine implementations at the same time. Instead, it always creates game instances using the <code>GameFactory</code> class in the Models folder. This class creates and returns either a C# or C++ component instance depending on whether the CSHARP compiler constant is defined.</p>
+<p>Both versions of the model layer are implemented as Windows Runtime Component projects. Each version of the component includes the core game logic: everything needed to represent the game rules, the changing state of an actual game in progress, and the game AI.</p>
+<p>Putting the core game logic in a separate Windows Runtime Component project is useful for several reasons besides enabling the creation of a separate version written in C++. For example, you can build a game component project and then reference it as a library assembly in a new app solution. That way, you can replace the UI (perhaps as a learning exercise) without changing anything else. You can even use the component in a JavaScript-based app.</p>
+<p>Another benefit of using a separate layer is to keep the core game code as simple as possible. Creating a complete board-game app is much harder than just writing the minimum amount of code possible for the rules of a board game. However, the code for even simple game rules can still be quite complex, so keeping the UI out of this code makes it much easier to write and test than if it were not kept separate.</p>
+<p>For more info, see <a href="jj712233(v=win.10).html" data-linktype="relative-path">Using a Windows Runtime Component</a> in <a href="jj712233(v=win.10).html" data-linktype="relative-path">Reversi feature scenarios</a>.</p>
+<h2 id="the-view-layer">The view layer</h2>
+<p>The view layer is in the <code>Reversi</code> project's Views folder and includes the code for the major visual parts of the app, including each page, the settings flyouts, and the game controls.</p>
+<p>Most of these parts have both XAML and code-behind files, but in some cases, the code-behind is just the boilerplate code generated by the Microsoft Visual Studio app template. Most of the code that would normally be in the code-behind files is in the model and view-model layers instead.</p>
+<p>The XAML files contain most of the view code. These files include major use of the XAML <a href="hh758283(v=win.10).html" data-linktype="relative-path">Binding markup extension</a> to define data bindings between the XAML and the view models.</p>
+<p>Some views also use code-behind to perform tasks that are more difficult to implement in XAML and are unsuited to the view model and model layers. These include:</p>
+<ul>
+<li>Special setup for the data context or data bindings of views.</li>
+<li>Calling UI methods in the XAML API, such as navigation and animation methods.</li>
+<li>Handling UI events to call view-model methods when there is no convenient XAML alternative.</li>
+</ul>
+<p>As your app becomes more complex, you may find it useful to refactor these tasks into more components or layers, or to use one of the many MVVM frameworks that provide related services.</p>
+<p>For more info about how views are connected to view models, see <a href="jj712233(v=win.10).html" data-linktype="relative-path">Data binding</a> in <a href="jj712233(v=win.10).html" data-linktype="relative-path">Reversi feature scenarios</a>.</p>
+<h3 id="pages">Pages</h3>
+<p>Reversi includes three pages:</p>
+<ul>
+<li><strong>StartPage</strong> displays the game and help options shown when you first start the app.</li>
+<li><strong>GamePage</strong> displays a <code>PlayerStatus</code> control and a <code>Board</code> control full of <code>BoardSpace</code> controls.</li>
+<li><strong>HelpPage</strong> displays the game instructions, which include a <code>PlayerStatus</code> and <code>Board</code> for demonstration and illustration purposes.</li>
+</ul>
+<p><img src="images/jj712232.reversipages(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>These pages were created using the <strong>Basic Page</strong> template in the <strong>Project -&gt; Add New Item</strong> dialog box of Visual Studio.</p>
+<h3 id="user-controls-and-custom-controls">User controls and custom controls</h3>
+<p>The main complexity in the UI is in the controls that represent the game board, scoreboard, and clock. These include both user controls and custom controls. The UI for these controls, including some animated state transitions, is defined in XAML. The controls manage the transitions by using custom dependency properties that are data-bound to view-model properties. For more info, see <a href="jj712233(v=win.10).html" data-linktype="relative-path">Data binding</a> and <a href="jj712233(v=win.10).html" data-linktype="relative-path">Custom dependency properties</a> in <a href="jj712233(v=win.10).html" data-linktype="relative-path">Reversi feature scenarios</a>.</p>
+<ul>
+<li><code>Board</code> represents the game board. This is a subclass of <a href="https://msdn.microsoft.com/en-us/library/BR227647" data-linktype="external"><strong>UserControl</strong></a>, and displays a <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a> panel containing <code>BoardSpace</code> controls and the various game messages (paused game, pass move, and game over). <code>Board</code> is a user control because user controls make it easy to define a simple UI part and its functionality in a XAML and code-behind pair. At some point in future development, it might be useful to refactor this into a custom control for greater reusability.</li>
+<li><code>BoardSpace</code> represents each space on the game board. This is a custom control that derives from the <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a> class, taking advantage of the <a href="https://msdn.microsoft.com/en-us/library/BR227740" data-linktype="external"><strong>Command</strong></a> property, but replacing the default UI. For simpler UI replacements, you can use a <strong>Button</strong> and just set the <a href="https://msdn.microsoft.com/en-us/library/BR208743" data-linktype="external"><strong>Style</strong></a> property, as demonstrated by the text buttons on the start page. <code>BoardSpace</code> is a custom control because it uses a custom dependency property to drive its animated UI transitions. Because it is a custom control, it is defined in the BoardSpace.cs file and the Reversi/Themes/Generic.xaml file.</li>
+<li><code>PlayerStatus</code> represents the scoreboard and clock. This is a custom control that derives from the <a href="https://msdn.microsoft.com/en-us/library/BR209390" data-linktype="external"><strong>Control</strong></a> class and is defined in PlayerStatus.cs and the Generic.xaml file. This is a custom control because it incorporates <code>BoardSpace</code> controls, and requires greater control over the visual state initialization than a <a href="https://msdn.microsoft.com/en-us/library/BR227647" data-linktype="external"><strong>UserControl</strong></a> can provide. Specifically, it uses an <a href="https://msdn.microsoft.com/en-us/library/BR208737" data-linktype="external"><strong>OnApplyTemplate</strong></a> method override to initialize the <code>BoardSpace</code> to one of two states before the animated transitions are automatically triggered by the data-binding initialization. This method is not available on the <strong>UserControl</strong> class, where the earliest chance to modify the control after data binding is in a <a href="https://msdn.microsoft.com/en-us/library/BR208723" data-linktype="external"><strong>Loaded</strong></a> event handler—too late to prevent the default animated transitions.</li>
+</ul>
+<p>At run time, the Reversi controls look like this.</p>
+<p><img src="images/jj712232.reversigamepage(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h3 id="settings-flyouts">Settings flyouts</h3>
+<p>Reversi includes two <a href="https://msdn.microsoft.com/en-us/library/Dn252814" data-linktype="external"><strong>SettingsFlyout</strong></a> controls, which are in the View/Settings folder:</p>
+<ul>
+<li><code>DisplaySettings</code> includes options to show or hide the clock and the indicators that show the valid moves and the effects of the last move.</li>
+<li><code>NewGameSettings</code> includes options to change the board size, switch between human and computer players, and change the AI search depth.</li>
+</ul>
+<p><img src="images/jj712233.reversisettings(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>For more info, see <a href="jj712233(v=win.10).html" data-linktype="relative-path">Settings flyouts</a> in <a href="jj712233(v=win.10).html" data-linktype="relative-path">Reversi feature scenarios</a>.</p>
+<h3 id="designer-data">Designer data</h3>
+<p>The Views/SampleData folder includes XAML definitions of <code>GameViewModel</code> and <code>SettingsViewModel</code> instances. This data is referenced by various XAML UI files in the Views folder in order to display a meaningful view in the designer. It is not used at run time.</p>
+<p>The <code>SettingsViewModel</code> designer data also makes use of the <code>GameDesignerStub</code> class in the Models folder. The designer cannot easily use the <code>GameFactory</code> class to create an instance of the C# or C++ game component, so the <code>GameDesignerStub</code> class provides a stripped-down <code>IGame</code> implementation that the designer can instantiate from the XAML data.</p>
+<h2 id="the-view-model-layer">The view-model layer</h2>
+<p>The view-model layer is in the <code>Reversi</code> project's ViewModels folder and includes the non-visual UI code and code that interacts with the model layer.</p>
+<p>As mentioned earlier, the views use the XAML <a href="hh758283(v=win.10).html" data-linktype="relative-path">Binding markup extension</a> to bind to view-model properties. The view models, however, have no direct references to the views. Instead, they provide properties and commands for the view to bind to.</p>
+<p>View-model properties can provide:</p>
+<ul>
+<li>Direct exposure of model properties.</li>
+<li>Reformatted or type-converted model properties.</li>
+<li>Values calculated from multiple model properties or method-call return values.</li>
+<li>Commands that convert user input into model method calls.</li>
+<li>Values that represent UI or app states that aren't relevant to the model.</li>
+</ul>
+<p>For example, the Reversi UI needs to render the state of each space on the board, which is stored in the <code>Game</code> model object. However, the UI also needs to display indicators about which moves are legal and which spaces were affected by the most recent move. The <code>Game</code> class includes this info in the form of move-validation methods and the return values of the move methods. However, the view model is necessary to bring this information together into a single property (the <strong>this</strong> string indexer property of the <code>GameViewModel</code> class) that the view can bind to.</p>
+<p>Reversi includes 3 view models:</p>
+<ul>
+<li><code>GameViewModel</code> contains all interactions with the <code>Game</code> model class and includes a reference to a <code>ClockViewModel</code>.</li>
+<li><code>SettingsViewModel</code> contains properties that store the current app settings and includes a reference to the <code>GameViewModel</code> that represents the current game.</li>
+<li><code>ClockViewModel</code> contains all clock functionality, including display formatting and commands for pausing and starting the clock.</li>
+</ul>
+<p>The ViewModels folder also includes:</p>
+<ul>
+<li><code>ISettingsViewModel</code>, <code>IGameViewModel</code>, and <code>IClockViewModel</code> interface definitions, which decouple the view model unit tests from the view model implementations. For more info, see the Unit tests section.</li>
+<li><code>Player</code> and <code>BoardSpaceState</code> enumerations, which provide values for some view-model properties.</li>
+</ul>
+<p>For more info, see <a href="jj712233(v=win.10).html" data-linktype="relative-path">data binding</a> and <a href="jj712233(v=win.10).html" data-linktype="relative-path">content sharing</a> in <a href="jj712233(v=win.10).html" data-linktype="relative-path">Reversi feature scenarios</a>.</p>
+<h2 id="infrastructure-and-common-code">Infrastructure and common code</h2>
+<p>The <code>Reversi</code> project also includes some infrastructure code to make everything work together, and some reusable code that supplements the platform libraries.</p>
+<p>The main infrastructure files are the App.xaml file and its code-behind, and the Package.appxmanifest file. For more info about these files, see <a href="hh768232(v=win.10).html" data-linktype="relative-path">C#, VB, and C++ project templates for Windows Store apps</a> and <a href="https://msdn.microsoft.com/en-us/library/BR230259" data-linktype="external">Using the Manifest Designer</a>.</p>
+<p>The Common folder contains files that are suitable for reuse in other projects. Most of these files are generated by the app and item templates in Visual Studio. However, Reversi adds a few files and makes a few small changes to the template-generated files.</p>
+<p>These files support common <a href="jj712233(v=win.10).html" data-linktype="relative-path">data binding</a> scenarios:</p>
+<ul>
+<li><strong>BindableBase</strong> provides the base class for each view model. This class provides reusable change-notification infrastructure code that works with the data-binding system. For more info, see <a href="jj712233(v=win.10).html" data-linktype="relative-path">Data binding</a> in <a href="jj712233(v=win.10).html" data-linktype="relative-path">Reversi feature scenarios</a>.</li>
+<li><strong>DelegateCommand and DelegateCommandBase</strong> provide <strong>ICommand</strong> implementations that lets you define command functionality inline in a bindable property implementation. This implementation is copied from <a href="xx130655(v=win.10).html" data-linktype="relative-path">Prism for the Windows Runtime</a>, and is needed because the template-generated <code>RelayCommand</code> class does not support async command methods.</li>
+<li><strong>NullStateToVisibilityConverter</strong> provides a standard way for bindings to translate non-<strong>null</strong> values to <strong>Visible</strong> values and <strong>null</strong> values to <strong>Collapsed</strong> values. You can use this converter instead of having to create special view-model properties to perform this translation.</li>
+<li><strong>BooleanToVisibilityConverter</strong> performs a similar translation between Boolean and <strong>Visibility</strong> values. This converter is generated by Visual Studio templates, but Reversi uses a modified version of it to accept a <strong>ConverterParameter</strong> value that reverses the translation.</li>
+<li><strong>ObservableDictionary</strong> provides a default view model class for template-generated pages.</li>
+</ul>
+<p>These files support page layout and navigation, including suspend and resume:</p>
+<ul>
+<li><strong>RichTextColumns</strong> provides a panel that renders rich text content in one or more columns as needed by the current screen size, resolution, and view state. Reversi uses this class in the <code>HelpPage</code>.</li>
+<li><strong>SuspensionManager</strong> is a template-generated class for saving and restoring temporary app state when your app is suspended or terminated. Reversi uses a modified version of this class to enable it to serialize the interconnected view models.</li>
+<li><strong>NavigationHelper</strong> is used by template-generated for performing common tasks such as navigating backward and forward and loading or saving page data.</li>
+<li><strong>RelayCommand</strong> provides a simple <strong>ICommand</strong> implementation used by <code>NavigationHelper</code> and the back buttons of template-generated pages. This class is similar to <code>DelegateCommand</code>, but does not support async command methods.</li>
+</ul>
+<p>Additionally, the <strong>Toast</strong> class provides a simple toast notification service.</p>
+<h2 id="unit-tests">Unit tests</h2>
+<p>The Tests folder includes two projects:</p>
+<ul>
+<li>The <code>ReversiGameComponentTests</code> project includes unit tests for the Reversi game component projects. These tests work with both the C# and C++ versions of the game component, and will test whichever version is configured for use in the Models\GameFactory.cs file in the <code>Reversi</code> project.</li>
+<li>The <code>ReversiViewModelTests</code> project includes unit tests for the <code>Reversi</code> project's view-model classes.</li>
+</ul>
+<p>The tests in the <code>ReversiGameComponentTests</code> project were created during the development of the core game logic to check various design assumptions as the code grew in complexity. The complexity made the code somewhat error prone, and these unit tests helped to identify and diagnose bugs and to gradually improve the code design.</p>
+<p>The tests are split into 4 classes:</p>
+<ul>
+<li><strong>BasicFunctionalityTests</strong> includes tests for the <code>Board</code>, <code>Moves</code>, and <code>Move</code> APIs of the <code>Game</code> class and features such as undo and redo.</li>
+<li><strong>ValidationTests</strong> includes tests for the code that checks whether a particular move is legal.</li>
+<li><strong>AiTests</strong> includes tests that verify the behavior of the game AI, which is really just code that evaluates the quality of different moves.</li>
+<li><strong>SerializationTests</strong> includes tests for the code that represents game moves and states as strings. This code is useful in the other tests.</li>
+</ul>
+<p>These tests provide a small amount of coverage, but were enough to provide significant value during development.</p>
+<p>The tests in the <code>ReversiViewModelTests</code> project were created to fill out the unit testing coverage, and to show how to handle the extra complexities of view model testing. View models are more complicated to test because they have dependencies on model classes and on one-another. To ensure that the unit tests are testing just the specific view models, all external dependencies are fulfilled using mock objects that provide minimal implementations of the required interfaces.</p>
+<p>Like the other benefits of MVVM, unit testing does not have to be an all-or-nothing matter. Even small amounts of code separation and unit testing can provide great value. In fact, using small amounts at first will help you better understand what works and what doesn't work. That way, you can effectively manage the growing complexity of an app during development, and avoid adding extra complexity before you need it.</p>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh441482" data-linktype="external">Creating and running unit tests on a Windows Store app</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=264997" data-linktype="external">Reversi sample app</a></p>
+<p><a href="jj712230(v=win.10).html" data-linktype="relative-path">Reversi, a Windows Store game in XAML, C#, and C++</a></p>
+<p><a href="jj883732(v=win.10).html" data-linktype="relative-path">Use the Model-View-ViewModel (MVVM) pattern</a></p>
+<p><a href="jj712233(v=win.10).html" data-linktype="relative-path">Learn how the Reversi sample uses Windows Store app features</a></p>
+<p><a href="jj712232(v=win.10).html" data-linktype="relative-path">Understand the Reversi app structure</a></p>
+<p><a href="dn342942(v=win.10).html" data-linktype="relative-path">Learn about the Reversi C++ game engine</a></p>
+<p><a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Store app using C# or Visual Basic</a></p>
+<p><a href="br229583(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C# or Visual Basic</a></p>
+<p><a href="hh758318(v=win.10).html" data-linktype="relative-path">Data binding</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj712232(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj712232(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj712232(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

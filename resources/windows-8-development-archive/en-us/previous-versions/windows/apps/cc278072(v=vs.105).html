@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data binding for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a><span class="oa-sep">&rsaquo;</span><a href="jj206948(v=vs.105).html">XAML concepts for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="hh202996(v=vs.105).html">Windows Phone versions</a></li><li><a class="oa-a" href="hh394031(v=vs.105).html">Porting your app to Windows Phone 8</a></li><li><a class="oa-a" href="jj681687(v=vs.105).html">Native code for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="jj206948(v=vs.105).html">XAML concepts for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="cc189036(v=vs.105).html">XAML for Windows Phone 8</a></li><li><a class="oa-a" href="cc221408(v=vs.105).html">Dependency properties for Windows Phone 8</a></li><li><a class="oa-a" href="cc189018(v=vs.105).html">Events for Windows Phone 8</a></li><li><a class="oa-a oa-current" href="cc278072(v=vs.105).html" aria-current="page">Data binding for Windows Phone 8</a></li><li><a class="oa-a" href="gg521153(v=vs.105).html">Implementing the Model-View-ViewModel pattern for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="jj206943(v=vs.105).html">Company app distribution for Windows Phone</a></li><li><a class="oa-a" href="ff402533(v=vs.105).html">Security for Windows Phone 8</a></li><li><a class="oa-a" href="ff967560(v=vs.105).html">App performance considerations for Windows Phone 8</a></li><li><a class="oa-a" href="jj662921(v=vs.105).html">Roadmap for the .NET Framework for Windows Phone 8</a></li><li><a class="oa-a" href="ff462082(v=vs.105).html">Web development for Windows Phone 8</a></li><li><a class="oa-a" href="ff431792(v=vs.105).html">Reactive extensions for .NET (Rx .NET) for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Data binding for Windows Phone 8</h1>
+
+					<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>Data binding provides a simple way for Windows&nbsp;Phone apps to display and interact with data. The way data is displayed is separated from the management of the data. A connection, or binding, between the UI and a data object allows data to flow between the two. When a binding is established and the data changes, the UI elements that are bound to the data can reflect changes automatically. Similarly, changes made by the user in a UI element can be reflected in the data object. For example, if the user edits the value in a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.textbox(v=VS.105)" data-linktype="external">TextBox</a>, the underlying data value is automatically updated to reflect that change.</p>
+<p>Some common binding scenarios include binding a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.listbox(v=VS.105)" data-linktype="external">ListBox</a> to a list of headlines, an input form's <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.textbox(v=VS.105)" data-linktype="external">TextBox</a> to a customer data object, or an <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.image(v=VS.105)" data-linktype="external">Image</a> to the current user's photo.</p>
+<p>This topic uses simple code examples to illustrate data binding concepts. You can also accomplish many data binding tasks using Visual Studio.</p>
+<p>This topic contains the following sections.</p>
+<ul>
+<li><a href="">Connecting UI elements with data</a></li>
+<li><a href="">Direction of the data flow</a></li>
+<li><a href="">Change notification</a></li>
+<li><a href="">Updating the data source</a></li>
+<li><a href="">Binding to collections</a></li>
+<li><a href="">Data validation</a></li>
+<li><a href="">Data conversions</a></li>
+<li>Related Topics</li>
+</ul>
+<h2 id="connecting-ui-elements-with-data">Connecting UI elements with data</h2>
+<p>Every binding must specify a source and a target. The following illustration shows the basic concepts of a binding.</p>
+<p><img src="images/cc278072.bindingbasics(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p>The source can be any CLR object, including the target element itself or other UI elements. If the target is in a data template, the source can be the UI element to which the template is applied.</p>
+<p>The target can be any <a href="https://msdn.microsoft.com/en-us/library/system.windows.dependencyproperty(v=VS.105)" data-linktype="external">DependencyProperty</a> of a <a href="https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement(v=VS.105)" data-linktype="external">FrameworkElement</a>.</p>
+<p>The target can also be a <a href="https://msdn.microsoft.com/en-us/library/system.windows.dependencyproperty(v=VS.105)" data-linktype="external">DependencyProperty</a> of a <a href="https://msdn.microsoft.com/en-us/library/system.windows.dependencyobject(v=VS.105)" data-linktype="external">DependencyObject</a> in the following cases:</p>
+<ul>
+<li><p>The <a href="https://msdn.microsoft.com/en-us/library/system.windows.dependencyobject(v=VS.105)" data-linktype="external">DependencyObject</a> is the value of a property of a <a href="https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement(v=VS.105)" data-linktype="external">FrameworkElement</a>.</p>
+</li>
+<li><p>The <a href="https://msdn.microsoft.com/en-us/library/system.windows.dependencyobject(v=VS.105)" data-linktype="external">DependencyObject</a> is in a collection that is the value of a <a href="https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement(v=VS.105)" data-linktype="external">FrameworkElement</a> property (for example, the <a href="https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement.resources(v=VS.105)" data-linktype="external">Resources</a> property).</p>
+</li>
+<li><p>The <a href="https://msdn.microsoft.com/en-us/library/system.windows.dependencyobject(v=VS.105)" data-linktype="external">DependencyObject</a> is in a <a href="https://msdn.microsoft.com/en-us/library/system.windows.dependencyobjectcollection%601(v=VS.105)" data-linktype="external">DependencyObjectCollection&lt;(Of &lt;(T&gt;)&gt;)</a>.</p>
+</li>
+</ul>
+<p>Starting with Windows&nbsp;Phone&nbsp;8, the target can also be the <a href="https://msdn.microsoft.com/en-us/library/system.windows.setter.value(v=VS.105)" data-linktype="external">Value</a> property of a <a href="https://msdn.microsoft.com/en-us/library/system.windows.setter(v=VS.105)" data-linktype="external">Setter</a> within a <a href="https://msdn.microsoft.com/en-us/library/system.windows.style(v=VS.105)" data-linktype="external">Style</a>. For an example, see the <a href="https://msdn.microsoft.com/en-us/library/system.windows.style(v=VS.105)" data-linktype="external">Style</a> class overview.</p>
+<p>The binding engine gets information from the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding(v=VS.105)" data-linktype="external">Binding</a> object about the following:</p>
+<ul>
+<li><p>The source and target objects.</p>
+</li>
+<li><p>The direction of the data flow. You specify the direction by setting the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.mode(v=VS.105)" data-linktype="external">Binding..::.Mode</a> property.</p>
+</li>
+<li><p>The value converter, if one is present. You specify a value converter by setting the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.converter(v=VS.105)" data-linktype="external">Binding..::.Converter</a> property to an instance of a class that implements <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.ivalueconverter(v=VS.105)" data-linktype="external">IValueConverter</a>.</p>
+</li>
+<li><p>Other settings, such as <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.bindingbase.stringformat(v=VS.105)" data-linktype="external">StringFormat</a>, <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.bindingbase.fallbackvalue(v=VS.105)" data-linktype="external">FallbackValue</a>, and <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.bindingbase.targetnullvalue(v=VS.105)" data-linktype="external">TargetNullValue</a>. See the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding(v=VS.105)" data-linktype="external">Binding</a> class for the full list of properties.</p>
+</li>
+</ul>
+<p>For example, the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.textblock.foreground(v=VS.105)" data-linktype="external">Foreground</a> property of a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.textbox(v=VS.105)" data-linktype="external">TextBox</a> can be bound to a <a href="https://msdn.microsoft.com/en-us/library/system.windows.media.solidcolorbrush(v=VS.105)" data-linktype="external">SolidColorBrush</a> so that the color of the text can change based on the data. In this scenario, the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.control.foreground(v=VS.105)" data-linktype="external">Foreground</a> property is the target, and the <a href="https://msdn.microsoft.com/en-us/library/system.windows.media.solidcolorbrush(v=VS.105)" data-linktype="external">SolidColorBrush</a> object is the source for the binding.</p>
+<p>The following example shows how to bind the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.control.foreground(v=VS.105)" data-linktype="external">Foreground</a> color of a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.textbox(v=VS.105)" data-linktype="external">TextBox</a> to a <a href="https://msdn.microsoft.com/en-us/library/system.windows.media.solidcolorbrush(v=VS.105)" data-linktype="external">SolidColorBrush</a> in code and XAML. The binding source is a property of the MyColors class, which is described later in this topic.</p>
+<pre><code>&lt;TextBox x:Name="MyTextBox" Text="Text" Foreground="{Binding Brush1, Mode=OneWay}"/&gt;
+</code></pre>
+<pre><code class="lang-vb">' Create an instance of the MyColors class 
+' that implements INotifyPropertyChanged. 
+Dim textcolor As New MyColors()
+
+' Brush1 is set to be a SolidColorBrush with the value Red. 
+textcolor.Brush1 = New SolidColorBrush(Colors.Red)
+
+' Set the DataContext of the TextBox MyTextBox. 
+MyTextBox.DataContext = textcolor
+</code></pre>
+<pre><code class="lang-csharp">// Create an instance of the MyColors class 
+// that implements INotifyPropertyChanged.
+MyColors textcolor = new MyColors();
+
+// Brush1 is set to be a SolidColorBrush with the value Red.
+textcolor.Brush1 = new SolidColorBrush(Colors.Red);
+
+// Set the DataContext of the TextBox MyTextBox.
+MyTextBox.DataContext = textcolor;
+</code></pre>
+<div class="NOTE">
+<p>Note</p>
+<p>This example uses the XAML attribute syntax for creating the binding. You could also use the object element syntax to create the binding in XAML. For more information, see <a href="cc189036(v=vs.105).html" data-linktype="relative-path">XAML for Windows Phone 8</a>.</p>
+</div>
+<p>The binding is created in XAML using the {Binding ...} syntax. The source is set in code by setting the <a href="https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement.datacontext(v=VS.105)" data-linktype="external">DataContext</a> property for the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.textbox(v=VS.105)" data-linktype="external">TextBox</a>.</p>
+<p>Data context is inherited. If you set the data context on a parent element, all its children will use the same data context. A child element can override this behavior by setting the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.source(v=VS.105)" data-linktype="external">Source</a> property on its binding object or by setting its <a href="https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement.datacontext(v=VS.105)" data-linktype="external">DataContext</a>, which will then apply to all its children.</p>
+<p>Setting the data context is useful when you want to have multiple bindings that all use the same source. To set the source for a single binding, set the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.source(v=VS.105)" data-linktype="external">Source</a> property on the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding(v=VS.105)" data-linktype="external">Binding</a> object. For more information, see <a href="cc838207(v=vs.105).html" data-linktype="relative-path">How to create a data binding for Windows Phone</a>.</p>
+<p>You can also use the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.elementname(v=VS.105)" data-linktype="external">ElementName</a> property or the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.relativesource(v=VS.105)" data-linktype="external">RelativeSource</a> property to specify the binding source. The <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.elementname(v=VS.105)" data-linktype="external">ElementName</a> property is useful when you are binding to other elements in your app, such as when you are using a slider to adjust the width of a button. The <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.relativesource(v=VS.105)" data-linktype="external">RelativeSource</a> property is useful when the binding is specified in a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.controltemplate(v=VS.105)" data-linktype="external">ControlTemplate</a> or a <a href="https://msdn.microsoft.com/en-us/library/system.windows.style(v=VS.105)" data-linktype="external">Style</a>.</p>
+<p>You can bind to a property of the source object by setting the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.path(v=VS.105)" data-linktype="external">Binding..::.Path</a> property. The <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.path(v=VS.105)" data-linktype="external">Path</a> property supports a variety of syntax options for binding to nested properties, attached properties, string indexers.</p>
+<p>Altogether, the preceding example causes the binding engine to create a binding, which is <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.bindingmode.oneway(v=VS.105)" data-linktype="external">OneWay</a> by default, connecting the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.control.foreground(v=VS.105)" data-linktype="external">Foreground</a> property of the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.textbox(v=VS.105)" data-linktype="external">TextBox</a> to the brush1 property of the TextColor object.</p>
+<h2 id="direction-of-the-data-flow">Direction of the data flow</h2>
+<p>Each binding has a <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.mode(v=VS.105)" data-linktype="external">Mode</a> property, which determines how and when the data flows. In Windows&nbsp;Phone you can use three types of bindings:</p>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/system.windows.data.bindingmode.onetime(v=VS.105)" data-linktype="external">OneTime</a> bindings update the target with the source data when the binding is created.</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/system.windows.data.bindingmode.oneway(v=VS.105)" data-linktype="external">OneWay</a> bindings update the target with the source data when the binding is created and anytime the data changes. This is the default mode.</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/system.windows.data.bindingmode.twoway(v=VS.105)" data-linktype="external">TwoWay</a> bindings update both the target and the source when either changes. Alternately, you can disable automatic source updates and update the source only at times of your choosing.</p>
+</li>
+</ul>
+<p>In order for automatic target updates to occur, the source object must implement the <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged(v=VS.105)" data-linktype="external">INotifyPropertyChanged</a> interface, as described in the next section.</p>
+<h2 id="change-notification">Change notification</h2>
+<p>In order for changes to the source object to propagate to the target, the source must implement the <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged(v=VS.105)" data-linktype="external">INotifyPropertyChanged</a> interface. <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged(v=VS.105)" data-linktype="external">INotifyPropertyChanged</a> has the <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged.propertychanged(v=VS.105)" data-linktype="external">PropertyChanged</a> event, which tells the binding engine that the source has changed so that the binding engine can update the target value.</p>
+<p>In the following example, the MyColors class implements the <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged(v=VS.105)" data-linktype="external">INotifyPropertyChanged</a> interface for <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.bindingmode.oneway(v=VS.105)" data-linktype="external">OneWay</a> binding.</p>
+<pre><code class="lang-vb">' Create a class that implements INotifyPropertyChanged. 
+Public Class MyColors
+    Implements INotifyPropertyChanged
+    Private _Brush1 As SolidColorBrush
+
+    ' Declare the PropertyChanged event. 
+    Public Event PropertyChanged As PropertyChangedEventHandler _
+        Implements INotifyPropertyChanged.PropertyChanged
+
+    ' Create the property that will be the source of the binding. 
+    Public Property Brush1() As SolidColorBrush
+        Get
+            Return _Brush1
+        End Get
+        Set(ByVal value As SolidColorBrush)
+            _Brush1 = value
+            ' Call NotifyPropertyChanged when the source property 
+            ' is updated. 
+            NotifyPropertyChanged("Brush1")
+        End Set
+    End Property
+
+
+    ' NotifyPropertyChanged will raise the PropertyChanged event, 
+    ' passing the source property that is being updated. 
+    Public Sub NotifyPropertyChanged(ByVal propertyName As String)
+        RaiseEvent PropertyChanged(Me, _
+            New PropertyChangedEventArgs(propertyName))
+    End Sub
+
+
+End Class
+</code></pre>
+<pre><code class="lang-csharp">// Create a class that implements INotifyPropertyChanged.
+public class MyColors : INotifyPropertyChanged
+{
+    private SolidColorBrush _Brush1;
+
+    // Declare the PropertyChanged event.
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    // Create the property that will be the source of the binding.
+    public SolidColorBrush Brush1
+    {
+        get { return _Brush1; }
+        set
+        {
+            _Brush1 = value;
+            // Call NotifyPropertyChanged when the source property 
+            // is updated.
+            NotifyPropertyChanged("Brush1");
+        }
+    }
+
+
+    // NotifyPropertyChanged will raise the PropertyChanged event, 
+    // passing the source property that is being updated.
+    public void NotifyPropertyChanged(string propertyName)
+    {
+        if (PropertyChanged != null)
+        {
+            PropertyChanged(this, 
+                new PropertyChangedEventArgs(propertyName));
+        }
+    }
+}
+</code></pre>
+<p>To get change notification for collections bound to an <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.itemscontrol(v=VS.105)" data-linktype="external">ItemsControl</a>, implement <a href="https://msdn.microsoft.com/en-us/library/system.collections.specialized.inotifycollectionchanged(v=VS.105)" data-linktype="external">INotifyCollectionChanged</a> in addition to <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged(v=VS.105)" data-linktype="external">INotifyPropertyChanged</a>. If you implement <a href="https://msdn.microsoft.com/en-us/library/system.collections.specialized.inotifycollectionchanged(v=VS.105)" data-linktype="external">INotifyCollectionChanged</a>, changes to the collection, such as adding or removing an object, will propagate to the target. To get property change notification for objects in the collection, the objects must implement <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged(v=VS.105)" data-linktype="external">INotifyPropertyChanged</a>.</p>
+<p>Before implementing your own collection, consider using the <a href="https://msdn.microsoft.com/en-us/library/system.collections.objectmodel.observablecollection%601(v=VS.105)" data-linktype="external">ObservableCollection&lt;(Of &lt;(T&gt;)&gt;)</a> class, which has a built-in implementation of <a href="https://msdn.microsoft.com/en-us/library/system.collections.specialized.inotifycollectionchanged(v=VS.105)" data-linktype="external">INotifyCollectionChanged</a> and <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged(v=VS.105)" data-linktype="external">INotifyPropertyChanged</a>.</p>
+<h2 id="updating-the-data-source">Updating the data source</h2>
+<p>In <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.bindingmode.twoway(v=VS.105)" data-linktype="external">TwoWay</a> bindings, changes to the target automatically update the source, except when binding to the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.textbox.text(v=VS.105)" data-linktype="external">Text</a> property of a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.textbox(v=VS.105)" data-linktype="external">TextBox</a>. In this case, the update occurs when the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.textbox(v=VS.105)" data-linktype="external">TextBox</a> loses focus.</p>
+<p>You can disable automatic source updates and update the source at times of your choosing. For example, you can do this to validate user input from multiple controls before you update the bound data sources.</p>
+<p>To disable automatic source updates, set the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.updatesourcetrigger(v=VS.105)" data-linktype="external">UpdateSourceTrigger</a> property to <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.updatesourcetrigger.explicit(v=VS.105)" data-linktype="external">Explicit</a>. This setting affects all bindings that use the same <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding(v=VS.105)" data-linktype="external">Binding</a> object (for example, when using an inherited data context). You must update the source for each binding individually, however. To update a binding, first call the <a href="https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement.getbindingexpression(system.windows.dependencyproperty)(v=VS.105)" data-linktype="external">FrameworkElement..::.GetBindingExpression</a> method of a target element, passing in the target <a href="https://msdn.microsoft.com/en-us/library/system.windows.dependencyproperty(v=VS.105)" data-linktype="external">DependencyProperty</a>. You can then use the return value to call the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.bindingexpression.updatesource(v=VS.105)" data-linktype="external">BindingExpression..::.UpdateSource</a> method. The following example code demonstrates this process.</p>
+<pre><code>&lt;TextBox x:Name="textBox1" Text="{Binding Test, Mode=TwoWay, UpdateSourceTrigger=Explicit}" /&gt;
+&lt;Button Content="Update" Click="Button_Click" /&gt;
+</code></pre>
+<pre><code class="lang-vb">Public Class TestData
+    Private testValue As String
+    Public Property Test() As String
+        Get
+            Return testValue
+        End Get
+        Set(ByVal value As String)
+            testValue = value
+        End Set
+    End Property
+End Class
+
+Private data As TestData
+
+Public Sub New()
+
+    InitializeComponent()
+
+    data = New TestData
+    With data
+        .Test = "one"
+    End With
+
+    textBox1.DataContext = data
+
+End Sub
+
+Private Sub Button_Click(ByVal sender As Object, _
+    ByVal e As RoutedEventArgs)
+
+    Dim expression As BindingExpression = _
+        textBox1.GetBindingExpression(TextBox.TextProperty)
+    MessageBox.Show("Before UpdateSource, Test = " &amp; data.Test)
+    expression.UpdateSource()
+    MessageBox.Show("After UpdateSource, Test = " &amp; data.Test)
+
+End Sub
+</code></pre>
+<pre><code class="lang-csharp">public class TestData
+{
+    public String Test { get; set; }
+}
+
+TestData data;
+
+public MainPage()
+{
+    InitializeComponent();
+    data = new TestData { Test = "one" };
+    textBox1.DataContext = data;
+}
+
+private void Button_Click(object sender, RoutedEventArgs e)
+{
+    BindingExpression expression = textBox1.GetBindingExpression(TextBox.TextProperty);
+    MessageBox.Show("Before UpdateSource, Test = " + data.Test);
+    expression.UpdateSource();
+    MessageBox.Show("After UpdateSource, Test = " + data.Test);
+}
+</code></pre>
+<h2 id="binding-to-collections">Binding to collections</h2>
+<p>A binding source object can be treated either as a single object whose properties contain data or as a collection of objects. For example, you might want to display a list of items, such as monthly credit card bills. To do this, use an <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.itemscontrol(v=VS.105)" data-linktype="external">ItemsControl</a> and use a <a href="https://msdn.microsoft.com/en-us/library/system.windows.datatemplate(v=VS.105)" data-linktype="external">DataTemplate</a> to display each item in a collection.</p>
+<pre><code>&lt;Grid.Resources&gt;
+  &lt;DataTemplate x:Name="dataTemplate"&gt;
+    &lt;Grid&gt;
+      &lt;Grid.ColumnDefinitions&gt;
+        &lt;ColumnDefinition /&gt;
+        &lt;ColumnDefinition /&gt;
+      &lt;/Grid.ColumnDefinitions&gt;
+
+      &lt;TextBlock Grid.Column="0" 
+          Text="{Binding Month, Converter={StaticResource Converter1}}"/&gt;
+      &lt;TextBlock Grid.Column="1" Text="{Binding Total}"/&gt;    
+    &lt;/Grid&gt;
+  &lt;/DataTemplate&gt;
+&lt;/Grid.Resources&gt;
+
+&lt;ItemsControl x:Name="IC1" ItemsSource="{Binding}" 
+  ItemTemplate="{StaticResource dataTemplate}"/&gt;
+</code></pre>
+<p>You can enumerate over any collection that implements <a href="https://msdn.microsoft.com/en-us/library/system.collections.ienumerable(v=VS.105)" data-linktype="external">IEnumerable</a>. If you want the target to update the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.itemscontrol.itemssource(v=VS.105)" data-linktype="external">ItemsSource</a> when the collection changes, implement <a href="https://msdn.microsoft.com/en-us/library/system.collections.specialized.inotifycollectionchanged(v=VS.105)" data-linktype="external">INotifyCollectionChanged</a>. For more information on change notification, see the Change Notification section earlier in this topic.</p>
+<p>You can also bind to instances of the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.collectionviewsource(v=VS.105)" data-linktype="external">CollectionViewSource</a> class, which provides sorting, grouping, filtering, and currency support for other data sources. The <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.collectionviewsource(v=VS.105)" data-linktype="external">CollectionViewSource</a> enables you to display multiple views of data that stay synchronized with user selection changes.</p>
+<p>You can also use <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.collectionviewsource(v=VS.105)" data-linktype="external">CollectionViewSource</a> to bind multiple controls to hierarchically-related data.</p>
+<p>For information about encapsulating a generic list in an object so that you can bind a control to it, see the first code examples for <a href="https://msdn.microsoft.com/en-us/library/system.collections.generic.list%601(v=VS.105)" data-linktype="external">List&lt;(Of &lt;(T&gt;)&gt;)</a> and <a href="https://msdn.microsoft.com/en-us/library/system.collections.generic.dictionary%602(v=VS.105)" data-linktype="external">Dictionary&lt;(Of &lt;(TKey, TValue&gt;)&gt;)</a>.</p>
+<h2 id="data-validation">Data validation</h2>
+<p>Windows&nbsp;Phone supports simple data validation in <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.bindingmode.twoway(v=VS.105)" data-linktype="external">TwoWay</a> bindings for target-to-source updates.</p>
+<p>Windows&nbsp;Phone reports a validation error whenever the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.validation.errors(v=VS.105)" data-linktype="external">Validation..::.Errors</a> attached property of a binding contains errors. Errors are added to this collection in the following cases:</p>
+<ul>
+<li><p>Exceptions are thrown from the binding engine's type converter.</p>
+</li>
+<li><p>Exceptions are thrown from the binding object's set accessor.</p>
+</li>
+<li><p>Exceptions are thrown from a validation attribute that is applied to a data object or member.</p>
+</li>
+<li><p>The binding object implements <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.idataerrorinfo(v=VS.105)" data-linktype="external">IDataErrorInfo</a> and its <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.idataerrorinfo.item(system.string)(v=VS.105)" data-linktype="external">Item</a> property returns a value that is not null or <a href="https://msdn.microsoft.com/en-us/library/system.string.empty(v=VS.105)" data-linktype="external">Empty</a>.</p>
+</li>
+<li><p>The binding object implements <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifydataerrorinfo(v=VS.105)" data-linktype="external">INotifyDataErrorInfo</a> and its <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifydataerrorinfo.geterrors(system.string)(v=VS.105)" data-linktype="external">GetErrors</a> method returns a value that is not null. The <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifydataerrorinfo.geterrors(system.string)(v=VS.105)" data-linktype="external">GetErrors</a> return value can change as a result of the completion of asynchronous validation operations.</p>
+</li>
+</ul>
+<p>Windows&nbsp;Phone provides visual feedback for validation errors in the following cases:</p>
+<ul>
+<li><p>The <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.validatesonexceptions(v=VS.105)" data-linktype="external">ValidatesOnExceptions</a> property value is true.</p>
+</li>
+<li><p>The <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.validatesondataerrors(v=VS.105)" data-linktype="external">ValidatesOnDataErrors</a> property value is true. However, the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.validatesondataerrors(v=VS.105)" data-linktype="external">ValidatesOnDataErrors</a> property is ignored for a source property if the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.validatesonexceptions(v=VS.105)" data-linktype="external">ValidatesOnExceptions</a> property value is true and the source property setter throws an exception.</p>
+</li>
+<li><p>The <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.validatesonnotifydataerrors(v=VS.105)" data-linktype="external">ValidatesOnNotifyDataErrors</a> property is true. This property can work in combination with <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.validatesonexceptions(v=VS.105)" data-linktype="external">ValidatesOnExceptions</a> and <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.validatesondataerrors(v=VS.105)" data-linktype="external">ValidatesOnDataErrors</a>.</p>
+</li>
+</ul>
+<p>The visual feedback indicates the control that contains the error, and displays the error message nearby.</p>
+<p>To receive notification that a validation error has occurred or has been resolved, you must set the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.notifyonvalidationerror(v=VS.105)" data-linktype="external">NotifyOnValidationError</a> property to true on the binding object. This tells the binding engine to raise the <a href="https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement.bindingvalidationerror(v=VS.105)" data-linktype="external">BindingValidationError</a> event when a validation error is added to or removed from the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.validation.errors(v=VS.105)" data-linktype="external">Validation..::.Errors</a> collection. For example, you can handle the error event to log the error or provide additional visual feedback.</p>
+<p>To handle the <a href="https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement.bindingvalidationerror(v=VS.105)" data-linktype="external">BindingValidationError</a> event, create an event handler on the target object or any of its parents. The <a href="https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement.bindingvalidationerror(v=VS.105)" data-linktype="external">BindingValidationError</a> event is a routed event, so if you do not handle it on the element that raised the event, it will continue to bubble up until it is handled. For more information on routed events, see <a href="cc189018(v=vs.105).html" data-linktype="relative-path">Events for Windows Phone 8</a>.</p>
+<p>The following example shows how to provide custom binding validation.</p>
+<p>The binding is created in XAML.</p>
+<pre><code>&lt;StackPanel BindingValidationError="StackPanel_BindingValidationError" &gt;
+    &lt;StackPanel.Resources&gt;
+        &lt;my:Bills x:Name="MyBills"/&gt;
+    &lt;/StackPanel.Resources&gt;
+
+    &lt;TextBlock 
+        TextWrapping="Wrap"
+        Text="To generate a validation error, input a negative number or a non-number and then tap the button."
+    /&gt;
+
+    &lt;TextBox x:Name="MyTextBox" Width="50" Margin="10"&gt;
+        &lt;TextBox.Text&gt;
+            &lt;Binding Mode="TwoWay" Source="{StaticResource MyBills}" 
+                 Path="Amount" NotifyOnValidationError="true" 
+                 ValidatesOnExceptions="true"/&gt;
+        &lt;/TextBox.Text&gt;
+    &lt;/TextBox&gt;
+    &lt;Button Content="Tap to Update"/&gt;
+&lt;/StackPanel&gt;
+</code></pre>
+<p>The source object throws an exception in the set accessor if the value is negative.</p>
+<pre><code class="lang-vb">Public Class Bills
+    Private _Amount As Double
+    Public Property Amount() As Double
+        Get
+            Return _Amount
+        End Get
+        Set(ByVal value As Double)
+            If value &lt; 0 Then
+                Throw New Exception("Amount must be greater than zero.")
+            End If
+            _Amount = value
+        End Set
+    End Property
+
+End Class
+</code></pre>
+<pre><code class="lang-csharp">public class Bills
+{
+    private double _Amount;
+    public double Amount
+    {
+        get { return _Amount; }
+        set
+        {
+            if (value &lt; 0)
+                throw new Exception("Amount must be greater than zero.");
+            _Amount = value;
+        }
+    }
+
+}
+</code></pre>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.stackpanel(v=VS.105)" data-linktype="external">StackPanel</a> implements a handler for the <a href="https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement.bindingvalidationerror(v=VS.105)" data-linktype="external">BindingValidationError</a> event.</p>
+<pre><code class="lang-vb">Private Sub StackPanel_BindingValidationError(ByVal sender As Object, _
+    ByVal e As ValidationErrorEventArgs)
+
+    If e.Action = ValidationErrorEventAction.Added Then
+
+        MyTextBox.Background = New SolidColorBrush(Colors.Red)
+    ElseIf e.Action = ValidationErrorEventAction.Removed Then
+        MyTextBox.Background = New SolidColorBrush(Colors.White)
+    End If
+
+End Sub
+</code></pre>
+<pre><code class="lang-csharp">private void StackPanel_BindingValidationError(object sender, 
+    ValidationErrorEventArgs e)
+{
+    if (e.Action == ValidationErrorEventAction.Added)
+    {
+        MyTextBox.Background = new SolidColorBrush(Colors.Red);
+
+    }
+    else if (e.Action == ValidationErrorEventAction.Removed)
+    {
+        MyTextBox.Background = new SolidColorBrush(Colors.White);
+    }
+}
+</code></pre>
+<p>In this code example, type in letters instead of numbers to get an error caused by the type converter. Type in a negative number to get an error from the source object's set accessor. Type in a positive number to resolve the validation error. <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.textbox(v=VS.105)" data-linktype="external">TextBox</a> target-to-source updates occur only when the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.textbox(v=VS.105)" data-linktype="external">TextBox</a> loses focus. The button is provided to change the focus. If you prefer, you can update the source manually in response to the button click, as described earlier in the "Updating the data source" section.</p>
+<h2 id="data-conversions">Data conversions</h2>
+<p>You may need to display data in a format that differs from how it is stored. Some examples are the following:</p>
+<ul>
+<li><p>Storing a color as an RGBA value but displaying it as a string name.</p>
+</li>
+<li><p>Storing a number as a floating-point value but displaying it as a currency value.</p>
+</li>
+<li><p>Storing a date as <a href="https://msdn.microsoft.com/en-us/library/system.datetime(v=VS.105)" data-linktype="external">DateTime</a> but displaying it in a calendar.</p>
+</li>
+<li><p>Storing a null value, but displaying a friendly default value.</p>
+</li>
+</ul>
+<p>You can format any <a href="https://msdn.microsoft.com/en-us/library/system.string(v=VS.105)" data-linktype="external">String</a> value for display by setting the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.bindingbase.stringformat(v=VS.105)" data-linktype="external">StringFormat</a> property.</p>
+<p>You can also display a friendly default value for null backing values by setting the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.bindingbase.targetnullvalue(v=VS.105)" data-linktype="external">TargetNullValue</a> property.</p>
+<p>You can also set a converter on any binding. The converter is customized for each scenario by creating a class and implementing the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.ivalueconverter(v=VS.105)" data-linktype="external">IValueConverter</a> interface. The following example shows how to implement <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.ivalueconverter(v=VS.105)" data-linktype="external">IValueConverter</a>.</p>
+<pre><code class="lang-vb">' Custom class implements the IValueConverter interface.
+Public Class DateToStringConverter
+    Implements IValueConverter
+
+    ' Define the Convert method to change a DateTime object to
+    ' a month string.
+    Public Function Convert(ByVal value As Object, _
+        ByVal targetType As Type, ByVal parameter As Object, _
+        ByVal culture As System.Globalization.CultureInfo) As Object _
+        Implements IValueConverter.Convert
+
+        ' value is the data from the source object.
+        Dim thisdate As DateTime = CType(value, DateTime)
+        Dim monthnum As Integer = thisdate.Month
+        Dim month As String
+        Select Case (monthnum)
+            Case 1
+                month = "January"
+            Case 2
+                month = "February"
+            Case Else
+                month = "Month not found"
+        End Select
+        ' Return the value to pass to the target.
+        Return month
+
+    End Function
+
+    ' ConvertBack is not implemented for a OneWay binding.
+    Public Function ConvertBack(ByVal value As Object, _
+        ByVal targetType As Type, ByVal parameter As Object, _
+        ByVal culture As System.Globalization.CultureInfo) As Object _
+        Implements IValueConverter.ConvertBack
+
+
+
+        Throw New NotImplementedException
+
+    End Function
+End Class
+</code></pre>
+<pre><code class="lang-csharp">// Custom class implements the IValueConverter interface.
+public class DateToStringConverter : IValueConverter
+{
+
+    #region IValueConverter Members
+
+    // Define the Convert method to change a DateTime object to 
+    // a month string.
+    public object Convert(object value, Type targetType, 
+        object parameter, 
+System.Globalization.CultureInfo culture)
+    {
+        // value is the data from the source object.
+        DateTime thisdate = (DateTime)value;
+        int monthnum = thisdate.Month;
+        string month;
+        switch (monthnum)
+        {
+            case 1:
+                month = "January";
+                break;
+            case 2:
+                month = "February";
+                break;
+            default:
+                month = "Month not found";
+                break;
+        }
+        // Return the value to pass to the target.
+        return month;
+
+    }
+
+    // ConvertBack is not implemented for a OneWay binding.
+    public object ConvertBack(object value, Type targetType, 
+        object parameter, System.Globalization.CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+
+    #endregion
+}
+</code></pre>
+<p>The binding engine calls the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.ivalueconverter.convert(system.object%2csystem.type%2csystem.object%2csystem.globalization.cultureinfo)(v=VS.105)" data-linktype="external">Convert</a> and <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.ivalueconverter.convertback(system.object%2csystem.type%2csystem.object%2csystem.globalization.cultureinfo)(v=VS.105)" data-linktype="external">ConvertBack</a> methods if the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.converter(v=VS.105)" data-linktype="external">Converter</a> parameter is defined for the binding. When data is passed from the source, the binding engine calls <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.ivalueconverter.convert(system.object%2csystem.type%2csystem.object%2csystem.globalization.cultureinfo)(v=VS.105)" data-linktype="external">Convert</a> and passes the returned data to the target. When data is passed from the target, the binding engine calls <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.ivalueconverter.convertback(system.object%2csystem.type%2csystem.object%2csystem.globalization.cultureinfo)(v=VS.105)" data-linktype="external">ConvertBack</a> and passes the returned data to the source. The following example shows how to set the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.converter(v=VS.105)" data-linktype="external">Converter</a> parameter.</p>
+<pre><code>&lt;phone:PhoneApplicationPage.Resources&gt;
+  &lt;local:DateToStringConverter x:Key="Converter1"/&gt;
+&lt;/phone:PhoneApplicationPage.Resources&gt;
+
+
+...
+
+
+&lt;TextBlock Grid.Column="0" 
+    Text="{Binding Month, Converter={StaticResource Converter1}}"/&gt;
+</code></pre>
+<p>The converter also has optional parameters: <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.converterculture(v=VS.105)" data-linktype="external">ConverterCulture</a>, which allows specifying the culture to be used in the conversion, and <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.binding.converterparameter(v=VS.105)" data-linktype="external">ConverterParameter</a>, which allows passing a parameter for the conversion logic. For an example using these parameters, see <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.ivalueconverter(v=VS.105)" data-linktype="external">IValueConverter</a>.</p>
+<p>If there is an error in the conversion, do not throw an exception. Instead, return <a href="https://msdn.microsoft.com/en-us/library/system.windows.dependencyproperty.unsetvalue(v=VS.105)" data-linktype="external">DependencyProperty..::.UnsetValue</a>, which will stop the data transfer.</p>
+<p>To display a default value that appears whenever the binding source cannot be resolved, set the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.bindingbase.fallbackvalue(v=VS.105)" data-linktype="external">FallbackValue</a> property. This is useful to handle conversion and formatting errors. It is also useful to bind to source properties that might not exist on all objects in a bound collection.</p>
+<h2 id="see-also">See Also</h2>
+<h4 id="other-resources">Other Resources</h4>
+<p><a href="jj207023(v=vs.105).html" data-linktype="relative-path">Quickstart: Data binding to controls for Windows Phone</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/cc278072(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/cc278072(v=vs.105)</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

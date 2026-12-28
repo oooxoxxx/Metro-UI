@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handling device removed scenarios in Direct3D 11 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="hh452744(v=win.10).html">Develop games</a><span class="oa-sep">&rsaquo;</span><span>Prepare your Windows Store DirectX game programming environment</span><span class="oa-sep">&rsaquo;</span><a href="hh465149(v=win.10).html">DirectX game development and sample walkthroughs</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a oa-ancestor" href="hh452744(v=win.10).html">Develop games</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Prepare your Windows Store DirectX game programming environment</span><ul class="oa-lvl"><li><a class="oa-a" href="dn166876(v=win.10).html">Prepare your Windows Store DirectX game programming environment</a></li><li><a class="oa-a" href="dn166862(v=win.10).html">Add Windows Store features for DirectX 11 games</a></li><li><a class="oa-a" href="hh452788(v=win.10).html">Prepare your Windows game for publishing</a></li><li><a class="oa-a" href="dn166872(v=win.10).html">Port from DirectX 9 to Windows Store</a></li><li><a class="oa-a" href="dn166874(v=win.10).html">Port from OpenGL ES 2.0 to Direct3D 11.1</a></li><li><a class="oa-a oa-ancestor" href="hh465149(v=win.10).html">DirectX game development and sample walkthroughs</a><ul class="oa-lvl"><li><a class="oa-a" href="jj554502(v=win.10).html">Get started with DirectX game development</a></li><li><a class="oa-a" href="hh780567(v=win.10).html">Walkthrough: create a simple Windows Store game with DirectX</a></li><li><a class="oa-a" href="dn448913(v=win.10).html">Swap chain scaling and overlays</a></li><li><a class="oa-a" href="dn448914(v=win.10).html">Reduce latency with DXGI 1.3 swap chains</a></li><li><a class="oa-a" href="dn458384(v=win.10).html">Multisampling in Windows Store apps</a></li><li><a class="oa-a oa-current" href="dn458383(v=win.10).html" aria-current="page">Handling device removed scenarios in Direct3D 11</a></li></ul></li><li><a class="oa-a" href="hh465158(v=win.10).html">JavaScript support for Windows Store games</a></li><li><a class="oa-a" href="jj712230(v=win.10).html">Reversi, a Windows Store game in XAML, C#, and C++</a></li><li><a class="oa-a" href="dn194515(v=win.10).html">Additional game programming resources</a></li><li><a class="oa-a" href="dn344644(v=win.10).html">Windows 8.1 x86 and x64 graphics driver availability status</a></li></ul></li></ul></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Handling device removed scenarios in Direct3D 11</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>This topic explains how to recreate the Direct3D and DXGI device interface chain when the graphics adapter is removed or reinitialized.</p>
+<p>In DirectX 9, applications could encounter a "<a href="https://msdn.microsoft.com/en-us/library/Bb174714" data-linktype="external">device lost</a>" condition where the D3D device enters a non-operational state. For example, when a full-screen Direct3D 9 application loses focus the Direct3D device becomes "lost;" any attempts to draw with a lost device will silently fail. Direct3D 11 uses virtual graphics device interfaces, enabling multiple programs to share the same physical graphics device and eliminating conditions where apps lose control of the Direct3D device. However, it is still possible for graphics adapter availability to change. For example:</p>
+<ul>
+<li>The graphics driver is upgraded.</li>
+<li>The system changes from a power-saving graphics adapter to a performance graphics adapter.</li>
+<li>The graphics device stops responding and is reset.</li>
+<li>A graphics adapter is physically attached or removed.</li>
+</ul>
+<p>When such circumstances arise, DXGI returns an error code indicating that the Direct3D device must be reinitialized and device resources must be recreated. This walkthrough explains how Direct3D 11 apps and games can detect and respond to any circumstance where the graphics adapter is reset, removed, or changed. Code examples are provided from the Direct3D Windows Store app templates provided with Microsoft Visual Studio&nbsp;2013.</p>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1">Step 1:</h3>
+<p>Include a check for the device removed error in the rendering loop. Present the frame by calling <a href="https://msdn.microsoft.com/en-us/library/Bb174576" data-linktype="external"><strong>IDXGISwapChain::Present</strong></a> (or <a href="https://msdn.microsoft.com/en-us/library/Hh446797" data-linktype="external"><strong>Present1</strong></a>, and so on). Then check whether it returned <a href="https://msdn.microsoft.com/en-us/library/Bb509553" data-linktype="external"><strong>DXGI_ERROR_DEVICE_REMOVED</strong></a>.</p>
+<p>First, the template stores the HRESULT returned by the DXGI swap chain:</p>
+<pre><code class="lang-cpp">HRESULT hr = m_swapChain-&gt;Present(1, 0);
+</code></pre>
+<p>After taking care of all other work for presenting the frame, the template checks for the device removed error. If necessary, it calls a method to handle the device removed condition:</p>
+<pre><code class="lang-cpp">// If the device was removed either by a disconnection or a driver upgrade, we
+// must recreate all device resources.
+if (hr == DXGI_ERROR_DEVICE_REMOVED)
+{
+    HandleDeviceLost();
+}
+else
+{
+    DX::ThrowIfFailed(hr);
+}
+</code></pre>
+<h3 id="step-2">Step 2:</h3>
+<p>Also include a check for the device removed error when responding to window size changes. This is a good place to check for <a href="https://msdn.microsoft.com/en-us/library/Bb509553" data-linktype="external"><strong>DXGI_ERROR_DEVICE_REMOVED</strong></a> for several reasons:</p>
+<ul>
+<li>Resizing the swap chain requires a call to the underlying DXGI adapter, which can return the device removed error.</li>
+<li>The app might have moved to a monitor that's attached to a different graphics device.</li>
+<li>When a graphics device is removed or reset, the desktop resolution often changes, resulting in a window size change for full-screen desktop apps and Windows Store apps.</li>
+</ul>
+<p>The template checks the HRESULT returned by <a href="https://msdn.microsoft.com/en-us/library/Bb174577" data-linktype="external"><strong>ResizeBuffers</strong></a>:</p>
+<pre><code class="lang-cpp">// If the swap chain already exists, resize it.
+HRESULT hr = m_swapChain-&gt;ResizeBuffers(
+    2, // Double-buffered swap chain.
+    static_cast&lt;UINT&gt;(m_d3dRenderTargetSize.Width),
+    static_cast&lt;UINT&gt;(m_d3dRenderTargetSize.Height),
+    DXGI_FORMAT_B8G8R8A8_UNORM,
+    0
+    );
+
+if (hr == DXGI_ERROR_DEVICE_REMOVED)
+{
+    // If the device was removed for any reason, a new device and swap chain will need to be created.
+    HandleDeviceLost();
+
+    // Everything is set up now. Do not continue execution of this method. HandleDeviceLost will reenter this method 
+    // and correctly set up the new device.
+    return;
+}
+else
+{
+    DX::ThrowIfFailed(hr);
+}
+</code></pre>
+<h3 id="step-3">Step 3:</h3>
+<p>Any time your app receives the <a href="https://msdn.microsoft.com/en-us/library/Bb509553" data-linktype="external"><strong>DXGI_ERROR_DEVICE_REMOVED</strong></a> error, it must reinitialize the Direct3D device and reinitialize any device-dependent resources. Release any references to graphics device resources created with the previous Direct3D device; those resources are now invalid, and all references to the swap chain must be released before a new one can be created.</p>
+<p>The HandleDeviceLost method releases the swap chain and notifies app components to release device resources:</p>
+<pre><code class="lang-cpp">m_swapChain = nullptr;
+
+if (m_deviceNotify != nullptr)
+{
+    // Notify the renderers that device resources need to be released.
+    // This ensures all references to the existing swap chain are released so that a new one can be created.
+    m_deviceNotify-&gt;OnDeviceLost();
+}
+</code></pre>
+<p>Then it creates a new swap chain and reinitializes the device-dependent resources controlled by the device management class:</p>
+<pre><code class="lang-cpp">// Create the new device and swap chain.
+CreateDeviceResources();
+m_d2dContext-&gt;SetDpi(m_dpi, m_dpi);
+CreateWindowSizeDependentResources();
+</code></pre>
+<p>After the device and swap chain have been re-established, it notifies app components to reinitialize device-dependent resources:</p>
+<pre><code class="lang-cpp">// Create the new device and swap chain.
+CreateDeviceResources();
+m_d2dContext-&gt;SetDpi(m_dpi, m_dpi);
+CreateWindowSizeDependentResources();
+
+if (m_deviceNotify != nullptr)
+{
+    // Notify the renderers that resources can now be created again.
+    m_deviceNotify-&gt;OnDeviceRestored();
+}
+</code></pre>
+<p>When the HandleDeviceLost method exits, control returns to the rendering loop, which continues on to draw the next frame.</p>
+<h2 id="remarks">Remarks</h2>
+<h3 id="investigating-the-cause-of-device-removed-errors">Investigating the cause of device removed errors</h3>
+<p>Repeat issues with DXGI device removed errors can indicate that your graphics code is creating invalid conditions during a drawing routine. It can also indicate a hardware failure or a bug in the graphics driver. To investigate the cause of device removed errors, call <a href="https://msdn.microsoft.com/en-us/library/Ff476526" data-linktype="external"><strong>ID3D11Device::GetDeviceRemovedReason</strong></a> before releasing the Direct3D device. This method returns one of six possible DXGI error codes indicating the reason for the device removed error:</p>
+<ul>
+<li><strong>DXGI_ERROR_DEVICE_HUNG</strong>: The graphics driver stopped responding because of an invalid combination of graphics commands sent by the app. If you get this error repeatedly, it is a likely indication that your app caused the device to hang and needs to be debugged.</li>
+<li><strong>DXGI_ERROR_DEVICE_REMOVED</strong>: The graphics device has been physically removed, turned off, or a driver upgrade has occurred. This happens occasionally and is normal; your app or game should recreate device resources as described in this topic.</li>
+<li><strong>DXGI_ERROR_DEVICE_RESET</strong>: The graphics device failed because of a badly formed command. If you get this error repeatedly it may mean that your code is sending invalid drawing commands.</li>
+<li><strong>DXGI_ERROR_DRIVER_INTERNAL_ERROR</strong>: The graphics driver encountered an error and reset the device.</li>
+<li><strong>DXGI_ERROR_INVALID_CALL</strong>: The application provided invalid parameter data. If you get this error even once, it means that your code caused the device removed condition and must be debugged.</li>
+<li><strong>S_OK</strong>: Returned when a graphics device was enabled, disabled, or reset without invalidating the current graphics device. For example, this error code can be returned if an app is using <a href="https://msdn.microsoft.com/en-us/library/Gg615082" data-linktype="external">Windows Advanced Rasterization Platform (WARP)</a> and a hardware adapter becomes available.</li>
+</ul>
+<p>The following code will retrieve the <a href="https://msdn.microsoft.com/en-us/library/Bb509553" data-linktype="external"><strong>DXGI_ERROR_DEVICE_REMOVED</strong></a> error code and print it to the debug console. Insert this code at the beginning of the HandleDeviceLost method:</p>
+<pre><code class="lang-cpp">    HRESULT reason = m_d3dDevice-&gt;GetDeviceRemovedReason();
+
+#if defined(_DEBUG)
+    wchar_t outString[100];
+    size_t size = 100;
+    swprintf_s(outString, size, L"Device removed! DXGI_ERROR code: 0x%X\n", reason);
+    OutputDebugStringW(outString);
+#endif
+</code></pre>
+<p>See <a href="https://msdn.microsoft.com/en-us/library/Ff476526" data-linktype="external"><strong>GetDeviceRemovedReason</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Bb509553" data-linktype="external"><strong>DXGI_ERROR</strong></a> for more details.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn458383(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn458383(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn458383(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

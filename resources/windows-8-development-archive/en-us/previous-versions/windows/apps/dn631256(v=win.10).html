@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart: Creating and distributing Wallet item packages (.mswallet files) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229572(v=win.10).html">Managing user info</a><span class="oa-sep">&rsaquo;</span><span>Wallet for Windows Phone Store apps</span><span class="oa-sep">&rsaquo;</span><a href="dn631258(v=win.10).html">Wallet for Windows Phone Store apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a oa-ancestor" href="br229572(v=win.10).html">Managing user info</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Authentication and User Identity</span></li><li><span class="oa-a oa-nolink">Managing user contacts and appointments</span></li><li><span class="oa-a oa-ancestor oa-nolink">Wallet for Windows Phone Store apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn631258(v=win.10).html">Wallet for Windows Phone Store apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn631257(v=win.10).html">Quickstart: Using the Windows Phone 8.1 Wallet APIs</a></li><li><a class="oa-a oa-current" href="dn631256(v=win.10).html" aria-current="page">Quickstart: Creating and distributing wallet item packages (.mswallet files)</a></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Quickstart: Creating and distributing Wallet item packages (.mswallet files)</h1>
+
+					<p>This topic describes how to create Wallet item packages that can be distributed to users.</p>
+<p>A Wallet item package is a zip container, with the .mswallet file extension, containing images and metadata (XML) that fully describes a personalized Wallet item that can be added to Wallet, such as a boarding pass, membership card, ticket, deal, payment instrument or a general card. Instead of adding items using the Wallet APIs, you can define these packages and your users can import them into Wallet. The added benefit of this approach is that the user doesn't have to have a particular app installed in order to add Wallet items from you into their Wallet.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<h3 id="how-a-wallet-item-package-is-imported-into-wallet">How a Wallet item package is imported into Wallet.</h3>
+<p>There are multiple ways a package can be imported into Wallet. The following table describes each scenario.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>User selects a .mswallet item from a website</td>
+<td>The user will be prompted to add the item to Wallet.</td>
+</tr>
+<tr class="even">
+<td>User selects a .mswallet item from an email</td>
+<td>The user will be prompted to add the item to Wallet</td>
+</tr>
+<tr class="odd">
+<td>The phone fetches an updated .mswallet item from a 3rd party service</td>
+<td>The item will be downloaded from the 3rd party service without prompting the user. This happens when the user opens Wallet or when they tap <strong>refresh</strong>. The system will try to download an update for each package that has a <strong>WebServiceUrl</strong> and <strong>AuthenticationToken</strong> defined.</td>
+</tr>
+<tr class="even">
+<td>An app adds Wallet item package using the Wallet APIs.</td>
+<td>The app uses the <a href="https://msdn.microsoft.com/en-us/library/Dn631328" data-linktype="external"><strong>ImportItemAsync</strong></a> method to process a Wallet item package. The package must be associated with the app. The API will prompt the user whether they want to add &amp; review if it’s a new item as appropriate. This scenario is demonstrated in the <a href="https://go.microsoft.com/fwlink/p/?linkid=393299" data-linktype="external">Wallet Quickstart sample</a>. For more information about the Wallet APIs, see <a href="dn631257(v=win.10).html" data-linktype="relative-path">Quickstart: Using the Windows Phone 8.1 Wallet APIs</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="files-in-a-wallet-item-package">Files in a Wallet item package</h3>
+<p>Wallet item packages are stored as a zipped package with the .mswallet file extension (ex. "BlueYonder.mswallet") and have the mime type <em>application/vnd.ms.wallet</em>. The following files must be placed at the root level of the package.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The files must be named as they are shown in the table.</p>
+<table>
+<thead>
+<tr class="header">
+<th>File Name</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>WalletItem.xml</td>
+<td>Required</td>
+<td>An XML file that describes the item.</td>
+</tr>
+<tr class="even">
+<td>Logo99x99.png</td>
+<td>Required</td>
+<td>Small logo of the Wallet item.</td>
+</tr>
+<tr class="odd">
+<td>Logo159x159.png</td>
+<td>Required</td>
+<td>Medium logo of the Wallet item.</td>
+</tr>
+<tr class="even">
+<td>Logo336x336.png</td>
+<td>Required</td>
+<td>Large logo of the Wallet item.</td>
+</tr>
+<tr class="odd">
+<td>Logo.png</td>
+<td>Optional</td>
+<td>The logo of the issuer of this item.</td>
+</tr>
+<tr class="even">
+<td>HeaderBackground.png</td>
+<td>Optional</td>
+<td>The image to display behind the header of the item.</td>
+</tr>
+<tr class="odd">
+<td>BodyBackground.png</td>
+<td>Optional</td>
+<td>The image to display behind the body of the item.</td>
+</tr>
+<tr class="even">
+<td>PromotionalImage.png</td>
+<td>Optional</td>
+<td>The image to display on the back of the item.</td>
+</tr>
+<tr class="odd">
+<td>Locale folders</td>
+<td>Optional</td>
+<td>Each folder can contain localized string and image assets. For more information, see Multi-language support</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>When creating a Wallet item package, create the files described in the preceding table and add them to a Zip file and make sure the file is given the extension .mswallet. To test your package, send it to yourself as an email and when the email arrives on your phone, click on the attachment to import the package into Wallet.</p>
+<h3 id="walletitemxml">WalletItem.xml</h3>
+<p>The definition of the Wallet item is contained in a file called WalletItem.xml in your package. This is an XML file that describes the type of item, the colors you want to use and various other properties. This XML file must adhere to the WalletItem.xsd schema. The schema can be downloaded from <a href="https://go.microsoft.com/fwlink/p/?linkid=394128" data-linktype="external">here</a>. The following table describes the elements that can be defined in a WalletItem.xml file.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Element Name</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Version</td>
+<td>Required</td>
+<td>Version number of the Wallet item package. Only a value of <strong>1</strong> is supported.</td>
+</tr>
+<tr class="even">
+<td>Id</td>
+<td>Required</td>
+<td>Identifier of the Wallet item. This value is only required if you are enabling updates of the item through a web service and you have therefore supplied a value for <strong>WebServiceUrl</strong> and <strong>AuthenticationToken</strong>.</td>
+</tr>
+<tr class="odd">
+<td>WebServiceUrl</td>
+<td>Required for updates.</td>
+<td>URL of the 3rd party service from which updates will be pulled by the phone. Must be <strong>https://</strong> unless the device is developer unlocked.</td>
+</tr>
+<tr class="even">
+<td>AuthenticationToken</td>
+<td>Required for updates.</td>
+<td>Used for authenticating the item with the 3rd party service.</td>
+</tr>
+<tr class="odd">
+<td>ProductId</td>
+<td>Optional</td>
+<td>Id of the application associated with the item.</td>
+</tr>
+<tr class="even">
+<td>Kind</td>
+<td>Required</td>
+<td>Identifies the type of the item. The following list defines all valid values for this element.
+<p></p>
+Deal
+General
+PaymentInstrument
+Ticket
+BoardingPass
+MembershipCard</td>
+</tr>
+<tr class="odd">
+<td>DisplayName</td>
+<td>Required</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>IssuerDisplayName</td>
+<td>Required</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>HeaderColor</td>
+<td>Required</td>
+<td>Specify color in #rrggbb format.</td>
+</tr>
+<tr class="even">
+<td>BodyColor</td>
+<td>Required</td>
+<td>Specify color in #rrggbb format.</td>
+</tr>
+<tr class="odd">
+<td>HeaderFontColor</td>
+<td>Optional</td>
+<td>Specify color in #rrggbb format.</td>
+</tr>
+<tr class="even">
+<td>BodyFontColor</td>
+<td>Optional</td>
+<td>Specify color in #rrggbb format.</td>
+</tr>
+<tr class="odd">
+<td>LogoText</td>
+<td>Optional</td>
+<td>This is displayed at the top of the item's details view beside the logo image, if one was provided.</td>
+</tr>
+<tr class="even">
+<td>ExpirationDate</td>
+<td>Optional</td>
+<td>W3C date as a string.</td>
+</tr>
+<tr class="odd">
+<td>Barcode\Symbology</td>
+<td>Optional</td>
+<td>Specifies the format of the bar code image to generate. The following list defines all valid values for this element.
+<p></p>
+UPCA
+UPCE
+EAN13
+EAN8
+ITF
+CODE39
+CODE128
+QR
+PDF417
+AZTEC</td>
+</tr>
+<tr class="even">
+<td>Barcode\Value</td>
+<td>Optional</td>
+<td>The data to encode using the specified Barcode\Symbology.</td>
+</tr>
+<tr class="odd">
+<td>DisplayMessage</td>
+<td>Optional</td>
+<td>The message that will be shown in the item's details view.</td>
+</tr>
+<tr class="even">
+<td>IsDisplayMessageLaunchable</td>
+<td>Optional</td>
+<td>Determines whether tapping on the <em>DisplayMessage</em> will launch the app associated with this item. This is only applicable if the <em>ProductId</em> element has been set.</td>
+</tr>
+<tr class="odd">
+<td>DisplayProperties\Header\*</td>
+<td>Optional</td>
+<td>Possible parent elements of one or more Property elements. Each element can only appear once. The number of child Property elements that are allowed for Header, Primary, Secondary, Center and Footer is determines by the WalletItem schema.</td>
+</tr>
+<tr class="even">
+<td>DisplayProperties\Primary\*</td>
+<td>Optional</td>
+<td>Possible parent elements of one or more Property elements. Each element can only appear once. The number of child Property elements that are allowed for Header, Primary, Secondary, Center and Footer is determines by the WalletItem schema.</td>
+</tr>
+<tr class="odd">
+<td>DisplayProperties\Secondary\*</td>
+<td>Optional</td>
+<td>Possible parent elements of one or more Property elements. Each element can only appear once. The number of child Property elements that are allowed for Header, Primary, Secondary, Center and Footer is determines by the WalletItem schema.</td>
+</tr>
+<tr class="even">
+<td>DisplayProperties\Center\*</td>
+<td>Optional</td>
+<td>Possible parent elements of one or more Property elements. Each element can only appear once. The number of child Property elements that are allowed for Header, Primary, Secondary, Center and Footer is determines by the WalletItem schema.</td>
+</tr>
+<tr class="odd">
+<td>DisplayProperties\Footer\*</td>
+<td>Optional</td>
+<td>Possible parent elements of one or more Property elements. Each element can only appear once. The number of child Property elements that are allowed for Header, Primary, Secondary, Center and Footer is determines by the WalletItem schema.</td>
+</tr>
+<tr class="even">
+<td>DisplayProperties\Property\Key</td>
+<td>Optional</td>
+<td>The property key.</td>
+</tr>
+<tr class="odd">
+<td>DisplayProperties\Property\Name</td>
+<td>Optional</td>
+<td>The display name, or label, of the property.</td>
+</tr>
+<tr class="even">
+<td>DisplayProperties\Property\Value</td>
+<td>Optional</td>
+<td>The value of the property.</td>
+</tr>
+<tr class="odd">
+<td>DisplayProperties\Property\NumberFormat</td>
+<td>Optional</td>
+<td>If the value of the property is a number, you can define the number format to use. The following list defines all valid values for this element.
+<p></p>
+Decimal
+Percent
+Exponential
+Currency</td>
+</tr>
+<tr class="even">
+<td>DisplayProperties\Property\CurrencyCode</td>
+<td>Optional</td>
+<td>ISO 4217 currency code. Element cannot be used with NumberFormat or DateTimeFormat.</td>
+</tr>
+<tr class="odd">
+<td>DisplayProperties\Property\DateTimeFormat</td>
+<td>Optional</td>
+<td><p>Format of the property value as a DateTime. The following list defines all valid values for this element.</p>
+<p></p>
+FullDateTime
+LongDate
+LongTime
+MonthDay
+ShortDateTime
+ShortDate
+ShortTime
+YearMonth
+.</td>
+</tr>
+<tr class="even">
+<td>DisplayProperties\Property\AutoDetectLinks</td>
+<td>Optional</td>
+<td>Makes any property value that looks like a phone number, address or URL clickable.</td>
+</tr>
+<tr class="odd">
+<td>DisplayProperties\Property\SummaryViewPosition</td>
+<td>Optional</td>
+<td>If this element exists, it indicates the property to display in the list view and the order that property appears in the list view. The value is an integer and can be either 0 or 1 which determines whether the property is displayed in the first or second position. If set, the value of the property is displayed in the list view without the label. If two properties have this element set, then the values are displayed in “{0}, {1}” format.</td>
+</tr>
+<tr class="even">
+<td>IsMoreTransactionHistoryLaunchable</td>
+<td>Optional</td>
+<td>Determines whether an option to see more transactions is available in the item transactions view. Clicking this option launches the app with an applicable activation event.</td>
+</tr>
+<tr class="odd">
+<td>TransactionHistory\TransactionItem\Description</td>
+<td>Optional</td>
+<td>A description of the transaction.</td>
+</tr>
+<tr class="even">
+<td>TransactionHistory\TransactionItem\DisplayAmount</td>
+<td>Optional</td>
+<td>A string representing the amount of the transaction, for example, <strong>"$123.45"</strong></td>
+</tr>
+<tr class="odd">
+<td>TransactionHistory\TransactionItem\Id</td>
+<td>Optional</td>
+<td>A string identifier of the transaction item. A linked app can refer to this transaction using this ID.</td>
+</tr>
+<tr class="even">
+<td>TransactionHistory\TransactionItem\DisplayLocation</td>
+<td>Optional</td>
+<td>A string representation of where the transaction took place, for example, <strong>"Contoso on 3rd Ave."</strong></td>
+</tr>
+<tr class="odd">
+<td>TransactionHistory\TransactionItem\TransactionDate</td>
+<td>Optional</td>
+<td>The XML datetime of the transaction.</td>
+</tr>
+<tr class="even">
+<td>TransactionHistory\TransactionItem\IgnoreTimeOfDay</td>
+<td>Optional</td>
+<td>Whether to display the time of the transaction, or just the date.</td>
+</tr>
+<tr class="odd">
+<td>TransactionHistory\TransactionItem\IsLaunchable</td>
+<td>Optional</td>
+<td>Whether the user can tap on the transaction item to launch a linked app and get more information. When the linked app is launched in this manner, the will contain the value of the <a href="https://msdn.microsoft.com/en-us/library/Dn609762" data-linktype="external"><strong>ActionKind</strong></a> property on the <a href="https://msdn.microsoft.com/en-us/library/Dn609760" data-linktype="external"><strong>WalletActionActivatedEventArgs</strong></a> will be set to <strong>Transaction</strong>.</td>
+</tr>
+<tr class="even">
+<td><p>RelevantLocations\Location\Latitude</p>
+<p>RelevantLocations\Location\Longitude</p>
+<p>RelevantLocations\Location\Altitude</p>
+<p>RelevantLocations\Location\DisplayMessage</p></td>
+<td>Optional*</td>
+<td><p>If a Location element is specified, then Latitude &amp; Longitude elements must exist. Other elements are optional.</p>
+<p>Zero or more locations where the item is relevant, for example, stores where a loyalty card can be used or the location of a concert where a ticket can be used. All values are doubles, except for Description which is a string.</p></td>
+</tr>
+<tr class="odd">
+<td><p>RelevantDate\Date</p>
+<p>RelevantDate\Description</p></td>
+<td>Optional*</td>
+<td><p>If the RelevantDate element exists then Date must be provided. Description is optional.</p>
+<p>Specifies a single date when then item is relevant, for example the date of the concert.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="example-walletitemxml-file">Example WalletItem.xml file</h3>
+<p>The following XML file shows an example WalletItem.xml file that defines a boarding pass for a fictitious airline called BlueYonder.</p>
+<pre><code class="lang-xml">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;WalletItem&gt;
+  &lt;Version&gt;1&lt;/Version&gt;
+  &lt;Id&gt;5609&lt;/Id&gt;
+  &lt;WebServiceUrl/&gt;
+  &lt;AuthenticationToken/&gt;
+  &lt;ProductId /&gt;
+  &lt;Kind&gt;BoardingPass&lt;/Kind&gt;
+  &lt;DisplayName&gt;Blue Yonder Airlines&lt;/DisplayName&gt;
+  &lt;IssuerDisplayName&gt;Blue Yonder Airlines&lt;/IssuerDisplayName&gt;
+  &lt;Barcode&gt;
+    &lt;Symbology&gt;QR&lt;/Symbology&gt;
+    &lt;Value&gt;e.g. 012345678&lt;/Value&gt;
+  &lt;/Barcode&gt;
+  &lt;DisplayMessage /&gt;
+  &lt;HeaderColor&gt;#d4edff&lt;/HeaderColor&gt;
+  &lt;BodyColor&gt;#006fbf&lt;/BodyColor&gt;
+  &lt;HeaderFontColor&gt;#00094d&lt;/HeaderFontColor&gt;
+  &lt;BodyFontColor&gt;#fbfcfe&lt;/BodyFontColor&gt;
+  &lt;LogoText /&gt;
+  &lt;DisplayProperties&gt;
+    &lt;Header&gt;
+      &lt;Property&gt;
+        &lt;Key&gt;Hd1&lt;/Key&gt;
+        &lt;Name&gt;Gate&lt;/Name&gt;
+        &lt;Value&gt;A2&lt;/Value&gt;
+      &lt;/Property&gt;
+    &lt;/Header&gt;
+    &lt;Primary&gt;
+      &lt;Property&gt;
+        &lt;Key&gt;Pr1&lt;/Key&gt;
+        &lt;Name&gt;New York City&lt;/Name&gt;
+        &lt;Value&gt;NYC&lt;/Value&gt;
+      &lt;/Property&gt;
+      &lt;Property&gt;
+        &lt;Key&gt;Pr2&lt;/Key&gt;
+        &lt;Name&gt;Seattle&lt;/Name&gt;
+        &lt;Value&gt;SEA&lt;/Value&gt;
+      &lt;/Property&gt;
+    &lt;/Primary&gt;
+    &lt;Secondary&gt;
+      &lt;Property&gt;
+        &lt;Key&gt;Bp1&lt;/Key&gt;
+        &lt;Name&gt;BOARDS&lt;/Name&gt;
+        &lt;Value&gt;7:50A&lt;/Value&gt;
+      &lt;/Property&gt;
+      &lt;Property&gt;
+        &lt;Key&gt;Bp2&lt;/Key&gt;
+        &lt;Name&gt;DEPARTS&lt;/Name&gt;
+        &lt;Value&gt;10:20A&lt;/Value&gt;
+      &lt;/Property&gt;
+      &lt;Property&gt;
+        &lt;Key&gt;Bp3&lt;/Key&gt;
+        &lt;Name&gt;Flight&lt;/Name&gt;
+        &lt;Value&gt;1503&lt;/Value&gt;
+      &lt;/Property&gt;
+      &lt;Property&gt;
+        &lt;Key&gt;Bp4&lt;/Key&gt;
+        &lt;Name&gt;ZONE&lt;/Name&gt;
+        &lt;Value&gt;4&lt;/Value&gt;
+      &lt;/Property&gt;
+    &lt;/Secondary&gt;
+    &lt;Footer&gt;
+      &lt;Property&gt;
+        &lt;Key&gt;Ft1&lt;/Key&gt;
+        &lt;Name&gt;Passenger&lt;/Name&gt;
+        &lt;Value&gt;Darrin DeYoung&lt;/Value&gt;
+      &lt;/Property&gt;
+      &lt;Property&gt;
+        &lt;Key&gt;Ft2&lt;/Key&gt;
+        &lt;Name&gt;Seat&lt;/Name&gt;
+        &lt;Value&gt;20C&lt;/Value&gt;
+      &lt;/Property&gt;
+    &lt;/Footer&gt;
+  &lt;/DisplayProperties&gt;
+&lt;/WalletItem&gt;
+</code></pre>
+<p><strong>Tip</strong>&nbsp;&nbsp;To set the Name or Value fields of a property to blank, use a non-breaking space. This is illustrated in the following XML examples.</p>
+<p>&nbsp;</p>
+<p>Setting the Name field of a property to be blank</p>
+<pre><code class="lang-xml">&lt;!-- Setting the Name to blank --&gt;
+&lt;Property&gt;
+  &lt;Key&gt;17&lt;/Key&gt;
+  &lt;Name&gt;&amp;#160;&lt;/Name&gt;
+  &lt;Value&gt;MyValue&lt;/Value&gt;
+&lt;/Property&gt;
+</code></pre>
+<p>Setting the Value field of a property to be blank</p>
+<pre><code class="lang-xml">&lt;!-- Setting the Value to blank --&gt;
+&lt;Property&gt;
+  &lt;Key&gt;17&lt;/Key&gt;
+  &lt;Name&gt;My name or label&lt;/Name&gt;
+  &lt;Value&gt;&amp;#160;&lt;/Value&gt;
+&lt;/Property&gt;
+</code></pre>
+<h3 id="multi-language-support">Multi-language support</h3>
+<p>Wallet item packages support multiple languages so that the user will be a able to view your card in the language they've chosen for their phone. Localized content is located within locale-specific subdirectories of the package. Each locale folder can contain a single strings.txt file, which follows the text resource format. For more information, see <a href="https://msdn.microsoft.com/library/vstudio/s9eey0h7(v=vs.90).aspx" data-linktype="external">Resources in Text File Format</a>. Let's consider the following property element from BlueYonder boarding pass that was described in the preceding section, Example WalletItem.xml file.</p>
+<pre><code class="lang-xml">&lt;Property&gt;
+  &lt;Key&gt;Bp3&lt;/Key&gt;
+  &lt;Name&gt;Flight&lt;/Name&gt;
+  &lt;Value&gt;1503&lt;/Value&gt;
+&lt;/Property&gt;
+</code></pre>
+<p>When a user has their phone set to German and views this card, it would be a better experience if the labels and values for all properties on the card were displayed in German. For example, we'd like to display the <em>Flight</em> label as <em>Flug</em> in this example. To enable this scenario in the Wallet item package, perform the following steps.</p>
+<ol>
+<li><p>Create a folder in the package with the name <strong>de-DE</strong>. This is the BCP-47 directory name for German.</p>
+</li>
+<li><p>In the folder you just created, add a text file called <strong>strings.txt</strong>. This is the text file that will contain the translations for this language.</p>
+</li>
+<li><p>Open strings.txt in your favorite text editor and add the following lines.</p>
+<pre><code>    ; Label for the flight property
+     Flight=Flug 
+</code></pre>
+<p>The first line in the preceding example is an optional comment that you can add to clearly identify the intent of the translation.</p>
+</li>
+<li><p>Save strings.txt.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;If you want to save and use German characters, save your text file using <strong>Unicode</strong> encoding rather than using a specific ANSI code page.</p>
+</li>
+<li><p>Repeat steps 1 to 4 for every language you want to support.</p>
+</li>
+</ol>
+<p>Locale folders can also contain locale-specific versions of any of the images for the item. The images must have the same name as the images in the root folder, for example <strong>\de-DE\Logo99x99.png</strong>. If a locale-specific image asset is not found for the current locale, the image in the root folder will be used instead.</p>
+<p>Localized content is contained under separate subdirectories of the root of the Wallet item package, in BCP-47 directory names. The closest match to the user's current language settings are used. For example, if only es-ES is supplied in the package and the current locale is es-MX then es-ES will be used.</p>
+<h3 id="associating-a-wallet-item-package-with-your-app">Associating a Wallet item package with your app</h3>
+<p>In the BlueYonder boarding pass that was described in the preceding section, Example WalletItem.xml file, the ProductId element was empty. This means that when the card is imported into Wallet it will not be associated with an app. This is advantageous, on one hand, because it means you don't have to have an app on the user's phone in order to promote your brand in Wallet. On the other hand, if the user has your app installed, the app will not be able to manage this boarding pass because it is not associated with your app. To link the card to your app, the ProductId element has to be set with the Id of your app. You can find that value in the Package.appxmanifest file of your app project. The following shows what this line looks like in a Package.appxmanifest file.</p>
+<pre><code class="lang-csharp">&lt;mp:PhoneIdentity PhoneProductId="7cc7ccfd-973c-49b4-b7ca-1b05cd725705" PhonePublisherId="00000000-0000-0000-0000-000000000000" /&gt;
+</code></pre>
+<h3 id="updating-a-wallet-item-package">Updating a Wallet item package</h3>
+<p>Whenever Wallet is opened by the user or the user taps refresh, the phone will attempt to update the contents of each card that has a <strong>WebServiceUrl</strong> and <strong>AuthenticationToken</strong> defined. This is done by making a GET request to the RESTful web service service identified by the <strong>WebServiceUrl</strong> of the Wallet item. The following is an example of a request the phone makes to get an update for an item.</p>
+<p><code> https://WebServiceUrl/1/walletitems/id</code></p>
+<p>WebServiceUrl is the value of the <strong>WebServiceUrl</strong> property on the Wallet item and Id is the Id of the item to be updated. The <strong>AuthenticationToken</strong> that was provided in the WalletItem.xml file for this item will be automatically added as a header in the GET request. The web service should verify that this header value is valid when handling each request from Wallet.</p>
+<p>If the above request is successful, the updated Wallet item package will be downloaded by the phone and the Wallet item will be updated. The following table lists the HTTP responses that the web service should provide.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td>HTTP response code</td>
+<td>Description</td>
+</tr>
+<tr class="even">
+<td>200</td>
+<td>Success. The response payload contains the updated data for the specified item.</td>
+</tr>
+<tr class="odd">
+<td>401</td>
+<td>Request was not authorized. For example, an invalid <strong>AuthenticationToken</strong> was supplied in the header of the GET request or the Id of the item is invalid.</td>
+</tr>
+<tr class="even">
+<td>304</td>
+<td>If the specified item has been updated previously by Wallet, the GET request will contain an If-Modified-Since header. If the web service determines that the item has not been modified since the value specified in this header, it should send a 304 response code.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p><strong>Important</strong>&nbsp;&nbsp;Wallet stops making any further requests for updates from the web service if it receives 100 service failure responses, HTTP codes of 300 or greater, and if it has received service failures for 30 consecutive days from this web service At that point, you will not be able to deliver new updates for Wallet items that were affected and must instead supply new Wallet item packages with new Ids.</p>
+<p>&nbsp;</p>
+<h3 id="error-codes-when-manually-importing-a-package">Error codes when manually importing a package</h3>
+<p>If an error occurs when a user tries to import a .mswallet package manually, the UI will display an error message. The following table lists the possible HRESULT error codes that will be displayed to the user.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td>HRESULT error code</td>
+<td>Description</td>
+</tr>
+<tr class="even">
+<td>0x803A0050</td>
+<td>The <strong>Version</strong> element in WalletItem.xml is missing or its value is not 1.</td>
+</tr>
+<tr class="odd">
+<td>0x803A0051</td>
+<td>The <strong>ProductId</strong> element in WalletItem.xml has an invalid value. Specify a GUID enclosed in curly braces {}.</td>
+</tr>
+<tr class="even">
+<td>0x803A0052</td>
+<td>The <strong>Id</strong> element is missing. It must be supplied when a value for <strong>WebServiceUrl</strong> has been specified. If no value for <strong>WebServiceUrl</strong> exists, you can omit a value for <strong>Id</strong> because one will be auto-generated internally. The app can find all items using <a href="https://msdn.microsoft.com/en-us/library/Dn631321" data-linktype="external"><strong>GetItemsAsync</strong></a>.</td>
+</tr>
+<tr class="odd">
+<td>0x803A0053</td>
+<td>The <strong>Kind</strong> element in WalletItem.xml has an invalid value.</td>
+</tr>
+<tr class="even">
+<td>0x803A0054</td>
+<td>A <strong>Location</strong> element in WalletItem.xml has missing or invalid child elements. Verify that the <strong>Latitude</strong> and <strong>Longitude</strong> child elements exist and are valid.</td>
+</tr>
+<tr class="odd">
+<td>0x803A0055</td>
+<td>Verify that the values for all <strong>Color</strong> elements such as <strong>HeaderColor, BodyColor, HeaderFontColor, BodyFontColor</strong>. The values should be specified in #rrggbb format.</td>
+</tr>
+<tr class="even">
+<td>0x803A0056</td>
+<td>The <strong>ExpirationDate</strong> element in WalletItem.xml contains an invalid value.</td>
+</tr>
+<tr class="odd">
+<td>0x803A0057</td>
+<td>The value of the <strong>WebServiceUrl</strong> element in WalletItem.xml is invalid. It must start with https:// unless the device is developer-unlocked, in which case it can alternatively begin with http://.</td>
+</tr>
+<tr class="even">
+<td>0x803A0058</td>
+<td>WalletItem.xml must contain a value for <strong>AuthenticationToken</strong>, if it contains a value for the <strong>WebServiceUrl</strong> element.</td>
+</tr>
+<tr class="odd">
+<td>0x803A0060</td>
+<td>The <strong>DisplayName</strong> element is missing from WalletItem.xml.</td>
+</tr>
+<tr class="even">
+<td>0x803A0061</td>
+<td>The <strong>IssuerDisplayName</strong> element is missing from WalletItem.xml.</td>
+</tr>
+<tr class="odd">
+<td>0x803A0062</td>
+<td>The <strong>Date</strong> or <strong>Description</strong> child elements are missing from a <strong>TransationItem</strong> element in WalletItem.xml or the value of a child element of <strong>TransactionItem</strong> is invalid.</td>
+</tr>
+<tr class="even">
+<td>0x803A0063</td>
+<td>A child element of the <strong>Property</strong> element in WalletItem.xml contains an invalid value.</td>
+</tr>
+<tr class="odd">
+<td>0x803A0064</td>
+<td>The <strong>Symbology</strong> element in WalletItem.xml contains an invalid value.</td>
+</tr>
+<tr class="even">
+<td>0x803A0065</td>
+<td>The Wallet item package is missing one or more required images - Logo99x99.png, Logo159x159.png or Logo336x336.png.</td>
+</tr>
+<tr class="odd">
+<td>0x803A0066</td>
+<td>A strings.txt file from a locale folder in the Wallet item package could not be parsed.</td>
+</tr>
+<tr class="even">
+<td>0x803A0067</td>
+<td>A <strong>Relevant</strong> date element is missing a Date child element or a child element contains an invalid value.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="summary-and-next-steps">Summary and next steps</h2>
+<p>To see Wallet item packages in action, you download the following packages and email them to the account associated with your phone. You an then tap on the attachment in the email and import that package into Wallet.</p>
+<ul>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=394129" data-linktype="external">Blue Yonder example Wallet item package.</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=394131" data-linktype="external">Adventure Works example Wallet item package.</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=394132" data-linktype="external">Tailspin Toys example Wallet item package.</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=394134" data-linktype="external">Northwind Traders example Wallet item package.</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=394135" data-linktype="external">Coho Winery example Wallet item package.</a></li>
+</ul>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="dn631257(v=win.10).html" data-linktype="relative-path">Quickstart: Using the Windows Phone 8.1 Wallet APIs</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=394128" data-linktype="external">WaletItem.xsd schema definition</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn631256(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn631256(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn631256(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

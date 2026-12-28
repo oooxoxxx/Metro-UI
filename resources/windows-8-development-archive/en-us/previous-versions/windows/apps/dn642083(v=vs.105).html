@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementing contact bindings in a Windows Phone Silverlight 8.1 app - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a oa-ancestor" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642080(v=vs.105).html">Supported features for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn642084(v=vs.105).html">Platform compatibility and breaking changes for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn655124(v=vs.105).html">Differences in Windows Phone 8.1 feature behavior for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn642081(v=vs.105).html">Upgrade Windows Phone 8 apps to Windows Phone Silverlight 8.1</a></li><li><a class="oa-a" href="dn655122(v=vs.105).html">Prepare your Windows Phone Silverlight 8.1 app for publishing</a></li><li><a class="oa-a oa-current" href="dn642083(v=vs.105).html" aria-current="page">Implementing contact bindings in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn642079(v=vs.105).html">Implementing online media extensibility in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn744304(v=vs.105).html">Integrating with the Me card in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn642086(v=vs.105).html">Continue your Windows Phone Silverlight 8.1 app after calling a file picker</a></li><li><a class="oa-a" href="dn642085(v=vs.105).html">Choosing MPNS or WNS for a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn655125(v=vs.105).html">Implementing a Share target in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn655123(v=vs.105).html">Implementing appointment provider activation in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn655126(v=vs.105).html">Using MediaCapturePreviewSink to preview video in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn643752(v=vs.105).html">Upgrade calls from cellular to VoIP in a Windows Phone Silverlight 8.1 app</a></li></ul></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Implementing contact bindings in a Windows Phone Silverlight 8.1 app</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<h2 id="example-walkthrough">Example walkthrough</h2>
+<p>This topic walks you through an example app that implements custom contacts. This example includes a foreground app and a background agent. To make the sample code in this example more concise and readable, the code uses some helper methods for common tasks that are not described in detail. To view the complete, working sample, including all of the helper methods, see <a href="https://go.microsoft.com/fwlink/p/?linkid=393315" data-linktype="external">Contact Bindings Sample</a>.</p>
+<h3 id="update-your-app-manifest-file">Update your app manifest file</h3>
+<p>To implement contact bindings, your app must declare the required extensions in the WMAppManifest.xml file of your Silverlight 8.1 project.</p>
+<p>Add the People_Connect and the People_Connect_Manual extensions to your app manifest. In <strong>Solution Explorer</strong>, under <strong>Properties</strong>, right-click WMAppManifest.xml, and then click <strong>View Code</strong>. If your app manifest doesn’t already contain an Extensions element, create one following the Tokens element. Add the following Extension elements inside the Extensions element.</p>
+<pre><code>&lt;Extension ExtensionName="People_Connect" ConsumerID="{bedab396-3404-490c-822e-13309c687e97}" TaskID="_default" /&gt;
+&lt;Extension ExtensionName="People_Connect_Manual" ConsumerID="{bedab396-3404-490c-822e-13309c687e97}" TaskID="_default" /&gt;
+</code></pre>
+<p>If you don’t include the People_Connect extension in your app, the tile for your contact bindings will not appear on the <strong>connect</strong> pivot in the People Hub. If you don’t include the People_Connect_Manual extension, your app name will not appear when the user taps <strong>add apps</strong> on the <strong>connect</strong> pivot to manually add a contact binding.</p>
+<h3 id="add-uri-mapping-to-appxamlcs">Add URI mapping to App.xaml.cs</h3>
+<p>When your app implements contact bindings, the system launches your app when the user taps your app’s tile in the <strong>connect</strong> pivot for a contact in the People Hub. When this occurs, the launch URI contains the query string parameter action=Show_Contact and the parameter contact_ids, which indicate which contact binding your app should display content for. If your app registered as supporting manual connect for contact bindings, the system also launches your app if the user taps <strong>add apps</strong> in a contact for which a binding doesn’t already exist, selects your app, and then taps your app’s <strong>connect</strong> tile. In this case, the action query string parameter in the launch URI will be Connect_Contact and the ID of the contact binding that is being manually bound. Add a URI mapping class that derives from <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.urimapperbase(v=VS.105)" data-linktype="external">UriMapperBase</a> to your app.xaml.cs file to intercept the launch URI, parse it, and then navigate to the relevant page for the action. The following example shows a URI mapper that navigates to ShowContact.xaml and ManualConnect.xaml based on the action query string parameter. If your app doesn’t support manual connect, you can leave out that code block. This example directs all other launch URIs to MainPage.xaml. Your can implement this differently based on the needs of your app.</p>
+<pre><code class="lang-csharp">class AssociationUriMapper : UriMapperBase
+{
+    public override Uri MapUri(Uri uri)
+    {
+        System.Diagnostics.Debug.WriteLine("AssociationUriMapper (old) : " + uri.ToString());
+
+        // send all links to MainPage.xaml by default
+        Uri newUri = new Uri("/MainPage.xaml", UriKind.Relative);
+
+        string uriAsString = uri.ToString();
+
+        // Before navigating to one of the contact binding pages, check to make sure the user is signed in
+        if (!string.IsNullOrEmpty(App.MyAppSettings.AuthTokenSetting))
+        {
+            // change the deep link URI to land on the right page
+            // e.g.: /PeopleExtension?action=Show_Contact&amp;contact_ids=2002
+            // becomes /MainPage.xaml?action=Show_Contact&amp;contact_ids=2002
+
+            if (uriAsString.Contains("Show_Contact"))
+            {
+                // When the system includes "Show_Contact" in the uri, the user tapped the connect tile for
+                // one of your app's contact bindings.
+
+                // keep the parameters and send to MainPage.xaml
+                string parameters = uriAsString.Substring(uriAsString.IndexOf('?'));
+                newUri = new Uri("/ShowContact.xaml" + parameters, UriKind.Relative);
+            }
+            else if (uriAsString.Contains("Connect_Contact"))
+            {
+                // This is an optional scenario. See ManualConnect.xaml.cs.
+                // When the system includes "Connect_Contact" in the uri, the user is attempting to 
+                // manually bind a contact to your app.
+
+                string offsetQueryParams = uri.ToString().Substring(uriAsString.IndexOf('&amp;') + 1);
+                string[] args = offsetQueryParams.Split('=');
+
+                if (args[0] == "binding_id")
+                {
+                    // Map the uri to ShowContact.xaml and include the ID of the contact binding
+                    // in the query string params
+                    return new Uri("/ManualConnect.xaml?id=" + args[1], UriKind.Relative);
+                }
+            }
+
+        }
+
+        System.Diagnostics.Debug.WriteLine("AssociationUriMapper (new) : " + newUri.ToString());
+        return newUri;
+    }
+}
+</code></pre>
+<p>For your URI mapper to be called when your app navigates, you must set it to the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.frame.urimapper(v=VS.105)" data-linktype="external">UriMapper</a> property of the root frame.</p>
+<pre><code class="lang-csharp">RootFrame.UriMapper = new AssociationUriMapper();
+</code></pre>
+<h3 id="handling-user-sign-in-and-sign-out">Handling user sign-in and sign-out</h3>
+<p>An app that uses contact bindings should create contact bindings when the user signs in to your web service through your app, and then delete the contact bindings when the user signs out. The code example below shows a helper method, CreateContactBindings, which creates contact bindings based on contact data from the app’s web service. First, the method retrieves a new instance of ContactBindingManager. Next, the app’s proprietary method for retrieving contact information from the server is called. In this example, the server method returns the contact data as a list of MyContactData helper objects. After the server contacts are retrieved, the method loops over each contact and crates a new <a href="https://go.microsoft.com/fwlink/p/?linkid=394873" data-linktype="external">ContactBinding</a> object with a call to <a href="https://go.microsoft.com/fwlink/p/?linkid=394942" data-linktype="external">CreateContactBinding</a>. When you call this method, you pass in the remote ID that your service uses to identify the contact. You will use this ID to retrieve data for the bound contact in other contact operations.</p>
+<p>Next, populate the contact binding with data from the remote contact, such as the name and email address of the contact. The system uses this data to attempt to match local contacts on the device with remote contacts from your service. The more fields of data you provide, the more likely it is that the system will be able to match a contact. If you save a contact binding for a contact that does not currently exist on the device, the contact binding will be established if that contact is added to the device later. If the supplied data for a remote contact differs from the local contact data and therefore the system fails to associate the contacts, the user can use manual connect to create a binding.</p>
+<p>After the <a href="https://go.microsoft.com/fwlink/p/?linkid=394873" data-linktype="external">ContactBinding</a> is populated, it is saved with a call to <a href="https://go.microsoft.com/fwlink/p/?linkid=394947" data-linktype="external">SaveContactBindingAsync</a>.</p>
+<p>Be sure to add a using directive for the <a href="https://go.microsoft.com/fwlink/p/?linkid=394900" data-linktype="external">Windows.Phone.PersonalInformation</a> namespace to the file.</p>
+<pre><code class="lang-csharp">private async Task CreateContactBindingsAsync()
+{
+    ContactBindingManager bindingManager = await ContactBindings.GetAppContactBindingManagerAsync();
+
+    // Simulate call to web service
+    List&lt;ServerApi.MyContactData&gt; bindings = ServerApi.GetContactsFromWebServiceAsync();
+
+    foreach (ServerApi.MyContactData binding in bindings)
+    {
+        ContactBinding myBinding = bindingManager.CreateContactBinding(binding.RemoteId);
+
+        // This information is not displayed on the Contact Page in the People Hub app, but 
+        // is used to automatically link the contact binding with existent phone contacts.
+        // Add as much information as possible for the ContactBinding to increase the 
+        // chances to find a matching Contact on the phone.
+        myBinding.FirstName = binding.GivenName;
+        myBinding.LastName = binding.FamilyName;
+        myBinding.EmailAddress1 = binding.Email;
+        myBinding.Name = binding.CodeName;                
+
+        // Don't crash if one binding fails, log the error and continue saving
+        try
+        {
+            await bindingManager.SaveContactBindingAsync(myBinding);
+        }
+        catch (Exception e)
+        {
+            Logger.Log("MainPage", "Binding (" + binding.RemoteId + ") failed to save. " + e.Message);
+        }
+    }
+
+}
+</code></pre>
+<p>The following code example shows the Click handler in MainPage.xaml.cs for a sign-in button. How to implement user authentication in your app is your choice, and is not included in this example. After the user is authenticated, save the user ID and authentication token to <a href="https://msdn.microsoft.com/en-us/library/system.io.isolatedstorage.isolatedstoragesettings(v=VS.105)" data-linktype="external">IsolatedStorageSettings</a> so other processes in your app can determine if the user is signed in and get access to server resources. Next the sign-in handler calls the CreateContactBindings helper method and then logs the results.</p>
+<pre><code class="lang-csharp">async private void Login_Click(object sender, RoutedEventArgs e)
+{
+    //// Do sign-in logic here and store your authentication token using the AppSettings class
+    App.MyAppSettings.AuthTokenSetting = ServerApi.GetAuthTokenFromWebService();
+    App.MyAppSettings.UserIdSetting = ServerApi.GetUserIdFromWebService();
+
+
+    // Add contact bindings for every contact information that we get from the web service
+    // This bindings will be automatically linked to existent phone contacts.
+    // The auto-linking is based on name, email or phone numbers match.
+    await CreateContactBindingsAsync();
+
+    // log new bindings
+    {
+        ContactBindingManager manager = await ContactBindings.GetAppContactBindingManagerAsync();
+        foreach (ContactBinding binding in await manager.GetContactBindingsAsync())
+        {
+            Logger.Log("MainPage", "binding = " + binding.RemoteId);
+        }
+    }
+}
+</code></pre>
+<p>In the sign-out <a href="https://msdn.microsoft.com/en-us/library/vs%7cwp_silverlight_8_1%7c%7e%5chtml%5cclick.htm(v=VS.105)" data-linktype="external">Click</a> handler, the existing contact binding’s data is deleted from the system with a call to <a href="https://go.microsoft.com/fwlink/p/?linkid=394882" data-linktype="external">DeleteAllContactBindingsAsync</a>. Then the method clears the user ID and authentication token from <a href="https://msdn.microsoft.com/en-us/library/system.io.isolatedstorage.isolatedstoragesettings(v=VS.105)" data-linktype="external">IsolatedStorageSettings</a> to properly reflect the user’s signed-out status.</p>
+<pre><code class="lang-csharp">async private void Logout_Click(object sender, RoutedEventArgs e)
+{
+    ContactBindingManager bindingManager = await ContactBindings.GetAppContactBindingManagerAsync();
+    await bindingManager.DeleteAllContactBindingsAsync();
+
+    // Do sign-out logic here and clear the authentication token using the AppSettings class
+    App.MyAppSettings.AuthTokenSetting = "";
+    App.MyAppSettings.UserIdSetting = "";
+
+}
+</code></pre>
+<h3 id="implementing-the-showcontact-action">Implementing the ShowContact action</h3>
+<p>The URI mapper in app.xaml.cs, shown in a previous section, navigates the app to a ShowContact.xaml page when the app is launched after a user taps your app’s <strong>connect</strong> tile for a bound contact. On this page, you can obtain the remote ID you used to create the contact binding, and then use that to retrieve and show your app’s content for the specified content. The following shows an example implementation of the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.page.onnavigatedto(system.windows.navigation.navigationeventargs)(v=VS.105)" data-linktype="external">OnNavigatedTo(NavigationEventArgs)</a> method from ShowContact.xaml.cs. In this example, the remote ID of the contact is displayed as text.</p>
+<pre><code class="lang-csharp">protected override async void OnNavigatedTo(NavigationEventArgs e)
+{
+    base.OnNavigatedTo(e);
+
+    string[] uri = e.Uri.ToString().Split('=');
+
+    if (uri.Length &gt; 1)
+    {
+        string remoteId = Uri.UnescapeDataString(uri[2]);
+        contactInformation.Text = "Displaying contact information for contact with remote ID = " + remoteId;
+    }
+}
+</code></pre>
+<h3 id="implementing-manual-connect-for-contact-bindings">Implementing manual connect for contact bindings</h3>
+<p>Manual connect is an optional feature that gives the app user the option to manually select one of the contact bindings your app has created to associate with a local device contact. This allows the user to “fix” a binding where the remote contact data supplied was not sufficient for the system to match a local contact. As discussed earlier, when the user taps <strong>add apps</strong> on the <strong>connect</strong> pivot, selects your app, and then taps the tile for your app, the system launches your app with a launch URI that the app’s URI mapper navigates to ManualConnect.xaml. This page provides a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.listbox(v=VS.105)" data-linktype="external">ListBox</a> that displays all contact bindings for the app. The following XAML defines the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.listbox(v=VS.105)" data-linktype="external">ListBox</a> and sets up a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.textblock(v=VS.105)" data-linktype="external">TextBlock</a> bound to a property called Name for each data item..</p>
+<pre><code>&lt;StackPanel Margin="10,0,0,10"&gt;
+  &lt;TextBlock Text="Pick the contact you would like to link:" Grid.Row="0"/&gt;
+  &lt;ListBox Name="EntityList" Grid.Row="1"&gt;
+    &lt;ListBox.ItemTemplate&gt;
+      &lt;DataTemplate&gt;
+        &lt;TextBlock Text="{Binding Name}" FontSize="24"/&gt;
+      &lt;/DataTemplate&gt;
+    &lt;/ListBox.ItemTemplate&gt;
+  &lt;/ListBox&gt;
+&lt;/StackPanel&gt;
+</code></pre>
+<p>In the OnNavigatedTo method in the code-behind page, ManualConnect.xaml.cs, the binding ID is parsed from the query string, and the URI encoding is removed. This ID is stored in a class variable so it can be accessed later. Next, an instance of the <a href="https://go.microsoft.com/fwlink/p/?linkid=394866" data-linktype="external">ContactBindingManager</a> class is obtained. All contact bindings that have been created by the app are retrieved using <a href="https://go.microsoft.com/fwlink/p/?linkid=394940" data-linktype="external">GetContactBindingsAsync</a>. The returned list set as the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.itemscontrol.itemssource(v=VS.105)" data-linktype="external">ItemsSource</a> of the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.listbox(v=VS.105)" data-linktype="external">ListBox</a> that was defined in XAML. Finally, a handler for the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.primitives.selector.selectionchanged(v=VS.105)" data-linktype="external">SelectionChanged</a> is registered.</p>
+<pre><code class="lang-csharp">protected override async void OnNavigatedTo(NavigationEventArgs e)
+{
+    base.OnNavigatedTo(e);
+
+    string[] uri = e.Uri.ToString().Split('=');
+
+    if (uri.Length &gt; 1)
+    {
+        bindingId = Uri.UnescapeDataString(uri[2]);
+    }
+
+    contactBindingManager = await ContactBindings.GetAppContactBindingManagerAsync();
+
+    EntityList.ItemsSource = await contactBindingManager.GetContactBindingsAsync();
+
+    EntityList.SelectionChanged += EntityList_SelectionChanged;
+}
+</code></pre>
+<p>When the user selects a contact binding to associate with the specified local contact, the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.primitives.selector.selectionchanged(v=VS.105)" data-linktype="external">SelectionChanged</a> event is raised. The handler for this event casts the selected item as a <a href="https://go.microsoft.com/fwlink/p/?linkid=394873" data-linktype="external">ContactBinding</a> and then calls <a href="https://go.microsoft.com/fwlink/p/?linkid=394921" data-linktype="external">CreateContactBindingTileAsync</a> to create the contact binding association, passing in the binding ID supplied by the system when it launched the app and the selected contact binding. Finally, the handler navigates to a URI that will be mapped to the ShowContact.xaml page.</p>
+<pre><code class="lang-csharp">async void EntityList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+{
+    if (EntityList.SelectedItem != null)
+    {
+        ContactBinding entity = EntityList.SelectedItem as ContactBinding;
+        await contactBindingManager.CreateContactBindingTileAsync(bindingId, entity);
+
+        System.Diagnostics.Debug.WriteLine(string.Format("Bound [{0}] to entity with name [{1}]", bindingId, entity.Name));
+
+        NavigationService.Navigate(new Uri(string.Format("/MainPage.xaml?action=Show_Contact&amp;contact_ids={0}", entity.RemoteId), UriKind.Relative));
+    }
+}
+</code></pre>
+<h3 id="syncing-rich-connect-tile-data-in-a-background-agent">Syncing rich connect tile data in a background agent</h3>
+<p>You can provide up to three images for each contact binding. The system requests these images from your app on an as-needed basis when the user is viewing the <strong>connect</strong> pivot for a contact. Your app must implement a Silverlight <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.scheduler.scheduledtaskagent(v=VS.105)" data-linktype="external">ScheduledTaskAgent</a> that is launched by the system to perform this task. Note that you cannot use a Windows Runtime background task for this feature. To add a new background agent, in <strong>Solution Explorer</strong>, right-click your solution, and then click <strong>Add-&gt;New Project</strong>. In the <strong>Add New Project</strong> dialog, in the left pane, click <strong>Windows Phone Apps</strong>, and then click the <strong>Scheduled Task Agent (Windows Phone Silverlight)</strong> project type. You need to reference the name of the new project when you register the background agent. For this example, the new project is named ContactBindingsAgent. Click <strong>OK</strong>. In the version selector dialog, be sure to select <strong>Windows Phone 8.1</strong>.</p>
+<p>In your main app, add a reference to the background agent project. In <strong>Solution Explorer</strong>, right-click <strong>References</strong>, and then click <strong>Add Reference</strong>. In the <strong>Reference Manager</strong> dialog, click <strong>Solution</strong>, and then in the left pane, click <strong>Projects</strong>. Select the box next to your background agent project, and then click <strong>OK</strong>.</p>
+<p>Update your app’s manifest file to register the background agent with the system. In WMAppManifest.xml, inside the Tasks element, after the DefaultTask element, add the ExtendedTask element. Note that the attribute names should reflect the name you gave your background agent when you created it.</p>
+<pre><code>&lt;ExtendedTask Name="BackgroundTask"&gt;
+  &lt;BackgroundServiceAgent Specifier="ScheduledTaskAgent" Name="ContactBindingsAgent" Source=" ContactBindingsAgent " Type=" ContactBindingsAgent.ScheduledAgent" /&gt;
+&lt;/ExtendedTask&gt;
+</code></pre>
+<p>The following sections walk through the code for the background agent in the ScheduledAgent.cs file created as part of the background agent project. Be sure to add a using directive for the <a href="https://go.microsoft.com/fwlink/p/?linkid=394900" data-linktype="external">Windows.Phone.PersonalInformation</a> and <a href="https://go.microsoft.com/fwlink/p/?linkid=394917" data-linktype="external">Windows.Phone.SocialInformation</a> namespaces to the file. Also, declare a class variable for <a href="https://go.microsoft.com/fwlink/p/?linkid=394866" data-linktype="external">ContactBindingManager</a>.</p>
+<pre><code class="lang-csharp">using Windows.Phone.PersonalInformation;
+using Windows.Phone.SocialInformation;
+</code></pre>
+<pre><code class="lang-csharp">private ContactBindingManager contactBindingManager;
+</code></pre>
+<p>Every background agent needs to override the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.scheduler.scheduledtaskagent.oninvoke(microsoft.phone.scheduler.scheduledtask)(v=VS.105)" data-linktype="external">OnInvoke(ScheduledTask)</a> method. This is the method that the system calls whenever the background agent is triggered. Because the same background agent can be used for multiple tasks, the first thing you need to do is check the name of the ScheduledTask that is passed in. For an online media agent, the task name will be ExtensibilityTaskAgent. &nbsp;Next, get an instance of the <a href="https://go.microsoft.com/fwlink/p/?linkid=394866" data-linktype="external">ContactBindingManager</a> by calling <a href="https://go.microsoft.com/fwlink/?linkid=395000" data-linktype="external">GetAppContactBindingManagerAsync</a>. Then, get the list of operations that the operating system is requesting the agent to perform by calling <a href="https://go.microsoft.com/fwlink/p/?linkid=394892" data-linktype="external">GetOperationQueueAsync</a>. When you have the list, iterate through each operation and handle each one. This example will implement a ProcessOperation helper method that will handle <a href="https://msdn.microsoft.com/en-us/library/windows.phone.socialinformation.downloadrichconnectdataoperation.htm(v=VS.105)" data-linktype="external">DownloadRichConnectDataOperation</a>.</p>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><img src="images/jj206940.alert_caution(en-us,vs.105).gif" title="Important note" class="note" data-linktype="relative-path"><strong>Important Note:</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>The <a href="https://msdn.microsoft.com/en-us/library/windows.phone.socialinformation.downloadrichconnectdataoperation.htm(v=VS.105)" data-linktype="external">DownloadRichConnectDataOperation</a> is sent to the agent every time the user navigates to the <strong>connect</strong> pivot for a phone contact. However, there’s a minimum of 15 minutes between two consecutive invocations.</p></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="lang-csharp">async protected override void OnInvoke(ScheduledTask task)
+{
+
+    this.contactBindingManager = await ContactBindings.GetAppContactBindingManagerAsync(); 
+
+    // Use the name of the task to differentiate between the ExtensilityTaskAgent 
+    // and the ScheduledTaskAgent
+    if (task.Name == "ExtensibilityTaskAgent")
+    {
+        List&lt;Task&gt; inprogressOperations = new List&lt;Task&gt;();
+
+        OperationQueue operationQueue = await SocialManager.GetOperationQueueAsync();
+        ISocialOperation socialOperation = await operationQueue.GetNextOperationAsync();
+
+        while (null != socialOperation)
+        {
+            try
+            {
+                switch (socialOperation.Type)
+                {
+                    case SocialOperationType.DownloadRichConnectData:
+                        await ProcessOperationAsync(socialOperation as DownloadRichConnectDataOperation);
+                        break;
+
+                    default:
+                        // This should never happen
+                        HandleUnknownOperation(socialOperation);
+                        break;
+                }
+
+                // The agent can only use up to 20 MB
+                // Logging the memory usage information for debugging purposes
+                Logger.Log("Agent", string.Format("Completed operation {0}, memusage: {1}kb/{2}kb",
+                   socialOperation.ToString(),
+                   (int)((long)DeviceExtendedProperties.GetValue("ApplicationCurrentMemoryUsage")) / 1024,
+                   (int)((long)DeviceExtendedProperties.GetValue("ApplicationPeakMemoryUsage")) / 1024));
+
+
+                // This can block for up to 1 minute. Don't expect to run instantly every time.
+                socialOperation = await operationQueue.GetNextOperationAsync();
+            }
+            catch (Exception e)
+            {
+                Helpers.HandleException(e);
+            }
+        }
+
+        Logger.Log("Agent", "No more operations in the queue");
+    }
+
+    NotifyComplete();
+}
+</code></pre>
+<p>Background agents have a memory cap that they must not exceed or they will be terminated. This example uses a helper class to log the memory usage for debugging. When all operations are completed, your agent must let the system know that it is done working by calling <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.backgroundagent.notifycomplete(v=VS.105)" data-linktype="external">NotifyComplete()()()</a>.</p>
+<p>The ProcessOperationAsync helper method creates a <strong>connect</strong> tile for each requested contact binding and download up to three images to be displayed on the tile. Because this is a network-intensive operation, a best practice is to perform several network operations in parallel rather than doing them one after another. To help with this, this example uses a helper method, ParallelForEach, which will be shown later in this topic.</p>
+<p>The <a href="https://go.microsoft.com/fwlink/p/?linkid=394948" data-linktype="external">Ids</a> property of the <a href="https://go.microsoft.com/fwlink/p/?linkid=394867" data-linktype="external">DownloadRichConnectDataOperation</a> object that was passed in by the system contains a list of remote IDs for each contact binding to be updated. For each remote ID, data that will be used to populate the tile for the contact binding is retrieved from the app’s web service. Next, the associated contact binding is loaded by calling GetContactBindingByRemoteIdAsync. A new <a href="https://go.microsoft.com/fwlink/p/?linkid=394929" data-linktype="external">ConnectTileData</a> object is created and assigned to the <a href="https://go.microsoft.com/fwlink/p/?linkid=394884" data-linktype="external">TileData</a> property of the contact binding. Next, the title of the tile is set. This is the text that appears below the tile on the <strong>connect</strong> pivot. For each image that will be assigned to the tile, a new <a href="https://go.microsoft.com/fwlink/p/?linkid=394944" data-linktype="external">ConnectTileImage</a> is initialized. The image data for the image is set using <a href="https://go.microsoft.com/fwlink/p/?linkid=394928" data-linktype="external">SetImageAsync</a>, and then the image is added to the <a href="https://go.microsoft.com/fwlink/p/?linkid=394872" data-linktype="external">Images</a> property of the <a href="https://go.microsoft.com/fwlink/p/?linkid=394929" data-linktype="external">ConnectTileData</a> object. Then the contact binding, with the new <strong>connect</strong> tile data, is saved using <a href="https://go.microsoft.com/fwlink/p/?linkid=394947" data-linktype="external">SaveContactBindingAsync</a>. Finally, the method lets the system know that the operation has been processed by calling <a href="https://go.microsoft.com/fwlink/p/?linkid=394867" data-linktype="external">NotifyCompletion</a>.</p>
+<pre><code class="lang-csharp">private async Task ProcessOperationAsync(DownloadRichConnectDataOperation operation)
+{
+    try
+    {
+        await Helpers.ParallelForEach(operation.Ids, async (string remoteId) =&gt;
+            {
+
+                ServerApi.MyTileData myTileData = await ServerApi.GetTileDataFromWebServiceAsync(remoteId);
+
+                ContactBinding binding = await contactBindingManager.GetContactBindingByRemoteIdAsync(remoteId);
+                binding.TileData = new ConnectTileData();
+                binding.TileData.Title = myTileData.Title;
+                foreach (IRandomAccessStream stream in myTileData.Images)
+                {
+                    ConnectTileImage image = new ConnectTileImage();
+                    await image.SetImageAsync(stream);
+                    binding.TileData.Images.Add(image);
+                }                        
+                await contactBindingManager.SaveContactBindingAsync(binding);
+                Logger.Log("Agent", "Finish sync for id = " + remoteId);
+            });
+    }
+    catch (Exception e)
+    {
+        Helpers.HandleException(e);
+    }
+    finally
+    {
+        operation.NotifyCompletion();
+    }
+}
+</code></pre>
+<p>The following code shows the ParallelForEach helper method that executes tasks in parallel up to a default number of six tasks.</p>
+<pre><code class="lang-csharp">public static async Task ParallelForEach&lt;TSource&gt;(IEnumerable&lt;TSource&gt; collection, Func&lt;TSource, Task&gt; work, uint maxTasksRunningInParallel = 6)
+{
+    List&lt;Task&gt; inprogressTasks = new List&lt;Task&gt;();
+    foreach(TSource item in collection)
+    {
+        // limit the number of simultaneous tasks
+        if (inprogressTasks.Count &gt;= maxTasksRunningInParallel)
+        {
+            Task completed = await Task.WhenAny(inprogressTasks);
+            inprogressTasks.Remove(completed);
+        }
+        inprogressTasks.Add(work(item));
+    }
+
+    // wait for all the tasks to complete
+    if (inprogressTasks.Count &gt; 0)
+    {
+        await Task.WhenAll(inprogressTasks);
+        inprogressTasks.Clear();
+    } 
+}
+</code></pre>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn642083(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn642083(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn642083(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

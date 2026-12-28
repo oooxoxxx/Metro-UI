@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understand the DirectX app template's rendering pipeline - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a><span class="oa-sep">&rsaquo;</span><a href="dn481529(v=win.10).html">Get started developing a simple DirectX game for the Windows Store</a><span class="oa-sep">&rsaquo;</span><a href="dn481536(v=win.10).html">Use the Microsoft Visual Studio 2013 DirectX templates</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><ul class="oa-lvl"><li><a class="oa-a" href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a></li><li><a class="oa-a" href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a></li><li><a class="oa-a" href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a></li><li><a class="oa-a oa-ancestor" href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a><ul class="oa-lvl"><li><a class="oa-a" href="hh465061(v=win.10).html">Prerequisites for developing a Windows Store app using DirectX</a></li><li><a class="oa-a oa-ancestor" href="dn481529(v=win.10).html">Get started developing a simple DirectX game for the Windows Store</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn481536(v=win.10).html">Use the Microsoft Visual Studio 2013 DirectX templates</a><ul class="oa-lvl"><li><a class="oa-a" href="dn481540(v=win.10).html">Work with the DirectX app template's device resources</a></li><li><a class="oa-a oa-current" href="dn481534(v=win.10).html" aria-current="page">Understand the DirectX app template's rendering pipeline</a></li><li><a class="oa-a" href="dn481541(v=win.10).html">Work with shaders and shader resources</a></li></ul></li><li><a class="oa-a" href="dn481538(v=win.10).html">Use the WDC DirectX game learning template</a></li></ul></li><li><a class="oa-a" href="hh465077(v=win.10).html">How to set up your DirectX Windows Store app to display a view</a></li><li><a class="oa-a" href="jj126138(v=win.10).html">Roadmap for Windows Store apps using DirectX and C++</a></li></ul></li><li><a class="oa-a" href="br211384(v=win.10).html">Build a Universal Windows 8 app</a></li><li><a class="oa-a" href="hh465051(v=win.10).html">Download, build, and run the Windows SDK samples</a></li></ul></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Understand the DirectX app template's rendering pipeline</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Previously, you looked at how the <strong>DirectX app</strong> template acquired a window and way to draw into it in <a href="dn481540(v=win.10).html" data-linktype="relative-path">Work with the DirectX app template's device resources</a>. Now, you learn how the template builds the graphics pipeline, and where you can hook into it.</p>
+<p>You'll recall that there are two Direct3D interfaces that define the graphics pipeline: <a href="https://msdn.microsoft.com/en-us/library/Dn280493" data-linktype="external"><strong>ID3D11Device</strong></a>, which provides a virtual representation of the GPU and its resources; and <a href="https://msdn.microsoft.com/en-us/library/Dn280498" data-linktype="external"><strong>ID3D11DeviceContext</strong></a>, which represents the graphics processing for the pipeline. Typically, you use an instance of <strong>ID3D11Device</strong> to configure and obtain the GPU resources you need to start processing the graphics in a scene, and you use <strong>ID3D11DeviceContext</strong> to process those resources at each appropriate shader stage in the graphics pipeline. You usually call <strong>ID3D11Device</strong> methods infrequently—that is, only when you set up a scene or when the device changes. On the other hand, you'll call <strong>ID3D11DeviceContext</strong> every time you process a frame for display.</p>
+<p>The <strong>DirectX app</strong> template creates and configures a minimal graphics pipeline, suitable for displaying a simple spinning, vertex-shaded cube. It demonstrates approximately the smallest set of resources necessary for display. As you read the info here, note the limitations of the template and where you may have to extend it to support the scene you want to render.</p>
+<p>Most of the work is done in two files: DeviceResources.cpp in the root of the project, and Sample3DSceneRenderer.cpp in the \Content directory. This topic focuses specifically on the sample implementation provided in Sample3DSceneRenderer.cpp.</p>
+<h2 id="review-the-sample-renderer">Review the sample renderer</h2>
+<p>In the template, the graphics pipeline is defined in the Sample3DSceneRenderer.h and Sample3DSceneRenderer.cpp code files. You can replace the <strong>Sample3DSceneRenderer</strong> class with your own, scene-specific code to:</p>
+<ul>
+<li>Define constant buffers to store your uniform data.</li>
+<li>Define vertex buffers to hold your object vertex data, and corresponding index buffers to enable the vertex shader to walk the triangles correctly.</li>
+<li>Create texture resources and resource views.</li>
+<li>Load your shader objects.</li>
+<li>Update the graphics data to display each frame.</li>
+<li>Draw (render) the graphics to the swap chain.</li>
+</ul>
+<p>The first four processes typically use the <a href="https://msdn.microsoft.com/en-us/library/Dn280493" data-linktype="external"><strong>ID3D11Device</strong></a> interface methods for initializing and managing graphics resources, and the last two use the <a href="https://msdn.microsoft.com/en-us/library/Dn280498" data-linktype="external"><strong>ID3D11DeviceContext</strong></a> interface methods to manage and execute the graphics pipeline.</p>
+<p>An instance of the <strong>Simple3DSceneRenderer</strong> class is created and managed as a member variable on the main project class. The <strong>DeviceResources</strong> instance is managed as a shared pointer across several classes, including the main project class, the <strong>App</strong> view-provider class, and <strong>Simple3DSceneRenderer</strong>. If you replace <strong>Simple3DSceneRenderer</strong> with your own class, consider declaring and assigning the <strong>DeviceResources</strong> instance as a shared pointer member as well:</p>
+<p><code>std::shared_ptr&lt;DX::DeviceResources&gt; m_deviceResources;</code></p>
+<p>Just pass the pointer into the class constructor (or other initialization method) after the <strong>DeviceResources</strong> instance is created in the <strong>Initialize</strong> method of the <strong>App</strong> class. You can also pass a <strong>weak_ptr</strong> reference if instead you want your main class to completely own the <strong>DeviceResources</strong> instance.</p>
+<h2 id="create-your-own-renderer">Create your own renderer</h2>
+<p>The easiest way to start to create your own renderer is to copy the declaration and layouts of the Simple3DSceneRenderer class, and use a similar set of methods. Specifically, those methods are:</p>
+<ul>
+<li><strong>CreateDeviceDependentResources</strong>: Called whenever the scene must be initialized or restarted. Use this method to load your initial vertex data, textures, shaders, and other resources, and to construct the initial constant and vertex buffers. Typically, most of the work here is done with <a href="https://msdn.microsoft.com/en-us/library/Dn280493" data-linktype="external"><strong>ID3D11Device</strong></a> methods, not <a href="https://msdn.microsoft.com/en-us/library/Dn280498" data-linktype="external"><strong>ID3D11DeviceContext</strong></a> methods.</li>
+<li><strong>CreateWindowSizeDependentResources</strong>: Called whenever the window state changes, such as when resizing occurs or when orientation changes. Use this method to rebuild transform matrices, such as those for your camera.</li>
+<li><strong>ReleaseDeviceDependentResources</strong>: Called whenever the current graphics device is lost or changes. Cleans up the scene's Direct3D resources in preparation for scene reinitialization or app closure.</li>
+<li><strong>Update</strong>: Called from the <strong>Update</strong> method on the main project class. Have this method read from any game-state information that affects rendering, such as updates to object position or animation frames, plus any global game data like light levels or changes to game physics. These inputs are used to update the per-frame constant buffers and object data.</li>
+<li><strong>Render</strong>: Called from the <strong>Render</strong> method on the main project class. This method constructs the graphics pipeline, binds the buffers and resources, and invokes the shader stages for the current frame.</li>
+</ul>
+<p>These methods comprise the body of behaviors for rendering a scene with Direct3D using your assets. If you create a new class similar to this one, declare it on the main project class. So this:</p>
+<p><code>std::unique_ptr&lt;Sample3DSceneRenderer&gt; m_sceneRenderer;</code></p>
+<p>becomes this:</p>
+<p><code>std::unique_ptr&lt;MyAwesomeNewSceneRenderer&gt; m_sceneRenderer;</code></p>
+<p>Again, note that this example assumes that the methods have the same signatures in your implementation. If the signatures have changed, review the <strong>App</strong> class's methods, especially the <strong>Render</strong> and <strong>Update</strong> methods, and make the changes accordingly.</p>
+<p>Let's look over the template's scene-rendering methods in more detail.</p>
+<h2 id="implement-the-createdevicedependentresources-method">Implement the CreateDeviceDependentResources method</h2>
+<p><strong>CreateDeviceDependentResources</strong> consolidates all the operations for initializing the scene and its resources using <a href="https://msdn.microsoft.com/en-us/library/Dn280493" data-linktype="external"><strong>ID3D11Device</strong></a> calls. This method assumes that the Direct3D device has just been initialized (or has been recreated) for a scene. So it recreates or reloads all scene-specific graphics resources, such as the vertex and pixel shaders, the vertex and index buffers for objects, and any other resources (for example, as textures and their corresponding views).</p>
+<p>Here's the code for CreateDeviceDependentResources.</p>
+<pre><code class="lang-cpp">void Sample3DSceneRenderer::CreateDeviceDependentResources()
+{
+    // Load shaders asynchronously.
+    auto loadVSTask = DX::ReadDataAsync(L"SampleVertexShader.cso");
+    auto loadPSTask = DX::ReadDataAsync(L"SamplePixelShader.cso");
+
+    // After the vertex shader file is loaded, create the shader and input layout.
+    auto createVSTask = loadVSTask.then([this](const std::vector&lt;byte&gt;&amp; fileData) {
+        DX::ThrowIfFailed(
+            m_deviceResources-&gt;GetD3DDevice()-&gt;CreateVertexShader(
+                &amp;fileData[0],
+                fileData.size(),
+                nullptr,
+                &amp;m_vertexShader
+                )
+            );
+
+        static const D3D11_INPUT_ELEMENT_DESC vertexDesc [] =
+        {
+            { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+            { "COLOR", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+        };
+
+        DX::ThrowIfFailed(
+            m_deviceResources-&gt;GetD3DDevice()-&gt;CreateInputLayout(
+                vertexDesc,
+                ARRAYSIZE(vertexDesc),
+                &amp;fileData[0],
+                fileData.size(),
+                &amp;m_inputLayout
+                )
+            );
+    });
+
+    // After the pixel shader file is loaded, create the shader and constant buffer.
+    auto createPSTask = loadPSTask.then([this](const std::vector&lt;byte&gt;&amp; fileData) {
+        DX::ThrowIfFailed(
+            m_deviceResources-&gt;GetD3DDevice()-&gt;CreatePixelShader(
+                &amp;fileData[0],
+                fileData.size(),
+                nullptr,
+                &amp;m_pixelShader
+                )
+            );
+
+        CD3D11_BUFFER_DESC constantBufferDesc(sizeof(ModelViewProjectionConstantBuffer) , D3D11_BIND_CONSTANT_BUFFER);
+        DX::ThrowIfFailed(
+            m_deviceResources-&gt;GetD3DDevice()-&gt;CreateBuffer(
+                &amp;constantBufferDesc,
+                nullptr,
+                &amp;m_constantBuffer
+                )
+            );
+    });
+
+    // Once both shaders are loaded, create the mesh.
+    auto createCubeTask = (createPSTask &amp;&amp; createVSTask).then([this] () {
+
+        // Load mesh vertices. Each vertex has a position and a color.
+        static const VertexPositionColor cubeVertices[] = 
+        {
+            {XMFLOAT3(-0.5f, -0.5f, -0.5f), XMFLOAT3(0.0f, 0.0f, 0.0f)},
+            {XMFLOAT3(-0.5f, -0.5f,  0.5f), XMFLOAT3(0.0f, 0.0f, 1.0f)},
+            {XMFLOAT3(-0.5f,  0.5f, -0.5f), XMFLOAT3(0.0f, 1.0f, 0.0f)},
+            {XMFLOAT3(-0.5f,  0.5f,  0.5f), XMFLOAT3(0.0f, 1.0f, 1.0f)},
+            {XMFLOAT3( 0.5f, -0.5f, -0.5f), XMFLOAT3(1.0f, 0.0f, 0.0f)},
+            {XMFLOAT3( 0.5f, -0.5f,  0.5f), XMFLOAT3(1.0f, 0.0f, 1.0f)},
+            {XMFLOAT3( 0.5f,  0.5f, -0.5f), XMFLOAT3(1.0f, 1.0f, 0.0f)},
+            {XMFLOAT3( 0.5f,  0.5f,  0.5f), XMFLOAT3(1.0f, 1.0f, 1.0f)},
+        };
+
+        D3D11_SUBRESOURCE_DATA vertexBufferData = {0};
+        vertexBufferData.pSysMem = cubeVertices;
+        vertexBufferData.SysMemPitch = 0;
+        vertexBufferData.SysMemSlicePitch = 0;
+        CD3D11_BUFFER_DESC vertexBufferDesc(sizeof(cubeVertices), D3D11_BIND_VERTEX_BUFFER);
+        DX::ThrowIfFailed(
+            m_deviceResources-&gt;GetD3DDevice()-&gt;CreateBuffer(
+                &amp;vertexBufferDesc,
+                &amp;vertexBufferData,
+                &amp;m_vertexBuffer
+                )
+            );
+
+        // Load mesh indices. Each trio of indices represents
+        // a triangle to be rendered on the screen.
+        // For example: 0,2,1 means that the vertices with indexes
+        // 0, 2 and 1 from the vertex buffer compose the 
+        // first triangle of this mesh.
+        static const unsigned short cubeIndices [] =
+        {
+            0,2,1, // -x
+            1,2,3,
+
+            4,5,6, // +x
+            5,7,6,
+
+            0,1,5, // -y
+            0,5,4,
+
+            2,6,7, // +y
+            2,7,3,
+
+            0,4,6, // -z
+            0,6,2,
+
+            1,3,7, // +z
+            1,7,5,
+        };
+
+        m_indexCount = ARRAYSIZE(cubeIndices);
+
+        D3D11_SUBRESOURCE_DATA indexBufferData = {0};
+        indexBufferData.pSysMem = cubeIndices;
+        indexBufferData.SysMemPitch = 0;
+        indexBufferData.SysMemSlicePitch = 0;
+        CD3D11_BUFFER_DESC indexBufferDesc(sizeof(cubeIndices), D3D11_BIND_INDEX_BUFFER);
+        DX::ThrowIfFailed(
+            m_deviceResources-&gt;GetD3DDevice()-&gt;CreateBuffer(
+                &amp;indexBufferDesc,
+                &amp;indexBufferData,
+                &amp;m_indexBuffer
+                )
+            );
+    });
+
+    // Once the cube is loaded, the object is ready to be rendered.
+    createCubeTask.then([this] () {
+        m_loadingComplete = true;
+    });
+}
+</code></pre>
+<p>Any time you load resources from disk—resources like compiled shader object (CSO, or .cso) files or textures—do so asynchronously. The lambda syntax used for the asynchronous tasks in the template are a good model for this, because they enable you to perform other setup tasks or display something visually interesting to the user instead of blocking with a black screen or static content.</p>
+<p>The template does not load any meshes or textures. You must create the methods for loading the mesh and texture types that are specific to your game, and you can also call them asynchronously from this method. The template provides a very simple asynchronous file reader in Common\DirectXHelper.h. If you use it to read asset data, you must still interpret those assets in your own code.</p>
+<p>Populate your per-scene constant buffers here too. Examples of per-scene constant buffer include fixed lights or other static scene elements and data.</p>
+<h2 id="implement-the-createwindowsizedependentresources-method">Implement the CreateWindowSizeDependentResources method</h2>
+<p><strong>CreateWindowSizeDependentResources</strong> is called from the method of the same name on your instance of the main project class every time the window size, orientation, or resolution changes. The main project class's implementation of <strong>CreateWindowSizeDependentResources</strong> is originally called, then, from event handlers registered on the App view provider class, and which are invoked when, as expected, window size, orientation, and DPI change.</p>
+<p>In short, the view provider gets a window change event, which calls <strong>CreateWindowSizeDependentResources</strong> on the main project class instance, which then calls the <strong>CreateWindowSizeDependentResources</strong> implementation on the scene renderer class.</p>
+<p>The primary job of this method is to make sure the visuals don't become confused or invalid because of a change in window properties. In the template, this means updating the project matrices with a new field of view (FOV) for the resized or reoriented window.</p>
+<pre><code class="lang-cpp">// Initializes view parameters when the window size changes.
+void Sample3DSceneRenderer::CreateWindowSizeDependentResources()
+{
+    Size outputSize = m_deviceResources-&gt;GetOutputSize();
+    float aspectRatio = outputSize.Width / outputSize.Height;
+    float fovAngleY = 70.0f * XM_PI / 180.0f;
+
+    // This is a simple example of change that can be made when the app is in
+    // a differently oriented app view (window), like portrait orientation.
+    if (aspectRatio &lt; 1.0f)
+    {
+        fovAngleY *= 2.0f;
+    }
+
+    // Note that the OrientationTransform3D matrix is post-multiplied here
+    // in order to correctly orient the scene to match the display orientation.
+    // This post-multiplication step is required for any draw calls that are
+    // made to the swap-chain render target. For draw calls to other targets,
+    // do not apply this transform.
+
+    // This sample uses a right-handed coordinate system using row-major matrices.
+    XMMATRIX perspectiveMatrix = XMMatrixPerspectiveFovRH(
+        fovAngleY,
+        aspectRatio,
+        0.01f,
+        100.0f
+        );
+
+    XMFLOAT4X4 orientation = m_deviceResources-&gt;GetOrientationTransform3D();
+
+    XMMATRIX orientationMatrix = XMLoadFloat4x4(&amp;orientation);
+
+    XMStoreFloat4x4(
+        &amp;m_constantBufferData.projection,
+        XMMatrixTranspose(perspectiveMatrix * orientationMatrix)
+        );
+
+    // Eye is at (0,0.7,1.5), looking at point (0,-0.1,0) with the up-vector along the y-axis.
+    static const XMVECTORF32 eye = { 0.0f, 0.7f, 1.5f, 0.0f };
+    static const XMVECTORF32 at = { 0.0f, -0.1f, 0.0f, 0.0f };
+    static const XMVECTORF32 up = { 0.0f, 1.0f, 0.0f, 0.0f };
+
+    XMStoreFloat4x4(&amp;m_constantBufferData.view, XMMatrixTranspose(XMMatrixLookAtRH(eye, at, up)));
+}
+</code></pre>
+<p>If your scene has a specific layout of 3D components that depends on the aspect ratio, this is the place to rearrange them to match that aspect ratio. You may want to change the configuration of post-processing behavior here also.</p>
+<h2 id="implement-the-update-method">Implement the Update method</h2>
+<p>The <strong>Update</strong> method is called from the main project class's method of the same name. In the template, it has a simple purpose: rotate the cube based on the current timer value. In a real game scene, this method contains lot more code, checking game state and updating the per-frame (or other dynamic) constant buffers, geometry buffers, and other in-memory assets accordingly.</p>
+<pre><code class="lang-cpp">// Called once per frame, rotates the cube and calculates the model and view matrices.
+void Sample3DSceneRenderer::Update(DX::StepTimer const&amp; timer)
+{
+    if (!m_tracking)
+    {
+        // Convert degrees to radians, then convert seconds to rotation angle
+        float radiansPerSecond = XMConvertToRadians(m_degreesPerSecond);
+        double totalRotation = timer.GetTotalSeconds() * radiansPerSecond;
+        float radians = static_cast&lt;float&gt;(fmod(totalRotation, XM_2PI));
+
+        Rotate(radians);
+    }
+}
+</code></pre>
+<p>In this case, <strong>Rotate</strong> updates the constant buffer with a new transformation matrix for the cube. The matrix will be multiplied per-vertex during the vertex shader stage. Since this method is called with every frame, this is a good place to aggregate any methods that update your dynamic constant and vertex buffers, or to perform any other operations that prepare the objects in the scene for transformation by the graphics pipeline.</p>
+<h2 id="implement-the-render-method">Implement the Render method</h2>
+<p>Like<strong>Update</strong>, the <strong>Render</strong> method is also called from the main project class's method of the same name. This is the method where the graphics pipeline is constructed and processed for the frame using methods on the <a href="https://msdn.microsoft.com/en-us/library/Dn280498" data-linktype="external"><strong>ID3D11DeviceContext</strong></a> instance. This culminates in a final call to <a href="https://msdn.microsoft.com/en-us/library/Ff476409" data-linktype="external"><strong>ID3D11DeviceContext::DrawIndexed</strong></a>. It’s important to understand that this call (or other similar <strong>Draw*</strong> calls defined on<strong>ID3D11DeviceContext</strong>) actually executes the pipeline. Specifically, this is when Direct3D communicates with the GPU to set drawing state, runs each pipeline stage, and writes the pixel results into the render-target buffer resource for display by the swap chain. Since communication between the CPU and GPU incurs overhead, combine multiple draw calls into a single one if you can, especially if your scene has a lot of rendered objects.</p>
+<pre><code class="lang-cpp">// Renders one frame using the vertex and pixel shaders.
+void Sample3DSceneRenderer::Render()
+{
+    // Loading is asynchronous. Draw geometry only after it's loaded.
+    if (!m_loadingComplete)
+    {
+        return;
+    }
+
+    auto context = m_deviceResources-&gt;GetD3DDeviceContext();
+
+    // Set render targets to the screen.
+    ID3D11RenderTargetView *const targets[1] = { m_deviceResources-&gt;GetBackBufferRenderTargetView() };
+    context-&gt;OMSetRenderTargets(1, targets, m_deviceResources-&gt;GetDepthStencilView());
+
+    // Prepare the constant buffer to send it to the graphics device.
+    context-&gt;UpdateSubresource(
+        m_constantBuffer.Get(),
+        0,
+        NULL,
+        &amp;m_constantBufferData,
+        0,
+        0
+        );
+
+    // Each vertex is one instance of the VertexPositionColor struct.
+    UINT stride = sizeof(VertexPositionColor);
+    UINT offset = 0;
+    context-&gt;IASetVertexBuffers(
+        0,
+        1,
+        m_vertexBuffer.GetAddressOf(),
+        &amp;stride,
+        &amp;offset
+        );
+
+    context-&gt;IASetIndexBuffer(
+        m_indexBuffer.Get(),
+        DXGI_FORMAT_R16_UINT, // Each index is one 16-bit unsigned integer (short).
+        0
+        );
+
+    context-&gt;IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+
+    context-&gt;IASetInputLayout(m_inputLayout.Get());
+
+    // Attach our vertex shader.
+    context-&gt;VSSetShader(
+        m_vertexShader.Get(),
+        nullptr,
+        0
+        );
+
+    // Send the constant buffer to the graphics device.
+    context-&gt;VSSetConstantBuffers(
+        0,
+        1,
+        m_constantBuffer.GetAddressOf()
+        );
+
+    // Attach our pixel shader.
+    context-&gt;PSSetShader(
+        m_pixelShader.Get(),
+        nullptr,
+        0
+        );
+
+    // Draw the objects.
+    context-&gt;DrawIndexed(
+        m_indexCount,
+        0,
+        0
+        );
+}
+</code></pre>
+<p>It's good practice to set the various graphics pipeline stages on the context in order. Typically, the order is:</p>
+<ul>
+<li>Set the updated constant buffer resources that were refreshed during the call to <strong>Update</strong>.</li>
+<li>Input assembly (IA): This is where we attach the vertex and index buffers that define the scene geometry. You need to attach each vertex and index buffer for each object in the scene. Because the template has just the cube, it's pretty simple.</li>
+<li>Vertex shader (VS): Attach any vertex shaders that will transform the data in the vertex buffers.</li>
+<li>Pixel shader (PS): Attach any pixel shaders that will perform per-pixel operations in the rasterized scene.</li>
+<li>Output merger (OM): This is the stage where pixels are blended, after the shaders are finished.. Minimally, attach your depth stencils and render targets. You may have multiple stencils and targets if you have additional vertex and pixel shaders that generate textures such as shadow maps, height maps, or other sampling techniques.</li>
+</ul>
+<p>Next, in the final section (<a href="dn481541(v=win.10).html" data-linktype="relative-path">Work with shaders and shader resources</a>), we'll look at the shaders and discuss how Direct3D executes them.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="dn481536(v=win.10).html" data-linktype="relative-path">Use the Visual Studio 2013 DirectX templates</a></p>
+<p><a href="dn481540(v=win.10).html" data-linktype="relative-path">Work with the DirectX app template's device resources</a></p>
+<p><a href="dn481541(v=win.10).html" data-linktype="relative-path">Work with shaders and shader resources</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn481534(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn481534(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn481534(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

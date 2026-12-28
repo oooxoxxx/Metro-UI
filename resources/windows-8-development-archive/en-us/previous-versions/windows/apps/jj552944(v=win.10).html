@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Format-specific indexers - Format-specific indexers in the Resource Management System - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750302(v=win.10).html">Platform basics</a><span class="oa-sep">&rsaquo;</span><span>App resources and localization</span><span class="oa-sep">&rsaquo;</span><a href="hh710212(v=win.10).html">App resources and localization</a><span class="oa-sep">&rsaquo;</span><a href="jj552947(v=win.10).html">Resource Management System</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750302(v=win.10).html">Platform basics</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App capability declarations</span></li><li><span class="oa-a oa-nolink">App contracts and extensions</span></li><li><span class="oa-a oa-ancestor oa-nolink">App resources and localization</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh710212(v=win.10).html">App resources and localization</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj552947(v=win.10).html">Resource Management System</a><ul class="oa-lvl"><li><a class="oa-a" href="jj552943(v=win.10).html">Examples of how resources are chosen</a></li><li><a class="oa-a" href="jj552945(v=win.10).html">MakePRI.exe command options</a></li><li><a class="oa-a" href="jj552946(v=win.10).html">MakePRI.exe configuration</a></li><li><a class="oa-a oa-current" href="jj552944(v=win.10).html" aria-current="page">Format-specific indexers</a></li><li><a class="oa-a" href="dn636143(v=win.10).html">Interaction with design tools and Windows Phone apps</a></li></ul></li><li><a class="oa-a" href="jj655406(v=win.10).html">URI schemes</a></li><li><a class="oa-a" href="jj673578(v=win.10).html">Language matching</a></li><li><a class="oa-a" href="jj236471(v=win.10).html">NumeralSystem values</a></li><li><a class="oa-a" href="dn263115(v=win.10).html">International fonts</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">App data storage</span></li><li><span class="oa-a oa-nolink">File access and permissions</span></li></ul></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Format-specific indexers in the Resource Management System</h1>
+<p>This topic describes the format-specific indexers used by MakePRI.exe to generate its index of resources.</p>
+<p>This topic is referenced in the <a href="jj552947(v=win.10).html" data-linktype="relative-path">Compiling resources (MakePRI.exe)</a> section of the <a href="jj552947(v=win.10).html" data-linktype="relative-path">Resource Management System</a> topic.</p>
+<p>MakePRI.exe, in its typical operation using the new, versioned, or resourcepack options, indexes source files to generate its index of resources. MakePRI.exe uses various individual indexers to read different resource files or containers for resources. The simplest indexer is the folder indexer, which indexes the contents of a folder, such as .jpg or .png images.</p>
+<p>You identify format-specific indexers by specifying &lt;index-config&gt; elements within an &lt;index&gt; element. The type attribute identifies the format-specific indexer that is used.</p>
+<p>Resource containers encountered during indexing usually get their contents indexed rather than being added to the index themselves. For example, .resjson files found with the folder indexer may be further indexed by a .resjson indexer, in which case the .resjson file itself does not appear in the index. Typically, qualifiers found on a containing entity, such as a folder, are applied to all resources within it, such as the strings in a resource file.</p>
+<h2 id="folder">Folder</h2>
+<p>The folder indexer is identified by a type attribute of FOLDER. It indexes the contents of a folder, and determines resource qualifiers from the folder and filenames. Its configuration node conforms to following schema:</p>
+<pre><code>&lt;xs:schema attributeFormDefault=\"unqualified\" elementFormDefault=\"qualified\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"&gt;\
+    &lt;xs:simpleType name=\"ExclusionTypeList\"&gt;\
+        &lt;xs:restriction base=\"xs:string\"&gt;\
+            &lt;xs:enumeration value=\"path\"/&gt;\
+            &lt;xs:enumeration value=\"extension\"/&gt;\
+            &lt;xs:enumeration value=\"name\"/&gt;\
+            &lt;xs:enumeration value=\"tree\"/&gt;\
+        &lt;/xs:restriction&gt;\
+    &lt;/xs:simpleType&gt;\
+    &lt;xs:complexType name=\"FolderExclusionType\"&gt;\
+        &lt;xs:attribute  name=\"type\"  type=\"ExclusionTypeList\" use=\"required\"/&gt;\
+        &lt;xs:attribute  name=\"value\"  type=\"xs:string\" use=\"required\"/&gt;\
+        &lt;xs:attribute  name=\"doNotTraverse\"  type=\"xs:boolean\" use=\"required\"/&gt;\
+        &lt;xs:attribute  name=\"doNotIndex\"  type=\"xs:boolean\" use=\"required\"/&gt;\
+    &lt;/xs:complexType&gt;\
+    &lt;xs:simpleType name=\"IndexerConfigFolderType\"&gt;\
+        &lt;xs:restriction base=\"xs:string\"&gt;\
+            &lt;xs:pattern value=\"((f|F)(o|O)(l|L)(d|D)(e|E)(r|R))\"/&gt;\
+        &lt;/xs:restriction&gt;\
+    &lt;/xs:simpleType&gt;\
+    &lt;xs:element name=\"indexer-config\"&gt;\
+        &lt;xs:complexType&gt;\
+            &lt;xs:sequence&gt;\
+                &lt;xs:element name=\"exclude\" type=\"FolderExclusionType\"  minOccurs=\"0\" maxOccurs=\"unbounded\"/&gt;\
+            &lt;/xs:sequence&gt;\
+            &lt;xs:attribute  name=\"type\"  type=\"IndexerConfigFolderType\" use=\"required\"/&gt;\
+            &lt;xs:attribute  name=\"foldernameAsQualifier\"  type=\"xs:boolean\" use=\"required\"/&gt;\
+            &lt;xs:attribute  name=\"filenameAsQualifier\"  type=\"xs:boolean\" use=\"required\"/&gt;\
+            &lt;xs:attribute  name=\"qualifierDelimiter\"  type=\"xs:string\" use=\"required\"/&gt;\
+        &lt;/xs:complexType&gt;\
+    &lt;/xs:element&gt;\
+&lt;/xs:schema&gt;
+</code></pre>
+<p>The <strong>qualifierDelimiter</strong> option specifies the character after which qualifiers are specified in a filename, ignoring the extension. The default is ".".</p>
+<h2 id="resjson">ResJSON</h2>
+<p>The ResJSON indexer is identified by a type attribute of RESJSON. It indexes the contents of a .resjson file, which is a string resource file. Its configuration node conforms to following schema:</p>
+<pre><code>&lt;xs:schema id=\"resjson\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\"&gt;\
+    &lt;xs:simpleType name=\"IndexerConfigResJsonType\"&gt;\
+        &lt;xs:restriction base=\"xs:string\"&gt;\
+            &lt;xs:pattern value=\"((r|R)(e|E)(s|S)(j|J)(s|S)(o|O)(n|N))\"/&gt;\
+        &lt;/xs:restriction&gt;\
+    &lt;/xs:simpleType&gt;\
+    &lt;xs:element name=\"indexer-config\"&gt;\
+        &lt;xs:complexType&gt;\
+            &lt;xs:attribute  name=\"type\"  type=\"IndexerConfigResJsonType\" use=\"required\"/&gt;\
+            &lt;xs:attribute  name=\"initialPath\"  type=\"xs:string\" use=\"optional\"/&gt;\
+        &lt;/xs:complexType&gt;\
+    &lt;/xs:element&gt;\
+&lt;/xs:schema&gt;\
+</code></pre>
+<p>A .resjson file contains JSON text as specified at <a href="https://go.microsoft.com/fwlink/p/?linkid=258339" data-linktype="external">The application/json Media Type for JavaScript Object Notation (JSON)</a>. The file must contain a single JSON object with hierarchical properties. Each property must either be another JSON object or a string value.</p>
+<p>JSON properties with names that begin with an underscore ("_") are not compiled into the final PRI file, but are maintained in the log file.</p>
+<p>The file can also contain "//" comments which are ignored during parsing.</p>
+<p>The <strong>initialPath</strong> attribute places all resources under this initial path by prepending it to the name of the resource. You would typically use this when indexing class library resources. The default is blank.</p>
+<h2 id="resw">ResW</h2>
+<p>The ResW indexer is identified by a type attribute of RESW. It indexes the contents of a .resw file, which is a string resource file.</p>
+<p>Its configuration node conforms to following schema:</p>
+<pre><code>&lt;xs:schema id=\"resw\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\"&gt;\
+    &lt;xs:simpleType name=\"IndexerConfigResxType\"&gt;\
+        &lt;xs:restriction base=\"xs:string\"&gt;\
+            &lt;xs:pattern value=\"((r|R)(e|E)(s|S)(w|W))\"/&gt;\
+        &lt;/xs:restriction&gt;\
+    &lt;/xs:simpleType&gt;\
+    &lt;xs:element name=\"indexer-config\"&gt;\
+        &lt;xs:complexType&gt;\
+            &lt;xs:attribute  name=\"type\"  type=\"IndexerConfigResxType\" use=\"required\"/&gt;\
+            &lt;xs:attribute  name=\"convertDotsToSlashes\"  type=\"xs:boolean\" use=\"required\"/&gt;\
+            &lt;xs:attribute  name=\"initialPath\"  type=\"xs:string\" use=\"optional\"/&gt;\
+        &lt;/xs:complexType&gt;\
+    &lt;/xs:element&gt;\
+&lt;/xs:schema&gt;\
+</code></pre>
+<p>The ResW file is an XML file that conforms to the following schema:</p>
+<pre><code>&lt;xsd:schema id="root"  xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"&gt;
+    &lt;xsd:import namespace="http://www.w3.org/XML/1998/namespace" /&gt;
+    &lt;xsd:element name="root" msdata:IsDataSet="true"&gt;
+      &lt;xsd:complexType&gt;
+        &lt;xsd:choice maxOccurs="unbounded"&gt;
+          &lt;xsd:element name="metadata"&gt;
+            &lt;xsd:complexType&gt;
+              &lt;xsd:sequence&gt;
+                &lt;xsd:element name="value" type="xsd:string" minOccurs="0" /&gt;
+              &lt;/xsd:sequence&gt;
+              &lt;xsd:attribute name="name" use="required" type="xsd:string" /&gt;
+              &lt;xsd:attribute name="type" type="xsd:string" /&gt;
+              &lt;xsd:attribute name="mimetype" type="xsd:string" /&gt;
+              &lt;xsd:attribute ref="xml:space" /&gt;
+            &lt;/xsd:complexType&gt;
+          &lt;/xsd:element&gt;
+          &lt;xsd:element name="assembly"&gt;
+            &lt;xsd:complexType&gt;
+              &lt;xsd:attribute name="alias" type="xsd:string" /&gt;
+              &lt;xsd:attribute name="name" type="xsd:string" /&gt;
+            &lt;/xsd:complexType&gt;
+          &lt;/xsd:element&gt;
+          &lt;xsd:element name="data"&gt;
+            &lt;xsd:complexType&gt;
+              &lt;xsd:sequence&gt;
+                &lt;xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /&gt;
+                &lt;xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" /&gt;
+              &lt;/xsd:sequence&gt;
+              &lt;xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" /&gt;
+              &lt;xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" /&gt;
+              &lt;xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" /&gt;
+              &lt;xsd:attribute ref="xml:space" /&gt;
+            &lt;/xsd:complexType&gt;
+          &lt;/xsd:element&gt;
+          &lt;xsd:element name="resheader"&gt;
+            &lt;xsd:complexType&gt;
+              &lt;xsd:sequence&gt;
+                &lt;xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /&gt;
+              &lt;/xsd:sequence&gt;
+              &lt;xsd:attribute name="name" type="xsd:string" use="required" /&gt;
+            &lt;/xsd:complexType&gt;
+          &lt;/xsd:element&gt;
+        &lt;/xsd:choice&gt;
+      &lt;/xsd:complexType&gt;
+    &lt;/xsd:element&gt;
+  &lt;/xsd:schema&gt;
+</code></pre>
+<p>The <strong>convertDotsToSlashes</strong> attribute converts all dot (".") characters found in resource names (data element name attributes) to a forward slash "/", except when the dot characters are between a "[" and "]".</p>
+<p>The <strong>initialPath</strong> attribute places all resources under this initial path by prepending it to the name of the resource. You typically use this when indexing class library resources. The default is blank.</p>
+<h2 id="resfiles">ResFiles</h2>
+<p>The ResFiles indexer is identified by a type attribute of RESFILES. It indexes the contents of a .resfiles file.</p>
+<p>Its configuration node conforms to following schema:</p>
+<pre><code>&lt;xs:schema id=\"resx\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\"&gt;\
+    &lt;xs:simpleType name=\"IndexerConfigResFilesType\"&gt;\
+        &lt;xs:restriction base=\"xs:string\"&gt;\
+            &lt;xs:pattern value=\"((r|R)(e|E)(s|S)(f|F)(i|I)(l|L)(e|E)(s|S))\"/&gt;\
+        &lt;/xs:restriction&gt;\
+    &lt;/xs:simpleType&gt;\
+    &lt;xs:element name=\"indexer-config\"&gt;\
+        &lt;xs:complexType&gt;\
+            &lt;xs:attribute  name=\"type\"  type=\"IndexerConfigResFilesType\" use=\"required\"/&gt;\
+            &lt;xs:attribute  name=\"qualifierDelimiter\"  type=\"xs:string\" use=\"required\"/&gt;\
+        &lt;/xs:complexType&gt;\
+    &lt;/xs:element&gt;\
+&lt;/xs:schema&gt;\
+</code></pre>
+<p>The ResFiles file is a text file containing a flat list of file paths. A .resfiles file can contain “//” comments.</p>
+<p>Example</p>
+<pre><code>Strings\component1\fr\elements.resjson
+Images\logo.scale-100.png
+Images\logo.scale-140.png
+Images\logo.scale-180.png
+</code></pre>
+<h2 id="pri">PRI</h2>
+<p>The PRI indexer is identified by a type attribute of PRI. It indexes the contents of a PRI file. You typically use it when indexing the resource contained with another assembly, DLL, SDK, or class library into the app's PRI.</p>
+<p>All resource names, qualifiers and values contained in the PRI file are directly maintained in the new PRI file. The top level resource map however is not maintained in the final PRI. Resource Maps are merged.</p>
+<pre><code>&lt;xs:schema id=\"prifile\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\"&gt;\
+    &lt;xs:simpleType name=\"IndexerConfigPriType\"&gt;\
+        &lt;xs:restriction base=\"xs:string\"&gt;\
+            &lt;xs:pattern value=\"((p|P)(r|R)(i|I))\"/&gt;\
+        &lt;/xs:restriction&gt;\
+    &lt;/xs:simpleType&gt;\
+    &lt;xs:element name=\"indexer-config\"&gt;\
+        &lt;xs:complexType&gt;\
+            &lt;xs:attribute name=\"type\" type=\"IndexerConfigPriType\" use=\"required\"/&gt;\
+        &lt;/xs:complexType&gt;\
+    &lt;/xs:element&gt;\
+&lt;/xs:schema&gt;\
+</code></pre>
+<h2 id="priinfo">PRIINFO</h2>
+<p>The PRIInfo indexer is identified by a type attribute of PRIINFO. It indexes the contents of a detailed dump file. You produce the dump file by using the dump command from MakePri.exe, with the detailed dump type option. The configuration node for the indexer conforms to the following schema:</p>
+<pre><code>&lt;xs:schema id="priinfo" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"&gt;
+  &lt;xs:simpleType name="IndexerConfigPriInfoType"&gt;
+    &lt;xs:restriction base="xs:string"&gt;
+      &lt;xs:pattern value="((p|P)(r|R)(i|I)(i|I)(n|N)(f|F)(o|O))"/&gt;
+    &lt;/xs:restriction&gt;
+  &lt;/xs:simpleType&gt;
+  &lt;xs:element name="indexer-config"&gt;
+    &lt;xs:complexType&gt;
+      &lt;xs:attribute name="type" type="IndexerConfigPriInfoType" use="required"/&gt;
+      &lt;xs:attribute name="emitStrings" type="xs:boolean" use="optional"/&gt;
+      &lt;xs:attribute name="emitPaths" type="xs:boolean" use="optional"/&gt;
+    &lt;/xs:complexType&gt;
+  &lt;/xs:element&gt;
+&lt;/xs:schema&gt;
+</code></pre>
+<p>The configuration node allows for optional attributes to configure the behavior of the PriInfo indexer. If <strong>emitStrings</strong> or <strong>emitPaths</strong> are not specified, the default behavior is to treat them as being set to true. Setting <strong>emitStrings</strong> to true causes resource candidates with the "type" attribute set to "String" to be included in the index. Setting <strong>emitStrings</strong> to false causes these values to be excluded from the index. Setting <strong>emitPaths</strong> to true causes resource candidates with the "type" attribute set to "Path" to be included in the index. Setting <strong>emitPaths</strong> to false causes these values to be excluded from the index.</p>
+<p>Here is an example configuration that includes String resource types but skips Path resource types: <code>&lt;indexer-config type="priinfo" emitStrings="true" emitPaths="false" /&gt;</code></p>
+<p>To be indexed, a dump file must end with the extension .pri.xml and must conform to the following schema:</p>
+<pre><code>&lt;xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" &gt;\
+  &lt;xs:simpleType name="candidateType"&gt;\
+    &lt;xs:restriction base="xs:string"&gt;\
+      &lt;xs:pattern value="Path|String"/&gt;\
+    &lt;/xs:restriction&gt;\
+  &lt;/xs:simpleType&gt;\
+  &lt;xs:complexType name="scopeType"&gt;\
+    &lt;xs:sequence&gt;\
+      &lt;xs:element name="ResourceMapSubtree" type="scopeType" minOccurs="0" maxOccurs="unbounded"/&gt;\
+      &lt;xs:element name="NamedResource" minOccurs="0" maxOccurs="unbounded"&gt;\
+        &lt;xs:complexType&gt;\
+          &lt;xs:sequence&gt;\
+            &lt;xs:element name="Decision" minOccurs="0" maxOccurs="unbounded"&gt;\
+              &lt;xs:complexType&gt;\
+                &lt;xs:sequence&gt;\
+                  &lt;xs:any processContents="skip" minOccurs="0" maxOccurs="unbounded"/&gt;\
+                &lt;/xs:sequence&gt;\
+                &lt;xs:anyAttribute processContents="skip" /&gt;\
+              &lt;/xs:complexType&gt;\
+            &lt;/xs:element&gt;\
+            &lt;xs:element name="Candidate" minOccurs="0" maxOccurs="unbounded"&gt;\
+              &lt;xs:complexType&gt;\
+                &lt;xs:sequence&gt;\
+                  &lt;xs:element name="QualifierSet" minOccurs="0" maxOccurs="unbounded"&gt;\
+                    &lt;xs:complexType&gt;\
+                      &lt;xs:sequence&gt;\
+                        &lt;xs:element name="Qualifier" minOccurs="0" maxOccurs="unbounded"&gt;\
+                          &lt;xs:complexType&gt;\
+                            &lt;xs:attribute name="name" type="xs:string" use="required" /&gt;\
+                            &lt;xs:attribute name="value" type="xs:string" use="required" /&gt;\
+                            &lt;xs:attribute name="priority" type="xs:integer" use="required" /&gt;\
+                            &lt;xs:attribute name="scoreAsDefault" type="xs:decimal" use="required" /&gt;\
+                            &lt;xs:attribute name="index" type="xs:integer" use="required" /&gt;\
+                          &lt;/xs:complexType&gt;\
+                        &lt;/xs:element&gt;\
+                      &lt;/xs:sequence&gt;\
+                      &lt;xs:anyAttribute processContents="skip" /&gt;\
+                    &lt;/xs:complexType&gt;\
+                  &lt;/xs:element&gt;\
+                  &lt;xs:element name="Value" type="xs:string"  minOccurs="0" maxOccurs="unbounded"/&gt;\
+                &lt;/xs:sequence&gt;\
+                &lt;xs:attribute name="type" type="candidateType" use="required" /&gt;\
+              &lt;/xs:complexType&gt;\
+            &lt;/xs:element&gt;\
+          &lt;/xs:sequence&gt;\
+          &lt;xs:attribute name="name" use="required" type="xs:string" /&gt;\
+          &lt;xs:anyAttribute processContents="skip" /&gt;\
+        &lt;/xs:complexType&gt;\
+      &lt;/xs:element&gt;\
+    &lt;/xs:sequence&gt;\
+    &lt;xs:attribute name="name" use="required" type="xs:string" /&gt;\
+    &lt;xs:anyAttribute processContents="skip" /&gt;\
+  &lt;/xs:complexType&gt;\
+  &lt;xs:element name="PriInfo"&gt;\
+    &lt;xs:complexType&gt;\
+      &lt;xs:sequence&gt;\
+        &lt;xs:element name="PriHeader" &gt;\
+          &lt;xs:complexType&gt;\
+            &lt;xs:sequence&gt;\
+              &lt;xs:any minOccurs ="0" maxOccurs="unbounded" processContents="skip" /&gt;\
+            &lt;/xs:sequence&gt;\
+            &lt;xs:anyAttribute processContents="skip" /&gt;\
+          &lt;/xs:complexType&gt;\
+        &lt;/xs:element&gt;\
+        &lt;xs:element name="QualifierInfo"&gt;\
+          &lt;xs:complexType&gt;\
+            &lt;xs:sequence&gt;\
+              &lt;xs:any minOccurs="0" maxOccurs="unbounded" processContents="skip" /&gt;\
+            &lt;/xs:sequence&gt;\
+          &lt;/xs:complexType&gt;\
+        &lt;/xs:element&gt;\
+        &lt;xs:element name="ResourceMap"&gt;\
+          &lt;xs:complexType&gt;\
+            &lt;xs:sequence&gt;\
+              &lt;xs:element name="VersionInfo"&gt;\
+                &lt;xs:complexType&gt;\
+                  &lt;xs:anyAttribute processContents="skip" /&gt;\
+                &lt;/xs:complexType&gt;\
+              &lt;/xs:element&gt;\
+              &lt;xs:element minOccurs="0" maxOccurs="unbounded" name="ResourceMapSubtree" type="scopeType" /&gt;\
+            &lt;/xs:sequence&gt;\
+            &lt;xs:attribute name="name" type="xs:string" use="required" /&gt;\
+            &lt;xs:anyAttribute processContents="skip" /&gt;\
+          &lt;/xs:complexType&gt;\
+        &lt;/xs:element&gt;\
+      &lt;/xs:sequence&gt;\
+    &lt;/xs:complexType&gt;\
+  &lt;/xs:element&gt;\
+&lt;/xs:schema&gt;
+</code></pre>
+<p>MakePri.exe supports dump types: detailed, basic, and schema. To configure MakePri.exe to emit the dump type that the PRIInfo indexer can read, include "/DumpType Detailed" when using the dump command.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The <a href="dn263116(v=win.10).html" data-linktype="relative-path">dump type schema</a> is new for Windows&nbsp;8.1.</p>
+<p>&nbsp;</p>
+<p>Several elements of the .pri.xml file are skipped by MakePri.exe. These elements are either computed during indexing, or are specified in the MakePri.exe configuration file. Resource names, qualifiers, and values that are contained within the dump file are directly maintained in the new PRI file. The top-level resource map, however, is not maintained in the final PRI. Resource Maps are merged as part of the indexing.</p>
+<p>This is an example of a valid string type resource from a dump file:</p>
+<pre><code>&lt;NamedResource name="SampleString " index="96" uri="ms-resource://SampleApp/resources/SampleString "&gt;
+  &lt;Decision index="2"&gt;
+    &lt;QualifierSet index="1"&gt;
+      &lt;Qualifier name="Language" value="EN-US" priority="900" scoreAsDefault="1.0" index="1"/&gt;
+    &lt;/QualifierSet&gt;
+  &lt;/Decision&gt;
+  &lt;Candidate type="String"&gt;
+    &lt;QualifierSet index="1"&gt;
+      &lt;Qualifier name="Language" value="EN-US" priority="900" scoreAsDefault="1.0" index="1"/&gt;
+    &lt;/QualifierSet&gt;
+    &lt;Value&gt;A Sample String Value&lt;/Value&gt;
+  &lt;/Candidate&gt;
+&lt;/NamedResource&gt;
+</code></pre>
+<p>This is an example of a valid path type resource with two candidates from a dump file:</p>
+<pre><code>&lt;NamedResource name="Sample.png" index="77" uri="ms-resource://SampleApp/Files/Images/Sample.png"&gt;
+  &lt;Decision index="2"&gt;
+    &lt;QualifierSet index="1"&gt;
+      &lt;Qualifier name="Scale" value="180" priority="500" scoreAsDefault="1.0" index="1"/&gt;
+    &lt;/QualifierSet&gt;
+    &lt;QualifierSet index="2"&gt;
+      &lt;Qualifier name="Scale" value="140" priority="500" scoreAsDefault="0.7" index="2"/&gt;
+    &lt;/QualifierSet&gt;
+  &lt;/Decision&gt;
+  &lt;Candidate type="Path"&gt;
+    &lt;QualifierSet index="1"&gt;
+      &lt;Qualifier name="Scale" value="180" priority="500" scoreAsDefault="1.0" index="1"/&gt;
+    &lt;/QualifierSet&gt;
+    &lt;Value&gt;Images\Sample.scale-180.png&lt;/Value&gt;
+  &lt;/Candidate&gt;
+  &lt;Candidate type="Path"&gt;
+    &lt;QualifierSet index="2"&gt;
+      &lt;Qualifier name="Scale" value="140" priority="500" scoreAsDefault="1.0" index="1"/&gt;
+    &lt;/QualifierSet&gt;
+    &lt;Value&gt;Images\Sample.scale-140.png&lt;/Value&gt;
+  &lt;/Candidate&gt;
+&lt;/NamedResource&gt;
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="jj552947(v=win.10).html" data-linktype="relative-path">Resource Management System</a></p>
+<p><a href="jj552947(v=win.10).html" data-linktype="relative-path">Resource Management System, Compiling resources (MakePRI.exe)</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=258339" data-linktype="external">The application/json Media Type for JavaScript Object Notation (JSON)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj552944(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj552944(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj552944(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

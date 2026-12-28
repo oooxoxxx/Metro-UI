@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update GridView and ListView items incrementally - Update GridView and ListView items incrementally (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Performance</span><span class="oa-sep">&rsaquo;</span><a href="hh750312(v=win.10).html">Performance</a><span class="oa-sep">&rsaquo;</span><a href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">Performance</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750312(v=win.10).html">Performance</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994633(v=win.10).html">General best practices for performance</a></li><li><a class="oa-a" href="dn391697(v=win.10).html">Plan for performance</a></li><li><a class="oa-a" href="hh465194(v=win.10).html">Best practices using JavaScript</a></li><li><a class="oa-a oa-ancestor" href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994635(v=win.10).html">Keep the UI thread responsive</a></li><li><a class="oa-a" href="hh994641(v=win.10).html">Optimize loading XAML</a></li><li><a class="oa-a" href="hh994638(v=win.10).html">Make animations smooth</a></li><li><a class="oa-a" href="hh994636(v=win.10).html">Keep your app fast when you use interop</a></li><li><a class="oa-a" href="hh994643(v=win.10).html">Improve garbage collection performance</a></li><li><a class="oa-a" href="hh994639(v=win.10).html">Minimize startup time</a></li><li><a class="oa-a" href="hh994640(v=win.10).html">Minimize suspend/resume time</a></li><li><a class="oa-a" href="hh994634(v=win.10).html">Access the file system efficiently</a></li><li><a class="oa-a" href="hh994637(v=win.10).html">Load, store, and display large sets of data efficiently</a></li><li><a class="oa-a oa-current" href="dn465797(v=win.10).html" aria-current="page">Update GridView and ListView items incrementally</a></li><li><a class="oa-a" href="dn465796(v=win.10).html">Improve GridView and ListView startup</a></li><li><a class="oa-a" href="hh994642(v=win.10).html">Optimize media resources</a></li><li><a class="oa-a" href="hh750311(v=win.10).html">Best practices for interop with Windows Runtime Components</a></li><li><a class="oa-a" href="hh771190(v=win.10).html">Best practices for your app's startup performance</a></li><li><a class="oa-a" href="dn391694(v=win.10).html">Tool: Visual Studio</a></li><li><a class="oa-a" href="dn391696(v=win.10).html">Tool: Windows Performance Toolkit</a></li></ul></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Update GridView and ListView items incrementally (XAML)</h1>
+
+					<p>When a <a href="https://msdn.microsoft.com/en-us/library/BR242878" data-linktype="external"><strong>ListView</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/BR242705" data-linktype="external"><strong>GridView</strong></a> control has a lot of items and the user scrolls quickly through them, fully displaying each item's contents can use a lot of UI resources. This can lead to a somewhat choppy UI experience. Depending on how fast the user scrolls, many new items can temporarily appear blank or missing. When this happens, the user may not be sure whether any more items remain. The user has to wait until the UI fully shows new items, if any more remain, before they can be viewed. Windows&nbsp;8.1 improves this item display experience through <em>placeholders</em> and <em>incremental data template updates</em>.</p>
+<h2 id="placeholders">Placeholders</h2>
+<p>In Windows&nbsp;8.1, when the user scrolls quickly through a <a href="https://msdn.microsoft.com/en-us/library/BR242878" data-linktype="external"><strong>ListView</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/BR242705" data-linktype="external"><strong>GridView</strong></a> control that has a lot of items, the UI by default shows a temporary placeholder for each next item until the UI can fully show it. This gives the user a visual hint that there are more items yet to fully display. These placeholders can also make the <strong>ListView</strong> or <strong>GridView</strong> appear faster to the user.</p>
+<p>Placeholders are turned on by default for Windows Store apps that run on Windows&nbsp;8.1. Placeholders can also be explicitly turned on by setting the <a href="https://msdn.microsoft.com/en-us/library/BR242878" data-linktype="external"><strong>ListView</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/BR242705" data-linktype="external"><strong>GridView</strong></a> control's <a href="https://msdn.microsoft.com/en-us/library/Dn298973" data-linktype="external"><strong>ShowsScrollingPlaceholders</strong></a> property to true. To explicitly turn off placeholders, set the <strong>ListView</strong> or <strong>GridView</strong> control's <strong>ShowsScrollingPlaceholders</strong> property to false.</p>
+<h2 id="incremental-data-template-updates">Incremental data template updates</h2>
+<p>In addition to placeholders, you can show portions of an item in multiple stages. For example, for a list of movies, you could show the movies' titles in the first stage. Then you could show the movies' ratings in the second stage. You could show a picture of each movie poster in the third stage, and so on. After each stage, the user knows more quickly about each movie and can select one of them before all of the movies' details are shown.</p>
+<p>Windows&nbsp;8.1 can't know by default which portion of an item is most important for your app to display first, which to display next, and so on. To set this behavior, use the <a href="https://msdn.microsoft.com/en-us/library/BR242878" data-linktype="external"><strong>ListView</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/BR242705" data-linktype="external"><strong>GridView</strong></a> control's <a href="https://msdn.microsoft.com/en-us/library/Dn298914" data-linktype="external"><strong>ContainerContentChanging</strong></a> event to determine what portion of the items to display at each stage. Incremental data template updates are available for all Windows Store apps that are compiled to target Windows&nbsp;8.1 and that use the <strong>ContainerContentChanging</strong> event.</p>
+<p>To explore this behavior, create a new Microsoft Visual&nbsp;C# project based on the <strong>Blank App (XAML)</strong> template, and add this code and markup.</p>
+<ol>
+<li><p>Add a class named <code>MyItem</code> that represents a simulated set of items.</p>
+<pre><code class="lang-csharp">namespace LotsOfItems
+{
+    public class MyItem
+    {
+        public string Title { get; set; }
+        public string Subtitle { get; set; }
+        public string Description { get; set; }
+
+        public MyItem (string title, string subtitle, string description)
+        {
+            Title = title;
+            Subtitle = subtitle;
+            Description = description;
+        }
+    }
+}
+</code></pre>
+</li>
+<li><p>Add Extensible Application Markup Language (XAML) markup to the default <code>MainPage.xaml</code> file to show a grid view and an item display template. Set the <a href="https://msdn.microsoft.com/en-us/library/BR242705" data-linktype="external"><strong>GridView</strong></a> control's <a href="https://msdn.microsoft.com/en-us/library/Dn298914" data-linktype="external"><strong>ContainerContentChanging</strong></a> event. Bind the item display template controls to the simulated items' properties, such as <code>Title</code>, <code>Subtitle</code>, and <code>Description</code>.</p>
+<pre><code class="lang-xaml">&lt;Page
+        x:Class="LotsOfItems.MainPage"
+        xmlns="https://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="https://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:LotsOfItems"
+        xmlns:d="https://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="https://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"&gt;
+    &lt;Grid&gt;
+        &lt;GridView x:Name="myGridView"
+                  ItemsSource="{Binding}"
+                  Background="{StaticResource ApplicationPageBackgroundThemeBrush}"
+                  ContainerContentChanging="MyGridView_ContainerContentChanging"&gt;           
+            &lt;GridView.ItemTemplate&gt;
+                &lt;DataTemplate&gt;
+                    &lt;StackPanel Height="100" 
+                                Width="100" 
+                                Background="Blue"&gt;
+                        &lt;Rectangle x:Name="placeholderRectangle" 
+                                   Fill="Red" 
+                                   Opacity="0"/&gt;
+                        &lt;TextBlock x:Name="titleTextBlock" 
+                                   Text="{Binding Title}" 
+                                   Foreground="Yellow"/&gt;
+                        &lt;TextBlock x:Name="subtitleTextBlock" 
+                                   Text="{Binding Subtitle}" 
+                                   Foreground="Aqua"/&gt;
+                        &lt;TextBlock x:Name="descriptionTextBlock" 
+                                   Text="{Binding Description}" 
+                                   Foreground="Gray"/&gt;
+                    &lt;/StackPanel&gt;
+                &lt;/DataTemplate&gt;
+            &lt;/GridView.ItemTemplate&gt;
+        &lt;/GridView&gt;
+    &lt;/Grid&gt;   
+&lt;/Page&gt;
+</code></pre>
+</li>
+<li><p>Add code to the default <code>MainPage.xaml.cs</code> file to create the simulated set of items. Connect the <a href="https://msdn.microsoft.com/en-us/library/BR242705" data-linktype="external"><strong>GridView</strong></a> control to the list of items, and respond to the <strong>GridView</strong> control's <a href="https://msdn.microsoft.com/en-us/library/Dn298914" data-linktype="external"><strong>ContainerContentChanging</strong></a> event as the user quickly scrolls through the grid view.</p>
+<pre><code class="lang-csharp">using System;
+using System.Collections.Generic;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Controls.Primitives;
+using Windows.UI.Xaml.Navigation;
+using Windows.UI.Xaml.Shapes;
+
+namespace LotsOfItems
+{
+    public sealed partial class MainPage : Page
+    {
+        List&lt;MyItem&gt; myItems = new List&lt;MyItem&gt;(); 
+
+        public MainPage()
+        {
+            CreateTestItems();
+            this.InitializeComponent();
+        }
+
+        // Create a simulated list of 150,000 items.
+        void CreateTestItems()
+        {
+            for (int i = 1; i &lt; 150000; i++)
+            {
+                myItems.Add(new MyItem(
+                    "Title:" + i.ToString(), // Title.
+                    "Sub:" + i.ToString(), // Subtitle.
+                    "Desc:" + i.ToString())); // Description.                            
+            }
+        }
+
+        // Connect the grid view to the list of items.
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+            myGridView.ItemsSource = myItems;            
+        }
+
+        // Display each item incrementally to improve performance.
+        private void MyGridView_ContainerContentChanging(
+                ListViewBase sender, 
+                ContainerContentChangingEventArgs args)
+        {
+            args.Handled = true;
+
+            if (args.Phase != 0)
+            {
+                throw new Exception("Not in phase 0.");
+            }
+
+            // First, show the items' placeholders.
+            StackPanel templateRoot = 
+                (StackPanel)args.ItemContainer.ContentTemplateRoot;
+            Rectangle placeholderRectangle = 
+                (Rectangle)templateRoot.FindName("placeholderRectangle");
+            TextBlock titleTextBlock = 
+                (TextBlock)templateRoot.FindName("titleTextBlock");
+            TextBlock subtitleTextBlock =
+                (TextBlock)templateRoot.FindName("subtitleTextBlock");
+            TextBlock descriptionTextBlock =
+                (TextBlock)templateRoot.FindName("descriptionTextBlock");
+
+            // Make the placeholder rectangle opaque.
+            placeholderRectangle.Opacity = 1;
+
+            // Make everything else invisible.
+            titleTextBlock.Opacity = 0;
+            subtitleTextBlock.Opacity = 0;
+            descriptionTextBlock.Opacity = 0;
+
+            // Show the items' titles in the next phase.
+            args.RegisterUpdateCallback(ShowTitle);
+        } 
+
+        // Show the items' titles.
+        private void ShowTitle(
+                ListViewBase sender, 
+                ContainerContentChangingEventArgs args)
+        {
+            if (args.Phase != 1)
+            {
+                throw new Exception("Not in phase 1.");
+            }
+
+            // Next, show the items' titles. Keep everything else invisible.
+            MyItem myItem = (MyItem)args.Item;
+            SelectorItem itemContainer = 
+                (SelectorItem)args.ItemContainer;
+            StackPanel templateRoot = 
+                (StackPanel)itemContainer.ContentTemplateRoot;
+            TextBlock titleTextBlock = 
+                (TextBlock)templateRoot.FindName("titleTextBlock");
+
+            titleTextBlock.Text = myItem.Title;
+            titleTextBlock.Opacity = 1;
+
+            // Show the items' subtitles in the next phase.
+            args.RegisterUpdateCallback(ShowSubtitle);
+        }
+
+        // Show the items' subtitles.
+        private void ShowSubtitle(
+                ListViewBase sender, 
+                ContainerContentChangingEventArgs args)
+        {
+            if (args.Phase != 2)
+            {
+                throw new Exception("Not in phase 2.");
+            }
+
+            // Next, show the items' subtitles. Keep everything else invisible.
+            MyItem myItem = (MyItem)args.Item;
+            SelectorItem itemContainer = (SelectorItem)args.ItemContainer;
+
+            StackPanel templateRoot = 
+                (StackPanel)itemContainer.ContentTemplateRoot;
+            TextBlock subtitleTextBlock = 
+                (TextBlock)templateRoot.FindName("subtitleTextBlock");
+
+            subtitleTextBlock.Text = myItem.Subtitle;
+            subtitleTextBlock.Opacity = 1;
+
+            // Show the items' descriptions in the next phase.
+            args.RegisterUpdateCallback(ShowDescription);
+        }
+
+        // Show the items' descriptions.
+        private void ShowDescription(
+                ListViewBase sender, 
+                ContainerContentChangingEventArgs args)
+        {
+            if (args.Phase != 3)
+            {
+                throw new Exception("Not in phase 3.");
+            }
+
+            // Finally, show the items' descriptions. 
+            MyItem myItem = (MyItem)args.Item;
+            SelectorItem itemContainer = (SelectorItem)args.ItemContainer;
+
+            StackPanel templateRoot = 
+                (StackPanel)itemContainer.ContentTemplateRoot;
+            Rectangle placeholderRectangle = 
+                (Rectangle)templateRoot.FindName("placeholderRectangle");
+            TextBlock descriptionTextBlock =
+                (TextBlock)templateRoot.FindName("descriptionTextBlock");
+
+            descriptionTextBlock.Text = myItem.Description;
+            descriptionTextBlock.Opacity = 1;
+
+            // Make the placeholder rectangle invisible.
+            placeholderRectangle.Opacity = 0;
+        }
+    }
+}
+</code></pre>
+</li>
+<li><p>Run the app. Scroll quickly through the grid view. Notice that as new items appear on the screen, the items' titles appear first, followed by the subtitles, followed by the descriptions.</p>
+</li>
+</ol>
+<p><strong>Note</strong>&nbsp;&nbsp;For additional code that shows how to call the <a href="https://msdn.microsoft.com/en-us/library/Dn298914" data-linktype="external"><strong>ContainerContentChanging</strong></a> event, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=321800" data-linktype="external">XAML&nbsp;<strong>ListView</strong> and <strong>GridView</strong> essentials sample</a>.</p>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh994637(v=win.10).html" data-linktype="relative-path">Load, store, and display large sets of data efficiently</a></p>
+<p><a href="dn465796(v=win.10).html" data-linktype="relative-path">Improve startup time for apps with GridView and ListView controls</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn465797(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn465797(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn465797(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

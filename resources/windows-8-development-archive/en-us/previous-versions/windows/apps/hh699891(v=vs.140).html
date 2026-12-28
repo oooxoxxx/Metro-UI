@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using C++ - Using C++ in the Bing Maps Trip Optimizer sample - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><a href="hh441572(v=vs.140).html">Windows Runtime components</a><span class="oa-sep">&rsaquo;</span><a href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a oa-ancestor" href="hh441572(v=vs.140).html">Windows Runtime components</a><ul class="oa-lvl"><li><a class="oa-a" href="hh441569(v=vs.140).html">Creating Windows Runtime Components in C++</a></li><li><a class="oa-a" href="hh755833(v=vs.140).html">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a></li><li><a class="oa-a" href="br230301(v=vs.140).html">Creating Windows Runtime Components in C# and Visual Basic</a></li><li><a class="oa-a" href="hh779077(v=vs.140).html">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a></li><li><a class="oa-a oa-ancestor" href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a><ul class="oa-lvl"><li><a class="oa-a" href="hh699889(v=vs.140).html">Overview</a></li><li><a class="oa-a" href="hh699884(v=vs.140).html">Using JavaScript</a></li><li><a class="oa-a oa-current" href="hh699891(v=vs.140).html" aria-current="page">Using C++</a></li><li><a class="oa-a" href="hh699886(v=vs.140).html">Interoperating between JavaScript and C++</a></li><li><a class="oa-a" href="hh924764(v=vs.140).html">Migrating existing code</a></li></ul></li><li><a class="oa-a" href="dn169426(v=vs.140).html">Raising Events in Windows Runtime Components</a></li></ul></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Using C++ in the Bing Maps Trip Optimizer sample</h1>
+<p>&nbsp;</p>
+<p>This document describes the C++ component of Bing Maps Trip Optimizer. The C++ component uses pure native code to implement the logic of the route optimization and Visual C++ component extensions (C++/CX) code to interface with other Windows Runtime components.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>For more information about C++/CX, the language extensions that are available to a Windows 8.x Store app written in C++, see <a href="https://msdn.microsoft.com/en-us/library/Hh699871" data-linktype="external">Visual C++ Language Reference (C++/CX)</a>.</p>
+</div>
+<p>For information about how to create a basic C++ Windows Runtime component, see <a href="hh755833(v=vs.140).html" data-linktype="relative-path">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a>.</p>
+<p>The C++ part of the app is written as a Windows Runtime dynamic-link library (DLL). This library provides this functionality:</p>
+<ul>
+<li><p>To retrieve the latitude and longitude of each location from the Bing Maps Web service. This operation uses the Bing Maps Representational State Transfer (REST) interface.</p>
+</li>
+<li><p>To retrieve the travel distance between each possible pair of points in the trip. This operation also uses the Bing Maps REST interface.</p>
+</li>
+<li><p>To perform the route optimization. This operation uses the ant colony optimization algorithm and parallel processing to efficiently compute the optimized route.</p>
+</li>
+</ul>
+<p>These operations are performed asynchronously, or in the background. This enables the user interface to remain responsive during the optimization process.</p>
+<p>Here are some of the key features and technologies that the C++ component uses:</p>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh750102" data-linktype="external">concurrency::create_async</a> to create a <a href="https://msdn.microsoft.com/library/windows/apps/br206594.aspx" data-linktype="external">Windows::Foundation::IAsyncOperationWithProgress&lt;TResult, TProgress&gt;</a> object. The JavaScript app uses this object to monitor progress and completion, and to cancel, the optimization task. The component uses <a href="https://msdn.microsoft.com/en-us/library/Hh750113" data-linktype="external">concurrency::task</a> to communicate with Bing Maps and to perform the optimization task in the background.</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/ff701713.aspx" data-linktype="external">Bing Maps REST Services</a> to retrieve location and route information.</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/desktop/hh405057(v=vs.85).aspx" data-linktype="external">IXMLHTTPRequest2</a> to asynchronously request and read HTTP streams from the Bing Maps REST service.</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.data.xml.dom.xmldocument(v=vs.85).aspx" data-linktype="external">Windows::Data::Xml::Dom::XmlDocument</a> to read responses from the Bing Maps Web service.</p>
+</li>
+<li><p>The <a href="https://msdn.microsoft.com/en-us/library/Dd492857" data-linktype="external">concurrency::parallel_for_each</a> algorithm to parallelize the route optimization algorithm.</p>
+</li>
+</ul>
+<div class="NOTE">
+<p>Note</p>
+<p>The sample code that corresponds to this document is found in the <a href="https://go.microsoft.com/fwlink/?linkid=238189" data-linktype="external">Bing Maps trip optimizer sample</a>.</p>
+</div>
+<h2 id="in-this-document">In this document</h2>
+<ul>
+<li><p><a href="">Code conventions</a></p>
+</li>
+<li><p><a href="">File organization</a></p>
+</li>
+<li><p><a href="">Creating the TripOptimizer and TripOptimizerImpl classes</a></p>
+</li>
+<li><p><a href="">Component workflow</a></p>
+<ul>
+<li><p><a href="">Phase 1: Retrieving location data</a></p>
+</li>
+<li><p><a href="">Phase 2: Retrieving route data</a></p>
+</li>
+<li><p><a href="">Phase 3: Computing the optimized route</a></p>
+</li>
+</ul>
+</li>
+<li><p><a href="">Defining HTTP functionality</a></p>
+</li>
+<li><p><a href="">Computing the optimal route</a></p>
+</li>
+<li><p><a href="">Handling cancellation</a></p>
+</li>
+<li><p><a href="">Migration from ActiveX</a></p>
+</li>
+<li><p><a href="">Next steps</a></p>
+</li>
+</ul>
+<h2 id="code-conventions">Code conventions</h2>
+<p>In addition to using the Windows Runtime to create the Windows 8.x Store component, the C++ component uses modern code conventions such as smart pointers and exception handling.</p>
+<p>The Windows Runtime is a programming interface that you can use to create Windows 8.x Store apps that run only in a trustworthy operating system environment. Such apps use authorized functions, data types, and devices, and are distributed from the Windows Store. The Windows Runtime is represented by the <em>Application Binary Interface</em> (ABI). The ABI is an underlying binary contract that makes Windows Runtime APIs available to programming languages such as Visual C++.</p>
+<p>To make it easier to write apps that use the Windows Runtime, Microsoft provides language extensions to Visual C++ that specifically support the Windows Runtime. Many of these language extensions resemble the syntax for the C++/CLI language. However, instead of targeting the common language runtime (CLR), native apps use this syntax to target the Windows Runtime. The hat (<strong>^</strong>) modifier is an important part of this new syntax because it enables the automatic deletion of runtime objects by means of reference counting. Instead of calling methods such as <strong>AddRef</strong> and <strong>Release</strong> to manage the lifetime of a Windows Runtime object, the runtime deletes the object when no other component references it, for example, when it leaves scope or you set all references to <strong>nullptr</strong>. Another important part of Visual C++ for creating Windows 8.x Store apps is the <strong>ref new</strong> keyword. Use <strong>ref new</strong> instead of <strong>new</strong> to create reference-counted Windows Runtime objects. For more information, see <a href="https://msdn.microsoft.com/library/windows/apps/hh454062(v=vs.85).aspx" data-linktype="external">Windows Runtime objects and ref new</a>.</p>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>You only have to use <strong>^</strong> and <strong>ref new</strong> when you create Windows Runtime objects or create Windows Runtime components. You can use the standard C++ syntax when you write core application code that doesn't use the Windows Runtime.</p>
+</div>
+<div class="NOTE">
+<p>Note</p>
+<p>Bing Maps Trip Optimizer uses <strong>^</strong> together with <a href="https://msdn.microsoft.com/library/windows/apps/br244983(v=vs.110).aspx" data-linktype="external">Microsoft::WRL::ComPtr</a>, <a href="https://msdn.microsoft.com/en-us/library/Bb982026" data-linktype="external">std::shared_ptr</a>, and <a href="https://msdn.microsoft.com/en-us/library/Ee410601" data-linktype="external">std::unique_ptr</a> to manage heap-allocated objects and minimize memory leaks. We recommend that you use <strong>^</strong> to manage the lifetime of Windows Runtime variables, <strong>Microsoft::WRL::ComPtr</strong> to manage the lifetime of COM variables, and <strong>shared_ptr</strong> or <strong>unique_ptr</strong> to manage the lifetime of all other C++ objects that are allocated on the heap.</p>
+</div>
+<p>For more information about modern C++ programming, see <a href="https://msdn.microsoft.com/en-us/library/Hh279654" data-linktype="external">Welcome Back to C++ (Modern C++)</a>. For more information about the language extensions that are available to a C++ Windows 8.x Store app, see <a href="https://msdn.microsoft.com/en-us/library/Hh699871" data-linktype="external">Visual C++ Language Reference (C++/CX)</a>.</p>
+<p>[]<a href="">60dddf21-e817-4463-9417-a69b79e5e285#top</a></p>
+<h2 id="file-organization">File organization</h2>
+<p>The following list briefly describes the role of each source code file that's part of the C++ component.</p>
+<ul>
+<li><p>AntSystem.h, AntSystem.cpp<br>
+Defines the ant colony optimization algorithm and its supporting data structures.</p>
+</li>
+<li><p>HttpRequest.h, HttpRequest.cpp<br>
+Defines the <strong>HttpRequest</strong> class, which is a helper class for performing asynchronous HTTP requests.</p>
+</li>
+<li><p>pch.h, pch.cpp<br>
+The precompiled header for the project.</p>
+</li>
+<li><p>TripOptimizer.h, TripOptimizer.cpp<br>
+Defines the <strong>TripOptimizer</strong> class, which serves as the interface between the app and the core component logic.</p>
+</li>
+<li><p>TripOptimizerImpl.h, TripOptimizerImpl.cpp<br>
+Defines the <strong>TripOptimizerImpl</strong> class, which defines the core logic of the component.</p>
+</li>
+</ul>
+<p>[]<a href="">60dddf21-e817-4463-9417-a69b79e5e285#top</a></p>
+<h2 id="creating-the-tripoptimizer-and-tripoptimizerimpl-classes">Creating the TripOptimizer and TripOptimizerImpl classes</h2>
+<p>The C++ component contains a Windows Runtime class, <strong>TripOptimizerComponent::TripOptimizer</strong>, which can interface with other Windows Runtime components. In Bing Maps Trip Optimizer, this class interfaces with the JavaScript part of the app. (Because the C++ component is written as a DLL, you can also use it with other apps.) The <strong>TripOptimizer</strong> class defines only the methods that communicate with other Windows Runtime components. The implementation details are handled by the <strong>TripOptimizerImpl</strong> class. We chose this pattern to better encapsulate the public interface and separate it from the implementation details. For more information about this pattern, see <a href="https://msdn.microsoft.com/en-us/library/Hh438477" data-linktype="external">Pimpl For Compile-Time Encapsulation (Modern C++)</a>.</p>
+<pre><code class="lang-cpp">// Defines the TripOptimizer class. This class interfaces between the app
+// and the implementation details.
+public ref class TripOptimizer sealed 
+{
+public:
+    TripOptimizer();
+
+    // Optimizes a trip as an asynchronous process.
+    Windows::Foundation::IAsyncOperationWithProgress&lt;
+        Windows::Foundation::Collections::IMap&lt;
+            Platform::String^, 
+            Windows::Foundation::Collections::IVector&lt;Platform::String^&gt;^&gt;^, 
+        Platform::String^&gt;^ OptimizeTripAsync(
+            Windows::Foundation::Collections::IVector&lt;Platform::String^&gt;^ waypoints, 
+            Platform::String^ travelMode, 
+            Platform::String^ optimize,
+            Platform::String^ bingMapsKey, 
+            double alpha, double beta, double rho,
+            unsigned int iterations, bool parallel);
+
+private:
+    ~TripOptimizer();
+    // Defines implementation details of the optimization routine.
+    std::unique_ptr&lt;Details::TripOptimizerImpl&gt; m_impl;
+};
+</code></pre>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>When you create a Windows Runtime component class that can be shared with other external components, make sure that you use the <strong>public</strong> and <strong>sealed</strong> keywords. For more information about how to create a Windows Runtime component in C++ that's callable from a Windows 8.x Store app, see <a href="hh441569(v=vs.140).html" data-linktype="relative-path">Creating Windows Runtime Components in C++</a>.</p>
+</div>
+<p>The <strong>TripOptimizer::OptimizeTripAsync</strong> method is how an app communicates with the C++ component. This method starts the sequence of tasks that compute the optimized trip. The caller uses the return value to monitor progress and completion of the optimization task. It is also used to cancel the operation. Cancellation is explained in the section <a href="">Handling cancellation</a> later in this document.</p>
+<p>The <strong>TripOptimizer::OptimizeTripAsync</strong> method defers to the <strong>TripOptimizerImpl</strong> class to perform its action. <strong>TripOptimizerImpl</strong> is described in more detail later in this document.</p>
+<pre><code class="lang-cpp">// Optimizes a trip as an asynchronous process.
+IAsyncOperationWithProgress&lt;IMap&lt;String^, IVector&lt;String^&gt;^&gt;^, String^&gt;^ 
+TripOptimizer::OptimizeTripAsync(
+    IVector&lt;String^&gt;^ waypoints, 
+    String^ travelMode, 
+    String^ optimize,
+    String^ bingMapsKey, 
+    double alpha, double beta, double rho,
+    unsigned int iterations, bool parallel)
+{
+    // Forward to implementation.    
+    return m_impl-&gt;OptimizeTripAsync(waypoints,travelMode, optimize, bingMapsKey,
+        alpha, beta, rho, iterations, parallel);
+}
+</code></pre>
+<p>[]<a href="">60dddf21-e817-4463-9417-a69b79e5e285#top</a></p>
+<h2 id="component-workflow">Component workflow</h2>
+<p>The <strong>TripOptimizer::OptimizeTripAsync</strong> method starts the sequence of operations that compute the optimized trip. This method behaves asynchronously to enable the app to remain responsive. To enable asynchronous behavior, this method returns <a href="https://msdn.microsoft.com/library/windows/apps/br206594.aspx" data-linktype="external">Windows::Foundation::IAsyncOperationWithProgress&lt;TResult, TProgress&gt;</a>. A Windows Runtime component that calls this method can use this object to get the return value when it's available. This interface also enables the caller to monitor the progress of the operation and receive any errors that occur.</p>
+<div class="TIP">
+<p>Tip</p>
+<p>As a recommended practice, the name of an asynchronous method should end with <strong>Async</strong> and the method should return <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.iasyncaction.aspx" data-linktype="external">Windows::Foundation::IAsyncAction</a>, <a href="https://msdn.microsoft.com/library/br206581" data-linktype="external">Windows::Foundation::IAsyncActionWithProgress&lt;TProgress&gt;</a>, <a href="https://msdn.microsoft.com/library/br206598" data-linktype="external">Windows::Foundation::IAsyncOperation&lt;TResult&gt;</a>, or <a href="https://msdn.microsoft.com/library/windows/apps/br206594.aspx" data-linktype="external">Windows::Foundation::IAsyncOperationWithProgress&lt;TResult, TProgress&gt;</a>.</p>
+</div>
+<p>Each Windows Runtime-enabled language (C++, JavaScript, and so on) prescribes its own way to create an asynchronous operation. In C++, you can use the <a href="https://msdn.microsoft.com/en-us/library/Hh750102" data-linktype="external">concurrency::create_async</a> function. This function returns an <strong>IAsyncAction</strong>, <strong>IAsyncActionWithProgress&lt;TProgress&gt;</strong>, <strong>IAsyncOperation&lt;TResult&gt;</strong>, or <strong>IAsyncOperationWithProgress&lt;TResult, TProgress&gt;</strong> object. The return type depends on the signature of the function object that you pass to it. For example, because the <strong>TripOptimizerImpl::InternalOptimizeTripAsync</strong> method takes a <a href="https://msdn.microsoft.com/en-us/library/Hh699871" data-linktype="external">concurrency::progress_reporter</a> object as its parameter and returns a non-<strong>void</strong> value, <strong>create_async</strong> returns <strong>IAsyncOperationWithProgress&lt;TResult, TProgress&gt;</strong>. If this method were to return <strong>void</strong>, <strong>create_async</strong> would return <strong>IAsyncActionWithProgress&lt;TProgress&gt;</strong>. For more information about <strong>create_async</strong> and how it works with Windows 8, see <a href="https://msdn.microsoft.com/en-us/library/Hh750082" data-linktype="external">Creating Asynchronous Operations in C++ for Windows Store Apps</a>.</p>
+<p>The following code shows the <strong>TripOptimizerImpl::OptimizeTripAsync</strong> method.</p>
+<pre><code class="lang-cpp">// Optimizes a trip as an asynchronous process.
+IAsyncOperationWithProgress&lt;IMap&lt;String^, IVector&lt;String^&gt;^&gt;^, String^&gt;^ 
+    TripOptimizerImpl::OptimizeTripAsync(
+    IVector&lt;String^&gt;^ waypoints, 
+    String^ travelMode,
+    String^ optimize,
+    String^ bingMapsKey,
+    double alpha, double beta, double rho,
+    unsigned int iterations, bool parallel)
+{
+    // Copy inputs to a OptimizeTripParams structure.
+    auto params = make_shared&lt;OptimizeTripParams&gt;();
+    for (auto waypoint : waypoints)
+    {
+        params-&gt;Waypoints.push_back(waypoint-&gt;Data());
+    }
+    params-&gt;TravelMode = wstring(travelMode-&gt;Data());
+    params-&gt;Optimize = wstring(optimize-&gt;Data());
+    params-&gt;BingMapsKey = UriEncode(bingMapsKey-&gt;Data());
+    params-&gt;Alpha = alpha;
+    params-&gt;Beta = beta;
+    params-&gt;Rho = rho;
+    params-&gt;Iterations = iterations;
+    params-&gt;Parallel = parallel;
+
+    // Perform the operation asynchronously.
+    return create_async([this, params](progress_reporter&lt;String^&gt; reporter, 
+        cancellation_token cancellationToken) -&gt; task&lt;IMap&lt;String^, IVector&lt;String^&gt;^&gt;^&gt;
+    {
+        // Create a linked source for cancellation.
+        // This enables both the caller (through the returned 
+        // IAsyncOperationWithProgress object) and this class to set
+        // the same cancellation token.
+        m_cancellationTokenSource = 
+            cancellation_token_source::create_linked_source(cancellationToken);
+
+        // Perform the trip optimization.
+        return InternalOptimizeTripAsync(params, cancellationToken, reporter)
+            .then([this](task&lt;IMap&lt;String^, IVector&lt;String^&gt;^&gt;^&gt; previousTask) -&gt; IMap&lt;String^, IVector&lt;String^&gt;^&gt;^
+        {
+            try
+            {
+                return previousTask.get();
+            }
+            catch (const task_canceled&amp;)
+            {
+                return nullptr;
+            }
+        });
+    });
+}
+</code></pre>
+<p>The <strong>progress_reporter</strong> object communicates progress messages to the caller. The <strong>cancellation_token</strong> object enables the component to respond to cancellation requests. (Cancellation is described in the section <a href="">Handling cancellation</a> in this document.) For more information about how the JavaScript part of the app works with this asynchronous operation that <strong>TripOptimizer::OptimizeTripAsync</strong> returns, see <a href="hh699886(v=vs.140).html" data-linktype="relative-path">Interoperating between JavaScript and C++ in the Bing Maps Trip Optimizer sample</a>.</p>
+<p>The work function that is provided to <strong>create_async</strong> in <strong>TripOptimizer::OptimizeTripAsync</strong> returns a <strong>task</strong> object. You can return a value, <strong>T</strong>, or a task, <strong>task&lt;T&gt;</strong>, from <strong>create_async</strong>. We return <strong>task&lt;T&gt;</strong> so that we do not have to wait on the result of the background tasks. Rather, we let the runtime retrieve the result when it’s available and pass that result to the caller. We recommend that you follow this pattern when possible.</p>
+<p>The TripOptimizer.cpp file defines the <strong>task_from_result</strong> helper function that returns a <strong>task</strong> object that completes immediately with the provided result. This function is useful when you write a function that returns <strong>task</strong> and that function returns early with a specific result.</p>
+<pre><code class="lang-cpp">// Creates a task that completes with the provided result.
+template &lt;typename Result&gt;
+task&lt;Result&gt; task_from_result(Result result)
+{
+    return create_task([result]() -&gt; Result { return result; });
+}
+</code></pre>
+<p>The following illustration shows the flow of operations that occur when an external component calls <strong>TripOptimizer::OptimizeTripAsync</strong> to start the optimization process.</p>
+<p><img src="images/hh699891.2181bd41-229a-49d6-8e8b-f33318eaf4ca(vs.140).jpeg" alt="" data-linktype="relative-path"></p>
+<p>The <strong>TripOptimizerImpl::OptimizeTripAsync</strong> method calls <strong>TripOptimizerImpl::InternalOptimizeTripAsync</strong> method as part of the asynchronous operation. The <strong>TripOptimizerImpl::InternalOptimizeTripAsync</strong> method calls <strong>TripOptimizerImpl::CreateGraph</strong> to create a graph that represents the trip. Each location is represented by a node, and each pair of nodes is connected by an edge. A node contains information about a location, such as its name, its latitude, and its longitude. An edge holds the travel distance between a pair of nodes.</p>
+<pre><code class="lang-cpp">// Creates the graph of objects that represents the trip topography.
+void TripOptimizerImpl::CreateGraph(
+    const vector&lt;wstring&gt;&amp; waypoints, 
+    vector&lt;shared_ptr&lt;Node&gt;&gt;&amp; nodes,
+    vector&lt;shared_ptr&lt;Edge&gt;&gt;&amp; edges)
+{
+    //
+    // Create a Node object for each waypoint in the array.
+    // Each element of the waypoints array contains a string that represents 
+    // a location (for example, "Space Needle, WA").
+    //
+
+    for (const wstring&amp; waypoint : waypoints)
+    {
+        // Add a Node object to the collection.
+        nodes.push_back(make_shared&lt;Node&gt;(waypoint));
+    }
+
+    //
+    // Create edges that form a fully-connected graph.
+    //
+
+    // Connect every node to every other node.
+    for (auto iter = begin(nodes); iter != end(nodes); ++iter)
+    {
+        auto node1 = *iter;
+        for_each(iter + 1, end(nodes), [this, &amp;node1, &amp;edges](shared_ptr&lt;Node&gt; node2)
+        {
+            // Create edge pair.
+            edges.push_back(make_shared&lt;Edge&gt;(node1, node2));
+        });
+    }
+}
+</code></pre>
+<p>The <strong>TripOptimizerImpl::InternalOptimizeTripAsync</strong> method performs the trip optimization in three phases. In the first phase, this method retrieves location data from Bing Maps. In the second phase, this method retrieves route information between each possible pair of points in the trip. In the third phase, this method performs the trip optimization algorithm. Each phase acts as a task continuation of the previous phase. Continuations allow for you to run one or more tasks after another task completes. Continuations are described in greater detail later in this document. However, note that because a continuation runs in the background, you need to store variables that are shared among tasks so that the tasks can later access them. The <strong>TripOptimizerImpl</strong> class defines the <strong>OptimizeTripParams</strong> structure. This structure holds the inputs to the <strong>TripOptimizerImpl::InternalOptimizeTripAsync</strong> method and variables that are shared among the tasks that comprise the overall operation.</p>
+<pre><code class="lang-cpp">// Holds variables that are used throughout the trip optimization process.
+// We create this stucture so that common parameters can be easily passed among
+// task continuations. 
+struct OptimizeTripParams
+{
+    // 
+    // The inputs to OptimizeTripAsync
+
+    std::vector&lt;std::wstring&gt; Waypoints;
+    std::wstring TravelMode;
+    std::wstring Optimize;
+    std::wstring BingMapsKey;
+    double Alpha;
+    double Beta;
+    double Rho;
+    unsigned long Iterations;
+    bool Parallel;
+
+    //
+    // Timer variables
+
+    // The following times are sent as part of a progress message.
+    // The overall time.
+    ULONGLONG TotalTime;
+    // The overall time and the spent performing HTTP requests.
+    ULONGLONG HttpTime;   
+    // The time spent performing the optimization algorithm.
+    ULONGLONG SimulationTime;
+
+    //
+    // Location graph.
+
+    // A collection of Node objects. There is one Node object for each location.
+    std::vector&lt;std::shared_ptr&lt;AntSystem::Node&gt;&gt; Nodes;
+
+    // A collection of Edge objects. There are
+    // (n * (n - 1) / 2) edges, where n is the number of nodes.
+    std::vector&lt;std::shared_ptr&lt;AntSystem::Edge&gt;&gt; Edges;
+
+    // The number of pending HTTP requests for the current batch.
+    long RequestsPending;
+
+    // Holds the unresolved locations for the first phase of the optimization process.
+    concurrency::concurrent_vector&lt;std::shared_ptr&lt;AntSystem::Node&gt;&gt; UnresolvedLocations;
+};
+</code></pre>
+<p>The <strong>TripOptimizerImpl::OptimizeTripAsync</strong> method creates a <strong>OptimizeTripParams</strong> structure (by using a <a href="https://msdn.microsoft.com/en-us/library/Bb982026" data-linktype="external">std::shared_ptr</a> object) and passes it to each of the continuations in the task chain.</p>
+<pre><code class="lang-cpp">// Copy inputs to a OptimizeTripParams structure.
+auto params = make_shared&lt;OptimizeTripParams&gt;();
+for (auto waypoint : waypoints)
+{
+    params-&gt;Waypoints.push_back(waypoint-&gt;Data());
+}
+params-&gt;TravelMode = wstring(travelMode-&gt;Data());
+params-&gt;Optimize = wstring(optimize-&gt;Data());
+params-&gt;BingMapsKey = UriEncode(bingMapsKey-&gt;Data());
+params-&gt;Alpha = alpha;
+params-&gt;Beta = beta;
+params-&gt;Rho = rho;
+params-&gt;Iterations = iterations;
+params-&gt;Parallel = parallel;
+</code></pre>
+<div class="NOTE">
+<p>Note</p>
+<p>We could have created these variables as direct members of the <strong>TripOptimizerImpl</strong> class. However, by providing a parameter structure, we more clearly associate the state of a trip optimization operation with its action. If we used member variables, it would be more difficult to support features such as running multiple trip optimizations concurrently.</p>
+</div>
+<h3 id="phase-1-retrieving-location-data">Phase 1: Retrieving location data</h3>
+<p>In the first phase, the <strong>TripOptimizerImpl::InternalOptimizeTripAsync</strong> method retrieves location data from Bing Maps. Location data is retrieved so that the user can confirm that Bing Maps has the correct input. For example, if you specify "Pittsburgh", Bing Maps doesn't know if you mean "Pittsburgh, PA", "Pittsburgh, ON", or "Pittsburgh, GA". The C++ component later has to retrieve the travel distance between each pair of locations. Therefore, if any location is ambiguous, all possible locations must be shown in the UI so that the user can select one or enter a new one. The <strong>OptimizeTripParams::UnresolvedLocations</strong> variable tracks unresolved locations. If the <strong>TripOptimizerImpl::RetrieveLocationsAsync</strong> method fills this vector with any values, <strong>TripOptimizerImpl::InternalOptimizeTripAsync</strong> returns them.</p>
+<pre><code class="lang-cpp">//
+// Phase 1: Retrieve the location of each waypoint.
+//
+
+//
+params-&gt;HttpTime = GetTickCount64();
+
+// Report progress.
+reporter.report("Retrieving locations (0% complete)...");
+
+auto tasks = RetrieveLocationsAsync(params, cancellationToken, reporter);
+
+// Move to the next phase after all current tasks complete.
+return when_all(begin(tasks), end(tasks)).then(
+    [=](task&lt;void&gt; t) -&gt; task&lt;IMap&lt;String^, IVector&lt;String^&gt;^&gt;^&gt; 
+{
+    // The PPL requires that all exceptions be caught and handled.
+    // If any task in the collection errors, ensure that all errors in the entire
+    // collection are observed at least one time.
+    try
+    {
+        // Calling task.get will cause any exception that occurred 
+        // during the task to be thrown.
+        t.get();
+    }
+    catch (Exception^)
+    {
+        observe_all_exceptions&lt;void&gt;(begin(tasks), end(tasks));
+        // Rethrow the original exception.
+        throw;
+    }
+    catch (const task_canceled&amp;)
+    {
+        observe_all_exceptions&lt;void&gt;(begin(tasks), end(tasks));
+        // Rethrow the original exception.
+        throw;
+    }
+
+    // Report progress.
+    reporter.report("Retrieving locations (100% complete)...");
+
+    // If there are unresolved locations, return them.
+    if (params-&gt;UnresolvedLocations.size() &gt; 0)
+    {
+        // Parallel arrays of input names to their possible resolved names.
+        Vector&lt;String^&gt;^ inputNames;
+        Vector&lt;String^&gt;^ options;
+
+        auto locations = ref new Map&lt;String^, IVector&lt;String^&gt;^&gt;();
+
+        // For each unresolved location, add the user input name and
+        // the available options to the arrays.
+        for (size_t i = 0; i &lt; params-&gt;UnresolvedLocations.size(); ++i)
+        {
+            auto node = params-&gt;UnresolvedLocations[i];
+
+            // Add options.
+            options = ref new Vector&lt;String^&gt;();
+            for (size_t j = 0; j &lt; node-&gt;Names.size(); ++j)
+            {
+                options-&gt;Append(ref new String(node-&gt;Names[j].c_str()));
+            }
+            locations-&gt;Insert(ref new String(node-&gt;InputName.c_str()), options);
+        }
+
+        return task_from_result&lt;IMap&lt;String^, IVector&lt;String^&gt;^&gt;^&gt;(locations);
+    }
+</code></pre>
+<p>The <strong>TripOptimizerImpl::RetrieveLocationsAsync</strong> method uses the <a href="https://msdn.microsoft.com/en-us/library/Hh750113" data-linktype="external">concurrency::task</a> class to process HTTP requests as background tasks. Because the <strong>HttpRequest</strong> class acts asynchronously, <strong>TripOptimizerImpl::RetrieveLocationsAsync</strong> holds all background tasks and uses the <a href="https://msdn.microsoft.com/en-us/library/Hh749967" data-linktype="external">concurrency::when_all</a> function to define the work that happens next after they finish. Because the <strong>TripOptimizerImpl::RetrieveLocationsAsync</strong> method is part of the overall background task, this chain of asynchronous operations tasks does not block the main application.</p>
+<p>The details about how the <strong>HttpRequest</strong> class works are explained in the section <a href="">Defining HTTP functionality</a> in this document.</p>
+<pre><code class="lang-cpp">// Retrieves information about the locations from the Bing Maps location service.
+vector&lt;task&lt;void&gt;&gt; TripOptimizerImpl::RetrieveLocationsAsync(
+    shared_ptr&lt;OptimizeTripParams&gt; params,
+    cancellation_token cancellationToken,
+    progress_reporter&lt;String^&gt; reporter)
+{
+    // Holds the tasks that process the returned XML documents.
+    vector&lt;task&lt;void&gt;&gt; tasks;
+
+    // Create HTTP requests for location information.
+    auto nodes = params-&gt;Nodes;
+    params-&gt;RequestsPending = static_cast&lt;long&gt;(params-&gt;Nodes.size()); // Used to report progress.
+    for (auto node : nodes)
+    {
+        wstringstream uri;
+        uri &lt;&lt; L"http://dev.virtualearth.net/REST/v1/Locations?q=" 
+            &lt;&lt; UriEncode(node-&gt;InputName)
+            &lt;&lt; L"&amp;o=xml&amp;key=" &lt;&lt; params-&gt;BingMapsKey;
+
+        // Create a parent task that downloads the XML document.
+        auto httpRequest = make_shared&lt;HttpRequest&gt;();
+        auto downloadTask = httpRequest-&gt;GetAsync(
+            ref new Uri(ref new String(uri.str().c_str())), 
+            cancellationToken);
+
+        // Create a continuation task that fills location information after 
+        // the download finishes.
+        tasks.push_back(downloadTask.then([=](task&lt;wstring&gt; previousTask)
+        {
+            (void)httpRequest;
+
+            // Get the result to force exceptions to be thrown.
+            wstring response = previousTask.get();
+
+            try
+            {
+                // Create and load the XML document from the response.
+                XmlDocument^ xmlDocument = ref new XmlDocument();
+                auto xml = ref new String(response.c_str() + 1); // Bypass BOM.
+                xmlDocument-&gt;LoadXml(xml);
+
+                // Fill in location information.
+                ProcessLocation(node, xmlDocument, params-&gt;UnresolvedLocations);
+            }
+            catch (Exception^)
+            {
+                // An error occurred. Cancel any active operations.
+                m_cancellationTokenSource.cancel();
+                // Rethrow the exception.
+                throw;
+            }
+
+            // Report progress.
+            wstringstream progress;
+            progress &lt;&lt; L"Retrieving locations (" 
+                &lt;&lt; static_cast&lt;long&gt;(100.0 * (params-&gt;Nodes.size() - params-&gt;RequestsPending) / params-&gt;Nodes.size())
+                &lt;&lt; L"% complete)...";
+            reporter.report(ref new String(progress.str().c_str()));
+            InterlockedDecrement(&amp;params-&gt;RequestsPending);
+        }));
+    }
+
+    return tasks;
+}
+</code></pre>
+<p>The <strong>TripOptimizerImpl::RetrieveLocationsAsync</strong> method also uses the <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external">concurrency::task::then</a> method to processes each response from Bing Maps as it arrives. The <strong>task::then</strong> method creates a <em>continuation task</em>, which is a task that runs after the previous, or antecedent, task finishes. The call to <strong>when_all</strong> at the end of the <strong>TripOptimizerImpl::RetrieveLocationsAsync</strong> method waits for all tasks and their continuation tasks to finish. For more information about tasks and continuations in C++, see <a href="https://msdn.microsoft.com/en-us/library/Dd492427" data-linktype="external">Task Parallelism</a>.</p>
+<p>The Bing Maps REST API returns XML data. The <strong>TripOptimizerImpl::ProcessLocation</strong> method loads location information for a location from the provided XML data stream. This method uses <a href="https://msdn.microsoft.com/library/windows/apps/br206288(v=vs.85).aspx" data-linktype="external">XmlDocument::SelectSingleNodeNS</a> to process the provided <strong>XmlDocument</strong> object. This example shows how the <strong>TripOptimizerImpl::ProcessLocation</strong> method retrieves the response code for the request:</p>
+<pre><code class="lang-cpp">// Move to response code.
+// Report an error and return if the status code is 
+// not 200 (OK).
+xmlNode = xmlDocument-&gt;SelectSingleNodeNS(L"/d:Response/d:StatusCode/text()", ns);
+if (xmlNode == nullptr) throw ref new NullReferenceException("Failed to parse status code from HTTP response");
+</code></pre>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>Ensure that you use the <strong>text()</strong> notation when you use <strong>XmlDocument::SelectSingleNodeNS</strong> to select text nodes from an XML document.</p>
+</div>
+<p>The <strong>TripOptimizerImpl::ProcessLocation</strong> method throws an exception if an error occurs. In this example, <strong>TripOptimizerImpl::ProcessLocation</strong> throws <a href="https://go.microsoft.com/fwlink/?linkid=227360" data-linktype="external">Platform::NullReferenceException</a> if the XML document doesn't contain the expected data. Because this error is not recoverable, the component does not catch or this exception. Therefore, if an exception occurs, it's passed to the error handler in the main application.</p>
+<p>The <strong>TripOptimizerImpl::ProcessLocation</strong> method reads the number of total resources from the XML stream. A <em>resource</em> refers to a possible match for a location name. For example, if you specify "Pittsburgh", Bing Maps might return "Pittsburgh, PA", "Pittsburgh, ON", and "Pittsburgh, GA" as the possibilities. Then for each resource, <strong>TripOptimizerImpl::ProcessLocation</strong> populates the corresponding <strong>Node</strong> object by using the latitude and longitude of the location. If more than one resource is returned, the <strong>TripOptimizerImpl::ProcessLocation</strong> method adds the node to the <strong>OptimizeTripParams::UnresolvedLocations</strong> variable.</p>
+<pre><code class="lang-cpp">// If there is only a single name, set it as the resolved name and 
+// location.
+if (node-&gt;Names.size() == 1)
+{
+    node-&gt;ResolvedLocation = node-&gt;Locations.front();
+    node-&gt;ResolvedName = node-&gt;Names.front();
+}
+// Otherwise, add the node to the list of unresolved locations.
+else if (node-&gt;ResolvedName.length() == 0)
+{
+    unresolvedLocations.push_back(node);
+}
+</code></pre>
+<p>If the <strong>OptimizeTripParams::UnresolvedLocations</strong> variable contains no elements, the <strong>TripOptimizerImpl::InternalOptimizeTripAsync</strong> method moves to the second phase, which is to retrieve route data from Bing Maps.</p>
+<p>For more information about the Bing Maps locations service, see <a href="https://msdn.microsoft.com/library/windows/desktop/ff701715.aspx" data-linktype="external">Locations API</a>.</p>
+<h3 id="phase-2-retrieving-route-data">Phase 2: Retrieving route data</h3>
+<p>In the second phase, the <strong>TripOptimizerImpl::InternalOptimizeTripAsync</strong> method retrieves route data from Bing Maps. Route data is retrieved because the trip optimization algorithm requires the distance between each set of points in the graph. Recall that an edge connects two nodes in the graph and each node holds a location.</p>
+<pre><code class="lang-cpp">//
+// Phase 2: Retrieve route information for each pair of locations.
+//
+
+// Report progress.
+reporter.report("Retrieving routes (0% complete)...");
+
+auto tasks = RetrieveRoutesAsync(params, cancellationToken, reporter);
+
+// Move to the next phase after all current tasks complete.
+return when_all(begin(tasks), end(tasks)).then(
+    [=](task&lt;void&gt; t) -&gt; task&lt;IMap&lt;String^, IVector&lt;String^&gt;^&gt;^&gt;
+{
+    // The PPL requires that all exceptions be caught and handled.
+    // If any task in the collection errors, ensure that all errors in the entire
+    // collection are observed at least one time.
+    try
+    {
+        // Calling task.get will cause any exception that occurred 
+        // during the task to be thrown.
+        t.get();
+    }
+    catch (Exception^)
+    {
+        observe_all_exceptions&lt;void&gt;(begin(tasks), end(tasks));
+        // Rethrow the original exception.
+        throw;
+    }
+    catch (const task_canceled&amp;)
+    {
+        observe_all_exceptions&lt;void&gt;(begin(tasks), end(tasks));
+        // Rethrow the original exception.
+        throw;
+    }
+
+    // Report progress.
+    reporter.report("Retrieving routes (100% complete)...");
+
+    // Record the elapsed HTTP time.
+    params-&gt;HttpTime = GetTickCount64() - params-&gt;HttpTime;
+</code></pre>
+<p>The <strong>TripOptimizerImpl::RetrieveRoutesAsync</strong> method follows a similar pattern as the <strong>TripOptimizerImpl::RetrieveLocationsAsync</strong> method to retrieve route data from Bing Maps.</p>
+<pre><code class="lang-cpp">// Retrieves distance information for each pair of locations from the Bing Maps route service.
+vector&lt;task&lt;void&gt;&gt; TripOptimizerImpl::RetrieveRoutesAsync(
+    shared_ptr&lt;OptimizeTripParams&gt; params,
+    cancellation_token cancellationToken,
+    progress_reporter&lt;String^&gt; reporter)
+{   
+    // Holds the tasks that process the returned XML documents.
+    vector&lt;task&lt;void&gt;&gt; tasks;
+
+    // Implementation note:
+    // We assume that the route from A -&gt; B is the same *distance* as 
+    // the route from B -&gt; A. Although this enables us to make fewer HTTP route requests,
+    // the final route might be slightly sub-optimal if the trip contains legs with 
+    // one-way streets or the distance from A -&gt; B differs from the distance from B -&gt; A.
+    // (However, the end route will always contain the correct turn information.)
+
+    // Create HTTP requests for route information.
+    auto edges = params-&gt;Edges;
+    params-&gt;RequestsPending = static_cast&lt;long&gt;(edges.size()); // Used to report progress.
+    for (auto edge : edges)
+    {
+        // Create request URL.
+        LatLong pointA = edge-&gt;PointA-&gt;ResolvedLocation;
+        LatLong pointB = edge-&gt;PointB-&gt;ResolvedLocation;
+
+        wstringstream uri;
+        uri &lt;&lt; L"http://dev.virtualearth.net/REST/v1/Routes/" &lt;&lt; params-&gt;TravelMode
+            &lt;&lt; L"?wp.0=" &lt;&lt; pointA.Latitude &lt;&lt; L"," &lt;&lt; pointA.Longitude
+            &lt;&lt; L"&amp;wp.1=" &lt;&lt; pointB.Latitude &lt;&lt; L"," &lt;&lt; pointB.Longitude
+            &lt;&lt; L"&amp;optmz=" &lt;&lt; params-&gt;Optimize
+            &lt;&lt; L"&amp;o=xml"
+            &lt;&lt; L"&amp;key=" &lt;&lt; params-&gt;BingMapsKey;
+
+        // Create a parent task that downloads the XML document.
+        auto httpRequest = make_shared&lt;HttpRequest&gt;();
+        auto downloadTask = httpRequest-&gt;GetAsync(
+            ref new Uri(ref new String(uri.str().c_str())), 
+            cancellationToken);
+
+        // Create a continuation task that fills route information after 
+        // the download finishes.
+        tasks.push_back(downloadTask.then([=](task&lt;wstring&gt; previousTask)
+        {
+            (void)httpRequest;
+
+            // Get the result to force exceptions to be thrown.
+            wstring response = previousTask.get();
+
+            try
+            {
+                // Create and load the XML document from the response.
+                XmlDocument^ xmlDocument = ref new XmlDocument();
+                auto xml = ref new String(response.c_str() + 1); // Bypass BOM.
+                xmlDocument-&gt;LoadXml(xml);
+
+                // Fill in route information.
+                ProcessRoute(edge, xmlDocument);
+            }
+            catch (Exception^)
+            {
+                // An error occurred. Cancel any other active downloads.
+                m_cancellationTokenSource.cancel();
+                // Rethrow the exception.
+                throw;
+            }
+
+            // Report progress.
+            wstringstream progress;
+            progress &lt;&lt; L"Retrieving routes ("
+                &lt;&lt; static_cast&lt;long&gt;(100.0 * (params-&gt;Edges.size() - params-&gt;RequestsPending) / params-&gt;Edges.size())
+                &lt;&lt; L"% complete)...";
+            reporter.report(ref new String(progress.str().c_str()));
+            InterlockedDecrement(&amp;params-&gt;RequestsPending);
+        }));
+    }
+
+    return tasks;
+}
+</code></pre>
+<p>The <strong>TripOptimizerImpl::ProcessRoute</strong> method follows a pattern that resembles the <strong>TripOptimizerImpl::ProcessLocation</strong> method to load XML data. The difference is that the <strong>TripOptimizerImpl::ProcessRoute</strong> method loads route information into an <strong>Edge</strong> object for a pair of travel locations.</p>
+<pre><code class="lang-cpp">//
+// Update edges.
+
+// Set travel distance.
+edge-&gt;TravelDistance = travelDistance;
+
+// Ensure that the distance is at least FLT_EPSILON.
+// If the travel distance is very short, a value below FLT_EPSILON
+// can result in a divide by zero error in the trip optimization algorithm.
+if (edge-&gt;TravelDistance &lt; FLT_EPSILON)
+{
+    edge-&gt;TravelDistance = FLT_EPSILON;
+}
+
+// Set latitude and longitude of both points.
+edge-&gt;PointA-&gt;ResolvedLocation = LatLong(lat0, lon0);
+edge-&gt;PointB-&gt;ResolvedLocation = LatLong(lat1, lon1);
+</code></pre>
+<p>After the <strong>TripOptimizerImpl::RetrieveRoutesAsync</strong> method processes all route information, the <strong>TripOptimizerImpl::InternalOptimizeTripAsync</strong> method performs the final phase, which is to perform the route optimization.</p>
+<p>For more information about the Bing Maps routes service, see <a href="https://msdn.microsoft.com/library/windows/desktop/ff701705.aspx" data-linktype="external">Routes API</a>.</p>
+<h3 id="phase-3-computing-the-optimized-route">Phase 3: Computing the optimized route</h3>
+<p>In the third phase, the <strong>TripOptimizerImpl::InternalOptimizeTripAsync</strong> method optimizes the route for shortest overall distance traveled. It calls the <strong>AntSystem::OptimizeRoute</strong> function, which uses nodes and edge information, together with other parameters, such as inputs to the ant colony optimization algorithm, to compute the optimized trip.</p>
+<pre><code class="lang-cpp">// Run the simulation.
+vector&lt;size_t&gt; routeIndices = OptimizeRoute(
+    params-&gt;Nodes, params-&gt;Edges, 
+    params-&gt;Alpha, params-&gt;Beta, params-&gt;Rho, 
+    params-&gt;Iterations, 
+    cancellationToken,
+    &amp;progressCallback, 
+    params-&gt;Parallel);
+</code></pre>
+<p>When the <strong>AntSystem::OptimizeRoute</strong> function returns, the <strong>TripOptimizerImpl::InternalOptimizeTripAsync</strong> method rotates the order to match the user input. In other words, it ensures that the user’s first entry is the first entry in the optimized route.</p>
+<pre><code class="lang-cpp">// Create the final route.
+// The optimizer returns a route that has an arbitrary starting point.
+// For example, the route might look like:
+// A -&gt; B -&gt; C -&gt; D -&gt; E -&gt; A
+// If our starting point was D, we want the route to look like:
+// D -&gt; E -&gt; A -&gt; B -&gt; C -&gt; D
+routeIndices.pop_back();
+while (routeIndices.front() != 0)
+{
+    routeIndices.push_back(routeIndices.front());
+    routeIndices.erase(begin(routeIndices));
+}
+routeIndices.push_back(routeIndices.front());
+</code></pre>
+<p>The <strong>TripOptimizerImpl::InternalOptimizeTripAsync</strong> method then creates parallel vectors that contain location data (latitude and longitude) and display names. These vectors are contained in a <a href="https://msdn.microsoft.com/en-us/library/Hh441508" data-linktype="external">Platform::Collections::Map</a> object. (<strong>Map</strong> is the C++ implementation for the <strong>Windows::Foundation::Collections::IMap&lt;K, V&gt;</strong> interface. Similarly, <a href="https://msdn.microsoft.com/en-us/library/Hh441570" data-linktype="external">Platform::Collections::Vector</a> is the C++ implementation for the <strong>Windows::Foundation::Collections::IVector&lt;T&gt;</strong> interface.) The main app uses the location data to display the map and the location names as part of the turn-by-turn directions.</p>
+<pre><code class="lang-cpp">//
+// Prepare the return value.
+//
+
+// Parallel arrays that hold the optimized route locations and names.
+IVector&lt;String^&gt;^ optimizedRoute;             // {"47.620056,-122.349261", ...}
+IVector&lt;String^&gt;^ optimizedRouteDisplayNames; // {"Space Needle, WA", ...}
+
+optimizedRoute = ref new Vector&lt;String^&gt;();
+optimizedRouteDisplayNames = ref new Vector&lt;String^&gt;();
+
+// Fill the arrays.
+size_t i = 0;
+for (size_t index : routeIndices)
+{
+    const auto node = params-&gt;Nodes[index];
+
+    String^ v;
+
+    // The location is the latitude and longitude of the waypoint.
+    // For example, "47.620056,-122.349261"
+    wstringstream location;
+    location &lt;&lt; node-&gt;ResolvedLocation.Latitude &lt;&lt; L',' &lt;&lt; node-&gt;ResolvedLocation.Longitude;
+
+    v = ref new String(location.str().c_str());
+    optimizedRoute-&gt;InsertAt(static_cast&lt;unsigned int&gt;(i), v);
+
+    // The display name if the resolved name of the waypoint.
+    // For example, "Space Needle, WA"
+    v = ref new String(node-&gt;ResolvedName.c_str());
+    optimizedRouteDisplayNames-&gt;InsertAt(static_cast&lt;unsigned int&gt;(i), v);
+
+    ++i;
+}
+
+// The return value.
+auto finalRoute = ref new Map&lt;String^, IVector&lt;String^&gt;^&gt;();
+
+finalRoute-&gt;Insert("locations", optimizedRoute);
+finalRoute-&gt;Insert("displayNames", optimizedRouteDisplayNames);
+
+// Compute the overall elapsed time.
+params-&gt;TotalTime = GetTickCount64() - params-&gt;TotalTime;
+
+// Report final progress.
+// This message contains the overall elapsed time, the time spent performing 
+// HTTP requests, and the time it took to run the simulation.
+wstringstream progress;
+progress &lt;&lt; L"Loading Map. Elapsed time: "
+    &lt;&lt; params-&gt;TotalTime &lt;&lt; L"ms (total); "
+    &lt;&lt; params-&gt;HttpTime &lt;&lt; L"ms (HTTP); "
+    &lt;&lt; params-&gt;SimulationTime &lt;&lt; L"ms (simulation).";
+reporter.report(ref new String(progress.str().c_str()));
+
+return task_from_result&lt;IMap&lt;String^, IVector&lt;String^&gt;^&gt;^&gt;(finalRoute);
+</code></pre>
+<p>[]<a href="">60dddf21-e817-4463-9417-a69b79e5e285#top</a></p>
+<h2 id="defining-http-functionality">Defining HTTP functionality</h2>
+<p>The C++ component defines the <strong>HttpRequest</strong> class to process HTTP requests. This class uses the <a href="https://msdn.microsoft.com/library/windows/desktop/hh405057(v=vs.85).aspx" data-linktype="external">IXMLHTTPRequest2</a> interface to process HTTP requests. The <strong>IXMLHTTPRequest2</strong> interface supports only asynchronous operations. To make it easier for the caller to consume these asynchronous operations, the <strong>HttpRequest::GetAsync</strong> method returns a <strong>concurrency::task&lt;std::wstring&gt;</strong> object. This task object holds the HTTP response as a string.</p>
+<div class="NOTE">
+<p>Note</p>
+<p><strong>IXMLHTTPRequest2</strong> is one way to connect to the web service. To learn about other options for connecting to services in your app, see <a href="hh761504(v=win.10).html" data-linktype="relative-path">Connecting to web services</a>.</p>
+</div>
+<p>Because <strong>IXMLHTTPRequest2</strong> supports only asynchronous operations, you must provide an <a href="https://go.microsoft.com/fwlink/?linkid=239550" data-linktype="external">IXMLHTTPRequest2Callback</a> object when you request data from an HTTP server. The HttpRequest.cpp file defines the <strong>HttpRequestStringCallback</strong> class, which inherits from this interface and implements its methods.</p>
+<p>An important part of this implementation is the use of <a href="https://msdn.microsoft.com/en-us/library/Hh750136" data-linktype="external">concurrency::task_completion_event</a>. This class enables the <strong>HttpReader</strong> class to create a task that is set when another asynchronous task completes. This class is useful when you need to compose <strong>task</strong> objects together with asynchronous operations that complete through callbacks. When the download operation completes successfully, the <strong>HttpRequestStringCallback::OnResponseReceived</strong> method sets the completion event.</p>
+<pre><code class="lang-cpp">completionEvent.set(make_tuple&lt;HRESULT, wstring&gt;(move(hr), move(wstr)));
+</code></pre>
+<p>Accordingly, the <strong>HttpRequestStringCallback::OnError</strong> method sets the completion event when an error occurs. In this case, the error code and the empty string are the result of the task.</p>
+<pre><code class="lang-cpp">completionEvent.set(make_tuple&lt;HRESULT, wstring&gt;(move(hrError), wstring()));
+</code></pre>
+<p>The <strong>HttpRequest::GetAsync</strong> method calls <strong>HttpRequest::DownloadAsync</strong>. The <strong>HttpRequest::DownloadAsync</strong> method opens the asynchronous request and creates an <strong>HttpRequestStringCallback</strong> object. It then creates a <strong>task</strong> object that completes when the <strong>HttpRequestStringCallback</strong> object’s task completion event completes. This <strong>task</strong> object uses a continuation to release the <strong>HttpRequestStringCallback</strong> object after the task completion event completes.</p>
+<pre><code class="lang-cpp">// Start a download of the specified URI using the specified method.  The returned task produces the
+// HTTP response text.  The status code and reason can be read with GetStatusCode() and GetReasonPhrase().
+task&lt;wstring&gt; HttpRequest::DownloadAsync(PCWSTR httpMethod, PCWSTR uri, cancellation_token cancellationToken,
+    PCWSTR contentType, IStream* postStream, uint64 postStreamSizeToSend)
+{
+    // Create an IXMLHTTPRequest2 object.
+    ComPtr&lt;IXMLHTTPRequest2&gt; xhr;
+    CheckHResult(CoCreateInstance(CLSID_XmlHttpRequest, nullptr, CLSCTX_INPROC, IID_PPV_ARGS(&amp;xhr)));
+
+    // Create callback.
+    auto stringCallback = Make&lt;HttpRequestStringCallback&gt;(xhr.Get(), cancellationToken);
+    CheckHResult(stringCallback ? S_OK : E_OUTOFMEMORY);
+
+    auto completionTask = create_task(stringCallback-&gt;GetCompletionEvent());
+
+    // Create a request.
+    CheckHResult(xhr-&gt;Open(httpMethod, uri, stringCallback.Get(), nullptr, nullptr, nullptr, nullptr));
+
+    if (postStream != nullptr &amp;&amp; contentType != nullptr)
+    {
+        CheckHResult(xhr-&gt;SetRequestHeader(L"Content-Type", contentType));
+    }
+
+    // Send the request.
+    CheckHResult(xhr-&gt;Send(postStream, postStreamSizeToSend));
+
+    // Return a task that completes when the HTTP operation completes. 
+    // We pass the callback to the continuation because the lifetime of the 
+    // callback must exceed the operation to ensure that cancellation 
+    // works correctly.
+    return completionTask.then([this, stringCallback](tuple&lt;HRESULT, wstring&gt; resultTuple)
+    {
+        // If the GET operation failed, throw an Exception.
+        CheckHResult(std::get&lt;0&gt;(resultTuple));
+
+        statusCode = stringCallback-&gt;GetStatusCode();
+        reasonPhrase = stringCallback-&gt;GetReasonPhrase();
+
+        return std::get&lt;1&gt;(resultTuple);
+    });
+}
+</code></pre>
+<p>For information about how the <strong>TripOptimizerImpl</strong> class uses the resulting XML data to compute the optimized route, see <a href="">Component workflow</a> in this document. For other examples of how to use <strong>IXMLHTTPRequest2</strong>, see and <a href="https://msdn.microsoft.com/en-us/library/Hh873181" data-linktype="external">Walkthrough: Connecting Using Tasks and XML HTTP Requests</a>.<a href="">CC7AED53-B2C5-4D83-B85D-CFF2F5BA7B35</a></p>
+<p>[]<a href="">60dddf21-e817-4463-9417-a69b79e5e285#top</a></p>
+<h2 id="computing-the-optimal-route">Computing the optimal route</h2>
+<p>The core algorithm that performs the route computation is defined in AntSystem.h and AntSystem.cpp. The route computation resembles the traveling salesman problem. The goal of the traveling salesman problem is to take a collection of locations and the distance between each pair of locations and compute the shortest route that visits each location one time only. The traveling salesman problem is traditionally difficult to solve because it requires every possible route to be computed in order to find the optimal route. The ant colony optimization algorithm is a metaheuristic approach to solving this class of problems. It models the behavior of ants to quickly find an optimized route. Although the routes produced by this algorithm are not guaranteed to be the shortest for a given set of locations, it often does find the shortest route or is sufficiently short for travel purposes.</p>
+<p>The AntSystem.h and AntSystem.cpp files define the <strong>AntSystem</strong> namespace. This namespace contains no dependencies on the Windows Runtime and therefore does not use C++/CX. AntSystem.h defines the <strong>LatLong</strong>, <strong>Node</strong>, and <strong>Edge</strong> structures. It also defines the <strong>OptimizeRoute</strong> function.</p>
+<p>The <strong>LatLong</strong> structure represents the latitude and longitude of a point on a map.</p>
+<pre><code class="lang-cpp">// Represents the latitude and longitude of a single point on a map.
+struct LatLong
+{
+    explicit LatLong(double latitude, double longitude) 
+        : Latitude(latitude)
+        , Longitude(longitude)
+    {
+    }
+
+    // The coordinates of the location.
+    double Latitude;
+    double Longitude;
+};
+</code></pre>
+<p>The <strong>Node</strong> structure represents a node in a graph. It holds the name, latitude, and longitude of a location. It also holds any alternative names that came from the Bing Maps service.</p>
+<pre><code class="lang-cpp">// Represents a node in a graph.
+struct Node 
+{
+    explicit Node(const std::wstring&amp; inputName)
+        : InputName(inputName)
+        , ResolvedLocation(0.0, 0.0)
+    {
+    }
+
+    // The name of the location as provided by the user.
+    std::wstring InputName;
+    // The resolved latitude and longitude of the location as provided by the 
+    // Bing Maps location service.
+    LatLong ResolvedLocation;
+    // The resolved name of the location as provided by the 
+    // Bing Maps location service.
+    std::wstring ResolvedName;
+
+    //
+    // Parallel arrays of string names and latitude, longitude pairs that represent
+    // all possible resolved locations for the current input name.
+    // For example, if the input name is "Redmond", the Names array might contain
+    // "Redmond, WA", "Redmond, OR", "Redmond, UT", and "Redmond, Australia".
+    // The Locations array would contain the corresponding latitude and longitude
+    // for each location.
+    std::vector&lt;std::wstring&gt; Names;
+    std::vector&lt;LatLong&gt; Locations;
+};
+</code></pre>
+<p>The <strong>Edge</strong> structure connects two nodes and holds the travel distance between them. It also holds data that's used by the ant colony optimization algorithm.</p>
+<pre><code class="lang-cpp">// Represents an edge in a graph of Node objects.
+// An Edge object connects two nodes and holds the travel distance between 
+// those nodes. An Edge object also holds the amount of pheromone that 
+// exists on that edge.
+struct Edge
+{
+    explicit Edge(std::shared_ptr&lt;Node&gt; pointA, std::shared_ptr&lt;Node&gt; pointB)
+        : PointA(pointA)
+        , PointB(pointB)
+        , Pheromone(0.0)
+        , TravelDistance(-1.0)
+    {
+    }
+
+    // The start node.
+    std::shared_ptr&lt;Node&gt; PointA;
+    // The end node.
+    std::shared_ptr&lt;Node&gt; PointB;
+    // The amount of pheromone on the edge.
+    double Pheromone;
+    // The distance from the start node to the end node.
+    double TravelDistance;
+};
+</code></pre>
+<p>The C++ component creates a <strong>Node</strong> object for each location in the trip and an <strong>Edge</strong> object for every pair of locations. After it collects all required information from the Bing Maps web services, it calls <strong>OptimizeRoute</strong> to compute the optimal route.</p>
+<pre><code class="lang-cpp">// Optimizes the route among the given nodes for the shortest travel distance.
+// This method returns indicies to the provided Node collection.
+std::vector&lt;size_t&gt; OptimizeRoute(
+    std::vector&lt;std::shared_ptr&lt;Node&gt;&gt;&amp; nodes,
+    std::vector&lt;std::shared_ptr&lt;Edge&gt;&gt;&amp; edges,
+    double alpha,
+    double beta,
+    double rho,
+    unsigned int iterations,
+    Concurrency::cancellation_token cancellationToken,
+    std::function&lt;void(unsigned int)&gt;* progressCallback = nullptr,
+    bool parallel = true);
+</code></pre>
+<p>For brevity, this documentation doesn't describe the ant colony optimization algorithm in detail. For details, see AntSystem.cpp in the source code.</p>
+<p>However, one important aspect of the implementation of the algorithm is the use of concurrency. The ant colony optimization algorithm performs several iterations of three basic steps: allow for each ant to tour the graph, evaporate pheromone, and then allow for each ant to trace its steps back to the starting point. The first step, allowing for each ant to tour the graph, can be performed in parallel because each ant acts independently. This step contains no shared data or dependent computations.</p>
+<pre><code class="lang-cpp">// Perform the simulation several times.
+auto startTime = GetTickCount64();
+for (unsigned int i = 0; i &lt; iterations; ++i)
+{
+    // Occasionally check for cancellation.
+    auto time = GetTickCount64();
+    if (time - startTime &gt; 100) 
+    {
+        if (cancellationToken.is_canceled())
+        {
+            // Return the empty collection.
+            return vector&lt;size_t&gt;();
+        }
+        startTime = time;
+    }
+
+    // Send progress. 
+    if (progressCallback != nullptr)
+    {
+        (*progressCallback)(i);
+    }
+
+    // 
+    // Allow each ant to perform a tour of the graph.
+    // Note that this operation can be performed in parallel because each ant acts independently.
+    // This step contains no shared data or dependent computations.
+    if (parallel)
+    {
+        parallel_for_each(begin(ants), end(ants), [&amp;](Ant&amp; blitz)
+        {
+            blitz.Explore();
+        });
+    }
+    else
+    {
+        for_each(begin(ants), end(ants), [&amp;](Ant&amp; blitz)
+        {
+            blitz.Explore();
+        });
+    }
+
+    //
+    // Evaporate pheromone.
+    for_each(begin(edges), end(edges), [rho](shared_ptr&lt;Edge&gt; edge)
+    {
+        edge-&gt;Pheromone *= (1.0 - rho);
+    });
+
+    // 
+    // Allow each ant to backtrack through the graph and drop pheromone on 
+    // each edge.
+    //
+    // Note that this operation is NOT performed in parallel because 
+    // the ants update the pherone value of each edge.
+    // Because the backtrack operation is not relatively lengthy, the 
+    // overhead that is required to synchronize access to the edges would 
+    // likely outweigh any benefits of parallel processing.
+    for_each(begin(ants), end(ants), [&amp;](Ant&amp; blitz)
+    {
+        blitz.Backtrack();
+    });
+}
+</code></pre>
+<p>For more information about parallel algorithms such as <strong>parallel_for_each</strong>, see <a href="https://msdn.microsoft.com/en-us/library/Dd470426" data-linktype="external">Parallel Algorithms</a>.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>The use of the <em>parallel</em> flag is not a required part of the implementation. It's provided as an option in the UI so that you can more easily experiment with parallel—versus serial—computation.</p>
+</div>
+<p>[]<a href="">60dddf21-e817-4463-9417-a69b79e5e285#top</a></p>
+<h2 id="handling-cancellation">Handling cancellation</h2>
+<p>The <strong>IAsyncAction</strong>, <strong>IAsyncActionWithProgress&lt;TProgress&gt;</strong>, <strong>IAsyncOperation&lt;TResult&gt;</strong>, and <strong>IAsyncOperationWithProgress&lt;TResult, TProgress&gt;</strong> interfaces each provide a <strong>Cancel</strong> method that enables you to cancel the asynchronous operation. In C++, these <strong>Cancel</strong> methods cancel a <em>cancellation token</em> that is associated with the asynchronous operation. You can connect task cancellation with the Windows Runtime&nbsp;<strong>Cancel</strong> methods in two ways. First, you can define the work function that you pass to <strong>create_async</strong> to take a <a href="https://msdn.microsoft.com/en-us/library/Hh749975" data-linktype="external">concurrency::cancellation_token</a> object. When the <strong>Cancel</strong> method is called, this cancellation token is cancelled and the normal cancellation rules apply. If you do not provide a <strong>cancellation_token</strong> object, the underlying <strong>task</strong> object defines one implicitly. Define a <strong>cancellation_token</strong> object when you need to cooperatively respond to cancellation in your work function. For more information about this cancellation mechanism, see <a href="https://msdn.microsoft.com/en-us/library/Hh750082" data-linktype="external">Creating Asynchronous Operations in C++ for Windows Store Apps</a>.</p>
+<p>Cancellation occurs when the user chooses the <strong>Cancel</strong> button in the JavaScript app or an unrecoverable error occurs. Enabling the user to cancel is one reason why it's important to keep the UI responsive during the optimization task. Cancellation does not occur immediately. The C++ component uses <a href="https://msdn.microsoft.com/en-us/library/Hh749985" data-linktype="external">concurrency::cancellation_token_source</a> and <a href="https://msdn.microsoft.com/en-us/library/Hh749975" data-linktype="external">concurrency::cancellation_token</a> to signal cancellation and to occasionally check for cancellation. The C++ component implements cancellation on as much of a coarse-grained level as possible, but still strives to enable cancellation to occur in a timely manner. From a performance standpoint, the app would not benefit if it checked for cancellation too frequently. In fact, performance can suffer if the time spent checking for cancellation is greater than the time spent doing work.</p>
+<p>The C++ component checks for cancelation in two different ways. First, the continuation task that occurs after each optimization phase calls <a href="https://msdn.microsoft.com/en-us/library/Hh750017" data-linktype="external">concurrency::task::get</a> to test for cancellation. The <strong>task::get</strong> method throws any exception that occurred during the task, including <strong>task_canceled</strong> if cancellation occurred. (In the case of <strong>when_all</strong>, the runtime chooses one of the exceptions if multiple tasks threw.) Because you must observe all task exceptions that occur, we define the <strong>observe_all_exceptions</strong> function to observe all exceptions that occurred in the tasks that are provided to the <strong>when_all</strong> algorithm. The following example shows the check for cancellation after locations are retrieved from Bing Maps but before routes are retrieved.</p>
+<pre><code class="lang-cpp">//
+// Phase 2: Retrieve route information for each pair of locations.
+//
+
+// Report progress.
+reporter.report("Retrieving routes (0% complete)...");
+
+auto tasks = RetrieveRoutesAsync(params, cancellationToken, reporter);
+
+// Move to the next phase after all current tasks complete.
+return when_all(begin(tasks), end(tasks)).then(
+    [=](task&lt;void&gt; t) -&gt; task&lt;IMap&lt;String^, IVector&lt;String^&gt;^&gt;^&gt;
+{
+    // The PPL requires that all exceptions be caught and handled.
+    // If any task in the collection errors, ensure that all errors in the entire
+    // collection are observed at least one time.
+    try
+    {
+        // Calling task.get will cause any exception that occurred 
+        // during the task to be thrown.
+        t.get();
+    }
+    catch (Exception^)
+    {
+        observe_all_exceptions&lt;void&gt;(begin(tasks), end(tasks));
+        // Rethrow the original exception.
+        throw;
+    }
+    catch (const task_canceled&amp;)
+    {
+        observe_all_exceptions&lt;void&gt;(begin(tasks), end(tasks));
+        // Rethrow the original exception.
+        throw;
+    }
+
+    // Report progress.
+    reporter.report("Retrieving routes (100% complete)...");
+
+    // Record the elapsed HTTP time.
+    params-&gt;HttpTime = GetTickCount64() - params-&gt;HttpTime;
+</code></pre>
+<p>After the call to <strong>observe_all_exceptions</strong>, we rethrow the original exception so that it can be handled by the code that depends on that task.</p>
+<p>The following shows the <strong>observe_all_exceptions</strong>. It iterates over each <strong>task</strong> object in the provided collection and uses the <strong>task::get</strong> method to test for errors. Because we plan to later rethrow one of the exceptions, we use empty <strong>catch</strong> blocks to indicate that the exception has been observed and handled.</p>
+<pre><code class="lang-cpp">// Observes all exceptions that occurred in all tasks in the given range.
+template&lt;class T, class InIt&gt;
+void observe_all_exceptions(InIt first, InIt last)
+{
+    for_each (first, last, [](task&lt;T&gt; t)
+    {
+        t.then([](task&lt;T&gt; previousTask)
+        {
+            try
+            {
+                previousTask.get();
+            }
+            catch (Exception^)
+            {
+                // Swallow the exception.
+            }
+            catch (const exception&amp;)
+            {
+                // Swallow the exception.
+            }
+        });
+    });
+}
+</code></pre>
+<p>The second way that the component checks for cancellation is by calling the <a href="https://msdn.microsoft.com/en-us/library/Hh750099" data-linktype="external">concurrency::cancellation_token::is_canceled</a> method. The trip optimization algorithm (the <strong>AntSystem::OptimizeRoute</strong> function) checks for cancellation in this way every 100 milliseconds.</p>
+<pre><code class="lang-cpp">// Perform the simulation several times.
+auto startTime = GetTickCount64();
+for (unsigned int i = 0; i &lt; iterations; ++i)
+{
+    // Occasionally check for cancellation.
+    auto time = GetTickCount64();
+    if (time - startTime &gt; 100) 
+    {
+        if (cancellationToken.is_canceled())
+        {
+            // Return the empty collection.
+            return vector&lt;size_t&gt;();
+        }
+        startTime = time;
+    }
+</code></pre>
+<div class="NOTE">
+<p>Note</p>
+<p>We could have used the first technique, which is to call <strong>is_task_cancellation_requested</strong> and <strong>cancel_current_task</strong>, instead of calling <strong>cancellation_token::is_canceled</strong>. However, <strong>cancel_current_task</strong> must be called from a <strong>task</strong> object. Because in theory you can use this implementation to call the <strong>AntSystem::OptimizeRoute</strong> function from a <strong>task</strong> or from another part of the code, we use cancellation tokens directly to be flexible. If this function were to be called from code that does not use tasks, you could pass <a href="https://msdn.microsoft.com/en-us/library/Hh749960" data-linktype="external">concurrency::cancellation_token::none</a> for the <em>cancellationToken</em> parameter. The <strong>none</strong> token can never be canceled.</p>
+</div>
+<p>The section <a href="">Defining HTTP functionality</a> describes how the <strong>HttpRequestStringCallback</strong> class uses <strong>task_completion_event</strong> to compose asynchronous operations that complete through callbacks together with <strong>task</strong> objects. Similarly, to support cancellation, the <strong>HttpRequestStringCallback</strong> class uses the <a href="https://msdn.microsoft.com/en-us/library/Hh749979" data-linktype="external">concurrency::cancellation_token::register_callback</a> method to register a callback function that is called when the cancellation token is canceled. This technique is useful because the <strong>IXMLHTTPRequest2</strong> interface performs asynchronous work that is outside our control. When the cancellation token is cancelled, the callback function aborts the HTTP request and sets the task completion event.</p>
+<pre><code class="lang-cpp">HttpRequestStringCallback(IXMLHTTPRequest2* r, cancellation_token ct) :
+    request(r), cancellationToken(ct)
+{
+    // Register a callback function that aborts the HTTP operation when 
+    // the cancellation token is canceled.
+    if (cancellationToken != cancellation_token::none())
+    {
+        registrationToken = cancellationToken.register_callback([this]() 
+        {
+            if (request != nullptr) 
+            {
+                request-&gt;Abort();
+            }
+        });
+    }
+}
+</code></pre>
+<p>The <strong>cancellation_token::register_callback</strong> returns a <a href="https://msdn.microsoft.com/en-us/library/Hh750057" data-linktype="external">concurrency::cancellation_token_registration</a> object that identifies the callback registration. The destructor of the <strong>HttpRequest</strong> class uses this registration object to unregister the callback function. We recommend that you always unregister your callback when you no longer need it to ensure that all objects are valid when a callback function is called.</p>
+<pre><code class="lang-cpp">~HttpRequestStringCallback()
+{
+    // Unregister the callback.
+    if (cancellationToken != cancellation_token::none())
+    {
+        cancellationToken.deregister_callback(registrationToken);
+    }
+}
+</code></pre>
+<p>In the case of an unrecoverable error, any remaining tasks are canceled. For example, if an XML document cannot be processed, the overall operation is canceled and the exception is rethrown.</p>
+<pre><code class="lang-cpp">try
+{
+    // Create and load the XML document from the response.
+    XmlDocument^ xmlDocument = ref new XmlDocument();
+    auto xml = ref new String(response.c_str() + 1); // Bypass BOM.
+    xmlDocument-&gt;LoadXml(xml);
+
+    // Fill in location information.
+    ProcessLocation(node, xmlDocument, params-&gt;UnresolvedLocations);
+}
+catch (Exception^)
+{
+    // An error occurred. Cancel any active operations.
+    m_cancellationTokenSource.cancel();
+    // Rethrow the exception.
+    throw;
+}
+</code></pre>
+<p>The <strong>TripOptimizerImpl</strong> class defines a <a href="https://msdn.microsoft.com/en-us/library/Hh749985" data-linktype="external">concurrency::cancellation_token_source</a> object because cancellation is initiated through this class. To enable both the <strong>Cancel</strong> button and internal code to cancel the tasks, the <strong>TripOptimizerImpl</strong> class calls the <a href="https://msdn.microsoft.com/en-us/library/Hh750118" data-linktype="external">concurrency::cancellation_token_source::create_linked_source</a> method. This linked cancellation token source enables both the JavaScript app and the <strong>TripOptimizerImpl</strong> class to cancel the same cancellation token, but from different <strong>cancellation_token_source</strong> objects.</p>
+<pre><code class="lang-cpp">// Perform the operation asynchronously.
+return create_async([this, params](progress_reporter&lt;String^&gt; reporter, 
+    cancellation_token cancellationToken) -&gt; task&lt;IMap&lt;String^, IVector&lt;String^&gt;^&gt;^&gt;
+{
+    // Create a linked source for cancellation.
+    // This enables both the caller (through the returned 
+    // IAsyncOperationWithProgress object) and this class to set
+    // the same cancellation token.
+    m_cancellationTokenSource = 
+        cancellation_token_source::create_linked_source(cancellationToken);
+</code></pre>
+<p>For more information about how cancellation works in the Parallel Patterns Library, see <a href="https://msdn.microsoft.com/en-us/library/Dd984117" data-linktype="external">Cancellation in the PPL</a>.</p>
+<p>[]<a href="">60dddf21-e817-4463-9417-a69b79e5e285#top</a></p>
+<h2 id="migration-from-activex">Migration from ActiveX</h2>
+<p>For information about how we migrated from the ActiveX version of Bing Maps Trip Optimizer to a Windows 8.x Store app, see <a href="hh924764(v=vs.140).html" data-linktype="relative-path">Migrating existing code in the Bing Maps Trip Optimizer sample</a>.</p>
+<p>[]<a href="">60dddf21-e817-4463-9417-a69b79e5e285#top</a></p>
+<h2 id="next-steps">Next steps</h2>
+<p>For information about how the C++ Windows Runtime component interoperates with the JavaScript component, see <a href="hh699886(v=vs.140).html" data-linktype="relative-path">Interoperating between JavaScript and C++ in the Bing Maps Trip Optimizer sample</a>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="hh699893(v=vs.140).html" data-linktype="relative-path">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a><br>
+<a href="hh699886(v=vs.140).html" data-linktype="relative-path">Interoperating between JavaScript and C++ in the Bing Maps Trip Optimizer sample</a><br>
+<a href="hh699884(v=vs.140).html" data-linktype="relative-path">Using JavaScript in the Bing Maps Trip Optimizer sample</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh699891(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh699891(v=vs.140)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh699891(v=vs.140).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

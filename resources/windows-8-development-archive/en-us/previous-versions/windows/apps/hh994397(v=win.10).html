@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to connect with a MessageWebSocket - How to connect with a MessageWebSocket (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229573(v=win.10).html">Connecting to networks and web services</a><span class="oa-sep">&rsaquo;</span><span>Connecting with WebSockets</span><span class="oa-sep">&rsaquo;</span><a href="hh994396(v=win.10).html">Connecting with WebSockets</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a oa-ancestor" href="br229573(v=win.10).html">Connecting to networks and web services</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Adding support for networking</span></li><li><span class="oa-a oa-nolink">Connecting to web services</span></li><li><span class="oa-a oa-nolink">Connecting with sockets</span></li><li><span class="oa-a oa-ancestor oa-nolink">Connecting with WebSockets</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh994396(v=win.10).html">Connecting with WebSockets</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh994397(v=win.10).html" aria-current="page">How to connect with a MessageWebSocket</a></li><li><a class="oa-a" href="hh994398(v=win.10).html">How to connect with a StreamWebSocket</a></li><li><a class="oa-a" href="hh994400(v=win.10).html">How to use advanced WebSocket controls</a></li><li><a class="oa-a" href="hh994399(v=win.10).html">How to secure WebSocket connections with TLS/SSL</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Using Windows Live Services to personalize apps</span></li><li><span class="oa-a oa-nolink">Connecting to mobile services</span></li><li><span class="oa-a oa-nolink">Proximity and tapping</span></li><li><span class="oa-a oa-nolink">Accessing network connection state and managing network costs</span></li><li><span class="oa-a oa-nolink">Accessing and managing syndicated content</span></li></ul></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to connect with a MessageWebSocket (XAML)</h1>
+<p>This topic will show you how to enable a Windows Store app to send and receive data by using a <a href="https://msdn.microsoft.com/en-us/library/BR226842" data-linktype="external"><strong>MessageWebSocket</strong></a>. This type of WebSocket object allows sections of a message to be read with each read operation. MessageWebSockets are typically used in scenarios where messages are not extremely large. Both UTF-8 and binary files are supported.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>The following examples use C# or C++ and are based on the <a href="https://go.microsoft.com/fwlink/p/?linkid=239964" data-linktype="external">WebSocket sample</a>. For general help creating a Windows Runtime app using C# or Visual Basic, see <a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C# or Visual Basic</a>. For general help creating a Windows Runtime app using C++, see <a href="hh974580(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C++</a>.</p>
+<p>To ensure your Windows Runtime app is network ready, you must set any network capabilities that are needed in the project <strong>Package.appxmanifest</strong> file. If your app needs to connect as a client to remote services on the Internet, then the <strong>Internet (Client)</strong> capability is needed. If the app needs to connect as a client to remote services on a home network or work network, then the <strong>Home/Work Networking</strong> capability is needed.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;On Windows Phone, there is only one network capability (<strong>Internet (Client &amp; Server)</strong>)which enables all network access for the app.</p>
+<p>&nbsp;</p>
+<p>For more information, see <a href="hh770532(v=win.10).html" data-linktype="external">How to set network capabilities</a>.</p>
+<h3 id="use-a-messagewebsocket-to-send-data">Use a MessageWebSocket to send data</h3>
+<p>The code in this section creates a new <a href="https://msdn.microsoft.com/en-us/library/BR226842" data-linktype="external"><strong>MessageWebSocket</strong></a>, connects to a WebSocket server, and sends data to the server. Once a successful connection is established, the app waits for the <a href="https://msdn.microsoft.com/en-us/library/BR226862" data-linktype="external"><strong>MessageWebSocket.MessageReceived</strong></a> event to be invoked, indicating that data was received.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;You may wish to display messages to the user or log that certain events have happened (for example, when a connection is made or when an error occurs).</p>
+<p>&nbsp;</p>
+<ul>
+<li><p>Open the <strong>CS</strong> folder. Open your .cs file and add the following code.</p>
+<pre><code class="lang-csharp">private MessageWebSocket messageWebSocket;
+private DataWriter messageWriter;
+
+private async void Start_Click(object sender, RoutedEventArgs e)
+   {
+      try
+      {
+         // Make a local copy to avoid races with Closed events.
+         MessageWebSocket webSocket = messageWebSocket;
+
+         // Have we connected yet?
+         if (webSocket == null)
+         {
+            Uri server = new Uri(ServerAddressField.Text.Trim());
+
+            webSocket = new MessageWebSocket();
+            // MessageWebSocket supports both utf8 and binary messages.
+            // When utf8 is specified as the messageType, then the developer
+            // promises to only send utf8-encoded data.
+            webSocket.Control.MessageType = SocketMessageType.Utf8;
+            // Set up callbacks
+            webSocket.MessageReceived += MessageReceived;
+            webSocket.Closed += Closed;
+
+            await webSocket.ConnectAsync(server);
+            messageWebSocket = webSocket; // Only store it after successfully connecting.
+            messageWriter = new DataWriter(webSocket.OutputStream);
+         }
+
+         string message = InputField.Text;
+
+         // Buffer any data we want to send.
+         messageWriter.WriteString(message);
+
+         // Send the data as one complete message.
+         await messageWriter.StoreAsync();
+
+       }
+       catch (Exception ex) // For debugging
+       {
+          WebErrorStatus status = WebSocketError.GetStatus(ex.GetBaseException().HResult);
+          // Add your specific error-handling code here.
+       }
+   }
+</code></pre>
+</li>
+</ul>
+<h3 id="register-your-callback-for-the-messagewebsocketmessagereceived-event">Register your callback for the MessageWebSocket.MessageReceived event</h3>
+<p>When the <a href="https://msdn.microsoft.com/en-us/library/BR226862" data-linktype="external"><strong>MessageWebSocket.MessageReceived</strong></a> event occurs, the registered callback is called and receives data from <a href="https://msdn.microsoft.com/en-us/library/BR226852" data-linktype="external"><strong>MessageWebSocketMessageReceivedEventArgs</strong></a>.</p>
+<ul>
+<li><p>Add the following code to your .cs file.</p>
+<pre><code class="lang-csharp">private void MessageReceived(MessageWebSocket sender, MessageWebSocketMessageReceivedEventArgs args)
+   {
+      try
+      {
+         using (DataReader reader = args.GetDataReader())
+         {
+            reader.UnicodeEncoding = Windows.Storage.Streams.UnicodeEncoding.Utf8;
+            string read = reader.ReadString(reader.UnconsumedBufferLength);
+         }
+      }  
+      catch (Exception ex) // For debugging
+      {
+         WebErrorStatus status = WebSocketError.GetStatus(ex.GetBaseException().HResult);
+         // Add your specific error-handling code here.
+      }
+   }
+</code></pre>
+</li>
+</ul>
+<h3 id="register-your-callback-for-the-messagewebsocketclosed-event">Register your callback for the MessageWebSocket.Closed event</h3>
+<p>When the <a href="https://msdn.microsoft.com/en-us/library/Hh701364" data-linktype="external"><strong>MessageWebSocket.Closed</strong></a> event occurs, the registered callback is called and receives data from <a href="https://msdn.microsoft.com/en-us/library/Hh701520" data-linktype="external"><strong>WebSocketClosedEventArgs</strong></a> to close the connection.</p>
+<ul>
+<li><p>Add the following code to your .cs file.</p>
+<pre><code class="lang-csharp">private void Closed(IWebSocket sender, WebSocketClosedEventArgs args)
+   {
+      // You can add code to log or display the code and reason
+      // for the closure (stored in args.Code and args.Reason)
+
+      // This is invoked on another thread so use Interlocked 
+      // to avoid races with the Start/Close/Reset methods.
+      MessageWebSocket webSocket = Interlocked.Exchange(ref messageWebSocket, null);
+      if (webSocket != null)
+      {
+         webSocket.Dispose();
+      }
+   }
+</code></pre>
+</li>
+</ul>
+<h2 id="summary-and-next-steps">Summary and next steps</h2>
+<p>In this tutorial, we reviewed how to connect to a WebSocket server and how to send and receive data using a <a href="https://msdn.microsoft.com/en-us/library/BR226842" data-linktype="external"><strong>MessageWebSocket</strong></a>.</p>
+<p>For a complete sample that demonstrates how to send and receive data with WebSockets, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=239964" data-linktype="external">WebSocket sample</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Other</strong></p>
+<p><a href="hh994396(v=win.10).html" data-linktype="relative-path">Connecting with WebSockets</a></p>
+<p><a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C# or Visual Basic</a></p>
+<p><a href="hh974580(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C++</a></p>
+<p><a href="hh770532(v=win.10).html" data-linktype="external">How to configure network capabilities</a></p>
+<p><a href="hh994398(v=win.10).html" data-linktype="relative-path">How to connect with a StreamWebSocket</a></p>
+<p><a href="hh994400(v=win.10).html" data-linktype="relative-path">How to use advanced WebSocket controls</a></p>
+<p><a href="hh994399(v=win.10).html" data-linktype="relative-path">How to secure WebSocket connections with TLS/SSL</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR226842" data-linktype="external"><strong>MessageWebSocket</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR226923" data-linktype="external"><strong>StreamWebSocket</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br226960" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=239964" data-linktype="external">WebSocket sample</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994397(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994397(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh994397(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

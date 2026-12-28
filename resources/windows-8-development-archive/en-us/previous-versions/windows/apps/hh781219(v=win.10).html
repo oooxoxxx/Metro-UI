@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing efficient JavaScript - Writing efficient JavaScript (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Performance</span><span class="oa-sep">&rsaquo;</span><a href="hh750312(v=win.10).html">Performance</a><span class="oa-sep">&rsaquo;</span><a href="hh465194(v=win.10).html">Best practices using JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">Performance</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750312(v=win.10).html">Performance</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994633(v=win.10).html">General best practices for performance</a></li><li><a class="oa-a" href="dn391697(v=win.10).html">Plan for performance</a></li><li><a class="oa-a oa-ancestor" href="hh465194(v=win.10).html">Best practices using JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="hh781223(v=win.10).html">The platform</a></li><li><a class="oa-a" href="hh849088(v=win.10).html">Reducing your app's loading time</a></li><li><a class="oa-a" href="hh781217(v=win.10).html">Executing code</a></li><li><a class="oa-a" href="hh781221(v=win.10).html">Optimizing your app's lifecycle</a></li><li><a class="oa-a oa-current" href="hh781219(v=win.10).html" aria-current="page">Writing efficient JavaScript</a></li><li><a class="oa-a" href="hh781225(v=win.10).html">Working with state efficiently</a></li><li><a class="oa-a" href="hh781216(v=win.10).html">Accessing the file system efficiently</a></li><li><a class="oa-a" href="hh781220(v=win.10).html">Managing layout efficiently</a></li><li><a class="oa-a" href="hh848311(v=win.10).html">Audio and video performance</a></li><li><a class="oa-a" href="hh849087(v=win.10).html">Animating</a></li><li><a class="oa-a" href="hh781218(v=win.10).html">Handling user input</a></li><li><a class="oa-a" href="hh781224(v=win.10).html">Using ListView</a></li><li><a class="oa-a" href="jj553524(v=win.10).html">Performance Analyzer for Windows Runtime apps using JavaScript</a></li><li><a class="oa-a" href="dn391693(v=win.10).html">Tool: Visual Studio</a></li><li><a class="oa-a" href="dn391695(v=win.10).html">Tool: Windows Performance Toolkit</a></li></ul></li><li><a class="oa-a" href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Writing efficient JavaScript (HTML)</h1>
+
+					<p>How you write your JavaScript code can have a big impact on your app's performance. Learn how to avoid common mistakes and how to architect your app for performance.</p>
+<h2 id="avoid-unnecessary-dom-interactions">Avoid unnecessary DOM interactions</h2>
+<p>In the Windows Store app using JavaScript platform, the DOM and the JavaScript engine are separate components. Any JavaScript operation that involves communication between these components is relatively expensive when compared to operations that can be carried out purely within the JavaScript runtime. So it's important to avoid unnecessary interactions between these components. Carefully accounting for DOM interactions can really speed up your app—the tips shown in this section can provide a 7x speed increase when performed in batches of 1000 cycles.</p>
+<p>For example, getting or setting properties of DOM elements can be fairly expensive. This example accesses the <a href="https://msdn.microsoft.com/en-us/library/Hh453011" data-linktype="external"><strong>body</strong></a> property and several other properties repeatedly.</p>
+<pre><code class="lang-javascript">// Do not use: inefficient code. 
+function calculateSum() {
+    // Retrieve Values
+    var lSide = document.body.children.content.children.lSide.value;
+    var rSide = document.body.children.content.children.rSide.value;
+
+    // Generate Result
+    document.body.children.content.children.result.value = lSide + rSide;
+}
+
+function updateResultsStyle() {
+    if (document.body.children.content.children.result.value &gt; 10) {
+        document.body.children.result.class = "highlighted";
+    } else {
+        document.body.children.result.class = "normal";
+    }
+}
+</code></pre>
+<p>The next example improves the code by caching the value of the DOM properties instead of repeatedly accessing them.</p>
+<pre><code class="lang-javascript">function calculateSum() {
+    // Retrieve Values
+    var contentNodes  = document.body.children.content.children;
+    var lSide = contentNodes.lSide.value;
+    var rSide = contentNodes.rSide.value;
+
+    // Generate Result
+    contentNodes.result.value = lSide + rSide;
+}
+
+function updateResultsStyle() {
+    
+    var contentNodes = document.body.children.content.children;
+    if (contentNodes.result.value &gt; 10) {
+        contentNodes.result.class = "highlighted";
+    } else {
+        contentNodes.result.class = "normal";
+    }
+}
+</code></pre>
+<p>Use DOM objects only to store info that directly affects how the DOM lays out or draws elements. If the <em>lSide</em> and <em>rSide</em> properties from the previous example store only info about the internal state of the app, don't attach them to a DOM object. The next example uses pure JavaScript objects to store the internal state of the app. The example updates DOM elements only when the display needs to be updated.</p>
+<pre><code class="lang-javascript">var state = {
+    lValue: 0,
+    rValue: 0,
+    result: 0
+};
+
+function calculateSum() {
+    state.result = state.lValue + state.rValue;
+}
+
+function updateResultsStyle() {
+    var contentNodes = document.body.children.content.children;
+    if (result &gt; 10) {
+        contentNodes.result.class = "highlighted";
+    } else {
+        contentNodes.result.class = "normal";
+    }
+}
+
+</code></pre>
+<h2 id="use-innerhtml-when-appropriate">Use innerHTML when appropriate</h2>
+<p>Building DOM objects dynamically can be expensive for performance, too. Consider that any new HTML element that you add to the DOM requires a call to <a href="https://msdn.microsoft.com/en-us/library/Hh465797" data-linktype="external"><strong>document.createElement</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh465756" data-linktype="external"><strong>HTMLElement.appendChild</strong></a>. If you add an ID or a class value to the element, you add additional calls to <a href="https://msdn.microsoft.com/en-us/library/Hh453485" data-linktype="external"><strong>HTMLElement.setAttribute</strong></a> as well.</p>
+<pre><code class="lang-javascript">// Building DOM elements can require a lot of code ...
+var newElement = document.createElement('div');
+newElement.setAttribute('id', 'newElement');
+newElement.setAttribute('class', 'someClass');
+parentElement.appendChild(newElement);
+</code></pre>
+<p>One way to improve the performance of dynamically generated HTML is through the use of <a href="https://msdn.microsoft.com/en-us/library/Hh780067" data-linktype="external"><strong>HTMLElement.innerHTML</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh466094" data-linktype="external"><strong>toStaticHTML</strong></a>. This allows the highly optimized HTML parser to interpret the string and add it to the DOM. As you add a larger number of elements to the DOM, this can make a proportionally larger improvement in performance.</p>
+<pre><code class="lang-javascript">// Adding some HTML to an element quick and easily.
+element.innerHTML = toStaticHTML("&lt;div id='newElement' class='someClass'&gt;&lt;h1&gt;I'm in a div!&lt;/h1&gt;&lt;/div&gt;");
+</code></pre>
+<p>Of course, this makes it possible for poorly-formed or malicious HTML to be injected into your app. It is a best practice to use <a href="https://msdn.microsoft.com/en-us/library/Hh780067" data-linktype="external"><strong>HTMLElement.innerHTML</strong></a> only when dynamically generating DOM elements that your app has direct control over. In other words, it's not a good idea to use this technique to render user input within the app.</p>
+<h2 id="optimize-property-access">Optimize property access</h2>
+<p>In JavaScript there are no classes and objects are simply property bags (or dictionaries). You can add new properties to individual objects on the fly. You can even remove properties from existing objects. This flexibility used to come at a significant price in performance. Because objects can have any number of properties in any order, every property value retrieval required an expensive dictionary lookup. Modern JavaScript engines greatly speed up property access for certain common programming patterns by using an internal inferred type system that assigns a type (or map) to objects of the same property makeup. The next sections tell you how to take advantage of these optimizations.</p>
+<h3 id="add-all-properties-in-constructors">Add all properties in constructors</h3>
+<p>Suppose you have a function that calculates the average brightness of a range of pixels in an image. Each pixel is represented by a <code>Color</code> object that has four properties: <code>r</code>, <code>g</code>, <code>b</code>, and <code>a</code>. If the <code>a</code> property is missing, the function uses the value 255 instead.</p>
+<pre><code class="lang-javascript">function calculateAverageBrightness(pixels) {
+    var length = pixels.length;
+    var brightness = 0;
+    for (var i = 0; i &lt; length; i++) {
+        var c = pixels[i];
+        brightness += ((c.r + c.g + c.b) / 3 * (c.a | 255) / 255) / length;
+    }
+    return brightness;
+}
+</code></pre>
+<p>How you construct the objects in the <code>pixels</code> array determines how fast the function runs. By setting all the properties in the constructor, the next example creates the objects so that each one (<code>black</code>, <code>white</code> and <code>foggy</code>) share the same inferred type. As a result, the loop in <code>calculateAverageBrightness</code> completes quickly.</p>
+<pre><code class="lang-javascript">function Color(r, g, b, a) {
+    this.r = r;
+    this.g = g;
+    this.b = b;
+    this.a = a;
+}
+
+var black = new Color(0, 0, 0, 255);
+var white = new Color(255, 255, 255, 255);
+var foggy = new Color(255, 255, 255, 64);
+
+var a = [white, black, foggy];
+var brightness = calculateAverageBrightness(a);
+</code></pre>
+<p>The next example uses the constructor to set all the property values except for <code>a</code>. After the objects are created, it sets the <code>a</code> property on one of the objects (<code>foggy</code>) but not the others. As a result, the <code>calculateAverageBrightness</code> function performs much more slowly. It must perform a dictionary lookup for each property retrieval, because each object has a different property makeup.</p>
+<pre><code class="lang-javascript">// Do not use: inefficient code. 
+function Color(r, g, b, a) {
+    this.r = r;
+    this.g = g;
+    this.b = b;
+}
+
+var black = new Color(0, 0, 0);
+var white = new Color(255, 255, 255);
+var foggy = new Color(255, 255, 255);
+foggy.a = 64;
+
+var a = [white, black, foggy];
+var brightness = calculateAverageBrightness(a);
+</code></pre>
+<h3 id="dont-delete-properties">Don't delete properties</h3>
+<p>It might seem useful to add temporary properties to objects and delete them later after you don't need them anymore. But this is a bad practice because it can greatly degrade performance.</p>
+<p>The next example adds a temporary helper property, <code>processed</code>, to track when a <code>Color</code> object has been processed. Even though the example removes the property after it's done using it, the modification continues to degrade the performance of any operations on these objects.</p>
+<pre><code class="lang-javascript">// Do not use: inefficient code. 
+function blur(pixels) {
+    var length = pixels.length;
+    for (var i = 0; i &lt; length; i++) {
+        pixels[getRightNeighbor(i)].processed = true;
+        if (!pixels[i].processed) {
+            process(pixel[i]);
+        }
+    }
+    for (var i = 0; i &lt; length; i++) {
+        delete pixels[i].processed;
+    }
+}
+...
+var pixels = getImagePixels();
+...
+blur(pixels)
+...
+var brightness = calculateAverageBrightness(pixels);
+</code></pre>
+<h3 id="use-the-same-property-order">Use the same property order</h3>
+<p>When you create objects in different places, it's important to add properties in the same order. Otherwise, the objects won't share internal types, and property access is slow. This example creates two pixel objects, <code>white</code> and <code>black</code>, but adds their properties in different orders. As a result, the two objects don't share the same internal type and accessing their properties requires expensive dictionary lookups.</p>
+<pre><code class="lang-javascript">// Do not use: inefficient code. 
+// Somewhere in the code
+var white = {};
+white.r = 255;
+white.g = 255;
+white.b = 255;
+white.a = 255;
+
+// Elsewhere in the code
+var black = {};
+black.a = 0;
+black.r = 255;
+black.g = 255;
+black.b = 255;
+
+var a = [white, black];
+var brightness = calculateAverageBrightness(a);
+
+// Somewhere in the code
+var white = {r: 255, g: 255, b: 255, a: 255};
+
+// Elsewhere in the code
+var black = {a: 0, r: 255, g: 255, b: 255};
+
+var a = [white, black];
+var brightness = calculateAverageBrightness(a);
+</code></pre>
+<h3 id="dont-use-default-values-on-prototypes-and-other-conditionally-added-properties">Don't use default values on prototypes and other conditionally added properties</h3>
+<p>You can access properties defined on prototype objects just like you access properties defined on instance objects. It might be tempting to define default values for certain properties on prototypes. Defining default values can reduce memory consumption because the properties don't have to be replicated in every instance object. Unfortunately, objects defined this way receive different inferred types inside the JavaScript engine. As a result, accessing the properties of these objects is slow.</p>
+<p>The next example defines a <code>Color</code> constructor that adds properties to the object instance only if they were explicitly passed as arguments. Otherwise, the default values defined on the <code>Color</code> object's prototype are used. Because most of the <code>Color</code> objects use the default <code>a</code>, this approach saves memory. But it also slows down property access, so it degrades the performance of the <code>calcualteAverageBrightness</code> function.</p>
+<pre><code class="lang-javascript">// Do not use: inefficient code. 
+function Color(r, g, b, a) {
+    if (r) this.r = r;
+    if (g) this.g = g;
+    if (b) this.b = b;
+    if (a) this.a = a;
+}
+
+Color.prototype = {
+    r: 0,
+    g: 0,
+    b: 0,
+    a: 255
+}
+
+var white = new Color(255, 255, 255);
+var black = new Color();
+var foggy = new Color(255, 255, 255, 64);
+
+var a = [white, black, foggy];
+var brightness = calculateAverageBrightness(a);
+</code></pre>
+<h3 id="use-a-constructor-for-large-objects">Use a constructor for large objects</h3>
+<p>Maintaining the inferred type system costs resources, particularly for large objects that have many properties. Consequently, JavaScript engines typically impose a limit on the number of properties allowed on the object before the object becomes a property bag and provides slow property access. The property limit might be fairly low (such as just 12 or 16 properties). But the limit is relaxed (or lifted entirely) when all properties are added in the constructor. Therefore, it's important to use constructors to define properties when creating large objects.</p>
+<p>Bad code:</p>
+<pre><code class="lang-javascript">// Do not use: inefficient code.
+var largeObject = new Object();
+largeObject.p01 = 0;
+largeObject.p02 = 0;
+...
+largeObject.p31 = 0;
+largeObject.p32 = 0;
+</code></pre>
+<p>Better code:</p>
+<pre><code class="lang-javascript">function LargeObject() {
+    this.p01 = 0;
+    this.p02 = 0;
+...
+    this.p31 = 0;
+    this.p32 = 0;
+}
+
+var largeObject = new LargeObject();
+</code></pre>
+<h2 id="structure-objects-correctly">Structure objects correctly</h2>
+<p>Add properties to object instances, but add methods to the object prototype. Methods added to instances as inner functions of the constructor become closures that capture the activation context of the constructor. Consequently, a new closure object must be allocated for every such method, every time a new object is constructed.</p>
+<p>This example defines the methods for the <code>Vector</code> object on the object instance, rather then the object prototype. As a result, every time a <code>Vector</code> object is allocated, two additional closure objects must be created, which costs additional memory and decreases performance.</p>
+<pre><code class="lang-javascript">// Do not use: inefficient code.
+function Vector(x, y, z) {
+    this.x = x;
+    this.y = y;
+    this.z = z;
+
+    this.magnitude = function () {
+        return Math.sqrt((this.x * this.x) + (this.y * this.y) + (this.z * this.z));
+    };
+
+    this.normalize = function () {
+        var m = this.magnitude();
+        return new Vector(this.x / m, this.y / m, this.z / m);
+    }
+}
+</code></pre>
+<p>This pattern is often used as an encapsulation mechanism to implement private properties and methods, as shown in the next example. Even though encapsulation is good in principle, the performance overhead makes this pattern impractical.</p>
+<pre><code class="lang-javascript">// Do not use: inefficient code.
+function Vector(x, y, z) {
+    var that = this;
+    that.x = x;
+    that.y = y;
+    that.z = z;
+
+    this.magnitude = function () {
+        return Math.sqrt((that.x * that.x) + (that.y * that.y) + (that.z * that.z));
+    };
+
+    this.normalize = function () {
+        var m = that.magnitude();
+        return new Vector(that.x / m, that.y / m, that.z / m);
+    }
+}
+</code></pre>
+<p>The recommended style is to define methods on the object's prototype, as shown in this example:</p>
+<pre><code class="lang-javascript">function Vector(x, y, z) {
+    this.x = x;
+    this.y = y;
+    this.z = z;
+}
+
+Vector.prototype = {
+    magnitude: function () {
+        return Math.sqrt((this.x * this.x) + (this.y * this.y) + (this.z * this.z));
+    },
+
+    normalize: function () {
+        var m = this.magnitude();
+        return new Vector(this.x / m, this.y / m, this.z / m);
+    }
+}
+
+</code></pre>
+<p>Define property getters and setters on the object's prototype, as shown in this example:</p>
+<pre><code class="lang-javascript">function Vector(x, y, z) {
+    this.x = x;
+    this.y = y;
+    this.z = z;
+}
+
+Object.defineProperty(Vector.prototype, "magnitude", {
+    get: function () { 
+        return Math.sqrt((this.x * this.x) + (this.y * this.y) + (this.z * this.z));
+    }
+});
+
+</code></pre>
+<h2 id="use-integer-arithmetic-where-possible">Use integer arithmetic where possible</h2>
+<p>If your background is in traditional imperative programming languages, in which integer and floating point values have two distinctly different types, you might be surprised by JavaScript's uniform treatment of all numeric values. In JavaScript, all numeric values are of type Number, and all arithmetic operations must follow floating point semantics. This distinction doesn't have much impact if your code doesn't do much arithmetic. On the other hand, if your code is dominated by arithmetic operations, unexpected floating point math can substantially hamper its performance. Suppose you have a C# class named <code>Point</code> that represents a pixel location on the screen and is capable of moving or scaling itself closer to the origin, as in this example:</p>
+<pre><code class="lang-csharp">class Point {
+    int x;
+    int y;
+
+    public void Translate(int dx, int dy) {
+        this.x = this.x + dx;
+        this.y = this.y + dy;
+    }
+
+    public void Halve() {
+        this.x = this.x / 2;
+        this.y = this.y / 2;
+    }
+}
+</code></pre>
+<p>If the point's original location was (5, 7) when the <code>Halve</code> methods is called, the new location is (2, 3). But if you translated this code to the JavaScript equivalent (shown in the next example), the point's new location would be (2.5, 3.5).</p>
+<pre><code class="lang-javascript">function Point(x, y) {
+    this.x = x;
+    this.y = y;
+}
+
+Point.prototype.translate = function(dx, dy) {
+    this.x = this.x + dx;
+    this.y = this.y + dy;
+}
+
+Point.prototype.halve = function() {
+    this.x = this.x / 2;
+    this.y = this.y / 2;
+}
+</code></pre>
+<p>Because integer arithmetic is far more common in most programs, modern JavaScript engines do their best to optimize for integer operations. Specifically, they perform two optimizations:</p>
+<ul>
+<li>They generate integer operations whenever possible (that is, whenever the result of a given operation is the same for an integer or floating point operation), because modern processors execute integer arithmetic much faster than floating point arithmetic.</li>
+<li>They represent integer values (in the commonly used range) in memory in such a way that don't require allocation on the heap (boxing), unlike any other JavaScript objects (including floating point numbers).</li>
+</ul>
+<p>In the previous example, if the original point is (5, 7), the <code>translate</code> method uses integer arithmetic.</p>
+<p>Unfortunately, the <code>halve</code> method can't use integer arithmetic because the result would be different. Consequently, the <code>halve</code> method uses two slower floating point operations. More importantly, the two resulting values must be boxed (allocated on the heap) before they can be assigned to the point's <code>x</code> and <code>y</code> properties. Finally, if the <code>translate</code> method was subsequently called on the same point, whose coordinates would then be (2.5, 3.5), it would also perform floating point operations and heap allocations.</p>
+<p>The next example demonstrates how unintended floating point arithmetic can spread throughout a JavaScript program. To avoid it, explicitly tell the JavaScript runtime to use integer arithmetic, particularly when performing division. Since you can't convey this intent by using the int type (it doesn't exist in JavaScript), use the bitwise <strong>or</strong> operator instead:</p>
+<pre><code class="lang-javascript">Point.prototype.halve = function() {
+    this.x = (this.x / 2) | 0;
+    this.y = (this.y / 2) | 0;
+}
+</code></pre>
+<p>The result of the bitwise <strong>or</strong> operator is an integer, so the JavaScript runtime knows to generate integer code and avoid heap allocations.</p>
+<p>The previous example used object properties, but the same recommendation for avoiding floating point math applies to operating on array elements. The next example ensures that every value written back to the array is an integer.</p>
+<pre><code class="lang-javascript">function halveArray(a) {
+    for (var i = 0, al = a.length; i &lt; al; i++) {
+        a[i] = (a[i] / 2) | 0;
+    }
+}
+</code></pre>
+<p>If your code performs a lot of arithmetic, keep as many operations integer-based as possible. In some cases, switching to integer-based operations can speed up code execution by 20-40 ms.</p>
+<h2 id="avoid-floating-point-value-boxing">Avoid floating point value boxing</h2>
+<p>The previous section mentioned the problem of floating point value boxing: any time a floating point number is assigned to a property of an object or an element of an array, it must first be boxed (allocated on the heap). If your program performs a lot of floating point math, boxing can be costly. You can't avoid boxing when working with object properties, but when operating on arrays, you can use typed arrays to avoid boxing.</p>
+<p>The next example uses <code>Float32Array</code> to represent a row of (monochromatic) pixels. Because floating point arrays (<code>Float32Array</code> and <code>Float64Array</code>) can store only floating point values (as defined in the ECMAScript specification), the JavaScript runtime can access and store the values without boxing or unboxing them.</p>
+<pre><code class="lang-javascript">function blur(pixels) {
+    var length = pixels.length;
+    var blurred = new Float32Array(length);
+    for (var i = 2; i &lt; length - 2; i++) {
+        blurred[i] = (pixels[i - 2] + 2 * pixels[i - 1] + 4 * pixels[i] + 
+            2 * pixels[i + 1] + pixels[i + 2]) / 10;
+    }
+    return blurred;
+}
+
+var pixels = new Float32Array(100);
+
+for (var i = 0; i &lt; 100; i++) {
+    pixels[i] = 5 * (i % 5);
+}
+
+...
+
+var blurred = blur(pixels);
+</code></pre>
+<h2 id="move-anonymous-functions-to-global-scope">Move anonymous functions to global scope</h2>
+<p>It's common to use anonymous functions to bind event handlers to DOM events, complete asynchronous work (via promises or other asynchronous completion patterns), or process array items using the Array.forEach method. When using anonymous functions, it's good to be aware of the cost associated with closures.</p>
+<p>Much like methods defined on object instances (earlier in this document), anonymous functions are closures that capture the activation context of the enclosing function. A new closure object must be allocated every time the enclosing function is called. Consequently, if the enclosing function is called often (as in the next example) and the anonymous function is relatively small, the overhead of allocating a closure object can be significant. In this example, a new closure object must be allocated every time <code>incrementPointArray</code> is called.</p>
+<pre><code class="lang-javascript">function Point(x, y) {
+    this.x = x;
+    this.y = y;
+}
+
+var points = [new Point(0, 0), new Point(1, 1), new Point(2, 2)];
+
+function incrementPointArray(points) {
+    points.forEach(function (point) {
+        point.x++;
+        point.y++;
+    });
+}
+
+function runLoop() {
+    for (var i = 0; i &lt; 1000; i++) {
+        incrementPointArray(points);
+    }
+}
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=322109" data-linktype="external">Managing Memory in Windows Store Apps</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781219(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781219(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh781219(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

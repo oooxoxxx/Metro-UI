@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walkthrough: Create a blog reader (JavaScript and HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="dn263104(v=win.10).html">End-to-end samples</a><span class="oa-sep">&rsaquo;</span><span>Developing reader apps</span><span class="oa-sep">&rsaquo;</span><a href="jj552954(v=win.10).html">Developing reader apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a oa-ancestor" href="dn263104(v=win.10).html">End-to-end samples</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Doto Azure Mobile Services sample</span></li><li><span class="oa-a oa-ancestor oa-nolink">Developing reader apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj552954(v=win.10).html">Developing reader apps</a><ul class="oa-lvl"><li><a class="oa-a" href="hh780610(v=win.10).html">Walkthrough: Reader app (JavaScript and HTML)</a></li><li><a class="oa-a oa-current" href="hh974582(v=win.10).html" aria-current="page">Walkthrough: Create a blog reader (JavaScript and HTML)</a><ul class="oa-lvl"><li><a class="oa-a" href="jj663506(v=win.10).html">Create a blog reader complete code</a></li></ul></li><li><a class="oa-a" href="jj552955(v=win.10).html">Walkthrough: Reader app (DirectX and XAML)</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Developing Hilo (JavaScript and HTML)</span></li><li><span class="oa-a oa-nolink">Developing Hilo (C++ and XAML)</span></li><li><span class="oa-a oa-nolink">Developing a Windows Store business app (C#, XAML, and Prism)</span></li></ul></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Walkthrough: Create a blog reader (JavaScript and HTML)</h1>
+
+					<p>This walkthrough teaches you how to use the <strong>Split App</strong> Visual Studio template to create a blog reading app. The blog reading app requests data from RSS feeds, parses the XML returned from the feeds, populates a <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> control, and creates a context-sensitive <a href="br229670(v=win.10).html" data-linktype="relative-path"><strong>AppBar</strong></a> control.</p>
+<p><strong>Important</strong>&nbsp;&nbsp;This walkthrough uses APIs introduced in Windows&nbsp;8.1. Parts of it will not work correctly with Microsoft Visual Studio&nbsp;2012 and Windows&nbsp;8.</p>
+<p>&nbsp;</p>
+<h2 id="windowsblogreader">WindowsBlogReader</h2>
+<p>In this walkthrough, we create a basic reader for some of the Windows team blogs. The finished app looks like this:</p>
+<p><img src="images/hh974582.windowsblogreader_js(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The items page has the title "Windows Team Blogs" and contains a <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> control with one item per blog. When you click an item in the <strong>ListView</strong>, you navigate to a split page for the selected blog. The split page contains a <strong>ListView</strong> control with one item per blog post, plus a control that displays the contents of the currently selected blog post vertically. From the split page, you can navigate to an item detail page that displays the title of the blog post at the top and the contents of the currently selected blog post horizontally.</p>
+<h2 id="create-a-new-project-in-visual-studio">Create a new project in Visual Studio</h2>
+<p>Let's create a new project named <code>WindowsBlogReader</code> for our app. Here's how:</p>
+<ol>
+<li><p>Launch Visual Studio.</p>
+</li>
+<li><p>From the <strong>Start Page</strong> tab, click <strong>New Project</strong>. The <strong>New Project</strong> dialog box opens.</p>
+</li>
+<li><p>In the <strong>Installed</strong> pane, expand <strong>JavaScript</strong> and select the <strong>Windows Store app</strong> template type. The available project templates for JavaScript are displayed in the center pane of the dialog box.</p>
+</li>
+<li><p>In the center pane, select the <strong>Split App</strong> project template.</p>
+</li>
+<li><p>In the <strong>Name</strong> text box, enter "WindowsBlogReader".</p>
+</li>
+<li><p>Click <strong>OK</strong> to create the project. This will take a moment.</p>
+</li>
+</ol>
+<p>Here's the structure of the project, as shown in Solution Explorer. The pages folder contains two groups of files: one for the items page and one for the split pages. Each of these groups is a <a href="jj126158(v=win.10).html" data-linktype="relative-path"><strong>PageControl</strong></a>, a group of HTML, CSS, and JavaScript files that define a page that the app can navigate to or use as a custom control.</p>
+<p>The new project contains the HTML, CSS, and JavaScript files that you need to create the item's <a href="jj126158(v=win.10).html" data-linktype="relative-path"><strong>PageControl</strong></a> and the split <strong>PageControl</strong>. We'll add the files for the item detail <strong>PageControl</strong> later.</p>
+<p><img src="images/hh974582.jssplitapp(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>For more info about the different templates, see <a href="hh758331(v=win.10).html" data-linktype="relative-path">JavaScript project templates for Windows Store apps</a>.</p>
+<h2 id="launch-our-new-windows-store-app">Launch our new Windows Store app</h2>
+<p>If you're curious to see what a basic split app looks like, press F5 to build, deploy, and launch the app. The app appears as a full-screen page with the title "WindowsBlogReader" and a list of sample items displayed as a grid. Each item represents a group of data. Tap or click an item in the list to navigate to the split page. A split page has two core content areas. On the left side, you see the list of items associated with the selected group. On the right side, you see the content for the selected item. You can get back to the items page by tapping or clicking the back button on the page.</p>
+<p>When you run the app, the app takes the HTML, CSS, and JavaScript in (or linked in) items.html and injects it into the default.html page that is the start page of your app. There are some restrictions on what code running in an app container can do by default. For example, your app can't access the Internet or your webcam unless you declare that the app needs this access and the user grants the access when the app is installed. To learn more, open package.appxmanifest and go to the <strong>Capabilities</strong> tab.</p>
+<h2 id="change-the-title-and-background-color">Change the title and background color</h2>
+<p>Let's try two simple tasks to customize the app.</p>
+<p>To change the title of the app, open items.html and replace the text for the <strong>h1</strong> element in <code>itemspage</code> with "Windows Team Blogs" as shown here.</p>
+<pre><code class="lang-html">&lt;h1 class="titlearea win-type-ellipsis"&gt;
+    &lt;span class="pagetitle"&gt;Windows Team Blogs&lt;/span&gt;
+&lt;/h1&gt;
+</code></pre>
+<p>To set the background color for the app, open default.css and add this <strong>background-color</strong> attribute to <code>#contenthost</code>.</p>
+<pre><code>#contenthost {
+    height: 100%;
+    width: 100%;    
+    background-color: #0A2562;
+}
+</code></pre>
+<p>Press F5 to build, deploy, and launch the app. Notice that the title of the items page changed and the background color of the items and split pages is blue.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The images folder in the project contains default files that the system uses for the tiles and the splash screen for your app when it's launched. We don't change those in this tutorial, but you can use other images if you like. Just add the image files that you want to use to the images folder. Open package.appxmanifest and replace the contents of <strong>Logo</strong>, <strong>Small logo</strong>, and <strong>Splash screen</strong> on the <strong>Application UI</strong> tab with the paths of your image files.</p>
+<h2 id="replace-the-sample-data">Replace the sample data</h2>
+<p>The project template contains the sample data you see when you run the app. We use these steps to replace the sample data with data from the ATOM feeds for the Windows team blogs:</p>
+<h3 id="delete-the-sample-data">Delete the sample data</h3>
+<p>Open data.js, which contains the sample data for the app.</p>
+<p>We don't need the <code>generateSampleData</code> function, so you can delete it.</p>
+<pre><code class="lang-javascript">// Returns an array of sample data that can be added to the application's
+// data list. 
+function generateSampleData() {
+    // Omitted code.
+
+        
+}
+</code></pre>
+<p>We don't need this code, so you can delete it:</p>
+<pre><code class="lang-javascript">// TODO: Replace the data with your real data.
+// You can add data from asynchronous sources whenever it becomes available.
+generateSampleData().forEach(function (item) {
+    list.push(item);
+});
+</code></pre>
+<h3 id="set-up-variables-and-functions">Set up variables and functions</h3>
+<p>Add this code to data.js just before the <code>var list = new WinJS.Binding.List();</code> statement toward the beginning of the file. This code sets up the variables we need and the functions that populate them. As we go through the steps in this tutorial, you can use the included comments to help you find where to put the code for each step.</p>
+<pre><code class="lang-javascript">// Set up array variables
+var dataPromises = [];
+var blogs;
+
+// Declare an HttpClient object to send and receive
+// RSS feed data.
+var httpClient = new Windows.Web.Http.HttpClient();
+
+// Create a data binding for our ListView
+var blogPosts = new WinJS.Binding.List();
+
+// Process the blog feeds
+function getFeeds() { 
+    // Create an object for each feed in the blogs array
+    // Get the content for each feed in the blogs array
+    // Return when all asynchronous operations are complete
+}
+
+function acquireSyndication(url) {
+    // Call xhr for the URL to get results asynchronously
+}
+
+function getBlogPosts() {
+    // Walk the results to retrieve the blog posts
+}
+
+function getItemsFromXml(articleSyndication, bPosts, feed) {
+    // Get the info for each blog post
+}
+</code></pre>
+<h3 id="define-the-blog-list">Define the blog list</h3>
+<p>To keep this sample simple, let's include a hard-coded list of URLs in the <code>blogs</code> array.</p>
+<p>Add this code to the <code>getFeeds</code> function. The code takes an array of URLs (as strings) and converts it into an array of JavaScript objects using the <a href="https://msdn.microsoft.com/en-us/library/Ff679976" data-linktype="external"><strong>Array.map</strong></a> function. Each object in the <code>blogs</code> variable stores content from an RSS feed.</p>
+<pre><code class="lang-javascript">// Create an object for each feed in the blogs array.
+var urls = [
+    'https://blogs.windows.com/windows/b/windowsexperience/atom.aspx',
+    'https://blogs.windows.com/windows/b/extremewindows/atom.aspx',
+    'https://blogs.windows.com/windows/b/business/atom.aspx',
+    'https://blogs.windows.com/windows/b/bloggingwindows/atom.aspx',
+    'https://blogs.windows.com/windows/b/windowssecurity/atom.aspx',
+    'https://blogs.windows.com/windows/b/springboard/atom.aspx',
+    'https://blogs.windows.com/windows/b/windowshomeserver/atom.aspx',
+    'https://blogs.windows.com/windows_live/b/developer/atom.aspx',
+    'https://blogs.windows.com/ie/b/ie/atom.aspx',
+    'https://blogs.windows.com/windows_phone/b/wpdev/atom.aspx',
+    'https://blogs.windows.com/windows_phone/b/wmdev/atom.aspx'
+];
+
+var counter = 0;
+blogs = urls.map(function (item) {
+    return {
+        key: "blog" + counter++,
+        url: item,
+        title: 'tbd',
+        updated: 'tbd',
+        acquireSyndication: acquireSyndication,
+        dataPromise: null
+    };
+});
+</code></pre>
+<h3 id="retrieve-the-feed-data">Retrieve the feed data</h3>
+<p>For the steps in this section, we use the <a href="https://msdn.microsoft.com/en-us/library/Dn298639" data-linktype="external"><strong>Windows.Web.Http.HttpClient</strong></a> class to request the RSS feeds. The <strong>HttpClient</strong> class provides robust APIs for sending and receiving HTTP requests, including allowing cookie management, filtering, and flexible transports.</p>
+<p>Add this code to the <code>acquireSyndication</code> function. We call the asynchronous <a href="https://msdn.microsoft.com/en-us/library/Dn298649" data-linktype="external"><strong>HttpClient.getStringAsync</strong></a> function to retrieve the feed content. Fortunately, much of the complexity you might expect when making an asynchronous call is taken care of for us. When response from the server is received, we receive a promise of results that we return to the caller.</p>
+<pre><code class="lang-javascript">// Call HttpClient.getStringAsync passing in the URL to get results asynchronously.
+return return httpClient.getStringAsync(new Windows.Foundation.Uri(url)););
+</code></pre>
+<p>Now we add code to the <code>getFeeds</code> function to call the <code>acquireSyndication</code> function for each blog in the <code>blogs</code> array and add the promise returned to our array of promises, <code>dataPromises</code>. We call the <a href="br211774(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Promise.join</strong></a> function to wait until all promises have been fulfilled before we return from <code>getFeeds</code>. This ensures that we have all the info we need before we display the ListView control.</p>
+<pre><code class="lang-javascript">// Get the content for each feed in the blogs array
+blogs.forEach(function (feed) {
+    feed.dataPromise = feed.acquireSyndication(feed.url);
+    dataPromises.push(feed.dataPromise);
+});
+
+// Return when all asynchronous operations are complete
+return WinJS.Promise.join(dataPromises).then(function () {
+    return blogs;
+});
+</code></pre>
+<p>Next, we add this code to the <code>getBlogPosts</code> function. For each blog in the <code>blogs</code> array, we parse the XML feed data for the info we need. First, we use a <a href="https://msdn.microsoft.com/en-us/library/Ff975060" data-linktype="external"><strong>DOMParser</strong></a> object to convert the string into an XML document, then we use the <strong>querySelector</strong> method with the required selectors to get the title and last updated date of the blog. We use <a href="https://msdn.microsoft.com/en-us/library/BR206828" data-linktype="external"><strong>Windows.Globalization.DateTimeFormatting.DateTimeFormatter</strong></a> to convert the last updated date for display.</p>
+<p>If <code>articlesResponse</code> is <strong>null</strong>, there was an error loading the blog, so we display an error message where the blog would appear.</p>
+<pre><code class="lang-javascript">// Walk the results to retrieve the blog posts
+getFeeds().then(function () {
+    // Process each blog
+    blogs.forEach(function (feed) {
+        feed.dataPromise.then(function (articlesResponse) {
+
+            var parser = new window.DOMParser();
+            var articleSyndication = parser.parseFromString(articlesResponse, 'text/xml');
+
+            if (articlesResponse) {
+                // Get the blog title 
+                feed.title = articleSyndication.querySelector("feed &gt; title").textContent;
+
+                // Use the date of the latest post as the last updated date
+                var published = articleSyndication.querySelector("feed &gt; entry &gt; published").textContent;
+
+                // Convert the date for display
+                var date = new Date(published);
+                var dateFmt = new Windows.Globalization.DateTimeFormatting.DateTimeFormatter(
+                    "month.abbreviated day year.full");
+                var blogDate = dateFmt.format(date);
+                feed.updated = "Last updated " + blogDate;
+
+                // Get the blog posts
+                getItemsFromXml(articleSyndication, blogPosts, feed);
+            }
+            else {
+
+                // There was an error loading the blog. 
+                feed.title = "Error loading blog";
+                feed.updated = "Error";
+                blogPosts.push({
+                    group: feed,
+                    key: "Error loading blog",
+                    title: feed.url,
+                    author: "Unknown",
+                    month: "?",
+                    day: "?",
+                    year: "?",
+                    content: "Unable to load the blog at " + feed.url
+                });
+            }
+        });
+    });
+});
+
+return blogPosts;
+</code></pre>
+<p>Finally, we add this code to the <code>getItemsFromXml</code> function. First we use <strong>querySelectorAll</strong> to get the set of blog posts and the info for each blog post. Then we use <strong>querySelector</strong> to get the info for each blog post. We use <a href="https://msdn.microsoft.com/en-us/library/BR206828" data-linktype="external"><strong>Windows.Globalization.DateTimeFormatting.DateTimeFormatter</strong></a> to convert the last updated date for display. Finally, we store the info for each blog post in its entry in the <code>bPosts</code> array using the <strong>push</strong> method.</p>
+<pre><code class="lang-javascript">// Get the info for each blog post
+var posts = articleSyndication.querySelectorAll("entry");
+
+// Process each blog post
+for (var postIndex = 0; postIndex &lt; posts.length; postIndex++) {
+    var post = posts[postIndex];
+
+    // Get the title, author, and date published
+    var postTitle = post.querySelector("title").textContent;
+    var postAuthor = post.querySelector("author &gt; name").textContent;
+    var postPublished = post.querySelector("published").textContent;
+
+    // Convert the date for display
+    var postDate = new Date(postPublished);
+    var monthFmt = new Windows.Globalization.DateTimeFormatting.DateTimeFormatter(
+        "month.abbreviated");
+    var dayFmt = new Windows.Globalization.DateTimeFormatting.DateTimeFormatter(
+        "day");
+    var yearFmt = new Windows.Globalization.DateTimeFormatting.DateTimeFormatter(
+        "year.full");
+    var blogPostMonth = monthFmt.format(postDate);
+    var blogPostDay = dayFmt.format(postDate);
+    var blogPostYear = yearFmt.format(postDate);
+
+    // Process the content so it displays nicely
+    var staticContent = toStaticHTML(post.querySelector("content").textContent);
+
+    // Store the post info we care about in the array
+    bPosts.push({
+        group: feed,
+        key: feed.title,
+        title: postTitle,
+        author: postAuthor,
+        month: blogPostMonth.toUpperCase(),
+        day: blogPostDay,
+        year: blogPostYear,
+        content: staticContent
+    });                                         
+}
+</code></pre>
+<h3 id="make-the-data-available">Make the data available</h3>
+<p>Now that we completed the code to store the feed data in our arrays, we need to group the feed data as expected by the <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> control. We also need to finish binding our feed data to the <strong>ListView</strong> control.</p>
+<p>The <code>getItemsFromGroup</code> function calls the <a href="hh700741(v=win.10).html" data-linktype="relative-path"><strong>createFiltered</strong></a> method and returns the blog posts for the specified blog. The <code>getItemsFromGroup</code> function relies on a variable, <code>list</code>.</p>
+<pre><code class="lang-javascript">var list = new WinJS.Binding.List();
+</code></pre>
+<p>Replace this definition with a call to our <code>getBlogPosts</code> function, which returns the <code>blogPosts</code> variable. This is a <a href="hh700774(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Binding.List</strong></a> object.</p>
+<pre><code class="lang-javascript">var list = getBlogPosts();
+</code></pre>
+<p>Note that the call to the <a href="hh700742(v=win.10).html" data-linktype="relative-path"><strong>createGrouped</strong></a> method sorts the blog posts by the specified key (in this case, the blog each post belongs to).</p>
+<pre><code class="lang-javascript">var groupedItems = list.createGrouped(
+    function groupKeySelector(item) { return item.group.key; };
+    function groupDataSelector(item) { return item.group; }
+</code></pre>
+<h2 id="update-the-items-pagecontrol">Update the items PageControl</h2>
+<p>The main feature of the items <a href="jj126158(v=win.10).html" data-linktype="relative-path"><strong>PageControl</strong></a> is the ListView control implemented using <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.ListView</strong></a>. Each blog has an item in this list. Let's modify the <strong>ListView</strong> item provided in the template to contain the blog title and the date the blog was last updated.</p>
+<p>Open items.html. We need to update the HTML in this <strong>div</strong> tag to reflect the content in our <code>blogs</code> array.</p>
+<pre><code class="lang-html">&lt;div class="itemtemplate" data-win-control="WinJS.Binding.Template"&gt;
+    &lt;div class="item"&gt;
+        &lt;img class="item-image" src="#" data-win-bind="src: backgroundImage; alt: title" /&gt;
+        &lt;div class="item-overlay"&gt;
+            &lt;h4 class="item-title" data-win-bind="textContent: title"&gt;&lt;/h4&gt;
+            &lt;h6 class="item-subtitle win-type-ellipsis" data-win-bind="textContent: subtitle"&gt;&lt;/h6&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Make the following updates:</p>
+<ol>
+<li>Because we don't have an image for each blog, remove the <strong>img</strong> tag.</li>
+<li>In the <strong>h6</strong> tag, update <code>textContent: subtitle</code> to <code>textContent: updated</code>. This puts the last updated date in the overlay portion of the ListView item.</li>
+<li>Move the <strong>h4</strong> tag before the <strong>div</strong> of class <code>item-overlay</code>. This puts the blog title in the main portion of the ListView item.</li>
+</ol>
+<p>The result is as follows.</p>
+<pre><code class="lang-html">&lt;div class="itemtemplate" data-win-control="WinJS.Binding.Template"&gt;
+    &lt;div class="item"&gt;
+        &lt;h4 class="item-title" data-win-bind="textContent: title"&gt;&lt;/h4&gt;
+        &lt;div class="item-overlay"&gt;           
+            &lt;h6 class="item-subtitle win-type-ellipsis" data-win-bind="textContent: updated"&gt;&lt;/h6&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p>To set the color of the list items to light blue, open items.css and add the <strong>background-color</strong> attribute shown here. Also, reduce the size of the second row from 90px to 60px in the <code>-ms-grid-rows</code> attribute as shown here, because we are only displaying the last updated date in the overlay.</p>
+<pre><code>.itemspage .itemslist .item {
+    -ms-grid-columns: 1fr;
+    -ms-grid-rows: 1fr 60px;
+    display: -ms-grid;
+    height: 250px;
+    width: 250px;
+    background-color: #557EB9;
+}
+</code></pre>
+<p>To set the font size and margin for the blog title, add this code to items.css.</p>
+<pre><code>.itemspage .itemslist .win-item .item-title {
+    -ms-grid-row: 1;
+    overflow: hidden;
+    width: 220px;
+    font-size:  24px;
+    margin-top: 12px;
+    margin-left: 15px;
+}
+</code></pre>
+<h2 id="update-the-split-pagecontrol">Update the split PageControl</h2>
+<p>Open split.html. The HTML for the split page in the template uses the same names as the sample data. We need to update the HTML in this <strong>div</strong> tag to reflect the names in our <code>blogPosts</code> array.</p>
+<pre><code class="lang-html">&lt;div class="itemtemplate" data-win-control="WinJS.Binding.Template"&gt;
+    &lt;div class="item"&gt;
+        &lt;img class="item-image" src="#" data-win-bind="src: backgroundImage; alt: title" /&gt;
+        &lt;div class="item-info"&gt;
+            &lt;h3 class="item-title win-type-ellipsis" data-win-bind="textContent: title"&gt;&lt;/h3&gt;
+            &lt;h6 class="item-subtitle win-type-ellipsis" data-win-bind="textContent: subtitle"&gt;&lt;/h6&gt;
+            &lt;h4 class="item-description" data-win-bind="textContent: description"&gt;&lt;/h4&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Make the following updates:</p>
+<ol>
+<li>Replace the <strong>img</strong> tag with a new <code>&lt;div class="item-date"&gt;...&lt;/div&gt;</code> node</li>
+<li>In the <strong>h6</strong> tag, change <code>textContent: subtitle</code> to <code>textContent: author</code></li>
+<li>Delete the <strong>h4</strong> tag</li>
+</ol>
+<p>The result is as follows.</p>
+<pre><code class="lang-html">&lt;div class="itemtemplate" data-win-control="WinJS.Binding.Template"&gt;
+    &lt;div class="item"&gt;
+       &lt;div class="item-date"&gt;
+          &lt;p class="item-month" data-win-bind="innerHTML: month"&gt;&lt;/p&gt;
+          &lt;span class="item-day" data-win-bind="innerHTML: day"&gt;&lt;/span&gt; | 
+          &lt;span class="item-year" data-win-bind="innerHTML: year"&gt;&lt;/span&gt;
+       &lt;/div&gt;
+        &lt;div class="item-info"&gt;
+            &lt;h3 class="item-title win-type-ellipsis" data-win-bind="textContent: title"&gt;&lt;/h3&gt;
+            &lt;h6 class="item-subtitle win-type-ellipsis" data-win-bind="textContent: author"&gt;&lt;/h6&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Note that we use a pipe character as a separator because HTML doesn't include a tag to draw a vertical line.</p>
+<p>Because we don't have all the info that's included in the sample data, delete this code from <code>articleSection</code> to simplify the page.</p>
+<pre><code class="lang-html">&lt;header class="header"&gt;
+    &lt;div class="text"&gt;
+        &lt;h2 class="article-title win-type-ellipsis" data-win-bind="textContent: title"&gt;&lt;/h2&gt;
+        &lt;h4 class="article-subtitle" data-win-bind="textContent: subtitle"&gt;&lt;/h4&gt;
+    &lt;/div&gt;
+    &lt;img class="article-image" src="#" data-win-bind="src: backgroundImage; alt: title" /&gt;
+&lt;/header&gt;
+</code></pre>
+<p>To set the color of the text block with the item date and the font and margins for the text, open split.css and add this code.</p>
+<pre><code>.splitpage .itemlistsection .itemlist .item .item-date {
+    -ms-grid-column:  1;
+    background-color: #557EB9;
+}
+
+    .splitpage .itemlistsection .itemlist .item .item-date .item-month{
+        margin-top: 12px;
+        margin-left: 12px;
+        margin-bottom: 4px;
+        font-weight: bold;
+        font-size: 1.2em;
+    }
+
+    .splitpage .itemlistsection .itemlist .item .item-date .item-day{
+        margin-left: 12px;
+        font-size: 0.8em;
+    }
+
+    .splitpage .itemlistsection .itemlist .item .item-date .item-year{
+        font-size: 0.8em;
+    }
+</code></pre>
+<p>To get the page layout that we want, change this <strong>-ms-grid-row</strong> attribute from "1" to "2". This causes the page title to fill the entire first row and puts the <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> and article in the second row.</p>
+<pre><code>.splitpage .articlesection {
+    -ms-grid-column: 2;
+    -ms-grid-row: 2;
+    -ms-grid-row-span: 2;
+    margin-left: 50px;
+    overflow-y: auto;
+    padding-right: 120px;
+    position: relative;
+    z-index: 0;
+}
+</code></pre>
+<p>Now's a good time to try running the app again. Press F5 to build, deploy, and launch the app. You see the page title immediately, but there's a short delay while the app retrieves the feed data. When all the promises have been fulfilled, you see one item per blog in the <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a>. (This code adds these items to the <strong>ListView</strong> in the order that the promises are fulfilled.) Tapping or clicking an item in the <strong>ListView</strong> takes you to a split page with the list of blog posts for the selected blog and the content of the selected blog post. The first blog post is selected by default.</p>
+<p>Click the back arrow to return to the items page. Notice that the tiles return to the screen with a transition animation. This is a feature of the Windows Library for JavaScript that enables controls and other user interface elements to move according to the UX guidelines for Windows Store apps.</p>
+<p><img src="images/hh974582.jshome(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h2 id="add-the-item-detail-pagecontrol">Add the item detail PageControl</h2>
+<p>The item detail <a href="jj126158(v=win.10).html" data-linktype="relative-path"><strong>PageControl</strong></a> displays the title of the blog post as its title, and contains an area for the contents of the blog post.</p>
+<p>To add the item detail <a href="jj126158(v=win.10).html" data-linktype="relative-path"><strong>PageControl</strong></a>:</p>
+<ol>
+<li>In Solution Explorer, right-click the pages folder and select <strong>Add</strong> &gt; <strong>New Folder</strong>.</li>
+<li>Name the folder itemDetail.</li>
+<li>In Solution Explorer, right-click the itemDetail folder and select <strong>Add</strong> &gt; <strong>New Item</strong>.</li>
+<li>Select <strong>JavaScript</strong> &gt; <strong>Windows Store</strong> &gt; <strong>Page Control</strong> and use the file name itemDetail.html.</li>
+<li>Click <strong>Add</strong> to create the itemDetail.css, itemDetail.html, and itemDetail.js files in the pages/itemDetail folder.</li>
+</ol>
+<p>Open itemDetail.html and update the &lt;section&gt; tag as shown here. This code defines the page layout. (This is a simplified version of the code in the itemDetail.html page included in the Grid App template.)</p>
+<pre><code class="lang-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;title&gt;itemDetail&lt;/title&gt;
+
+    &lt;!-- WinJS references --&gt;
+    &lt;link href="//Microsoft.WinJS.2.0/css/ui-dark.css" rel="stylesheet" /&gt;
+    &lt;script src="//Microsoft.WinJS.2.0/js/base.js"&gt;&lt;/script&gt;
+    &lt;script src="//Microsoft.WinJS.2.0/js/ui.js"&gt;&lt;/script&gt;
+
+    &lt;link href="itemDetail.css" rel="stylesheet" /&gt;
+    &lt;script src="itemDetail.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="itemDetail fragment"&gt;
+        &lt;header aria-label="Header content" role="banner"&gt;
+            &lt;button class="win-backbutton" aria-label="Back" disabled type="button"&gt;&lt;/button&gt;
+            &lt;h1 class="titlearea win-type-ellipsis"&gt;
+                &lt;span class="pagetitle"&gt;Welcome to itemDetail&lt;/span&gt;
+            &lt;/h1&gt;
+        &lt;/header&gt;
+        &lt;section aria-label="Main content" role="main"&gt;
+            &lt;p&gt;Content goes here.&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Replace the <code>Main content</code> section with this one.</p>
+<pre><code class="lang-html">&lt;section aria-label="Main content" role="main"&gt;
+    &lt;article&gt;
+        &lt;div class="item-content"&gt;&lt;/div&gt;
+    &lt;/article&gt;
+&lt;/section&gt;
+</code></pre>
+<p>Open itemDetail.js and update the code for the <code>ready</code> function as shown here. This code displays the title and content when users navigate to the page. (This is a simplified version of the code in the itemDetail.js page included in the Grid App template.)</p>
+<pre><code class="lang-javascript">ready: function (element, options) {
+   // Display the appbar but hide the Full View button
+   var appbar = document.getElementById('appbar');
+   var appbarCtrl = appbar.winControl;
+   appbarCtrl.hideCommands(["view"], false);
+
+   var item = options &amp;&amp; options.item ? options.item : Data.items.getAt(0);                                           
+   element.querySelector(".titlearea .pagetitle").textContent = item.title;
+   element.querySelector("article .item-content").innerHTML = item.content;
+},
+</code></pre>
+<p>Now we define styles for the item detail page. Open itemDetail.css and replace the template code with the code shown here.</p>
+<pre><code>.itemDetail section[role=main] {
+    -ms-grid-row: 2;
+    display: block;
+    height: 100%;
+    overflow-x: auto;
+    position: relative;
+    width: 100%;
+    z-index: 0;
+}
+
+    .itemDetail section[role=main] article {
+        /* Define a multi-column, horizontally scrolling article by default. */
+        column-fill: auto;
+        column-gap: 80px;
+        column-width: 480px;
+        height: calc(100% - 50px);
+        margin-left: 120px;
+        width: 480px;
+    }
+
+        .itemDetail section[role=main] article .item-content p {
+            margin-bottom: 20px;
+            margin-right: 20px;
+            vertical-align: baseline;
+        }
+</code></pre>
+<h2 id="add-an-app-bar-with-a-command-to-display-the-item-detail-page">Add an app bar with a command to display the item detail page</h2>
+<p>Let's add an app bar that contains a button we can use to navigate to the item detail page, such that it appears only when we are on the split page.</p>
+<p>Open split.html and add this code immediately before the closing &lt;body&gt; tag.</p>
+<pre><code class="lang-html">&lt;div id="appbar" data-win-control="WinJS.UI.AppBar"&gt;
+    &lt;button data-win-control="WinJS.UI.AppBarCommand" 
+        data-win-options="{id:'view', label:'Full View', icon:'add'}" type="button"&gt;
+    &lt;/button&gt;
+&lt;/div&gt; 
+</code></pre>
+<p>When the user clicks the <strong>Full View</strong> button on the app bar, the app navigates to the item detail <a href="jj126158(v=win.10).html" data-linktype="relative-path"><strong>PageControl</strong></a> and displays the title and contents of the selected blog post.</p>
+<p>Open split.js. Add this variable declaration after the declaration of the <code>utils</code> variable.</p>
+<pre><code class="lang-javascript">// The selected item
+var post;
+</code></pre>
+<p>Add this statement to the <code>ready</code> function just before the second call to <strong>querySelector</strong>, so that <code>this.items</code> is set up first. This code sets the <code>post</code> variable to the index of the first blog post whenever a user navigates to the page.</p>
+<pre><code class="lang-javascript">// Get the first item, which is the default selection
+post = this._items.getAt(0);
+</code></pre>
+<p>Add this statement to the <code>_selectionChanged</code> function, after the statement that sets <code>this._itemSelectionIndex</code>. This code sets the <code>post</code> variable to the index of the blog post that the user selects.</p>
+<pre><code class="lang-javascript">// Get the item selected by the user
+post = this._items.getAt(this._itemSelectionIndex);
+</code></pre>
+<p>Outside the <code>_selectionChanged</code> function, add this event handler function after the declaration of the <code>post</code> variable. This handler is called when the user clicks the <strong>Full View</strong> button. The <a href="br229837(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Navigation.navigate</strong></a> function loads the item detail page and passes the selected blog post as the item.</p>
+<pre><code class="lang-javascript">function displayFullView() {
+    // Display the selected item in the item detail page
+    nav.navigate('/pages/itemDetail/itemDetail.html', { item: post });
+}
+</code></pre>
+<p>Add this code to the <code>ready</code> function in split.js. This code registers our <code>displayFullView</code> function as the event handler for the <strong>click</strong> event for the <strong>Full View</strong> button.</p>
+<pre><code class="lang-javascript">// Register the event handler for the Full View button
+document.getElementById('view').addEventListener("click", displayFullView, false);
+</code></pre>
+<p>Press F5 to run the app. Clicking an item on the items page takes you to a split page with the list of blog posts and the content of the selected blog post. Tap or click a blog post and its content is displayed in the right column. To display the app bar, swipe from the bottom or the top, or right-click if your system doesn't support touch.</p>
+<p><img src="images/hh974582.jssplit(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Tap or click the <strong>Full View</strong> button and our app displays the content of the selected blog post in the item detail page.</p>
+<p><img src="images/hh974582.jsdetails(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>If you tap or click the <strong>Back</strong> button, you return to the split page. The first item in the ListView is selected, which is not necessarily what you selected to display in the item detail page. You can add the code to save and restore the selection if you like.</p>
+<p>The template code our app uses takes care of both landscape and portrait orientation. Rotate your PC, or run your app in the simulator in Microsoft Visual Studio Express&nbsp;2012 for Windows&nbsp;8 and rotate the display. The items page looks like this.</p>
+<p><img src="images/hh974582.homepage_rotate(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The split page looks like this. Notice that only the ListView control is displayed until you select an item. Then, the blog post is displayed vertically. If you click the <code>Full View</code> button, the blog post is displayed horizontally.</p>
+<p><img src="images/hh974582.splitpage_rotate(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h2 id="summary">Summary</h2>
+<p>We are done with the code for our app! We learned how to build on the built-in page templates, how to bind data to a <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a>, how to navigate to a new page, and how to add an app bar with a button.</p>
+<p>For more info about other features you can add to your app, see <a href="hh465037(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Store apps using JavaScript</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh465037(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Store apps using JavaScript</a></p>
+<p><a href="br211384(v=win.10).html" data-linktype="relative-path">Develop Windows Store apps using Visual Studio</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh974582(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh974582(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh974582(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

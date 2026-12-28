@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API changes for Windows 8.1 (Windows Store apps using C#/VB/C++ and XAML) - API changes for Windows 8.1(XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>Porting Windows Runtime apps to Windows Phone 8.1</span><span class="oa-sep">&rsaquo;</span><a href="dn263113(v=win.10).html">Porting Windows Store apps to Windows 8.1</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span><ul class="oa-lvl"><li><a class="oa-a" href="dn596093(v=win.10).html">Porting Windows Runtime apps to Windows Phone 8.1</a></li><li><a class="oa-a oa-ancestor" href="dn263113(v=win.10).html">Porting Windows Store apps to Windows 8.1</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263114(v=win.10).html">Retarget your Windows Store app to Windows 8.1</a></li><li><a class="oa-a oa-current" href="dn263110(v=win.10).html" aria-current="page">API changes for Windows 8.1 (Windows Store apps using C#/VB/C++ and XAML)</a></li><li><a class="oa-a" href="dn263112(v=win.10).html">API changes for Windows 8.1 (Windows Store apps using JavaScript and HTML)</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>API changes for Windows 8.1(XAML)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>This document lists API removals, functional changes, and optimizations introduced for Windows&nbsp;8.1.</p>
+<p>We’ve made significant changes and optimizations, to improve apps in Windows&nbsp;8.1. These optimizations include changes to the XAML UI control, a new window size model, .NET profile changes, and more. You'll notice many optimizations without having to change your code, but some improvements do require changes. We encourage that you move away from deprecated APIs, to get the best performance from your app.</p>
+<p>For other porting resources, see:</p>
+<ul>
+<li><a href="dn263114(v=win.10).html" data-linktype="relative-path">Retarget your Windows 8 Store app to Windows 8.1</a>–Step-by-step guidance on how to port your app from Windows&nbsp;8 to Windows&nbsp;8.1.</li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=309384" data-linktype="external">Updated samples</a>–Samples for Windows&nbsp;8.1 that demonstrate how to use new APIs and features, and how to mitigate deprecations.</li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=303849" data-linktype="external">DirectX programming</a>–New features and improvements for games and graphic apps.</li>
+</ul>
+<p><strong>Important</strong>&nbsp;&nbsp;For more information on API changes in Windows&nbsp;8.1 related to programming with JavaScript and Internet Explorer, see <a href="dn263112(v=win.10).html" data-linktype="relative-path">API changes for Windows 8.1 (Windows Store apps using JavaScript and HTML)</a>.</p>
+<p>&nbsp;</p>
+<h2 id="changes-that-affect-specific-apis">Changes that affect specific APIs</h2>
+<p>The following table lists APIs that have behavior changes for Windows&nbsp;8.1.</p>
+<table>
+<thead>
+<tr class="header">
+<th>API</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR224847" data-linktype="external"><strong>ApplicationModel.Background namespace</strong></a></td>
+<td>The background tasks infrastructure validates parameters up front. For more info, see <a href="https://msdn.microsoft.com/en-us/library/BR224768" data-linktype="external"><strong>BackgroundTaskBuilder</strong></a> class and <a href="hh977055(v=win.10).html" data-linktype="relative-path">Quickstart: Create and register a background task</a>.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR206014" data-linktype="external"><strong>ResourceLoader class</strong></a></td>
+<td>The Windows Store app UI can be displayed on multiple monitors.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn281095" data-linktype="external"><strong>ApplicationViewSwitcher.DisableShowingMainViewOnActivation method</strong></a></td>
+<td>Apps that create multiple core windows present the core window upon activation. For more info, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=316390" data-linktype="external">Multiple Views Sample</a>.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR206865" data-linktype="external"><strong>LanguageFontGroup class</strong></a></td>
+<td>The fonts you used in your Windows Store apps may have changed for Windows&nbsp;8.1.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/library/br226143" data-linktype="external"><strong>DisplayProperties class</strong></a></td>
+<td>Some of the <a href="https://msdn.microsoft.com/library/br226143" data-linktype="external"><strong>DisplayProperties</strong></a> members are deprecated, but new ones have been added. This change may cause build errors and warnings if you use this API.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR241124" data-linktype="external"><strong>MediaCapture class</strong></a></td>
+<td>This change involves high latency and low latency audio recording.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR206953" data-linktype="external"><strong>PlayToConnectionErrorEventArgs class</strong></a></td>
+<td>When apps that use the <a href="https://msdn.microsoft.com/en-us/library/BR206953" data-linktype="external"><strong>PlayToConnectionErrorEventArgs</strong></a> object for "Play To" failures, troubleshooting is difficult because the <a href="https://msdn.microsoft.com/en-us/library/BR206952" data-linktype="external"><strong>PlayToConnectionError</strong></a> enumeration is not informative.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/library/br227210" data-linktype="external"><strong>StorageFile.GetThumbnailAsync method</strong></a></td>
+<td>In Windows&nbsp;8.1, this method can return any size thumbnail.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher.ProcessEvents method</strong></a></td>
+<td>Calling this method recursively may cause your app to fail. Also, <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher.ProcessEvents</strong></a> must be called only from the thread in which the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> was created. Calling this method from other threads will fail with an explicit error.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR208213" data-linktype="external"><strong>CoreDispatcher.AcceleratorKeyActivated event</strong></a></td>
+<td>Keyboard focus tab navigation in Windows&nbsp;8.1 will go to the correct object in the UI.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR208436" data-linktype="external"><strong>PropertyAnimation class</strong></a></td>
+<td>Animating properties in Windows&nbsp;8.1 is smoother when apps transition from one animation to another . This change also affects the <a href="https://msdn.microsoft.com/en-us/library/BR210491" data-linktype="external"><strong>Storyboard.Begin</strong></a> method.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR244248" data-linktype="external"><strong>Application.LoadComponent(Object, Uri) method</strong></a></td>
+<td>In Windows&nbsp;8.1, resource dictionaries aren't fully created during markup.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn279493" data-linktype="external"><strong>FlipView.UseTouchAnimationsForAllNavigation property</strong></a></td>
+<td>In Windows&nbsp;8.1, the move between items will be animated for all cases, not just touch.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh702161" data-linktype="external"><strong>Control.Focus method</strong></a></td>
+<td>Setting programmatic focus has changed. For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh702163" data-linktype="external"><strong>FocusState property</strong></a>.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR208722" data-linktype="external"><strong>FrameworkElement.LayoutUpdated event</strong></a></td>
+<td>If an app attaches two listeners and removes one, only that listener gets removed.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh968014" data-linktype="external"><strong>ItemsPresenter.Header property</strong></a></td>
+<td>The <a href="https://msdn.microsoft.com/en-us/library/BR208749" data-linktype="external"><strong>VerticalAlignment</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR208720" data-linktype="external"><strong>HorizontalAlignment</strong></a> properties are honored, if set on the header. This change also affects the <a href="https://msdn.microsoft.com/en-us/library/Hh968016" data-linktype="external"><strong>ItemsPresenter.HeaderTemplate property</strong></a>.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR208712" data-linktype="external"><strong>FrameworkElement.BaseUri property</strong></a></td>
+<td>Can resolve file-specific URIs for XAML-defined template parts.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR242432" data-linktype="external"><strong>AutomationPeer.GetPatternCore method</strong></a></td>
+<td>Controls can supply their own items peer behavior for Microsoft UI Automation.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR208948" data-linktype="external"><strong>UIElement.ManipulationMode property</strong></a></td>
+<td>The <a href="https://msdn.microsoft.com/en-us/library/BR227934" data-linktype="external"><strong>ManipulationModes enumeration</strong></a> allows <strong>System</strong> to be combined with other values.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR208951" data-linktype="external"><strong>UIElement.ManipulationStarting event</strong></a></td>
+<td>The <a href="https://msdn.microsoft.com/en-us/library/BR208951" data-linktype="external"><strong>ManipulationStarting event</strong></a> gets fired correctly. This change also affects the <a href="https://msdn.microsoft.com/en-us/library/BR208945" data-linktype="external"><strong>UIElement.ManipulationCompleted</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh702382" data-linktype="external"><strong>Control.OnManipulationStarting</strong></a> events.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR208968" data-linktype="external"><strong>UIElement.PointerEntered event</strong></a></td>
+<td>The <a href="https://msdn.microsoft.com/en-us/library/BR208968" data-linktype="external"><strong>PointerEntered event</strong></a> now fires correctly. This changes also affects the <a href="https://msdn.microsoft.com/en-us/library/BR208969" data-linktype="external"><strong>UIElement.PointerExited event</strong></a>.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR208973" data-linktype="external"><strong>UIElement.PointerWheelChanged event</strong></a></td>
+<td>Direct Manipulation has added support for track pad gestures.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR208984" data-linktype="external"><strong>UIElement.RightTapped event</strong></a></td>
+<td>The X/Y position values from event data of this event is ordered correctly in Windows&nbsp;8.1. This change also affects the <a href="https://msdn.microsoft.com/en-us/library/Hh702386" data-linktype="external"><strong>Control.OnRightTapped</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh702288" data-linktype="external"><strong>RightTappedRoutedEventArgs.GetPosition</strong></a> methods.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR209034" data-linktype="external"><strong>VisualTransition class</strong></a></td>
+<td>XAML transition animations turn off distracting animations automatically in Windows&nbsp;8.1.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR242878" data-linktype="external"><strong>ListView class</strong></a></td>
+<td>The XAML <a href="https://msdn.microsoft.com/en-us/library/BR242878" data-linktype="external"><strong>ListView</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR242705" data-linktype="external"><strong>GridView</strong></a> controls display a list of items, and allow users to select items.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR227702" data-linktype="external"><strong>WebView class</strong></a></td>
+<td>See the topic for significant behavior changes to the <a href="https://msdn.microsoft.com/en-us/library/BR227702" data-linktype="external"><strong>WebView</strong></a> control.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR209358" data-linktype="external"><strong>ComboBox.MaxDropDownHeight property</strong></a></td>
+<td>This property is no longer ignored in Windows&nbsp;8.1.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR242926" data-linktype="external"><strong>MediaElement class</strong></a></td>
+<td>The <a href="https://msdn.microsoft.com/en-us/library/BR242926" data-linktype="external"><strong>MediaElement</strong></a> layout is like other XAML controls in Windows&nbsp;8.1.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR242755" data-linktype="external"><strong>Image.ImageOpened event</strong></a></td>
+<td>Starting in Windows&nbsp;8.1, XAML will automatically reload images when the display scale changes. This change also affects the <a href="https://msdn.microsoft.com/en-us/library/BR242754" data-linktype="external"><strong>ImageFailed event</strong></a>.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn299268" data-linktype="external"><strong>TextBox.IsColorFontEnabled property</strong></a></td>
+<td>Text controls in apps will not render multi-color fonts until they are rebuilt in Windows&nbsp;8.1. This change also affects the <a href="https://msdn.microsoft.com/en-us/library/Dn252849" data-linktype="external"><strong>TextBlock.IsColorFontEnabled</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Dn252730" data-linktype="external"><strong>RichEditBox.IsColorFontEnabled</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/Dn252741" data-linktype="external"><strong>RichTextBlock.IsColorFontEnabled</strong></a> properties.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR210105" data-linktype="external"><strong>ImageBrush.ImageSource property</strong></a></td>
+<td>With the <a href="https://msdn.microsoft.com/en-us/library/BR210105" data-linktype="external"><strong>ImageBrush.ImageSource</strong></a> property, apps in Windows&nbsp;8.1 will resolve URIs to the correct location in the app package.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR243038" data-linktype="external"><strong>VisualTreeHelper class</strong></a></td>
+<td>In Windows&nbsp;8.1, the <a href="https://msdn.microsoft.com/en-us/library/BR243038" data-linktype="external"><strong>VisualTreeHelper</strong></a> API validates that the caller is calling on the correct thread.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR210493" data-linktype="external"><strong>Storyboard.GetCurrentState method</strong></a></td>
+<td>This method returns the correct value in Windows&nbsp;8.1 for cases where animations use a <a href="https://msdn.microsoft.com/en-us/library/BR243204" data-linktype="external"><strong>BeginTime</strong></a> value.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR243248" data-linktype="external"><strong>BitmapImage.UriSource property</strong></a></td>
+<td>The URI validation is removed from the setter in Windows&nbsp;8.1.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="performance-improvements">Performance improvements</h2>
+<p>The following table lists performance improvements for Windows&nbsp;8.1.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Performance improvement of C# references</strong></td>
+<td>Garbage collection speed has increased in Windows Store apps. For more info, see <a href="hh994643(v=win.10).html" data-linktype="relative-path">Improve garbage collection performance</a>.</td>
+</tr>
+<tr class="even">
+<td>Quick restart after closing</td>
+<td>Apps are given up to five seconds to terminate, allowing them to restart quickly.</td>
+</tr>
+<tr class="odd">
+<td>Surface all errors feature</td>
+<td>Errors raised in event handlers now propagate.</td>
+</tr>
+<tr class="even">
+<td><strong>Suspension occurs at low priority</strong></td>
+<td>To improve system responsiveness, apps are given lower-priority access to resources on suspension. For more info, see <a href="hh465115(v=win.10).html" data-linktype="relative-path">How to suspend an app</a>.</td>
+</tr>
+<tr class="odd">
+<td>Window size model</td>
+<td>We’ve added a new window size model in Windows&nbsp;8.1 to support richer multitasking scenarios.</td>
+</tr>
+<tr class="even">
+<td><strong>Correcting focus navigation in XAML list controls</strong></td>
+<td>When the user tabs keyboard focus to the list control, the focus will go to the correct item. For more info, see <a href="https://msdn.microsoft.com/en-us/library/BR242679" data-linktype="external"><strong>FlipViewItem class</strong></a>.</td>
+</tr>
+<tr class="odd">
+<td>ListView and GridView performance improvements</td>
+<td>All <a href="https://msdn.microsoft.com/en-us/library/BR208911" data-linktype="external"><strong>UIElement</strong></a> objects in the default control templates for <a href="https://msdn.microsoft.com/en-us/library/Hh738501" data-linktype="external"><strong>GridViewItem</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR242919" data-linktype="external"><strong>ListViewItem</strong></a> have been removed to significantly improve performance. For more info, see <a href="dn465796(v=win.10).html" data-linktype="relative-path">Improve startup time for apps with GridView and ListView controls</a>.</td>
+</tr>
+<tr class="even">
+<td><strong>Improving web security</strong></td>
+<td>While apps built for Windows&nbsp;8 can include <strong>http</strong> and <strong>https</strong> URIs in their application content URIs, apps built for Windows&nbsp;8.1 may include only <strong>https</strong> URIs, except for dynamic <strong>ContentUriRules</strong> that are specified in their AppxManifest.xml file. For more info, see <a href="https://go.microsoft.com/fwlink/p/?linkid=325350" data-linktype="external">Windows 8.1 allows only https URIs, not http URIs</a> from the <a href="https://go.microsoft.com/fwlink/p/?linkid=325351" data-linktype="external">Windows compatibility cookbook</a>.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR242840" data-linktype="external"><strong>ItemsControl.PrepareContainerForItemOverride method</strong></a></td>
+<td>The <a href="https://msdn.microsoft.com/en-us/library/BR209366" data-linktype="external"><strong>Content</strong></a> property will be set to the correct value when the CPU time becomes available.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh702052" data-linktype="external"><strong>VirtualSurfaceImageSource constructor</strong></a></td>
+<td>The parameter validation maximum size has been changed from 100,000,000 to 17,000,000.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="mitigating-changes">Mitigating changes</h2>
+<p>The following table lists changes that may impact your app running on Windows&nbsp;8.1.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LayoutAwarePage causes apps to break</td>
+<td>The <code>LayoutAwarePage</code> class is no longer included in Microsoft Visual Studio&nbsp;2013 templates.</td>
+</tr>
+<tr class="even">
+<td>Portable Class Library</td>
+<td>The Portable Class Library is not available for Microsoft Visual Studio Express&nbsp;2013 for Windows.</td>
+</tr>
+<tr class="odd">
+<td><strong>Visual C library changes</strong></td>
+<td>The Visual C library has changes to <strong>assert()</strong> and <strong>exit()</strong>. For more info, see the Remarks section of <a href="jj657973(v=win.10).html" data-linktype="relative-path">Windows App Certification Kit tests</a>.</td>
+</tr>
+<tr class="even">
+<td>Controls view is missing parts when filtered</td>
+<td>Elements are added to the UI Automation control view in Windows&nbsp;8.1.</td>
+</tr>
+<tr class="odd">
+<td>Event tracing for Windows (ETW) events</td>
+<td>ETW events are no longer raised in Windows&nbsp;8.1.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="change-descriptions">Change descriptions</h2>
+<h3 id="controls-view-is-missing-parts-when-filtered">Controls view is missing parts when filtered</h3>
+<p>Parts of the XAML element tree do not show up in the filtered control view in the UI Automation tree. We fix this in Windows&nbsp;8.1 by including more elements in the control view. However, some elements showing up in the control view shouldn’t be there. The new attached property, <a href="https://msdn.microsoft.com/en-us/library/Dn251788" data-linktype="external"><strong>AutomationProperties.AccessibilityView</strong></a>, can be set on XAML elements, which lets an app developer specify elements that shouldn’t be in the control view. We updated built-in XAML control templates in Windows&nbsp;8.1 to use the new property as appropriate. If a Windows&nbsp;8 app has custom controls, or custom templates for the built-in controls, these need to set the new property.</p>
+<h3 id="event-tracing-for-windows-etw-events">Event tracing for Windows (ETW) events</h3>
+<p>In Windows&nbsp;8, XAML traces ETW events in its compositor. In Windows&nbsp;8.1, we replace that in-process compositor with <strong>DirectComposition</strong>, so those ETW events are no longer raised. Do not consider adding or removing traces a compatibility issue.</p>
+<h3 id="the-layoutawarepage-causes-apps-to-break">The LayoutAwarePage causes apps to break</h3>
+<p>In Windows&nbsp;8, Microsoft Visual Studio templates define the <code>LayoutAwarePage</code> class to manage the visual states based on the <a href="https://msdn.microsoft.com/en-us/library/Hh701662" data-linktype="external"><strong>ApplicationViewState</strong></a>. In Windows&nbsp;8.1, <strong>ApplicationViewState</strong> is deprecated and <code>LayoutAwarePage</code> is no longer included in the Visual Studio templates for Windows Store apps. Continuing to use the <code>LayoutAwarePage</code> code can break your app. To fix this, rewrite your view to accommodate the new minimum resolution, and create events based on the window size. If you update your app to different sizes, you must handle the <a href="https://msdn.microsoft.com/en-us/library/BR209055" data-linktype="external"><strong>Window.SizeChanged</strong></a> event to adapt the UI of your app to the new size. We recommend that you stop using the <code>LayoutAwarePage</code> class, and inherit the classes directly from the Page class.</p>
+<p>Here's how to stop using <code>LayoutAwarePage</code>:</p>
+<pre><code class="lang-csharp">protected override void OnNavigatedTo(NavigationEventArgs e)
+{
+    base.OnNavigatedTo(e);
+    this.Loaded += PageLoaded;
+    this.Unloaded += PageUnloaded;
+ }
+
+ private void PageUnloaded(object sender, RoutedEventArgs e)
+ {
+     Window.Current.SizeChanged -= Window_SizeChanged;
+ }
+
+ private void PageLoaded(object sender, RoutedEventArgs e)
+ {
+     Window.Current.SizeChanged += Window_SizeChanged;
+ }
+
+ private void Window_SizeChanged(object sender, Windows.UI.Core.WindowSizeChangedEventArgs e)
+ {
+     if (e.Size.Width &lt;= 500)
+     {
+     //VisualStateManager.GoToState(this, state.State, transitions);
+     }
+     else if (e.Size.Height &gt; e.Size.Width)
+     {
+     //VisualStateManager.GoToState(this, state.State, transitions);
+     }
+     else
+     {
+     //VisualStateManager.GoToState(this, state.State, transitions);
+     }
+ }
+</code></pre>
+<h3 id="portable-class-library">Portable Class Library</h3>
+<p>The <em>Portable Class Library</em> is available only for Microsoft Visual Studio Professional&nbsp;2013. It is not available in Visual Studio Express&nbsp;2013 for Windows.</p>
+<h3 id="listview-and-gridview-performance-improvements">ListView and GridView performance improvements</h3>
+<h3 id="groupstyle-class">GroupStyle class</h3>
+<p>Three properties of the <a href="https://msdn.microsoft.com/en-us/library/BR242726" data-linktype="external"><strong>GroupStyle</strong></a> class for <strong>ListView</strong> and <strong>GridView</strong> are deprecated and ignored. The properties <strong>Panel</strong>, <strong>ContainerStyle</strong>, and <strong>ContainerStyleSelector</strong> of <strong>GroupStyle</strong> are no longer honored when <strong>ItemsPanel</strong> is an <strong>ItemsStackPanel</strong>. <strong>ListView</strong> and <strong>GridView</strong> will be laid out like a traditional list—from top to bottom. Thus, the layout or appearance of items within a group could change in a Windows&nbsp;8 app that is recompiled for Windows&nbsp;8.1 if the app does not explicitly set <strong>ItemsPanel</strong> but set <strong>Panel</strong>, <strong>ContainerStyle</strong>, and <strong>ContainerStyleSelector</strong>. An app that has taken a dependency on the internal structure and types of default <strong>ListView</strong> objects can crash because the type of <strong>ItemsPanel</strong> will change and <strong>GroupItems</strong> will not be created when <strong>GroupStyle.Panel</strong> is an <strong>ItemsStackPanel</strong>. This crash would most likely occur when walking the visual tree.</p>
+<p>Avoid this by setting <strong>ItemsPanel</strong> back to the Windows&nbsp;8 panel (<a href="https://msdn.microsoft.com/en-us/library/BR227689" data-linktype="external"><strong>VirtualizingStackPanel</strong></a>) or removing assumptions about the visual tree structure.</p>
+<h3 id="itemspanel-property">ItemsPanel property</h3>
+<p>The default <a href="https://msdn.microsoft.com/en-us/library/BR242826" data-linktype="external"><strong>ItemsPanel</strong></a> property is changed in Windows&nbsp;8.1. In Windows&nbsp;8, the default <strong>ItemsPanel</strong> for <a href="https://msdn.microsoft.com/en-us/library/BR242878" data-linktype="external"><strong>ListView</strong></a> is <a href="https://msdn.microsoft.com/en-us/library/BR227689" data-linktype="external"><strong>VirtualizingStackPanel</strong></a>, and the default <strong>ItemsPanel</strong> for <a href="https://msdn.microsoft.com/en-us/library/BR242705" data-linktype="external"><strong>GridView</strong></a> is <a href="https://msdn.microsoft.com/en-us/library/Dn298849" data-linktype="external"><strong>WrapGrid</strong></a>. In Windows&nbsp;8.1, those defaults are now <a href="https://msdn.microsoft.com/en-us/library/Dn298795" data-linktype="external"><strong>ItemsStackPanel</strong></a> for <strong>ListView</strong> and <strong>ItemsWrapGrid</strong> for <strong>GridView</strong>. This change may cause crashes when walking the visual tree. The workaround is to set the <strong>ItemsPanel</strong> property back to the Windows&nbsp;8 default value.</p>
+<h3 id="quick-restart-after-closing">Quick restart after closing</h3>
+<p>In Windows&nbsp;8.1, if the user closes an app and then immediately restarts it, the closed app is given up to five seconds to complete its termination before it restarts. In Windows&nbsp;8, the app terminates immediately upon restart.</p>
+<h3 id="surface-all-errors-feature">Surface all errors feature</h3>
+<p>In Windows&nbsp;8.1, errors raised in event handlers now propagate. Errors that are unhandled trigger application termination. Before termination, the <a href="https://msdn.microsoft.com/en-us/library/Dn297297" data-linktype="external"><strong>CoreApplication::UnhandledErrorDetected</strong></a> event fires, giving the developer the opportunity to handle the error without termination. Note that this event does not replace the XAML <a href="https://msdn.microsoft.com/en-us/library/BR244249" data-linktype="external"><strong>UnhandledException</strong></a> event. Unhandled errors in Windows Store apps using XAML raise both of these events and the developer is free to use whichever one is better suited to the app.</p>
+<h3 id="window-size-model">Window size model</h3>
+<p>We’ve added a new window size model in Windows&nbsp;8.1 to support richer multitasking scenarios. The concept of discrete view states is removed and the snapped state is no longer required. Instead, apps can be sized continuously to any size down to their minimum size. An app can either have a minimum width of 500px or 320px. By default, the minimum size of an app is 500px.</p>
+<p>The Windows&nbsp;8 <a href="https://msdn.microsoft.com/en-us/library/Hh701679" data-linktype="external"><strong>ApplicationView.Value</strong></a> property and <a href="https://msdn.microsoft.com/en-us/library/Hh701676" data-linktype="external"><strong>ApplicationView.TryUnsnap</strong></a> method are deprecated, so you will receive compiler warnings if your app uses them. An app should register for the window resize event to know when to update the layout. However, instead of calling <strong>ApplicationView.Value</strong> to find out which view state the app is in, use the <a href="https://msdn.microsoft.com/en-us/library/BR209053" data-linktype="external"><strong>Window.Current</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR209048" data-linktype="external"><strong>Window.Bounds</strong></a> property to get the general window size, or the <a href="https://msdn.microsoft.com/en-us/library/Hh701672" data-linktype="external"><strong>ApplicationView.GetForCurrentView</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Dn281124" data-linktype="external"><strong>ApplicationView.Orientation</strong></a> property to get the orientation. In Windows&nbsp;8.1, it is up to the app designer to decide what window size thresholds and media queries the app makes to update the app layout.</p>
+<p>Here are some possible ways to port your code.</p>
+<p>Viewing general window size:</p>
+<p><strong>Windows&nbsp;8</strong></p>
+<pre><code>private void WindowSizeChanged(object sender, WindowSizeChangedEventArgs e) {
+&nbsp;&nbsp;&nbsp; // Get view state
+&nbsp;&nbsp;&nbsp; ApplicationViewState currentViewState = ApplicationView.Value;
+&nbsp;
+&nbsp;&nbsp;&nbsp; if (currentViewState == ApplicationViewState.FullScreenLandscape) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Full screen Landscape layout
+&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp; else if (currentViewState == ApplicationViewState.FullScreenPortrait) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Full screen Portrait layout
+&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp; else if (currentViewState == ApplicationViewState.Filled) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Filled layout
+&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp; else if (currentViewState == ApplicationViewState.Snapped) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Snapped layout
+&nbsp;&nbsp;&nbsp; }
+}
+</code></pre>
+<p><strong>Windows&nbsp;8.1</strong></p>
+<pre><code>private void WindowSizeChanged(object sender, WindowSizeChangedEventArgs e) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Get window size
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; var WindowWidth = Window.Current.Bounds.Width;
+&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // App code to change layout based on window width
+}
+</code></pre>
+<p>Viewing orientation:</p>
+<p><strong>Windows&nbsp;8</strong></p>
+<pre><code>private void WindowSizeChanged(object sender, WindowSizeChangedEventArgs e) {
+&nbsp;&nbsp;&nbsp; // Get view state
+&nbsp;&nbsp;&nbsp; ApplicationViewState currentViewState = ApplicationView.Value;
+&nbsp;
+&nbsp;&nbsp;&nbsp; if (currentViewState == ApplicationViewState.FullScreenLandscape || currentViewState == ApplicationViewState.Filled) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Landscape layouts
+&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp; else if (currentViewState == ApplicationViewState.FullScreenPortrait) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Portrait layouts
+&nbsp;&nbsp;&nbsp; }
+}
+</code></pre>
+<p><strong>Windows&nbsp;8.1</strong></p>
+<pre><code>private void WindowSizeChanged(object sender, WindowSizeChangedEventArgs e) {
+&nbsp;&nbsp;&nbsp; // Get window orientation
+&nbsp;&nbsp;&nbsp; ApplicationViewOrientation winOrientation = ApplicationView.GetForCurrentView().Orientation;
+&nbsp;
+&nbsp;&nbsp;&nbsp; if (winOrientation == ApplicationViewOrientation.Landscape) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Landscape layouts
+&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp; else if (winOrientation == ApplicationViewOrientation.Portrait) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Portrait layouts
+&nbsp;&nbsp;&nbsp; }
+}
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="dn263114(v=win.10).html" data-linktype="relative-path">Retarget your Windows Store app to Windows&nbsp;8.1</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=309384" data-linktype="external">Updated samples</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=303849" data-linktype="external">DirectX programming</a></p>
+<p><a href="dn263112(v=win.10).html" data-linktype="relative-path">API changes for Windows&nbsp;8.1 (Windows Store apps using JavaScript and HTML)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263110(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263110(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263110(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

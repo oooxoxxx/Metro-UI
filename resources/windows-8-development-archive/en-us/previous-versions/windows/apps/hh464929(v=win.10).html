@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App packages and deployment - App packages and deployment (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750302(v=win.10).html">Platform basics</a><span class="oa-sep">&rsaquo;</span><span>App data storage</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750302(v=win.10).html">Platform basics</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App capability declarations</span></li><li><span class="oa-a oa-nolink">App contracts and extensions</span></li><li><span class="oa-a oa-nolink">App resources and localization</span></li><li><span class="oa-a oa-ancestor oa-nolink">App data storage</span><ul class="oa-lvl"><li><a class="oa-a" href="hh464925(v=win.10).html">App lifecycle</a></li><li><a class="oa-a oa-current" href="hh464929(v=win.10).html" aria-current="page">App packages and deployment</a></li><li><a class="oa-a" href="jj553522(v=win.10).html">App and user data</a></li><li><a class="oa-a" href="hh464917(v=win.10).html">App data storage</a></li><li><a class="oa-a" href="jj553412(v=win.10).html">App data and IndexedDB</a></li></ul></li><li><span class="oa-a oa-nolink">File access and permissions</span></li></ul></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>App packages and deployment (Windows Runtime apps)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>As a developer, you don't write routines to install or uninstall your Windows Runtime app. Instead, you package your app and submit it to the Store. Users acquire your app from the Store as an <em>app package</em>. The operating system uses info in an app package to install the app, and ensure that all traces of the app are gone from the device after the user uninstalls it.</p>
+<p>An app package is a container based on the <a href="https://go.microsoft.com/fwlink/p/?linkid=272825" data-linktype="external">Open Packing Conventions (OPC) standard</a>. OPC defines a structured way to store data and resources for the app by using a standard ZIP file. For info about how to use Microsoft Visual Studio to deploy app packages, see <a href="https://msdn.microsoft.com/en-us/library/Hh771031" data-linktype="external">Deploying Windows Runtime apps from Visual Studio</a>.</p>
+<p>Starting with Windows&nbsp;8.1 and Windows Phone 8.1, new app bundles help to optimize the packaging and distribution of an app. And resource packs let you offer extras, like localization or assets for high-resolution displays, to customers who want them, without affecting disk space, bandwidth, or the app-purchase experience for customers who don't. Also, hard linking optimizes the installation of your app by eliminating data duplication by not downloading the same file more than once.</p>
+<h2 id="windows-runtime-app-deployment">Windows Runtime app deployment</h2>
+<p>The Windows Runtime app model is a declarative state-driven process that provides all installation and update data and instructions for an app in a single package. In this declarative model, deployment operations are reliable. The files shipped in the package are immutable, which means that they haven't been modified since they were delivered to the device. Because the package owner doesn't need to write custom actions and code, the number of failure points are reduced.</p>
+<p>During the update process, a new version of the app is downloaded and installed to the user’s profile; immediately afterwards, the old version is removed from the device. In contrast to Windows Installer, there is no concept of patch files or any other files that are used to deploy a Windows Runtime app.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>On Windows, because Windows Runtime apps are installed into a user’s profile, each user has complete control over their Windows Store apps. Apps can be installed, updated, and removed without affecting any other user’s apps on the device.</p>
+<p>For more info about deployment, see Deployment for Windows Runtime apps.</p>
+<h2 id="windows-runtime-app-packages--appx">Windows Runtime app packages – .appx</h2>
+<p>All the components that define a Windows Runtime app are stored in a Windows Runtime app package. This Windows Runtime app package has a .appx file extension and is the unit of installation for a Windows Runtime app. Windows Runtime app packages are ZIP-based container files that are defined as a subset of the ISO and ECMA Open Packaging Conventions (OPC) standards. Each Windows Runtime app package contains the app’s payload files plus info needed to validate, deploy, manage, and update the app. From a high-level view, each Windows Runtime app package contains these items:</p>
+<ul>
+<li><p><strong>App payload</strong><br>
+App code files and assets</p>
+<p>Payload files are the code files and assets that you author when you create your Windows Runtime app.</p>
+</li>
+<li><p><strong>App manifest</strong><br>
+App manifest file (Package.appxmanifest)</p>
+<p>The app manifest declares the identity of the app, the app's capabilities, and info for deploying and updating. For more info about the app manifest file, see <a href="https://msdn.microsoft.com/en-us/library/BR211474" data-linktype="external">App package manifest</a>.</p>
+</li>
+<li><p><strong>App block map</strong><br>
+App package’s block map file (AppxBlockMap.xml)</p>
+<p>The block map file lists all the app files contained in the package along with associated cryptographic hash values that the operating system uses to validate file integrity and to optimize an update for the app. For more info about the block map file, see <a href="https://msdn.microsoft.com/en-us/library/JJ709945" data-linktype="external">App package block map</a>.</p>
+</li>
+<li><p><strong>App signature</strong><br>
+App package’s digital signature file (AppxSignature.p7x)</p>
+<p>The app package signature ensures that the package and contents haven't been modified after they were signed. If the signing certificate validates to a <a href="https://msdn.microsoft.com/en-us/library/Ff553506" data-linktype="external">Trusted Root Certification Authorities Certificate</a>, the signature also identifies who signed the package. The signer of the package is typically the publisher or author of the app.</p>
+</li>
+</ul>
+<p>These preceding items comprise a fully self-contained Windows Runtime app that can be deployed to Windows&nbsp;8 and later and Windows Phone 8.1 and later. You create the app payload and manifest files for your app. When Visual Studio packages your app, it automatically adds the app block map and signature files to the package. But you can also use the standalone <a href="https://msdn.microsoft.com/en-us/library/Hh446767" data-linktype="external">MakeAppx</a> and <a href="https://msdn.microsoft.com/en-us/library/Ff551778" data-linktype="external"><strong>SignTool</strong></a> utilities if you want to manually package your app. These sections describe how to package and deploy Windows Runtime apps.</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh446616" data-linktype="external">How to create an app package</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/JJ835832" data-linktype="external">How to create an app package signing certificate</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/JJ835835" data-linktype="external">How to sign an app package using SignTool</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/JJ835836" data-linktype="external">How to troubleshoot app package signature errors</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/JJ835834" data-linktype="external">How to programmatically sign an app package</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/JJ835833" data-linktype="external">How to develop an OEM app that uses a custom file</a></li>
+</ul>
+<h2 id="package-identity">Package identity</h2>
+<p>One of the most fundamental pieces of the app package is the 5-part tuple that defines the package. This tuple is known as the <em>package identity</em> and consists of this data:</p>
+<ul>
+<li><p><strong>Name</strong><br>
+A general name that is used for the app package. For example, "myCompany.mySuite.myApp".</p>
+<p><strong>Note</strong>&nbsp;&nbsp;This name isn't necessarily what is displayed on the app tile.</p>
+<p>&nbsp;</p>
+</li>
+<li><p><strong>Publisher</strong><br>
+The publisher refers to the publisher of the Windows Runtime app. In most cases, the publisher is the same as the account that was used to register for a developer account.</p>
+</li>
+<li><p><strong>Version</strong><br>
+A four part version descriptor (major.minor.build.revision) that is used to service future releases of the app. For example, "1.0.0.0".</p>
+<p><strong>Note</strong>&nbsp;&nbsp;You must use all four parts of the version descriptor.</p>
+<p>&nbsp;</p>
+</li>
+<li><p><strong>ProcessorArchitecture</strong><br>
+The target architecture of the app package. This value can be "x86", "x64", "arm", or "neutral". In many cases, this field can be "neutral" to represent all architectures.</p>
+</li>
+<li><p><strong>ResourceID</strong><br>
+Optional.</p>
+<p>A publisher-specified string that specifies the resources of the app package. This part of the tuple is used primarily if the app package has assets that are specific to a region, such as, languages.</p>
+</li>
+</ul>
+<p>If you are creating the package manually, see the <a href="https://msdn.microsoft.com/en-us/library/BR211441" data-linktype="external"><strong>Identity</strong></a> element.</p>
+<h2 id="package-format">Package format</h2>
+<p>Here we describe details about app packages, that is, the .appx file format.</p>
+<h3 id="app-packages-are-read-only">App packages are read-only</h3>
+<p>Although app packages are based on a subset of OPC, we recommend not to use existing APIs for manipulating OPC or ZIP files to edit app packages. After you create an app package, treat the package as read-only. The Visual Studio and <a href="https://msdn.microsoft.com/en-us/library/Hh446767" data-linktype="external">MakeAppx</a> processes that create app packages automatically generate and add the AppxBlockMap.xml file to the package. If you change any of the package contents, you need to update the package’s block map file to match. To create a new package and block map file, you must rebuild the package with Visual Studio, the MakeAppx pack command, or the Windows&nbsp;8 native-code <a href="https://msdn.microsoft.com/en-us/library/Hh446762" data-linktype="external"><strong>IAppxPackageWriter</strong></a> APIs.</p>
+<h3 id="app-package-payload-file-names">App package payload file names</h3>
+<p>To comply with OPC, the file path names for all files that are stored in an app package must be Uniform Resource Identifier (URI) compliant. File paths that are not URI compliant need to be percent-encoded when stored in an app package, and decoded back into the original file path when extracted from the package. For example, consider this payload file with a path and name that contains embedded spaces and URI reserved characters '[' and ']':</p>
+<pre><code>\my pictures\kids party[3].jpg
+</code></pre>
+<p>When you store this payload file in the app package, the path for the file becomes:</p>
+<pre><code>/my%20pictures/kids%20party%5B3%5D.jpg
+</code></pre>
+<p>Visual Studio, the app packager (<a href="https://msdn.microsoft.com/en-us/library/Hh446767" data-linktype="external">MakeAppx</a>), and the <a href="https://msdn.microsoft.com/en-us/library/Hh446766" data-linktype="external">Packaging API</a>s handle the percent-encoding and decoding of file paths automatically. If you attempt to extract files directly from an app package by using general ZIP utilities or APIs, the file paths might remain percent-encoded. So we recommend that you extract files from an app package by using either the MakeAppx unpack command or the <a href="https://msdn.microsoft.com/en-us/library/Hh446756" data-linktype="external"><strong>IAppxPackageReader</strong></a> APIs.</p>
+<h3 id="app-package-capacities">App package capacities</h3>
+<p>App packages support apps up to these capacity limits:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Package capacity</th>
+<th>Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>File count</td>
+<td>100,000 files</td>
+</tr>
+<tr class="even">
+<td>Package size</td>
+<td>100 GB</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="app-package-reserved-path-and-file-names">App package reserved path and file names</h3>
+<p>These path and file names are reserved, so don't use them for app payload files:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Reserved path and file names</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>/Package.appxmanifest</td>
+<td>Reserved file name for the developer-authored app package manifest</td>
+</tr>
+<tr class="even">
+<td>/AppxBlockMap.xml</td>
+<td>Reserved file name for app package block map</td>
+</tr>
+<tr class="odd">
+<td>/AppxSignature.p7x</td>
+<td>Reserved file name for app package Microsoft Authenticode digital signature</td>
+</tr>
+<tr class="even">
+<td>/[Content_Types].xml</td>
+<td>Reserved file name for content types metadata required by OPC for the app package</td>
+</tr>
+<tr class="odd">
+<td>/AppxMetadata/</td>
+<td>Reserved folder path for app package metadata files</td>
+</tr>
+<tr class="even">
+<td>/Microsoft.System.Package.Metadata/</td>
+<td>Reserved folder path for Microsoft metadata files about deployed app packages</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="app-package-digital-signatures">App package digital signatures</h3>
+<p>You must sign every app package before users can install them. While app package signing is partly automated through Authenticode, you must control the following features when you sign app packages:</p>
+<ul>
+<li>The subject name of the code signing certificate must match the <strong>Publisher</strong> attribute that is specified in the <a href="https://msdn.microsoft.com/en-us/library/BR211441" data-linktype="external"><strong>Identity</strong></a> element of the AppxManifest.xml file in the app package.</li>
+<li>The hash algorithm that is used to sign the app package must match the hash algorithm that is used to generate the AppxBlockMap.xml file in the app package. This hash algorithm is specified in the <strong>HashMethod</strong> attribute of the <a href="https://msdn.microsoft.com/en-us/library/JJ709948" data-linktype="external"><strong>BlockMap</strong></a> element.</li>
+<li>An app package can't be time stamped independently of signing. It must be time stamped during signing if time stamping is desired.</li>
+<li>App packages don't support multiple enveloped signatures.</li>
+</ul>
+<p>The signature of a package determines how the Windows Runtime app is licensed. How an app is licensed affects how it can be installed and run, so even two app packages with the same package identity might not be treated as equivalent during installation. For example, you can't install an app package with the same package identity as another already installed app, if it doesn't also have the same signature.</p>
+<h2 id="declarative-install">Declarative install</h2>
+<p>Windows Runtime app deployment is an entirely declarative process that relies on the <a href="https://msdn.microsoft.com/en-us/library/BR211474" data-linktype="external">app package manifest</a>. You use the app package manifest to capture your desired integration with the operating system. For example, you use the app package manifest to declare the need to use a file type association, such as .jpg, on the operating system.</p>
+<p>By doing this, the operating system can completely manage the Windows Runtime app deployment process so that it’s a consistent, dependable experience for each user on a multitude of devices. Moreover, by having a declarative installation Windows Runtime app, uninstallation of the app becomes deterministic and repeatable.</p>
+<p>Within the app package manifest, you can declare a wide range of technologies as part of Windows Runtime app installation.</p>
+<p><strong>App pre-requisites:</strong></p>
+<p>To successfully deploy an app, the operating system must satisfy all of that app’s pre-requisites that are referenced in the <a href="https://msdn.microsoft.com/en-us/library/BR211474" data-linktype="external">app package manifest</a>. For example, if a version of the operating system exposes a new API that a Windows Runtime app calls, the app declares a pre-requisite on that specific minimum version operating system. In this case, the proper operating system must be present on the target device before the app can be installed. In Windows&nbsp;8 and later and Windows Phone 8.1 and later, you can declare these key types of pre-requisites in the app package manifest:</p>
+<ul>
+<li><p><strong>OSMinVersion</strong><br>
+Specifies the minimum version of the operating system and app model platform where this app is permitted to run.</p>
+</li>
+<li><p><strong>OSMaxVersionTested</strong><br>
+Specifies the maximum version of the operating system where this app was tested by the developer and known to be in a working state. This pre-requisite field is used by the operating system to determine if there is any app compatibility issue that might arise during the app’s usage. For example, if the app calls an API from the Windows&nbsp;8 SDK and the API was later changed in a subsequent version of the operating system, the app might behave incorrectly. This prerequisite field helps ensure that the operating system can identify and correct this behavior so the app continues to function on all subsequent versions of the operating system.</p>
+</li>
+</ul>
+<h3 id="capabilities">Capabilities</h3>
+<p>Windows Runtime apps that need programmatic access to user resources such as Pictures or connected devices such as a webcam, must declare the appropriate capability. An app requests access by declaring capabilities in its <a href="https://msdn.microsoft.com/en-us/library/BR211474" data-linktype="external">app package manifest</a>. You can declare capabilities by using the Manifest Designer in Visual Studio, or you can add them manually to the package manifest as described in <a href="https://msdn.microsoft.com/en-us/library/BR211477" data-linktype="external">How to specify capabilities in a package manifest</a>. For more info about capabilities, see <a href="hh464936(v=win.10).html" data-linktype="relative-path">App capability declarations</a>.</p>
+<p><strong>Dependencies:</strong></p>
+<p>The Store hosts a unique set of app packages that contain operating system components that are serviced independently of the operating system. Windows Runtime apps can use these app packages by declaring a dependency in their <a href="https://msdn.microsoft.com/en-us/library/BR211474" data-linktype="external">app package manifest</a>. These components contained in app packages hosted by the Store are called operating system component libraries. The Store manages the process of ensuring that the correct version of the component library is present when the app is installed on a device. These libraries, which include Windows Library for JavaScript, C++ Runtime Libraries (CRT), and PlayReady DRM, are essential to the creation of Windows Runtime apps. When an app deploys from the Store, the operating system satisfies the dependency declaration by downloading and installing the appropriate component library with the app that is being downloaded from the Store.</p>
+<p>For side loading Windows Store apps for testing or enterprise deployment, the Windows component library app package must be supplied and specified during deployment of the app package.</p>
+<h2 id="app-bundles">App bundles</h2>
+<p>Starting with Windows&nbsp;8.1 and Windows Phone 8.1, you can use the <em>app bundle</em> (or .appxbundle package) to help optimize the packaging and distribution of a Windows Runtime app and resource packages to users all around the world.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Create one app bundle for all your architectures rather than separate bundles for each architecture.</p>
+<p>&nbsp;</p>
+<p>You create the app bundle payload for your app. Visual Studio creates and adds the bundle manifest. When Visual Studio bundles your app, it automatically splits the resources into separate packages and adds the app block map and signature files to the bundle. These items make up a fully self-contained Windows Runtime app that can be deployed to systems beginning with Windows&nbsp;8.1 and Windows Phone 8.1.</p>
+<ul>
+<li><p><strong>App packages (.appx)</strong><br>
+The app bundle can contain more than one app package only if they each target a different specific architecture. For example, it can contain both an x86.appx and an amd64.appx package, but not two amd64.appx packages.</p>
+</li>
+<li><p><strong>Resource packages (.appx)</strong><br>
+The app bundle contains resource packages (.appx files) for language, scale, and Microsoft DirectX feature level. Each app bundle can contain many different resource packages to support different device configurations. When directly referencing a resource package in your Windows Runtime app, we recommend that you make full use of the resource management system.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Resource packages must never contain code.</p>
+<p>&nbsp;</p>
+</li>
+<li><p><strong>App bundle manifest (AppxBundleManifest.xml)</strong><br>
+The app bundle manifest (.appxbundlemanifest file) contains all of the applicability info about the contained packages. For any particular package, it specifies the type of package ("Application" or "Resource") plus version and resource-targeting info. Specifically for app packages, the app bundle manifest includes info about the architecture.</p>
+<p>In general, the app bundle manifest allows the app model to understand the contents of the app bundle and determine at installation time which app package and resource packages to install on the user's device.</p>
+<p>Here's an example of an app bundle manifest file.</p>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8" standalone="no"?&gt;
+&lt;Bundle xmlns="https://schemas.microsoft.com/appx/2013/bundle" SchemaVersion="1.0"&gt;
+  &lt;Identity Name="Example" Publisher="CN=ExamplePublisher" Version="2013.101.312.1053"/&gt;
+  &lt;Packages&gt;
+    &lt;Package Type="application" Version="1.0.0.5" Architecture="x86" FileName="AppPackage_X86.appx" Offset="49" Size="3207"&gt;
+      &lt;Resources&gt;
+        &lt;Resource Language="en-us"/&gt;
+        &lt;Resource Scale="100" /&gt;
+      &lt;/Resources&gt;
+    &lt;/Package&gt;
+    &lt;Package Type="application" Version="1.0.0.4" Architecture="x64" FileName="AppPackage_X64.appx" Offset="3329" Size="3204"&gt;
+      &lt;Resources&gt;
+        &lt;Resource Language="en-us"/&gt;
+        &lt;Resource Scale="100" /&gt;
+      &lt;/Resources&gt;
+    &lt;/Package&gt;
+    &lt;Package Type="resource" Version="1.0.0.0" ResourceId="French" FileName="ResourcePackage_French.appx" Offset="6606" Size="1423"&gt;
+      &lt;Resources&gt;
+        &lt;Resource Language="fr"/&gt;
+        &lt;Resource Language="fr-fr"/&gt;
+        &lt;Resource Language="fr-ca"/&gt;
+      &lt;/Resources&gt;
+    &lt;/Package&gt;
+    &lt;Package Type="resource" Version="1.0.0.3" ResourceId="HiRes" FileName="ResourcePackage_HiRes.appx" Offset="8111" Size="1584"&gt;
+      &lt;Resources&gt;
+        &lt;Resource Scale="140"/&gt;
+      &lt;/Resources&gt;
+    &lt;/Package&gt;
+  &lt;/Packages&gt;
+&lt;/Bundle&gt;
+</code></pre>
+</li>
+<li><p><strong>App block map (AppxBlockMap.xml)</strong><br>
+The block map file lists all the files contained in the bundle (except app and resource packages), along with associated cryptographic hash values that the operating system uses to validate file integrity and to optimize an update for the app. For more info about the block map file, see <a href="https://msdn.microsoft.com/en-us/library/JJ709945" data-linktype="external">App package block map</a>.</p>
+</li>
+<li><p><strong>App signature (AppxSignature.p7x)</strong><br>
+The app bundle signature ensures that the package and contents haven't been modified since they were signed. If the signing certificate validates to a <a href="https://go.microsoft.com/fwlink/p/?linkid=309187" data-linktype="external">Trusted Root Certification Authorities Certificate</a>, the signature also identifies who signed the package. The signer of the package is typically the publisher or author of the app.</p>
+</li>
+</ul>
+<h2 id="resource-packages">Resource packages</h2>
+<p>Starting with Windows&nbsp;8.1 and Windows Phone 8.1, you can use the <em>resource package</em> to contain additional resources for the core app (for example, French-specific assets like strings or images). By using the resource package, you can separate the core app package from those additional resources. The resource package thus serves to tailor the app’s overall experience without requiring download and installation of all resource packages to the device.</p>
+<p>The resource package is optional and can’t be depended on by the app package. This means the app package must contain at least one set of default resources that can always be used in case no resource packages were installed on the device. This helps keep a couple of key promises:</p>
+<ul>
+<li><p>The app package can always be installed and launched properly on any device without resource packages.</p>
+</li>
+<li><p>If the installed resource package is not complete, the app package has resources to fall back on.</p>
+</li>
+</ul>
+<p>The resource package serves these purposes in the app model:</p>
+<ul>
+<li><p>Provides resource candidates that the resource-management system can use when the app runs, to tailor the app’s experience.</p>
+</li>
+<li><p>Provides metadata that allows the resource package to target a specific resource qualifier (for example, user language, system scale, and DirectX features).</p>
+</li>
+</ul>
+<p>Resource packages can target only one resource qualifier per package. But, your app can have many resource packages.</p>
+<p>Resource packages must never contain code.</p>
+<h2 id="hard-linking">Hard linking</h2>
+<p>Starting with Windows&nbsp;8.1 and Windows Phone 8.1, when the OS installs your app, it optimizes the installation by not downloading the same file more than once, whenever feasible. That is, if the OS determines that your app uses a file that was already previously installed on the device, the OS creates a shared version of that file and then makes your app <em>hard link</em> to the shared version. This reduces the app's installation time and disk footprint. These shared files can be libraries, runtimes, and so on. To take advantage of hard linking, we recommend that you follow best practices. For example, always attempt to reuse the same runtime or library binaries whenever possible with each version of your app, unless you absolutely must update them.</p>
+<p><strong>Windows&nbsp;8.1 Update&nbsp;:</strong> For the initial release of Windows&nbsp;8.1, hard linking was limited to only apps from the Windows Store. For Windows&nbsp;8.1 Update, hard linking is further enabled among side loaded enterprise apps. For more info about side loading, see <a href="https://msdn.microsoft.com/en-us/library/JJ657971" data-linktype="external">Deploying enterprise apps</a>.</p>
+<h2 id="per-user-deployments">Per user deployments</h2>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>Windows Runtime app deployments are per user, which means they only impact the account of the user who installed them. Furthermore, in multi-user scenarios, users don't have any knowledge of what was installed for any other user. For example, suppose UserA installed the Notepad app while UserB installed the Calculator app. In this scenario, UserA and UserB have no knowledge into other apps installed to the same computer (app isolation).</p>
+<h3 id="app-isolation">App isolation</h3>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>App isolation on the operating system is only limited to the user portion of the Windows Runtime app. All other data from the app is stored in a location that the operating system can access. For example, suppose UserA installed the Calculator app and UserB also installed the Calculator app; in this scenario, only one copy of the Calculator app binaries are stored on the drive (%ProgramFiles%\WindowsApps), and both users have access. UserA doesn't see UserB’s app data and vice versa. While the runtime binaries are shared, the app data is still isolated.</p>
+<p>The %ProgramFiles%\WindowsApps directory can't be changed. This also includes the underlying %ProgramFiles% directory as well as the %ProgramData% and %UserProfile% directories.</p>
+<h3 id="multi-version-existence">Multi version existence</h3>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>In addition to containing all the Windows Store app binaries for all users on the system, the WindowsApps directory can also contain multiple versions of the same Windows Store app. For example, suppose both UserA and UserB installed the Notepad app, and UserA updated to version 2 of the Notepad app while UserB didn't. In this scenario, two versions of the Notepad app exist on the operating system. Because only one version is installed for each user, the multiple versions don't conflict with each other.</p>
+<p>This behavior is also applicable to dependency packages.</p>
+<h2 id="deployment-for-windows-runtime-apps">Deployment for Windows Runtime apps</h2>
+<p>These sections describe the flow of installing, updating, and removing Windows Runtime apps.</p>
+<h3 id="installing-windows-runtime-apps">Installing Windows Runtime apps</h3>
+<p>This figure shows the flow of installing Windows Runtime apps:</p>
+<p><img src="images/hh464929.deployment_flow(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The Windows Runtime app deployment process occurs in multiple phases. Initially, the OS acquires and validates the <a href="https://msdn.microsoft.com/en-us/library/BR211474" data-linktype="external">app manifest</a>, <a href="https://msdn.microsoft.com/en-us/library/JJ709945" data-linktype="external">app block map</a>, and app signature. Next, the OS checks the app package’s deployment criteria to ensure that the app deployment will be successful. Next, the OS stages the package binaries to the WindowsApps directory. Finally, the OS registers the package into the user's account.</p>
+<h3 id="deployment-checks-validation">Deployment checks (validation)</h3>
+<p>This figure shows the phase where the OS performs deployment checks:</p>
+<p><img src="images/hh464929.deployment_install_check(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>After the user starts to install a Windows Runtime app, the OS must complete these checks before the deployment process can begin:</p>
+<ul>
+<li><p><strong>OSMinVersion must be satisfied</strong><br>
+You specify app prerequisites within the <a href="https://msdn.microsoft.com/en-us/library/BR211474" data-linktype="external">app package manifest</a>. They express the requirement for a specific minimum operating system version to be satisfied. For more info about app prerequisites, see App pre-requisites.</p>
+</li>
+<li><p><strong>App dependencies must be satisfied</strong><br>
+Windows Runtime apps can express a dependency on another app package for added functionality that the app needs. For more info about app dependencies, see Dependencies.</p>
+</li>
+<li><p><strong>Disk space must be sufficient</strong><br>
+Each Windows Runtime app requires a certain amount of disk space to be present so the app can deploy. If there isn't enough disk space present on the device to deploy the package, deployment fails.</p>
+</li>
+<li><p><strong>App isn't already deployed</strong><br>
+Within the context of the specific user that installed the Windows Runtime app, the app can't be installed again so a check whether the app is not installed already must be performed.</p>
+</li>
+<li><p><strong>App assets must pass signature check</strong><br>
+Using the already validated <a href="https://msdn.microsoft.com/en-us/library/JJ709948" data-linktype="external"><strong>BlockMap</strong></a>, each file in the app package must have its integrity checked.</p>
+</li>
+</ul>
+<h3 id="package-staging">Package staging</h3>
+<p>This figure shows the phase where the OS stages the package:</p>
+<p><img src="images/hh464929.deployment_install_stage(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>After the app model determines that the package can deploy on the device, the OS stores the package’s contents on the disk in the %ProgramFiles%\WindowsApps directory in a new directory named after the package identity:</p>
+<pre><code>&lt;Package Name&gt;_&lt;Version&gt;_&lt;Architecture&gt;_&lt;ResourceID&gt;_&lt;Publisher Hash&gt;
+</code></pre>
+<p>The staging process occurs via a set of requests made by the deployment engine to the source of the package’s location. These requests are then satisfied by the source and returned to the deployment engine where they are decompressed, validated against the <a href="https://msdn.microsoft.com/en-us/library/JJ709948" data-linktype="external"><strong>BlockMap</strong></a>, and copied into the appropriate file.</p>
+<h3 id="package-registration">Package registration</h3>
+<p>This figure shows the phase where the OS registers the package:</p>
+<p><img src="images/hh464929.deployment_install_register(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Package registration is the final phase in the deployment process. During this phase, the extensions that are declared in the manifest are registered with the operating system. This enables the app to deeply integrate with the operating system. For example, if you want your app to be able to open .txt files, declare a <a href="https://msdn.microsoft.com/en-us/library/BR211438" data-linktype="external"><strong>FileTypeAssociation</strong></a> extension as XML in your <a href="https://msdn.microsoft.com/en-us/library/BR211474" data-linktype="external">app package manifest</a> and specify .txt as the file type. At deployment time, this XML is translated into the set of system changes that need to occur to properly register the app to handle .txt files. These changes are then made on behalf of the app, by the app model. The app model supports many different extensions. For more info about these extensions, see <a href="hh464906(v=win.10).html" data-linktype="relative-path">App contracts and extensions</a>.</p>
+<h3 id="updating-windows-runtime-apps">Updating Windows Runtime apps</h3>
+<p>This figure shows the flow of updating Windows Runtime apps:</p>
+<p><img src="images/hh464929.deployment_flow_update(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The updating workflow is similar to that of Installing Windows Runtime apps, but here are a few key differences that make updating unique.</p>
+<h3 id="deployment-checks-for-updating">Deployment checks for updating</h3>
+<p>This figure shows the phase where the OS performs deployment checks in updating:</p>
+<p><img src="images/hh464929.deployment_update_check(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>If the currently installed app package’s version is greater than or equal to what the user is trying to install, deployment won't succeed.</p>
+<h3 id="package-staging-delta-downloads">Package staging (delta downloads)</h3>
+<p>This figure shows the phase where the OS stages the updated package:</p>
+<p><img src="images/hh464929.deployment_update_stage(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The staging process during update is similar to the typical staging process during installation. But the key difference is that a pre-existing version of the package is already installed on the operating system. After the pre-existing package installation completes, a set of payload files are downloaded and copied to the device. In many cases, many of those payload files won’t change or will only slightly change in the updated version of the app package. You can use those payload files to construct the updated app package content and assets. Because the <a href="https://msdn.microsoft.com/en-us/library/JJ709948" data-linktype="external"><strong>BlockMap</strong></a> structure of the app package contains a list of hashes for each block of each file, the OS can compute the precise set of changes on a block level via a comparison of the former and new app <strong>BlockMap</strong> files. Here are the possible outcomes as a result of this comparison:</p>
+<ul>
+<li><p><strong>A file was unchanged</strong><br>
+The file is <a href="https://msdn.microsoft.com/en-us/library/Aa365006" data-linktype="external">hard linked</a> to the updated package folder location.</p>
+</li>
+<li><p><strong>Blocks in a file were unchanged</strong><br>
+The unchanged blocks are copied over into the updated package folder.</p>
+</li>
+<li><p><strong>Blocks in the file were changed</strong><br>
+The changed blocks are marked to be downloaded from the source.</p>
+</li>
+<li><p><strong>An entire file is new</strong><br>
+The entire file will be downloaded from the source.</p>
+</li>
+<li><p><strong>A file no longer exists</strong><br>
+The file will not be used for the update at all.</p>
+</li>
+</ul>
+<p>After the comparison completes, all the data that can be preserved is <a href="https://msdn.microsoft.com/en-us/library/Aa365006" data-linktype="external">hard linked</a> or copied and any new data is downloaded from the source and used to make the updated files.</p>
+<h3 id="package-registration-for-updating">Package registration for updating</h3>
+<p>This figure shows the phase where the OS registers the updated package:</p>
+<p><img src="images/hh464929.deployment_update_register(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>When you update a package’s registration, the OS also needs to update registrations of the previous versions. The app model automatically updates any existing extension registrations, removes obsolete registrations, and registers new extensions based on the declarations that are present in the manifests of the former and new versions of the app.</p>
+<h3 id="apps-in-use">Apps in use</h3>
+<p>The process of de-registering an app package from the operating system involves removing the internals that allow the OS to launch the Windows Runtime app. In some certain cases, the app can be running while the update occurs. In this scenario, the deployment engine requests to suspend and subsequently terminate the app. The update process either succeeds or fails depending on the outcome of that request. In the case where the operations succeed, the app is also prevented from launching for the short duration of time while the registration of the new app package and de-registration of the former app package occurs. After this phase completes, the app is re-allowed to launch.</p>
+<h3 id="app-data">App data</h3>
+<p>App data is an entity that has a version that is outside of the actual Windows Runtime app. As such, if the <a href="https://msdn.microsoft.com/library/br241630" data-linktype="external"><strong>ApplicationData.Version</strong></a> wasn't updated along with the update for the Windows Runtime app, the app state isn't affected by the update for the Windows Runtime app.</p>
+<h3 id="package-de-staging">Package de-staging</h3>
+<p>This figure shows the phase where the OS de-stages the updated package:</p>
+<p><img src="images/hh464929.deployment_update_destage(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>After the registration operation successfully completes, if the pre-existing version of the package is not being used by any other user on the operating system, the package is marked for removal from the operating system. Initially, the OS copies the pre-existing version's app package folder into the %ProgramFiles%\WindowsApps\Deleted directory. When no other deployment operations are ongoing, the OS deletes the pre-existing version's app package folder.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;In multi-user scenarios, the app package might still be installed on the operating system for another user. In this case, the package content isn't de-staged from the operating system until all users have removed it.</p>
+<h3 id="removing-windows-runtime-apps">Removing Windows Runtime apps</h3>
+<p>This figure shows the flow of removing Windows Runtime apps:</p>
+<p><img src="images/hh464929.deployment_flow_remove(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p><strong>Note</strong>&nbsp;&nbsp;Similarly to the way packages are installed per user on a computer, they are also only removed per user. If the Windows Store app is installed for multiple users, it is only de-registered for the current user. For example, if UserA and UserB have the Calculator app installed and UserA uninstalls the app, it is removed only for UserA and not for UserB. The removal process consists of the same basic phases as the updating process.</p>
+<h3 id="package-de-registration">Package de-registration</h3>
+<p>This figure shows the phase where the OS de-registers the removed package:</p>
+<p><img src="images/hh464929.deployment_remove_deregister(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The de-registration process is where the Windows Runtime app’s integration into the user’s account is removed. Any associated data that was installed to the user’s account, such as app state, is also removed. Similar to the updating process, the deployment engine must request the app be suspended and terminated via the Process Lifetime Manager (PLM) so the app can be de-registered from the user’s account.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;After the PLM returns, the removal operation continues to de-register the Windows Runtime app from the user’s account. The operation continues even if the PLM was not successful.</p>
+<p>&nbsp;</p>
+<h3 id="package-de-staging-1">Package de-staging</h3>
+<p>This figure shows the phase where the OS de-stages the removed package:</p>
+<p><img src="images/hh464929.deployment_remove_destage(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>After the de-registration operation successfully completes, the package, if it is not being used by any other user on the operating system, is marked for removal from the operating system. Initially, the OS copies the package's app package folder into the %ProgramFiles%\WindowsApps\Deleted directory. When no other deployment operations are ongoing, the OS deletes the package's app package folder.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>In multi-user scenarios, the app package might still be installed on the operating system for another user. In this case, the package content isn't de-staged from the operating system until all users have removed it.</p>
+<h3 id="app-bundle-deployment">App bundle deployment</h3>
+<p>Starting with Windows&nbsp;8.1 and Windows Phone 8.1, you can deploy app bundles to optimize the packaging and distribution of your app.</p>
+<p>The deployment of app bundles via the Store follows this workflow.</p>
+<p><img src="images/hh464929.app_packaging_flow_741x40(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The Windows Runtime app deployment process occurs in multiple phases. Initially, the OS acquires and validates the app bundle manifest, bundle block map, and bundle signature. Next, the OS checks the bundle manifest to ensure that there is an app that can be deployed on the current architecture. When the right app package has been found, the OS checks the app package’s deployment criteria to make sure that the app deployment will be successful.</p>
+<p>Then the OS determines the subset of applicable resource packages for deployment and stages these package binaries to the \WindowsApps\ directory. Finally, the OS registers the app package and resource packages into the user's account.</p>
+<h3 id="validation">Validation</h3>
+<p>After the user starts to install a Windows Runtime app, the OS must complete these checks before deployment can begin.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Architecture support</p></td>
+<td><p>The bundle can contain up to three architecture-specific app packages, all specified in the app bundle manifest.</p></td>
+</tr>
+<tr class="even">
+<td><p>Minimum operating-system version</p></td>
+<td><p>You specify prerequisites within the <a href="https://msdn.microsoft.com/en-us/library/BR211474" data-linktype="external">app package manifest</a>. They express the requirement for a specific minimum operating-system version. For example, for Windows&nbsp;8.1 the appropriate version number is 6.3. For more info about app prerequisites, see <a href="https://go.microsoft.com/fwlink/p/?linkid=309188" data-linktype="external">App packaging pre-requisites</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>App dependencies</p></td>
+<td><p>A Windows Runtime app can express a dependency on another component package for added functionality that the app needs. For more info about app dependencies, see <a href="https://go.microsoft.com/fwlink/p/?linkid=309189" data-linktype="external">App packaging dependencies</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Disk space</p></td>
+<td><p>Each Windows Runtime app requires a certain amount of disk space for deployment. If there isn't enough disk space to deploy the package, deployment fails.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Signature check</p></td>
+<td><p>Each file in the app package must have its integrity checked against the already validated <a href="https://msdn.microsoft.com/en-us/library/JJ709948" data-linktype="external"><strong>BlockMap</strong></a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="package-applicability">Package applicability</h3>
+<p>After the OS verifies that the app bundle can be deployed on the system, it then determines the resource packages to deploy alongside the app package to enhance the user’s experience. Applicability is checked based on these three specific resource qualifiers.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Qualifier</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>User language</p></td>
+<td><p>Any language that the user has added into the preferred languages list is counted toward the final set of applicable language resource packages to be deployed. Windows&nbsp;8.1 and later and Windows Phone 8.1 and later support many <a href="https://go.microsoft.com/fwlink/p/?linkid=309190" data-linktype="external">locales and languages</a> for resource packages.</p></td>
+</tr>
+<tr class="even">
+<td><p>System scale</p></td>
+<td><p>Scale values for all monitors are used to determine the final set of applicable scale resource packages to be deployed. For Windows&nbsp;8.1 and later and Windows Phone 8.1 and later, we recommend these scale factors for resource packages:</p>
+<p><strong>Windows&nbsp;8.1 and later:&nbsp;&nbsp;scale-100</strong>, <strong>scale-140</strong> and <strong>scale-180</strong></p>
+<p><strong>Windows Phone 8.1 and later:&nbsp;&nbsp;scale-100</strong>, <strong>scale-140</strong> and <strong>scale-240</strong></p></td>
+</tr>
+<tr class="odd">
+<td><p>DirectX feature level</p></td>
+<td><p>All DirectX feature levels available on the system are used to determine the final set of applicable DirectX resource packages to be deployed. Windows&nbsp;8.1 and later and Windows Phone 8.1 and later support three DirectX feature levels for resource packages: <strong>DXFL-DX9</strong>, <strong>DXFL-DX10</strong> and <strong>DXFL-DX11</strong>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="package-staging-1">Package staging</h3>
+<p>After the OS determines that the app bundle can be deployed on the system and which packages to deploy, the package contents are downloaded to the \WindowsApps\ directory. A new directory is created for each package downloaded and is named by using the package identity name value, like this.</p>
+<pre><code>&lt;Package Name&gt;_&lt;Version&gt;_&lt;Architecture&gt;_&lt;ResourceID&gt;_&lt;Publisher Hash&gt;
+</code></pre>
+<p>The staging process occurs via a set of requests made by the deployment engine to the source of the package’s location. These requests are then satisfied by the source and returned to the deployment engine where they are decompressed, validated against the <a href="https://msdn.microsoft.com/en-us/library/JJ709948" data-linktype="external"><strong>BlockMap</strong></a>, and copied into the appropriate file.</p>
+<h3 id="package-registration-1">Package registration</h3>
+<p>Package registration is the final phase in the deployment process. During this phase, two key operations occur:</p>
+<ul>
+<li><p>The extensions that are declared in the <a href="https://msdn.microsoft.com/en-us/library/BR211474" data-linktype="external">app package manifest</a> are registered with the operating system. This enables the app to integrate deeply with the operating system. For example, if you want your app to be able to open text (.txt) files, declare a <a href="https://msdn.microsoft.com/en-us/library/BR211438" data-linktype="external"><strong>FileTypeAssociation</strong></a> extension as XML in your app package manifest and specify ".txt" as the file type.</p>
+<p>At deployment time, this XML is translated into the set of system changes required to properly register the app to handle .txt files. These changes are then made by the app model on behalf of the app. The app model supports many different extensions. For more info about these extensions, see <a href="hh464906(v=win.10).html" data-linktype="relative-path">App contracts and extensions</a>.</p>
+</li>
+<li><p>All resource packages are registered with the resource management system. which can then use them to optimize the user's experience when the app runs.</p>
+</li>
+</ul>
+<h2 id="inventory-of-packages">Inventory of packages</h2>
+<p>As Windows Runtime apps are installed, updated, and removed, a given user can at any time view which app packages are installed or pre-staged.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;A user with Administrator privileges can also determine which app packages are installed for all users on the system. For more info about how to inventory packages on the operating system, see <a href="https://msdn.microsoft.com/en-us/library/Hh446592" data-linktype="external">Tools and PowerShell cmdlets</a>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<ul>
+<li><p><strong>How do I install multiple packages simultaneously?</strong><br>
+You can install multiple packages by calling the <a href="https://msdn.microsoft.com/en-us/library/Hh446766" data-linktype="external">Packaging API</a>s multiple times or once for the entire set of packages to be installed. The underlying implementation of the app model allows for any number of app packages to be awaiting deployment. But only up to 3 concurrent staging operations per user (total of 7 simultaneous stage operations per operating system) and 1 registration operation per operating system is allowed.</p>
+</li>
+<li><p><strong>What happens if the package is already installed?</strong><br>
+If the package is already installed, a package with the same package identity that is registered for the current user’s account already exists. In this scenario, the identical package isn't installed.</p>
+</li>
+<li><p><strong>Can an update be made mandatory?</strong><br>
+You can't make an update mandatory via the app model. The update model is strictly optional. In rare cases, the Store can deem an update appropriate to be distributed as a higher priority update (such as a security fix). In this case, the update can be forcefully deployed to clients.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>In the Enterprise, you can force an update via group policy.</p>
+</li>
+<li><p><strong>How can I roll back an update to a previous version?</strong><br>
+You can't roll back a Windows Runtime app to a previous version of the app. Because the app package data is removed from the operating system shortly after the package is uninstalled, there is no way to restore it.</p>
+</li>
+<li><p><strong>Can I move my %ProgramFiles%, %ProgramData% or %UserProfile% directories around?</strong><br>
+This is not a supported scenario for Windows Runtime apps and will cause errors in using the app.</p>
+</li>
+</ul>
+<h2 id="packaging-and-deployment-programming-interfaces">Packaging and deployment programming interfaces</h2>
+<h3 id="windows-runtime">Windows Runtime</h3>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br224667" data-linktype="external"><strong>Windows.ApplicationModel.Package</strong></a> class</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR240916" data-linktype="external"><strong>Windows.Management.Core</strong></a> namespace</li>
+<li><a href="https://msdn.microsoft.com/library/br240983" data-linktype="external"><strong>Windows.Management.Deployment</strong></a> namespace</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/JJ207266" data-linktype="external"><strong>Windows.Phone.Management.Deployment</strong></a> namespace</li>
+</ul>
+<h3 id="win32com">Win32/COM</h3>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh446766" data-linktype="external">App packaging API</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh446597" data-linktype="external">Package management API</a></li>
+</ul>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464929(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464929(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh464929(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

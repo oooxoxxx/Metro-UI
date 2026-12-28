@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migrating existing code - Migrating existing code in the Bing Maps Trip Optimizer sample - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><a href="hh441572(v=vs.140).html">Windows Runtime components</a><span class="oa-sep">&rsaquo;</span><a href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a oa-ancestor" href="hh441572(v=vs.140).html">Windows Runtime components</a><ul class="oa-lvl"><li><a class="oa-a" href="hh441569(v=vs.140).html">Creating Windows Runtime Components in C++</a></li><li><a class="oa-a" href="hh755833(v=vs.140).html">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a></li><li><a class="oa-a" href="br230301(v=vs.140).html">Creating Windows Runtime Components in C# and Visual Basic</a></li><li><a class="oa-a" href="hh779077(v=vs.140).html">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a></li><li><a class="oa-a oa-ancestor" href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a><ul class="oa-lvl"><li><a class="oa-a" href="hh699889(v=vs.140).html">Overview</a></li><li><a class="oa-a" href="hh699884(v=vs.140).html">Using JavaScript</a></li><li><a class="oa-a" href="hh699891(v=vs.140).html">Using C++</a></li><li><a class="oa-a" href="hh699886(v=vs.140).html">Interoperating between JavaScript and C++</a></li><li><a class="oa-a oa-current" href="hh924764(v=vs.140).html" aria-current="page">Migrating existing code</a></li></ul></li><li><a class="oa-a" href="dn169426(v=vs.140).html">Raising Events in Windows Runtime Components</a></li></ul></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Migrating existing code in the Bing Maps Trip Optimizer sample</h1>
+
+					<p>&nbsp;</p>
+<p>This document highlights some of key guidelines that we followed when we migrated from the ActiveX version of Bing Maps Trip Optimizer to a Windows 8.x Store app. This document does not provide a full explanation of how to migrate existing code to the Windows Runtime. Rather, it highlights our experience and the important aspects we had to keep in mind.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>The sample code that corresponds to this document is found in the <a href="https://go.microsoft.com/fwlink/?linkid=238189" data-linktype="external">Bing Maps trip optimizer sample</a> (Windows 8.x Store app) and <a href="https://code.msdn.microsoft.com/windowsdesktop/bing-maps-trip-optimizer-003021ae" data-linktype="external">Bing Maps Trip Optimizer</a> (ActiveX web app).</p>
+</div>
+<h2 id="in-this-article">In this article</h2>
+<ul>
+<li><p><a href="">JavaScript migration key points</a></p>
+</li>
+<li><p><a href="">C++ migration key points</a></p>
+</li>
+<li><p><a href="">Interop migration key points</a></p>
+</li>
+</ul>
+<h2 id="javascript-migration-key-points">JavaScript migration key points</h2>
+<p>The ActiveX version of Bing Maps Trip Optimizer uses one code file, OptimizerControl.htm, for the UI. As described in this documentation, when we migrated to use the Windows Runtime, we had to make separate contexts for components that interact with the web and those that interact with the Windows Runtime. We had to write additional code to enable the contexts to communicate. The document explains more about the differences between local and web contexts.<a href="">0902FD81-A27D-4098-A0D6-0CEFACE2278C</a></p>
+<p>We were able to use the majority of the code from the original version in the Windows 8.x Store app version. One main difference is that because the Windows 8.x Store app no longer references an ActiveX control, we replaced the <strong>object</strong> element with a global variable that represents the C++ component. This mechanism is explained in greater detail in <a href="hh699886(v=vs.140).html" data-linktype="relative-path">Interoperating between JavaScript and C++ in the Bing Maps Trip Optimizer sample</a>.</p>
+<p>Window methods such as <strong>alert</strong>, <strong>prompt</strong>, and <strong>open</strong> don't work in JavaScript Windows 8.x Store apps. The ActiveX version of the control uses <strong>alert</strong> to inform the user of a problem, such as when more than 25 locations have been entered. The Windows 8.x Store version of the app uses the <a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.popups.messagedialog" data-linktype="external">Windows.UI.Popups.MessageDialog</a> class to display messages to the user.</p>
+<pre><code class="lang-javascript">// Show message dialog.            
+new Windows.UI.Popups.MessageDialog(data.message).showAsync().then();
+</code></pre>
+<p>Because there is no action to perform after the message dialog is displayed, the <strong>then</strong> statement is empty. For more information about how to work with asynchronous operations in JavaScript, see .<a href="">904FF97C-BB36-4AC5-9EDA-A961E3639415</a></p>
+<p>For more information about some of the some differences to how you use existing HTML features in a JavaScript Windows 8.x Store app, see .<a href="">7A68F2AF-E807-4C7A-8169-E8A77AFD5E9C</a></p>
+<p>The ActiveX version of the app uses Bing Maps AJAX Control, Version 6.3 to display the map on the UI. The Windows 8.x Store app version uses <a href="https://msdn.microsoft.com/library/windows/apps/gg427610.aspx" data-linktype="external">Bing Maps AJAX Control, Version 7.0</a>. Upgrading from version 6.3 to version 7.0 was not a requirement; you can use version 6.3 in a Windows 8.x Store app. We chose version 7.0 in this implementation because it includes performance improvements and improved support for touch, and we wanted to demonstrate the newer way to get information from Bing Maps.</p>
+<p>[<a href="">Top</a>]</p>
+<h2 id="c-migration-key-points">C++ migration key points</h2>
+<p>When you use C++/CX to create Windows 8.x Store components, the compiler and the Windows Runtime handle the infrastructure that's required to interoperate with other components and languages. When we migrated the ActiveX version of the control to a Windows 8.x Store component, we were able to remove the infrastructure code that's required to implement a custom COM interface. For example, a Windows Runtime component doesn't require IDL files that define the interfaces and events that a component provides. In addition, we maintained the implementation details that use pure native code when we could. The use of C++/CX and the Windows Runtime is required only when the control interacts with other Windows Runtime objects and components.</p>
+<p>Consider these guidelines as you migrate your ActiveX controls to controls that use the Windows Runtime.</p>
+<div class="TIP">
+<p>Tip</p>
+<p>Many of these guidelines involve working with the C++/CX syntax. For more information about this syntax, see <a href="https://msdn.microsoft.com/en-us/library/Hh699871" data-linktype="external">Visual C++ Language Reference (C++/CX)</a>.</p>
+</div>
+<ul>
+<li><p>Use the <strong>WinRT Class Library</strong> template to create the Visual Studio project.</p>
+</li>
+<li><p>Add the public interface methods and properties from the ActiveX control to your Windows Runtime class. Convert the parameter and return types to use types that are compatible with the Windows Runtime. For example, TripOptimizerImpl.idl defines the <strong>IOptimizerControl</strong> interface for the ActiveX control.</p>
+<pre><code></code></pre>
+<p>For the Windows 8.x Store component, here is the declaration for the <strong>TripOptimizer::OptimizeTripAsync</strong> method in the Windows Runtime component. We use the actual return type, <a href="https://msdn.microsoft.com/library/br226042" data-linktype="external">Windows::Foundation::Collections::IMap&lt;K, V&gt;</a>, instead of <strong>HRESULT</strong>. We also use the appropriate Windows Runtime type for each parameter.</p>
+</li>
+</ul>
+<div class="NOTE">
+<p>Note</p>
+<p>We were able to remove the <strong>CancelAsync</strong> method in this implementation because cancellation functionality is provided by the <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.iasyncinfo.cancel.aspx" data-linktype="external">Windows::Foundation::IAsyncOperationWithProgress&lt;TResult, TProgress&gt;::Cancel</a> method.</p>
+</div>
+<pre><code>``` cpp
+// Optimizes a trip as an asynchronous process.
+Windows::Foundation::IAsyncOperationWithProgress&lt;
+    Windows::Foundation::Collections::IMap&lt;
+        Platform::String^, 
+        Windows::Foundation::Collections::IVector&lt;Platform::String^&gt;^&gt;^, 
+    Platform::String^&gt;^ OptimizeTripAsync(
+        Windows::Foundation::Collections::IVector&lt;Platform::String^&gt;^ waypoints, 
+        Platform::String^ travelMode, 
+        Platform::String^ optimize,
+        Platform::String^ bingMapsKey, 
+        double alpha, double beta, double rho,
+        unsigned int iterations, bool parallel);
+```
+
+The **TripOptimizer::OptimizeTripAsync** method is explained in more detail in the section [Creating the TripOptimizer and TripOptimizerImpl classes](hh699891\(v=vs.140\).md).
+</code></pre>
+<ul>
+<li><p>Add the public events from the ActiveX control to your Windows Runtime class. As with methods and properties, convert the parameter and return types to use types that are compatible with the Windows Runtime.</p>
+<p>In this implementation, we were able to remove all of the events that were defined in the ActiveX version because these actions are all handled by other means. For example, we no longer have to define a completion event because we return the result directly as part of the <strong>IAsyncOperationWithProgress&lt;TResult, TProgress&gt;</strong> object that is returned by <strong>TripOptimizer::OptimizeRouteAsync</strong>. The error and progress callbacks are also handled by the <strong>IAsyncOperationWithProgress&lt;TResult, TProgress&gt;</strong> object. For more information about how the JavaScript part of the app consumes the asynchronous operation, see <a href="hh699886(v=vs.140).html" data-linktype="relative-path">Interoperating between JavaScript and C++ in the Bing Maps Trip Optimizer sample</a>.</p>
+</li>
+<li><p>Choose the appropriate standard C++ and Windows Runtime types when you define data members for your Windows Runtime class.</p>
+<p>For example, the <strong>COptimizerControl</strong> class uses COM types such as <strong>_bstr_t</strong> to hold string values.</p>
+<pre><code></code></pre>
+<p>In the Windows 8.x Store version of the app, we used <a href="https://msdn.microsoft.com/en-us/library/wt3s3k55" data-linktype="external">std::wstring</a>, the standard C++ string type, to hold string values. For example, in the <strong>TripOptimizerImpl::OptimizeTripAsync</strong> method, we convert the <a href="https://msdn.microsoft.com/library/br206631" data-linktype="external">Windows::Foundation::Collections::IVector&lt;T&gt;</a> and <a href="https://msdn.microsoft.com/library/windows/apps/platform.string(v=vs.85).aspx" data-linktype="external">Platform::String</a> parameters to <strong>std::vector</strong> and <strong>std::wstring</strong> because these variables are not passed back to a Windows Runtime component.</p>
+<pre><code class="lang-cpp">// Copy inputs to a OptimizeTripParams structure.
+auto params = make_shared&lt;OptimizeTripParams&gt;();
+for (auto waypoint : waypoints)
+{
+    params-&gt;Waypoints.push_back(waypoint-&gt;Data());
+}
+params-&gt;TravelMode = wstring(travelMode-&gt;Data());
+params-&gt;Optimize = wstring(optimize-&gt;Data());
+params-&gt;BingMapsKey = UriEncode(bingMapsKey-&gt;Data());
+params-&gt;Alpha = alpha;
+params-&gt;Beta = beta;
+params-&gt;Rho = rho;
+params-&gt;Iterations = iterations;
+params-&gt;Parallel = parallel;
+</code></pre>
+<p>When you use this convention, you can more clearly distinguish which variables are used with the Windows Runtime. The Windows Runtime string and collection types (such as <a href="https://msdn.microsoft.com/library/br226042" data-linktype="external">Windows::Foundation::Collections::IMap&lt;K, V&gt;</a> and <a href="https://msdn.microsoft.com/library/br206631" data-linktype="external">Windows::Foundation::Collections::IVector&lt;T&gt;</a>) are useful when you communicate regularly between the Windows Runtime and your code because it reduces the number of string type conversions that the app must make. Otherwise, consider whether to use standard C++ collection types such as <a href="https://msdn.microsoft.com/en-us/library/s44w4h2s" data-linktype="external">std::map</a> and <a href="https://msdn.microsoft.com/en-us/library/9xd04bzs" data-linktype="external">std::vector</a>.</p>
+<p>The implementation details of the control are described in more detail in the section <a href="hh699891(v=vs.140).html" data-linktype="relative-path">Component workflow</a>.</p>
+</li>
+<li><p>Use the <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.iasyncaction.aspx" data-linktype="external">Windows::Foundation::IAsyncAction</a>, <a href="https://msdn.microsoft.com/library/br206581" data-linktype="external">Windows::Foundation::IAsyncActionWithProgress&lt;TProgress&gt;</a>, <a href="https://msdn.microsoft.com/library/br206598" data-linktype="external">Windows::Foundation::IAsyncOperation&lt;TResult&gt;</a>, or <a href="https://msdn.microsoft.com/library/windows/apps/br206594.aspx" data-linktype="external">Windows::Foundation::IAsyncOperationWithProgress&lt;TResult, TProgress&gt;</a> interfaces to help define asynchronous methods. The <strong>concurrency::create_async</strong> function is the recommended way to create these objects from a C++ Windows 8.x Store app or component.</p>
+</li>
+<li><p>Use as much existing code as possible. We were able to migrate implementation details, such as the ant colony optimization algorithm, with little or no code modifications. However, because Windows 8.x Store apps can use a subset of the Win32 and COM API, we had to use alternative mechanisms for some parts of the component. For example, the ActiveX version of the control uses <a href="https://msdn.microsoft.com/library/windows/desktop/ms759148(v=vs.85).aspx" data-linktype="external">IXMLHTTPRequest</a> to communicate with HTTP servers. In the C++ component, we use <strong>IXMLHTTPRequest2</strong>, which is the recommended way to communicate with HTTP servers in a Windows 8.x Store app. To process the XML response from Bing Maps, the ActiveX control uses <a href="https://msdn.microsoft.com/library/windows/desktop/ms752872(v=vs.85).aspx" data-linktype="external">XmlLite</a>. In the Windows 8.x Store component, we use the Windows Runtime&nbsp;<a href="https://msdn.microsoft.com/library/windows/apps/windows.data.xml.dom.xmldocument(v=vs.85).aspx" data-linktype="external">XmlDocument</a> class because it's easy to use and because we wanted to demonstrate how you can update existing COM code to use the Windows Runtime types. However, if you have existing Win32 or COM code that's available in a Windows 8.x Store app, you can continue to use it.</p>
+<p>For more information about how to use Win32 and COM in a Windows 8.x Store app, see <a href="https://msdn.microsoft.com/library/windows/apps/br205757(v=vs.85).aspx" data-linktype="external">Win32 and COM for Windows Store apps</a>.</p>
+</li>
+</ul>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>If you use Win32 and COM in your Windows 8.x Store app, it might run in your development environment, but it might not be approved for distribution from the Windows Store. Therefore, we recommend that you run the application verifier frequently to guarantee that your app passes verification. For more information, see <a href="https://msdn.microsoft.com/library/windows/apps/br230835(v=vs.85).aspx" data-linktype="external">Preparing your app for the Windows Store</a> and <a href="https://msdn.microsoft.com/library/windows/apps/br230262(v=vs.85).aspx" data-linktype="external">How to: Install, validate, and upload your package</a>.</p>
+</div>
+<ul>
+<li>Visual C++ projects now use pch.h and pch.cpp to hold precompiled header info. Migrate the relevant <strong>#include</strong> statements from stdafx.h to pch.h.</li>
+</ul>
+<p>[<a href="">Top</a>]</p>
+<h2 id="interop-migration-key-points">Interop migration key points</h2>
+<p>In the Windows 8.x Store app version of Bing Maps Trip Optimizer, we were able to use most of the JavaScript code from the ActiveX version. The main difference is how the HTML and JavaScript code reference the C++ component.</p>
+<p>The ActiveX version uses the HTML <strong>object</strong> tag to reference the C++ component.</p>
+<p>&lt;object id="OptimizerControl" name="OptimizerControl" classid="CLSID:10FFAAB9-0E73-4C4D-8118-6225C7F2E692"&gt;&lt;/object&gt;</p>
+<p>Accordingly, the ActiveX version uses the <strong>id</strong> value, "OptimizerControl", to call the <strong>COptimizerControl</strong> methods.</p>
+<p>The Windows 8.x Store app version of the Bing Maps Trip Optimizer sets a project reference and uses a global variable instead of using the <strong>object</strong> tag. The project system performs the steps that are required for the JavaScript app to find and load the C++ component. The article <a href="hh441569(v=vs.140).html" data-linktype="relative-path">Creating Windows Runtime Components in C++</a> explains in more detail how to set up project references.</p>
+<p>The ActiveX version uses the <strong>::</strong> syntax to handle events.</p>
+<pre><code></code></pre>
+<p>The Windows 8.x Store app version uses asynchronous processing and promises to react to responses from the C++ component. This process is explained in the section <a href="hh699886(v=vs.140).html" data-linktype="relative-path">Receiving data from the C++ component</a>.</p>
+<p>[<a href="">Top</a>]</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh924764(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh924764(v=vs.140)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh924764(v=vs.140).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple C# PlayReady App Walkthrough - Part 3 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>Developing PlayReady Windows Store and Web Apps</span><span class="oa-sep">&rsaquo;</span><a href="dn468834(v=ieb.10).html">Developing PlayReady Windows Store and Web Apps</a><span class="oa-sep">&rsaquo;</span><a href="dn468918(v=ieb.10).html">PlayReady Client SDK for Windows Store Apps</a><span class="oa-sep">&rsaquo;</span><a href="dn468984(v=ieb.10).html">PlayReady Windows Store App Examples</a><span class="oa-sep">&rsaquo;</span><a href="dn457377(v=ieb.10).html">Walkthrough: Simple C# PlayReady Protected Windows Store App</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-ancestor oa-nolink">Developing PlayReady Windows Store and Web Apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn468834(v=ieb.10).html">Developing PlayReady Windows Store and Web Apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn457475(v=ieb.10).html">Legal Notice</a></li><li><a class="oa-a oa-ancestor" href="dn468918(v=ieb.10).html">PlayReady Client SDK for Windows Store Apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn457457(v=ieb.10).html">Introduction to PlayReady Client SDK for Windows Store Apps</a></li><li><a class="oa-a" href="dn457445(v=ieb.10).html">Getting Started</a></li><li><a class="oa-a" href="dn468932(v=ieb.10).html">Programming Guide</a></li><li><a class="oa-a oa-ancestor" href="dn468984(v=ieb.10).html">PlayReady Windows Store App Examples</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn457377(v=ieb.10).html">Walkthrough: Simple C# PlayReady Protected Windows Store App</a><ul class="oa-lvl"><li><a class="oa-a" href="dn457374(v=ieb.10).html">Simple C# PlayReady App Walkthrough - Part 1</a></li><li><a class="oa-a" href="dn457375(v=ieb.10).html">Simple C# PlayReady App Walkthrough - Part 2</a></li><li><a class="oa-a oa-current" href="dn457376(v=ieb.10).html" aria-current="page">Simple C# PlayReady App Walkthrough - Part 3</a></li></ul></li><li><a class="oa-a" href="dn457471(v=ieb.10).html">Walkthrough: Simple JavaScript PlayReady Protected Windows Store App</a></li><li><a class="oa-a" href="dn468823(v=ieb.10).html">Walkthrough: PlayReady Protected Smooth Streaming Windows Store App</a></li></ul></li><li><a class="oa-a" href="dn468985(v=ieb.10).html">Microsoft.Media.PlayReadyClient Reference</a></li></ul></li><li><a class="oa-a" href="dn468909(v=ieb.10).html">PlayReady Encrypted Media Extension</a></li><li><a class="oa-a" href="dn457352(v=ieb.10).html">Appendices</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Simple C# PlayReady App Walkthrough - Part 3</h1>
+<p>The simple PlayReady protected Windows Store app uses service requests to individualize a device and to acquire a license that allows the app to play back PlayReady protected content. Service requests can also be used to join and leave PlayReady domains, to acquire metering reports, and to update revocation data required by PlayReady.</p>
+<h1 id="processing-service-requests">Processing Service Requests</h1>
+<p>This section describes how service requests are processed. This sample handles two types of service requests: individualization and license acquisition.</p>
+<h3 id="to-add-service-request-processing-capabilities">To add service request processing capabilities</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, open the shortcut menu for the project and choose <strong>Add</strong>, <strong>New Item</strong>.</p>
+</li>
+<li><p>In the <strong>Add New Item</strong> dialog box, under <strong>Visual C#</strong>, choose <strong>Code</strong>.</p>
+</li>
+<li><p>In the <strong>Templates</strong> pane, choose <strong>Code File</strong>.</p>
+</li>
+<li><p>Change the name to <strong>ServiceRequest.cs</strong> and then choose the <strong>Add</strong> button.</p>
+</li>
+<li><p>Add the following directives to the beginning of the file:</p>
+<pre><code>using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices.WindowsRuntime;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Runtime.InteropServices;
+using Windows.Foundation.Collections;
+using System.Text;
+using Windows.Foundation;
+using Windows.Media.Protection;
+using Microsoft.Media.PlayReadyClient;
+
+</code></pre>
+</li>
+<li><p>Add the <strong>PlayReady_CS_RTM_Windows_Store_app</strong> namespace after the directives:</p>
+<pre><code>namespace PlayReady_CS_RTM_Windows_Store_app
+{
+
+}
+
+</code></pre>
+</li>
+<li><p>Add the following class to the <strong>PlayReady_CS_RTM_Windows_Store_app</strong> namespace:</p>
+<pre><code>public class ServiceRequestConfigData
+{
+
+  Guid    _guidKeyId = Guid.Empty;
+  string  _strKeyIdString = String.Empty;
+  Guid    _guidDomainServiceId = Guid.Empty;
+  Guid    _guidDomainAccountId = Guid.Empty;
+  Uri     _domainUri = null;
+
+  Uri     _Uri = null;
+  string  _strChallengeCustomData = String.Empty;
+  string  _strResponseCustomData = String.Empty;
+  PlayReadyEncryptionAlgorithm  _encryptionAlgorithm;
+  string  _strExpectedLAErrorCode = String.Empty;
+
+  bool    _manualEnabling = false;
+  public bool ManualEnabling
+  {
+    set { this._manualEnabling=  value; }
+    get { return this._manualEnabling; }
+  }
+  public Guid KeyId
+  {
+    set { this._guidKeyId=  value; }
+    get { return this._guidKeyId; }
+  }
+  public string KeyIdString
+  {
+    set { this._strKeyIdString=  value; }
+    get { return this._strKeyIdString; }
+  }
+
+  public Uri Uri
+  {
+    set { this._Uri=  value; }
+    get { return this._Uri; }
+  }
+  public string ChallengeCustomData
+  {
+    set { this._strChallengeCustomData =  value; }
+    get { return this._strChallengeCustomData; }
+  }
+  public string ResponseCustomData
+  {
+    set { this._strResponseCustomData =  value; }
+    get { return this._strResponseCustomData; }
+  }
+
+  //
+  //  Domain related config
+  //
+  public Guid DomainServiceId
+  {
+    set { this._guidDomainServiceId =  value; }
+    get { return this._guidDomainServiceId; }
+  }
+  public Guid DomainAccountId
+  {
+    set { this._guidDomainAccountId =  value; }
+    get { return this._guidDomainAccountId; }
+  }
+  public Uri DomainUri
+  {
+    set { this._domainUri=  value; }
+    get { return this._domainUri; }
+  }
+
+  //
+  // License acquisition related config
+  //
+  public PlayReadyEncryptionAlgorithm EncryptionAlgorithm
+  {
+    set { this._encryptionAlgorithm =  value; }
+    get { return this._encryptionAlgorithm; }
+  }
+  public string ExpectedLAErrorCode
+  {
+    set { this._strExpectedLAErrorCode =  value; }
+    get { return this._strExpectedLAErrorCode; }
+  }
+
+}
+
+</code></pre>
+<p>This class defines all of the service request related properties.</p>
+</li>
+<li><p>Add the following class after the end of the <strong>ServiceRequestConfigData</strong> class:</p>
+<pre><code>public class ServiceRequest
+{
+  ServiceRequestConfigData _requestConfigData = null;
+  protected IPlayReadyServiceRequest _serviceRequest = null;
+
+  protected const int MSPR_E_CONTENT_ENABLING_ACTION_REQUIRED = -2147174251;
+  protected const int DRM_E_NOMORE_DATA = -2147024637; //( 0x80070103 )
+
+  public ServiceRequestConfigData RequestConfigData
+  {
+    set { this._requestConfigData =  value; }
+    get {
+      if( this._requestConfigData == null )
+        return new ServiceRequestConfigData();
+      else
+        return this._requestConfigData;
+    }
+  }
+
+  protected virtual bool HandleExpectedError(Exception ex)
+  {
+    return false;
+  }
+}
+
+</code></pre>
+<p>This class contains a property that gets or sets the service request configuration data, and a method that handles expected errors.</p>
+</li>
+<li><p>From the <strong>FILE</strong> menu, choose <strong>Save All</strong>.</p>
+</li>
+<li><p>In <strong>Solution Explorer</strong>, open the shortcut menu for the project and choose <strong>Add</strong>, <strong>New Item</strong>.</p>
+</li>
+<li><p>In the <strong>Add New Item</strong> dialog box, under <strong>Visual C#</strong>, choose <strong>Code</strong>.</p>
+</li>
+<li><p>In the <strong>Templates</strong> pane, choose <strong>Code File</strong>.</p>
+</li>
+<li><p>Change the name to <strong>RequestChain.cs</strong>, and then choose the <strong>Add</strong> button.</p>
+</li>
+<li><p>Add the following directives to the beginning of the file:</p>
+<pre><code>using System;
+using Windows.Foundation;
+using Microsoft.Media.PlayReadyClient;
+
+</code></pre>
+</li>
+<li><p>Add the <strong>PlayReady_CS_RTM_Windows_Store_app</strong> namespace after the directives:</p>
+<pre><code>namespace PlayReady_CS_RTM_Windows_Store_app
+{
+
+}
+
+</code></pre>
+</li>
+<li><p>Add the following class to the <strong>PlayReady_CS_RTM_Windows_Store_app</strong> namespace:</p>
+<pre><code>public class RequestChain
+{
+  protected IPlayReadyServiceRequest _serviceRequest = null;
+  ReportResultDelegate _reportResult = null;
+
+  IndivAndReportResult _indivAndReportResult  = null;
+  LAAndReportResult _licenseAcquisition       = null;
+  ServiceRequestConfigData _requestConfigData = null;
+
+  public ServiceRequestConfigData RequestConfigData
+  {
+    set { this._requestConfigData=  value; }
+    get { return this._requestConfigData; }
+  }
+
+  public RequestChain( IPlayReadyServiceRequest serviceRequest)
+  {
+    _serviceRequest = serviceRequest;
+  }
+}
+
+</code></pre>
+<p>This class will be used to handle both individualization and license acquisition service requests.</p>
+</li>
+<li><p>Add the following method to the end of the <strong>RequestChain</strong> class:</p>
+<pre><code>public void FinishAndReportResult(ReportResultDelegate callback)
+{
+  _reportResult = callback;
+  HandleServiceRequest();
+}
+
+</code></pre>
+<p>This method is used during playback to report the result of either the individualization or license acquisition service request and then calls the <strong>HandleServiceRequest</strong> method to process the result of the request.</p>
+</li>
+<li><p>Add the following method to the end of the <strong>RequestChain</strong> class:</p>
+<pre><code>void HandleServiceRequest()
+{
+  if( _serviceRequest is PlayReadyIndividualizationServiceRequest )
+  {
+    HandleIndivServiceRequest( (PlayReadyIndividualizationServiceRequest)_serviceRequest);
+  }
+  else if ( _serviceRequest is PlayReadyLicenseAcquisitionServiceRequest )
+  {
+    HandleLicenseAcquisitionServiceRequest((PlayReadyLicenseAcquisitionServiceRequest)_serviceRequest);
+  }
+  else
+  {
+    TestLogger.LogError("ERROR: Unsupported serviceRequest " + _serviceRequest.GetType() );
+  }
+}
+
+</code></pre>
+<p>This method determines if the service request was for individualization or license acquisition and then hands off the results to either the individualization or license acquisition service request handler methods.</p>
+</li>
+<li><p>Add the following method the the end of the <strong>RequestChain</strong> class:</p>
+<pre><code>void HandleServiceRequest_Finished(bool bResult)
+{
+  TestLogger.LogMessage("Enter RequestChain.HandleServiceRequest_Finished()" );
+
+  _reportResult( bResult );
+
+  TestLogger.LogMessage("Leave RequestChain.HandleServiceRequest_Finished()" );
+}
+
+</code></pre>
+<p>This method sets up the delegate that receives the status of the service request, that is, whether the service request succeeded or failed.</p>
+</li>
+<li><p>Add the following methods to the end of the <strong>RequestChain</strong> class:</p>
+<pre><code>void HandleIndivServiceRequest(PlayReadyIndividualizationServiceRequest serviceRequest)
+{
+  TestLogger.LogMessage(" " );
+  TestLogger.LogMessage("Enter RequestChain.HandleIndivServiceRequest()" );
+
+  _indivAndReportResult = new IndivAndReportResult( new ReportResultDelegate(HandleServiceRequest_Finished));
+  _indivAndReportResult.RequestConfigData = _requestConfigData;
+  _indivAndReportResult.IndivReactively( serviceRequest );
+
+  TestLogger.LogMessage("Leave RequestChain.HandleIndivServiceRequest()" );
+}
+
+void HandleLicenseAcquisitionServiceRequest(PlayReadyLicenseAcquisitionServiceRequest serviceRequest)
+{
+  TestLogger.LogMessage(" " );
+  TestLogger.LogMessage("Enter RequestChain.HandleLicenseAcquisitionServiceRequest()" );
+
+  _licenseAcquisition = new LAAndReportResult( new ReportResultDelegate(HandleServiceRequest_Finished));
+  _licenseAcquisition.RequestConfigData = _requestConfigData;
+  _licenseAcquisition.AcquireLicenseReactively( serviceRequest);
+
+  TestLogger.LogMessage("Leave RequestChain.HandleLicenseAcquisitionServiceRequest()" );
+}
+
+</code></pre>
+<p>The <strong>HandleIndivServiceRequest</strong> method creates a new instance of the <strong>IndivAndReportResult</strong> object that will be used to indicate the results of the individualization service request. It then gets the current configuration request data and then passes the service request to the <strong>IndivReactively</strong> class to perform the service request.</p>
+<p>The <strong>HandleLicenseAcquisitionServiceRequest</strong> method works in much the same way. It creates a new instance of the <strong>LAAndReportResult</strong> object that will be used to indicate the results of the license acquisition service request, gets the current configuration request data, and passes the service request to the <strong>AcquireLicenseReactively</strong> class to perform the service request.</p>
+</li>
+</ol>
+<h3 id="to-compile-and-test-the-app">To compile and test the app</h3>
+<ol>
+<li>On the menu bar, choose <strong>BUILD</strong>, <strong>Configuration Manager</strong>.</li>
+<li>In the <strong>Configuration Manager</strong> dialog, choose your development platform from the <strong>Active solution platform</strong> list, and then choose the <strong>Close</strong> button.</li>
+<li>Choose the <strong>F6</strong> key to compile the project.</li>
+<li>Choose the <strong>F5</strong> key to run the app.</li>
+<li>In the app, choose the <strong>Play</strong> button.</li>
+</ol>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn457376(v=ieb.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn457376(v=ieb.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn457376(v=ieb.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

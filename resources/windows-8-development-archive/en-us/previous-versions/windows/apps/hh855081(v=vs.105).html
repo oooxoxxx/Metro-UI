@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developing apps for lower-memory phones for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a><span class="oa-sep">&rsaquo;</span><a href="ff967560(v=vs.105).html">App performance considerations for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="hh202996(v=vs.105).html">Windows Phone versions</a></li><li><a class="oa-a" href="hh394031(v=vs.105).html">Porting your app to Windows Phone 8</a></li><li><a class="oa-a" href="jj681687(v=vs.105).html">Native code for Windows Phone 8</a></li><li><a class="oa-a" href="jj206948(v=vs.105).html">XAML concepts for Windows Phone 8</a></li><li><a class="oa-a" href="jj206943(v=vs.105).html">Company app distribution for Windows Phone</a></li><li><a class="oa-a" href="ff402533(v=vs.105).html">Security for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="ff967560(v=vs.105).html">App performance considerations for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="jj681682(v=vs.105).html">App memory limits for Windows Phone 8</a></li><li><a class="oa-a oa-current" href="hh855081(v=vs.105).html" aria-current="page">Developing apps for lower-memory phones for Windows Phone 8</a></li><li><a class="oa-a" href="hh855083(v=vs.105).html">How to disable features in apps for lower-memory phones for Windows Phone 8</a></li><li><a class="oa-a" href="hh855082(v=vs.105).html">Improving memory and power use for XNA games for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="jj662921(v=vs.105).html">Roadmap for the .NET Framework for Windows Phone 8</a></li><li><a class="oa-a" href="ff462082(v=vs.105).html">Web development for Windows Phone 8</a></li><li><a class="oa-a" href="ff431792(v=vs.105).html">Reactive extensions for .NET (Rx .NET) for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Developing apps for lower-memory phones for Windows Phone 8</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>&nbsp;</p>
+<p>For the widest distribution of your app, determine how much memory your app uses, and then adapt your app to perform well on devices with lower memory.</p>
+<ul>
+<li><p>For Windows&nbsp;Phone&nbsp;8, this means phones with 512 MB of memory.</p>
+</li>
+<li><p>For Windows&nbsp;Phone OS&nbsp;7.1, this means phones with 256 MB of memory.</p>
+</li>
+</ul>
+<p>With the Windows&nbsp;Phone&nbsp;SDK&nbsp;8.0, you can test your app on a 256-MB or 512-MB version of Windows&nbsp;Phone&nbsp;Emulator. With Windows&nbsp;Phone&nbsp;SDK&nbsp;7.1.1&nbsp;Update and later versions of the tools, you can detect in your code whether your app is running on a lower-memory device, and then disable some features of your app, if necessary, to target the largest possible market for your app. Finally, if your app won’t function properly on a lower-memory device, you can opt out of this phone category in the Windows Phone Store by making the appropriate changes to your app manifest file.</p>
+<p>This topic describes how to check the memory of the phone. It also describes features in Windows&nbsp;Phone OS&nbsp;7.1 that aren’t supported or that have limited support on lower-memory devices.</p>
+<p>This topic contains the following sections.</p>
+<ul>
+<li><a href="">Checking the app memory limits of the device</a></li>
+<li><a href="">Special feature considerations for low-memory devices</a></li>
+<li><a href="">Avoid generic background agents on Windows&nbsp;Phone OS&nbsp;7.1&nbsp;</a></li>
+<li><a href="">Testing and debugging apps and games designed for multiple device types</a></li>
+<li><a href="">Opting out of the lower-memory device category in the app manifest</a></li>
+<li>Related Topics</li>
+</ul>
+<p>&nbsp;</p>
+<h2 id="checking-the-app-memory-limits-of-the-device">Checking the app memory limits of the device</h2>
+<p>With Windows&nbsp;Phone&nbsp;SDK&nbsp;8.0 or Windows&nbsp;Phone&nbsp;SDK&nbsp;7.1.1&nbsp;Update, you can check the memory working set limit of the device hosting your app and Then you can disable some features of your app if you know they aren’t supported or are memory-intensive. To check the memory working set limit, you call the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.info.deviceextendedproperties.getvalue(system.string)(v=VS.105)" data-linktype="external">GetValue(String)</a> methodand pass ApplicationWorkingSetLimit for the propertyName parameter. The following code shows how to do this.</p>
+<pre><code class="lang-csharp">// Place call in a try block in case the user
+// is not running a version of the Windows Phone OS
+// that supports this method call.
+
+try
+    {
+      long result =  
+        (long)DeviceExtendedProperties.GetValue("ApplicationWorkingSetLimit");
+    }
+
+catch (ArgumentOutOfRangeException)
+    {
+      // The device does not support querying for this value. This occurs
+      // on Windows Phone OS 7.1 and older phones without OS updates.
+    }
+</code></pre>
+<p>The following table shows the value returned by the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.info.deviceextendedproperties.getvalue(system.string)(v=VS.105)" data-linktype="external">GetValue(String)</a> method if the phone is a lower-memory device, depending on OS version.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>OS Version</p></th>
+<th><p>App Working Set Limit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Windows&nbsp;Phone&nbsp;8 default limit</p></td>
+<td><p>150 MB (157286400)</p></td>
+</tr>
+<tr class="even">
+<td><p>Windows&nbsp;Phone&nbsp;8 higher limit</p></td>
+<td><p>180 MB (188743680)</p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows&nbsp;Phone OS&nbsp;7.1&nbsp;</p></td>
+<td><p>90 MB (94371840)</p></td>
+</tr>
+</tbody>
+</table>
+<p>For more information about memory limits in Windows&nbsp;Phone&nbsp;8, see <a href="jj681682(v=vs.105).html" data-linktype="relative-path">App memory limits for Windows Phone 8</a>.</p>
+<p>To run within these memory limits, you may have to make adjustments in your app. We recommend that you test the memory use of your app before submitting it to the Store, particularly for apps and games that use a lot of media resources.</p>
+<div class="WARNING">
+<p>Warning</p>
+<p>Some calls to <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.info.deviceextendedproperties.getvalue(system.string)(v=VS.105)" data-linktype="external">GetValue(String)</a> require the device identity capability, ID_CAP_IDENTITY_DEVICE. However, if you use the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.info.deviceextendedproperties.getvalue(system.string)(v=VS.105)" data-linktype="external">GetValue(String)</a> method to get the ApplicationWorkingSetLimit parameter, you can opt out of the device identity capability by removing it from the app manifest. For more info, see <a href="gg180730(v=vs.105).html" data-linktype="relative-path">How to determine app capabilities for Windows Phone 8</a>.</p>
+</div>
+<h2 id="special-feature-considerations-for-low-memory-devices">Special feature considerations for low-memory devices</h2>
+<p>You can use most features offered in Windows&nbsp;Phone&nbsp;8 and Windows&nbsp;Phone OS&nbsp;7.1 on lower-memory devices with no performance issues. However, generic background agents are not supported on Windows&nbsp;Phone OS&nbsp;7.1 lower-memory devices, and a few additional features should be used with care so that you don’t exceed the memory limit of the app.</p>
+<h3 id="reduce-graphics-and-audio-memory-use">Reduce graphics and audio memory use</h3>
+<p>When you develop apps and games to run on lower-memory devices, be careful about how you use graphics in the game or app. Graphics and audio memory often cannot be paged. Too many audio or image resources, textures, and animations can exceed the memory limits of a lower-memory device. This is of particular concern for games built using XNA Framework, which typically use a lot of graphics and audio. If your app or game exceeds the memory level for the device it is running on, an OutofMemoryException will occur and the app will exit unexpectedly.</p>
+<p>If the graphics memory use is close to the working set limit of the device, try to tune the performance of your app so that it will work on lower-memory devices. App profiling can help with this task. For more info, see <a href="jj215908(v=vs.105).html" data-linktype="relative-path">App profiling for Windows Phone 8</a>.</p>
+<h3 id="additional-considerations-for-reducing-memory-use">Additional considerations for reducing memory use</h3>
+<p>Following is a list of additional considerations for developing an app to run on lower-memory devices.</p>
+<ul>
+<li><p>Use launchers and choosers, if possible. If you use the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.controls.webbrowser(v=VS.105)" data-linktype="external">WebBrowser</a> control, the Map control, or the camera in your app, be sure to test how much memory your app uses and whether the app runs smoothly on the 256MB Windows&nbsp;Phone&nbsp;Emulator. To reduce the memory load on your app, use these controls with their respective launchers and choosers. For more info about using launchers with Windows&nbsp;Phone, see <a href="ff769550(v=vs.105).html" data-linktype="relative-path">Launchers for Windows Phone 8</a> and <a href="ff769543(v=vs.105).html" data-linktype="relative-path">Choosers for Windows Phone 8</a>.</p>
+</li>
+<li><p>Avoid long lists of data, or if you use them, make sure they are paged. Load the data on demand versus all at once.</p>
+</li>
+<li><p>Avoid complex item templates that have images. If you use them, monitor the memory use of your app.</p>
+</li>
+<li><p>Avoid complex animations on page transitions. This includes the transitions in the <a href="https://go.microsoft.com/fwlink/p/?linkid=218352" data-linktype="external">Windows Phone Toolkit</a>. If you use transitions, make sure that your app remains responsive, and test the memory use of your app during page transitions.</p>
+</li>
+<li><p>Be aware that if the user changes the device orientation while running an app, the memory used by the app may spike. Test your app with orientation changes and opt out of lower-memory devices if your app regularly exceeds the 90MB memory limit.</p>
+</li>
+</ul>
+<p>For general performance guidelines, such as reducing start time and reporting progress to the user, see <a href="ff967560(v=vs.105).html" data-linktype="relative-path">App performance considerations for Windows Phone 8</a>.</p>
+<h2 id="avoid-generic-background-agents-on-windowsphone-os71">Avoid generic background agents on Windows&nbsp;Phone OS&nbsp;7.1&nbsp;</h2>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>&nbsp;</p>
+<p>The only feature that is not supported on lower-memory devices that target Windows&nbsp;Phone OS&nbsp;7.1 is generic background agents. The agents are supported on Windows&nbsp;Phone&nbsp;8, even when the phone is a lower-memory device. The following agents are not supported on Windows&nbsp;Phone OS&nbsp;7.1, if the phone is a lower-memory device:</p>
+<ul>
+<li><p>Resource-intensive tasks</p>
+</li>
+<li><p>Periodic tasks</p>
+</li>
+</ul>
+<p>When you try to add use of these background agents in your app by using the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.scheduler.scheduledactionservice.add(microsoft.phone.scheduler.scheduledaction)(v=VS.105)" data-linktype="external">Add(ScheduledAction)</a> method and passing a <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.scheduler.periodictask(v=VS.105)" data-linktype="external">PeriodicTask</a> or <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.scheduler.resourceintensivetask(v=VS.105)" data-linktype="external">ResourceIntensiveTask</a>, either on a lower-memory device or on the 256MB emulator, an <a href="https://msdn.microsoft.com/en-us/library/system.invalidoperationexception(v=VS.105)" data-linktype="external">InvalidOperationException</a> exception occurs.</p>
+<p>If you use a background agent in your app, and you want your app to run on all types of devices, check the working memory of the device and don’t use the background agent on a lower-memory device. For example, if you use a <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.scheduler.periodictask(v=VS.105)" data-linktype="external">PeriodicTask</a> control to update a live Tile for your app, disable the live Tile updates for a lower-memory device and provide only a static Tile. For an example that demonstrates how to check this value and how to disable some features of an app, see <a href="hh855083(v=vs.105).html" data-linktype="relative-path">How to disable features in apps for lower-memory phones for Windows Phone 8</a>.</p>
+<h2 id="testing-and-debugging-apps-and-games-designed-for-multiple-device-types">Testing and debugging apps and games designed for multiple device types</h2>
+<p>Using the Windows&nbsp;Phone&nbsp;SDK&nbsp;8.0, you can run your apps on a 256MB Windows&nbsp;Phone Emulator or 512MB emulator. After you install Windows&nbsp;Phone&nbsp;SDK&nbsp;8.0, you can select from the following options on the standard toolbar.</p>
+<p><img src="images/ff402526.ap_con_windowsphone_toolbar(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p>If you don’t have access to a device, you can use the lower-memory emulators to help determine the responsiveness and performance of your app or game on a lower-memory device.</p>
+<p>You can also evaluate your app’s memory usage and tune its performance using tools that are included with Windows&nbsp;Phone&nbsp;SDK.</p>
+<ul>
+<li><p>You can use the Windows Performance Analysis Tool to view memory use and to performance-tune your app. For more info, see <a href="hh202934(v=vs.105).html" data-linktype="relative-path">Windows Phone Application Analysis for Windows Phone 8</a>.</p>
+</li>
+<li><p>You can evaluate the total memory your app uses with the Windows Phone Store Test Kit. For more info about the Windows Phone Store Test Kit, see <a href="hh394032(v=vs.105).html" data-linktype="relative-path">Windows Phone Store Test Kit for Windows Phone 8</a>.</p>
+</li>
+</ul>
+<h2 id="opting-out-of-the-lower-memory-device-category-in-the-app-manifest">Opting out of the lower-memory device category in the app manifest</h2>
+<p>If you test your app and determine that it can’t run within the memory limitations of a lower-memory device, you must indicate this in the manifest file of your app. If you don't, a user with a lower-memory device could download and install your app. This could result in poor ratings for your app from users of lower-memory devices.</p>
+<p>To opt out of developing apps for lower-memory devices, add a section to the manifest that specifies that your app requires additional memory. This section of the manifest will not be removed during the Store ingestion process.</p>
+<p>To make your app unavailable to lower-memory devices through the app manifest file, do the following steps.</p>
+<ol>
+<li><p>Add a Requirements section to the WMAppManifest.xml file.</p>
+<p>For a Windows&nbsp;Phone&nbsp;8 app, add the Requirements section immediately following the ScreenResolutions section.</p>
+<p>-or-</p>
+<p>For a Windows&nbsp;Phone OS&nbsp;7.1 app, add the Requirements section immediately following the Capabilities section.</p>
+</li>
+<li><p>Add a Requirement element to the Requirements section.</p>
+<p>For a Windows&nbsp;Phone&nbsp;8 app, specify a Name attribute value of ID_REQ_MEMORY_300 for this Requirement.</p>
+<p>-or-</p>
+<p>For a Windows&nbsp;Phone OS&nbsp;7.1 app, specify a Name attribute value of ID_REQ_MEMORY_90 for this Requirement.</p>
+</li>
+</ol>
+<p>The following example shows how to do this.</p>
+<pre><code>&lt;Requirements&gt;
+      &lt;Requirement Name="ID_REQ_MEMORY_300" /&gt;
+&lt;/Requirements&gt;
+</code></pre>
+<p>If you have a Windows&nbsp;Phone OS&nbsp;7.1 app and you also want to opt out of Windows&nbsp;Phone&nbsp;8 lower-memory devices, set the requirement to ID_REQ_MEMORY_300. The ID_REQ_MEMORY_300 requirement effectively opts out of both Windows&nbsp;Phone OS&nbsp;7.1 lower-memory devices and Windows&nbsp;Phone&nbsp;8 lower-memory devices. If you specify both ID_REQ_MEMORY_90 and ID_REQ_MEMORY_300, the ID_REQ_MEMORY_90 requirement is ignored.</p>
+<h2 id="see-also">See Also</h2>
+<h4 id="other-resources">Other Resources</h4>
+<p><a href="ff967560(v=vs.105).html" data-linktype="relative-path">App performance considerations for Windows Phone 8</a></p>
+<p><a href="hh394032(v=vs.105).html" data-linktype="relative-path">Windows Phone Store Test Kit for Windows Phone 8</a></p>
+<p><a href="hh202934(v=vs.105).html" data-linktype="relative-path">Windows Phone Application Analysis for Windows Phone 8</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh855081(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh855081(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh855081(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

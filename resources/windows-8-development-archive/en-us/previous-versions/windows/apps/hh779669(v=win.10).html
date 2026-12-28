@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to handle file activation - How to handle file activation (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="hh770837(v=win.10).html">Launching, resuming and multitasking</a><span class="oa-sep">&rsaquo;</span><span>Auto-launching with AutoPlay</span><span class="oa-sep">&rsaquo;</span><a href="hh779673(v=win.10).html">Auto-launching with file and URI associations</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a oa-ancestor" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">How to activate an app</span></li><li><span class="oa-a oa-ancestor oa-nolink">Auto-launching with AutoPlay</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh779673(v=win.10).html">Auto-launching with file and URI associations</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh779669(v=win.10).html" aria-current="page">How to handle file activation</a></li><li><a class="oa-a" href="hh779670(v=win.10).html">How to handle URI activation</a></li><li><a class="oa-a" href="hh779671(v=win.10).html">How to launch the default app for a file</a></li><li><a class="oa-a" href="hh779672(v=win.10).html">How to launch the default app for a URI</a></li><li><a class="oa-a" href="dn741261(v=win.10).html">How to launch the Settings app (XAML)</a></li></ul></li><li><a class="oa-a" href="hh452741(v=win.10).html">Auto-launching with AutoPlay</a></li></ul></li><li><span class="oa-a oa-nolink">Transferring data in the background</span></li><li><span class="oa-a oa-nolink">Supporting your app with background tasks</span></li></ul></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to handle file activation (XAML)</h1>
+
+					<p>An app can register to become the default handler for a certain file type. Both desktop apps and Windows Runtime apps can register to be a default file handler. If the user chooses your app as the default handler for a certain file type, your app will be activated every time that type of file is launched.</p>
+<p>We recommend that you only register for a file type if you expect to handle all file launches for that type of file. If your app only needs to use the file type internally, then you don't need to register to be the default handler. If you do choose to register for a file type, you must provide the end user with the functionality that is expected when your app is activated for that file type. For example, a picture viewer app may register to display a .jpg file. For more info on file associations, see <a href="https://msdn.microsoft.com/en-us/library/Hh700321" data-linktype="external">Guidelines for file types and URIs</a>.</p>
+<p>These steps show how to register for a custom file type, .alsdk, and how to activate your app when the user launches an .alsdk file.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>In Windows Phone Store apps, certain URIs and file extensions are reserved for use by built-in apps and the operating system. Attempts to register your app with a reserved URI or file extension will be ignored. For more information, see the list on this page.</p>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-specify-the-extension-point-in-the-package-manifest">Step 1: Specify the extension point in the package manifest</h3>
+<p>The app receives activation events only for the file extensions listed in the package manifest. Here's how you indicate that your app handles the files with the <code>.alsdk</code> extension.</p>
+<ol>
+<li><p>Double click to open package.appxmanifest in Solution Explorer.</p>
+<p>See <a href="https://msdn.microsoft.com/en-us/library/Cc144152" data-linktype="external">Programmatic Identifiers</a> for more details of identifiers used by file associations. Here is a brief description of each of the fields that you may fill in the package manifest:</p>
+</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th>Field</th>
+    <th>Description</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p><span id="Content_Type"></span><span id="content_type"></span><span id="CONTENT_TYPE"></span><strong>Content Type</strong></p></td>
+    <td><p>Specify the MIME content type, such as <strong>image/jpeg</strong>, for a particular file type.</p>
+    <p><strong>Important Note about allowed content types:&nbsp;&nbsp;</strong>Here is an alphabetic list of MIME content types that you cannot enter into the package manifest because they are either reserved or forbidden: <strong>application/force-download</strong>, <strong>application/octet-stream</strong>, <strong>application/unknown</strong>, <strong>application/x-msdownload</strong>.</p></td>
+    </tr>
+    <tr class="even">
+    <td><p><span id="Name"></span><span id="name"></span><span id="NAME"></span><strong>Name</strong></p></td>
+    <td><p>Choose a name for a group of file types that share the same display name, logo, info tip, and edit flags. Choose a group name that can stay the same across app updates.</p>
+    <div class="alert">
+    <strong>Note</strong>&nbsp;&nbsp;The Name must be in all lower case letters.
+    </div>
+    <div>
+    &nbsp;
+    </div></td>
+    </tr>
+    <tr class="odd">
+    <td><p><span id="Info_Tip"></span><span id="info_tip"></span><span id="INFO_TIP"></span><strong>Info Tip</strong></p></td>
+    <td><p>Specify the <a href="https://msdn.microsoft.com/en-us/library/Cc144152" data-linktype="external">info tip</a> for a group of file types. This tool tip text appears when the user hovers on the icon for a file of this type.</p></td>
+    </tr>
+    <tr class="even">
+    <td><p><span id="Edit_Flags"></span><span id="edit_flags"></span><span id="EDIT_FLAGS"></span><strong>Edit Flags</strong></p></td>
+    <td><p>Specify the <a href="https://msdn.microsoft.com/en-us/library/Cc144152" data-linktype="external">edit flags</a> for a group of file types. The edit flags control how a file is accessed when it is acquired from an untrusted source. The <strong>OpenIsSafe</strong> flag indicates that the <strong>Open</strong> verb for the file type can be safely invoked for any downloaded files. <strong>AlwaysUnsafe</strong> flag indicates that the option to automatically invoke the <strong>Open</strong> verb for the file type is disabled. The user can override this attribute through the File Type dialog box. Use of this flag means <strong>OpenIsSafe</strong> is not respected. It prevents the <strong>Never ask me</strong> check box from being enabled on the security dialog when opening untrusted files of this type.</p></td>
+    </tr>
+    <tr class="odd">
+    <td><p><span id="Display_Name"></span><span id="display_name"></span><span id="DISPLAY_NAME"></span><strong>Display Name</strong></p></td>
+    <td><p>Specify the display name for a group of file types. The display name is used to identify the file type in the <a href="https://msdn.microsoft.com/en-us/library/Cc144154" data-linktype="external">Set Default Programs</a> on the <strong>Control Panel</strong>.</p></td>
+    </tr>
+    <tr class="even">
+    <td><p><span id="Logo"></span><span id="logo"></span><span id="LOGO"></span><strong>Logo</strong></p></td>
+    <td><p>Specify the logo that is used to identify the file type on the desktop and in the <a href="https://msdn.microsoft.com/en-us/library/Cc144154" data-linktype="external">Set Default Programs</a> on the <strong>Control Panel</strong>. If no Logo is specified, the application’s small logo is used.</p></td>
+    </tr>
+    <tr class="odd">
+    <td><p><span id="File_type"></span><span id="file_type"></span><span id="FILE_TYPE"></span><strong>File type</strong></p></td>
+    <td><p>Specify the file type to register for, preceded by a period, for example, “.jpeg”."</p>
+    <p><strong>Reserved and forbidden file types</strong></p>
+    <p>Here are alphabetic lists of file types that you can't register for your app because they are either reserved or forbidden:</p>
+    <p><strong>Note</strong>&nbsp;&nbsp;</p>
+    <p><strong>For Windows Store apps</strong></p>
+    <p><strong>Accountpicture-ms</strong>, <strong>Appx</strong>, <strong>application</strong>, <strong>Appref-ms</strong>, <strong>Bat</strong>, <strong>Cer</strong>, <strong>Chm</strong>, <strong>Cmd</strong>, <strong>Com</strong>, <strong>Cpl</strong>, <strong>crt</strong>, <strong>dll</strong>, <strong>drv</strong>, <strong>Exe</strong>, <strong>fon</strong>, <strong>gadget</strong>, <strong>Hlp</strong>, <strong>Hta</strong>, <strong>Inf</strong> ,<strong>Ins</strong>, <strong>jse</strong>, <strong>lnk</strong>, <strong>Msi</strong>, <strong>Msp</strong>, <strong>ocx</strong>, <strong>pif</strong>, <strong>Ps1</strong>, <strong>Reg</strong>, <strong>Scf</strong>, <strong>Scr</strong>, <strong>Shb</strong>, <strong>Shs</strong>, <strong>Sys</strong>, <strong>ttf</strong>, <strong>url</strong>, <strong>Vbe</strong>, <strong>Vbs</strong>, <strong>Ws</strong>, <strong>Wsc</strong>, <strong>Wsf</strong>, <strong>Wsh</strong></p>
+    <p><strong>Note</strong>&nbsp;&nbsp;</p>
+    <p><strong>For Windows Phone Store apps</strong></p>
+    <p>Windows Phone reserves the following file types for built-in apps.</p>
+    <p>aac, aetx, asf, bmp, cer, dotm, dotx, gif, hdp, htm, html, ico, icon, jpeg, jpg, jxr, m4a, m4rm, m4v, mov, mp3, mp4, one, onetoc2, p7b, pem, png, pptm, pptx, qcp, rtf, tif, tiff, txt, url, vcf, wav, wdp, wmv, xap, xht, xhtml, xltm, xltx, xml, xsl, zip</p>
+    <p>Windows Phone reserves the following file types for the operating system.</p>
+    <p>ade, adp, app, application, apprefms, asp, bas, bat, cab, chm, cmd, cnt, com, cpf, cpl, crd, crds, crt, csh, der, dll, exe, fxp, gadget, grp, hlp, hme, hpj, hta, inf, ins, isp, its, jar, js, jse, ksh, lnk, mad, maf, mag, mam, maq, mar, mas, mat, mau, mav, maw, mcf, mda, mdb, mde, mdt, mdw, mdz, msc, msh, msh1, msh1xml, msh2, msh2xml, mshxml, msi, msp, mst, msu, ops, pcd, pif, pl, plg, plsc, prf, prg, printerexport, provxml, ps1, ps1xml, ps2, ps2xml, psc1, psc2, psm1, pst, pvw, py, pyc, pyo, rb, rbw, rdp, reg, rgu, scf, scr, shb, shs, theme, tmp, tsk, url, vb, vbe, vbp, vbs, vhd, vhdx, vsmacros, vsw, webpnp, ws, wsc, wsf, wsh, xaml, xdp, xip, xnk</p></td>
+    </tr>
+    <tr class="even">
+    <td><p><span id="Desired_View__Windows-only_"></span><span id="desired_view__windows-only_"></span><span id="DESIRED_VIEW__WINDOWS-ONLY_"></span><strong>Desired View</strong> (Windows-only)</p></td>
+    <td><p>Specify the <strong>Desired View</strong> field to indicate the amount of space the app’s window needs when it is launched for the file type. The possible values for <strong>Desired View</strong> are <strong>Default</strong>, <strong>UseLess</strong>, <strong>UseHalf</strong>, <strong>UseMore</strong>, or <strong>UseMinimum</strong>.</p>
+    <div class="alert">
+    <strong>Note</strong>&nbsp;&nbsp;Windows takes into account multiple different factors when determining the target app's final window size, for example, the preference of the source app, the number of apps on screen, the screen orientation, and so on. Setting <strong>Desired View</strong> doesn't guarantee a specific windowing behavior for the target app.
+    </div>
+    <div>
+    &nbsp;
+    </div>
+    <p><strong>Windows&nbsp;8.1:&nbsp;&nbsp;Desired View</strong> is not supported until Windows&nbsp;8.1 and Windows Server&nbsp;2012&nbsp;R2.</p>
+    <p><strong>Windows Phone:&nbsp;&nbsp;Desired View</strong> isn't supported for Windows Phone.</p></td>
+    </tr>
+    </tbody>
+</table>
+    
+    &nbsp;
+<ol start="2">
+<li><p>Select the <strong>Declarations</strong> tab.</p>
+</li>
+<li><p>Select <strong>File Type Associations</strong> from the drop-down list and click <strong>Add</strong>.</p>
+</li>
+<li><p>Enter <code>alsdk</code> as the <strong>Name</strong>.</p>
+</li>
+<li><p>Enter <code>.alsdk</code> as the <strong>File Type</strong>.</p>
+</li>
+<li><p>Enter “images\Icon.png” as the Logo.</p>
+</li>
+<li><p>Press Ctrl+S to save the change to package.appxmanifest.</p>
+</li>
+</ol>
+<p>This adds an <a href="https://msdn.microsoft.com/en-us/library/BR211400" data-linktype="external"><strong>Extension</strong></a> element like this one to the package manifest. The <strong>windows.fileTypeAssociation</strong> category indicates that the app handles files with the <code>.alsdk</code> extension.</p>
+<pre><code class="lang-xml">&lt;Package xmlns="https://schemas.microsoft.com/appx/2010/manifest" xmlns:m2="https://schemas.microsoft.com/appx/2013/manifest"&gt;
+   &lt;Applications&gt;
+      &lt;Application Id="AutoLaunch.App"&gt;
+         &lt;Extensions&gt;
+            &lt;Extension Category="windows.fileTypeAssociation"&gt;
+                &lt;FileTypeAssociation Name="alsdk"&gt;
+                  &lt;DisplayName&gt;SDK Sample File Type&lt;/DisplayName&gt;
+                  &lt;Logo&gt;images\logo.png&lt;/Logo&gt;
+                  &lt;InfoTip&gt;SDK Sample tip &lt;/InfoTip&gt;
+                  &lt;EditFlags OpenIsSafe="true" /&gt;
+                  &lt;SupportedFileTypes&gt;
+                     &lt;FileType ContentType="image/jpeg"&gt;.alsdk&lt;/FileType&gt;
+                  &lt;/SupportedFileTypes&gt;
+               &lt;/FileTypeAssociation&gt;
+            &lt;/Extension&gt;
+         &lt;/Extensions&gt;
+      &lt;/Application&gt;
+   &lt;/Applications&gt;
+&lt;/Package&gt;
+</code></pre>
+<h3 id="step-2-add-the-proper-icons">Step 2: Add the proper icons</h3>
+<p>Apps that become the default for a file type have their icons displayed in various places throughout the system. For example these icons are shown in:</p>
+<ul>
+<li>Windows Explorer ItemsView, context menus, and the Ribbon</li>
+<li>Default programs Control Panel</li>
+<li>File picker</li>
+<li>Search results on the Start screen</li>
+</ul>
+<p>We recommend that you include the proper icons with your project so that your logo looks great in all of these places. For a Windows Store app, include in your image folder 16/32/48/256 pixel versions for the small logo and icon sizes. For a Windows Phone Store app, include 63/129/336 pixel versions instead. Match the look of the app tile logo with the color plate baked in and have the logo extend to the edge without padding it. Test your icons on white backgrounds. For example icons, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=231484" data-linktype="external">Association launching sample</a>.</p>
+<p><img src="images/hh779669.seviewofimages(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h3 id="step-3-handle-the-activated-event">Step 3: Handle the activated event</h3>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/BR242331" data-linktype="external"><strong>OnFileActivated</strong></a> event handler receives all file activation events.</p>
+<pre><code class="lang-csharp">protected override void OnFileActivated(FileActivatedEventArgs args)
+{
+       // TODO: Handle file activation
+
+       // The number of files received is args.Files.Size
+       // The first file is args.Files[0].Name
+}
+</code></pre>
+<pre><code>Protected Overrides Sub OnFileActivated(ByVal args As Windows.ApplicationModel.Activation.FileActivatedEventArgs)
+      ' TODO: Handle file activation
+
+      ' The number of files received is args.Files.Size
+      ' The first file is args.Files(0).Name
+End Sub
+</code></pre>
+<pre><code class="lang-cpp">void App::OnFileActivated(Windows::ApplicationModel::Activation::FileActivatedEventArgs^ args)
+{
+       // TODO: Handle file activation
+
+       // The number of files received is args-&gt;Files-&gt;Size
+       // The first file is args-&gt;Files-&gt;GetAt(0)-&gt;Name
+}
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>When launched via File Contract, Windows Phone Store apps should make sure that Back button takes the user back to the screen that launched the app and not to the app's previous content.</p>
+<p>It is recommended that apps create a new XAML Frame for each activation event that opens a new page. This way, the navigation backstack for the new XAML Frame will not contain any previous content that the app might have on the current window when suspended. Apps that decide to use a single XAML Frame for Launch and File Contracts should clear the pages on the Frame's navigation journal before navigating to a new page.</p>
+<p>When launched via File activation, apps should consider including UI that allows the user to go back to the top page of the app.</p>
+<h2 id="remarks">Remarks</h2>
+<p>The files that you receive could come from an untrusted source. We recommend that you validate the content of a file before taking action on it. For more info on input validation, see <a href="https://go.microsoft.com/fwlink/p/?linkid=142053" data-linktype="external">Writing Secure Code</a>.</p>
+<h2 id="complete-example">Complete example</h2>
+<p>See <a href="https://go.microsoft.com/fwlink/p/?linkid=231484" data-linktype="external">Association launching sample</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Concepts</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Cc144154" data-linktype="external">Default Programs</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh848047" data-linktype="external">File Type and Protocol Associations Model</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=242534" data-linktype="external">Windows and Windows Server compatibility cookbook: Windows&nbsp;8, Windows&nbsp;8.1, and Windows Server&nbsp;2012 (User model information)</a></p>
+<p><strong>Tasks</strong></p>
+<p><a href="hh779671(v=win.10).html" data-linktype="relative-path">How to launch the default app for a file</a></p>
+<p><a href="hh779670(v=win.10).html" data-linktype="relative-path">How to handle protocol activation</a></p>
+<p><strong>Guidelines</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh700321" data-linktype="external">Guidelines for file types and URIs</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR224716" data-linktype="external"><strong>Windows.ApplicationModel.Activation.FileActivatedEventArgs</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR242331" data-linktype="external"><strong>Windows.UI.Xaml.Application.OnFileActivated</strong></a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779669(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779669(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh779669(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

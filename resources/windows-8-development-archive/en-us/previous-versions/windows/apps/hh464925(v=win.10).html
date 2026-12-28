@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App lifecycle - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750302(v=win.10).html">Platform basics</a><span class="oa-sep">&rsaquo;</span><span>App data storage</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750302(v=win.10).html">Platform basics</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App capability declarations</span></li><li><span class="oa-a oa-nolink">App contracts and extensions</span></li><li><span class="oa-a oa-nolink">App resources and localization</span></li><li><span class="oa-a oa-ancestor oa-nolink">App data storage</span><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh464925(v=win.10).html" aria-current="page">App lifecycle</a></li><li><a class="oa-a" href="hh464929(v=win.10).html">App packages and deployment</a></li><li><a class="oa-a" href="jj553522(v=win.10).html">App and user data</a></li><li><a class="oa-a" href="hh464917(v=win.10).html">App data storage</a></li><li><a class="oa-a" href="jj553412(v=win.10).html">App data and IndexedDB</a></li></ul></li><li><span class="oa-a oa-nolink">File access and permissions</span></li></ul></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>App lifecycle</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>This topic describes the lifecycle of a Windows Runtime app, from the time it is deployed through its removal. By launching, suspending, and resuming your app appropriately, you ensure that your customer has the best possible experience with your app.</p>
+<h2 id="app-execution-state">App execution state</h2>
+<p>This illustration represents the transitions between app execution states. We describe these states and events in the next several sections. For more info about each state transition and what your app should do in response, see the reference for the <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external"><strong>ApplicationExecutionState</strong></a> enumeration.</p>
+<p><img src="images/hh464925.state_diagram(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h2 id="deployment">Deployment</h2>
+<p>In order for an app to be activated in any way, it must first be deployed. Basic deployment is taken care of either when a user installs your app or when you use Visual Studio to build and run your app locally during development and testing. For more info on this and on advanced deployment scenarios, see <a href="hh464929(v=win.10).html" data-linktype="relative-path">App packages and deployment</a>.</p>
+<h2 id="app-launch">App launch</h2>
+<p>An app is launched whenever it is activated by the user and the app process was previously in the <strong>NotRunning</strong> state. An app could be in the <strong>NotRunning</strong> state because it has never been launched, because it was running but then crashed, or because it was suspended but then couldn't be kept in memory and was terminated by the system.</p>
+<p>When an app is launched, Windows displays a splash screen for the app. To configure this splash screen, see "Adding a splash screen" (<a href="hh465332(v=win.10).html" data-linktype="external">HTML</a> or <a href="hh465331(v=win.10).html" data-linktype="relative-path">XAML</a>).</p>
+<p>While the splash screen is displayed, your app code should ensure that the app is ready for its user interface to be displayed to the user. The primary tasks for the app are to register event handlers and set up any custom UI it needs for loading the initial page. These tasks should only take a few seconds. If an app needs to request data from the network or needs to retrieve large amounts of data from disk, these activities should be completed outside of activation. An app can use its own custom loading UI or an extended splash screen while it waits for these long running operations to finish. See "How to extend the splash screen" (<a href="hh700390(v=win.10).html" data-linktype="external">HTML</a> or <a href="hh868191(v=win.10).html" data-linktype="relative-path">XAML</a>) and the <a href="https://go.microsoft.com/fwlink/p/?linkid=234889" data-linktype="external">Splash screen sample</a> for more info. After the app completes activation, it enters the <strong>Running</strong> state and the splash screen disappears (and all its resources and objects are cleared). Showing a window, returning from the activation handler, and completing a deferral are specific ways that an app completes activation. For more info, see "How to activate an app" (<a href="hh465102(v=win.10).html" data-linktype="external">HTML</a> or <a href="hh465093(v=win.10).html" data-linktype="relative-path">XAML</a>).</p>
+<h2 id="app-activation">App activation</h2>
+<p>An app can be activated by the user through a variety of contracts and extensions. To participate in activation, your app must register to receive the <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>WinJS activated</strong></a> event (HTML) or override the <a href="https://msdn.microsoft.com/en-us/library/BR242330" data-linktype="external"><strong>OnActivated</strong></a> method (XAML). (For HTML, <a href="https://msdn.microsoft.com/en-us/library/BR242314" data-linktype="external"><strong>WebUIApplication.activated</strong></a> is another event you can handle for activation.)</p>
+<p>Your app's activation code can test to see why it was activated and whether it was already in the <strong>Running</strong> state. Apps can be activated using any of these activation types:</p>
+<table>
+<thead>
+<tr class="header">
+<th><a href="https://msdn.microsoft.com/library/br224693" data-linktype="external">Activation type</a></th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cached file</td>
+<td>The user wants to save a file that your app provides content management for.</td>
+</tr>
+<tr class="even">
+<td>camera</td>
+<td>The user wants to capture photos or video from an attached camera.</td>
+</tr>
+<tr class="odd">
+<td>contact picker</td>
+<td>The user wants to pick contacts.</td>
+</tr>
+<tr class="even">
+<td>device</td>
+<td>The user wants your app to handle <em>AutoPlay</em>.</td>
+</tr>
+<tr class="odd">
+<td>file</td>
+<td>A user's app launched a file whose file type your app is registered to handle.</td>
+</tr>
+<tr class="even">
+<td>file open picker</td>
+<td>The user wants to pick files or folders that are provided by your app.</td>
+</tr>
+<tr class="odd">
+<td>file save picker</td>
+<td>The user wants to save a file and has selected your app.</td>
+</tr>
+<tr class="even">
+<td>launch</td>
+<td>The user launched your app or tapped a content tile.</td>
+</tr>
+<tr class="odd">
+<td>print task</td>
+<td>The user wants your app to handle print tasks.</td>
+</tr>
+<tr class="even">
+<td>protocol</td>
+<td>A user's app launched a URL whose protocol your app is registered to handle.</td>
+</tr>
+<tr class="odd">
+<td>search</td>
+<td>The user wants to search with your app.</td>
+</tr>
+<tr class="even">
+<td>share target</td>
+<td>The user wants your app to be target for a share operation.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Apps that are built for Windows&nbsp;8.1 and later can be activated by any of the above, or can be activated with these activation types.</p>
+<table>
+<thead>
+<tr class="header">
+<th><a href="https://msdn.microsoft.com/library/br224693" data-linktype="external">Activation type</a></th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>add appointment</td>
+<td>The user wants to add an appointment to their calendar. Also supported on Windows Phone.</td>
+</tr>
+<tr class="even">
+<td>remove appointment</td>
+<td>The user wants to remove an appointment from their calendar. Also supported on Windows Phone.</td>
+</tr>
+<tr class="odd">
+<td>replace appointment</td>
+<td>The user wants to replace an appointment from their calendar. Also supported on Windows Phone.</td>
+</tr>
+<tr class="even">
+<td>show time frame</td>
+<td>The user wants to show a specific time frame on their calendar. Also supported on Windows Phone.</td>
+</tr>
+<tr class="odd">
+<td>contact call</td>
+<td>The user wants to call a contact.</td>
+</tr>
+<tr class="even">
+<td>contact map</td>
+<td>The user wants to map (get the location of) a contact.</td>
+</tr>
+<tr class="odd">
+<td>contact message</td>
+<td>The user wants to send a message to a contact.</td>
+</tr>
+<tr class="even">
+<td>contact post</td>
+<td>The user wants to post a contact.</td>
+</tr>
+<tr class="odd">
+<td>contact video call</td>
+<td>The user wants to video-call a contact.</td>
+</tr>
+<tr class="even">
+<td>lock-screen call</td>
+<td>The user wants to accept a call from the lock screen.</td>
+</tr>
+<tr class="odd">
+<td>restricted launch</td>
+<td>The user launched your restricted app.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Windows Phone apps can be activated with these types.</p>
+<table>
+<thead>
+<tr class="header">
+<th><a href="https://msdn.microsoft.com/library/br224693" data-linktype="external">Activation type</a></th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VoiceCommand</td>
+<td>The application was activated as the result of a voice command.</td>
+</tr>
+<tr class="even">
+<td>PickerReturned</td>
+<td>The application was activated after the completion of a picker.</td>
+</tr>
+<tr class="odd">
+<td>WalletAction</td>
+<td>The application was activated to perform a Wallet operation.</td>
+</tr>
+<tr class="even">
+<td>PickFileContinuation</td>
+<td>The application was activated after the app was suspended for a file picker operation.</td>
+</tr>
+<tr class="odd">
+<td>PickSaveFileContinuation</td>
+<td>The application was activated after the app was suspended for a file save picker operation.</td>
+</tr>
+<tr class="even">
+<td>PickFolderContinuation</td>
+<td>The application was activated after the app was suspended for a folder picker operation.</td>
+</tr>
+<tr class="odd">
+<td>WebAuthenticationBrokerContinuation</td>
+<td>The application was activated after the app was suspended for a web authentication broker operation.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Your app can use activation to restore previously saved data in the event that the operating system terminates your app, and subsequently the user re-launches it. Windows may terminate your app after it has been suspended for a number of reasons. The user may manually close your app, or sign out, or the system may be running low on resources. If the user launches your app after Windows has terminated it, the app receives an <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>activated</strong></a> event (HTML) or <a href="https://msdn.microsoft.com/en-us/library/BR242330" data-linktype="external"><strong>Application.OnActivated</strong></a> callback (XAML) and the user sees the splash screen of your app until the app is activated. You can use this event to determine whether your app needs to restore the data which it had saved when it was last suspended, or whether you must load your app’s default data. Because the splash screen is up, your app code can invest some processing time to get this done without there being any apparent delay to the user, but previously-mentioned concerns about long-running operations also apply if you're restarting or continuing. The <strong>activated</strong>/<strong>OnActivated</strong> event data includes a <a href="https://msdn.microsoft.com/library/br224729" data-linktype="external"><strong>PreviousExecutionState</strong></a> property that tells you which state your app was in before it was activated. This property is one of the values from the <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external"><strong>ApplicationExecutionState</strong></a> enumeration:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Reason for termination</th>
+<th>Value of <a href="https://msdn.microsoft.com/library/br224729" data-linktype="external"><strong>PreviousExecutionState</strong></a> property</th>
+<th>Action to take</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Terminated by the system (for example, because of resource constraints)</td>
+<td><strong>Terminated</strong></td>
+<td>Restore session data</td>
+</tr>
+<tr class="even">
+<td>Closed by the user, or process-terminated by user</td>
+<td><strong>ClosedByUser</strong></td>
+<td>Start with default data</td>
+</tr>
+<tr class="odd">
+<td>Unexpectedly terminated, or app has not run during the <em>current user session</em></td>
+<td><strong>NotRunning</strong></td>
+<td>Start with default data</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p><strong>Note</strong>&nbsp;&nbsp;<em>Current user session</em> is based on Windows logon. So long as the current user hasn't explicitly logged off, shut down, or Windows hasn't restarted for other reasons, the current user session persists across events such as lock screen authentication, switch-user and so on.</p>
+<p>&nbsp;</p>
+<p><a href="https://msdn.microsoft.com/library/br224729" data-linktype="external"><strong>PreviousExecutionState</strong></a> could also have a value of <strong>Running</strong> or <strong>Suspended</strong>, but in these cases your app was not previously terminated and therefore you don’t have to worry about restoring data.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>If you log on using the computer's Administrator account, you can't activate any Windows Runtime app.</p>
+<p>For more info, see <a href="hh464906(v=win.10).html" data-linktype="relative-path">App extensions</a>.</p>
+<h3 id="onactivated-versus-specific-activations-in-a-xaml-app"><strong>OnActivated</strong> versus specific activations in a XAML app</h3>
+<p>For the XAML activation model and <a href="https://msdn.microsoft.com/en-us/library/BR242324" data-linktype="external"><strong>Application</strong></a> class, the <a href="https://msdn.microsoft.com/en-us/library/BR242330" data-linktype="external"><strong>OnActivated</strong></a> method is the means to handle all possible activation types. However, it's more common to use different methods to handle the most common activation types, and use <strong>OnActivated</strong> only as the fallback method for the less common activation types. For example, <strong>Application</strong> has an <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> method that's invoked as a callback whenever <a href="https://msdn.microsoft.com/library/br224693" data-linktype="external"><strong>ActivationKind</strong></a> is <strong>Launch</strong>, and this is the typical activation for most apps. There are 6 more <strong>On*</strong> methods for specific activations: <a href="https://msdn.microsoft.com/en-us/library/Hh701797" data-linktype="external"><strong>OnCachedFileUpdaterActivated</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR242331" data-linktype="external"><strong>OnFileActivated</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Hh701799" data-linktype="external"><strong>OnFileOpenPickerActivated</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Hh701801" data-linktype="external"><strong>OnFileSavePickerActivated</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR242336" data-linktype="external"><strong>OnSearchActivated</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Hh701806" data-linktype="external"><strong>OnShareTargetActivated</strong></a>. Starting templates for a XAML app have an implementation for <strong>OnLaunched</strong> and a handler for <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Suspending</strong></a>, with both of these incorporating methods from the <code>SuspensionManager</code> class that comes predefined in each template. Describing what <code>SuspensionManager</code> does is outside the scope of this topic; for more info see <a href="hh768232(v=win.10).html" data-linktype="relative-path">C#, VB, and C++ project templates for apps</a>.</p>
+<h2 id="app-suspend">App suspend</h2>
+<p>An app can be suspended when the user switches away from it or when the device enters a low power state. Most apps are suspended when the user switches away from them.</p>
+<p>When the user moves an app to the background, Windows waits a few seconds to see whether the user immediately switches back to the app. If the user does not switch back within this time window, Windows suspends the app.</p>
+<p>If an app has registered an event handler for the <a href="br229839(v=win.10).html" data-linktype="relative-path"><strong>WinJS checkpoint</strong></a> event (for HTML) or the <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Application.Suspending</strong></a> event (for XAML), this code is called immediately before the app is suspended. You can use the event handler to save relevant app and user data. We recommended that you use the application data APIs for this purpose because they are guaranteed to complete before the app enters the <strong>Suspended</strong> state. For more info, see <a href="hh464917(v=win.10).html" data-linktype="relative-path">Accessing app data with the Windows Runtime</a>. You should also release exclusive resources and file handles so that other apps can access them while your app isn't using them.</p>
+<p>Generally, your app should save its state and release its exclusive resources and file handles immediately when handling the suspending event, and the code should not take more than a second to complete. If an app does not return from the suspending event within 5 seconds on Windows and between 1 and 10 seconds on Windows Phone, Windows assumes that the app has stopped responding and terminates it.</p>
+<p>Windows attempts to keep as many suspended apps in memory as possible. Keeping these apps in memory ensures that users can quickly and reliably switch between suspended apps. However, if there aren't enough resources to keep your app in memory, Windows can terminate your app. Individual apps don't receive notification that they are being terminated, so the only opportunity you have to save your app's data is during suspension. When an app determines that it is activated after being terminated, it should load the application data that it saved during suspend so that the app functions as it did before it was suspended.</p>
+<p>There are some app scenarios where the app must continue to run to complete background tasks. For example, your app can continue to play audio in the background; for more info, see "How to play audio in the background" (<a href="hh700367(v=win.10).html" data-linktype="external">HTML</a> or <a href="jj841209(v=win.10).html" data-linktype="relative-path">XAML</a>). Also, background transfer operations continue even if your app is suspended or even terminated; for more info, see "How to download a file" (<a href="hh700370(v=win.10).html" data-linktype="external">HTML</a> or <a href="jj152726(v=win.10).html" data-linktype="relative-path">XAML</a>).</p>
+<p>For guidelines, see <a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external">Guidelines for app suspend and resume</a>.</p>
+<p>For example code, see "How to suspend an app" (<a href="hh465138(v=win.10).html" data-linktype="external">HTML</a> or <a href="hh465115(v=win.10).html" data-linktype="relative-path">XAML</a>).</p>
+<h2 id="app-visibility">App visibility</h2>
+<p>When the user switches from your app to another app, your app is no longer visible but remains in the <strong>Running</strong> state until Windows can suspend it. If the user switches away from your app but activates or switches back to it before it can suspended, the app remains in the <strong>Running</strong> state.</p>
+<p>Your app doesn't receive an activation event when app visibility changes, because the app is still running. Windows simply switches to and from the app as necessary. If your app needs to do something when the user switches away and back, it can handle the <a href="https://msdn.microsoft.com/en-us/library/Hh441213" data-linktype="external"><strong>visibilitychange</strong></a> event (for HTML) or <a href="https://msdn.microsoft.com/en-us/library/Hh702458" data-linktype="external"><strong>Window.VisibilityChanged</strong></a> event (for XAML).</p>
+<p>The visibility event is not serialized with the suspend/resume or activation events. Don't assume that these events come in a particular order.</p>
+<h2 id="app-resume">App resume</h2>
+<p>A suspended app is resumed when the user switches to it or when the device comes out of a low power state.</p>
+<p>For an enumeration of the states that your app can be in when your app is resumed, see <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external"><strong>ApplicationExecutionState</strong></a>. When an app is resumed from the <strong>Suspended</strong> state, it enters the <strong>Running</strong> state and continues from where it was when it was suspended. No app data is lost, so long as it was stored in memory. Therefore, most apps don't need to do anything when they are resumed. However, the app could have been suspended for hours or even days. So if your app has content or network connections that may have gone stale, these should be refreshed when the app resumes. If an app registered an event handler for the <a href="https://msdn.microsoft.com/en-us/library/BR242315" data-linktype="external"><strong>WebUIApplication.resuming</strong></a> event (HTML) or <a href="https://msdn.microsoft.com/en-us/library/BR242339" data-linktype="external"><strong>Application.Resuming</strong></a> event (XAML), it is called when the app is resumed from the <strong>Suspended</strong> state. You can refresh your app content and data using this event handler.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>HTML apps usually don't need to handle <a href="https://msdn.microsoft.com/en-us/library/BR242315" data-linktype="external"><strong>resuming</strong></a> specifically, because <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>activated</strong></a> fires in the same circumstances. You can use <a href="https://msdn.microsoft.com/library/br224693" data-linktype="external"><strong>ActivationKind</strong></a> info from the <strong>activated</strong> event data to determine whether the app is resuming; this pattern is shown in the default.js file for starting project templates.</p>
+<p>&nbsp;</p>
+<p>If a suspended app is activated to participate in an app contract or extension, it receives the <strong>Resuming</strong> event first, then the <strong>Activated</strong> event.</p>
+<p>When an app is suspended, it does not receive network events that it registered to receive. These events are not queued, they are simply missed. Therefore, your app should test the network status when it is resumed.</p>
+<p>For guidelines, see <a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external">Guidelines for app suspend and resume</a>.</p>
+<p>For example code, see "How to resume an app" (<a href="hh465114(v=win.10).html" data-linktype="external">HTML</a> or <a href="hh465110(v=win.10).html" data-linktype="relative-path">XAML</a>).</p>
+<p><strong>Note</strong>&nbsp;&nbsp;In Windows Phone Store apps, for a XAML app, <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> is called each time the user launches the app from Start tile or app list, even when the app is currently suspended in memory. On Windows, launching a suspended app from Start tile or app list doesn’t call this method.</p>
+<h2 id="app-close">App close</h2>
+<p>Generally, users don't need to close apps, they can let Windows manage them. However, users can choose to close an app using the close gesture or by pressing Alt+F4 on Windows or by using the task switcher on Windows Phone. You can't include any UI in your app to enable the user to close your app, or it won't pass the Store certification process.</p>
+<p>There's no special event to indicate that the user has closed an app.</p>
+<p>After an app has been closed by the user, it's suspended and terminated, and then enters the <strong>NotRunning</strong> state.</p>
+<p>In Windows&nbsp;8.1 and later, after an app has been closed by the user, the app is removed from the screen and switch list but not explicitly terminated.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;If your app depends on the closed-by-user behavior of Windows&nbsp;8, you can enable this behavior in your app when you upgrade it to Windows&nbsp;8.1. To enable the closed-by-user behavior of Windows&nbsp;8, set your Windows&nbsp;8.1 app to terminate when the last window is closed with the <a href="https://msdn.microsoft.com/en-us/library/Dn423912" data-linktype="external"><strong>ApplicationView.TerminateAppOnFinalViewClose</strong></a> property.</p>
+<p>If an app has registered an event handler for the <strong>Suspending</strong> event, it is called when the app is suspended. You can use this event handler to save relevant application and user data to persistent storage.</p>
+<p><strong>Closed-by-user behavior:</strong> We recommend that you decide how your app behaves when it's activated after being closed by the user. It may make no difference to you whether the app was terminated by Windows or by the user. If your app needs to do something different when it is closed by the user than when it is closed by Windows, you can use the activation event handler to determine whether the app was terminated by the user or by Windows. See the descriptions of <strong>ClosedByUser</strong> and <strong>Terminated</strong> states in the reference for the <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external"><strong>ApplicationExecutionState</strong></a> enumeration. If you're maintaining a Windows&nbsp;8 app, note that the handling for <strong>ClosedByUser</strong> is potentially different than for a Windows&nbsp;8.1 app.</p>
+<p>We recommend that apps not close themselves programmatically unless absolutely necessary. For example, if an app detects a memory leak, it can close itself to ensure the security of the user's personal data. When you close an app programmatically, the system treats this as an app crash.</p>
+<h2 id="app-crash">App crash</h2>
+<p>Apps are required to follow the system crash experience, which is to simply return to the Start screen. The system crash experience is designed to get users back to what they were doing as quickly as possible, so you shouldn't provide a warning dialog or other notification because that'll cause a delay for the user. The disappearance of the app should make it clear to the user that something went wrong.</p>
+<p>If your app crashes, stops responding, or generates an exception, Windows asks the user for consent to send a problem report to Microsoft. Microsoft provides a subset of the error data in the problem report to you so that you can use it to improve your app. You'll be able to see this data in your app's Quality page in your Dashboard.</p>
+<p>When the user activates an app after it crashes, its activation event handler receives an <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external"><strong>ApplicationExecutionState</strong></a> value of <strong>NotRunning</strong>, and should display its initial UI and data. After a crash, don't routinely use the app data you would have used for <strong>Resuming</strong> with <strong>Suspended</strong> because that data could be corrupt; see <a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external">Guidelines for app suspend and resume</a>.</p>
+<h2 id="app-removal">App removal</h2>
+<p>When a user deletes your app, the app is removed, along with all its local data. Removing an app doesn't affect the user's data that was stored in common locations, such as files in the Documents or Pictures libraries.</p>
+<h2 id="app-lifecycle-and-the-visual-studio-project-templates">App lifecycle and the Visual Studio project templates</h2>
+<p>For either HTML or XAML apps, basic code that is relevant for app lifecycle is provided in the starting Visual Studio project templates. The basic app handles launch activation and displays its primary UI even before you've added any of your own code. For more info, see <a href="hh758331(v=win.10).html" data-linktype="relative-path">JavaScript project templates for Store apps</a> or <a href="hh768232(v=win.10).html" data-linktype="relative-path">C#, VB, and C++ project templates for apps</a>.</p>
+<h2 id="application-lifecycle-key-apis">Application lifecycle key APIs</h2>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br224691" data-linktype="external"><strong>Windows.ApplicationModel</strong></a> namespace</li>
+<li><a href="https://msdn.microsoft.com/library/br224766" data-linktype="external"><strong>Windows.ApplicationModel.Activation</strong></a> namespace</li>
+<li><a href="https://msdn.microsoft.com/library/br205865" data-linktype="external"><strong>Windows.ApplicationModel.Core</strong></a> namespace</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR242317" data-linktype="external"><strong>Windows.UI.WebUI</strong></a> namespace (HTML)</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR242324" data-linktype="external"><strong>Windows.UI.Xaml.Application</strong></a> class (XAML)</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR209041" data-linktype="external"><strong>Windows.UI.Xaml.Window</strong></a> class (XAML)</li>
+<li><a href="br229774(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application</strong></a> namespace (HTML)</li>
+</ul>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external">Guidelines for app suspend and resume</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=258455" data-linktype="external">App activated, resume, and suspend sample (JavaScript)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464925(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464925(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh464925(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

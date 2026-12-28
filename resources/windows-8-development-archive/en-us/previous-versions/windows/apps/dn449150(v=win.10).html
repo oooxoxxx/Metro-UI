@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developing a Human Interface Device (HID) app - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>White papers</span><span class="oa-sep">&rsaquo;</span><a href="hh465413(v=win.10).html">White papers</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">White papers</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465413(v=win.10).html">White papers</a><ul class="oa-lvl"><li><a class="oa-a" href="dn785189(v=win.10).html">Create a universal Windows app to access SAP data by using SAP Gateway for Microsoft</a></li><li><a class="oa-a" href="dn640582(v=win.10).html">Using network loopback in side-loaded Windows Store apps</a></li><li><a class="oa-a" href="dn630195(v=win.10).html">Brokered Windows Runtime Components for side-loaded Windows Store apps</a></li><li><a class="oa-a" href="hh465399(v=win.10).html">Developing connected applications</a></li><li><a class="oa-a" href="hh849625(v=win.10).html">Developing secure apps</a></li><li><a class="oa-a oa-current" href="dn449150(v=win.10).html" aria-current="page">Developing a Human Interface Device (HID) app</a></li><li><a class="oa-a" href="hh465408(v=win.10).html">Windows Store apps using JavaScript versus traditional web apps</a></li><li><a class="oa-a" href="hh465404(v=win.10).html">The touch keyboard</a></li><li><a class="oa-a" href="jj856306(v=win.10).html">Managed desktop apps and Windows Runtime</a></li><li><a class="oa-a" href="dn466732(v=win.10).html">Supporting Encrypted Media Extensions with Microsoft PlayReady DRM in web browsers</a></li></ul></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Developing a Human Interface Device (HID) app</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>This article describes how to create a Windows&nbsp;8.1 app that monitors a motion sensor and triggers a brief video-capture when motion is detected. The app uses the new <a href="https://msdn.microsoft.com/en-us/library/Dn264174" data-linktype="external">HumanInterfaceDevice</a> (HID) API to monitor the sensor and the <a href="https://msdn.microsoft.com/en-us/library/BR226738" data-linktype="external">MediaCapture</a> API to create the video. It assumes that the reader is familiar with store apps, the HID protocol, and media capture.</p>
+<p>You can download the app project and source files from the samples <a href="https://go.microsoft.com/fwlink/p/?linkid=320346" data-linktype="external">gallery</a> on MSDN.</p>
+<h2 id="the-hid-infrared-sensor-app">The HID infrared-sensor app</h2>
+<p>The sample app is designed to work with an attached infrared motion-sensor. (For information about building this device, refer to the <a href="https://go.microsoft.com/fwlink/p/?linkid=323542" data-linktype="external">Building a HID Motion Sensor</a> paper.) The app monitors the motion sensor for movement, and, once detected, captures five seconds of video.</p>
+<p>The video is captured using the default camera on the Windows PC that’s running the app.</p>
+<p>The app supports three “scenarios”, and, each scenario maps to specific features in the app’s UI. In addition, each scenario maps to a corresponding XAML and CS source file. The following table lists each scenario, its purpose, and the corresponding modules.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td>Scenario</td>
+<td>Purpose</td>
+<td>Corresponding Modules</td>
+</tr>
+<tr class="even">
+<td>Device Connect</td>
+<td>Supports all aspects of connecting a HID device to a Windows&nbsp;8.1 PC. Enumerates the connected infrared sensors so that the user can select one. Establishes a device-watcher which monitors the status of the device. (The device-watcher fires an event when the user disconnects or reconnects the selected HID device.)</td>
+<td>Scenario1_DeviceConnect.xaml Scenario1_DeviceConnect.xaml.cs</td>
+</tr>
+<tr class="odd">
+<td>Sensor-Triggered Video Capture</td>
+<td>Monitors the selected motion-sensor. If the user has enabled video-captures, this module contains code that captures five-seconds of video each time motion is detected.</td>
+<td>Scenario2_SensorTriggeredVideoCapture.xaml Scenario2_SensorTriggeredVideoCapture.xaml.cs</td>
+</tr>
+<tr class="even">
+<td>Set Report Interval</td>
+<td>Allows the user to control the frequency at which the motion-sensor reports its status. (The default interval is 1 second; but, the user can choose intervals from 1 to 5 seconds.)</td>
+<td>Scenario3_SetReportInterval.xaml Scenario3_SetReportInterval.xaml.cs</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="supporting-the-device-connect-scenario">Supporting the device-connect scenario</h2>
+<p>The device-connect scenario supports several aspects of connecting a HID device to a Windows&nbsp;8.1 PC. This includes:</p>
+<ul>
+<li>Enumerating connected devices (so that the user can select one)</li>
+<li>Establishing a device-watcher for the connected device</li>
+<li>Handling disconnection of the device</li>
+<li>Handling reconnection of the device</li>
+</ul>
+<p>For the latest example of supporting device-connections, see the CustomHidDeviceAccess sample on the MSDN samples gallery. (The sample described in this article focuses on combining the use of the HID and MediaCapture APIs.)</p>
+<h3 id="establishing-a-device-connection">Establishing a device connection</h3>
+<p>The code that handles the device connection is found in three modules: Scenario1_DeviceConnect.xaml.cs, EventHandlerForDevices.cs, and DeviceList.cs. (The first module contains the primary code for this scenario; the latter two contain supporting functionality.)</p>
+<p>The first phase of the connection occurs before the UI is visible. The second phase occurs after the UI is displayed and the user is able to choose a specific device from the connected HID devices. The app displays a <strong>DeviceInstanceId</strong> string for each connected device that includes the Vendor ID (VID) and Product ID (PID) for the given device. In the case of the sample motion-sensor, this string has the form:</p>
+<pre><code class="lang-csharp">HID\VID_16C0&amp;PID_0012\6&amp;523698d&amp;0&amp;0000
+</code></pre>
+<p>The following screenshot shows the UI as it appeared after the app discovered the motion-sensor and displayed the <strong>DeviceInstanceId</strong> string.</p>
+<p><img src="images/dn449150.hidinfraredsensor1(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p><strong>The first stage of device connection</strong></p>
+<p>The following table outlines the methods which are called during the first stage of device connection (before the UI is displayed). In addition, the table lists the tasks accomplished by each method.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td>Module</td>
+<td>Method</td>
+<td>Notes</td>
+</tr>
+<tr class="even">
+<td>Scenario1_DeviceConnect.xaml.cs</td>
+<td><strong>DeviceConnect</strong></td>
+<td>Invokes the <strong>HidInfraredSensor.InitializeComponent</strong> method which initializes the app’s UI components such as the text blocks and buttons. (Note that although these components are initialized, they aren’t displayed until the <strong>SelectDeviceInList</strong> method completes.)</td>
+</tr>
+<tr class="odd">
+<td>Scenario1_DeviceConnect.xaml.cs</td>
+<td><strong>InitializeDeviceWatchers</strong></td>
+<td>Invokes the <a href="https://msdn.microsoft.com/en-us/library/Dn263798" data-linktype="external"><strong>HidDevice.GetDeviceSelector</strong></a> method to retrieve a device selector string. (The selector is required in order to create a device watcher.) Once the selector is obtained, the app invokes <a href="https://msdn.microsoft.com/en-us/library/BR225427" data-linktype="external"><strong>DeviceInformation.CreateWatcher</strong></a> to create the <strong>DeviceWatcher</strong> object and then <strong>EventHandlerForDevice.Current.AddDeviceWatcher</strong>. (This last method allows the app to monitor changes in device status.)</td>
+</tr>
+<tr class="even">
+<td>EventHandlerForDevices.cs</td>
+<td><strong>AddDeviceWatcher</strong></td>
+<td>Creates the event handlers for three device events: 1) Enumeration Completed 2) Device Added 3) Device Removed</td>
+</tr>
+<tr class="odd">
+<td>Scenario1_DeviceConnect.xaml.cs</td>
+<td><strong>SelectDeviceInList</strong></td>
+<td>This method checks to see if the user has selected a device, and, if so, it saves the index for that device.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>In terms of the HID API, the primary code of interest is found in the <strong>InitializeDeviceWatchers</strong> method. This code, in turn, invokes the <a href="https://msdn.microsoft.com/en-us/library/Dn263798" data-linktype="external"><strong>HidDevice.GetDeviceSelector</strong></a> method and passes the <em>UsagePage</em> and <em>UsageId</em> for the motion sensor:</p>
+<pre><code class="lang-csharp">private void InitalizeDeviceWatchers()
+{
+      // IR_Sensor
+      var IR_SensorSelector = HidDevice.GetDeviceSelector(IR_Sensor.Device.UsagePage, IR_Sensor.Device.UsageId);
+
+      // Create a device watcher to look for instances of the OSRFX2 device interface and IR_Sensor device
+      var IR_SensorWatcher = DeviceInformation.CreateWatcher(IR_SensorSelector);
+
+      // Allow the EventHandlerForDevice to handle device watcher events that relates or effects our device (i.e. device removal, addition, app suspension/resume)
+      EventHandlerForDevice.Current.AddDeviceWatcher(IR_SensorWatcher);
+}
+</code></pre>
+<p>The <em>UsagePage</em> and <em>UsageId</em> values are defined in the file constants.cs:</p>
+<pre><code class="lang-csharp">public class IR_Sensor
+{
+     public class Device
+     {
+        public const UInt16 Vid = 0x16C0;
+        public const UInt16 Pid = 0x0012;
+        public const UInt16 UsagePage = 0xFF55;
+        public const UInt16 UsageId = 0xA5;
+
+      }
+}
+</code></pre>
+<p>These class members correspond to values specified in the HID report descriptor that is defined in the device’s firmware:</p>
+<pre><code class="lang-csharp">hidGenericReportDescriptorPayload = new byte[]
+{
+   0x06,0x55,0xFF,     //HID_USAGE_PAGE_VENDOR_DEFINED
+   0x09,0xA5,          //HID_USAGE (vendor_defined)
+…
+</code></pre>
+<p><strong>The second stage of device connection</strong></p>
+<p>The second stage of device connection allows the user to make a selection from the list of connected devices. This stage establishes the currently selected device.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td>Module</td>
+<td>Method</td>
+<td>Notes</td>
+</tr>
+<tr class="even">
+<td>EventHandlerForDevices.cs</td>
+<td><strong>OnDeviceEnumerationComplete</strong></td>
+<td>Notifies the user that device enumeration has completed by writing a “OnDeviceEnumerationComplete” string to the Output section of the app’s window.</td>
+</tr>
+<tr class="odd">
+<td>DeviceList.cs</td>
+<td><strong>AddDeviceToList</strong></td>
+<td>Updates the internal list of devices.</td>
+</tr>
+<tr class="even">
+<td>Scenario1_DeviceConnect.xaml.cs</td>
+<td><strong>ConnectDevices_SelectChanged</strong></td>
+<td>Invoked when the user selects a device from the “Select a HID Device” list in the app’s window.</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>OpenDevice</strong></td>
+<td>Invoked by the <strong>SelectChanged</strong> method. This method, in turn, invokes the <a href="https://msdn.microsoft.com/en-us/library/Dn263788" data-linktype="external"><strong>HidDevice.FromIdAsync</strong></a> method from the HID API.</td>
+</tr>
+<tr class="even">
+<td>DeviceList.cs</td>
+<td><strong>SetCurrentDevice</strong></td>
+<td>Invoked by <strong>OpenDevice</strong>. This method saves the new device ID as a global object so that it can be accessed from the other scenarios.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>In terms of the HID API, the primary code of interest is found in the OpenDevice method. This code, in turn, invokes the <a href="https://msdn.microsoft.com/en-us/library/Dn263788" data-linktype="external"><strong>HidDevice.FromIdAsync</strong></a> method which returns a <a href="https://msdn.microsoft.com/en-us/library/Dn297657" data-linktype="external"><strong>HidDevice</strong></a> object that the app uses to: access the device, retrieve input reports, and send output reports.</p>
+<pre><code class="lang-csharp">public static async void OpenDevice(String id)
+{
+    // It is important that the FromIdAsync call is made on the UI thread because the consent prompt can only be displayed
+    // on the UI thread.
+    await MainPage.Current.Dispatcher.RunAsync(CoreDispatcherPriority.Normal, async () =&gt;
+    {
+        HidDevice device = await HidDevice.FromIdAsync(id, FileAccessMode.ReadWrite);
+
+        // Save the device from the task to a global object so that it can be used later from other scenarios
+        DeviceList.Current.SetCurrentDevice(id, device);
+
+        MainPage.Current.NotifyUser("Device " + id + " opened", NotifyType.StatusMessage);
+    });
+}
+</code></pre>
+<p><strong>Supporting the device watcher</strong></p>
+<p>Device enumeration occurs when the app is first started and begins even before the UI is displayed. After enumeration completes, the app monitors device status.</p>
+<p>Device status is reported by a <strong>DeviceWatcher</strong> object. As the name implies, this object “watches” the connected devices—if the user removes, or connects, their device the watcher reports the event to the app. (These events are only reported after the enumeration process is finished.)</p>
+<p>The code that supports watcher is found in three separate modules:</p>
+<table>
+<tbody>
+<tr class="odd">
+<td>Module</td>
+<td>Purpose</td>
+</tr>
+<tr class="even">
+<td>Scenario1_DeviceConnect.xaml.cs</td>
+<td>Displays the DeviceWatcher UI (two buttons which let the user start or stop the <strong>DeviceWatcher</strong>). Initializes the DeviceWatcher. Renders the current device status in the app’s window.</td>
+</tr>
+<tr class="odd">
+<td>EventHandlerForDevices.cs</td>
+<td>Supports the enumeration and DeviceWatcher events. A single enumeration event is fired when the enumeration completes. The DeviceWatcher events are fired when a device is removed or added.</td>
+</tr>
+<tr class="even">
+<td>DeviceList.cs</td>
+<td>Maintains a list of connected devices as well as an identifier for the current device.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p><strong>Handling device disconnect and reconnect</strong></p>
+<p>During the first phase of device connection (before the UI is displayed), the app invokes the <strong>AddDeviceWatcher</strong> method in the EventHandlerForDevices.cs module. This method establishes three event handlers:</p>
+<ol>
+<li>Enumeration Completed</li>
+<li>Device Added</li>
+<li>Device Removed</li>
+</ol>
+<p>Once the app establishes these event handlers, it can monitor the status of a connected device. In the case of device removal, or disconnection, the <strong>OnDeviceRemoved</strong> handler is invoked. This is followed by a series of additional method calls to remove the device from the internal devices list, close the device, reset the current device, and so on. The following table lists the sequence of methods as they are called when the user disconnects a device:</p>
+<table>
+<tbody>
+<tr class="odd">
+<td>Module</td>
+<td>Method</td>
+<td>Notes</td>
+</tr>
+<tr class="even">
+<td>EventHandlerForDevices</td>
+<td><strong>OnDeviceRemoved</strong></td>
+<td>The device-watcher needs to be started before device-removal is tracked.</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>RemoveDeviceFromList</strong></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>ConnectDevices_SelectChanged</strong></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>CloseDevice</strong></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>SetCurrentDevice</strong></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>CloseDevice</strong></td>
+<td>Issues “Device is Closed” message in the Output section of the app’s window.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>In the case of device connection, the <strong>OnDeviceAdded</strong> handler is invoked. This method issues an “OnDeviceAdded…” message to the Output section of the app’s window. After this, the internal list of devices is updated with the identifier for the added device.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td>Module</td>
+<td>Method</td>
+<td>Notes</td>
+</tr>
+<tr class="even">
+<td>EventHandlerForDevices</td>
+<td><strong>OnDeviceAdded</strong></td>
+<td>Issues “OnDeviceAdded:…” message to Output area of app’s window.</td>
+</tr>
+<tr class="odd">
+<td>DeviceList.cs</td>
+<td><strong>AddDeviceToList</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="supporting-the-video-capture-scenario">Supporting the video-capture scenario</h2>
+<p>The video-capture scenario monitors input reports issued by the motion-sensor and triggers a five-second video capture when motion is detected.</p>
+<p>The primary workhorse of the video capture scenario is the <strong>OnGeneralInterruptEvent</strong> handler that is found in the Scenario2_SensorTriggeredVideoCapture.xaml.cs module. The app registers this handler when the user chooses the “Enable sensor-triggered video capture” scenario and presses the “Register For Presence Detection” button.</p>
+<p><img src="images/dn449150.hidinfraredsensor2(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Once registered, this handler examines each input report issued by the sensor, and if motion is detected, it starts the five-second video capture. The video results are stored in a file named “video.mp4”.</p>
+<p><strong>Monitoring the sensor input reports</strong></p>
+<p>The sensor input reports are defined in the firmware as a 2-byte packet:</p>
+<pre><code class="lang-csharp">struct InputReport
+{
+    public byte Presence; // 1 if presence detected; 0 otherwise
+    public byte Interval; // report interval (or frequency) in seconds
+}
+</code></pre>
+<p>The first byte specifies whether motion (or “presence”) was detected. This value is 1 if the sensor detected motion and 0 if not. The second byte specifies the current report interval in units of seconds. (When the device starts, the default report interval is 1 second.)</p>
+<p>When the <strong>OnGeneralInterruptEvent</strong> handler is invoked, the second argument, eventArgs, contains the most recent input report.</p>
+<pre><code class="lang-csharp">private async void OnGeneralInterruptEvent(HidDevice sender, HidInputReportReceivedEventArgs eventArgs)
+{
+…
+</code></pre>
+<p>If you’re new to the HID protocol, you’d expect <em>eventArgs</em> to contain two bytes. However, the HID driver actually inserts a third byte at the beginning of each report. This byte specifies a report identifier. (Because our sample device supports a single input report, the identifier will always contain the value 0. And, the app ignores it.)</p>
+<p>The first task accomplished by the event handler is to extract the three bytes of data from the input report and place this data in an array of bytes:</p>
+<pre><code class="lang-csharp">// Retrieve the sensor data
+HidInputReport inputReport = eventArgs.Report;
+IBuffer buffer = inputReport.Data;
+DataReader dr = DataReader.FromBuffer(buffer);
+byte[] bytes = new byte[inputReport.Data.Length];
+dr.ReadBytes(bytes);
+</code></pre>
+<p>Once we have this data, we can examine the second byte in the array. (Remember, this byte contains a value of 1 if motion is detected; but, it set to 0 otherwise.)</p>
+<pre><code class="lang-csharp">// The first byte contains the motion data
+if ((bytes[1] == 1) &amp;&amp; !Capture) 
+{
+    Capture = true;
+…
+</code></pre>
+<p>In addition to examining the motion data from the input report, we also examine the Capture flag to ensure that a video capture isn’t already underway.</p>
+<h3 id="supporting-video-capture">Supporting video capture</h3>
+<p>Video captures are enabled through the <a href="https://msdn.microsoft.com/en-us/library/BR226738" data-linktype="external">MediaCapture</a> API. With very little code (as demonstrated in this app), it’s possible to capture video and audio segments using the default webcam on a Windows&nbsp;8.1 PC. The sample app captures a five-second video each time motion is detected; the resulting file, video.mp4, is stored in the \Videos folder of the device running the app.</p>
+<p><strong>Initializing the MediaCapture object</strong></p>
+<p>The preparatory work for the video capture is done in the <strong>RegisterForInterruptEvent</strong> method. (The app invokes this method when the user clicks the “Register For Presence Detection” button.) The media-capture code within this method:</p>
+<ol>
+<li>Creates a new MediaCapture object</li>
+<li>Initializes the object</li>
+<li>Sets an event handler that Windows triggers if the video exceeds the limitations of the device.</li>
+<li>Sets an event handler that Windows triggers if the capture fails.</li>
+</ol>
+<!-- end list -->
+<pre><code class="lang-csharp">private async void RegisterForInterruptEvent(TypedEventHandler&lt;HidDevice, HidInputReportReceivedEventArgs&gt; eventHandler)
+{
+
+    if (interruptEventHandler == null)
+    {
+            // Save the interrupt handler so we can use it to unregister
+            interruptEventHandler = eventHandler;
+
+
+                         DeviceList.Current.CurrentDevice.InputReportReceived += interruptEventHandler;
+
+             UpdateRegisterEventButton();
+
+             // Prepare for media captures
+
+             CaptureMgr = new Windows.Media.Capture.MediaCapture();
+             await CaptureMgr.InitializeAsync();
+
+             CaptureMgr.RecordLimitationExceeded += new Windows.Media.Capture.RecordLimitationExceededEventHandler(RecordLimitationExceeded); ;
+             CaptureMgr.Failed += new Windows.Media.Capture.MediaCaptureFailedEventHandler(Failed); ;
+
+             rootPage.NotifyUser("Video capture enabled." , NotifyType.StatusMessage);
+
+     }
+}
+</code></pre>
+<p>The event handlers that deal with videos that exceed device limitations, or, failed captures are found early on in the Scenario2_SensorTriggeredVideoCapture.xaml.cs file.</p>
+<p><strong>Starting and stopping the capture</strong></p>
+<p>Once the user presses the “Register For Presence Detection” button and the app executes the <strong>RegisterForInterruptEvent</strong> method, the app begins processing input reports within the OnGeneralInterruptEvent method.</p>
+<p>The capture begins when the second byte of an input report contains the value 1. The code which starts the video capture is found towards the end of <strong>OnGeneralInterruptEvent</strong>. The first time motion is detected, the app invokes <a href="https://msdn.microsoft.com/en-us/library/Hh700863" data-linktype="external"><strong>MediaCapture.StartRecordToStorageFileAsync</strong></a>.</p>
+<pre><code class="lang-csharp">…
+String fileName;
+fileName = VIDEO_FILE_NAME;                 
+m_recordStorageFile = await Windows.Storage.KnownFolders.VideosLibrary.CreateFileAsync(fileName, Windows.Storage.CreationCollisionOption.GenerateUniqueName);
+MediaEncodingProfile recordProfile = MediaEncodingProfile.CreateMp4(Windows.Media.MediaProperties.VideoEncodingQuality.Auto);
+await m_mediaCaptureMgr.StartRecordToStorageFileAsync(recordProfile, m_recordStorageFile); 
+</code></pre>
+<p>Since the device continues to send input reports regardless of whether a capture is underway, the app sets a <em>Capture</em> flag to true in order to indicate that a capture is started. This flag is necessary since the input reports may continue to report motion; but, we only want one video for a given series of positive reports.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>If you’re writing an app for a device that sends continuous data, rather than periodic data (like the sample device), multiple callbacks may trigger simultaneously. In order to prevent another concurrent thread from entering the conditional statement, a single variable (like the <em>Capture</em> flag) isn’t adequate. Instead, a lock is required.</p>
+<p>In addition to setting the <em>Capture</em> flag to prevent unwanted captures, we also need to address the potential for false captures when the Parallax PIR sensor is returning to its default state. (The device requires several seconds to accomplish this. And, during that time, it generates one or more false-positive readings.) To filter false positive readings, we’ve created a <em>delay</em> variable that specifies a delay period in seconds. We create a ThreadPoolTimer to ensure that this <em>delay</em> transpires before we reset the <em>Capture</em> flag to false.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-csharp">ThreadPoolTimer CapturePauseTimer = ThreadPoolTimer.CreateTimer(
+     async (source) =&gt;
+     {
+         Capture = false;
+          await rootPage.Dispatcher.RunAsync(
+             CoreDispatcherPriority.Normal,
+             new DispatchedHandler(() =&gt;
+             {
+                  rootPage.NotifyUser("Presence sensor enabled.", NotifyType.StatusMessage);
+              }));
+      }, delay);
+</code></pre>
+<p>We use another ThreadPoolTimer to control the duration of the video capture. When this timer completes, we invoke the <a href="https://msdn.microsoft.com/en-us/library/BR226623" data-linktype="external"><strong>MediaCapture.StopRecordAsync</strong></a> method. (The duration of this timer is specified by the <em>length</em> variable.)</p>
+<pre><code class="lang-csharp">ThreadPoolTimer VideoStopTimer = ThreadPoolTimer.CreateTimer(
+     async (source) =&gt;
+     {
+        await m_mediaCaptureMgr.StopRecordAsync();
+
+        await rootPage.Dispatcher.RunAsync(
+            CoreDispatcherPriority.Normal,
+            new DispatchedHandler(() =&gt;
+            {
+                rootPage.NotifyUser("Video capture concluded.",  NotifyType.StatusMessage);
+             }));
+      }, length);
+</code></pre>
+<h2 id="supporting-the-set-report-interval-scenario">Supporting the set report-interval scenario</h2>
+<p>The report-interval scenario sends an output report to the motion-sensor and writes the count of bytes as well as the value written to the Output area of the app’s window. The app sends an output report after the user chooses the “Set report interval” scenario, selects a value from the “Value To Write” drop down, and then presses the “Send Output Report” button.</p>
+<p><img src="images/dn449150.hidinfraredsensor3(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The primary method of the report-interval scenario is the <strong>SendNumericOutputReportAsync</strong> method that is found in the Scenario3_SetReportInterval.xaml.cs module. This method, in turn, invokes the <a href="https://msdn.microsoft.com/en-us/library/Dn263858" data-linktype="external"><strong>HidDevice.SendOutputReportAsync</strong></a> method to send an output report to the device.</p>
+<pre><code class="lang-csharp">private async Task SendNumericOutputReportAsync(Byte valueToWrite)
+{
+   var outputReport = DeviceList.Current.CurrentDevice.CreateOutputReport();
+
+   Byte[] bytesToCopy = new Byte[1];
+   bytesToCopy[0] = valueToWrite;
+
+   WindowsRuntimeBufferExtensions.CopyTo(bytesToCopy, 0, outputReport.Data, 1, 1);
+
+   uint bytesWritten = await DeviceList.Current.CurrentDevice.SendOutputReportAsync(outputReport);
+
+   rootPage.NotifyUser("Bytes written:  " + bytesWritten.ToString() + "; Value Written: " + valueToWrite.ToString(), NotifyType.StatusMessage);
+}
+</code></pre>
+<p>The device firmware processes the output report (which contains a requested report interval) and uses this value to set the frequency at which it issues input reports back to the host.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn264174" data-linktype="external">HumanInterfaceDevice</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR226738" data-linktype="external">MediaCapture</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn449150(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn449150(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn449150(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

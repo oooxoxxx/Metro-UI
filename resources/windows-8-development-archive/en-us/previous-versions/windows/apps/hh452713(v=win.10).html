@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart: Calling asynchronous APIs in C# or Visual Basic - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Asynchronous programming (Windows Runtime apps)</span><span class="oa-sep">&rsaquo;</span><a href="hh464924(v=win.10).html">Asynchronous programming (Windows Runtime apps)</a><span class="oa-sep">&rsaquo;</span><a href="hh770843(v=win.10).html">Asynchronous programming in .NET</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Asynchronous programming (Windows Runtime apps)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh464924(v=win.10).html">Asynchronous programming (Windows Runtime apps)</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh770843(v=win.10).html">Asynchronous programming in .NET</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh452713(v=win.10).html" aria-current="page">Quickstart: Calling asynchronous APIs in C# or Visual Basic</a></li></ul></li><li><a class="oa-a" href="hh700330(v=win.10).html">Asynchronous programming in JavaScript</a></li><li><a class="oa-a" href="hh780559(v=win.10).html">Asynchronous programming in C++</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Quickstart: Calling asynchronous APIs in C# or Visual Basic</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>The Windows Runtime includes many asynchronous APIs to ensure that your app remains responsive when it does work that might take an extended amount of time. This means that your app doesn't need to wait for large operations to complete before continuing execution. For example, an app that downloads info from the Internet might spend several seconds waiting for the info to arrive. If you use a synchronous method to retrieve the info, the app is blocked until the method returns. The app won't respond to user interaction and because it seems non-responsive, the user might become frustrated. By providing asynchronous APIs, the Windows Runtime helps to ensure that your app stays responsive to the user when it's performing long operations.</p>
+<p>Most of the asynchronous APIs in the Windows Runtime don't have synchronous counterparts, so you need to be sure to understand how to use the asynchronous APIs with C# or Visual Basic in your Windows Runtime app. Here we show how to call asynchronous APIs of the Windows Runtime.</p>
+<p><strong>Roadmap:</strong> How does this topic relate to others? See:</p>
+<ul>
+<li><a href="br229583(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C# or Visual Basic</a></li>
+<li><a href="hh700360(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C++</a></li>
+</ul>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>See <a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C# or Visual Basic</a>.</p>
+<h3 id="using-asynchronous-apis">Using asynchronous APIs</h3>
+<p>By convention, asynchronous methods are given names that end in "Async". You typically call asynchronous APIs in response to a user's action, such as when the user clicks a button. Calling an asynchronous method in an event handler is one of the simplest ways of using asynchronous APIs. Here we use the <strong>await</strong> operator as an example.</p>
+<p>Suppose that you have an app that lists the titles of blog posts from a certain location. The app has a <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a> that the user clicks to get the titles. The titles are displayed in a <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a>. When the user clicks the button, it is important that the app remains responsive while it waits for the info from the blog's website. To ensure this responsiveness, the Windows Runtime provides an asynchronous method, <a href="https://msdn.microsoft.com/en-us/library/BR243460" data-linktype="external"><strong>SyndicationClient.RetrieveFeedAsync</strong></a>, to download the feed.</p>
+<p>The example here gets the lists of blog posts from a blog by calling the asynchronous method, <a href="https://msdn.microsoft.com/en-us/library/BR243460" data-linktype="external"><strong>SyndicationClient.RetrieveFeedAsync</strong></a>. This is the simplest way to call an asynchronous method.</p>
+<pre><code class="lang-csharp">// Put the keyword, async on the declaration of the event handler.
+private async void Button_Click_1(object sender, RoutedEventArgs e)
+{
+
+    Windows.Web.Syndication.SyndicationClient client = new SyndicationClient();
+
+    // Force the SyndicationClient to download the information.
+    client.BypassCacheOnRetrieve = true;
+
+    Uri feedUri
+        = new Uri("https://windowsteamblog.com/windows/b/windowsexperience/atom.aspx");
+
+    try
+    {
+        // Call SyndicationClient RetrieveFeedAsync to download the list of blog posts.
+        SyndicationFeed feed = await client.RetrieveFeedAsync(feedUri);
+
+        // The rest of this method executes after await RetrieveFeedAsync completes.
+        rssOutput.Text = feed.Title.Text + Environment.NewLine;
+
+        foreach (SyndicationItem item in feed.Items)
+        {
+            rssOutput.Text += item.Title.Text + ", " +
+                             item.PublishedDate.ToString() + Environment.NewLine;
+        }
+    }
+    catch (Exception ex)
+    {
+        // Log Error.
+        rssOutput.Text =
+            "I'm sorry, but I couldn't load the page," +
+            " possibly due to network problems." +
+            "Here's the error message I received: "
+            + ex.ToString();
+    }
+}
+</code></pre>
+<pre><code>' Put the keyword, Async on the declaration of the event handler.
+Private Async Sub Button_Click_1(sender As Object, e As RoutedEventArgs)
+
+    Dim client As Windows.Web.Syndication.SyndicationClient = New SyndicationClient
+
+    ' Force the SyndicationClient to download the information.
+    client.BypassCacheOnRetrieve = True
+
+    Dim feedUri As New Uri("https://windowsteamblog.com/windows/b/windowsexperience/atom.aspx")
+
+    Try
+
+        ' Call SyndicationClient RetrieveFeedAsync to download the list of blog posts.
+        Dim feed As SyndicationFeed = Await client.RetrieveFeedAsync(feedUri)
+
+        ' The rest of this method executes after the await operation completes.
+        rssOutput.Text = feed.Title.Text &amp; vbCrLf
+
+        For Each item In feed.Items
+
+            rssOutput.Text += item.Title.Text &amp; ", " &amp;
+                              item.PublishedDate.ToString() &amp; vbCrLf
+
+        Next item
+
+
+    Catch ex As Exception
+
+        ' Log Error.
+        rssOutput.Text = "I'm sorry, but I couldn't load the page," &amp;
+                         " possibly due to network problems." &amp;
+                         "Here's the error message I received: " &amp;
+                          ex.ToString()
+
+
+    End Try
+
+End Sub
+</code></pre>
+<p>There are a couple of important things about this example. First, the line, <code>SyndicationFeed feed = await client.RetrieveFeedAsync(feedUri)</code> uses the <strong>await</strong> operator with the call to the asynchronous method, <a href="https://msdn.microsoft.com/en-us/library/BR243460" data-linktype="external"><strong>RetrieveFeedAsync</strong></a>. You can think of the <strong>await</strong> operator as telling the compiler that you are calling an asynchronous method, which causes the compiler to do some extra work so you don’t have to. Next, the declaration of the event handler includes the keyword <strong>async</strong>. You must include this keyword in the method declaration of any method in which you use the <strong>await</strong> operator. There's nothing about the <a href="https://msdn.microsoft.com/en-us/library/BR227737" data-linktype="external"><strong>Button.Click</strong></a> event handler signature that required the <strong>async</strong> keyword; <strong>async</strong> was added deliberately so that the compiler will permit calling asynchronous methods from the body of that handler. For more info about handling input events and running awaitable methods within them, see <a href="hh758286(v=win.10).html" data-linktype="relative-path">Events and routed events overview</a>.</p>
+<p>In this topic, we won't go into a lot of the details of what the compiler does with the <strong>await</strong> operator, but let's examine what your app does so that it is asynchronous and responsive. Consider what happens when you use synchronous code. For example, suppose that there is a method called <code>SyndicationClient.RetrieveFeed</code> that is synchronous. (There is no such method, but imagine that there is.) If your app included the line <code>SyndicationFeed feed = client.RetrieveFeed(feedUri)</code>, instead of <code>SyndicationFeed feed = await client.RetrieveFeedAsync(feedUri)</code>, execution of the app stops until the return value of <code>RetrieveFeed</code> is available. And while your app waits for the method to complete, it can't respond to any other events, such another <a href="https://msdn.microsoft.com/en-us/library/BR227737" data-linktype="external"><strong>Click</strong></a> event. That is, your app would be blocked until <code>RetrieveFeed</code> returns.</p>
+<p>But if you call <code>client.RetrieveFeedAsync</code>, the method initiates the retrieval and immediately returns. When you use <strong>await</strong> with <a href="https://msdn.microsoft.com/en-us/library/BR243460" data-linktype="external"><strong>RetrieveFeedAsync</strong></a>, the app temporarily exits the event handler. Then it can process other events while <strong>RetrieveFeedAsync</strong> executes asynchronously. This keeps the app responsive to the user. When <strong>RetrieveFeedAsync</strong> completes and the <a href="https://msdn.microsoft.com/en-us/library/BR243485" data-linktype="external"><strong>SyndicationFeed</strong></a> is available, the app essentially reenters the event handler where it left off, after <code>SyndicationFeed feed = await client.RetrieveFeedAsync(feedUri)</code>, and finishes the rest of the method.</p>
+<p>The nice thing about using the <strong>await</strong> operator is that the code doesn't look much different from how the code looks if you used the imaginary <code>RetrieveFeed</code> method. There are ways to write asynchronous code in C# or Visual Basic without the <strong>await</strong> operator, but the resulting code tends to emphasize the mechanics of executing asynchronously. This makes asynchronous code hard to write, hard to understand, and hard to maintain. By using the <strong>await</strong> operator, you get the benefits of an asynchronous app without making your code complex.</p>
+<h3 id="return-types-and-results-of-asynchronous-apis">Return types and results of asynchronous APIs</h3>
+<p>If you followed the link to <a href="https://msdn.microsoft.com/en-us/library/BR243460" data-linktype="external"><strong>RetrieveFeedAsync</strong></a>, you might have noticed that the return type of <strong>RetrieveFeedAsync</strong> is not a <a href="https://msdn.microsoft.com/en-us/library/BR243485" data-linktype="external"><strong>SyndicationFeed</strong></a>. Instead, the return type is <code>IAsyncOperationWithProgress&lt;SyndicationFeed, RetrievalProgress&gt;</code>. Viewed from the raw syntax, an asynchronous API returns an object that contains the result within it. While it is common, and sometimes useful, to think of an asynchronous method as being awaitable, the <strong>await</strong> operator actually operates on the method’s return value, not on the method. When you apply the <strong>await</strong> operator, you get the result of the asynchronous methods. Specifically, you get the result of calling <strong>GetResult</strong> on the object you see in the raw syntax. In the example, the <strong>SyndicationFeed</strong> is the result of <strong>RetrieveFeedAsync</strong>.</p>
+<p>When you use an asynchronous method, you can get info about its result by looking at the return type. All asynchronous APIs in the Windows Runtime return one of the following types:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br206598" data-linktype="external"><strong>IAsyncOperation&lt;TResult&gt;</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR206594" data-linktype="external"><strong>IAsyncOperationWithProgress&lt;TResult, TProgress&gt;</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br206580" data-linktype="external"><strong>IAsyncAction</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br206581" data-linktype="external"><strong>IAsyncActionWithProgress&lt;TProgress&gt;</strong></a></li>
+</ul>
+<p>The result type of an asynchronous method is the same as the <code>        TResult</code> type parameter. Types without a <code>TResult</code> don't have a result. You can think of the result as being <strong>void</strong>. In Visual Basic, a <a href="https://msdn.microsoft.com/en-us/library/831f9wka" data-linktype="external">Sub</a> procedure is equivalent to a method with a <strong>void</strong> return type</p>
+<p>The table here gives examples of asynchronous methods and lists the return type and result type of each.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Asynchronous method</th>
+<th>Return type</th>
+<th>Result type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR243460" data-linktype="external"><strong>SyndicationClient.RetrieveFeedAsync</strong></a></td>
+<td><a href="https://msdn.microsoft.com/en-us/library/BR206594" data-linktype="external"><strong>IAsyncOperationWithProgress&lt;SyndicationFeed, RetrievalProgress&gt;</strong></a></td>
+<td><a href="https://msdn.microsoft.com/en-us/library/BR243485" data-linktype="external"><strong>SyndicationFeed</strong></a></td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/library/br207852" data-linktype="external"><strong>FileOpenPicker.PickSingleFileAsync</strong></a></td>
+<td><a href="https://msdn.microsoft.com/library/br206598" data-linktype="external"><strong>IAsyncOperation&lt;StorageFile&gt;</strong></a></td>
+<td><a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR206284" data-linktype="external"><strong>XmlDocument.SaveToFileAsync</strong></a></td>
+<td><a href="https://msdn.microsoft.com/library/br206580" data-linktype="external"><strong>IAsyncAction</strong></a></td>
+<td><strong>void</strong></td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh701757" data-linktype="external"><strong>InkStrokeContainer.LoadAsync</strong></a></td>
+<td><a href="https://msdn.microsoft.com/library/br206581" data-linktype="external"><strong>IAsyncActionWithProgress&lt;UInt64&gt;</strong></a></td>
+<td><strong>void</strong></td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/library/br208135" data-linktype="external"><strong>DataReader.LoadAsync</strong></a></td>
+<td><a href="https://msdn.microsoft.com/library/br208120" data-linktype="external"><strong>DataReaderLoadOperation</strong></a>, a custom results class that implements <strong>IAsyncOperation&lt;UInt32&gt;</strong></td>
+<td><a href="https://msdn.microsoft.com/en-us/library/system.uint32(v=Win.10)" data-linktype="external"><strong>UInt32</strong></a></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Asynchronous methods that are defined in <a href="https://msdn.microsoft.com/en-us/library/BR230232" data-linktype="external"><strong>.NET for Windows Runtime apps</strong></a> have the return type <a href="https://msdn.microsoft.com/en-us/library/system.threading.tasks.task(v=Win.10)" data-linktype="external"><strong>Task</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/system.threading.tasks.task%601(v=Win.10)" data-linktype="external"><strong>Task&lt;TResult&gt;</strong></a>. Methods that return <strong>Task</strong> are similar to the asynchronous methods in the Windows Runtime that return <a href="https://msdn.microsoft.com/library/br206580" data-linktype="external"><strong>IAsyncAction</strong></a>. In each case, the result of the asynchronous method is <strong>void</strong>. The return type <strong>Task&lt;TResult&gt;</strong> is similar to <a href="https://msdn.microsoft.com/library/br206598" data-linktype="external"><strong>IAsyncOperation&lt;TResult&gt;</strong></a> in that the result of the asynchronous method when running the task is the same type as the <code>TResult</code> type parameter. For more info about using <strong>.NET for Windows Runtime apps</strong> and tasks, see <a href="br230302(v=vs.140).html" data-linktype="relative-path">.NET for Windows Runtime apps overview</a>.</p>
+<h3 id="handling-errors">Handling errors</h3>
+<p>When you use the <strong>await</strong> operator to retrieve your results from an asynchronous method, you can use a <strong>try/catch</strong> block to handle errors that occur in asynchronous methods, just as you do for synchronous methods. The previous example wraps the <strong>RetrieveFeedAsync</strong> method and <strong>await</strong> operation in a <strong>try/catch</strong> block to handle errors when an exception is thrown.</p>
+<p>When asynchronous methods call other asynchronous methods, any asynchronous method that results in an exception will be propagated to the outer methods. This means that you can put a <strong>try/catch</strong> block on the outer-most method to catch errors for the nested asynchronous methods. Again, this is similar to how you catch exceptions for synchronous methods. However, you can't use <strong>await</strong> in the <strong>catch</strong> block.</p>
+<h2 id="summary-and-next-steps">Summary and next steps</h2>
+<p>The pattern of calling an asynchronous method that we show here is the simplest one to use when you call asynchronous APIs in an event handler. You can also use this pattern when you call an asynchronous method in an overridden method that returns <strong>void</strong> or a <strong>Sub</strong> in Visual Basic.</p>
+<p>As you encounter asynchronous methods in the Windows Runtime, it is important to remember:</p>
+<ul>
+<li>By convention, asynchronous methods are given names that end in "Async".</li>
+<li>Any method that uses the <strong>await</strong> operator must have its declaration marked with the <strong>async</strong> keyword.</li>
+<li>When an app finds the <strong>await</strong> operator, the app remains responsive to user interaction while the asynchronous method executes.</li>
+<li>An asynchronous method returns an object that contains its result. In most cases, the result from the return value is what's useful, not the return value itself. You can find the result type by looking at the return type.</li>
+<li>Using asynchronous APIs and <strong>async</strong> patterns is often a way to improve the performance of your app. For more info on the performance benefits of using asynchronous APIs, see <a href="hh994635(v=win.10).html" data-linktype="relative-path">Keep the UI thread responsive</a>; that topic specifically discusses implementing logic as a <a href="https://msdn.microsoft.com/en-us/library/system.threading.tasks.task(v=Win.10)" data-linktype="external"><strong>Task</strong></a> so that it's asynchronous.</li>
+</ul>
+<p>The example in this topic outputs text that looks like this.</p>
+<pre><code>Windows Experience Blog
+PC Snapshot: Sony VAIO Y, 8/9/2011 10:26:56 AM -07:00
+Tech Tuesday Live Twitter #Chat: Too Much Tech #win7tech, 8/8/2011 12:48:26 PM -07:00
+Windows 7 themes: what’s new and what’s popular!, 8/4/2011 11:56:28 AM -07:00
+PC Snapshot: Toshiba Satellite A665 3D, 8/2/2011 8:59:15 AM -07:00
+Time for new school supplies? Find back-to-school deals on Windows 7 PCs and Office 2010, 8/1/2011 2:14:40 PM -07:00
+Best PCs for blogging (or working) on the go, 8/1/2011 10:08:14 AM -07:00
+Tech Tuesday – Blogging Tips and Tricks–#win7tech, 8/1/2011 9:35:54 AM -07:00
+PC Snapshot: Lenovo IdeaPad U460, 7/29/2011 9:23:05 AM -07:00
+GIVEAWAY: Survive BlogHer with a Sony VAIO SA and a Samsung Focus, 7/28/2011 7:27:14 AM -07:00
+3 Ways to Stay Cool This Summer, 7/26/2011 4:58:23 PM -07:00
+Getting RAW support in Photo Gallery &amp; Windows 7 (…and a contest!), 7/26/2011 10:40:51 AM -07:00
+Tech Tuesdays Live Twitter Chats: Photography Tips, Tricks and Essentials, 7/25/2011 12:33:06 PM -07:00
+3 Tips to Go Green With Your PC, 7/22/2011 9:19:43 AM -07:00
+How to: Buy a Green PC, 7/22/2011 9:13:22 AM -07:00
+Windows 7 themes: the distinctive artwork of Cheng Ling, 7/20/2011 9:53:07 AM -07:00
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="br229583(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C# or Visual Basic</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=204847" data-linktype="external">Task-based Asynchronous Pattern (TAP) - whitepaper</a></p>
+<p><a href="jj712233(v=win.10).html" data-linktype="relative-path">Reversi sample feature scenarios: asynchronous code</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452713(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452713(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh452713(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

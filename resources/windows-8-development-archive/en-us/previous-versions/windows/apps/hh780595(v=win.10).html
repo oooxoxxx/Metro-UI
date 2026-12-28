@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to secure socket connections with TLS/SSL - How to secure socket connections with TLS/SSL (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229565(v=win.10).html">How tos (HTML)</a><span class="oa-sep">&rsaquo;</span><a href="br211370(v=win.10).html">Connecting to networks and web services</a><span class="oa-sep">&rsaquo;</span><a href="hh452977(v=win.10).html">Connecting with sockets</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a oa-ancestor" href="br229565(v=win.10).html">How tos (HTML)</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263202(v=win.10).html">App features, start to finish</a></li><li><a class="oa-a" href="br211362(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh465228(v=win.10).html">Defining app resources</a></li><li><a class="oa-a" href="hh700412(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="br229561(v=win.10).html">Working with data and files</a></li><li><a class="oa-a oa-ancestor" href="br211370(v=win.10).html">Connecting to networks and web services</a><ul class="oa-lvl"><li><a class="oa-a" href="hh452752(v=win.10).html">Adding support for networking</a></li><li><a class="oa-a" href="hh761502(v=win.10).html">Connecting to web services</a></li><li><a class="oa-a oa-ancestor" href="hh452977(v=win.10).html">Connecting with sockets</a><ul class="oa-lvl"><li><a class="oa-a" href="hh452996(v=win.10).html">How to connect with a stream socket</a></li><li><a class="oa-a" href="hh452986(v=win.10).html">How to connect with a datagram socket</a></li><li><a class="oa-a" href="hh780596(v=win.10).html">How to use advanced socket controls</a></li><li><a class="oa-a oa-current" href="hh780595(v=win.10).html" aria-current="page">How to secure socket connections with TLS/SSL</a></li><li><a class="oa-a" href="jj710177(v=win.10).html">How to set timeouts on socket operations</a></li></ul></li><li><a class="oa-a" href="hh761442(v=win.10).html">Connecting with WebSockets</a></li><li><a class="oa-a" href="hh770853(v=win.10).html">Using Windows Live Services to personalize apps</a></li><li><a class="oa-a" href="dn263160(v=win.10).html">Connecting to Azure Mobile Services</a></li><li><a class="oa-a" href="hh465229(v=win.10).html">Supporting Proximity and tapping</a></li><li><a class="oa-a" href="hh452983(v=win.10).html">Accessing network connection state and managing network costs</a></li><li><a class="oa-a" href="hh452973(v=win.10).html">Accessing and managing syndicated content</a></li></ul></li><li><a class="oa-a" href="br211367(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770838(v=win.10).html">Launching, resuming and multitasking</a></li><li><a class="oa-a" href="hh465132(v=win.10).html">Adding multimedia</a></li><li><a class="oa-a" href="br211360(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><a class="oa-a" href="jj193599(v=win.10).html">Adding trials, in-app products, and ads</a></li><li><a class="oa-a" href="hh465006(v=win.10).html">Globalizing your app</a></li></ul></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to secure socket connections with TLS/SSL (HTML)</h1>
+<p>This topic shows how to secure stream socket connections with TLS/SSL when using the <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a> feature in a Windows Store app.</p>
+<h2 id="what-you-need-to-know">What you need to know</h2>
+<h3 id="technologies">Technologies</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/br226960(v=win.10)" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a></p>
+<p>Enables network communications using sockets and WebSockets.</p>
+</li>
+</ul>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>The following examples in this topic are provided in JavaScript. A basic understanding of sockets and the use of SSL/TLS is recommended.</li>
+</ul>
+<h3 id="overview-of-a-ssltls-connection">Overview of a SSL/TLS connection</h3>
+<p>Secure Sockets Layer (SSL) and the more recent Transport Layer Security (TLS) are cryptographic protocols designed to provide authentication and encryption for network communication. These protocols are designed to prevent eavesdropping and tampering when sending and receiving network data. These protocols use a client-server model for the protocol exchanges. These protocols also use digital certificates and certificate authorities to verify that the server is who it claims to be. The TLS protocol is documented in IETF <a href="https://go.microsoft.com/fwlink/p/?linkid=254736" data-linktype="external">RFC 5246</a>. The earlier SSL protocol was documented by Netscape Communications. SSL is commonly used to refer to both of these protocols.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a> object can be configured to use SSL/TLS for communications between the client and the server. This support for SSL/TLS is limited to using the <strong>StreamSocket</strong> object as the client in the SSL/TLS negotiation. SSL/TLS cannot currently be used by the <a href="https://msdn.microsoft.com/en-us/library/br226906(v=win.10)" data-linktype="external"><strong>StreamSocketListener</strong></a> with the <strong>StreamSocket</strong> created when a connection is received to enable SSL/TLS on the <strong>StreamSocket</strong> created, since the SSL/TLS negotiation as a server is not implemented for a <strong>StreamSocket</strong>. The client support for SSL/TLS does not include the ability to use client certificates.</p>
+<p>There are two ways to secure a <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a> connection with SSL/TLS:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/hh701504(v=win.10)" data-linktype="external"><strong>ConnectAsync</strong></a> - Make the initial connection to a network service and negotiate immediately to use SSL/TLS for all communications.</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/br226922(v=win.10)" data-linktype="external"><strong>UpgradeToSslAsync</strong></a> - Connect initially to a network service without encryption. The app may send or receive data. Then, upgrade the connection to use SSL/TLS for all further communications.</li>
+</ul>
+<h3 id="use-connectasync">Use ConnectAsync</h3>
+<p>Establishes the initial connection with a network service and then negotiates immediately to use SSL/TLS for all communications. There are two <a href="https://msdn.microsoft.com/en-us/library/hh701504(v=win.10)" data-linktype="external"><strong>ConnectAsync</strong></a> methods that support passing a <em>protectionLevel</em> parameter:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/hh701511(v=win.10)" data-linktype="external"><strong>ConnectAsync(EndpointPair, SocketProtectionLevel)</strong></a> - Starts an asynchronous operation on a <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a> object to connect to a remote network destination specified as an <a href="https://msdn.microsoft.com/en-us/library/hh700953(v=win.10)" data-linktype="external"><strong>EndpointPair</strong></a> object and a <a href="https://msdn.microsoft.com/en-us/library/br226880(v=win.10)" data-linktype="external"><strong>SocketProtectionLevel</strong></a>.</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/br226916(v=win.10)" data-linktype="external"><strong>ConnectAsync(HostName, String, SocketProtectionLevel)</strong></a> - Starts an asynchronous operation on a <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a> object to connect to a remote destination specified by a remote hostname, a remote service name, and a <a href="https://msdn.microsoft.com/en-us/library/br226880(v=win.10)" data-linktype="external"><strong>SocketProtectionLevel</strong></a>.</li>
+</ul>
+<p>If the <em>protectionLevel</em> parameter is set to <strong>Windows.Networking.Sockets.SocketProtectionLevel.Ssl</strong> when calling either of the above <a href="https://msdn.microsoft.com/en-us/library/hh701504(v=win.10)" data-linktype="external"><strong>ConnectAsync</strong></a> methods, the <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a> that must use SSL/TLS for encryption. This value requires encryption and never allows a NULL cipher to be used.</p>
+<p>The normal sequence to use with one of these <a href="https://msdn.microsoft.com/en-us/library/hh701504(v=win.10)" data-linktype="external"><strong>ConnectAsync</strong></a> methods is the same.</p>
+<ul>
+<li>Create a <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a>.</li>
+<li>If an advanced option on the socket is needed, use the <a href="https://msdn.microsoft.com/en-us/library/br226917(v=win.10)" data-linktype="external"><strong>StreamSocket.Control</strong></a> property to get the <a href="https://msdn.microsoft.com/en-us/library/br226893(v=win.10)" data-linktype="external"><strong>StreamSocketControl</strong></a> instance associated with a <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a> object. Set a property on the <strong>StreamSocketControl</strong>.</li>
+<li>Call one of the above <a href="https://msdn.microsoft.com/en-us/library/hh701504(v=win.10)" data-linktype="external"><strong>ConnectAsync</strong></a> methods to start an operation to connect to a remote destination and immediately negotiate the use of SSL/TLS.</li>
+</ul>
+<p>The following example creates a <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a> and tries to establish a connection to the network service and negotiate immediately to use SSL/TLS. If the negotiation is successful, all network communication using the <strong>StreamSocket</strong> between the client the network server will be encrypted.</p>
+<pre><code class="lang-jscript">
+
+    // Define some global variables that can be used from
+    // multiple functions as needed 
+    var clientSocket = null;
+    var serverHostName = null;
+    var serverServiceName = null;
+
+
+    function openClient() {
+        clientSocket = new Windows.Networking.Sockets.StreamSocket();
+        // Try to connect to contoso using HTTPS (port 443)
+        serverHostName = new Windows.Networking.HostName("www.contoso.com");
+        serverServiceName = "https";
+
+        // Call connectAsync method with SSL
+        clientSocket.connectAsync(serverHostName, serverServiceName, Sockets.SocketProtectionLevel.Ssl).done(onClientAccept, onConnectError);
+    }
+
+    // For simplicity, the sample omits implementation of the
+    // displayStatus method used to display status and error messages 
+
+    // If the client connection was accepted, display
+    // a message to the user
+    function onClientAccept() {
+        socketSample.displayStatus("Client: connection completed.");
+    }
+
+    // The connection failed so display an error message
+    // Could retry the connection, but for this simple example
+    // just close the socket.
+    function onConnectError(reason) {
+       socketsSample.displayStatus(reason);
+       clientSocket.close();
+       clientSocket = null; 
+    }
+</code></pre>
+<h3 id="use-upgradetosslasync">Use UpgradeToSslAsync</h3>
+<p>Establishes an initial connection to a network service without encryption. The app may send or receive some data, then upgrade the connection to use SSL/TLS for all further communications. This uses the following method:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/br226922(v=win.10)" data-linktype="external"><strong>UpgradeToSslAsync</strong></a> - Starts an asynchronous operation to upgrade to use SSL on a <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a> object.</li>
+</ul>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/br226922(v=win.10)" data-linktype="external"><strong>UpgradeToSslAsync</strong></a> method takes two parameters. The <em>protectionLevel</em> parameter indicates the protection level desired. The <em>validationHostName</em> parameter is the hostname of the remote network destination that is used for validation when upgrading to SSL. Normally the <em>validationHostName</em> would be the same hostname that the app used to initially establish the connection. If the <em>protectionLevel</em> parameter is set to <strong>Windows.System.Socket.SocketProtectionLevel.Ssl</strong> when calling the above <strong>UpgradeToSslAsync</strong> method, the <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a> must use the SSL/TLS for encryption. This value requires encryption and never allows a NULL cipher to be used.</p>
+<p>The normal sequence to use with the <a href="https://msdn.microsoft.com/en-us/library/br226922(v=win.10)" data-linktype="external"><strong>UpgradeToSslAsync</strong></a> method is as follows:</p>
+<ul>
+<li>Create a <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a>.</li>
+<li>If an advanced option on the socket is needed, use the <a href="https://msdn.microsoft.com/en-us/library/br226917(v=win.10)" data-linktype="external"><strong>StreamSocket.Control</strong></a> property to get the <a href="https://msdn.microsoft.com/en-us/library/br226893(v=win.10)" data-linktype="external"><strong>StreamSocketControl</strong></a> instance associated with a <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a> object. Set a property on the <strong>StreamSocketControl</strong>.</li>
+<li>If any data needs to be sent and received unencrypted, send it now.</li>
+<li>Call the <a href="https://msdn.microsoft.com/en-us/library/br226922(v=win.10)" data-linktype="external"><strong>UpgradeToSslAsync</strong></a> method to start an operation to upgrade the connection to use SSL/TLS.</li>
+</ul>
+<p>The following example creates a <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a>, tries to establish a connection to the network service, sends some initial data, and then negotiates to use SSL/TLS. If the negotiation is successful, all network communication using the <strong>StreamSocket</strong> between the client and the network server will be encrypted.</p>
+<pre><code class="lang-jscript">
+
+    // Define some global variables that can be used from
+    // multiple functions as needed
+    var clientSocket = null;
+    var serverHostName = null;
+    var serverServiceName = null;
+
+    function openClient() {
+        clientSocket = new Windows.Networking.Sockets.StreamSocket();
+        // Try to connect to contoso initially using HTTP
+        serverHostName = new Windows.Networking.HostName("www.contoso.com");
+        serverServiceName = "http";
+
+        // Call ConnectAsync method to establish initial connection
+        clientSocket.connectAsync(serverHostName, serverServiceName).done(onClientAccept, onConnectError);
+    }
+
+    // For simplicity, the sample omits implementation of the
+    // displayStatus method used to display status and error messages 
+
+    // If the client connection was accepted, display
+    // a message to the user
+    function onClientAccept() {
+        socketSample.displayStatus("Client: connection completed.");
+        sendHello();
+    }
+
+    // The connection failed so display an error message
+    // We could retry the connection, but for this simple example
+    // we just close the socket.
+    function onConnectError(reason) {
+        socketsSample.displayStatus(reason);
+        clientSocket.close();
+        clientSocket = null; 
+    }
+
+    // Send some data in a simple format that is
+    // the length of the string of data in a 4-byte integer
+    // followed by the string
+    function sendHello() {
+        if (!clientSocket) {
+            socketsSample.displayStatus("Client: you must connect the client before using it.");
+            return;
+        }
+        var writer = new Windows.Storage.Streams.DataWriter(socketsSample.clientSocket.outputStream);
+        var string = "Hello World ☺ ";
+        var len = writer.measureString(string); // Gets the UTF-8 string length.
+        writer.writeInt32(len);
+        writer.writeString(string);
+        socketsSample.displayStatus("Client: sending hello.");
+        writer.storeAsync().done(onStore, onSendError);
+        writer.detachStream(); // Detach stream, if not, DataWriter destructor will close it.
+    }
+
+    function onStore() {
+        socketsSample.displayStatus("Client: sent hello.");
+        upgradeClient();
+    }
+
+    function onSendError(reason) {
+        socketsSample.displayStatus(reason);
+        clientSocket.close();
+        clientSocket = null; 
+    }
+
+    function upgradeClient() {
+        if (!clientSocket) {
+            socketsSample.displayStatus("Client: you must connect the client before using it.");
+            return;
+        }
+        var validationName = serverHostName;
+        upgradeToSslAsync(SocketProtectionLevel.Ssl, serverHostName).done(onUpgradeAccept, onUpgradeError);
+    }         
+
+    // If upgrade to SSL was successful, display message to user
+    function onUpgradeAccept() {
+        socketSample.displayStatus("Client: upgrade to SSL completed.");
+    }
+
+    // The upgrade connection failed so display an error message
+    // We could retry the upgrade possibly changing the validationHostname, 
+    // but for this simple example we just close the socket.
+    function onUpgradeError(reason) {
+        socketsSample.displayStatus(reason);
+        clientSocket.close();
+        clientSocket = null; 
+    }
+</code></pre>
+<h2 id="remarks">Remarks</h2>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/br226880(v=win.10)" data-linktype="external"><strong>SocketProtectionLevel</strong></a> enumeration has several possible values:</p>
+<ul>
+<li><p><strong>PlainSocket</strong> - A plain socket with no encryption.</p>
+</li>
+<li><p><strong>Ssl</strong> - A socket that must use the SSL/TLS for encryption. This value requires encryption and never allows a NULL cipher.</p>
+<p>This value supports the SSL 3.0 and TLS 1.0 protocols and all encryption ciphers installed on the system except the NULL cipher.</p>
+</li>
+<li><p><strong>SslAllowNullEncryption</strong> - A socket that prefers to use the SSL/TLS for encryption. This value prefers that full encryption be used, but allows a NULL cipher (no encryption) based on the server configuration.</p>
+</li>
+<li><p><strong>BluetoothEncryptionAllowNullAuthentication</strong> - A Bluetooth socket that prefers that encryption be used, but allows a NULL cipher (no encryption) based on the configuration of the target server.</p>
+</li>
+<li><p><strong>BluetoothEncryptionWithAuthentication</strong> - A Bluetooth socket that must use encryption. This value requires encryption and never allows a NULL cipher.</p>
+</li>
+<li><p><strong>Ssl3AllowWeakEncryption</strong> - A TCP socket that must use SSL for encryption. This value supports the SSL 3.0 protocol and all encryption ciphers installed on the system except the NULL cipher. This value allows RC4 and other weak ciphers which are considered insecure.</p>
+</li>
+<li><p><strong>Tls10</strong> - A TCP socket that must use SSL for encryption. This value supports the TLS 1.0 protocol and all encryption ciphers installed on the system except RC4, other weak ciphers, and the NULL cipher.</p>
+</li>
+<li><p><strong>Tls11</strong> - A TCP socket that must use SSL for encryption. This value supports the TLS 1.1 and TLS 1.0 protocols and all encryption ciphers installed on the system except RC4, other weak ciphers, and the NULL cipher.</p>
+</li>
+<li><p><strong>Tls12</strong> - A TCP socket that must use SSL for encryption. This value supports the TLS 1.2, TLS 1.1 and TLS 1.0 protocols and all encryption ciphers installed on the system except RC4, other weak ciphers, and the NULL cipher.</p>
+</li>
+</ul>
+<p>The <strong>SslAllowNullEncryption</strong> value is not normally used since it would allow a NULL cipher to be used, which represents no encryption, so network communication might not be encrypted. The <strong>SslAllowNullEncryption</strong> value does allow the SSL/TLS negotiation to validate the server based on the server digital certificate and the certificate authority.</p>
+<p>The SSL strength actually negotiated using <a href="https://msdn.microsoft.com/en-us/library/hh701504(v=win.10)" data-linktype="external"><strong>ConnectAsync</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/br226922(v=win.10)" data-linktype="external"><strong>UpgradeToSslAsync</strong></a> can be determined by getting the <a href="https://msdn.microsoft.com/en-us/library/hh967868(v=win.10)" data-linktype="external"><strong>StreamSocketinformation.ProtectionLevel</strong></a> property.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Other</strong></p>
+<p><a href="hh452977(v=win.10).html" data-linktype="relative-path">Connecting with sockets</a></p>
+<p><a href="hh452986(v=win.10).html" data-linktype="relative-path">How to connect with a datagram socket</a></p>
+<p><a href="hh452996(v=win.10).html" data-linktype="relative-path">How to connect with a stream socket</a></p>
+<p><a href="hh780596(v=win.10).html" data-linktype="relative-path">How to use advanced socket controls</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/br226880(v=win.10)" data-linktype="external"><strong>SocketProtectionLevel</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/hh701504(v=win.10)" data-linktype="external"><strong>StreamSocket.ConnectAsync</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/br226922(v=win.10)" data-linktype="external"><strong>StreamSocket.UpgradeToSslAsync</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/hh967868(v=win.10)" data-linktype="external"><strong>StreamSocketinformation.ProtectionLevel</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/br226960(v=win.10)" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=243037" data-linktype="external">StreamSocket sample</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh780595(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh780595(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh780595(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

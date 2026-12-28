@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symmetric key encryption - Symmetric key encryption (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Cryptography and PKI</span><span class="oa-sep">&rsaquo;</span><a href="hh464964(v=win.10).html">Cryptography and PKI</a><span class="oa-sep">&rsaquo;</span><a href="hh464976(v=win.10).html">Encryption</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-ancestor oa-nolink">Cryptography and PKI</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh464964(v=win.10).html">Cryptography and PKI</a><ul class="oa-lvl"><li><a class="oa-a" href="hh464989(v=win.10).html">Introduction to app security</a></li><li><a class="oa-a" href="hh464946(v=win.10).html">Common security scenarios</a></li><li><a class="oa-a oa-ancestor" href="hh464976(v=win.10).html">Encryption</a><ul class="oa-lvl"><li><a class="oa-a" href="hh464913(v=win.10).html">Algorithms and keys</a></li><li><a class="oa-a oa-current" href="hh465063(v=win.10).html" aria-current="page">Symmetric key encryption</a></li><li><a class="oa-a" href="hh464928(v=win.10).html">Asymmetric key encryption</a></li><li><a class="oa-a" href="hh464970(v=win.10).html">Data protection API</a></li></ul></li><li><a class="oa-a" href="hh464996(v=win.10).html">MACs, hashes, and signatures</a></li><li><a class="oa-a" href="hh464941(v=win.10).html">Certificates</a></li><li><a class="oa-a" href="hh465003(v=win.10).html">Manifest capabilities and extensions</a></li><li><a class="oa-a" href="hh465017(v=win.10).html">Samples</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Symmetric key encryption (Windows Runtime apps)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Symmetric key encryption, also called secret key encryption, requires that the key used for encryption also be used for decryption. You can use a <a href="https://msdn.microsoft.com/en-us/library/BR241537" data-linktype="external"><strong>SymmetricKeyAlgorithmProvider</strong></a> object to specify a symmetric algorithm and create or import a key. You can use static methods on the <a href="https://msdn.microsoft.com/en-us/library/BR241490" data-linktype="external"><strong>CryptographicEngine</strong></a> class to encrypt and decrypt data by using the algorithm and key.</p>
+<h2 id="symmetric-block-ciphers">Symmetric block ciphers</h2>
+<p>Symmetric key encryption typically uses block ciphers and block cipher modes. A block cipher is a symmetric encryption function that operates on fixed size blocks. If the message you want to encrypt is longer than the block length, you must use a block cipher mode. A block cipher mode is a symmetric encryption function built by using a block cipher. It encrypts plaintext as a series of fixed size blocks. The following modes are supported for apps:</p>
+<ul>
+<li>The ECB (electronic codebook) mode encrypts each block of the message separately. This is not considered a secure encryption mode.</li>
+<li>The CBC (cipher block chaining) mode uses the previous ciphertext block to obfuscate the current block. You must determine what value to use for the first block. This value is called the initialization vector (IV).</li>
+<li>The CCM (counter with CBC-MAC) mode combines the CBC block cipher mode with a message authentication code (MAC).</li>
+<li>The GCM (Galois counter mode) mode combines the counter encryption mode with the Galois authentication mode.</li>
+</ul>
+<p>Some modes such as CBC require that you use an initialization vector (IV) for the first ciphertext block. The following are common initialization vectors. You specify the IV when calling the <a href="https://msdn.microsoft.com/en-us/library/BR241494" data-linktype="external"><strong>Encrypt</strong></a> method on the <a href="https://msdn.microsoft.com/en-us/library/BR241490" data-linktype="external"><strong>CryptographicEngine</strong></a> class. For most cases it is important that the IV never be reused with the same key.</p>
+<ul>
+<li>Fixed uses the same IV for all messages to be encrypted. This leaks information and its use is not recommended.</li>
+<li>Counter increments the IV for each block.</li>
+<li>Random creates a pseudorandom IV. You can use the <a href="https://msdn.microsoft.com/en-us/library/BR241392" data-linktype="external"><strong>GenerateRandom</strong></a> method on the <a href="https://msdn.microsoft.com/en-us/library/BR227092" data-linktype="external"><strong>CryptographicBuffer</strong></a> class to create the IV.</li>
+<li>Nonce-Generated uses a unique number for each message to be encrypted. Typically, the nonce is a modified message or transaction identifier. The nonce does not have to be kept secret, but it should never be reused under the same key.</li>
+</ul>
+<p>Most modes require that the length of the plaintext be an exact multiple of the block size. This usually requires that you pad the plaintext to obtain the appropriate length.</p>
+<h2 id="symmetric-stream-ciphers">Symmetric stream ciphers</h2>
+<p>While block ciphers encrypt fixed size blocks of data, stream ciphers are symmetric encryption functions that combine plaintext bits with a pseudorandom bit stream (called a key stream) to generate the ciphertext. Some block cipher modes such as output feedback mode (OTF) and counter mode (CTR) effectively turn a block cipher into a stream cipher. Actual stream ciphers such as RC4, however, typically operate at higher speeds than block cipher modes are capable of achieving.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh464976(v=win.10).html" data-linktype="relative-path">Encryption</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465063(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465063(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh465063(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

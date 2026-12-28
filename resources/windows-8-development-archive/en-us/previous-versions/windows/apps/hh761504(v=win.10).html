@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecting to web services - Connecting to web services (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229573(v=win.10).html">Connecting to networks and web services</a><span class="oa-sep">&rsaquo;</span><span>Connecting to web services</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a oa-ancestor" href="br229573(v=win.10).html">Connecting to networks and web services</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Adding support for networking</span></li><li><span class="oa-a oa-ancestor oa-nolink">Connecting to web services</span><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh761504(v=win.10).html" aria-current="page">Connecting to web services</a><ul class="oa-lvl"><li><a class="oa-a" href="dn440594(v=win.10).html">How to connect to an HTTP server using Windows.Web.Http</a></li><li><a class="oa-a" href="hh770550(v=win.10).html">How to connect using XML HTTP Request and IXMLHTTPRequest2</a></li><li><a class="oa-a" href="dn468259(v=win.10).html">How to connect to Bing Maps using Windows::Web::Http:HttpClient</a></li><li><a class="oa-a" href="dn423314(v=win.10).html">How to connect to Bing Maps using the C++ REST SDK</a></li><li><a class="oa-a" href="dn469431(v=win.10).html">Connecting to an HTTP server using System.Net.Http.HttpClient</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Connecting with sockets</span></li><li><span class="oa-a oa-nolink">Connecting with WebSockets</span></li><li><span class="oa-a oa-nolink">Using Windows Live Services to personalize apps</span></li><li><span class="oa-a oa-nolink">Connecting to mobile services</span></li><li><span class="oa-a oa-nolink">Proximity and tapping</span></li><li><span class="oa-a oa-nolink">Accessing network connection state and managing network costs</span></li><li><span class="oa-a oa-nolink">Accessing and managing syndicated content</span></li></ul></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Connecting to web services (XAML)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<h2 id="purpose">Purpose</h2>
+<p>These topics demonstrate a variety of ways to connect your app to a web service. The default choice is to use <a href="https://msdn.microsoft.com/en-us/library/Dn298639" data-linktype="external"><strong>Windows.Web.Http.HttpClient</strong></a>, a new Windows Runtime class which is available for all languages. Apps that use C++ and XAML can also use the <a href="https://msdn.microsoft.com/library/jj988008(v=vs.120).aspx" data-linktype="external">C++ REST SDK</a> to create reusable code that will run in desktop applications or apps on downlevel editions of Windows as well as Linux. C++ apps that only target Windows 8, and desktop applications that target Windows 8 and later, can also use the <a href="https://msdn.microsoft.com/library/windows/desktop/hh831151(v=vs.85).aspx" data-linktype="external">IXMLHttpRequest2</a> COM interface.</p>
+<p>The following table summarizes which API is supported on which platform (* = not recommended for apps).</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>API</th>
+<th>Languages</th>
+<th>Platform</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298639" data-linktype="external"><strong>Windows.Web.Http.HttpClient</strong></a></p></td>
+<td>C#, Visual Basic, C++</td>
+<td>Windows&nbsp;8.1, Windows Server&nbsp;2012&nbsp;R2, Windows Phone 8.1</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/library/system.net.http.httpclient.aspx" data-linktype="external">System.Net.Http.HttpClient</a></p></td>
+<td>C#, Visual Basic</td>
+<td>Windows&nbsp;8.1*, Windows Server&nbsp;2012&nbsp;R2*, Windows&nbsp;8, Windows Server&nbsp;2012, Windows 7 SP1, Windows Server 2008 R2 SP1, Windows Server 2008 SP 2, Windows Vista SP 2</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh831163" data-linktype="external">XML HTTP Extended Request (IXMLHttpRequest2)</a></td>
+<td>C++</td>
+<td>Windows&nbsp;8.1*, Windows Server&nbsp;2012&nbsp;R2*,Windows&nbsp;8, Windows Server&nbsp;2012</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/library/jj988008(v=vs.120).aspx" data-linktype="external">C++ REST SDK</a></p></td>
+<td>C++</td>
+<td>Windows&nbsp;8.1, Windows Server&nbsp;2012&nbsp;R2, Windows&nbsp;8, Windows Server&nbsp;2012, Windows 7 SP 1, Windows Server 2008 R2 SP1, Windows Server 2008 SP 2, Windows Vista SP 2, Linux</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="in-this-section">In this section</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Topic</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><a href="dn440594(v=win.10).html" data-linktype="relative-path">How to connect to an HTTP server using Windows.Web.Http</a></p></td>
+<td><p>Send a GET request to a web service and retrieve the response using the <a href="https://msdn.microsoft.com/en-us/library/Dn298639" data-linktype="external"><strong>Windows.Web.Http.HttpClient</strong></a> class in the <a href="https://msdn.microsoft.com/en-us/library/Dn279692" data-linktype="external"><strong>Windows.Web.Http</strong></a> namespace.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="hh770550(v=win.10).html" data-linktype="relative-path">How to connect using XML HTTP Request and IXMLHTTPRequest2</a></p></td>
+<td><p>Use <a href="https://msdn.microsoft.com/en-us/library/Hh831163" data-linktype="external">XML HTTP Extended Request</a> and the <a href="https://msdn.microsoft.com/en-us/library/Hh831151" data-linktype="external"><strong>IXMLHTTPRequest2</strong></a> interface to send HTTP GET and POST requests to a web service using C++ in a Windows Runtime app.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="dn468259(v=win.10).html" data-linktype="relative-path">How to connect to Bing Maps using Windows::Web::Http:HttpClient</a></p></td>
+<td><p>Connect to Bing Maps using the <a href="https://msdn.microsoft.com/en-us/library/Dn298639" data-linktype="external"><strong>Windows::Web::Http::HttpClient</strong></a> class in the <strong>Windows::Web::Http::HttpClient</strong> namespace.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="dn423314(v=win.10).html" data-linktype="relative-path">How to connect to Bing Maps using the C++ REST SDK</a></p></td>
+<td><p>Use the <a href="https://msdn.microsoft.com/library/vstudio/jj969455(v=vs.120).aspx" data-linktype="external">C++ REST SDK</a> to connect to Bing Maps using C++ in a Windows Store app.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="dn469431(v=win.10).html" data-linktype="relative-path">Connecting to an HTTP server using System.Net.Http.HttpClient</a></p></td>
+<td><p>Use <a href="https://go.microsoft.com/fwlink/p/?linkid=241637" data-linktype="external">System.Net.Http.HttpClient</a> to connect to a web service using C# or Visual Basic in a Windows Store app.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="developer-audience">Developer audience</h2>
+<p>Developers using VB/C#/C++ and XAML interested in creating Windows Runtime apps that connect to a web service.</p>
+<p>The following information applies to Windows Runtime apps written in C++/XAML and apps using the .NET Framework&nbsp;4.5 in C# or Visual Basic.</p>
+<p>For more information on how to connect to a web service for Windows Runtime apps written in JavaScript and HTML, see <a href="hh761502(v=win.10).html" data-linktype="external">Connecting to a web service Windows Runtime app using JavaScript</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Other resources</strong></p>
+<p><a href="hh452752(v=win.10).html" data-linktype="external">Adding support for networking</a></p>
+<p><a href="hh761502(v=win.10).html" data-linktype="external">Connecting to web services Windows Runtime app using JavaScript</a></p>
+<p><a href="hh770532(v=win.10).html" data-linktype="external">How to configure network capabilities</a></p>
+<p><a href="hh771189(v=win.10).html" data-linktype="external">How to set background connectivity options</a></p>
+<p><a href="hh770534(v=win.10).html" data-linktype="external">Troubleshoot and debug network connections</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh831151" data-linktype="external"><strong>IXMLHTTPRequest2 interface</strong></a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=227894" data-linktype="external">System.Net.Http</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=241636" data-linktype="external">System.Net.Http.Headers</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=241637" data-linktype="external">System.Net.Http.HttpClient</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn279692" data-linktype="external"><strong>Windows.Web.Http</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn298623" data-linktype="external"><strong>Windows.Web.Http.Filters</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn252713" data-linktype="external"><strong>Windows.Web.Http.Headers</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn298639" data-linktype="external"><strong>Windows.Web.Http.HttpClient</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh831163" data-linktype="external">XML HTTP Extended Request (IXMLHttpRequest2)</a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=258323" data-linktype="external">ControlChannelTrigger HttpClient sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=242550" data-linktype="external">HttpClient Sample</a></p>
+<p><a href="https://code.msdn.microsoft.com/windowsapps/web-authentication-d0485122" data-linktype="external">Windows authentication broker sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=245065" data-linktype="external">XML HTTP Request 2 GET sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=245066" data-linktype="external">XML HTTP Request 2 POST sample</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh761504(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh761504(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh761504(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

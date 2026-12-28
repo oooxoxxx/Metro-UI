@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WinJS mixins - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Writing code using the Windows Library for JavaScript</span><span class="oa-sep">&rsaquo;</span><a href="hh967792(v=win.10).html">Writing code using the Windows Library for JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-ancestor oa-nolink">Writing code using the Windows Library for JavaScript</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh967792(v=win.10).html">Writing code using the Windows Library for JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="dn465795(v=win.10).html">Quickstart: Schedule tasks using WinJS</a></li><li><a class="oa-a" href="dn439318(v=win.10).html">Quickstart: Use the dispose model in WinJS</a></li><li><a class="oa-a" href="hh967790(v=win.10).html">Custom types and WinJS.Class</a></li><li><a class="oa-a" href="hh967793(v=win.10).html">Custom namespaces and WinJS.Namespace</a></li><li><a class="oa-a oa-current" href="hh967789(v=win.10).html" aria-current="page">WinJS mixins</a></li><li><a class="oa-a" href="hh967791(v=win.10).html">Event capture and bubbling with DOM events</a></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>WinJS mixins</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p><img src="images/hh464906.windows_and_phone(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p><em>Mixins</em> are objects that implement a certain class of functionality. For example, in the Windows Library for JavaScript there are mixins that manage events and mixins that handle binding.</p>
+<p>Mixins aren't designed to be used directly, but you can use them to add functionality to your types. Mixins contain implemented functions that can be added to many types.</p>
+<p>You can create your own mixins. This code shows how to define a <code>Movable</code> mixin that contains functions <code>goForward</code>, <code>goBackward</code>, <code>turnLeft</code>, and <code>turnRight</code> and use <a href="br229836(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Class.mix</strong></a> to add it to the <code>Robot</code> class.</p>
+<pre><code class="lang-javascript">var Robot = WinJS.Class.define(function (name) {
+    this.name = name;
+});
+
+var Movable = {
+    direction: "stopped",
+    goForward: function () { this.direction = "going forwards" },
+    goBackward: function () { this.direction = "going backwards" },
+    turnRight: function () { this.direction = "turning right" },
+    turnLeft: function () { this.direction = "turning left" },
+};
+
+WinJS.Class.mix(Robot, Movable);
+
+WinJS.Namespace.define("Robotics", {
+    Robot: Robot
+});
+
+var myRobot = new Robotics.Robot("Mickey");
+
+myRobot.goBackward();
+
+console.log(myRobot.direction);
+// Output: "going backwards"
+</code></pre>
+<h2 id="using-winjs-mixins">Using WinJS mixins</h2>
+<p>You can use <a href="br211693(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Utilities.eventMixin</strong></a> and <a href="hh700596(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.DOMEventMixin</strong></a> to add event management functionality, and <a href="hh700607(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Binding.dynamicObservableMixin</strong></a> to add binding management functionality.</p>
+<h2 id="adding-winjsutilitieseventmixin-to-a-type">Adding <strong>WinJS.Utilities.eventMixin</strong> to a type</h2>
+<p>You can add <a href="br211693(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Utilities.eventMixin</strong></a> to any type you define. It contains <a href="br211690(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Utilities.eventMixin.addEventListener</strong></a>, <a href="br211695(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Utilities.eventMixin.removeEventListener</strong></a>, and <a href="br211692(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Utilities.eventMixin.dispatchEvent</strong></a> functions that help you raise and handle custom events that you define on the type.</p>
+<p>For example, the following code shows how to define a type <code>Robot</code> with a <code>rename</code> event that is raised whenever the name of the <code>Robot</code> is changed. The event handler writes new output to the <strong>JavaScript Console</strong> in Microsoft Visual Studio.</p>
+<pre><code class="lang-javascript">var Robot = WinJS.Class.define(function (name) {
+        this._name = name;
+    }, {
+        name: {
+            get: function () {
+                return this._name;
+            },
+            set: function (newName) {
+                this._name = newName;
+                this.dispatchEvent('rename');
+            }
+        }
+});
+
+WinJS.Class.mix(Robot, WinJS.Utilities.eventMixin);
+WinJS.Class.mix(Robot, WinJS.Utilities.createEventProperties("rename"));
+
+var rob = new Robot("Bob");
+
+robot.addEventListener("rename", function () {
+    console.log("Robot renamed to " + this.name);
+}.bind(robot));
+
+robot.name = "Jim";
+// Output: "Robot renamed to Jim"
+</code></pre>
+<p>In this code, you mix the <code>Robot</code> type with <a href="br211693(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Utilities.eventMixin</strong></a> to get the event listener functionality, and you also mix the <a href="br229811(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Utilities.createEventProperties</strong></a> function to define the event. Note that you must mix the event mixin with the type before you use <strong>WinJS.Utilities.createEventProperties</strong>. When you define the <code>name</code> property, you use the <a href="br211692(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Utilities.eventMixin.dispatchEvent</strong></a> function in the <strong>set</strong> accessor to raise the <code>rename</code> event.</p>
+<h2 id="adding-domeventmixin-to-a-type">Adding <strong>DOMEventMixin</strong> to a type</h2>
+<p><a href="br211693(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Utilities.eventMixin</strong></a> is useful for defining events on types that are dealt with completely in JavaScript. It isn't useful when you're working with events that are associated with DOM elements. WinJS controls wrap and manipulate HTML elements. These controls often contain events that are based on the DOM events raised from their associated DOM elements. For example, when you use a <a href="br211681(v=win.10).html" data-linktype="relative-path"><strong>DatePicker</strong></a>, you find it easier to respond to a change event from the <strong>DatePicker</strong> control rather than to track individual change events from the three <strong>select</strong> controls.</p>
+<p>Associating events with the control type rather than the DOM element also protects the code from changes, for example if the implementation of the <a href="br211681(v=win.10).html" data-linktype="relative-path"><strong>DatePicker</strong></a> changes the controls it contains.</p>
+<p>The DOM event model allows for event propagation. DOM events are propagated up the DOM tree and can be handled at any level. This is useful when you have a lot of clickable elements. For example, you can put a single click handler function on the DIV element that contains the elements and then process all the click events from all the contained elements as they bubble up. For more information about DOM event handling, see <a href="hh967791(v=win.10).html" data-linktype="relative-path">Event capture and event bubbling</a>.</p>
+<p><a href="hh700596(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.DOMEventMixin</strong></a> contains methods that implement events that propagate up through the DOM tree. It has three functions: <a href="hh700592(v=win.10).html" data-linktype="relative-path"><strong>addEventListener</strong></a>, <a href="hh700598(v=win.10).html" data-linktype="relative-path"><strong>removeEventListener</strong></a>, and <a href="hh700594(v=win.10).html" data-linktype="relative-path"><strong>dispatchEvent</strong></a>.</p>
+<p>To add this mixin to a type you have created, you must set a property named <code>_domElement</code> on the type. This is the field that the <a href="hh700596(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.DOMEventMixin</strong></a> implementation looks for when it raises the event. It becomes the target node for the event.</p>
+<p>The following code shows how to create a minimal control class on a DIV element and mix <a href="hh700596(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.DOMEventMixin</strong></a>. You can then add an event listener for the <strong>click</strong> event and respond to it.</p>
+<p>For this code to work, you need one DIV that has an ID of "div" and a second DIV that has an ID of "report".</p>
+<pre><code class="lang-javascript">var MyButton = WinJS.Class.define(function (elem) {
+                    this._domElement = elem;
+                 elem.winControl = this;
+                 this._numberClicks = 0;
+    },
+    {
+        initialize: function () {
+
+            this._domElement.appendChild(document.createElement('button'));
+
+            function clickHandler(ev) {
+                var clicks = ++this._numberClicks;
+                document.getElementById("report").innerText = clicks;
+            }
+            this._domElement.querySelector('button').addEventListener("click", 
+                                                    clickHandler.bind(this));
+        }
+});
+
+WinJS.Class.mix(MyButton, WinJS.UI.DOMEventMixin);
+
+var button = new MyButton(document.getElementById("div"));
+button.initialize();;
+</code></pre>
+<h2 id="adding-binding-functionality-with-winjsbindingmixin">Adding binding functionality with WinJS.Binding.mixin</h2>
+<p>To bind a user-defined object to an HTML element, you must make it <em>observable</em>, that is, capable of notifying listeners when its properties change. The <a href="br211859(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Binding.mixin</strong></a> provides this functionality. For an example, see <a href="hh700355(v=win.10).html" data-linktype="external">How to bind a complex object</a>.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh967789(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh967789(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh967789(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

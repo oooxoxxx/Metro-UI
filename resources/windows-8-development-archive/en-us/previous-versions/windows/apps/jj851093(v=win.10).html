@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handling suspend, resume, and activation - Handling suspend, resume, and activation in Hilo (Windows Store apps using JavaScript and HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="dn263104(v=win.10).html">End-to-end samples</a><span class="oa-sep">&rsaquo;</span><span>Developing Hilo (JavaScript and HTML)</span><span class="oa-sep">&rsaquo;</span><a href="jj674095(v=win.10).html">Developing Hilo (JavaScript and HTML)</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a oa-ancestor" href="dn263104(v=win.10).html">End-to-end samples</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Doto Azure Mobile Services sample</span></li><li><span class="oa-a oa-nolink">Developing reader apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">Developing Hilo (JavaScript and HTML)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj674095(v=win.10).html">Developing Hilo (JavaScript and HTML)</a><ul class="oa-lvl"><li><a class="oa-a" href="jj674097(v=win.10).html">Getting started with Hilo</a></li><li><a class="oa-a" href="jj649740(v=win.10).html">Async programming patterns and tips</a></li><li><a class="oa-a" href="jj674098(v=win.10).html">Using a separated presentation pattern</a></li><li><a class="oa-a" href="jj674100(v=win.10).html">Using the query builder pattern</a></li><li><a class="oa-a" href="jj674101(v=win.10).html">Working with tiles and the splash screen</a></li><li><a class="oa-a" href="jj649741(v=win.10).html">Creating and navigating between pages</a></li><li><a class="oa-a" href="jj674099(v=win.10).html">Using controls</a></li><li><a class="oa-a" href="jj851096(v=win.10).html">Working with data sources</a></li><li><a class="oa-a" href="jj851097(v=win.10).html">Using touch</a></li><li><a class="oa-a oa-current" href="jj851093(v=win.10).html" aria-current="page">Handling suspend, resume, and activation</a></li><li><a class="oa-a" href="jj851094(v=win.10).html">Improving performance</a></li><li><a class="oa-a" href="jj851095(v=win.10).html">Testing and deploying Windows Store apps</a></li><li><a class="oa-a" href="jj863142(v=win.10).html">Meet the Hilo JavaScript team</a></li><li><a class="oa-a" href="jj863143(v=win.10).html">Hilo table of contents</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Developing Hilo (C++ and XAML)</span></li><li><span class="oa-a oa-nolink">Developing a Windows Store business app (C#, XAML, and Prism)</span></li></ul></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Handling suspend, resume, and activation in Hilo (Windows Store apps using JavaScript and HTML)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p><strong>From:</strong> <a href="jj674095(v=win.10).html" data-linktype="relative-path"><strong>Developing an end-to-end Windows Store app using JavaScript: Hilo</strong></a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=259136" data-linktype="external"><img src="images/jj674098.pnp-logo-small(en-us,win.10).png" alt="" data-linktype="relative-path"></a></p>
+<p><a href="jj851097(v=win.10).html" data-linktype="relative-path">Previous page</a> | <a href="jj851094(v=win.10).html" data-linktype="relative-path">Next page</a></p>
+<p>Hilo provides examples of how to suspend and activate a Windows Store app that uses JavaScript. You can use these examples to write an app that fully manages its execution life cycle. Suspension can happen at any time, and when it does you need to save your app's data so that the app can resume correctly.</p>
+<h2 id="download">Download</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=264980" data-linktype="external"><img src="images/jj674098.download-hilo(en-us,win.10).png" alt="" data-linktype="relative-path"></a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=272314" data-linktype="external"><img src="images/jj674098.download-book(en-us,win.10).png" alt="" data-linktype="relative-path"></a></p>
+<p>After you download the code, see <a href="jj674097(v=win.10).html" data-linktype="relative-path">Getting started with Hilo</a> for instructions.</p>
+<h2 id="you-will-learn">You will learn</h2>
+<ul>
+<li>How Windows determines an app's execution state.</li>
+<li>How the app's activation history affects its behavior.</li>
+<li>How to implement support for suspend, resume, and activation by using JavaScript.</li>
+</ul>
+<h2 id="applies-to">Applies to</h2>
+<ul>
+<li>Windows Runtime for Windows&nbsp;8</li>
+<li>Windows Library for JavaScript</li>
+<li>JavaScript</li>
+</ul>
+<h2 id="tips-for-implementing-suspendresume">Tips for implementing suspend/resume</h2>
+<p>You should design your app to suspend correctly when the user moves away from it, or when there is a low power state. You should also design the app to resume correctly when the user moves back to it, or when Windows leaves the low power state. Here are some things to remember:</p>
+<ul>
+<li>Save application data when the app is being suspended.</li>
+<li>Resume your app in the state that the user left it in.</li>
+<li>When navigating away from a page, save the page state to minimize the time required to suspend the app.</li>
+<li>Allow views and presenters to save and restore state that's relevant to each. For example, if the user has typed text into a text box but hasn't yet tabbed out of the text box, you might want to save the partially entered text as view state. In Hilo, only presenters need to save state.</li>
+<li>Release exclusive resources when the app is being suspended.</li>
+<li>When the app resumes, update the UI if the content has changed.</li>
+<li>When the app resumes after being terminated, use the saved application data to restore the app state.</li>
+</ul>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external">Guidelines for app suspend and resume (Windows Store apps)</a>.</p>
+<p>[Top]</p>
+<h2 id="understanding-possible-execution-states">Understanding possible execution states</h2>
+<p>Which events occur when you activate an app depends on the app's execution history. There are five cases to consider. The cases correspond to the values of the <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external"><strong>Windows.ActivationModel.Activation.ApplicationExecutionState</strong></a> enumeration.</p>
+<ul>
+<li><strong>notRunning</strong></li>
+<li><strong>terminated</strong></li>
+<li><strong>closedByUser</strong></li>
+<li><strong>suspended</strong></li>
+<li><strong>running</strong></li>
+</ul>
+<p>Here's a diagram that shows how Windows determines an app's execution state. In the diagram, the blue rectangles indicate that the app isn't loaded into system memory. The gray rectangles indicate that the app is in memory. The blue arcs are changes that occur without any notification to the running app. The black arcs are actions that include app notification.</p>
+<p><img src="images/jj851093.suspend-resume-simplified-states(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The execution state depends on the app's history. For example, when the user starts the app for the first time after installing it or after restarting Windows, the previous execution state is <strong>notRunning</strong>, and the state after activation is <strong>running</strong>. When activation occurs, the activation event arguments include a <a href="https://msdn.microsoft.com/en-us/library/Hh701858" data-linktype="external"><strong>PreviousExecutionState</strong></a> property that indicates the state the app was in before it was activated.</p>
+<p>If the user switches to a different app or if the system enters a low power mode of operation, Windows notifies the app that it's being suspended. At this time, you must save the navigation state and all user data that represents the user's session. You should also free exclusive system resources, like open files and network connections.</p>
+<p>Windows allows 5 seconds for an app to handle the <strong>suspending</strong> event. If the <strong>suspending</strong> event handler doesn't complete within that amount of time, Windows behaves as though the app has stopped responding and terminates it.</p>
+<p>After the app responds to the <a href="br229839(v=win.10).html" data-linktype="relative-path"><strong>oncheckpoint</strong></a> (or <a href="https://msdn.microsoft.com/en-us/library/BR242316" data-linktype="external"><strong>suspending</strong></a>) event, its state is <strong>suspended</strong>. If the user switches back to the app, Windows resumes it and allows it to run again.</p>
+<p>Windows might terminate an app (without notification) after it has been suspended. For example, if the device is low on resources it might reclaim resources that are held by suspended apps. If the user launches your app after Windows has terminated it, the app's previous execution state at the time of activation is <strong>terminated</strong>.</p>
+<p>You can use the previous execution state to determine whether your app needs to restore the data that it saved when it was last suspended, or whether you must load your app's default data. In general, if the app stops responding or the user closes it, restarting the app should take the user to the app's default initial navigation state. When an app is activated after being terminated, it should load the application data that it saved during suspension so that the app appears as it did when it was suspended.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;When an app is suspended but hasn't yet been terminated, you can resume the app without restoring any state. The app will still be in memory. In this situation, you might need to reacquire resources and update the UI to reflect any changes to the environment that occurred while the app was suspended. For example, Hilo updates its app tile when resuming from the suspended state.</p>
+<p>&nbsp;</p>
+<p>For a description of the suspend/resume process, see <a href="hh464925(v=win.10).html" data-linktype="relative-path">Application lifecycle (Windows Store apps)</a>. For more info about each of the possible previous execution states, see <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external"><strong>ApplicationExecutionState</strong></a> enumeration. You might also want to consult <a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external">Guidelines for app suspend and resume (Windows Store apps)</a> for info about the recommended user experience for suspend and resume.</p>
+<p>[Top]</p>
+<h2 id="code-walkthrough-of-suspend">Code walkthrough of suspend</h2>
+<p>When Hilo starts, the bootstrapper registers a handler for the <a href="br229839(v=win.10).html" data-linktype="relative-path"><strong>oncheckpoint</strong></a> (or <a href="https://msdn.microsoft.com/en-us/library/BR242316" data-linktype="external"><strong>suspending</strong></a>) event. Windows invokes this event handler before it suspends the app. Here's the code.</p>
+<p>Hilo\default.js</p>
+<pre><code class="lang-javascript">app.addEventListener("checkpoint", function (args) {
+    // The app is about to be suspended, so we save the current
+    // navigation history.
+    app.sessionState.history = nav.history;
+}, false);
+</code></pre>
+<p>Hilo uses the event handler to synchronously save the app's navigation history to the <a href="hh440965(v=win.10).html" data-linktype="relative-path"><strong>sessionState</strong></a> object. The <strong>sessionState</strong> object is used for storing data that can be used to restore the app's state after it resumes from suspension. Any data stored in the <strong>sessionState</strong> object is automatically serialized to disk when the app is suspended.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Because Windows allows 5 seconds for the app to handle the <strong>suspending</strong> event, any asynchronous events handled by the <a href="br229839(v=win.10).html" data-linktype="relative-path"><strong>oncheckpoint</strong></a> handler must complete within this time frame.</p>
+<p>&nbsp;</p>
+<p>When the app is suspended when the detail, rotate, or crop page is active, the <strong>QueryObject</strong> for that page is serialized so that when the app resumes, the correct photo can be loaded. Here’s the code.</p>
+<p>Hilo\Hilo\imageQueryBuilder.js</p>
+<pre><code class="lang-javascript">toJSON: function () {
+    return this;
+},
+</code></pre>
+<p>The <strong>toJSON</strong> method is called automatically when the <strong>QueryObject</strong> is serialized. Though the implementation doesn't add anything beyond the in-built logic, it's included to demonstrate where the serialization could be customized if required.</p>
+<p>[Top]</p>
+<h2 id="code-walkthrough-of-resume">Code walkthrough of resume</h2>
+<p>When an app resumes from the <strong>suspended</strong> state, it enters the <strong>running</strong> state and continues from where it was when it was suspended. No application data is lost, because it was stored in memory.</p>
+<p>It's possible that an app being resumed has been suspended for hours or even days. So, if the app has content or network connections that might need to be updated, these should be refreshed when the app resumes. When an app is suspended, it doesn't receive network or file event items that it registered to receive. In this situation, your app should test the network or file status when it resumes.</p>
+<p>If an app registered an event handler for the <a href="https://msdn.microsoft.com/en-us/library/BR242315" data-linktype="external"><strong>resuming</strong></a> event, it is called when the app resumes from the <strong>suspended</strong> state. You can refresh your content by using this event handler. Hilo subscribes to the <strong>resuming</strong> event to refresh the thumbnails on the app's tile. Here's the code.</p>
+<p>Hilo\default.js</p>
+<pre><code class="lang-javascript">Windows.UI.WebUI.WebUIApplication.addEventListener("resuming", function (args) {
+    var tileUpdater = new Hilo.Tiles.TileUpdater();
+    tileUpdater.update();
+}, false);
+</code></pre>
+<p>[Top]</p>
+<h2 id="code-walkthrough-of-activation">Code walkthrough of activation</h2>
+<p>When an app is started, the bootstrapper registers a handler for the <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>onactivated</strong></a> event. A user can activate an app through a variety of contracts and extensions, but in Hilo we only needed to handle normal startup. So the <strong>onactivated</strong> event receives an object of type <a href="https://msdn.microsoft.com/en-us/library/Hh701841" data-linktype="external"><strong>WebUILaunchActivatedEventArgs</strong></a>. This object contains an <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external"><strong>ApplicationExecutionState</strong></a> enumeration that indicates the app's previous execution state. Here's the code.</p>
+<p>Hilo\default.js</p>
+<pre><code class="lang-javascript">app.addEventListener("activated", function (args) {
+
+    var currentState = args.detail;
+
+    if (currentState.kind === activation.ActivationKind.launch) {
+
+        if (currentState.previousExecutionState !== activation.ApplicationExecutionState.terminated) {
+
+            // When the app is started, we want to update its tile
+            // on the start screen. Since this API is not accessible 
+            // inside of Blend, we only invoke it when we are not in
+            // design mode.
+            if (!Windows.ApplicationModel.DesignMode.designModeEnabled) {
+                var tileUpdater = new Hilo.Tiles.TileUpdater();
+                tileUpdater.update();
+            }
+
+            // Begin listening for changes in the `picturesLibrary`.
+            // If files are added, deleted, or modified, update the 
+            // current screen accordingly.
+            Hilo.contentChangedListener
+                .listen(Windows.Storage.KnownFolders.picturesLibrary);
+
+        } else {
+            // This app has been reactivated from suspension.
+            // Restore app state here.
+        }
+
+        // If any history is found in the `sessionState`, we need to
+        // restore it.
+        if (app.sessionState.history) {
+            nav.history = app.sessionState.history;
+        }
+
+        // After we process the UI (search the DOM for data-win-control),
+        // we'll navigate to the current page. These are async operations
+        // and they will return a promise.
+        var processAndNavigate = WinJS.UI
+            .processAll()
+            .then(function () {
+
+                if (nav.location) {
+                    nav.history.current.initialPlaceholder = true;
+                    return nav.navigate(nav.location, nav.state);
+                } else {
+                    return nav.navigate(Hilo.navigator.home);
+                }
+            });
+
+        args.setPromise(processAndNavigate);
+    }
+}, false);
+</code></pre>
+<p>The code checks whether the application is being started, and if it is, checks its <a href="https://msdn.microsoft.com/en-us/library/Hh701858" data-linktype="external"><strong>previousExecutionState</strong></a> to determine whether the previous state was <strong>terminated</strong>. If the app wasn't terminated, the handler treats it as though it's being launched for the first time, so the tiles on the Start screen are updated. A handler is then registered for the <a href="https://msdn.microsoft.com/library/br208068" data-linktype="external"><strong>contentschanged</strong></a> event, so that if the user's Pictures folder changes, the app is notified and responds accordingly. The handler is kept registered while the app is suspended, although the app doesn't receive <strong>contentschanged</strong> events while it's suspended. When the app resumes, it receives a single event that aggregates all the file system changes that occurred while the app was suspended.</p>
+<p>Then, regardless of whether the previous state was <strong>terminated</strong>, any navigation history contained in the <a href="hh440965(v=win.10).html" data-linktype="relative-path"><strong>sessionState</strong></a> object is restored. The <a href="hh440975(v=win.10).html" data-linktype="relative-path"><strong>processAll</strong></a> function then processes the page and activates any WinJS controls that are declared in the page markup. Finally, if navigation history exists, the app navigates to the page that was displayed when the app was suspended. Otherwise, it navigates to the hub page.</p>
+<p>If the previous state of the app was <strong>terminated</strong>, and when the app was suspended the detail, rotate, or crop page was active, the <strong>QueryObject</strong> for the page is deserialized so that the photo that was displayed when the app was suspended is reloaded.</p>
+<p>Hilo\Hilo\imageQueryBuilder.js</p>
+<pre><code class="lang-javascript">deserialize: function (serializedQuery) {
+    // Even though we pass in the entire query object, we really only care
+    // about the settings. They allow us to reconstruct the correct query.
+    var settings = serializedQuery.settings;
+
+    if (typeof settings.monthAndYear === "string") {
+        settings.monthAndYear = new Date(settings.monthAndYear);
+    }
+
+    return new QueryObject(settings);
+}
+</code></pre>
+<p>The <strong>deserialize</strong> function takes a query object and uses the query object settings to reconstruct the query. The <strong>checkOptions</strong> function in pageControlHelper.js, which is invoked when each page is loaded, is responsible for calling the <strong>deserialize</strong> function. Here's the code.</p>
+<p>Hilo\Hilo\controls\pageControlHelper.js</p>
+<pre><code class="lang-javascript">function checkOptions(options, deserialize) {
+    if (!options) { return; }
+
+    deserialize = deserialize || Hilo.ImageQueryBuilder.deserialize;
+
+    if (options.query) {
+        var original = options.query;
+        var query = deserialize(original);
+
+        // Copy any properties that were not produced 
+        // from the deserialization.
+        Object.keys(original).forEach(function (property) {
+            if (!query[property]) {
+                query[property] = original[property];
+            }
+        });
+
+        options.query = query;
+    }
+}
+</code></pre>
+<p>The <strong>checkOptions</strong> function is invoked from page.js, with only the <strong>options</strong> parameter being passed. So, provided that the <strong>options</strong> variable contains data, the <strong>deserialize</strong> variable will be set to the <strong>deserialize</strong> function in the <strong>ImageQueryBuilder</strong> class. Then, provided that the <strong>options</strong> variable contains a JSON serialized query, and provided that the query isn't being executed, the <strong>deserialize</strong> function will be invoked to reconstruct the query object. Finally, any properties that weren't deserialized are copied to the query object.</p>
+<p>[Top]</p>
+<h2 id="other-ways-to-close-the-app">Other ways to close the app</h2>
+<p>Apps don't contain UI for closing the app, but users can choose to close an app by pressing Alt+F4, dragging the app to the bottom of the screen, or selecting the <strong>Close</strong> context menu for the app when it's in the sidebar. When an app is closed by any of these methods, it enters the <strong>notRunning</strong> state for approximately 10 seconds and then transitions to the <strong>closedByUser</strong> state.</p>
+<p>Apps shouldn't close themselves programmatically as part of normal execution. When you close an app programmatically, Windows treats this as an app crash. The app enters the <strong>notRunning</strong> state and remains there until the user activates it again.</p>
+<p>Here's a diagram that shows how Windows determines an app's execution state. Windows takes app crashes and user close actions into account, in addition to the suspend or resume state. In the diagram, the blue rectangles indicate that the app isn't loaded into system memory. The gray rectangles indicate that the app is in memory. The blue lines are changes that occur without any modification to the running app. The black lines are actions that include app notification.</p>
+<p><img src="images/jj851093.suspend-resume-execution-states(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>[Top]</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj851093(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj851093(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj851093(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

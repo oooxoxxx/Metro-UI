@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to navigate using the back stack for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a><span class="oa-sep">&rsaquo;</span><a href="ff402536(v=vs.105).html">In-app navigation for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a oa-ancestor" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="ff402523(v=vs.105).html">Windows Phone 8 SDK tools</a></li><li><a class="oa-a" href="ff967556(v=vs.105).html">User interface for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="ff402536(v=vs.105).html">In-app navigation for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="ff626521(v=vs.105).html">How to perform page navigation on Windows Phone 8</a></li><li><a class="oa-a oa-current" href="hh394012(v=vs.105).html" aria-current="page">How to navigate using the back stack for Windows Phone 8</a></li><li><a class="oa-a" href="dn148258(v=vs.105).html">How to exit or close an app for Windows Phone 8</a></li><li><a class="oa-a" href="gg278407(v=vs.105).html">App page model for Windows Phone 8</a></li><li><a class="oa-a" href="hh202868(v=vs.105).html">Frame, page, and navigation features for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="ff607287(v=vs.105).html">Input for Windows Phone 8</a></li><li><a class="oa-a" href="ff402541(v=vs.105).html">Data for Windows Phone 8</a></li><li><a class="oa-a" href="ff637518(v=vs.105).html">Communications for Windows Phone 8</a></li><li><a class="oa-a" href="jj207014(v=vs.105).html">Launching, resuming, and multitasking for Windows Phone 8</a></li><li><a class="oa-a" href="hh202969(v=vs.105).html">Integrating with Windows Phone 8</a></li><li><a class="oa-a" href="ff637522(v=vs.105).html">Globalization and localization for Windows Phone 8</a></li><li><a class="oa-a" href="ff769509(v=vs.105).html">App manifest file for Windows Phone 8</a></li><li><a class="oa-a" href="jj206992(v=vs.105).html">Games for Windows Phone 8</a></li><li><a class="oa-a" href="jj207052(v=vs.105).html">Direct3D app development for Windows Phone 8</a></li><li><a class="oa-a" href="jj714089(v=vs.105).html">Windows Phone 8 and Windows 8 app development</a></li></ul></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to navigate using the back stack for Windows Phone 8</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>&nbsp;</p>
+<p>This topic demonstrates how to modify the navigation of your app by manipulating its navigation history, called the back stack. You can use the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationservice(v=VS.105)" data-linktype="external">NavigationService</a> API to inspect and to work with the navigation history. The properties and methods of the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationservice(v=VS.105)" data-linktype="external">NavigationService</a> class are used in this topic to inspect the back stack, remove entries, and then observe the effect that these changes have on the navigation through the app.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>The terms navigation history and back stack are used interchangeably throughout this topic to refer to the navigation history that is exposed by the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationservice.backstack(v=VS.105)" data-linktype="external">NavigationService..::.BackStack</a> property.</p>
+</div>
+<p>A completed sample of an app that demonstrates this functionality is available for download. For more information, see <a href="https://code.msdn.microsoft.com/wpapps/navigate-using-the-back-6e6e8eb4" data-linktype="external">Navigate Using the Back Stack for Windows Phone</a>. This downloadable sample targets Windows&nbsp;Phone OS&nbsp;7.1. The code in this topic has been adapted to target Windows&nbsp;Phone&nbsp;8.</p>
+<p>This topic contains the following sections.</p>
+<ul>
+<li><a href="">Introducing the navigation history or back stack</a></li>
+<li><a href="">Creating a sample app to visualize the back stack</a></li>
+<li><a href="">Creating the sample app</a></li>
+<li><a href="">Adding pages to the app</a></li>
+<li><a href="">Testing the app</a></li>
+<li>Related Topics</li>
+</ul>
+<p>&nbsp;</p>
+<h2 id="introducing-the-navigation-history-or-back-stack">Introducing the navigation history or back stack</h2>
+<p>The navigation history of an app is represented as a last-in, first-out structure called a stack. This is also referred to here as the back stack, since it contains the set of pages in a stack structure that represents the back navigation of your app.</p>
+<p>Think of this stack as a stack of plates. The last plate that you add to the stack is the first plate that you can remove. The newest item is added to the top of this stack. This is referred to as a push operation. You can retrieve something from a stack only by removing items one at a time from the top of the stack. Removing the top item from the stack is referred to as a pop operation. The concept of a stack is shown in the following figure.</p>
+<p><img src="images/hh394012.ap_con_backstack_stack(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p>When a page in your app calls <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationservice.navigate(system.uri)(v=VS.105)" data-linktype="external">Navigate</a>, the current page is put onto the back stack and a new instance of the destination page is created and displayed. As you navigate through pages in an app, entries are added to this stack.</p>
+<p>When a page calls <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationservice.goback(v=VS.105)" data-linktype="external">GoBack</a>, or when the user presses the phone’s <strong>Back</strong> button, the current page is abandoned and the page at the top of the stack is popped off the back stack and displayed. This back navigation continues until there are no more entries in the stack. At this point, a tap of the phone’s <strong>Back</strong> button will exit the app.</p>
+<p>Most apps never have to manipulate the back stack, and function perfectly well with the default navigation. Other apps have to adjust the navigation history to provide the best user experience. For example, your app may have a login page. After the user logs in, you may not want the user to be able to navigate back to the login page.</p>
+<p>This topic demonstrates how to use the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationservice.backstack(v=VS.105)" data-linktype="external">BackStack</a> property and the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationservice.removebackentry(v=VS.105)" data-linktype="external">RemoveBackEntry</a> method to manipulate the navigation history.</p>
+<h2 id="creating-a-sample-app-to-visualize-the-back-stack">Creating a sample app to visualize the back stack</h2>
+<p>This section describes how to visualize the navigation history or back stack in an app so that you can inspect it easily while the app is running. The sample app consists of multiple pages. As you navigate from one page to the next, you can see what entries are on the back stack. You can also easily remove entries, and see these updates reflected in the back stack. In this app, the back stack is displayed as a list as shown in the following figure.</p>
+<p><img src="images/hh394012.ap_con_backstack_initialui(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p>The grey area in the preceding figure is the visualization of the back stack in the sample app. As you navigate through the app, the list is populated with the entries from the navigation history. You can use the <strong>Pop Last</strong> and <strong>Pop To Selected</strong> buttons to change the navigation history.</p>
+<p>The gray list area is not coded on each individual page. Instead, the list is added in a single location to the app’s <strong>RootFrame</strong>. The <strong>RootFrame</strong> object is the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.controls.phoneapplicationframe(v=VS.105)" data-linktype="external">PhoneApplicationFrame</a> associated with the app. Each app has one <strong>RootFrame</strong>. Each page of the app, or instance of <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.controls.phoneapplicationpage(v=VS.105)" data-linktype="external">PhoneApplicationPage</a>, is set as the Content of this frame by the navigation framework when the user navigates to that page. The default template for the RootFrame object that you get when you create a new Windows&nbsp;Phone app displays the app pages, and other elements such as the system tray and app bar for the app. In this example, you create a template that shows each page, but also leaves room to display the back stack as a list at the bottom of the screen. As you navigate from page to page, this list is updated to reflect the current state of the navigation history or back stack of the app.</p>
+<p>For more information about the anatomy of a Windows&nbsp;Phone app, see <a href="ff402536(v=vs.105).html" data-linktype="relative-path">In-app navigation for Windows Phone 8</a>.</p>
+<h2 id="creating-the-sample-app">Creating the sample app</h2>
+<h3 id="to-visualize-the-back-stack">To visualize the back stack</h3>
+<ol>
+<li><p>In Visual Studio, create a new project by selecting the <strong>File | New | Project</strong> menu command.</p>
+</li>
+<li><p>The <strong>New Project</strong> window is displayed. Expand the <strong>Visual C#</strong> templates, and then select the <strong>Windows Phone</strong> templates.</p>
+</li>
+<li><p>Select the **Windows&nbsp;Phone App&nbsp;** template. Fill in the <strong>Name</strong> with a name of your choice.</p>
+</li>
+<li><p>Click <strong>OK</strong>. The Windows Phone platform selection dialog box appears. Select a target version, or accept the default.</p>
+</li>
+<li><p>Click <strong>OK</strong>. A new project is created, and <strong>MainPage.xaml</strong> is opened in the Visual Studio designer window.</p>
+</li>
+<li><p>The next step is to change the template used by the <strong>RootFrame</strong> of the app to visualize the back stack. This is done by placing a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.listbox(v=VS.105)" data-linktype="external">ListBox</a> in a custom <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.controltemplate(v=VS.105)" data-linktype="external">ControlTemplate</a> for the RootFrame. In the <strong>App.xaml</strong> file, add the following markup to the Application.Resources entry.</p>
+<p>The template is made up of a grid with two rows. The <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.contentpresenter(v=VS.105)" data-linktype="external">ContentPresenter</a> is in the first row of the grid. This is where each page’s content will be displayed. Another grid is added to the second row of this grid to contain the UI for the back stack. This UI consists of a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.listbox(v=VS.105)" data-linktype="external">ListBox</a> to show each entry in the back stack as well as some buttons to manipulate the back stack.</p>
+<pre><code>&lt;Application.Resources&gt;
+        &lt;ControlTemplate x:Name="NewFrameTemplate"&gt;
+            &lt;Grid x:Name="ClientArea"&gt;
+                &lt;Grid.RowDefinitions&gt;
+                    &lt;RowDefinition Height="*"/&gt;
+                    &lt;RowDefinition Height="Auto"/&gt;
+                &lt;/Grid.RowDefinitions&gt;
+                &lt;ContentPresenter Grid.Row="0"/&gt;
+                &lt;Border Grid.Row="1" BorderBrush="{StaticResource PhoneForegroundBrush}" BorderThickness="{StaticResource PhoneBorderThickness}" Height="300"&gt;
+                    &lt;Grid x:Name="ContentPanel" Background="{StaticResource PhoneSemitransparentBrush}"&gt;
+                        &lt;Grid.RowDefinitions&gt;
+                            &lt;RowDefinition Height="Auto"/&gt;
+                            &lt;RowDefinition /&gt;
+                            &lt;RowDefinition Height="Auto"/&gt;
+                        &lt;/Grid.RowDefinitions&gt;
+                        &lt;TextBlock  Grid.Row="0" x:Name="CurrentPage" Style="{StaticResource PhoneTextSubtleStyle}" HorizontalAlignment="Center"/&gt;
+                        &lt;ListBox Grid.Row="1" ItemsSource="{Binding}" x:Name="HistoryList" 
+                                HorizontalAlignment="Center" Height="300"&gt;
+                            &lt;ListBox.ItemTemplate&gt;
+                                &lt;DataTemplate&gt;
+                                    &lt;Border BorderBrush="{StaticResource PhoneForegroundBrush}" BorderThickness="{StaticResource PhoneBorderThickness}" Width="300" Margin="5" 
+                                            Background="DarkGray" HorizontalAlignment="Center"&gt;
+                                        &lt;TextBlock Text="{Binding}"/&gt;
+                                    &lt;/Border&gt;
+                                &lt;/DataTemplate&gt;
+                            &lt;/ListBox.ItemTemplate&gt;
+                        &lt;/ListBox&gt;
+                        &lt;StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center"&gt;
+                            &lt;Button Content="Pop Last" x:Name="btnPopLast" IsEnabled="false"/&gt;
+                            &lt;Button Content="Pop To Selected" x:Name="btnPopToSelected" IsEnabled="false"/&gt;
+                        &lt;/StackPanel&gt;
+                    &lt;/Grid&gt;
+                &lt;/Border&gt;
+
+            &lt;/Grid&gt;
+        &lt;/ControlTemplate&gt;
+    &lt;/Application.Resources&gt;
+</code></pre>
+</li>
+<li><p>In the <strong>App.xaml.cs</strong> code-behind file, add the following using statement.</p>
+<pre><code class="lang-csharp">using System.Windows.Controls;
+</code></pre>
+<p>Then, add the following declarations to the top of the App class. These will be used to reference the UI elements that were created from the custom template.</p>
+<pre><code class="lang-csharp">// UI controls on the RootFrame template.
+ListBox historyListBox;            // ListBox for listing the navigation history
+Button popLastButton;              // Button to pop the newest entry from the back stack
+Button popToSelectedButton;        // Button to pop all entries in the back stack up to the selected entry
+TextBlock currentPageTextBlock;    // TextBlock to display the current page the user is on
+</code></pre>
+</li>
+<li><p>In the <strong>App.xaml.cs</strong> code-behind file, add the following using statement.</p>
+<pre><code class="lang-csharp">using System.Windows.Media;
+</code></pre>
+<p>Then, add the following lines of code in the constructor, directly after the call to InitializePhoneApplication. First, the template for the RootFrame is set to NewFrameTemplate, which is the name of the template you defined in Step 6. The event handlers for the buttons on the template are also hooked up here. Finally, a delegate is defined for the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationservice.navigated(v=VS.105)" data-linktype="external">Navigated</a> event of the RootFrame to update the history.</p>
+<p>Note that the event handlers have not yet been created.</p>
+<pre><code class="lang-csharp">// Set the template for the RootFrame to the new template you created in the Application.Resources in App.xaml
+RootFrame.Template = Resources["NewFrameTemplate"] as ControlTemplate;
+RootFrame.ApplyTemplate();
+
+popToSelectedButton = (VisualTreeHelper.GetChild(RootFrame, 0) as FrameworkElement).FindName("btnPopToSelected") as Button;
+popToSelectedButton.Click += new RoutedEventHandler(PopToSelectedButton_Click);
+
+popLastButton = (VisualTreeHelper.GetChild(RootFrame, 0) as FrameworkElement).FindName("btnPopLast") as Button;
+popLastButton.Click += new RoutedEventHandler(PopLastButton_Click);
+
+currentPageTextBlock = (VisualTreeHelper.GetChild(RootFrame, 0) as FrameworkElement).FindName("CurrentPage") as TextBlock;
+
+historyListBox = (VisualTreeHelper.GetChild(RootFrame, 0) as FrameworkElement).FindName("HistoryList") as ListBox;
+historyListBox.SelectionChanged += new SelectionChangedEventHandler(HistoryList_SelectionChanged);
+
+// Update the navigation history listbox whenever a navigation happens in the application
+RootFrame.Navigated += delegate { RootFrame.Dispatcher.BeginInvoke(delegate { UpdateHistory(); }); };
+</code></pre>
+</li>
+<li><p>Add the following methods to the <strong>App.xaml.cs</strong> code-behind file. UpdateHistory refreshes the UI for the navigation back stack. This is called when the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationservice.navigated(v=VS.105)" data-linktype="external">Navigated</a> event fires on the <strong>RootFrame</strong>, which occurs whenever any navigation happens in the app. The method iterates over all entries in the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.controls.phoneapplicationframe.backstack(v=VS.105)" data-linktype="external">BackStack</a> property and adds them to the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.listbox(v=VS.105)" data-linktype="external">ListBox</a>. It also displays the URI of the current page. If there are entries in the navigation back stack, the <strong>Pop Last</strong> button is enabled. HistoryList_SelectionChanged enables or disables the <strong>Pop To Selected</strong> button depending on whether an item in the navigation history list was selected.</p>
+<pre><code class="lang-csharp">/// &lt;summary&gt;
+/// Use the BackStack property to refresh the navigation history list box with the latest history.
+/// &lt;/summary&gt;
+void UpdateHistory()
+{
+   historyListBox.Items.Clear();
+   int i = 0;
+
+   foreach (JournalEntry journalEntry in RootFrame.BackStack)
+   {
+      historyListBox.Items.Insert(i, journalEntry.Source);
+      i++;
+   }
+   currentPageTextBlock.Text = "[" + RootFrame.Source + "]";
+   if (popLastButton != null)
+   {
+       popLastButton.IsEnabled = (historyListBox.Items.Count &gt; 0);
+   }
+}
+
+/// &lt;summary&gt;
+/// Handle the SelectionChanged event for navigation history list.
+/// &lt;/summary&gt;
+private void HistoryList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+{
+   if (historyListBox != null &amp;&amp; popToSelectedButton != null)
+   {
+       popToSelectedButton.IsEnabled = (historyListBox.SelectedItems.Count &gt; 0) ? true : false;
+   }
+}
+</code></pre>
+</li>
+<li><p>Add the following method to the <strong>App.xaml.cs</strong> code-behind file. This handles the click event on the <strong>Pop Last</strong> button. When the user taps this button, the last entry added to the back stack is removed. This method uses the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.controls.phoneapplicationframe.removebackentry(v=VS.105)" data-linktype="external">RemoveBackEntry</a> method on the RootFrame. After the entry has been removed, the list of back stack entries is refreshed by calling UpdateHistory.</p>
+<pre><code class="lang-csharp">/// &lt;summary&gt;
+/// Remove the last entry from the back stack.
+/// &lt;/summary&gt;
+private void PopLastButton_Click(object sender, RoutedEventArgs e)
+{
+
+    RootFrame.RemoveBackEntry();
+
+    // Refresh the history list since the back stack has been modified.
+    UpdateHistory();
+}
+</code></pre>
+</li>
+<li><p>Add the following method to the <strong>App.xaml.cs</strong> code-behind file. If the user selects an item on the back stack and taps <strong>Pop To Selected</strong>, all entries up to the selected entry are removed from the back stack. The <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.controls.phoneapplicationframe.removebackentry(v=VS.105)" data-linktype="external">RemoveBackEntry</a> method on the RootFrame is used to remove each entry from the back stack. After the entries have been removed, the back stack UI is refreshed by calling UpdateHistory.</p>
+<pre><code class="lang-csharp">/// &lt;summary&gt;
+/// Remove all entries from the back stack up to the selected item, but not including it.
+/// &lt;/summary&gt;
+private void PopToSelectedButton_Click(object sender, RoutedEventArgs e)
+{
+    // Make sure something has been selected.
+    if (historyListBox != null &amp;&amp; historyListBox.SelectedIndex &gt;= 0)
+    {
+        for (int i = 0; i &lt; historyListBox.SelectedIndex; i++)
+        {
+            RootFrame.RemoveBackEntry();
+        }
+        // Refresh the history list since the back stack has been modified.
+        UpdateHistory();
+    }
+ }
+</code></pre>
+</li>
+</ol>
+<p>This section described how to add a custom template for the RootFrame of the app so that you can inspect and modify the back stack as you navigate through the app. To demonstrate this functionality, you have to add multiple pages to the app. This is described in the next section.</p>
+<h2 id="adding-pages-to-the-app">Adding pages to the app</h2>
+<p>To demonstrate navigation history inspection and manipulation, you have to add multiple pages to the app. This section describes how to add these pages to the app. The example has four pages: <strong>MainPage.xaml</strong>, <strong>Page1.xaml</strong>, <strong>Page2.xaml</strong>, and <strong>Page3.xaml</strong>. Each page is structured the same and uses the same UI. As a result, the following steps will be repeated for each page. In this example, no attempt has been made to reuse code through helper methods or by wrapping the UI in a UserControl.</p>
+<h3 id="to-add-pages-to-the-app">To add pages to the app</h3>
+<ol>
+<li><p>Add a new page to the project by selecting the <strong>Project | Add New Item</strong> menu command. The <strong>Add New Item</strong> window will be displayed. Select <strong>Windows Phone Portrait Page</strong> in the list of items to add and type Page1.xaml in the Name field. Click <strong>Add</strong> to add the new page to your project. A new page named Page1.xaml is now added to the project.</p>
+</li>
+<li><p>The first thing to do is to define the page UI. In <strong>Page1.xaml</strong>, replace the grid named <strong>ContentPanel</strong> with the following code. This creates a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.checkbox(v=VS.105)" data-linktype="external">CheckBox</a> used to toggle whether the page is pinned to the Start screen and a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.button(v=VS.105)" data-linktype="external">Button</a> to navigate to the next page in the app, if a next page exists. Pinning the page to the Start screen of the phone is a very interesting case and is demonstrated here to show the state of the back stack when you click on the page’s Tile on the Start screen to launch the app. The event handlers shown in the following code are described in subsequent steps.</p>
+<pre><code>&lt;!--ContentPanel - place additional content here--&gt;
+&lt;Grid x:Name="ContentPanel" Grid.Row="1" Margin="12,0,12,0"&gt;
+    &lt;CheckBox x:Name="PinToStartCheckBox" Content="Pin To Start" IsChecked="False" HorizontalAlignment="Center" 
+VerticalAlignment="Center" Click="PinToStartCheckBox_Click"/&gt;
+    &lt;Button x:Name="btnNext" Content="Next Page"  Height="80" VerticalAlignment="Bottom" 
+Click="btnNext_Click"/&gt;
+&lt;/Grid&gt;
+</code></pre>
+</li>
+<li><p>Assign names to the 2 XAML TextBlock controls so you can set their values programmatically.</p>
+<pre><code>        &lt;StackPanel Grid.Row="0" Margin="12,17,0,28"&gt;
+            &lt;TextBlock x:Name="AppName" Text="MY APPLICATION" Style="{StaticResource PhoneTextNormalStyle}"/&gt;
+            &lt;TextBlock x:Name="PageTitle" Text="page name" Margin="9,-7,0,0" Style="{StaticResource PhoneTextTitle1Style}"/&gt;
+        &lt;/StackPanel&gt;
+</code></pre>
+</li>
+<li><p>In the <strong>Page1.xaml.cs</strong> code-behind file, add the following variable declaration to the top of the class.</p>
+<pre><code class="lang-csharp">// The URI string of the next page to navigate to from this page.
+// String.Empty here means that there is no next page.
+private string nextPage;
+</code></pre>
+</li>
+<li><p>Add the following lines of code after InitializeComponent() in the class constructor.</p>
+</li>
+</ol>
+<div class="NOTE">
+<p>Note</p>
+<p>The steps in this procedure are repeated for several additional pages. For each additional page that you add, remember to update the page title and the value of the nextPage variable in this code.</p>
+</div>
+<pre><code>``` csharp
+// Set the application title - use the same application title on each page.
+AppName.Text = "SDK BACKSTACK SAMPLE";
+
+// Set a unique page title. In this example, you will use "page 1", "page 2", and so on.
+PageTitle.Text = "page 1";
+
+// Set the URI string of the next page, or String.Empty if there is no next page.
+nextPage = "/Page2.xaml";
+```
+</code></pre>
+<ol start="6">
+<li><p>Add the following method to override the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.page.onnavigatedto(system.windows.navigation.navigationeventargs)(v=VS.105)" data-linktype="external">OnNavigatedTo</a> event handler. Here the <strong>Next Page</strong> button is shown if this page has the nextPage variable set. The <strong>Pin To Start</strong> check box is set depending on whether a Tile for this page exists.</p>
+<pre><code class="lang-csharp">protected override void OnNavigatedTo(System.Windows.Navigation.NavigationEventArgs e)
+{
+   base.OnNavigatedTo(e);
+
+   // Show the Next button, if you have defined a next page.
+   btnNext.Visibility = (String.IsNullOrWhiteSpace(nextPage)) ? Visibility.Collapsed : Visibility.Visible;
+
+   if (ShellTile.ActiveTiles.FirstOrDefault(o =&gt; o.NavigationUri.ToString().Contains(NavigationService.Source.ToString())) == null)
+      PinToStartCheckBox.IsChecked = false;
+   else
+      PinToStartCheckBox.IsChecked = true;
+}
+</code></pre>
+</li>
+<li><p>Add the following method to handle the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.primitives.buttonbase.click(v=VS.105)" data-linktype="external">Click</a> event for the <strong>Next Page</strong> button on the page. If the nextpage variable has been defined for this page, the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationservice.navigate(system.uri)(v=VS.105)" data-linktype="external">Navigate</a> method is called to navigate to that page.</p>
+<pre><code class="lang-csharp">/// &lt;summary&gt;
+/// Navigate to the next page.
+/// &lt;/summary&gt;
+private void btnNext_Click(object sender, RoutedEventArgs e)
+{
+     // Make sure to attempt navigation only if you have defined a next page.
+     if (!String.IsNullOrWhiteSpace(nextPage))
+     {
+        this.NavigationService.Navigate(new Uri(nextPage, UriKind.Relative));
+     }
+}
+</code></pre>
+</li>
+<li><p>Add the following method to handle the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.primitives.buttonbase.click(v=VS.105)" data-linktype="external">Click</a> event for the <strong>Pin To Start</strong> check box on the page. This acts like a toggle. If a Tile for this page already exists on the Start screen, it is removed. If a Tile for this page does not exist on the Start screen, one is added. For more information about Tiles, see <a href="hh202948(v=vs.105).html" data-linktype="relative-path">Tiles for Windows Phone 8</a>.</p>
+<pre><code class="lang-csharp">/// &lt;summary&gt;
+/// Toggle pinning a Tile for this page on the Start screen.
+/// &lt;/summary&gt;
+private void PinToStartCheckBox_Click(object sender, RoutedEventArgs e)
+{
+   // Try to find a Tile that has this page's URI.
+   ShellTile tile = ShellTile.ActiveTiles.FirstOrDefault(o =&gt; o.NavigationUri.ToString().Contains(NavigationService.Source.ToString()));
+
+   if (tile == null)
+   {
+      // No Tile was found, so add one for this page.
+      StandardTileData tileData = new StandardTileData { Title = PageTitle.Text };
+      ShellTile.Create(new Uri(NavigationService.Source.ToString(), UriKind.Relative), tileData);
+   }
+   else
+   {
+      // A Tile was found, so remove it.
+      tile.Delete();
+   }
+}
+</code></pre>
+</li>
+</ol>
+<div class="NOTE">
+<p>Note</p>
+<p>If your app lets users pin pages, consider whether a <strong>home</strong> button is required to let the user get back to the root of the app quickly. A home button navigates to the home page of the app and then clears the entire navigation back stack. Examine each navigation scenario and determine whether this functionality is needed.
+If the pinned page is self-contained, such as a page of contact information, it’s likely that the user will want to tap on the page, look at the information, and then back out of the app. Backing out of the app in this case can be done by using the hardware <strong>Back</strong> button.
+If the pinned page is an entry point into the app from which the user will navigate deeply, then a quick way to get back to the root of the app may be required. For example, if the pinned page is a shopping cart, the user may want to complete the purchases in the shopping cart and then start shopping again. In this case, giving the user a home button improves the user experience by reducing the number of taps they need to get back to the start of the app.</p>
+</div>
+<ol start="9">
+<li>The previous steps describe how to add a page and update it for use in this app. To complete the app, repeat these steps for MainPage, Page2, and Page3 as follows.</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    <col>
+    <col>
+    </colgroup>
+    <tbody>
+    <tr class="odd">
+    <td><p><strong>Page name</strong></p></td>
+    <td><p><strong>New page?</strong></p></td>
+    <td><p><strong>Changes for step 5</strong></p></td>
+    </tr>
+    <tr class="even">
+    <td><p>MainPage.xaml</p></td>
+    <td><p>No. This page was created when you created the app. Repeat steps 2 through 8 for this page.</p></td>
+    <td><p>PageTitle.Text = “main”;</p>
+    <p>nextPage = “/Page1.xaml”;</p></td>
+    </tr>
+    <tr class="odd">
+    <td><p>Page2.xaml</p></td>
+    <td><p>Yes. Repeat steps 1 through 8 for this page.</p></td>
+    <td><p>PageTitle.Text = “page 2”;</p>
+    <p>nextPage = “/Page3.xaml”;</p></td>
+    </tr>
+    <tr class="even">
+    <td><p>Page3.xaml</p></td>
+    <td><p>Yes. Repeat steps 1 through 8 for this page.</p></td>
+    <td><p>PageTitle.Text = “page 3”;</p>
+    <p>nextPage = String.Empty</p>
+    <p>Specify String.Empty for the next page because page 3 is the last page in the app. You can’t navigate forward from page 3.</p></td>
+    </tr>
+    </tbody>
+</table>
+<p>When you have completed this section, your solution in the Solution Explorer is shown in the following figure. The app has four pages, and the forward navigation through these pages is as follows: <strong>MainPage.xaml -&gt; Page1.xaml -&gt; Page2.xaml -&gt; Page3.xaml</strong>.</p>
+<p><img src="images/hh394012.ap_con_backstack_se(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<h2 id="testing-the-app">Testing the app</h2>
+<p>This section describes how to run the app that was produced in this topic.</p>
+<h3 id="to-test-the-app">To test the app</h3>
+<ol>
+<li><p>Run the app by selecting the <strong>Debug | Start Debugging</strong> menu command.</p>
+</li>
+<li><p>The app launches, and the MainPage.xaml page is displayed. This is shown in the following figure. The bottom half of the screen, displays the back stack visualization. There is nothing in the navigation history at this point, so the list is empty. The current page is shown as <strong>[/MainPage.xaml]</strong></p>
+<p><img src="images/hh394012.ap_con_backstack_initialui(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Tap the <strong>Next Page</strong> button. Observe that the page changes to <strong>page 1</strong> and the back stack list now contains <strong>/MainPage.xaml</strong>.</p>
+</li>
+<li><p>Tap the <strong>Next Page</strong> button again. The current page is <strong>page 2</strong>. The back stack now contains two entries: <strong>/Page1.xaml</strong> and <strong>/MainPage.xaml</strong>. As a stack, it shows the newest entry at the top and the oldest entry at the bottom. This is illustrated in the following figure.</p>
+<p><img src="images/hh394012.ap_con_backstack_interimui(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Tap the <strong>Pop Last</strong> button. The <strong>/Page1.xaml</strong> entry is removed from the back stack list.</p>
+</li>
+<li><p>Tap the hardware <strong>Back</strong> button on your device. The page <strong>main page</strong> is displayed and the back stack is empty. This happened because you removed <strong>/Page1.xaml</strong> from the back stack in the previous step, thus changing the back navigation from <strong>Page 2 -&gt; Page1 -&gt; MainPage</strong> to <strong>Page2 -&gt; MainPage</strong>.</p>
+</li>
+<li><p>Tap the <strong>Next Page</strong> button on <strong>main page</strong>. The page <strong>page 1</strong> is displayed. The back stack has one entry, <strong>/MainPage.xaml</strong>.</p>
+</li>
+<li><p>Tap the <strong>Next Page</strong> button on <strong>page 1</strong>. The page <strong>page 2</strong> is now displayed. The back stack has two entries, <strong>/Page1.xaml</strong> and <strong>/MainPage.xaml</strong>.</p>
+</li>
+<li><p>Tap <strong>Pin To Start</strong> on <strong>page 2</strong>.</p>
+</li>
+<li><p>A Tile named <strong>page 2</strong> is created on the Start screen of the device.</p>
+</li>
+<li><p>Tap the Tile you created in the preceding step. The app is launched, and <strong>page 2</strong> is displayed. Notice also that the back stack is empty. If you tap the <strong>Back</strong> button on the device, the app terminates. An example of this state is shown in the following figure. <strong>page 2</strong> was pinned to the Start screen on the device. The Tile was then tapped, the app launched, and Page2 is displayed. The back stack shown in this figure is empty.</p>
+<p><img src="images/hh394012.ap_con_backstack_fromtile(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<h2 id="see-also">See Also</h2>
+<h4 id="reference">Reference</h4>
+<p><a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationservice(v=VS.105)" data-linktype="external">NavigationService</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationservice.backstack(v=VS.105)" data-linktype="external">BackStack</a></p>
+<h4 id="other-resources">Other Resources</h4>
+<p><a href="https://go.microsoft.com/fwlink/?linkid=226287" data-linktype="external">Navigation Backstack Sample</a></p>
+<p><a href="hh202868(v=vs.105).html" data-linktype="relative-path">Frame, page, and navigation features for Windows Phone 8</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh394012(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh394012(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh394012(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple JavaScript PlayReady App Walkthrough - Part 2 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>Developing PlayReady Windows Store and Web Apps</span><span class="oa-sep">&rsaquo;</span><a href="dn468834(v=ieb.10).html">Developing PlayReady Windows Store and Web Apps</a><span class="oa-sep">&rsaquo;</span><a href="dn468918(v=ieb.10).html">PlayReady Client SDK for Windows Store Apps</a><span class="oa-sep">&rsaquo;</span><a href="dn468984(v=ieb.10).html">PlayReady Windows Store App Examples</a><span class="oa-sep">&rsaquo;</span><a href="dn457471(v=ieb.10).html">Walkthrough: Simple JavaScript PlayReady Protected Windows Store App</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-ancestor oa-nolink">Developing PlayReady Windows Store and Web Apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn468834(v=ieb.10).html">Developing PlayReady Windows Store and Web Apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn457475(v=ieb.10).html">Legal Notice</a></li><li><a class="oa-a oa-ancestor" href="dn468918(v=ieb.10).html">PlayReady Client SDK for Windows Store Apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn457457(v=ieb.10).html">Introduction to PlayReady Client SDK for Windows Store Apps</a></li><li><a class="oa-a" href="dn457445(v=ieb.10).html">Getting Started</a></li><li><a class="oa-a" href="dn468932(v=ieb.10).html">Programming Guide</a></li><li><a class="oa-a oa-ancestor" href="dn468984(v=ieb.10).html">PlayReady Windows Store App Examples</a><ul class="oa-lvl"><li><a class="oa-a" href="dn457377(v=ieb.10).html">Walkthrough: Simple C# PlayReady Protected Windows Store App</a></li><li><a class="oa-a oa-ancestor" href="dn457471(v=ieb.10).html">Walkthrough: Simple JavaScript PlayReady Protected Windows Store App</a><ul class="oa-lvl"><li><a class="oa-a" href="dn457469(v=ieb.10).html">Simple JavaScript PlayReady App Walkthrough - Part 1</a></li><li><a class="oa-a oa-current" href="dn457470(v=ieb.10).html" aria-current="page">Simple JavaScript PlayReady App Walkthrough - Part 2</a></li></ul></li><li><a class="oa-a" href="dn468823(v=ieb.10).html">Walkthrough: PlayReady Protected Smooth Streaming Windows Store App</a></li></ul></li><li><a class="oa-a" href="dn468985(v=ieb.10).html">Microsoft.Media.PlayReadyClient Reference</a></li></ul></li><li><a class="oa-a" href="dn468909(v=ieb.10).html">PlayReady Encrypted Media Extension</a></li><li><a class="oa-a" href="dn457352(v=ieb.10).html">Appendices</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Simple JavaScript PlayReady App Walkthrough - Part 2</h1>
+<p>The simple PlayReady protected Windows Store app uses service requests to individualize a device and to acquire a license that allows the app to play back PlayReady protected content.</p>
+<h1 id="handling-service-requests">Handling Service Requests</h1>
+<p>This section describes how set up service requests. The same code is used to handle license acquisition service requests, individualization service requests, domain join and domain leave service requests, and metering service requests. This sample, however, only uses individualization and license acquisition service requests.</p>
+<h3 id="to-handle-service-requests">To handle service requests</h3>
+<ol>
+<li><p>Add the following function to the end of the default.js file:</p>
+<pre><code>function serviceRequested(request) {
+  try {
+    var serviceRequest = request.request;
+    logMsg("Service request required before playback can happen, service request type: " + getSRType(serviceRequest));
+
+    mpmCompletionNotifier = request.completion;
+    g_mpmCompletionNotifier_set = true;
+
+    g_PostSRCompleteFunction =
+    function (hrResult) {
+      if (g_mpmCompletionNotifier_set == true) {
+        if (hrResult &gt;= 0) {
+          logMsg("mpmCompletionNotifier.complete( true )");
+          mpmCompletionNotifier.complete(true);
+          g_mpmCompletionNotifier_set = false;
+        }
+        else {
+          logMsg("mpmCompletionNotifier.complete( false )");
+          mpmCompletionNotifier.complete(false);
+        }
+      }
+    };
+
+    HandleServiceRequest(serviceRequest);
+  }
+  catch (e) {
+    logWarning(e, 'serviceRequested');
+  }
+}
+
+</code></pre>
+<p>This function is called when a service request occurs. The type of service request is included in the <em>request</em> parameter and is displayed in the log using the <strong>getSRType</strong> function. Next, <strong>g_PostSRCompletFunction</strong> is defined and is to be used when all service requests have completed. Then, if no exception has occurred, this function calls the <strong>HandleServiceRequest</strong> function to handle the service request.</p>
+</li>
+<li><p>Add the following function at the end of the file:</p>
+<pre><code>function getSRType(sr) {
+  try {
+    if (undefined == sr) {
+      return '( Service Request Object Undefined )';
+    }
+    else if (null == sr) {
+      return '( Service Request Object NULL )';
+    }
+    else if (Microsoft.Media.PlayReadyClient.PlayReadyStatics.licenseAcquirerServiceRequestType == sr.type)
+    {
+      return 'PlayReadyLicenseAcquirerServiceRequest';
+    }
+    else if (Microsoft.Media.PlayReadyClient.PlayReadyStatics.individualizationServiceRequestType == sr.type)
+    {
+      return 'IndividualizationServiceRequest';
+    }
+    else if (Microsoft.Media.PlayReadyClient.PlayReadyStatics.domainJoinServiceRequestType == sr.type)
+    {
+      return 'PlayReadyDomainJoinServiceRequest';
+    }
+    else if (Microsoft.Media.PlayReadyClient.PlayReadyStatics.domainLeaveServiceRequestType == sr.type)
+    {
+      return 'PlayReadyDomainLeaveServiceRequest';
+    }
+    else if (Microsoft.Media.PlayReadyClient.PlayReadyStatics.meteringReportServiceRequestType == sr.type)
+    {
+      return 'PlayReadyMeteringServiceRequest';
+    }
+    else {
+      return '( UNKNOWN TYPE! )';
+    }
+  }
+  catch (e) {
+    logError(e, 'getSRType');
+  }
+}
+
+</code></pre>
+<p>This function returns a string that identifies the type of service being requested.</p>
+</li>
+<li><p>Add the following function at the end of the file:</p>
+<pre><code>function HandleServiceRequest(serviceRequest) {
+  try {
+    logMsg('------ SRtype: ' + getSRType(serviceRequest));
+
+    g_CurrentServiceRequest = serviceRequest;
+    g_CurrentSRString = getSRType(serviceRequest);
+
+    prepareSR(serviceRequest);
+
+    logMsg('--- Querying Data set on service request\n');
+    logMsg('------ Protection System ID:' + serviceRequest.protectionSystem);
+    logMsg('------ Service request type:' + getSRType(serviceRequest));
+    if (serviceRequest.uri != null) {
+      logMsg('------ Default Uri:' + serviceRequest.uri.absoluteUri);
+    }
+    else {
+      logMsg('------ Default Uri: (NULL)\n');
+    }
+
+    logMsg('--- Starting PlayReadyServiceRequest processing ');
+
+    var onServiceRequestSuccessWrapper = function () {
+      onServiceRequestSuccess();
+    }
+
+    var onServiceRequestErrorWrapper = function () {
+      onServiceRequestError();
+    }
+    logMsg('--- using promises model ( serviceRequest.then(..) )');
+    serviceRequest.beginServiceRequest().then(onServiceRequestSuccessWrapper, onServiceRequestErrorWrapper);
+  }
+  catch (e) {
+    logError(e, 'HandleServiceRequest');
+  }
+}
+
+</code></pre>
+<p>This function first calls the <strong>prepareSR</strong> function to in case any custom data is required to prepare the service request. It then sets up the functions to be used once the begin service request is fulfilled using the <strong>then</strong> method.</p>
+</li>
+<li><p>Add the following function to the end of the file:</p>
+<pre><code>function prepareSR(serviceRequest) {
+  if (Microsoft.Media.PlayReadyClient.PlayReadyStatics.licenseAcquirerServiceRequestType == serviceRequest.type)
+  {
+    configLASR(serviceRequest);
+  }
+  else if (Microsoft.Media.PlayReadyClient.PlayReadyStatics.domainJoinServiceRequestType == serviceRequest.type)
+  {
+    configDJSR(serviceRequest);
+  }
+}
+
+</code></pre>
+<p>This function prepares the service request by calling functions that require custom data to be sent out. In this case, a license service request that requires custom data can be defined in the <strong>configLASR</strong> function, and custom data required by a domain join can be defined in the <strong>configDJSR</strong> function. In this sample, however, domain join is not used.</p>
+</li>
+<li><p>Add the following function to the end of the file:</p>
+<pre><code>function configLASR(objLASR) {
+  try {
+    if (objLASR.uri != null) {
+      logMsg('--- current serviceRequest URL = ' + objLASR.uri.absoluteUri);
+    }
+    if (objLASR.challengeCustomData != null) {
+      logMsg('--- current serviceRequest challengeCustomData = ' + objLASR.challengeCustomData);
+    }
+
+    var lauri;
+    var txtlaURL = LAURL;
+    var txtlaChlgCustData = "Custom Data";
+
+    logMsg('--- override lauri = ' + txtlaURL);
+    lauri = Windows.Foundation.Uri(txtlaURL);
+    objLASR.uri = lauri;
+
+    logMsg('--- setting custom data - objLASR.challengeCustomData = ' + txtlaChlgCustData);
+    objLASR.challengeCustomData = txtlaChlgCustData;
+
+    logMsg('------ Enabler Key Id: ' + objLASR.contentHeader.keyId);
+  }
+  catch (e) {
+    logWarning(e, 'configLASR');
+  }
+}
+
+</code></pre>
+<p>This function first logs the current service request URL and any current custom data associated with this challenge. It then overrides the current URL with the URL address of the media to be played and overrides the current custom data with any new custom data that is required for the challenge.</p>
+</li>
+<li><p>Add the following functions to the end of the file:</p>
+<pre><code>function onServiceRequestSuccess() {
+  try {
+    logMsg(g_CurrentSRString + ' operation completed successfully');
+    performSRCompletion();
+  }
+  catch (e) {
+    logWarning(e, 'onServiceRequestSuccess');
+  }
+}
+
+function onServiceRequestError() {
+  // We could check for MSPR_E_CONTENT_ENABLING_ACTION_REQUIRED but we'll just ask for a SR
+  var nextServiceRequest = g_CurrentServiceRequest.nextServiceRequest();
+  if (nextServiceRequest != null) {
+    logMsg('NextServiceRequest returned a new SR');
+    HandleServiceRequest(nextServiceRequest);
+  }
+}
+
+</code></pre>
+<p>The <strong>onServiceRequestSuccess</strong> function is called if the service request completed successfully. It then calls the <strong>performSRCompletion</strong> function to complete the service request.</p>
+<p>The <strong>onServiceRequestError</strong> function is called if an error occurs during the service request. In this sample, the function does nothing with the error, but instead checks for a new service request and, if one is available, it calls the <strong>HandleServiceRequest</strong> function to handle the new service request. You could instead check for the type of error that has occurred and handle the consequences appropriately.</p>
+</li>
+<li><p>Add the following function to the end of the file:</p>
+<pre><code>function performSRCompletion() {
+  if (g_CurrentSRString == 'IndividualizationServiceRequest') {
+    logMsg('playready security version is ' + Microsoft.Media.PlayReadyClient.PlayReadyStatics.playReadySecurityVersion);
+  }
+
+  // All ServiceRequests are done.  Fire completion if necessary
+  if (g_PostSRCompleteFunction != null) {
+    logMsg('Call g_PostSRCompleteFunction');
+    g_PostSRCompleteFunction(0);
+  }
+  else {
+    logMsg('No stored delegate in g_PostSRCompleteFunction');
+  }
+}
+
+</code></pre>
+<p>This function is used to complete the current service request. If the service request was for individualization, the function logs the security version. It then calls the <strong>g_PostSRCompleteFunction</strong> function defined in the <strong>serviceRequested</strong> function with its value set to true.</p>
+</li>
+<li><p>Add the following functions to the end of the file:</p>
+<pre><code>function MakeUnsigned(number) {
+  return number &gt;&gt;&gt; 0;
+}
+
+function intToHexString(number) {
+  return '0x' + MakeUnsigned(number).toString(16);
+}
+
+</code></pre>
+<p>These functions are used by the log message functions to convert numbers to strings for display in the text box on the main page.</p>
+</li>
+</ol>
+<h1 id="to-compile-and-test-the-app">To compile and test the app</h1>
+<ol>
+<li>On the menu bar, choose <strong>BUILD</strong>, <strong>Configuration Manager</strong>.</li>
+<li>In the <strong>Configuration Manager</strong> dialog, choose your development platform from the <strong>Active solution platform</strong> list, and then choose the <strong>Close</strong> button.</li>
+<li>Choose the <strong>F6</strong> key to compile the project.</li>
+<li>Choose the <strong>F5</strong> key to run the app</li>
+<li>In the app, choose the <strong>Play</strong> button.</li>
+</ol>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn457470(v=ieb.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn457470(v=ieb.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn457470(v=ieb.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File access and permissions - File access and permissions (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750302(v=win.10).html">Platform basics</a><span class="oa-sep">&rsaquo;</span><span>File access and permissions</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750302(v=win.10).html">Platform basics</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App capability declarations</span></li><li><span class="oa-a oa-nolink">App contracts and extensions</span></li><li><span class="oa-a oa-nolink">App resources and localization</span></li><li><span class="oa-a oa-nolink">App data storage</span></li><li><span class="oa-a oa-ancestor oa-nolink">File access and permissions</span><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh967755(v=win.10).html" aria-current="page">File access and permissions</a></li></ul></li></ul></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>File access and permissions (Windows Runtime apps)</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Apps can access certain file system locations by default. Apps can also access additional locations through the file picker, or by declaring capabilities.</p>
+<h2 id="locations-all-apps-can-access">Locations all apps can access</h2>
+<p>When you create a new app, you can access the following file system locations by default:</p>
+<ul>
+<li><p><strong>Application install directory.</strong> The folder where your app is installed on the user’s system.</p>
+<p>There are two primary ways to access files and folders in your app’s install directory:</p>
+<ol>
+<li><p>You can retrieve a <a href="https://msdn.microsoft.com/library/br227230" data-linktype="external"><strong>StorageFolder</strong></a> that represents your app's install directory, like this:</p>
+<pre><code class="lang-javascript">var installDirectory = Windows.ApplicationModel.Package.current.installedLocation;
+</code></pre>
+<pre><code class="lang-csharp">Windows.Storage.StorageFolder installedLocation = Windows.ApplicationModel.Package.Current.InstalledLocation;
+</code></pre>
+<p>After you retrieve a <a href="https://msdn.microsoft.com/library/br227230" data-linktype="external"><strong>StorageFolder</strong></a> that represents the install directory, you can access files and folders in the directory using <strong>StorageFolder</strong> methods. In the example, this <strong>StorageFolder</strong> is stored in the <code>installDirectory</code> variable. You can learn more about working with your app package and install directory by downloading the <a href="https://go.microsoft.com/fwlink/p/?linkid=231526" data-linktype="external">App package information sample</a>.</p>
+</li>
+<li><p>You can retrieve a file directly from your app's install directory by using an app URI, like this:</p>
+<pre><code class="lang-javascript">Windows.Storage.StorageFile.getFileFromApplicationUriAsync("ms-appx:///file.txt").done(
+    function(file) {
+        // Process file
+    }
+);
+</code></pre>
+<pre><code class="lang-csharp">using Windows.Storage;
+
+StorageFile file = await StorageFile.GetFileFromApplicationUriAsync("ms-appx:///file.txt");
+</code></pre>
+<p>When <a href="https://msdn.microsoft.com/library/hh701741" data-linktype="external"><strong>GetFileFromApplicationUriAsync</strong></a> completes, it returns a <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> that represents the <em>file.txt</em> file in the app's install directory (<code>file</code> in the example).</p>
+<p>The "ms-appx:///" prefix in the URI refers to the app's install directory. You can learn more about using app URIs in <a href="hh781215(v=win.10).html" data-linktype="relative-path">How to use URIs to reference content</a>.</p>
+</li>
+</ol>
+<p>In addition, and unlike other locations, you can also access files in your app install directory by using some <a href="https://msdn.microsoft.com/en-us/library/BR205757" data-linktype="external">Win32 and COM for Windows Store apps</a> and some <a href="https://msdn.microsoft.com/library/hh875057.aspx" data-linktype="external">C/C++ Standard Library functions from Microsoft Visual Studio</a>.</p>
+<p>The app's install directory is a read-only location. You can’t gain access to the install directory through the file picker.</p>
+</li>
+<li><p><strong>Application data locations.</strong> The folders where your app can store data. These folders (local, roaming and temporary) are created when your app is installed.</p>
+<p>There are two primary ways to access files and folders from your app’s data locations:</p>
+<ol>
+<li><p>Use <a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>ApplicationData</strong></a> properties to retrieve an app data folder.</p>
+<p>For example, you can use <a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>ApplicationData</strong></a>.<a href="https://msdn.microsoft.com/library/br241621" data-linktype="external"><strong>LocalFolder</strong></a> to retrieve a <a href="https://msdn.microsoft.com/library/br227230" data-linktype="external"><strong>StorageFolder</strong></a> that represents your app's local folder like this:</p>
+<pre><code class="lang-javascript">var localFolder = Windows.Storage.ApplicationData.current.localFolder;
+</code></pre>
+<pre><code class="lang-csharp">using Windows.Storage;
+
+StorageFolder localFolder = ApplicationData.Current.LocalFolder;
+</code></pre>
+<p>If you want to access your app's roaming or temporary folder, use the <a href="https://msdn.microsoft.com/library/br241623" data-linktype="external"><strong>RoamingFolder</strong></a> or <a href="https://msdn.microsoft.com/library/br241629" data-linktype="external"><strong>TemporaryFolder</strong></a> property instead.</p>
+<p>After you retrieve a <a href="https://msdn.microsoft.com/library/br227230" data-linktype="external"><strong>StorageFolder</strong></a> that represents an app data location, you can access files and folders in that location by using <strong>StorageFolder</strong> methods. In the example, these <strong>StorageFolder</strong> objects are stored in the <code>localFolder</code> variable. You can learn more about using app data locations in <a href="hh465109(v=win.10).html" data-linktype="external">Managing application data</a>, and by downloading the <a href="https://go.microsoft.com/fwlink/p/?linkid=231478" data-linktype="external">Application data sample</a>.</p>
+</li>
+<li><p>For example, you can retrieve a file directly from your app's local folder by using an app URI, like this:</p>
+<pre><code class="lang-javascript">Windows.Storage.StorageFile.getFileFromApplicationUriAsync("ms-appdata:///local/file.txt").done(
+    function(file) {
+        // Process file
+    }
+);
+</code></pre>
+<pre><code class="lang-csharp">using Windows.Storage;
+
+StorageFile file = await StorageFile.GetFileFromApplicationUriAsync("ms-appdata:///local/file.txt");
+</code></pre>
+<p>When <a href="https://msdn.microsoft.com/library/hh701741" data-linktype="external"><strong>GetFileFromApplicationUriAsync</strong></a> completes, it returns a <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> that represents the <em>file.txt</em> file in the app's local folder (<code>file</code> in the example).</p>
+<p>The "ms-appdata:///local/" prefix in the URI refers to the app's local folder. To access files in the app's roaming or temporary folders use "ms-appdata:///roaming/" or "ms-appdata:///temporary/" instead. You can learn more about using app URIs in <a href="hh781229(v=win.10).html" data-linktype="external">How to load file resources</a>.</p>
+</li>
+</ol>
+<p>In addition, and unlike other locations, you can also access files in your app data locations by using some <a href="https://msdn.microsoft.com/en-us/library/BR205757" data-linktype="external">Win32 and COM for Windows Store apps</a> and some C/C++ Standard Library functions from Visual Studio.</p>
+<p>You can’t access the local, roaming, or temporary folders through the file picker.</p>
+</li>
+<li><p><strong>Removable devices.</strong> Additionally, your app can access some of the files on connected devices by default. This is an option if your app uses the <a href="hh464906(v=win.10).html" data-linktype="relative-path">AutoPlay extension</a> to launch automatically when users connect a device, like a camera or USB thumb drive, to their system. The files your app can access are limited to specific file types that are specified via File Type Association declarations in your app manifest.</p>
+<p>Of course, you can also gain access to files and folders on a removable device by calling the file picker (using <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR207881" data-linktype="external"><strong>FolderPicker</strong></a>) and letting the user pick files and folders for your app to access. Learn how to use the file picker in <a href="hh771180(v=win.10).html" data-linktype="relative-path">Quickstart: Accessing files with file pickers</a>.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;For more info about accessing an SD card from a Windows Phone app, see <a href="dn611857(v=win.10).html" data-linktype="relative-path">Access the SD card in Windows Phone apps</a>.</p>
+<p>&nbsp;</p>
+</li>
+</ul>
+<h2 id="locations-windows-store-apps-can-access">Locations Windows Store apps can access</h2>
+<ul>
+<li><p><strong>User’s Downloads folder.</strong> The folder where downloaded files are saved by default.</p>
+<p>By default, your app can only access files and folders in the user's Downloads folder that your app created. However, you can gain access to files and folders in the user's Downloads folder by calling a file picker (<a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/BR207881" data-linktype="external"><strong>FolderPicker</strong></a>) so that users can navigate and pick files or folders for your app to access.</p>
+<ul>
+<li><p>You can create a file in the user's Downloads folder like this:</p>
+<pre><code class="lang-javascript">Windows.Storage.DownloadsFolder.createFileAsync("file.txt").done(
+    function(newFile) {
+        // Process file
+    }
+);
+</code></pre>
+<pre><code class="lang-csharp">using Windows.Storage;
+
+StorageFile newFile = await DownloadsFolder.CreateFileAsync("file.txt");
+</code></pre>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR241632" data-linktype="external"><strong>DownloadsFolder</strong></a>.<a href="https://msdn.microsoft.com/en-us/library/BR241633" data-linktype="external"><strong>CreateFileAsync</strong></a> is overloaded so that you can specify what the system should do if there is already an existing file in the Downloads folder that has the same name. When these methods complete, they return a <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> that represents the file that was created. This file is called <code>newFile</code> in the example.</p>
+</li>
+<li><p>You can create a subfolder in the user's Downloads folder like this:</p>
+<pre><code class="lang-javascript">Windows.Storage.DownloadsFolder.createFolderAsync("New Folder").done(
+    function(newFolder) {
+        // Process folder
+    }
+);
+</code></pre>
+<pre><code class="lang-csharp">using Windows.Storage;
+
+StorageFolder newFolder = await DownloadsFolder.CreateFolderAsync("New Folder");
+</code></pre>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR241632" data-linktype="external"><strong>DownloadsFolder</strong></a>.<a href="https://msdn.microsoft.com/en-us/library/BR241634" data-linktype="external"><strong>CreateFolderAsync</strong></a> is overloaded so that you can specify what the system should do if there is already an existing subfolder in the Downloads folder that has the same name. When these methods complete, they return a <a href="https://msdn.microsoft.com/library/br227230" data-linktype="external"><strong>StorageFolder</strong></a> that represents the subfolder that was created. This file is called <code>newFolder</code> in the example.</p>
+</li>
+</ul>
+<p>If you create a file or folder in the Downloads folder, we recommend that you add that item to your app's <a href="https://msdn.microsoft.com/en-us/library/BR207457" data-linktype="external"><strong>FutureAccessList</strong></a> so that your app can readily access that item in the future.</p>
+</li>
+</ul>
+<h2 id="accessing-additional-locations">Accessing additional locations</h2>
+<p>In addition to the default locations, an app can access additional files and folders by declaring capabilities in the app manifest (see <a href="hh464936(v=win.10).html" data-linktype="relative-path">App capability declarations</a>), or by calling a file picker to let the user pick files and folders for the app to access (see <a href="hh771180(v=win.10).html" data-linktype="relative-path">Quickstart: Accessing files with file pickers</a>).</p>
+<p>The following table lists additional locations that you can access by declaring a capability (or capabilities) and using the associated <a href="https://msdn.microsoft.com/library/br227346" data-linktype="external"><strong>Windows.Storage</strong></a> API:</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Location</th>
+<th>Capability</th>
+<th>Windows.Storage API</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Documents</p>
+<p>(Windows Store apps only)</p></td>
+<td><a href="hh464936(v=win.10).html" data-linktype="relative-path">DocumentsLibrary</a>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;You must add File Type Associations to your app manifest that declare specific file types that your app can access in this location.
+</div>
+<div>
+&nbsp;
+</div>
+<p>Use this capability if your app:</p>
+<ul>
+<li>Facilitates cross-platform offline access to specific OneDrive content using valid OneDrive URLs or Resource IDs</li>
+<li>Saves open files to the user’s OneDrive automatically while offline</li>
+</ul></td>
+<td><a href="https://msdn.microsoft.com/library/br227152" data-linktype="external"><strong>KnownFolders.DocumentsLibrary</strong></a></td>
+</tr>
+<tr class="even">
+<td>Music</td>
+<td><a href="hh464936(v=win.10).html" data-linktype="relative-path">MusicLibrary</a>
+<p>For more info about accessing media libraries from a Windows Phone app, see <a href="dn639127(v=win.10).html" data-linktype="relative-path">Access media libraries in Windows Phone apps</a>.</p></td>
+<td><a href="https://msdn.microsoft.com/library/br227155" data-linktype="external"><strong>KnownFolders.MusicLibrary</strong></a></td>
+</tr>
+<tr class="odd">
+<td>Pictures</td>
+<td><a href="hh464936(v=win.10).html" data-linktype="relative-path">PicturesLibrary</a>
+<p>For more info about accessing media libraries from a Windows Phone app, see <a href="dn639127(v=win.10).html" data-linktype="relative-path">Access media libraries in Windows Phone apps</a>.</p></td>
+<td><a href="https://msdn.microsoft.com/library/br227156" data-linktype="external"><strong>KnownFolders.PicturesLibrary</strong></a></td>
+</tr>
+<tr class="even">
+<td>Videos</td>
+<td><a href="hh464936(v=win.10).html" data-linktype="relative-path">VideosLibrary</a>
+<p>For more info about accessing media libraries from a Windows Phone app, see <a href="dn639127(v=win.10).html" data-linktype="relative-path">Access media libraries in Windows Phone apps</a>.</p></td>
+<td><a href="https://msdn.microsoft.com/library/br227159" data-linktype="external"><strong>KnownFolders.VideosLibrary</strong></a></td>
+</tr>
+<tr class="odd">
+<td>Removable devices</td>
+<td><a href="hh464936(v=win.10).html" data-linktype="relative-path">RemovableDevices</a>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;You must add File Type Associations to your app manifest that declare specific file types that your app can access in this location.
+</div>
+<div>
+&nbsp;
+</div>
+<p>For more info about accessing an SD card from a Windows Phone app, see <a href="dn611857(v=win.10).html" data-linktype="relative-path">Access the SD card in Windows Phone apps</a>.</p></td>
+<td><a href="https://msdn.microsoft.com/library/br227158" data-linktype="external"><strong>KnownFolders.RemovableDevices</strong></a></td>
+</tr>
+<tr class="even">
+<td><p>Homegroup libraries</p>
+<p>(Windows Store apps only)</p></td>
+<td><p>At least one of the following capabilities is needed.</p>
+<ul>
+<li><a href="hh464936(v=win.10).html" data-linktype="relative-path">MusicLibrary</a></li>
+<li><a href="hh464936(v=win.10).html" data-linktype="relative-path">PicturesLibrary</a></li>
+<li><a href="hh464936(v=win.10).html" data-linktype="relative-path">VideosLibrary</a></li>
+</ul></td>
+<td><a href="https://msdn.microsoft.com/library/br227153" data-linktype="external"><strong>KnownFolders.HomeGroup</strong></a></td>
+</tr>
+<tr class="odd">
+<td><p>Media server devices (DLNA)</p>
+<p>(Windows Store apps only)</p></td>
+<td><p>At least one of the following capabilities is needed.</p>
+<ul>
+<li><a href="hh464936(v=win.10).html" data-linktype="relative-path">MusicLibrary</a></li>
+<li><a href="hh464936(v=win.10).html" data-linktype="relative-path">PicturesLibrary</a></li>
+<li><a href="hh464936(v=win.10).html" data-linktype="relative-path">VideosLibrary</a></li>
+</ul></td>
+<td><a href="https://msdn.microsoft.com/library/br227154" data-linktype="external"><strong>KnownFolders.MediaServerDevices</strong></a></td>
+</tr>
+<tr class="even">
+<td><p>Universal Naming Convention (UNC) folders</p>
+<p>(Windows Store apps only)</p></td>
+<td><p>A combination of the following capabilities is needed.</p>
+<ul>
+<li><p>The home and work networks capability:</p>
+<p><a href="hh464936(v=win.10).html" data-linktype="relative-path">PrivateNetworkClientServer</a></p></li>
+<li><p>And at least one internet and public networks capability:</p>
+<p><a href="hh464936(v=win.10).html" data-linktype="relative-path">InternetClient</a></p>
+<p><a href="hh464936(v=win.10).html" data-linktype="relative-path">InternetClientServer</a></p></li>
+<li><p>And, if applicable, the domain credentials capability:</p>
+<p><a href="hh464936(v=win.10).html" data-linktype="relative-path">EnterpriseAuthentication</a></p></li>
+</ul>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;You must add File Type Associations to your app manifest that declare specific file types that your app can access in this location.
+</div>
+<div>
+&nbsp;
+</div></td>
+<td><p>Retrieve a folder using:</p>
+<a href="https://msdn.microsoft.com/library/br227278" data-linktype="external"><strong>StorageFolder.GetFolderFromPathAsync</strong></a>
+<p>Retrieve a file using:</p>
+<a href="https://msdn.microsoft.com/library/br227206" data-linktype="external"><strong>StorageFile.GetFileFromPathAsync</strong></a></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh465109(v=win.10).html" data-linktype="external">Managing application data</a></p>
+<p><strong>JavaScript resources</strong></p>
+<p><a href="hh464978(v=win.10).html" data-linktype="external">Quickstart: Reading and writing a file</a></p>
+<p><a href="hh465199(v=win.10).html" data-linktype="external">Quickstart: Accessing files with file pickers</a></p>
+<p><a href="hh781229(v=win.10).html" data-linktype="external">How to load file resources</a></p>
+<p><a href="hh972603(v=win.10).html" data-linktype="external">How to track recently used files and folders</a></p>
+<p><strong>C#/C++/VB resources</strong></p>
+<p><a href="hh758325(v=win.10).html" data-linktype="relative-path">Quickstart: Reading and writing a file</a></p>
+<p><a href="hh771180(v=win.10).html" data-linktype="relative-path">Quickstart: Accessing files with file pickers</a></p>
+<p><a href="hh965322(v=win.10).html" data-linktype="relative-path">How to load file resources</a></p>
+<p><a href="hh972344(v=win.10).html" data-linktype="relative-path">How to track recently used files and folders</a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=231526" data-linktype="external">App package information sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=231478" data-linktype="external">Application data sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=231445" data-linktype="external">File access sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=231464" data-linktype="external">File picker sample</a></p>
+<p><strong>API Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/library/br224667" data-linktype="external"><strong>Windows.ApplicationModel.Package</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>Windows.Storage.ApplicationData</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR241632" data-linktype="external"><strong>Windows.Storage.DownloadsFolder</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>Windows.Storage.Pickers.FileOpenPicker</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR207881" data-linktype="external"><strong>Windows.Storage.Pickers.FolderPicker</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br227151" data-linktype="external"><strong>Windows.Storage.KnownFolders</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>Windows.Storage.StorageFile</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br227230" data-linktype="external"><strong>Windows.Storage.StorageFolder</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh701440" data-linktype="external"><strong>Windows.Storage.FileIO</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh701663" data-linktype="external"><strong>Windows.Storage.PathIO</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR207457" data-linktype="external"><strong>Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>Windows.Storage.AccessCache.StorageApplicationPermissions.MostRecentlyUsedList</strong></a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh967755(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh967755(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh967755(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

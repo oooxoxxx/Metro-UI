@@ -1,0 +1,3770 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making HTML safer: details for toStaticHTML - Making HTML safer: details for toStaticHTML (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Writing code for Windows Runtime apps (HTML)</span><span class="oa-sep">&rsaquo;</span><a href="hh770842(v=win.10).html">Writing code for Windows Runtime apps (HTML)</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-ancestor oa-nolink">Writing code for Windows Runtime apps (HTML)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh770842(v=win.10).html">Writing code for Windows Runtime apps (HTML)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh780660(v=win.10).html">Coding basic apps</a></li><li><a class="oa-a" href="hh781215(v=win.10).html">How to reference content</a></li><li><a class="oa-a" href="hh465380(v=win.10).html">HTML, CSS, and JavaScript features and differences</a></li><li><a class="oa-a" href="hh700404(v=win.10).html">HTML and DOM API changes list</a></li><li><a class="oa-a" href="hh465373(v=win.10).html">Features and restrictions by context</a></li><li><a class="oa-a oa-current" href="hh465388(v=win.10).html" aria-current="page">Making HTML safer: details for toStaticHTML</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Making HTML safer: details for toStaticHTML (HTML)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>As described in <a href="hh465380(v=win.10).html" data-linktype="relative-path">HTML, CSS, and JavaScript features and differences</a>, HTML you inject into a page in your app's local context is filtered by the <a href="https://msdn.microsoft.com/en-us/library/Hh466094" data-linktype="external"><strong>toStaticHTML</strong></a> method.</p>
+<p>This security restriction affects these properties and methods:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh767321" data-linktype="external"><strong>createContextualFragment</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh780067" data-linktype="external"><strong>innerHTML</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh780113" data-linktype="external"><strong>outerHTML</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh770741" data-linktype="external"><strong>insertAdjacentHTML</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh831285" data-linktype="external"><strong>pasteHTML</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh466249" data-linktype="external"><strong>document.write</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh466247" data-linktype="external"><strong>document.writeln</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh770806" data-linktype="external"><strong>DOMParser.parseFromString</strong></a></li>
+</ul>
+<p>The next sections describe which content is considered safe, and which is not.</p>
+<p>(For info about how to work around HTML that doesn't make it through this filtering process, see <a href="hh465380(v=win.10).html" data-linktype="relative-path">HTML, CSS, and JavaScript features and differences</a>.)</p>
+<h2 id="elements">Elements</h2>
+<p>This list describes whether an element is considered safe. The system throws an exception when it finds an unsafe element.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Allowed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unknown tag</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>XML tag</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>&lt;!-- --&gt;</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465917" data-linktype="external"><strong>a</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465880" data-linktype="external"><strong>abbr</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/ms535179" data-linktype="external"><strong>acronym</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465889" data-linktype="external"><strong>address</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>altGlyph</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>altGlyphDef</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>altGlyphItem</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/ms535183" data-linktype="external"><strong>applet</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465905" data-linktype="external"><strong>area</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465908" data-linktype="external"><strong>article</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465913" data-linktype="external"><strong>aside</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh441227" data-linktype="external"><strong>audio</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453020" data-linktype="external"><strong>b</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465926" data-linktype="external"><strong>base</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>bdi</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465930" data-linktype="external"><strong>bdo</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>bgsound</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/ms535200" data-linktype="external"><strong>big</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>blink</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453004" data-linktype="external"><strong>blockquote</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453011" data-linktype="external"><strong>body</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453014" data-linktype="external"><strong>br</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453017" data-linktype="external"><strong>button</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465734" data-linktype="external"><strong>canvas</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453023" data-linktype="external"><strong>caption</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/ms535215" data-linktype="external"><strong>center</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>circle</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453038" data-linktype="external"><strong>cite</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>clipPath</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453070" data-linktype="external"><strong>code</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453078" data-linktype="external"><strong>col</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453075" data-linktype="external"><strong>colGroup</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>color-profile</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>command*</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh767342" data-linktype="external"><strong>comment</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>cursor</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh441093" data-linktype="external"><strong>datalist</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453103" data-linktype="external"><strong>dd</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453733" data-linktype="external"><strong>defs</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453131" data-linktype="external"><strong>del</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453735" data-linktype="external"><strong>desc</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>details</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>dfn</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>dir</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453133" data-linktype="external"><strong>div</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453139" data-linktype="external"><strong>dl</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453147" data-linktype="external"><strong>dt</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453755" data-linktype="external"><strong>ellipse</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453160" data-linktype="external"><strong>em</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453156" data-linktype="external"><strong>embed</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>EVENT</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453761" data-linktype="external"><strong>feBlend</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453765" data-linktype="external"><strong>feColorMatrix</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453771" data-linktype="external"><strong>feComponentTransfer</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>feComposite</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453784" data-linktype="external"><strong>feConvolveMatrix</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453803" data-linktype="external"><strong>feDiffuseLighting</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453807" data-linktype="external"><strong>feDisplacementMap</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453813" data-linktype="external"><strong>feDistantLight</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453819" data-linktype="external"><strong>feFlood</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453821" data-linktype="external"><strong>feFuncA</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453823" data-linktype="external"><strong>feFuncB</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453825" data-linktype="external"><strong>feFuncG</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453825" data-linktype="external"><strong>feFuncG</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453827" data-linktype="external"><strong>feFuncR</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453829" data-linktype="external"><strong>feGaussianBlur</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453837" data-linktype="external"><strong>feImage</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453839" data-linktype="external"><strong>feMerge</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453841" data-linktype="external"><strong>feMergeNode</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453843" data-linktype="external"><strong>feMorphology</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453851" data-linktype="external"><strong>feOffset</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453853" data-linktype="external"><strong>fePointLight</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453855" data-linktype="external"><strong>feSpecularLighting</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453861" data-linktype="external"><strong>feSpotlight</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453869" data-linktype="external"><strong>feTile</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453870" data-linktype="external"><strong>feTurbulence</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453168" data-linktype="external"><strong>fieldset</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453173" data-linktype="external"><strong>figcaption</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453181" data-linktype="external"><strong>figure</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453877" data-linktype="external"><strong>filter</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>font-face</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>font-face-format</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>font-face-name</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>font-face-src</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>font-face-uri</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/ms535248" data-linktype="external"><strong>font</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453197" data-linktype="external"><strong>footer</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453211" data-linktype="external"><strong>form</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/ms535250" data-linktype="external"><strong>frame</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>frameset</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>g</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>glyph</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>glyphRef</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>h1</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>h2</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>h3</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>h4</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>h5</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>h6</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453246" data-linktype="external"><strong>head</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453242" data-linktype="external"><strong>header</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453248" data-linktype="external"><strong>hgroup</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>hkern</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh441082" data-linktype="external"><strong>hr</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465950" data-linktype="external"><strong>html</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>i</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465955" data-linktype="external"><strong>iframe</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453889" data-linktype="external"><strong>image</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466114" data-linktype="external"><strong>img</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh767421" data-linktype="external"><strong>input</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453294" data-linktype="external"><strong>ins</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>isindex</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453316" data-linktype="external"><strong>kbd</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>keygen*</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453321" data-linktype="external"><strong>label</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>layer</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453344" data-linktype="external"><strong>legend</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>li</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453895" data-linktype="external"><strong>line</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453894" data-linktype="external"><strong>linearGradient</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453350" data-linktype="external"><strong>link</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>listing</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453363" data-linktype="external"><strong>map</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453368" data-linktype="external"><strong>mark</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>marquee</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453900" data-linktype="external"><strong>mask</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>menu</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453376" data-linktype="external"><strong>meta</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453902" data-linktype="external"><strong>metadata</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>meter</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>missing-glyph</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>mpath</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>multicol</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453397" data-linktype="external"><strong>nav</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>nextid</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>nobr</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>noframes</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>noscript</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453404" data-linktype="external"><strong>object</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453408" data-linktype="external"><strong>ol</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453419" data-linktype="external"><strong>optGroup</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453423" data-linktype="external"><strong>option</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>output</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>p</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453426" data-linktype="external"><strong>param</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453905" data-linktype="external"><strong>path</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453928" data-linktype="external"><strong>pattern</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>plaintext</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453931" data-linktype="external"><strong>polygon</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453932" data-linktype="external"><strong>polyline</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453428" data-linktype="external"><strong>pre</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh441310" data-linktype="external"><strong>progress</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453433" data-linktype="external"><strong>q</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453936" data-linktype="external"><strong>radialGradient</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>rb</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453938" data-linktype="external"><strong>rect</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>rp</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453467" data-linktype="external"><strong>rt</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453471" data-linktype="external"><strong>ruby</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>s</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453473" data-linktype="external"><strong>samp</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453476" data-linktype="external"><strong>script</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453478" data-linktype="external"><strong>section</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>select</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453492" data-linktype="external"><strong>small</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465958" data-linktype="external"><strong>source</strong></a>*</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>spacer</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453495" data-linktype="external"><strong>span</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453943" data-linktype="external"><strong>stop</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>strike</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453501" data-linktype="external"><strong>strong</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453505" data-linktype="external"><strong>style</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453511" data-linktype="external"><strong>sub</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>summary</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453512" data-linktype="external"><strong>sup</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453947" data-linktype="external"><strong>svg</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453949" data-linktype="external"><strong>switch</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453950" data-linktype="external"><strong>symbol</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453515" data-linktype="external"><strong>table</strong></a></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453519" data-linktype="external"><strong>tBody</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453520" data-linktype="external"><strong>td</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>text</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466197" data-linktype="external"><strong>textArea</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453953" data-linktype="external"><strong>textPath</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466198" data-linktype="external"><strong>tfoot</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466201" data-linktype="external"><strong>th</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466200" data-linktype="external"><strong>thead</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>time</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466203" data-linktype="external"><strong>title</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>tr</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>track*</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>tref</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>tspan</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/ms535912" data-linktype="external"><strong>tt</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>u</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466209" data-linktype="external"><strong>ul</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466239" data-linktype="external"><strong>var</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465962" data-linktype="external"><strong>video</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453962" data-linktype="external"><strong>view</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>vkern</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/ms535917" data-linktype="external"><strong>wbr</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>XML</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>XMP</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="the-meta-element">The meta element</h2>
+<p>Whether meta element is safe depends on what attributes and values it has. For example, some attributes can be used to redirect from the current page, but other attributes and values can do helpful things such as specifying the character set for a page.</p>
+<p>For this reason, when the system finds a meta element, it processes the element and reads its attributes and values, then outputs a safe version of the meta tag. Regardless of where they were specified in the input HTML, the processed meta tags always appear as the first children of the head element.</p>
+<h2 id="attributes">Attributes</h2>
+<p>The next list describes whether an attribute is considered safe. The system throws an exception when it finds an unsafe attribute.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Attribute</th>
+<th>Related Elements</th>
+<th>Allowed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Unknown attributes</p></td>
+<td></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>Attributes not legal in the tag</p></td>
+<td></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>abbr</p></td>
+<td><p>td, th</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>a-charset</p></td>
+<td><p>form</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>a</p></td>
+<td><p>form, input</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779849" data-linktype="external"><strong>accessKey</strong></a></p></td>
+<td>This attribute is allowed for all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779852" data-linktype="external"><strong>action</strong></a></p></td>
+<td><p>form</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>aggregator</p></td>
+<td><p>td, th</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533066" data-linktype="external"><strong>align</strong></a></p></td>
+<td><p>caption</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533066" data-linktype="external"><strong>align</strong></a></p></td>
+<td><p>applet, iframe, img, input, object</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533066" data-linktype="external"><strong>align</strong></a></p></td>
+<td><p>legend</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533068" data-linktype="external"><strong>align</strong></a></p></td>
+<td><p>table</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533069" data-linktype="external"><strong>align</strong></a></p></td>
+<td><p>hr</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533069" data-linktype="external"><strong>align</strong></a></p></td>
+<td><p>div, h1, h2, h3, h4, h5, h6, p</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533069" data-linktype="external"><strong>align</strong></a></p></td>
+<td><p>col, colgroup, tbody, td, tfoot, th, thead, tr</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779865" data-linktype="external"><strong>alt</strong></a></p></td>
+<td><p>applet</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779865" data-linktype="external"><strong>alt</strong></a></p></td>
+<td><p>area, img</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779865" data-linktype="external"><strong>alt</strong></a></p></td>
+<td><p>input</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>archive</p></td>
+<td><p>object</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>aria-*</td>
+<td>aria attributes are allowed on all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>async</p></td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>audio</p></td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh779870" data-linktype="external"><strong>autocomplete</strong></a></td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>autofocus</p></td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>autoplay</p></td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>autostart</p></td>
+<td><p>embed</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>axis</p></td>
+<td><p>td, th</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533498" data-linktype="external"><strong>background</strong></a></p></td>
+<td><p>body</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779871" data-linktype="external"><strong>background</strong></a></p></td>
+<td>TABLE</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779871" data-linktype="external"><strong>background</strong></a></p></td>
+<td>td, TH</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>behavior</p></td>
+<td><p>MARQUEE</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779874" data-linktype="external"><strong>BGCOLOR</strong></a></p></td>
+<td><p>TABLE</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779874" data-linktype="external"><strong>BGCOLOR</strong></a></p></td>
+<td><p>TR</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779874" data-linktype="external"><strong>BGCOLOR</strong></a></p></td>
+<td><p>td, th</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779874" data-linktype="external"><strong>BGCOLOR</strong></a></p></td>
+<td><p>body</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779874" data-linktype="external"><strong>BGCOLOR</strong></a></p></td>
+<td><p>marquee</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779876" data-linktype="external"><strong>bgProperties</strong></a></p></td>
+<td><p>body</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779880" data-linktype="external"><strong>border</strong></a></p></td>
+<td><p>TABLE</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779881" data-linktype="external"><strong>border</strong></a></p></td>
+<td><p>frameset, iframe,</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779880" data-linktype="external"><strong>border</strong></a></p></td>
+<td><p>img, object</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779879" data-linktype="external"><strong>borderColor</strong></a></p></td>
+<td><p>frameset, table, td, th, tr</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>borderColorDark</p></td>
+<td><p>table, td, th, tr</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>bordercolorlight</p></td>
+<td><p>table, td, th, tr</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533550" data-linktype="external"><strong>cellPadding</strong></a></p></td>
+<td><p>TABLE</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533551" data-linktype="external"><strong>cellSpacing</strong></a></p></td>
+<td><p>TABLE</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>challenge</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>char</p></td>
+<td><p>col, colgroup, tbody, td, tfoot, th, thead, tr</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>charoff</p></td>
+<td><p>col, colgroup, tbody, td, tfoot, th, thead, tr</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>charset</p></td>
+<td><p>a</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>charset</p></td>
+<td><p>link, script</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>charset</p></td>
+<td><p>meta</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779896" data-linktype="external"><strong>checked</strong></a></p></td>
+<td><p>input</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>cite</p></td>
+<td><p>blockquote, q</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>cite</p></td>
+<td><p>del, ins</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh453042" data-linktype="external"><strong>class</strong></a></p></td>
+<td><p>all elements&nbsp; but base, head, html, meta, param, script, style, title</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533559" data-linktype="external"><strong>classid</strong></a></p></td>
+<td><p>object</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779904" data-linktype="external"><strong>clear</strong></a></p></td>
+<td><p>BR</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>code</p></td>
+<td><p>applet</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>codebase</p></td>
+<td><p>object</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>codebase</p></td>
+<td><p>applet</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>codetype</p></td>
+<td><p>object</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779909" data-linktype="external"><strong>color</strong></a></p></td>
+<td><p>basefont, font</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779909" data-linktype="external"><strong>color</strong></a></p></td>
+<td><p>hr</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>colfield</p></td>
+<td><p>td, th</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>cols</p></td>
+<td><p>FRAMESET</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779911" data-linktype="external"><strong>cols</strong></a></p></td>
+<td><p>TEXTAREA</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779910" data-linktype="external"><strong>colSpan</strong></a></p></td>
+<td><p>td, th</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533585" data-linktype="external"><strong>compact</strong></a></p></td>
+<td>DIR, dl, menu, ol, ul</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>content</p></td>
+<td><p>META</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779925" data-linktype="external"><strong>coords</strong></a></p></td>
+<td><p>area</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>contenteditable</td>
+<td>This attribute is allowed for all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>contextmenu</td>
+<td>This attribute is allowed for all elements.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><p>controls</p></td>
+<td><p>IMG</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779925" data-linktype="external"><strong>coords</strong></a></p></td>
+<td><p>A</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>crosstab</p></td>
+<td><p>TABLE</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>crosstabgrand</p></td>
+<td><p>TABLE</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779932" data-linktype="external"><strong>data</strong></a></p></td>
+<td><p>object</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>data-win-bind</td>
+<td>This attribute is allowed for all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>data-win-control</td>
+<td>This attribute is allowed for all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>data-win-fragmentload</td>
+<td>This attribute is allowed for all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>data-win-fragmentload</td>
+<td>This attribute is allowed for all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>data-win-options</td>
+<td>This attribute is allowed for all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>data-win-res</td>
+<td>This attribute is allowed for all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>data-win-resid</td>
+<td>This attribute is allowed for all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>datafield</p></td>
+<td><p>td, th</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779926" data-linktype="external"><strong>dataFld</strong></a></p></td>
+<td><p>DIV</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779927" data-linktype="external"><strong>dataFormatAs</strong></a></p></td>
+<td><p>DIV</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779929" data-linktype="external"><strong>dataSrc</strong></a></p></td>
+<td><p>div, param</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>datetime</p></td>
+<td><p>del, ins</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>declare</p></td>
+<td><p>object</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779939" data-linktype="external"><strong>defer</strong></a></p></td>
+<td><p>SCRIPT</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>default</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779941" data-linktype="external"><strong>dir</strong></a></p></td>
+<td><p>This attribute is allowed for all elements.</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>direction</p></td>
+<td><p>MARQUEE</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>dirname</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>disabled<a href="https://msdn.microsoft.com/en-us/library/Hh779943" data-linktype="external"><strong>disabled</strong></a></p></td>
+<td><p>button, input, optgroup, option, select, textarea</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>disposition</p></td>
+<td><p>LINK</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>draggable</td>
+<td>This attribute is allowed on all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>dropzone</td>
+<td>This attribute is allowed on all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>dynsrc</p></td>
+<td><p>IMG</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>enctype</p></td>
+<td><p>form</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533748" data-linktype="external"><strong>face</strong></a></p></td>
+<td><p>basefont, font</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>filter</p></td>
+<td><p>td, th, tr</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>for</p></td>
+<td><p>LABEL</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>form</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>formaction</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>formenctype</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>formmethod</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>formnovalidate</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>formtarget</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>formula</p></td>
+<td><p>TD</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533769" data-linktype="external"><strong>frame</strong></a></p></td>
+<td><p>TABLE</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533770" data-linktype="external"><strong>frameBorder</strong></a></p></td>
+<td><p>frame, iframe</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779964" data-linktype="external"><strong>frameSpacing</strong></a></p></td>
+<td><p>frame, frameset, iframe</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>gutter</p></td>
+<td><p>MULTICOL</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>headers</p></td>
+<td><p>td, th</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779969" data-linktype="external"><strong>height</strong></a></p></td>
+<td><p>IFRAME</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779969" data-linktype="external"><strong>height</strong></a></p></td>
+<td><p>marquee</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779969" data-linktype="external"><strong>height</strong></a></p></td>
+<td>td, th, TR</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779969" data-linktype="external"><strong>height</strong></a></p></td>
+<td>img, object, input</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>height</p></td>
+<td><p>applet</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779969" data-linktype="external"><strong>height</strong></a></p></td>
+<td><p>table</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>hidden</td>
+<td>This attribute is allowed on all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>high</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779971" data-linktype="external"><strong>href</strong></a></p></td>
+<td><p>a, area, link</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779972" data-linktype="external"><strong>href</strong></a></p></td>
+<td><p>base</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>hreflang</p></td>
+<td><p>a, link</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533868" data-linktype="external"><strong>hspace</strong></a></p></td>
+<td><p>applet, img, object</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533868" data-linktype="external"><strong>hspace</strong></a></p></td>
+<td><p>marquee</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779974" data-linktype="external"><strong>http-Equiv</strong></a></p></td>
+<td><p>META</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>id</p></td>
+<td><p>This attribute is allowed on all elements.</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>icon</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>if</p></td>
+<td><p>Not in W3C but supported in MSO</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>ifapp</p></td>
+<td><p>Not in W3C but supported in MSO</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>ismap</p></td>
+<td><p>img, input</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>keytype</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>kind</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>label</p></td>
+<td><p>OPTION</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780076" data-linktype="external"><strong>label</strong></a></p></td>
+<td><p>OPTGROUP</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780077" data-linktype="external"><strong>lang</strong></a></p></td>
+<td><p>This attribute is allowed on all elements.</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms533940" data-linktype="external"><strong>language</strong></a></p></td>
+<td><p>SCRIPT</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>left</p></td>
+<td><p>LAYER</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780080" data-linktype="external"><strong>leftmargin</strong></a></p></td>
+<td><p>body</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534119" data-linktype="external"><strong>link</strong></a></p></td>
+<td><p>body</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>longdesc</p></td>
+<td><p>IMG</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>longdesc</p></td>
+<td><p>frame, iframe</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>loop</p></td>
+<td><p>BGSOUND, embed, img, MARQUEE</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>low</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>lowsrc</p></td>
+<td><p>IMG</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>manifest</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534145" data-linktype="external"><strong>marginHeight</strong></a></p></td>
+<td><p>frame, iframe</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534153" data-linktype="external"><strong>marginWidth</strong></a></p></td>
+<td><p>frame, iframe</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>max</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh453372" data-linktype="external"><strong>maxLength</strong></a></p></td>
+<td><p>input</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>media</p></td>
+<td><p>STYLE</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>media</p></td>
+<td><p>LINK</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780090" data-linktype="external"><strong>method</strong></a></p></td>
+<td><p>form</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>methods</p></td>
+<td><p>a, link</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>min</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>msallowcapture</td>
+<td>This attribute is allowed on all elements.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><p>msallowclip</p></td>
+<td><p>This attribute is allowed on all elements.</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>mstagchanged</td>
+<td><p>img</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780093" data-linktype="external"><strong>multiple</strong></a></p></td>
+<td><p>SELECT</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780099" data-linktype="external"><strong>name</strong></a></p></td>
+<td><p>All elements</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780100" data-linktype="external"><strong>noHref</strong></a></p></td>
+<td><p>AREA</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>novalidate</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780101" data-linktype="external"><strong>noResize</strong></a></p></td>
+<td><p>FRAME</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534195" data-linktype="external"><strong>noShade</strong></a></p></td>
+<td><p>HR</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534196" data-linktype="external"><strong>noWrap</strong></a></p></td>
+<td><p>td, th</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>ns</p></td>
+<td><p>Not in W3C but supported in MSO</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>object</p></td>
+<td><p>applet</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>on*</td>
+<td>on* attributes (such as onabort) are not allowed on any element.</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>open</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>optimum</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>pagefield</p></td>
+<td><p>td, th</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>pattern</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>placeholder</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>poster</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>prefix</p></td>
+<td><p>Not in W3C but supported in MSO</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>preload</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>profile</p></td>
+<td><p>HEAD</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>prompt</p></td>
+<td><p>ISINDEX</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>pubdate</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>radiogroup</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>readonly</p></td>
+<td><p>TEXTAREA</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>readonly</p></td>
+<td><p>input</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780121" data-linktype="external"><strong>rel</strong></a></p></td>
+<td><p>a, link</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>required</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534373" data-linktype="external"><strong>rev</strong></a></p></td>
+<td><p>a, link</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>reversed</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>role</td>
+<td>This attribute is allowed on all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>rowfield</p></td>
+<td><p>td, th</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780128" data-linktype="external"><strong>rows</strong></a></p></td>
+<td><p>FRAMESET</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780127" data-linktype="external"><strong>rows</strong></a></p></td>
+<td><p>textarea</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780126" data-linktype="external"><strong>rowSpan</strong></a></p></td>
+<td><p>td, th</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534384" data-linktype="external"><strong>rules</strong></a></p></td>
+<td><p>TABLE</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>sandbox</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/ms534386" data-linktype="external"><strong>scheme</strong></a></td>
+<td><p>META</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>scope</p></td>
+<td><p>td, th</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>scoped</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>scrollamount</p></td>
+<td><p>MARQUEE</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>scrolldelay</p></td>
+<td><p>MARQUEE</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534616" data-linktype="external"><strong>scrolling</strong></a></p></td>
+<td><p>frame, iframe</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>seamless</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>security</td>
+<td><p>iframe</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534623" data-linktype="external"><strong>selected</strong></a></p></td>
+<td><p>option</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780147" data-linktype="external"><strong>shape</strong></a></p></td>
+<td><p>AREA</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780147" data-linktype="external"><strong>shape</strong></a></p></td>
+<td><p>A</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>shapes</p></td>
+<td><p>BGSOUND, img, input, MARQUEE, object, select, textarea</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>size</p></td>
+<td><p>HR</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534631" data-linktype="external"><strong>size</strong></a></p></td>
+<td><p>FONT</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>size</p></td>
+<td><p>input</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534631" data-linktype="external"><strong>size</strong></a></p></td>
+<td><p>BASEFONT</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>size</p></td>
+<td><p>SELECT</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>sizes</p></td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780153" data-linktype="external"><strong>span</strong></a></p></td>
+<td><p>COL</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780153" data-linktype="external"><strong>span</strong></a></p></td>
+<td><p>COLGROUP</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>spellcheck</td>
+<td>This attribute is allowed on all elements.</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780156" data-linktype="external"><strong>src</strong></a></p></td>
+<td><p>SCRIPT</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>src</p></td>
+<td><p>input</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780155" data-linktype="external"><strong>src</strong></a></p></td>
+<td><p>frame, iframe</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>src</p></td>
+<td><p>IMG</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780157" data-linktype="external"><strong>src</strong></a></p></td>
+<td><p>bgsound</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>srcdoc</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>srclang</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>standby</p></td>
+<td><p>object</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>start</p></td>
+<td><p>OL</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/ms534645" data-linktype="external"><strong>start</strong></a></td>
+<td><p>img</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>step</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>style</p></td>
+<td><p>This attribute is allowed on all elements.</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534652" data-linktype="external"><strong>summary</strong></a></p></td>
+<td><p>table</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>subtotal</p></td>
+<td><p>td, th</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780161" data-linktype="external"><strong>tabIndex</strong></a></p></td>
+<td><p>a, area, button, input, select, textarea</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780161" data-linktype="external"><strong>tabIndex</strong></a></p></td>
+<td><p>object</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780161" data-linktype="external"><strong>tabIndex</strong></a></p></td>
+<td><p>This attribute is allowed on all elements.</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780165" data-linktype="external"><strong>target</strong></a></p></td>
+<td><p>a, area, base, form, link</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>text</p></td>
+<td><p>body</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780173" data-linktype="external"><strong>title</strong></a></p></td>
+<td><p>This attribute is allowed on all elements.</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>top</p></td>
+<td><p>LAYER</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>topmargin</p></td>
+<td><p>body</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780177" data-linktype="external"><strong>type</strong></a></p></td>
+<td><p>a, link</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780177" data-linktype="external"><strong>type</strong></a></p></td>
+<td><p>object</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>type</p></td>
+<td><p>PARAM</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780176" data-linktype="external"><strong>type</strong></a></p></td>
+<td><p>SCRIPT</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>type</p></td>
+<td><p>STYLE</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>type</p></td>
+<td><p>input</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534691" data-linktype="external"><strong>type</strong></a></p></td>
+<td><p>li</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534691" data-linktype="external"><strong>type</strong></a></p></td>
+<td><p>OL</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms534691" data-linktype="external"><strong>type</strong></a></p></td>
+<td><p>UL</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780178" data-linktype="external"><strong>type</strong></a></p></td>
+<td><p>BUTTON</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>usemap</p></td>
+<td><p>img, input, object</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms535120" data-linktype="external"><strong>vAlign</strong></a></p></td>
+<td><p>col, colgroup, tbody, td, tfoot, th, thead, tr</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780186" data-linktype="external"><strong>vAlign [c41]</strong></a></p></td>
+<td><p>caption</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh466236" data-linktype="external"><strong>value</strong></a></p></td>
+<td><p>input</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780190" data-linktype="external"><strong>value</strong></a></p></td>
+<td><p>OPTION</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>value</p></td>
+<td><p>PARAM</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780189" data-linktype="external"><strong>value</strong></a></p></td>
+<td><p>button</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms535124" data-linktype="external"><strong>value</strong></a></p></td>
+<td><p>LI</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>valuetype</p></td>
+<td><p>PARAM</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p>version</p></td>
+<td><p>html</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms535138" data-linktype="external"><strong>vLink</strong></a></p></td>
+<td><p>body</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780196" data-linktype="external"><strong>volume</strong></a></p></td>
+<td><p>embed</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms535141" data-linktype="external"><strong>vspace</strong></a></p></td>
+<td><p>applet, img, object</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/ms535141" data-linktype="external"><strong>vspace</strong></a> [c44]</p></td>
+<td><p>marquee</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>webpartid [c45]</td>
+<td><p>div</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p>wide</p></td>
+<td><p>Not in W3C but supported in MSO</p></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><p>width</p></td>
+<td><p>HR</p></td>
+<td>Y</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh996995" data-linktype="external"><strong>width</strong></a></p></td>
+<td><p>IFRAME</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>width</p></td>
+<td>img, object, input</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh996995" data-linktype="external"><strong>width</strong></a></p></td>
+<td><p>marquee</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh996995" data-linktype="external"><strong>width</strong></a></p></td>
+<td><p>table</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh996995" data-linktype="external"><strong>width</strong></a></p></td>
+<td><p>td, th</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p>width</p></td>
+<td><p>applet</p></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh996995" data-linktype="external"><strong>width</strong></a></p></td>
+<td><p>col</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh996995" data-linktype="external"><strong>width</strong></a></p></td>
+<td><p>colgroup</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh996995" data-linktype="external"><strong>width</strong></a></p></td>
+<td><p>pre</p></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh780199" data-linktype="external"><strong>wrap</strong></a></p></td>
+<td><p>TEXTAREA</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>x-ms-flow</td>
+<td></td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="css-pseudo-classes-pseudo-elements-and-rules">CSS pseudo-classes, pseudo-elements, and rules</h2>
+<p>This list describes whether a pseudo-class, pseudo-element, or rule is considered safe. The system throws an exception when it finds an unsafe item.</p>
+<table>
+<thead>
+<tr class="header">
+<th>pseudo-class, pseudo-element, or rule</th>
+<th>Allowed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unknown pseudo-classes, pseudo-elements and rules</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>!important</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996771" data-linktype="external"><strong>:active</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996840" data-linktype="external"><strong>:first-letter</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996841" data-linktype="external"><strong>:first-line</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996852" data-linktype="external"><strong>:hover</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996898" data-linktype="external"><strong>:link</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996993" data-linktype="external"><strong>:visited</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh997004" data-linktype="external"><strong>@charset</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh997005" data-linktype="external"><strong>@font-face</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh997006" data-linktype="external"><strong>@import</strong></a></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh997007" data-linktype="external"><strong>@media</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/JJ720349" data-linktype="external"><strong>@page</strong></a></td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="css-properties">CSS properties</h2>
+<p>The next list describes whether a CSS property is considered safe. The system throws an exception when it finds an unsafe property.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Allowed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unknown properties</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>CSS comments (/* comment */)</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466300" data-linktype="external"><strong>-ms-animation</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466303" data-linktype="external"><strong>-ms-animation-delay</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466306" data-linktype="external"><strong>-ms-animation-direction</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466308" data-linktype="external"><strong>-ms-animation-duration</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466314" data-linktype="external"><strong>-ms-animation-iteration-count</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466317" data-linktype="external"><strong>-ms-animation-name</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466320" data-linktype="external"><strong>-ms-animation-play-state</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466322" data-linktype="external"><strong>-ms-animation-timing-function</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466354" data-linktype="external"><strong>-ms-backface-visibility</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>-ms-behavior</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>-ms-box</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>-ms-box-align</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh441243" data-linktype="external"><strong>-ms-content-zoom-chaining</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>-ms-content-zoom-max</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>-ms-content-zoom-max-style</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>-ms-content-zoom-min-style</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>-ms-content-zoom-snap-interval</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>-ms-content-zoom-snap-start</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>-ms-content-zoom-snap-style</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh441264" data-linktype="external"><strong>-ms-content-zoom-snap-type</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh441251" data-linktype="external"><strong>-ms-content-zooming</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>-ms-grid</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>-ms-grid-cell</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466324" data-linktype="external"><strong>-ms-grid-column</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466338" data-linktype="external"><strong>-ms-grid-column-align</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466342" data-linktype="external"><strong>-ms-grid-column-span</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466340" data-linktype="external"><strong>-ms-grid-columns</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466346" data-linktype="external"><strong>-ms-grid-row</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466348" data-linktype="external"><strong>-ms-grid-row-align</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466352" data-linktype="external"><strong>-ms-grid-row-span</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466370" data-linktype="external"><strong>-ms-perspective</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466372" data-linktype="external"><strong>-ms-perspective-origin</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466007" data-linktype="external"><strong>-ms-scroll-chaining</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466018" data-linktype="external"><strong>-ms-scroll-rails</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466031" data-linktype="external"><strong>-ms-scroll-snap-points-x</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466042" data-linktype="external"><strong>-ms-scroll-snap-points-y</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>-ms-scroll-snap-style</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466057" data-linktype="external"><strong>-ms-scroll-snap-type</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466066" data-linktype="external"><strong>-ms-scroll-snap-x</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>-ms-scroll-snap-x-interval</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>-ms-scroll-snap-x-start</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466078" data-linktype="external"><strong>-ms-scroll-snap-y</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>-ms-scroll-snap-y-interval</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>-ms-scroll-snap-y-start</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>-ms-scrollbar-3d-light-color</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>-ms-scrollbar-dark-shadow-color</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996853" data-linktype="external"><strong>-ms-transform</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996854" data-linktype="external"><strong>-ms-transform-origin</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466374" data-linktype="external"><strong>-ms-transform-style</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466377" data-linktype="external"><strong>-ms-transition</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466379" data-linktype="external"><strong>-ms-transition-delay</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466380" data-linktype="external"><strong>-ms-transition-duration</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466382" data-linktype="external"><strong>-ms-transition-property</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466384" data-linktype="external"><strong>-ms-transition-timing-function</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>accelerator</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>alignment-baseline</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>azimuth</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996779" data-linktype="external"><strong>background</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996778" data-linktype="external"><strong>background-attachment</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996868" data-linktype="external"><strong>background-clip</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996780" data-linktype="external"><strong>background-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996781" data-linktype="external"><strong>background-image</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996869" data-linktype="external"><strong>background-origin</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996782" data-linktype="external"><strong>background-position</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996775" data-linktype="external"><strong>background-position-x</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996776" data-linktype="external"><strong>background-position-y</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996783" data-linktype="external"><strong>background-repeat</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996870" data-linktype="external"><strong>background-size</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>baseline-shift</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>behavior</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>block-direction</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996785" data-linktype="external"><strong>border</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996786" data-linktype="external"><strong>border-bottom</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996787" data-linktype="external"><strong>border-bottom-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996871" data-linktype="external"><strong>border-bottom-left-radius</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996872" data-linktype="external"><strong>border-bottom-right-radius</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996788" data-linktype="external"><strong>border-bottom-style</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996789" data-linktype="external"><strong>border-bottom-width</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996790" data-linktype="external"><strong>border-collapse</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996791" data-linktype="external"><strong>border-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996792" data-linktype="external"><strong>border-left</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996793" data-linktype="external"><strong>border-left-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996794" data-linktype="external"><strong>border-left-style</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996795" data-linktype="external"><strong>border-left-width</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996873" data-linktype="external"><strong>border-radius</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996796" data-linktype="external"><strong>border-right</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996797" data-linktype="external"><strong>border-right-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996798" data-linktype="external"><strong>border-right-style</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453089" data-linktype="external"><strong>border-right-width</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996861" data-linktype="external"><strong>border-spacing</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996800" data-linktype="external"><strong>border-style</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996801" data-linktype="external"><strong>border-top</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996802" data-linktype="external"><strong>border-top-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996874" data-linktype="external"><strong>border-top-left-radius</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996875" data-linktype="external"><strong>border-top-right-radius</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996803" data-linktype="external"><strong>border-top-style</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996804" data-linktype="external"><strong>border-top-width</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996805" data-linktype="external"><strong>border-width</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996786" data-linktype="external"><strong>bottom</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996876" data-linktype="external"><strong>box-shadow</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466260" data-linktype="external"><strong>break-after</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466263" data-linktype="external"><strong>break-before</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466266" data-linktype="external"><strong>break-inside</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996863" data-linktype="external"><strong>caption-side</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996808" data-linktype="external"><strong>clear</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996809" data-linktype="external"><strong>clip</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>clip-bottom</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>clip-left</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>clip-path</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>clip-right</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>clip-rule</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996810" data-linktype="external"><strong>color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>color-interpolation-filters</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466269" data-linktype="external"><strong>column-count</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466273" data-linktype="external"><strong>column-fill</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466276" data-linktype="external"><strong>column-gap</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466280" data-linktype="external"><strong>column-rule</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466284" data-linktype="external"><strong>column-rule-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466287" data-linktype="external"><strong>column-rule-style</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466290" data-linktype="external"><strong>column-rule-width</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466294" data-linktype="external"><strong>column-span</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh466297" data-linktype="external"><strong>column-width</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh441109" data-linktype="external"><strong>columns</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996855" data-linktype="external"><strong>content</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996856" data-linktype="external"><strong>counter-increment</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996857" data-linktype="external"><strong>counter-reset</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>css-float</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>cue</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>cue-after</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>cue-before</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>cursor</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996832" data-linktype="external"><strong>direction</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996834" data-linktype="external"><strong>display</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>dominant-baseline</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>elevation</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996858" data-linktype="external"><strong>empty-cells</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>fill</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>fill-opacity</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>fill-rule</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>filter</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996842" data-linktype="external"><strong>float</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>flood-color</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>flood-opacity</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996844" data-linktype="external"><strong>font</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>font-color</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>font-emphasize</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>font-emphasize-position</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>font-emphasize-style</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996845" data-linktype="external"><strong>font-family</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996846" data-linktype="external"><strong>font-size</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Gg721804" data-linktype="external">font-size-adjust</a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996878" data-linktype="external"><strong>font-stretch</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996847" data-linktype="external"><strong>font-style</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996848" data-linktype="external"><strong>font-variant</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996849" data-linktype="external"><strong>font-weight</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>glyph-orientation-horizontal</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>glyphorientation-vertical</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>has-layout</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996851" data-linktype="external"><strong>height</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>horiz-align</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996881" data-linktype="external"><strong>ime-mode</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>kerning</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn554263" data-linktype="external"><strong>language</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>layout-flow</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996890" data-linktype="external"><strong>layout-grid</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996891" data-linktype="external"><strong>layout-grid-char</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996892" data-linktype="external"><strong>layout-grid-line</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/ms530774" data-linktype="external"><strong>layout-grid-mode</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996894" data-linktype="external"><strong>layout-grid-type</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996895" data-linktype="external"><strong>left</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996896" data-linktype="external"><strong>letter-spacing</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>line-break</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996897" data-linktype="external"><strong>line-height</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>list-image-1</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>list-image-2</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>list-image-3</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996899" data-linktype="external"><strong>list-style</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996900" data-linktype="external"><strong>list-style-image</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996901" data-linktype="external"><strong>list-style-position</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996902" data-linktype="external"><strong>list-style-type</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996903" data-linktype="external"><strong>margin</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996904" data-linktype="external"><strong>margin-bottom</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996905" data-linktype="external"><strong>margin-left</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996906" data-linktype="external"><strong>margin-right</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996907" data-linktype="external"><strong>margin-top</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>marker</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>marker-end</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>marker-mid</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>marker-offset</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>marker-start</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>marks</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>masks</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996909" data-linktype="external"><strong>max-width</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996910" data-linktype="external"><strong>min-height</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996911" data-linktype="external"><strong>min-width</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>mso-……….</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>nav-banner-image</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>navbutton_background_color</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>navbutton_home_hovered</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>navbutton_home_normal</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>navbutton_home_pushed</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>navbutton_horiz_hovered</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>navbutton_horiz_normal</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>navbutton_horiz_pushed</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>navbutton_next_hovered</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>navbutton_next_normal</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>navbutton_next_pushed</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>navbutton_prev_hovered</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>navbutton_prev_normal</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>navbutton_prev_pushed</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>navbutton_up_hovered</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>navbutton_up_normal</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>navbutton_up_pushed</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>navbutton_vert_hovered</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>navbutton_vert_normal</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>navbutton_vert_pushed</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996879" data-linktype="external"><strong>opacity</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>orphans</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996865" data-linktype="external"><strong>outline-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Cc304065" data-linktype="external"><strong>outline-style</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996867" data-linktype="external"><strong>outline-width</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996931" data-linktype="external"><strong>overflow</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996932" data-linktype="external"><strong>overflow-x</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996933" data-linktype="external"><strong>overflow-y</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996934" data-linktype="external"><strong>padding</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996935" data-linktype="external"><strong>padding-bottom</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996936" data-linktype="external"><strong>padding-left</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996937" data-linktype="external"><strong>padding-right</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996938" data-linktype="external"><strong>padding-top</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>page</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>page-break-after</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>page-break-before</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>page-break-inside</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>panose-1</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>pause</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>pause-after</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>pause-before</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>pitch</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>pitch-range</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453688" data-linktype="external"><strong>pixel-bottom</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453690" data-linktype="external"><strong>pixel-height</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453692" data-linktype="external"><strong>pixel-left</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453694" data-linktype="external"><strong>pixel-right</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453696" data-linktype="external"><strong>pixel-top</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453698" data-linktype="external"><strong>pixel-width</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>play-during</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>pointer-events</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453700" data-linktype="external"><strong>pos-bottom</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453702" data-linktype="external"><strong>pos-height</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453708" data-linktype="external"><strong>pos-left</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453710" data-linktype="external"><strong>pos-right</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453712" data-linktype="external"><strong>pos-top</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh453714" data-linktype="external"><strong>pos-width</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996948" data-linktype="external"><strong>position</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>punctuation-trim</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>punctuation-wrap</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996860" data-linktype="external"><strong>quotes</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>richness</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996954" data-linktype="external"><strong>right</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>row-span</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996956" data-linktype="external"><strong>ruby-align</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996957" data-linktype="external"><strong>ruby-overhang</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996958" data-linktype="external"><strong>ruby-position</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996960" data-linktype="external"><strong>scrollbar-3dlight-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996961" data-linktype="external"><strong>scrollbar-arrow-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996962" data-linktype="external"><strong>scrollbar-base-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>scrollbar-dark-shadow-color</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996964" data-linktype="external"><strong>scrollbar-face-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996965" data-linktype="external"><strong>scrollbar-highlight-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996966" data-linktype="external"><strong>scrollbar-shadow-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996967" data-linktype="external"><strong>scrollbar-track-color</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>separator-image</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996846" data-linktype="external"><strong>size</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>speak</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>speak-header</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>speak-numeral</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>speak-punctuation</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>speech-rate</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>src</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>stop-color</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>stop-opacity</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>stress</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>stroke</td>
+<td>yes</td>
+</tr>
+<tr class="odd">
+<td>stroke-dasharray</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>stroke-dashoffset</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>stroke-linecap</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>stroke-linejoin</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>stroke-miterlimit</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>stroke-opacity</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>stroke-width</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>style-float</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>tab-interval</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>table-border-color-dark</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>table-border-color-light</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996972" data-linktype="external"><strong>table-layout</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>tab-stops</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>text-anchor</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996982" data-linktype="external"><strong>text-align</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996974" data-linktype="external"><strong>text-align-last</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996983" data-linktype="external"><strong>text-autospace</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>text-combine</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996984" data-linktype="external"><strong>text-decoration</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>text-decoration-blink</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>text-decoration-line-through</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>text-decoration-none</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>text-decoration-overline</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>text-decoration-underline</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>text-effect</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>text-fit</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996985" data-linktype="external"><strong>text-indent</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>text-justify</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>text-justify-trim</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/ms531173" data-linktype="external"><strong>text-kashida</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/ms531173" data-linktype="external"><strong>text-kashida-space</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>text-line-through</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996980" data-linktype="external"><strong>text-overflow</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh441185" data-linktype="external"><strong>text-shadow</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996986" data-linktype="external"><strong>text-transform</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996981" data-linktype="external"><strong>text-underline</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>text-underline-color</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996981" data-linktype="external"><strong>text-underline-position</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>text-underline-style</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996987" data-linktype="external"><strong>top</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>top-bar-button</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996988" data-linktype="external"><strong>unicode-bidi</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>version</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>vert-align</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996991" data-linktype="external"><strong>vertical-align</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996992" data-linktype="external"><strong>visibility</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>voice-family</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh780196" data-linktype="external"><strong>volume</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996994" data-linktype="external"><strong>white-space</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996995" data-linktype="external"><strong>width</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>windows</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996997" data-linktype="external"><strong>word-break</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996998" data-linktype="external"><strong>word-spacing</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh996996" data-linktype="external"><strong>word-wrap</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh997001" data-linktype="external"><strong>writing-mode</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh997003" data-linktype="external"><strong>z-index</strong></a></td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh997002" data-linktype="external"><strong>zoom</strong></a></td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="smart-tags">Smart tags</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh466094" data-linktype="external"><strong>toStaticHTML</strong></a> removes all smart tags and related attributes.</p>
+<h2 id="uris-and-schemes">URIs and Schemes</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh466094" data-linktype="external"><strong>toStaticHTML</strong></a> blocks these schemes and removes them from HTML it processes:</p>
+<ul>
+<li><code>about:</code></li>
+<li><code>cdl:</code></li>
+<li><code>data:</code></li>
+<li><code>dvd:</code></li>
+<li><code>file:</code></li>
+<li><code>its:</code></li>
+<li><code>javascript:</code></li>
+<li><code>local:</code></li>
+<li><code>mhtml:</code></li>
+<li><code>mk:</code></li>
+<li><code>ms-help:</code></li>
+<li><code>ms-its:</code></li>
+<li><code>res:</code></li>
+<li><code>tv:</code></li>
+<li><code>vbscript:</code></li>
+</ul>
+<p>URIs must be well-formed. <a href="https://msdn.microsoft.com/en-us/library/Hh466094" data-linktype="external"><strong>toStaticHTML</strong></a> blocks malformed URIs and removes them from HTML it processes.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465388(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465388(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh465388(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

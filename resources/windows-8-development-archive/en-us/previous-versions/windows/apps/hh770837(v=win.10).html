@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launching, resuming and multitasking - Launching, resuming, and multitasking (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a oa-current" href="hh770837(v=win.10).html" aria-current="page">Launching, resuming and multitasking</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">How to activate an app</span></li><li><span class="oa-a oa-nolink">Auto-launching with AutoPlay</span></li><li><span class="oa-a oa-nolink">Transferring data in the background</span></li><li><span class="oa-a oa-nolink">Supporting your app with background tasks</span></li></ul></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Launching, resuming, and multitasking (XAML)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Learn how to <a href="hh465093(v=win.10).html" data-linktype="relative-path">launch</a>, <a href="hh465115(v=win.10).html" data-linktype="relative-path">suspend</a>, and <a href="hh465110(v=win.10).html" data-linktype="relative-path">resume</a> your app. Also learn about <a href="hh779673(v=win.10).html" data-linktype="relative-path">file associations</a>, <a href="hh452741(v=win.10).html" data-linktype="relative-path">AutoPlay</a>, <a href="hh452975(v=win.10).html" data-linktype="relative-path">transferring data in the background</a>, and running your own code in the background with background tasks.</p>
+<p><strong>Roadmap:</strong> How does this topic relate to others? See:</p>
+<ul>
+<li><a href="br229583(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Store apps using C# or Visual Basic</a></li>
+<li><a href="hh700360(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Store apps using C++</a></li>
+</ul>
+<h2 id="launching-suspending-and-resuming-apps">Launching, suspending, and resuming apps</h2>
+<p>When users move your app off-screen, Windows&nbsp;8 suspends your app in memory. This allows another app to have the foreground. When an app is suspended, it is resident in memory, and Windows has stopped it from running.</p>
+<p>When users bring your app back to the foreground, they expect the app to resume where they left off. As long as your app stays suspended, Windows automatically preserves your app's data in memory and restores it when your app resumes. Apps are also terminated occasionally, so your app should use suspending events to save its current state.</p>
+<p><strong>Note</strong>&nbsp;&nbsp; If you need to do asynchronous work when your app is being suspended you will need to defer completion of suspend until after your work completes. You can use the <a href="https://msdn.microsoft.com/library/br224690" data-linktype="external"><strong>GetDeferral</strong></a> method on the <a href="https://msdn.microsoft.com/library/br224688" data-linktype="external"><strong>SuspendingOperation</strong></a> object (available via the event args) to delay completion of suspend until after you call the <a href="https://msdn.microsoft.com/library/br224685" data-linktype="external"><strong>Complete</strong></a> method on the returned <a href="https://msdn.microsoft.com/library/br224684" data-linktype="external"><strong>SuspendingDeferral</strong></a> object.</p>
+<p>&nbsp;</p>
+<ul>
+<li><p><a href="hh465093(v=win.10).html" data-linktype="relative-path">How to activate an app</a></p>
+</li>
+<li><p><a href="dn997827(v=win.10).html" data-linktype="relative-path">How to launch an app you can share data with</a></p>
+</li>
+<li><p><a href="hh465115(v=win.10).html" data-linktype="relative-path">How to suspend an app</a></p>
+</li>
+<li><p><a href="hh465110(v=win.10).html" data-linktype="relative-path">How to resume an app</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external">Guidelines for managing the app lifecycle</a></p>
+</li>
+</ul>
+<h2 id="file-and-uri-associations">File and URI associations</h2>
+<p>You can launch the user's default app for a file type or URI. You can also enable your app to be the default app for a file type or URI scheme name.</p>
+<ul>
+<li><a href="hh779673(v=win.10).html" data-linktype="relative-path">Auto-launching with file and protocol associations</a></li>
+</ul>
+<h2 id="autoplay">AutoPlay</h2>
+<p>When users connect a device to their computer, you can ensure your app is available for them to choose.</p>
+<ul>
+<li><a href="hh452741(v=win.10).html" data-linktype="relative-path">Auto-launching with AutoPlay</a></li>
+</ul>
+<h2 id="background-file-transfer">Background file transfer</h2>
+<p>Windows helps your app manage file transfers to and from locations on the web, even if the user switches to a different app.</p>
+<ul>
+<li><a href="hh452975(v=win.10).html" data-linktype="relative-path">Transferring data in the background</a></li>
+</ul>
+<h2 id="background-tasks">Background tasks</h2>
+<p>You can use background tasks to run lightweight code in the background. Any app can register a background task in response to certain system events. Background tasks can't run code that directly updates the UI; instead, they show information to the user with tile updates, badge updates, and toast notifications. Some apps, like mail, VOIP, and IM, allow the user to communicate in real-time. If the user allows, your app can show a badge or tile on the lock screen. When your app is on the lock screen, it gains access to real-time background tasks.</p>
+<p>For detailed guidance on background tasks see <a href="hh977056(v=win.10).html" data-linktype="relative-path">Supporting your app with background tasks</a>.</p>
+<h2 id="multitasking-with-notifications-and-background-audio">Multitasking with notifications and background audio</h2>
+<p>You can also keep providing functionality from the background with notifications and background audio. See the following topics outside of this section.</p>
+<ul>
+<li><p>Use <a href="hh868259(v=win.10).html" data-linktype="relative-path">tiles, badges, and toast notifications</a> to show updates when the app isn't running.</p>
+</li>
+<li><p>Use <a href="hh868244(v=win.10).html" data-linktype="relative-path">WNS push notifications</a> to send toast, tile, and badge updates from a cloud service.</p>
+</li>
+<li><p>Your app can keep running in the background if it's playing continuous audio, such as music or an audio book. See <a href="jj841209(v=win.10).html" data-linktype="relative-path">How to play audio in the background</a>.</p>
+</li>
+</ul>
+<h2 id="kids-corner">Kid's Corner</h2>
+<p>Kid’s Corner is a Windows Phone feature that allows the user to put their phone in a special mode for kids, in which only the apps and media they specify can be accessed. An app can detect at run time if it is running in Kid’s Corner mode and modify its behavior and UI to be appropriate for a child user. See <a href="dn743860(v=win.10).html" data-linktype="relative-path">Detecting when your app is running in Kid's Corner mode</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh464925(v=win.10).html" data-linktype="relative-path">Application lifecycle</a></p>
+<p><a href="hh779720(v=win.10).html" data-linktype="relative-path">Lock screen overview</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh761460" data-linktype="external">Guidelines and checklist for lock screen tiles</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh770837(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh770837(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh770837(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

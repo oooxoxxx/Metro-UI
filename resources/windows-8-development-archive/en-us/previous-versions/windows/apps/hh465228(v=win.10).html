@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defining app resources - Defining app resources (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229565(v=win.10).html">How tos (HTML)</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a oa-ancestor" href="br229565(v=win.10).html">How tos (HTML)</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263202(v=win.10).html">App features, start to finish</a></li><li><a class="oa-a" href="br211362(v=win.10).html">Creating a UI</a></li><li><a class="oa-a oa-current" href="hh465228(v=win.10).html" aria-current="page">Defining app resources</a><ul class="oa-lvl"><li><a class="oa-a" href="hh465262(v=win.10).html">Quickstart: Using file or image resources</a></li><li><a class="oa-a" href="hh465254(v=win.10).html">Quickstart: Using string resources</a></li><li><a class="oa-a" href="hh965372(v=win.10).html">How to name resources using qualifiers</a></li><li><a class="oa-a" href="hh465248(v=win.10).html">How to load string resources</a></li><li><a class="oa-a" href="hh781229(v=win.10).html">How to load file resources</a></li><li><a class="oa-a" href="dn424764(v=win.10).html">Using per-window loading and auto-refresh behaviors</a></li></ul></li><li><a class="oa-a" href="hh700412(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="br229561(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br211370(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br211367(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770838(v=win.10).html">Launching, resuming and multitasking</a></li><li><a class="oa-a" href="hh465132(v=win.10).html">Adding multimedia</a></li><li><a class="oa-a" href="br211360(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><a class="oa-a" href="jj193599(v=win.10).html">Adding trials, in-app products, and ads</a></li><li><a class="oa-a" href="hh465006(v=win.10).html">Globalizing your app</a></li></ul></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Defining app resources (HTML)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<h2 id="purpose">Purpose</h2>
+<p>Windows is used worldwide, on a variety of different machines and form factors. It is vital to design your apps so that resources, such as strings and images, are separated from the code. This enables the app to be independently maintained and localized, and also customized for different scaling factors, accessibility options, and a myriad of other user and machine contexts.</p>
+<p>App developers should separate resources from code, and use the resource management system in Windows to handle the selection of the most appropriate resources that best match a particular user's runtime environment. This enables:</p>
+<ul>
+<li>The display of different resources based on different configurations and user settings for language, region, DPI, and other form factors.</li>
+<li>Increasing the reach of your app to audiences that vary in culture, region, or language by providing resources tailored to each audience.</li>
+<li>The ability to localize resources separately from the code, so that translators do not need to be able to compile your code. This minimizes the potential for bugs to be introduced during localization.</li>
+<li>The ability to maintain the code separately from the content of the resources. This permits code to be fixed or enhanced in a single code base, with a minimum of risk of altering localized content.</li>
+</ul>
+<p>There are two types of resources:</p>
+<ul>
+<li><strong>File resources</strong> are simply resources stored as files on disk (such as images, HTML, JavaScript Object Notation (JSON) files, and XML files).</li>
+<li><strong>Embedded resources</strong> are resources stored within some container <em>Resource file</em> (such as ResW or ResJSON).</li>
+</ul>
+<p>In Windows file resources are deployed as loose files on disk, and string resources are compiled from their source files and embedded in a Package Resource Index (<em>PRI</em>) file.</p>
+<p>The topics in this section concentrate on the techniques used for app resources that are done differently depending on your programming model, and in this case we assume you're using JavaScript and HTML to write your app.</p>
+<ul>
+<li>See <a href="hh710212(v=win.10).html" data-linktype="external">App resources and localization</a> for other topics that describe app resources as an architectural concept, which doesn't get into the specifics of how to accomplish tasks in a particular programming model.</li>
+<li>See <a href="hh965321(v=win.10).html" data-linktype="external">Defining app resources (XAML)</a> if you're using C#, C++ or Visual Basic and XAML to write your app.</li>
+</ul>
+<h2 id="in-this-section">In this section</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Topic</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><a href="hh465262(v=win.10).html" data-linktype="relative-path">Quickstart: Using file or image resources</a></p></td>
+<td><p>You can add images and other file resources to your app, and reference those files from within your app.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="hh465254(v=win.10).html" data-linktype="relative-path">Quickstart: Using string resources</a></p></td>
+<td><p>Put string resources into resource files, and reference those strings from your JavaScript code or HTML markup.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="hh965372(v=win.10).html" data-linktype="relative-path">How to name resources using qualifiers</a></p></td>
+<td><p>You can name resources by using qualifiers. The qualifiers identify the context in which a version of a resource should be used.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="hh465248(v=win.10).html" data-linktype="relative-path">How to load string resources</a></p></td>
+<td><p>You can load string resources from objects such as resource files, libraries, controls, and app packages and manifests.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="hh781229(v=win.10).html" data-linktype="relative-path">How to load file resources</a></p></td>
+<td><p>Learn to load file resources from various locations.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="dn424764(v=win.10).html" data-linktype="relative-path">Using per-window loading and auto-refresh behaviors</a></p></td>
+<td><p>Windows&nbsp;8.1 and later supports per-window loading and auto-refresh behaviors.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh710212(v=win.10).html" data-linktype="external">App resources and localization</a></p>
+<p><a href="hh965321(v=win.10).html" data-linktype="external">Defining app resources (XAML)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465228(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465228(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh465228(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

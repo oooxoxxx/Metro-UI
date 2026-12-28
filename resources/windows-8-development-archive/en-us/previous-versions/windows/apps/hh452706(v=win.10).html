@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping HTML 4.0 to UI Automation - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Testing your app for accessibility (Windows Phone)</span><span class="oa-sep">&rsaquo;</span><a href="dn263101(v=win.10).html">Accessibility for Windows Runtime apps</a><span class="oa-sep">&rsaquo;</span><a href="hh452681(v=win.10).html">Accessibility using JavaScript and HTML</a><span class="oa-sep">&rsaquo;</span><a href="hh452708(v=win.10).html">Mapping HTML and ARIA properties to UI Automation</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Tiles, badges, and notifications</span></li><li><span class="oa-a oa-ancestor oa-nolink">Testing your app for accessibility (Windows Phone)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn263101(v=win.10).html">Accessibility for Windows Runtime apps</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh452681(v=win.10).html">Accessibility using JavaScript and HTML</a><ul class="oa-lvl"><li><a class="oa-a" href="hh700338(v=win.10).html">Meeting basic accessibility requirements</a></li><li><a class="oa-a" href="hh452715(v=win.10).html">Practices to avoid</a></li><li><a class="oa-a" href="hh452726(v=win.10).html">Testing your app for accessibility</a></li><li><a class="oa-a" href="hh700322(v=win.10).html">Declaring your app as accessible in the Windows Store</a></li><li><a class="oa-a" href="hh700325(v=win.10).html">Guidelines and checklist for accessibility</a></li><li><a class="oa-a oa-ancestor" href="hh452708(v=win.10).html">Mapping HTML and ARIA properties to UI Automation</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh452706(v=win.10).html" aria-current="page">Mapping HTML 4.0 to UI Automation</a></li><li><a class="oa-a" href="hh452707(v=win.10).html">Mapping HTML5 to UI Automation</a></li><li><a class="oa-a" href="hh452705(v=win.10).html">Mapping ARIA roles to UI Automation</a></li><li><a class="oa-a" href="hh452704(v=win.10).html">Mapping ARIA properties to UI Automation</a></li></ul></li></ul></li><li><a class="oa-a" href="hh452680(v=win.10).html">Accessibility using C#/VB/C++ and XAML</a></li><li><a class="oa-a" href="hh700326(v=win.10).html">Implementing accessibility for particular content types</a></li></ul></li><li><a class="oa-a" href="dn596092(v=win.10).html">Testing your app for accessibility (Windows Phone)</a></li></ul></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Mapping HTML 4.0 to UI Automation</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>The table in this section shows how HTML&nbsp;4.0 elements and properties map to Microsoft UI Automation control types, control patterns, and properties. The following notes pertain to the table:</p>
+<ul>
+<li>Plain text in a <a href="https://msdn.microsoft.com/en-us/library/ms535205" data-linktype="external"><strong>BODY</strong></a> element maps to the <a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a> control type; however, the bounding rectangle of a <strong>BODY</strong> element includes the immediately preceding non-textual element, if any.</li>
+<li>Because all elements in the following table support the <a href="https://msdn.microsoft.com/en-us/library/Ee671281" data-linktype="external">LegacyIAccessible</a> control pattern, this pattern is included in the table only when it exposes information that isn't exposed through any other property.</li>
+<li>A hyphen (-) indicates a property that must be excluded (or the property's value must be empty). A plus sign (+) indicates that a value for the property is required.</li>
+</ul>
+<p>HTML</p>
+<p>UI Automation</p>
+<p>Element (Ancestor)</p>
+<p>Properties</p>
+<p>Control type</p>
+<p>Supported control patterns</p>
+<p>Properties</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535173" data-linktype="external"><strong>A</strong></a></p>
+<p>-<strong>HREF</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671631" data-linktype="external">Hyperlink</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671279" data-linktype="external">Invoke</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee872087" data-linktype="external">Scroll</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671293" data-linktype="external">Value</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>Value.IsReadOnly=true</p>
+<p>Value.Value="http://some.website"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535173" data-linktype="external"><strong>A</strong></a></p>
+<p>+<strong>HREF</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671631" data-linktype="external">Hyperlink</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671279" data-linktype="external">Invoke</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee872087" data-linktype="external">Scroll</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671293" data-linktype="external">Value</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>Value.IsReadOnly=true</p>
+<p>Value.Value=""</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535177" data-linktype="external"><strong>ABBR</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535179" data-linktype="external"><strong>ACRONYM</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535181" data-linktype="external"><strong>ADDRESS</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535183" data-linktype="external"><strong>APPLET</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671639" data-linktype="external">Pane</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p>LegacyIAccessible.Description="PLUGIN: type=Embed"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535185" data-linktype="external"><strong>AREA</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/ms535850" data-linktype="external"><strong>MAP</strong></a>)</p>
+<p>-<strong>HREF</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671631" data-linktype="external">Hyperlink</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671279" data-linktype="external">Invoke</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee872087" data-linktype="external">Scroll</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671293" data-linktype="external">Value</a></p>
+<p>Name="The ALT text"</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p>LegacyIAccessible.Description="link region type: CIRCLE"</p>
+<p>Value.IsReadOnly=true</p>
+<p>Value.Value=""</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535185" data-linktype="external"><strong>AREA</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/ms535850" data-linktype="external"><strong>MAP</strong></a>)</p>
+<p>+<strong>HREF</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671631" data-linktype="external">Hyperlink</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671279" data-linktype="external">Invoke</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee872087" data-linktype="external">Scroll</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671293" data-linktype="external">Value</a></p>
+<p>Name="The ALT text"</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p>LegacyIAccessible.Description="link region type: CIRCLE"</p>
+<p>Value.IsReadOnly=true</p>
+<p>Value.Value="http://some.website"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535189" data-linktype="external"><strong>B</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535191" data-linktype="external"><strong>BASE</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/ms535252" data-linktype="external"><strong>HEAD</strong></a>)</p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535193" data-linktype="external"><strong>BASEFONT</strong></a> {<a href="https://msdn.microsoft.com/en-us/library/ms535252" data-linktype="external"><strong>HEAD</strong></a>)</p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535196" data-linktype="external"><strong>BDO</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535200" data-linktype="external"><strong>BIG</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535202" data-linktype="external"><strong>BLOCKQUOTE</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535205" data-linktype="external"><strong>BODY</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671639" data-linktype="external">Pane</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ff384841" data-linktype="external">TextPattern</a></p>
+<p>Name="The text enclosed by TITLE tags in the HEAD section"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only"</p>
+<p>LegacyIAccessible.Value="file://some/path"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535208" data-linktype="external"><strong>BR</strong></a></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535211" data-linktype="external"><strong>BUTTON</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671619" data-linktype="external">Button</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671279" data-linktype="external">Invoke</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535213" data-linktype="external"><strong>CAPTION</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/ms535901" data-linktype="external"><strong>TABLE</strong></a>)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535215" data-linktype="external"><strong>CENTER</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535218" data-linktype="external"><strong>CITE</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="selected, read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535224" data-linktype="external"><strong>CODE</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535225" data-linktype="external"><strong>COL</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/ms535901" data-linktype="external"><strong>TABLE</strong></a>)</p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535227" data-linktype="external"><strong>COLGROUP</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/ms535901" data-linktype="external"><strong>TABLE</strong></a>)</p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535234" data-linktype="external"><strong>DD</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/ms535241" data-linktype="external"><strong>DL</strong></a>)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671635" data-linktype="external">ListItem</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535236" data-linktype="external"><strong>DEL</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535237" data-linktype="external"><strong>DFN</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535239" data-linktype="external"><strong>DIR</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671634" data-linktype="external">List</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535240" data-linktype="external"><strong>DIV</strong></a></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535241" data-linktype="external"><strong>DL</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671635" data-linktype="external">ListItem</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535243" data-linktype="external"><strong>DT</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671634" data-linktype="external">List</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535244" data-linktype="external"><strong>EM</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535245" data-linktype="external"><strong>EMBED</strong></a></p>
+<p>TYPE = "application/x-shockwave-flash"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671639" data-linktype="external">Pane</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p>ClassName="MacromediaFlashPlayerActiveX"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535247" data-linktype="external"><strong>FIELDSET</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/ms535249" data-linktype="external"><strong>FORM</strong></a>)</p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535248" data-linktype="external"><strong>FONT</strong></a></p>
+<p>-<strong>TABINDEX</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535248" data-linktype="external"><strong>FONT</strong></a></p>
+<p>+<strong>TABINDEX</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee872087" data-linktype="external">Scroll</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535248" data-linktype="external"><strong>FONT</strong></a></p>
+<p>+<strong>TABINDEX</strong>, +<strong>TITLE</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee872087" data-linktype="external">Scroll</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The TITLE text"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535249" data-linktype="external"><strong>FORM</strong></a></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535250" data-linktype="external"><strong>FRAME</strong></a></p>
+<p>None</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee872087" data-linktype="external">Scroll</a></p>
+<p>Name="Full path of the source for the FRAME"</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535253" data-linktype="external"><strong>Hn</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/Hh453248" data-linktype="external"><strong>HGROUP</strong></a>)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535252" data-linktype="external"><strong>HEAD</strong></a></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535254" data-linktype="external"><strong>HR</strong></a></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535255" data-linktype="external"><strong>HTML</strong></a></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535257" data-linktype="external"><strong>I</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535258" data-linktype="external"><strong>IFRAME</strong></a></p>
+<p>None</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee872087" data-linktype="external">Scroll</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="Full path of the source for the IFRAME"</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535259" data-linktype="external"><strong>IMG</strong></a></p>
+<p>-<strong>ALT</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671632" data-linktype="external">Image</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535259" data-linktype="external"><strong>IMG</strong></a></p>
+<p>+<strong>ALT</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671632" data-linktype="external">Image</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The ALT text"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535261" data-linktype="external"><strong>INPUT</strong></a></p>
+<p>TYPE="BUTTON"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671619" data-linktype="external">Button</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671279" data-linktype="external">Invoke</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The VALUE text"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535262" data-linktype="external"><strong>INPUT</strong></a></p>
+<p>TYPE="CHECKBOX"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671621" data-linktype="external">CheckBox</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671290" data-linktype="external">Toggle</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535263" data-linktype="external"><strong>INPUT</strong></a></p>
+<p>TYPE="FILE"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671619" data-linktype="external">Button</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671279" data-linktype="external">Invoke</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p>LegacyIAccessible.Description="Browse…"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671626" data-linktype="external">Edit</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671293" data-linktype="external">Value</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.Description="Enter name of file to upload"</p>
+<p>LegacyIAccessible.State="read only"</p>
+<p>Value.IsReadOnly=false</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535835" data-linktype="external"><strong>INPUT</strong></a></p>
+<p>TYPE="HIDDEN"</p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535836" data-linktype="external"><strong>INPUT</strong></a></p>
+<p>TYPE="IMAGE"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671619" data-linktype="external">Button</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The ALT text"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p>LegacyIAccessible.Value="Some path"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535837" data-linktype="external"><strong>INPUT</strong></a></p>
+<p>TYPE="PASSWORD"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671626" data-linktype="external">Edit</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671293" data-linktype="external">Value</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p>IsPassword=true</p>
+<p>LegacyIAccessible.State="focusable, protected"</p>
+<p>Value.IsReadOnly=false</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535838" data-linktype="external"><strong>INPUT</strong></a></p>
+<p>TYPE="RADIO"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671641" data-linktype="external">RadioButton</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671285" data-linktype="external">Selection</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671286" data-linktype="external">SelectionItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535839" data-linktype="external"><strong>INPUT</strong></a></p>
+<p>TYPE="RESET"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671619" data-linktype="external">Button</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671279" data-linktype="external">Invoke</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The VALUE text"</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p>LegacyIAccessible.State="focusable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535840" data-linktype="external"><strong>INPUT</strong></a></p>
+<p>TYPE="SUBMIT"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671619" data-linktype="external">Button</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671279" data-linktype="external">Invoke</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The VALUE text"</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p>LegacyIAccessible.State="default, focusable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535841" data-linktype="external"><strong>INPUT</strong></a></p>
+<p>TYPE="TEXT", -<strong>LIST</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671626" data-linktype="external">Edit</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671293" data-linktype="external">Value</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p>LegacyIAccessible.State="focusable"</p>
+<p>Value.IsReadOnly=false</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535842" data-linktype="external"><strong>INS</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535844" data-linktype="external"><strong>KBD</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535845" data-linktype="external"><strong>LABEL</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee872087" data-linktype="external">Scroll</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535846" data-linktype="external"><strong>LEGEND</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535847" data-linktype="external"><strong>LI</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/ms535239" data-linktype="external"><strong>DIR</strong></a> | <a href="https://msdn.microsoft.com/en-us/library/ms535852" data-linktype="external"><strong>MENU</strong></a> | <a href="https://msdn.microsoft.com/en-us/library/ms535875" data-linktype="external"><strong>OL</strong></a> | <a href="https://msdn.microsoft.com/en-us/library/ms535914" data-linktype="external"><strong>UL</strong></a>)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671635" data-linktype="external">ListItem</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535848" data-linktype="external"><strong>LINK</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/ms535252" data-linktype="external"><strong>HEAD</strong></a>)</p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535850" data-linktype="external"><strong>MAP</strong></a></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535852" data-linktype="external"><strong>MENU</strong></a></p>
+<p>-<strong>TYPE</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671634" data-linktype="external">List</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535853" data-linktype="external"><strong>META</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/ms535252" data-linktype="external"><strong>HEAD</strong></a>)</p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535857" data-linktype="external"><strong>NOFRAMES</strong></a></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535858" data-linktype="external"><strong>NOSCRIPT</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535859" data-linktype="external"><strong>OBJECT</strong></a></p>
+<p>TYPE = "application/x-silverlight-2"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671658" data-linktype="external">Window</a></p>
+<p>Name="Silverlight Control"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="focusable"</p>
+<p>ClassName="MicrosoftSilverlight"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535875" data-linktype="external"><strong>OL</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671634" data-linktype="external">List</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535876" data-linktype="external"><strong>OPTGROUP</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671635" data-linktype="external">ListItem</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671286" data-linktype="external">SelectionItem</a></p>
+<p>Name="The LABEL text"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535877" data-linktype="external"><strong>OPTION</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/ms535893" data-linktype="external"><strong>SELECT</strong></a> | <a href="https://msdn.microsoft.com/en-us/library/ms535876" data-linktype="external"><strong>OPTGROUP</strong></a> | <a href="https://msdn.microsoft.com/en-us/library/Hh441093" data-linktype="external"><strong>DATALIST</strong></a>)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671635" data-linktype="external">ListItem</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671279" data-linktype="external">Invoke</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671286" data-linktype="external">SelectionItem</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>IsOffscreen=true</p>
+<p>LegacyIAccessible="invisible, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535878" data-linktype="external"><strong>P</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535880" data-linktype="external"><strong>PARAM</strong></a></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535883" data-linktype="external"><strong>PRE</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535884" data-linktype="external"><strong>Q</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535890" data-linktype="external"><strong>S</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535891" data-linktype="external"><strong>SAMP</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535892" data-linktype="external"><strong>SCRIPT</strong></a></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535893" data-linktype="external"><strong>SELECT</strong></a></p>
+<p>+<strong>MULTIPLE</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671634" data-linktype="external">List</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee872087" data-linktype="external">Scroll</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671285" data-linktype="external">Selection</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p>Selection.CanSelectMultiple=false</p>
+<p>Selection.IsSelectionRequired=true</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535893" data-linktype="external"><strong>SELECT</strong></a></p>
+<p>-<strong>MULTIPLE</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671622" data-linktype="external">ComboBox</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671276" data-linktype="external">ExpandCollapse</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671293" data-linktype="external">Value</a></p>
+<p>Name="The TITLE text"</p>
+<p>IsEnabled=true</p>
+<p>ExpandCollapse.ExpandCollapseState=Collapsed</p>
+<p>Value.IsReadOnly=false</p>
+<p>Value.Value="The selected text in the ComboBox"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671634" data-linktype="external">List</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee872087" data-linktype="external">Scroll</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671285" data-linktype="external">Selection</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The TITLE text"</p>
+<p>IsEnabled=true</p>
+<p>IsOffscreen=true</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535894" data-linktype="external"><strong>SMALL</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535895" data-linktype="external"><strong>SPAN</strong></a></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535896" data-linktype="external"><strong>STRIKE</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535897" data-linktype="external"><strong>STRONG</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535898" data-linktype="external"><strong>STYLE</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/ms535252" data-linktype="external"><strong>HEAD</strong></a> )</p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535899" data-linktype="external"><strong>SUB</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535900" data-linktype="external"><strong>SUP</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535901" data-linktype="external"><strong>TABLE</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671650" data-linktype="external">Table</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671277" data-linktype="external">Grid</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671288" data-linktype="external">Table</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535902" data-linktype="external"><strong>TBODY</strong></a></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535903" data-linktype="external"><strong>TD</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671624" data-linktype="external">DataItem</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671278" data-linktype="external">GridItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671289" data-linktype="external">TableItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535904" data-linktype="external"><strong>TEXTAREA</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671626" data-linktype="external">Edit</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee872087" data-linktype="external">Scroll</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671293" data-linktype="external">Value</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p>Value.IsReadOnly=false</p>
+<p>Value.Value="The text in the TEXTAREA element"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535907" data-linktype="external"><strong>TFOOT</strong></a></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535908" data-linktype="external"><strong>TH</strong></a></p>
+<p>(not column/row header)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671630" data-linktype="external">HeaderItem</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671278" data-linktype="external">GridItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.Role="row header"</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535908" data-linktype="external"><strong>TH</strong></a><a href="https://msdn.microsoft.com/en-us/library/ms535909" data-linktype="external"><strong>THEAD</strong></a></p>
+<p>(column header)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671630" data-linktype="external">HeaderItem</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671278" data-linktype="external">GridItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671289" data-linktype="external">TableItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.Role="column header"</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535908" data-linktype="external"><strong>TH</strong></a></p>
+<p>(row header)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671630" data-linktype="external">HeaderItem</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671278" data-linktype="external">GridItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671289" data-linktype="external">TableItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name=""</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.Role="row header"</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535909" data-linktype="external"><strong>THEAD</strong></a></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535910" data-linktype="external"><strong>TITLE</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/ms535252" data-linktype="external"><strong>HEAD</strong></a>)</p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535911" data-linktype="external"><strong>TR</strong></a></p>
+<p>+<strong>TABINDEX</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee872087" data-linktype="external">Scroll</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="normal"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535911" data-linktype="external"><strong>TR</strong></a></p>
+<p>-<strong>TABINDEX</strong></p>
+<p>Not applicable</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535912" data-linktype="external"><strong>TT</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535913" data-linktype="external"><strong>U</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535914" data-linktype="external"><strong>UL</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671634" data-linktype="external">List</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a>,</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>IsKeyboardFocusable=true</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms535916" data-linktype="external"><strong>VAR</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a></p>
+<p>Name="The text enclosed by the element's tags"</p>
+<p>IsEnabled=true</p>
+<p>LegacyIAccessible.State="read only, selectable"</p>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh452708(v=win.10).html" data-linktype="relative-path">Mapping HTML and ARIA properties to UI Automation</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee684009" data-linktype="external">UI Automation</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452706(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452706(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh452706(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

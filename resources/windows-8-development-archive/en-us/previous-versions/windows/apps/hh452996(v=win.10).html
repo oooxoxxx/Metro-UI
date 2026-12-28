@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to connect with a stream socket - How to connect with a stream socket (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229565(v=win.10).html">How tos (HTML)</a><span class="oa-sep">&rsaquo;</span><a href="br211370(v=win.10).html">Connecting to networks and web services</a><span class="oa-sep">&rsaquo;</span><a href="hh452977(v=win.10).html">Connecting with sockets</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a oa-ancestor" href="br229565(v=win.10).html">How tos (HTML)</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263202(v=win.10).html">App features, start to finish</a></li><li><a class="oa-a" href="br211362(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh465228(v=win.10).html">Defining app resources</a></li><li><a class="oa-a" href="hh700412(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="br229561(v=win.10).html">Working with data and files</a></li><li><a class="oa-a oa-ancestor" href="br211370(v=win.10).html">Connecting to networks and web services</a><ul class="oa-lvl"><li><a class="oa-a" href="hh452752(v=win.10).html">Adding support for networking</a></li><li><a class="oa-a" href="hh761502(v=win.10).html">Connecting to web services</a></li><li><a class="oa-a oa-ancestor" href="hh452977(v=win.10).html">Connecting with sockets</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh452996(v=win.10).html" aria-current="page">How to connect with a stream socket</a></li><li><a class="oa-a" href="hh452986(v=win.10).html">How to connect with a datagram socket</a></li><li><a class="oa-a" href="hh780596(v=win.10).html">How to use advanced socket controls</a></li><li><a class="oa-a" href="hh780595(v=win.10).html">How to secure socket connections with TLS/SSL</a></li><li><a class="oa-a" href="jj710177(v=win.10).html">How to set timeouts on socket operations</a></li></ul></li><li><a class="oa-a" href="hh761442(v=win.10).html">Connecting with WebSockets</a></li><li><a class="oa-a" href="hh770853(v=win.10).html">Using Windows Live Services to personalize apps</a></li><li><a class="oa-a" href="dn263160(v=win.10).html">Connecting to Azure Mobile Services</a></li><li><a class="oa-a" href="hh465229(v=win.10).html">Supporting Proximity and tapping</a></li><li><a class="oa-a" href="hh452983(v=win.10).html">Accessing network connection state and managing network costs</a></li><li><a class="oa-a" href="hh452973(v=win.10).html">Accessing and managing syndicated content</a></li></ul></li><li><a class="oa-a" href="br211367(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770838(v=win.10).html">Launching, resuming and multitasking</a></li><li><a class="oa-a" href="hh465132(v=win.10).html">Adding multimedia</a></li><li><a class="oa-a" href="br211360(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><a class="oa-a" href="jj193599(v=win.10).html">Adding trials, in-app products, and ads</a></li><li><a class="oa-a" href="hh465006(v=win.10).html">Globalizing your app</a></li></ul></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to connect with a stream socket (HTML)</h1>
+
+					<p>This topic shows how to enable a Windows Runtime app to send and receive network data with a TCP socket using a <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a>. A TCP socket provides low-level network data transfers in either direction for long-lived connections. TCP sockets are the underlying feature used by most of the network protocols used on the Internet.</p>
+<p>The client component of the sample creates a TCP socket to make a network connection, uses the socket to send data, and closes the socket. The server component of the sample creates a TCP socket to listen for and accept network connections, accepts connections from the incoming socket, uses the socket to receive data from the client, and closes the socket. This sample is provided in the JavaScript, C#, VB, and C++ programming languages.</p>
+<p>The client component of the sample demonstrates the following features:</p>
+<ul>
+<li>Use the <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a> class to create a TCP socket.</li>
+<li>Make a network connection to a TCP network server using one of the <a href="https://msdn.microsoft.com/en-us/library/hh701504(v=win.10)" data-linktype="external"><strong>StreamSocket.ConnectAsync</strong></a> methods.</li>
+<li>Send data to the server using the <a href="https://msdn.microsoft.com/en-us/library/br208154(v=win.10)" data-linktype="external"><strong>Streams.DataWriter</strong></a> object which allows a programmer to write common types (integers and strings, for example) on any stream.</li>
+<li>Close the socket.</li>
+</ul>
+<p>The server component of the sample demonstrates the following features:</p>
+<ul>
+<li>Use the <a href="https://msdn.microsoft.com/en-us/library/br226906(v=win.10)" data-linktype="external"><strong>StreamSocketListener</strong></a> class to create a TCP socket to listen for an incoming TCP connection.</li>
+<li>Bind the socket to a local service name to listen for an incoming network connection using the <a href="https://msdn.microsoft.com/en-us/library/hh701492(v=win.10)" data-linktype="external"><strong>StreamSocketListener.BindServiceNameAsync</strong></a> method.</li>
+<li>Receive a <a href="https://msdn.microsoft.com/en-us/library/hh701494(v=win.10)" data-linktype="external"><strong>StreamSocketListener.ConnectionReceived</strong></a> event that indicates that a connection was received on the <a href="https://msdn.microsoft.com/en-us/library/br226906(v=win.10)" data-linktype="external"><strong>StreamSocketListener</strong></a> object.</li>
+<li>Receive data from the client using the <a href="https://msdn.microsoft.com/en-us/library/br208119(v=win.10)" data-linktype="external"><strong>Streams.DataReader</strong></a> object which allows a programmer to read common types (integers and strings, for example) on any stream.</li>
+<li>Close the socket.</li>
+</ul>
+<p><strong>Note</strong>&nbsp;&nbsp;Use of this sample requires network access using the loopback interface.</p>
+<p>&nbsp;</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>The following examples use JavaScript. For help creating your first app, see <a href="br211385(v=win.10).html" data-linktype="external">Create your first Windows Store app using JavaScript</a>.</p>
+<p>To ensure your Windows Store app is network ready, you must set the capability in the project <strong>Package.appxmanifest</strong> file. For a definition of each network capability, see <a href="hh770532(v=win.10).html" data-linktype="relative-path">How to configure network isolation capabilities</a>.</p>
+<h2 id="instructions">Instructions</h2>
+<h3 id="create-a-new-project">Create a new project</h3>
+<ol>
+<li>Open Microsoft Visual Studio&nbsp;2013 and select <strong>New Project</strong> from the <strong>File</strong> menu.</li>
+<li>In the list of templates, choose <strong>JavaScript</strong>.</li>
+<li>Under the section, choose <strong>Store apps</strong>.</li>
+<li>Under the section, select <strong>Universal Apps</strong>, <strong>Windows apps</strong>, or <strong>Windows Phone apps</strong> (depending on the platform you are targeting), and then select <strong>Blank Application</strong>.</li>
+<li>Name the application <code>socketsSample</code> and click <strong>OK.</strong></li>
+</ol>
+<h3 id="set-capabilities-to-enable-network-access">Set capabilities to enable network access</h3>
+<p>You need to set network capabilities for your app if the app needs network access. An app that uses a <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a> to connect to a network service would need network capabilities set.</p>
+<p>If the app needs to be able to connect as a client to remote services on the Internet, then the <strong>Internet (Client)</strong> capability is needed. If the app needs to be able to connect as a client to remote services on a home network or work network, then the <strong>Private Networks (Client &amp; Server)</strong> capability is needed.</p>
+<p>If the app needs to use the <a href="https://msdn.microsoft.com/en-us/library/br226906(v=win.10)" data-linktype="external"><strong>StreamSocketListener</strong></a> to listen for incoming connections from remote endpoints on the Internet, then the <strong>Internet (Client &amp; Server)</strong> capability is needed. If the app needs to use the <strong>StreamSocketListener</strong> to listen for incoming connections from remote endpoints on a home network or work network, then the <strong>Private Networks (Client &amp; Server)</strong> capability is needed.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;On Windows Phone, there is only one network capability <strong>Internet (Client &amp; Server)</strong> which enables all network access for the app.</p>
+<p>&nbsp;</p>
+<p>If the server component of this sample listening for incoming connections is running on the same device as the client component, this would require loopback access. Apps developed and run in Visual Studio&nbsp;2013 will automatically be registered as being exempt from the loopback restrictions. For more information, see <a href="hh780593(v=win.10).html" data-linktype="relative-path">How to enable loopback and debug network isolation</a>.</p>
+<p>For more information on network access, see <a href="hh770532(v=win.10).html" data-linktype="relative-path">How to configure network isolation capabilities</a>.</p>
+<p>These steps are needed to set network capabilities for an app before it is deployed if it accesses a network service on the Internet or on a home or work network.</p>
+<ol>
+<li><p>Use Microsoft Visual Studio to open the package.appxmanifest file.</p>
+</li>
+<li><p>Select the <strong>Capabilities</strong> tab.</p>
+</li>
+<li><p>To build the Windows version of the sample, Select the <strong>Internet (Client)</strong> and <strong>Private Networks (Client &amp; Server)</strong> capabilities.</p>
+<p>To build the Windows Phone version of the sample, select the <strong>Internet (Client &amp; Server)</strong> capability.</p>
+</li>
+<li><p>Save and close the manifest file.</p>
+</li>
+</ol>
+<h3 id="add-html-ui">Add HTML UI</h3>
+<ol>
+<li><p>Open the <strong>html</strong> folder. Open a new <em>startListener.html</em> file and add the following HTML to the &lt;head&gt; and &lt;body&gt; sections.</p>
+<pre><code class="lang-html">&lt;!DOCTYPE html&gt;
+&lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;
+&lt;head&gt;
+    &lt;script src="/js/socketsSample.js"&gt;&lt;/script&gt;
+    &lt;script src="/js/startListener.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div data-win-control="SdkSample.ScenarioInput"&gt;
+        &lt;p&gt;
+            StreamSocketListener will create the "server" side of a connection. It listens on
+            a "service name" (often a port number) and calls a callback when it accepts a connection;
+            this happens when some other application tries to connect. Once a connection is
+            accepted, the acceptAsync() method needs to be called again.
+        &lt;/p&gt;
+        &lt;p&gt;
+            &lt;label for="serviceNameAccept"&gt;Service Name:&lt;/label&gt;
+            &lt;input id="serviceNameAccept" type="text" /&gt;
+        &lt;/p&gt;
+        &lt;p&gt;
+            &lt;button id="buttonStartListener"&gt;Create StreamSocketListener and start to listen&lt;/button&gt;
+        &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div data-win-control="SdkSample.ScenarioOutput"&gt;
+        &lt;p id="statusBox"&gt;&lt;/p&gt;
+        &lt;p id="outputBox"&gt;&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</li>
+<li><p>Open the <strong>html</strong> folder. Open a new <em>connectToListener.html</em> file and add the following HTML to the &lt;head&gt; and &lt;body&gt; sections.</p>
+<pre><code class="lang-html">&lt;!DOCTYPE html&gt;
+&lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;
+&lt;head&gt;
+    &lt;script src="/js/connectToListener.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div data-win-control="SdkSample.ScenarioInput"&gt;
+        &lt;p&gt;
+            Next, you need the "other side of the connection" -- you need to connect to a listener.
+            The host name and service name (often a port number) to connect to are the "Host
+            Name:" and "Service Name:" entries. The service name should match what you started
+            to listen to!
+        &lt;/p&gt;
+        &lt;p&gt;
+            The connection will automatically use IPv6 as needed. It will also resolve international
+            domain names.
+        &lt;/p&gt;
+        &lt;p&gt;
+            Due to the network security system, you cannot connect to other applications running
+            on the same machine. This means that you can only use "localhost" to connect to
+            the same application (specifically, you can connect to a listener on the same machine
+            running in the same app container)
+        &lt;/p&gt;
+        &lt;p&gt;
+            &lt;label for="hostNameConnect"&gt;Host Name:&lt;/label&gt;
+            &lt;input id="hostNameConnect" type="text" /&gt;
+        &lt;/p&gt;
+        &lt;p&gt;
+            &lt;label for="serviceNameConnect"&gt;Service Name:&lt;/label&gt;
+            &lt;input id="serviceNameConnect" type="text" /&gt;
+        &lt;/p&gt;
+        &lt;p&gt;
+            &lt;button id="buttonOpen"&gt;Connect Now&lt;/button&gt;
+        &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div data-win-control="SdkSample.ScenarioOutput"&gt;
+        &lt;p id="statusBox"&gt;&lt;/p&gt;
+        &lt;p id="outputBox"&gt;&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</li>
+<li><p>Open the <strong>html</strong> folder. Open a new <em>sendData.html</em> file and add the following HTML to the &lt;head&gt; and&gt; &lt;body&gt; sections.</p>
+<pre><code class="lang-html">&lt;!DOCTYPE html&gt;
+&lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;
+&lt;head&gt;
+    &lt;script src="/js/sendData.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div data-win-control="SdkSample.ScenarioInput"&gt;
+        &lt;p&gt;
+            Now you can send data to the "server". Sending data is often done with the DataWriter
+            object; it will write to the socket stream. You can also hook up the socket stream
+            to other streams in Windows 8.
+        &lt;/p&gt;
+        &lt;p&gt;
+            &lt;button id="buttonSend"&gt;Send 'hello' now&lt;/button&gt;
+        &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div data-win-control="SdkSample.ScenarioOutput"&gt;
+        &lt;p id="statusBox"&gt;&lt;/p&gt;
+        &lt;p id="outputBox"&gt;&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</li>
+<li><p>Open the <strong>html</strong> folder. Open a new <em>closeSocket.html</em> file and add the following HTML to the &lt;head&gt; and &lt;body&gt; sections.</p>
+<pre><code class="lang-html">&lt;!DOCTYPE html&gt;
+&lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;
+&lt;head&gt;
+    &lt;script src="/js/closeSocket.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div data-win-control="SdkSample.ScenarioInput"&gt;
+        &lt;p&gt;Lastly, you can close all sockets.&lt;/p&gt;
+        &lt;p&gt;If you don't close your socket, it will be closed for you when the application exits.&lt;/p&gt;
+        &lt;p&gt;
+            &lt;button id="buttonClose"&gt;Close all sockets&lt;/button&gt;
+        &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div data-win-control="SdkSample.ScenarioOutput"&gt;
+        &lt;p id="statusBox"&gt;&lt;/p&gt;
+        &lt;p id="outputBox"&gt;&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</li>
+</ol>
+<h3 id="define-the-sample-and-the-scenarios">Define the sample and the scenarios</h3>
+<p>The code in this step defines the sample, the HTML files, and the scenarios that are used by the sample. The code also add event listeners and starts the app. The scenario options allow the user to start the socket listener, start the client to connect to the listener, have the client send some data to the server, and close the sockets.</p>
+<ul>
+<li><p>Open the <strong>js</strong> folder. Open the <em>default.js</em> file and add the following code to the file.</p>
+<pre><code class="lang-javascript">    var sampleTitle = "StreamSocket";
+
+    var scenarios = [
+        { url: "/html/startListener.html", title: "Start StreamSocketListener" },
+        { url: "/html/connectToListener.html", title: "Connect to Listener" },
+        { url: "/html/sendData.html", title: "Send Data" },
+        { url: "/html/closeSocket.html", title: "Close Socket" }
+    ];
+
+    function activated(eventObject) {
+        if (eventObject.detail.kind === Windows.ApplicationModel.Activation.ActivationKind.launch) {
+            // Use setPromise to indicate to the system that the splash screen must not be torn down
+            // until after processAll and navigate complete asynchronously.
+            eventObject.setPromise(WinJS.UI.processAll().then(function () {
+                // Navigate to either the first scenario or to the last running scenario
+                // before suspension or termination.
+                var url = WinJS.Application.sessionState.lastUrl || scenarios[0].url;
+                return WinJS.Navigation.navigate(url);
+            }));
+        }
+    }
+
+    WinJS.Navigation.addEventListener("navigated", function (eventObject) {
+        var url = eventObject.detail.location;
+        var host = document.getElementById("contentHost");
+        // Call unload method on current scenario, if there is one
+        host.winControl &amp;&amp; host.winControl.unload &amp;&amp; host.winControl.unload();
+        WinJS.Utilities.empty(host);
+        eventObject.detail.setPromise(WinJS.UI.Pages.render(url, host, eventObject.detail.state).then(function () {
+            WinJS.Application.sessionState.lastUrl = url;
+        }));
+    });
+
+    WinJS.Namespace.define("SdkSample", {
+        sampleTitle: sampleTitle,
+        scenarios: scenarios
+    });
+
+    WinJS.Application.addEventListener("activated", activated, false);
+    WinJS.Application.start();
+</code></pre>
+</li>
+</ul>
+<h3 id="define-variables-for-sockets-and-event-functions">Define variables for sockets and event functions</h3>
+<p>The code in this step creates a number of variables including the listener socket, the client socket, the server read socket, and various variable for errors and event. Variables are created to track whether the client socket is in a connected or closing state. This step also defines the hostname and service name (TCP port) to connect to on the server. The value of the hostname and service name are set to a default value which can be changed in the UI.</p>
+<ul>
+<li><p>Open the <strong>js</strong> folder. Open a new <em>socketsSample.js</em> file and add the following code to the file.</p>
+<pre><code class="lang-javascript">var socketsSample = {};
+
+(function () {
+    "use strict";
+
+    socketsSample.listener = null; // A StreamSocketListener that acts as our server.
+    socketsSample.serverSocket = null; // The server socket that's been accepted.
+    socketsSample.serverReader = null; // The reader for the server socket.
+    socketsSample.clientSocket = null; // The client socket that will connect to the server socket.
+    socketsSample.connected = false;
+    socketsSample.closing = false;
+
+    socketsSample.serviceNameAccept = "22112";
+    socketsSample.hostNameConnect = "localhost";
+    socketsSample.serviceNameConnect = "22112";
+
+    socketsSample.displayStatus = function (message) {
+        document.getElementById("statusBox").innerHTML = message;
+    };
+
+    socketsSample.displayOutput = function (message) {
+        document.getElementById("outputBox").innerHTML = message;
+    };
+
+    socketsSample.setValues = function () {
+        var serviceNameAcceptInput = document.getElementById("serviceNameAccept");
+        var hostNameConnectInput = document.getElementById("hostNameConnect");
+        var serviceNameConnectInput = document.getElementById("serviceNameConnect");
+
+        if (serviceNameAcceptInput) {
+            serviceNameAcceptInput.value = socketsSample.serviceNameAccept;
+        }
+        if (hostNameConnectInput) {
+            hostNameConnectInput.value = socketsSample.hostNameConnect;
+        }
+        if (serviceNameConnectInput) {
+            serviceNameConnectInput.value = socketsSample.serviceNameConnect;
+        }
+    };
+
+    socketsSample.getValues = function (evt) {
+        switch (evt.target.id) {
+            case "serviceNameAccept":
+                socketsSample.serviceNameAccept = evt.target.value;
+                break;
+            case "hostNameConnect":
+                socketsSample.hostNameConnect = evt.target.value;
+                break;
+            case "serviceNameConnect":
+                socketsSample.serviceNameConnect = evt.target.value;
+                break;
+        }
+    };
+})();
+</code></pre>
+</li>
+</ul>
+<h3 id="create-a-listener-and-start-listening-to-a-service-name-port">Create a listener and start listening to a service name (port)</h3>
+<p>The code in this section creates a listener and starts listening. There are also functions added to handle events when the user requests that the listener bind to an IP address and TCP port, accept an connection, and read data sent from the client.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Although this specific example is self-contained (client and server are in the same app), you would normally have separate client and server apps.</p>
+<p>&nbsp;</p>
+<ul>
+<li><p>Open the <strong>js</strong> folder. Open a new <em>startListener.js</em> file and add the following code to the file:</p>
+<pre><code class="lang-javascript">    var page = WinJS.UI.Pages.define("/html/startListener.html", {
+        ready: function (element, options) {
+            document.getElementById("buttonStartListener").addEventListener("click", startListener, false);
+            document.getElementById("serviceNameAccept").addEventListener("change", socketsSample.getValues, false);
+            socketsSample.setValues();
+        }
+    });
+
+    function startListener() {
+        if (socketsSample.listener) {
+            socketsSample.displayStatus("Already have a listener; call close to close the listener.");
+            return;
+        }
+        socketsSample.closing = false;
+        var serviceName = document.getElementById("serviceNameAccept").value;
+        socketsSample.listener = new Windows.Networking.Sockets.StreamSocketListener(serviceName);
+        socketsSample.listener.addEventListener("connectionreceived", onServerAccept);
+        socketsSample.displayStatus("Server: listener creation started.");
+        socketsSample.listener.bindServiceNameAsync(serviceName).done(function () {
+            socketsSample.displayStatus("Server: listener creation completed.");
+        }, onError);
+    }
+
+    // This has to be a real function ; it will "loop" back on itself with the
+    // call to acceptAsync at the very end.
+    function onServerAccept(eventArgument) {
+        socketsSample.displayStatus("Server: connection accepted.");
+        socketsSample.serverSocket = eventArgument.socket;
+        socketsSample.serverReader = new Windows.Storage.Streams.DataReader(socketsSample.serverSocket.inputStream);
+        startServerRead();
+    }
+
+    // The protocol here is simple: a four-byte 'network byte order' (big-endian) integer
+    // that says how long a string is, and then a string that is that long.
+    // We wait for exactly 4 bytes, read in the count value, and then wait for
+    // count bytes, and then display them.
+    function startServerRead() {
+        socketsSample.serverReader.loadAsync(4).done(function (sizeBytesRead) {
+            // Make sure 4 bytes were read.
+            if (sizeBytesRead !== 4) {
+                socketsSample.displayStatus("Server: connection lost.");
+                return;
+            }
+
+            // Read in the 4 bytes count and then read in that many bytes.
+            var count = socketsSample.serverReader.readInt32();
+            return socketsSample.serverReader.loadAsync(count).then(function (stringBytesRead) {
+                // Make sure the whole string was read.
+                if (stringBytesRead !== count) {
+                    socketsSample.displayStatus("Server: connection lost.");
+                    return;
+                }
+                // Read in the string.
+                var string = socketsSample.serverReader.readString(count);
+                socketsSample.displayOutput("Server read: " + string);
+                // Restart the read for more bytes.
+                startServerRead();
+            }); // End of "read in rest of string" function.
+        }, onError);
+    }
+
+    function onError(reason) {
+        // When we close a socket, outstanding async operations will be canceled and the
+        // error callbacks called.  There's no point in displaying those errors.
+        if (!socketsSample.closing) {
+            socketsSample.displayStatus(reason);
+        }
+    }
+</code></pre>
+</li>
+</ul>
+<h3 id="create-the-socket-and-connect-to-a-remote-endpoint">Create the socket and connect to a remote endpoint</h3>
+<p>The code in this step adds a function to create the socket and connect to the remote endpoint, typically a server, using the <strong>StreamSocket.ConnectAsync</strong> method. A function is also added to handle cases when there is an error when the client tries to make a connection.</p>
+<ul>
+<li><p>Open the <strong>js</strong> folder. Open a new <em>connectToListener.js</em> file and add the following code to the file:</p>
+<pre><code class="lang-javascript">    var page = WinJS.UI.Pages.define("/html/connectToListener.html", {
+        ready: function (element, options) {
+            document.getElementById("buttonOpen").addEventListener("click", openClient, false);
+            document.getElementById("hostNameConnect").addEventListener("change", socketsSample.getValues, false);
+            document.getElementById("serviceNameConnect").addEventListener("change", socketsSample.getValues, false);
+            socketsSample.setValues();
+        }
+    });
+
+    function openClient() {
+        if (socketsSample.clientSocket) {
+            socketsSample.displayStatus("Already have a client; call close to close the listener and the client.");
+            return;
+        }
+        socketsSample.closing = false;
+        var serverHostName = new Windows.Networking.HostName(document.getElementById("hostNameConnect").value);
+        var serviceName = document.getElementById("serviceNameConnect").value;
+        socketsSample.clientSocket = new Windows.Networking.Sockets.StreamSocket();
+        socketsSample.displayStatus("Client: connection started.");
+        socketsSample.clientSocket.connectAsync(serverHostName, serviceName).done(function () {
+            socketsSample.displayStatus("Client: connection completed.");
+            socketsSample.connected = true;
+        }, onError);
+    }
+
+    function onError(reason) {
+        socketsSample.clientSocket = null;
+
+        // When we close a socket, outstanding async operations will be canceled and the
+        // error callbacks called.  There's no point in displaying those errors.
+        if (!socketsSample.closing) {
+            socketsSample.displayStatus(reason);
+        }
+    }
+</code></pre>
+</li>
+</ul>
+<h3 id="send-and-receive-data-on-the-client">Send and receive data on the client</h3>
+<p>The code in this step adds a function to send data to the server using methods on the <a href="https://msdn.microsoft.com/en-us/library/br208154(v=win.10)" data-linktype="external"><strong>Windows.Storage.Stream.DataWriter</strong></a> class.</p>
+<ul>
+<li><p>Open the <strong>js</strong> folder. Open a new <em>sendData.js</em> file and add the following code to file:</p>
+<pre><code class="lang-javascript">    var page = WinJS.UI.Pages.define("/html/sendData.html", {
+        ready: function (element, options) {
+            document.getElementById("buttonSend").addEventListener("click", sendHello, false);
+        }
+    });
+
+    function sendHello() {
+        if (!socketsSample.connected) {
+            socketsSample.displayStatus("Client: you must connect the client before using it.");
+            return;
+        }
+        var writer = new Windows.Storage.Streams.DataWriter(socketsSample.clientSocket.outputStream);
+        var string = "Hello World";
+        var len = writer.measureString(string); // Gets the UTF-8 string length.
+        writer.writeInt32(len);
+        writer.writeString(string);
+        socketsSample.displayStatus("Client sending: " + string + ".");
+        writer.storeAsync().done(function () {
+            socketsSample.displayStatus("Client sent: " + string + ".");
+            writer.detachStream();
+        }, onError);
+    }
+
+    function onError(reason) {
+        // When we close a socket, outstanding async operations will be canceled and the
+        // error callbacks called.  There's no point in displaying those errors.
+        if (!socketsSample.closing) {
+            socketsSample.displayStatus(reason);
+        }
+    }
+</code></pre>
+</li>
+</ul>
+<h3 id="close-the-sockets">Close the sockets</h3>
+<p>The code in this step will close the sockets using the <a href="https://msdn.microsoft.com/en-us/library/br226915(v=win.10)" data-linktype="external"><strong>StreamSocket.Close</strong></a> method. When sockets are closed, all pending operations will end and the error routines are called.</p>
+<ul>
+<li><p>Open the <strong>js</strong> folder. Open a new <em>socketClose.js</em> file and add the following code to the file:</p>
+<pre><code class="lang-javascript">    var page = WinJS.UI.Pages.define("/html/closeSocket.html", {
+        ready: function (element, options) {
+            document.getElementById("buttonClose").addEventListener("click", closeListenerAndSockets, false);
+        }
+    });
+
+    function closeListenerAndSockets() {
+        socketsSample.closing = true;
+        if (socketsSample.listener) {
+            socketsSample.listener.close();
+            socketsSample.listener = null;
+        }
+        if (socketsSample.serverSocket) {
+            socketsSample.serverSocket.close();
+            socketsSample.serverSocket = null;
+        }
+        if (socketsSample.clientSocket) {
+            socketsSample.clientSocket.close();
+            socketsSample.clientSocket = null;
+            socketsSample.connected = false;
+        }
+        socketsSample.displayStatus("Client and server closed.");
+    }
+</code></pre>
+</li>
+</ul>
+<h3 id="run-the-application">Run the application</h3>
+<ul>
+<li>To run the app, press F5 in Visual Studio to run the project. Select the buttons in order to start the listener, to connect the client to the listener, to send data, and to close sockets.</li>
+</ul>
+<h2 id="summary-and-next-steps">Summary and next steps</h2>
+<p>In this topic you created an app that uses a TCP stream socket to make a network connection and send data using a <a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a> object. The app also showed how to listen for a TCP connection and accept a connection from a stream socket that can be used for sending or receiving data.</p>
+<p>The source code and build files for this topic are available as the <a href="https://go.microsoft.com/fwlink/p/?linkid=243037" data-linktype="external">StreamSocket sample</a>.</p>
+<p>You can also use a datagram socket to make a network connection to send data. For an example, see <a href="hh452986(v=win.10).html" data-linktype="relative-path">How to connect with a datagram socket</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Other resources</strong></p>
+<p><a href="hh452977(v=win.10).html" data-linktype="relative-path">Connecting with sockets</a></p>
+<p><a href="hh770532(v=win.10).html" data-linktype="relative-path">How to configure network capabilities</a></p>
+<p><a href="hh452986(v=win.10).html" data-linktype="relative-path">How to connect with a datagram socket</a></p>
+<p><a href="hh780593(v=win.10).html" data-linktype="relative-path">How to enable loopback and debug network isolation</a></p>
+<p><a href="hh780595(v=win.10).html" data-linktype="relative-path">How to secure socket connections with TLS/SSL</a></p>
+<p><a href="jj710177(v=win.10).html" data-linktype="relative-path">How to set timeouts on socket operations</a></p>
+<p><a href="hh780596(v=win.10).html" data-linktype="relative-path">How to use advanced socket controls</a></p>
+<p><a href="hh770534(v=win.10).html" data-linktype="relative-path">Troubleshoot and debug network connections</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/br226882(v=win.10)" data-linktype="external"><strong>StreamSocket</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/br226906(v=win.10)" data-linktype="external"><strong>StreamSocketListener</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/br207124(v=win.10)" data-linktype="external"><strong>Windows.Networking</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/br226960(v=win.10)" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/br208154(v=win.10)" data-linktype="external"><strong>Windows.Storage.Stream.DataWriter</strong></a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=243037" data-linktype="external">StreamSocket sample</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452996(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452996(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh452996(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

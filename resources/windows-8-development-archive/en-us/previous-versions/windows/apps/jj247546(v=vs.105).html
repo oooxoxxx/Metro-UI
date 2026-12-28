@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to handle keyboard input in a Direct3D app for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a><span class="oa-sep">&rsaquo;</span><a href="jj207052(v=vs.105).html">Direct3D app development for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a oa-ancestor" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="ff402523(v=vs.105).html">Windows Phone 8 SDK tools</a></li><li><a class="oa-a" href="ff967556(v=vs.105).html">User interface for Windows Phone 8</a></li><li><a class="oa-a" href="ff402536(v=vs.105).html">In-app navigation for Windows Phone 8</a></li><li><a class="oa-a" href="ff607287(v=vs.105).html">Input for Windows Phone 8</a></li><li><a class="oa-a" href="ff402541(v=vs.105).html">Data for Windows Phone 8</a></li><li><a class="oa-a" href="ff637518(v=vs.105).html">Communications for Windows Phone 8</a></li><li><a class="oa-a" href="jj207014(v=vs.105).html">Launching, resuming, and multitasking for Windows Phone 8</a></li><li><a class="oa-a" href="hh202969(v=vs.105).html">Integrating with Windows Phone 8</a></li><li><a class="oa-a" href="ff637522(v=vs.105).html">Globalization and localization for Windows Phone 8</a></li><li><a class="oa-a" href="ff769509(v=vs.105).html">App manifest file for Windows Phone 8</a></li><li><a class="oa-a" href="jj206992(v=vs.105).html">Games for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="jj207052(v=vs.105).html">Direct3D app development for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="jj207022(v=vs.105).html">Launchers and choosers for Direct3D apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj244362(v=vs.105).html">How to determine the user-preferred UI language from a Direct3D app for Windows Phone 8</a></li><li><a class="oa-a" href="jj244364(v=vs.105).html">How to determine theme colors from a Direct3D app for Windows Phone 8</a></li><li><a class="oa-a" href="jj247545(v=vs.105).html">How to disable the lock screen from a Direct3D app for Windows Phone 8</a></li><li><a class="oa-a" href="jj247544(v=vs.105).html">How to detect screen orientation from a Direct3D app for Windows Phone 8</a></li><li><a class="oa-a" href="jj247549(v=vs.105).html">How to detect screen resolution from a Direct3D app for Windows Phone 8</a></li><li><a class="oa-a" href="jj247550(v=vs.105).html">How to detect Back button presses from a Direct3D app for Windows Phone 8</a></li><li><a class="oa-a oa-current" href="jj247546(v=vs.105).html" aria-current="page">How to handle keyboard input in a Direct3D app for Windows Phone 8</a></li><li><a class="oa-a" href="jj681692(v=vs.105).html">Direct3D app model for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="jj714089(v=vs.105).html">Windows Phone 8 and Windows 8 app development</a></li></ul></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to handle keyboard input in a Direct3D app for Windows Phone 8</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>This topic shows you how to implement a custom text box in which a user can enter text using the Software Input Panel (SIP) keyboard for Windows&nbsp;Phone Direct3D apps. Text entry is functionality that almost every app needs. With Windows&nbsp;Phone managed apps, you can easily add text input to your app by using the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.textbox(v=VS.105)" data-linktype="external">TextBox</a> control. Unfortunately, you can’t use XAML controls in a Direct3D app. However, with a small amount of code, you can create a custom text box control that will cause the SIP keyboard to be displayed, and which is updated as the user types.</p>
+<p>There are two different ways to implement a custom text box. You can use the <a href="https://msdn.microsoft.com/en-us/library/windows.phone.ui.core.keyboardinputbuffer.htm(v=VS.105)" data-linktype="external">KeyboardInputBuffer</a> class, which aggregates keystrokes for you, and which provides a buffer that contains the current text, or you can use key events, which are triggered whenever the user presses a key. If you use key events, you must manage your own text buffer.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.iskeyboardinputenabled.htm(v=VS.105)" data-linktype="external">IsKeyboardInputEnabled()()()</a> allows you to toggle the visibility of the SIP keyboard on and off, but it’s not reliable for determining if the keyboard is currently displayed. If the user closes the keyboard by pressing the Back button, the value of this property is not updated. Instead, you should listen for the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.viewmanagement.inputpane.hiding(v=VS.105)" data-linktype="external">Hiding</a> event, which is raised when the user dismisses the keyboard with the Back button. Also, you can check the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.viewmanagement.inputpane.occludedrect(v=VS.105)" data-linktype="external">OccludedRect</a> property at any time and if the rectangle’s width and height are zero, then you know that the SIP is not currently displayed. A brief demonstration of these techniques are presented at the bottom of the walkthrough.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>To help to keep these procedures simple, the Direct3D code necessary for actually rendering text to the screen has been omitted from these examples.</p>
+</div>
+<h3 id="creating-a-custom-text-box-using-keyboardinputbuffer">Creating a custom text box using KeyboardInputBuffer</h3>
+<ol>
+<li><p>Create a new Direct3D project. This example assumes you name the project “NativeTextInput”.</p>
+</li>
+<li><p>In Visual Studio, go to <strong>Project-&gt;Add Class</strong> to add a new class to the project. Name the new class “InputBufferTextBox”.</p>
+</li>
+<li><p>Paste the following code into the InputBufferTextBox.h header file. All of the methods and member variables declared here will be explained in the steps that follow.</p>
+<pre><code class="lang-cpp">ref class InputBufferTextBox sealed
+{
+public:
+    InputBufferTextBox(void);
+    InputBufferTextBox(Windows::UI::Core::CoreWindow^ parentWindow, 
+                            int x, int y, int width, int height, 
+                            Platform::String^ initialText,  
+                            Windows::Phone::UI::Core::CoreInputScope inputScope);
+
+    bool HitTest(int x, int y);
+    void SetFocus(bool hasFocus);
+    property bool HasFocus
+    {
+            bool get() { return m_hasFocus; }
+    }
+
+
+protected:
+    void OnTextChanged(Windows::Phone::UI::Core::KeyboardInputBuffer^ sender, Windows::Phone::UI::Core::CoreTextChangedEventArgs^ args);
+    void OnRender();
+
+private:
+    Windows::UI::Core::CoreWindow^ m_parentWindow;
+    Windows::Phone::UI::Core::KeyboardInputBuffer^ m_inputBuffer;
+
+    int m_x, m_y, m_width, m_height;
+    bool m_hasFocus;
+    Windows::Phone::UI::Core::CoreInputScope m_inputScope;
+
+};
+
+</code></pre>
+</li>
+<li><p>At the top of the InputBufferTextBox.cpp file, below the #include directives, paste the following using statements for the namespaces the text box will use.</p>
+<pre><code class="lang-cpp">using namespace Windows::Foundation;
+using namespace Windows::UI::Core;
+using namespace Windows::Phone::UI::Core;
+using namespace Windows::System;
+using namespace Platform;
+</code></pre>
+</li>
+<li><p>Paste the code for the custom constructor into InputBufferTextBox.cpp. In this method, the member variable m_parentWindow is assigned. The value will be the app’s <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow(v=VS.105)" data-linktype="external">CoreWindow</a> instance. Next, the member variables that define the position and size of the text box are set, and the input scope is set, which determines what keys are displayed in the software keyboard. Then, an instance of the <a href="https://msdn.microsoft.com/en-us/library/windows.phone.ui.core.keyboardinputbuffer.htm(v=VS.105)" data-linktype="external">KeyboardInputBuffer</a> object is initialized. The <a href="https://msdn.microsoft.com/en-us/library/windows.phone.ui.core.keyboardinputbuffer.text.htm(v=VS.105)" data-linktype="external">Text()()()</a> property is set to the initial text to be displayed in the text box. Finally, the handler for the <a href="https://msdn.microsoft.com/en-us/library/windows.phone.ui.core.keyboardinputbuffer.textchanged.htm(v=VS.105)" data-linktype="external">TextChanged</a> event is set.</p>
+<pre><code class="lang-cpp">InputBufferTextBox::InputBufferTextBox(CoreWindow^ parentWindow, 
+                                       int x, int y, int width, int height, 
+                                       String^ initialText, 
+                                       CoreInputScope inputScope)
+{
+    m_parentWindow = parentWindow;
+    m_x = x;
+    m_y = y;
+    m_width = width;
+    m_height = height;
+    m_inputScope = inputScope;
+
+    m_inputBuffer = ref new KeyboardInputBuffer();
+    m_inputBuffer-&gt;Text = initialText;
+    m_inputBuffer-&gt;TextChanged += ref new TypedEventHandler&lt;KeyboardInputBuffer^, CoreTextChangedEventArgs^&gt;(this, &amp;InputBufferTextBox::OnTextChanged);
+
+
+}
+</code></pre>
+</li>
+<li><p>Paste the code that defines the HitTest method into InputBufferTextBox.cpp. The screen coordinates where the user tapped are passed to the method. It simply checks to see if the touch point is within the bounds of the text box.</p>
+<pre><code class="lang-cpp">bool InputBufferTextBox::HitTest(int x, int y)
+{
+    if(x &gt;= m_x &amp;&amp; x &lt;= m_x + m_width &amp;&amp; y &gt;= m_y &amp;&amp; y &lt;= m_y + m_height)
+    {   
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+</code></pre>
+</li>
+<li><p>Paste the code that defines the SetFocus method into InputBufferTextBox.cpp. If this method is called with a true value, it means the text box has focus and should prepare to process text input. To do this, the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.keyboardinputbuffer.htm(v=VS.105)" data-linktype="external">KeyboardInputBuffer</a> property of the app’s <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow(v=VS.105)" data-linktype="external">CoreWindow</a> is set to the text box <a href="https://msdn.microsoft.com/en-us/library/windows.phone.ui.core.keyboardinputbuffer.htm(v=VS.105)" data-linktype="external">KeyboardInputBuffer</a> member variable and the input scope for the keyboard is set. Then, the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.iskeyboardinputenabled.htm(v=VS.105)" data-linktype="external">IsKeyboardInputEnabled()()()</a> property of the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow(v=VS.105)" data-linktype="external">CoreWindow</a> is set to true. This is what causes the SIP keyboard to appear.</p>
+<p>If SetFocus is called with a false value, <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.iskeyboardinputenabled.htm(v=VS.105)" data-linktype="external">IsKeyboardInputEnabled()()()</a> is set to false, which causes the SIP keyboard to be hidden.</p>
+<pre><code class="lang-cpp">void InputBufferTextBox::SetFocus(bool hasFocus)
+{
+    m_hasFocus = hasFocus;
+
+    if(m_hasFocus)
+    {
+        m_inputBuffer-&gt;InputScope = m_inputScope;
+        m_parentWindow-&gt;KeyboardInputBuffer = m_inputBuffer;
+        m_parentWindow-&gt;IsKeyboardInputEnabled = true;
+    }
+    else
+    {
+        m_parentWindow-&gt;IsKeyboardInputEnabled = false;
+    }
+}
+</code></pre>
+</li>
+<li><p>Paste the implementation of the <a href="https://msdn.microsoft.com/en-us/library/windows.phone.ui.core.keyboardinputbuffer.textchanged.htm(v=VS.105)" data-linktype="external">TextChanged</a> event handler into InputBufferTextBox.cpp. This event is raised when the text in the text buffer is modified. This happens when the user taps a key on the SIP keyboard, but it can occur for other reasons, such as if the user taps on a word from the list of auto correction and replacement suggestions. Get the current text in the buffer by accessing the <a href="https://msdn.microsoft.com/en-us/library/windows.phone.ui.core.keyboardinputbuffer.text.htm(v=VS.105)" data-linktype="external">Text()()()</a> property. This method checks to see if a newline is present in the text buffer, indicating that the user hit the enter key. If so, the focus of the text box is set to false. You could add logic here to tab to another text box. Also, if you are rendering your text box to an off-screen buffer, you can add code to alert your render loop to redraw the control here.</p>
+<pre><code class="lang-cpp">void InputBufferTextBox::OnTextChanged(KeyboardInputBuffer^ sender, CoreTextChangedEventArgs^ args)
+{
+    auto text = m_inputBuffer-&gt;Text;
+    if(std::find&lt;const wchar_t*, wchar_t&gt;(text-&gt;Begin(), text-&gt;End(), '\r') != text-&gt;End())
+    {
+        SetFocus(false);
+        // You could add logic here to tab to another control.
+    }
+
+    // Let your render loop know that this control needs to be rendered again.
+    // MyRenderLoop::IsDirty = true;
+}
+</code></pre>
+</li>
+<li><p>Paste the OnRender method into InputBufferTextBox.cpp. The Direct3D code needed to draw on the screen has been omitted from this example, but this simplified method illustrates a typical implementation. Draw the text box container and then loop through each character in the text buffer and draw a bitmap for that character. An actual implementation of this method will be more complicated, especially if you want to include multiline text, clipping, or scrolling.</p>
+<pre><code class="lang-cpp">void InputBufferTextBox::OnRender()
+{
+    // Draw the text box boundary
+    // MyDrawRectangle(m_x, m_y, m_width, m_height);
+
+    auto characters = m_inputBuffer-&gt;Text-&gt;Data();
+    for(int i = 0; i &lt; m_inputBuffer-&gt;Text-&gt;Length(); i++)
+    {
+        // Draw each character in the buffer
+        // MyDrawCharacter(characters[i], m_x + i * characterWidth, y);
+    }
+
+}
+</code></pre>
+</li>
+<li><p>The next steps modify the code in the main app to use the text box. At the top of NativeTextInput.h, paste this line of code to include the header file for the text box.</p>
+<pre><code class="lang-cpp">#include "InputBufferTextBox.h";
+</code></pre>
+</li>
+<li><p>In the private member variable section of NativeTextInput.h, paste the variable declaration for the text box.</p>
+<pre><code class="lang-cpp">    InputBufferTextBox^ m_inputBufferTextBox;
+</code></pre>
+</li>
+<li><p>In NativeTextInput.cpp, paste the following line into the OnSetWindow method, which is included as part of the project template. This code initializes the text box by setting its size, location, and initial text, and then passes a reference to the app’s <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow(v=VS.105)" data-linktype="external">CoreWindow</a>.</p>
+<pre><code class="lang-cpp">    m_inputBufferTextBox = ref new InputBufferTextBox(window, 0, 0, 480, 100, "Initial Text", Windows::Phone::UI::Core::CoreInputScope::Url);
+</code></pre>
+</li>
+<li><p>Finally, in NativeTextInput.cpp, replace the OnPointerPressed method, included with the project template, with the following code. This method is called when the user taps the screen. It calls the text box’s HitTest method to see if the user tapped within the bounds of the text box. If the tap was inside the text box, the text box’s focus is set to true. If the tap is outside of the text box, and the text box currently has focus, the focus is set to false. Remember that in the text box’s SetFocus method, the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.iskeyboardinputenabled.htm(v=VS.105)" data-linktype="external">IsKeyboardInputEnabled()()()</a> is toggled to show or hide the SIP keyboard.</p>
+<pre><code class="lang-cpp">void NativeTextInput::OnPointerPressed(CoreWindow^ sender, PointerEventArgs^ args)
+{
+
+    CoreWindow^ window = CoreWindow::GetForCurrentThread();
+
+    auto position = args-&gt;CurrentPoint-&gt;Position;
+    bool isTouchInTextBox = m_inputBufferTextBox-&gt;HitTest(position.X, position.Y);
+
+    if(isTouchInTextBox)
+    {   
+        m_inputBufferTextBox-&gt;SetFocus(true);
+    }
+    else 
+    {
+        IsInputPaneShowing();
+        if(m_inputBufferTextBox-&gt;HasFocus)
+        {
+            // If the touch is outside of the active text box, hide the keyboard
+            m_inputBufferTextBox-&gt;SetFocus(false);
+        }
+    }
+
+}
+</code></pre>
+</li>
+</ol>
+<h3 id="creating-a-custom-text-box-using-key-events">Creating a custom text box using key events</h3>
+<ol>
+<li><p>Create a new Direct3D project. This example assumes you name the project “NativeTextInput”.</p>
+</li>
+<li><p>In Visual Studio, go to <strong>Project-&gt;Add Class</strong> to add a new class to the project. Name the new class “KeyEventTextBox”.</p>
+</li>
+<li><p>Paste the following code into the KeyEventTextBox.h header file. All of the methods and member variables declared here will be explained in the steps that follow.</p>
+<pre><code class="lang-cpp">ref class KeyEventTextBox sealed
+{
+public:
+    KeyEventTextBox(void);
+    KeyEventTextBox(Windows::UI::Core::CoreWindow^ parentWindow, 
+                    int x, int y, int width, int height, 
+                    Platform::String^ initialText,
+                    Windows::Phone::UI::Core::CoreInputScope inputScope);
+
+
+    bool HitTest(int x, int y);
+    void SetFocus(bool hasFocus);
+
+    property bool HasFocus
+    {
+            bool get() { return m_hasFocus; }
+    }
+
+protected:
+    void OnKeyDown(Windows::UI::Core::CoreWindow^ sender, Windows::UI::Core::KeyEventArgs^ args);
+    void OnCharacterReceived(Windows::UI::Core::CoreWindow^ sender, Windows::UI::Core::CharacterReceivedEventArgs^ args);
+    void OnRender();
+
+private:
+    Windows::UI::Core::CoreWindow^ m_parentWindow;
+    Windows::Phone::UI::Core::KeyboardInputBuffer^ m_inputBuffer;
+    Windows::Foundation::EventRegistrationToken m_keydownToken;
+    Windows::Foundation::EventRegistrationToken m_characterReceivedToken;
+
+    int m_x, m_y, m_width, m_height;
+    Platform::String^ m_text;
+    bool m_hasFocus;
+
+    Windows::Phone::UI::Core::CoreInputScope m_inputScope;
+};
+</code></pre>
+</li>
+<li><p>At the top of the KeyEventTextBox.cpp file, below the #include directives, paste the following using statements for the namespaces the text box will use.</p>
+<pre><code class="lang-cpp">#include &lt;string&gt;
+
+using namespace Windows::Foundation;
+using namespace Windows::UI::Core;
+using namespace Windows::Phone::UI::Core;
+using namespace Windows::System;
+using namespace Platform;
+using namespace std;
+</code></pre>
+</li>
+<li><p>Paste the code for the custom constructor into KeyEventTextBox.cpp. In this method, the member variable m_parentWindow is assigned. The value will be the app’s <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow(v=VS.105)" data-linktype="external">CoreWindow</a> instance. Next, the member variables that define the position and size of the text box are set, and the input scope is set, which determines what keys are displayed in the software keyboard.. Finally, the m_text member variable that will serve as the text buffer is set to the initial text to be displayed in the text box.</p>
+<pre><code class="lang-cpp">KeyEventTextBox::KeyEventTextBox(CoreWindow^ parentWindow, 
+                                 int x, int y, int width, int height, 
+                                 String^ initialText,
+                                 CoreInputScope inputScope)
+{
+    m_parentWindow = parentWindow;
+    m_x = x;
+    m_y = y;
+    m_width = width;
+    m_height = height;
+    m_text = initialText;
+    m_inputScope = inputScope;
+}
+</code></pre>
+</li>
+<li><p>Paste the code that defines the HitTest method into KeyEventTextBox.cpp. This method is passed the screen coordinates where the user tapped. It simply checks to see if the touch point is within the bounds of the text box.</p>
+<pre><code class="lang-cpp">bool KeyEventTextBox::HitTest(int x, int y)
+{
+    if(x &gt;= m_x &amp;&amp; x &lt;= m_x + m_width &amp;&amp; y &gt;= m_y &amp;&amp; y &lt;= m_y + m_height)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+</code></pre>
+</li>
+<li><p>Paste the code that defines the SetFocus method into KeyEventTextBox.cpp. If this method is called with a true value, it means the text box has focus and should prepare to process text input. To do this, the input scope for the keyboard is set and then the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.iskeyboardinputenabled.htm(v=VS.105)" data-linktype="external">IsKeyboardInputEnabled()()()</a> property of <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow(v=VS.105)" data-linktype="external">CoreWindow</a> is set to true. This is what causes the SIP keyboard to be shown. Next, handlers are registered for the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.keydown(v=VS.105)" data-linktype="external">KeyDown</a> and <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.characterreceived(v=VS.105)" data-linktype="external">CharacterReceived</a> events. The tokens returned when these handlers are registered are saved so that they can be unregistered later.</p>
+<p>If SetFocus is called with a false value, <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.iskeyboardinputenabled.htm(v=VS.105)" data-linktype="external">IsKeyboardInputEnabled()()()</a> is set to false, which causes the SIP keyboard to be hidden. Then, the event handlers for the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.keydown(v=VS.105)" data-linktype="external">KeyDown</a> and <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.characterreceived(v=VS.105)" data-linktype="external">CharacterReceived</a> events are removed.</p>
+<pre><code class="lang-cpp">void KeyEventTextBox::SetFocus(bool hasFocus)
+{
+    m_hasFocus = hasFocus;
+
+    if(m_hasFocus)
+    {
+        m_inputBuffer-&gt;InputScope = m_inputScope;
+        m_parentWindow-&gt;IsKeyboardInputEnabled = true;
+        m_keydownToken = m_parentWindow-&gt;KeyDown += ref new TypedEventHandler&lt;CoreWindow^, KeyEventArgs^&gt;(this, &amp;KeyEventTextBox::OnKeyDown);  
+        m_characterReceivedToken = m_parentWindow-&gt;CharacterReceived += ref new TypedEventHandler&lt;CoreWindow^, CharacterReceivedEventArgs^&gt;(this, &amp;KeyEventTextBox::OnCharacterReceived); 
+    }
+    else
+    {
+        m_parentWindow-&gt;IsKeyboardInputEnabled = false;
+        m_parentWindow-&gt;KeyDown -= m_keydownToken;
+        m_parentWindow-&gt;CharacterReceived -= m_characterReceivedToken;
+    }
+}
+</code></pre>
+</li>
+<li><p>Paste the following definition of the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.keydown(v=VS.105)" data-linktype="external">KeyDown</a> event handler into KeyEventTextBox.cpp. This event is raised when the user taps a key on the SIP keyboard, before the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.characterreceived(v=VS.105)" data-linktype="external">CharacterReceived</a> event is raised. This method checks to see which key was pressed. If it is the Back key, the user has tapped the backspace key. In this case, the last letter of the text buffer is removed, and the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.keyeventargs.handled(v=VS.105)" data-linktype="external">Handled</a> property of the event args is set to true. This will stop the system from raising <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.characterreceived(v=VS.105)" data-linktype="external">CharacterReceived</a>, so that the backspace key stroke isn’t added to the text buffer. If the Enter key is hit, the focus of the text box is set to false, which in turn hides the SIP keyboard. Then, once again the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.keyeventargs.handled(v=VS.105)" data-linktype="external">Handled</a> property of the event args is set to true to keep <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.characterreceived(v=VS.105)" data-linktype="external">CharacterReceived</a> from getting called.</p>
+<pre><code class="lang-cpp">void KeyEventTextBox::OnKeyDown(CoreWindow^ sender, KeyEventArgs^ args)
+{
+    if(args-&gt;VirtualKey == VirtualKey::Back)
+    {
+        if(m_text-&gt;Length() &gt; 0)
+        {
+            wstring text = wstring(m_text-&gt;Data());
+            text.resize(text.length() - 1);
+            m_text = ref new String(text.c_str());
+        }
+        args-&gt;Handled = true;
+    }
+    else if(args-&gt;VirtualKey == VirtualKey::Enter)
+    {
+        SetFocus(false);
+        args-&gt;Handled = true;
+    }
+}
+</code></pre>
+</li>
+<li><p>Paste the following definition of the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.characterreceived(v=VS.105)" data-linktype="external">CharacterReceived</a> event handler into KeyEventTextBox.cpp. This method simply adds the character in the event args to the end of the text buffer.</p>
+<pre><code class="lang-cpp">void KeyEventTextBox::OnCharacterReceived(CoreWindow^ sender, CharacterReceivedEventArgs^ args)
+{
+    wchar_t c = args-&gt;KeyCode;
+    m_text += ref new String(&amp;c, 1);
+
+    // Let your render loop know that this control needs to be rendered again.
+    // MyRenderLoop::IsDirty = true;
+}
+</code></pre>
+</li>
+<li><p>Paste the OnRender method into KeyEventTextBox.cpp. The Direct3D code needed to draw on the screen has been omitted from this example, but this simplified method illustrates a typical implementation. Draw the text box container and then loop through each character in the text buffer and draw a bitmap for that character. An actual implementation of this method will be more complicated, especially if you want to include multiline text, clipping, or scrolling.</p>
+</li>
+<li><p>The next steps modify the code in the main app to use the text box. At the top of NativeTextInput.h, paste this line of code to include the header file for the text box.</p>
+<pre><code class="lang-cpp">#include "KeyEventTextBox.h";
+</code></pre>
+</li>
+<li><p>In the private member variable section of NativeTextInput.h, paste the variable declaration for the text box.</p>
+<pre><code class="lang-cpp">    KeyEventTextBox^ m_keyEventTextBox;
+</code></pre>
+</li>
+<li><p>In NativeTextInput.cpp, paste the following line into the OnSetWindow method, which is included as part of the project template. This code initializes the text box by setting its size, location, and initial text, and then passes a reference to the app’s <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow(v=VS.105)" data-linktype="external">CoreWindow</a>.</p>
+</li>
+<li><p>Finally, in NativeTextInput.cpp, replace the OnPointerPressed method, which is included with the project template, using the following code. This method is called when the user taps the screen. It calls the text box’s HitTest method to see if the user tapped within the bounds of the text box. If the tap was inside the text box, the text box’s focus is set to true. If the tap is outside of the text box, and the text box currently has focus, the focus is set to false. Remember that in the text box’s SetFocus method, the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.iskeyboardinputenabled.htm(v=VS.105)" data-linktype="external">IsKeyboardInputEnabled()()()</a> is toggled to show or hide the SIP keyboard.</p>
+<pre><code class="lang-cpp">void NativeTextInput::OnPointerPressed(CoreWindow^ sender, PointerEventArgs^ args)
+{
+    CoreWindow^ window = CoreWindow::GetForCurrentThread();
+
+    auto position = args-&gt;CurrentPoint-&gt;Position;
+    bool isTouchInTextBox = m_keyEventTextBox-&gt;HitTest(position.X, position.Y);
+
+    if(isTouchInTextBox)
+    {
+        m_keyEventTextBox-&gt;SetFocus(true);
+    }
+    else
+    {
+        // If the touch is outside of the active text box, hide the keyboard
+        if(m_keyEventTextBox-&gt;HasFocus)
+        {
+            m_keyEventTextBox-&gt;SetFocus(false);
+        }
+    }
+}
+</code></pre>
+</li>
+</ol>
+<h3 id="detecting-when-the-software-keyboard-is-displayed">Detecting when the software keyboard is displayed</h3>
+<ol>
+<li><p>Using either one of the example apps described above, add the following code to the protected methods section of the NativeTextInput.h file.</p>
+<pre><code class="lang-cpp">    void OnInputPaneHiding(Windows::UI::ViewManagement::InputPane^ sender, Windows::UI::ViewManagement::InputPaneVisibilityEventArgs^ args);
+    bool IsInputPaneShowing();
+</code></pre>
+</li>
+<li><p>At the end of the SetWindow handler, add the following lines of code to get a reference to the app’s <a href="https://msdn.microsoft.com/en-us/library/windows.ui.viewmanagement.inputpane(v=VS.105)" data-linktype="external">InputPane</a> and hook up the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.viewmanagement.inputpane.hiding(v=VS.105)" data-linktype="external">Hiding</a> event.</p>
+<pre><code class="lang-cpp">    auto inputPane = InputPane::GetForCurrentView();
+    inputPane-&gt;Hiding += ref new TypedEventHandler&lt;InputPane^, InputPaneVisibilityEventArgs^&gt;(this, &amp;NativeTextInput::OnInputPaneHiding);
+</code></pre>
+</li>
+<li><p>Now add the implementation of the Hiding event handler. In this example, we call the SetFocus method of the text box class and pass in false. Depending on your app, you make take other actions when the input pane is hidden.</p>
+<pre><code class="lang-cpp">void NativeTextInput::OnInputPaneHiding(InputPane^ sender, InputPaneVisibilityEventArgs^ args)
+{
+    m_inputBufferTextBox-&gt;SetFocus(false);
+}
+</code></pre>
+</li>
+<li><p>And last, you can implement an IsInputPanelShowing method that checks the <a href="https://msdn.microsoft.com/en-us/library/windows.ui.viewmanagement.inputpane.occludedrect(v=VS.105)" data-linktype="external">OccludedRect</a> property to determine if the screen is occluded by the keyboard. If the rectangle has a width and height greater than zero, then the keyboard is currently being shown.</p>
+<pre><code class="lang-cpp">bool NativeTextInput::IsInputPaneShowing()
+{
+    auto inputPane = InputPane::GetForCurrentView();
+    auto occ = inputPane-&gt;OccludedRect;
+
+    return (occ.Width &gt; 0 &amp;&amp; occ.Height &gt; 0);
+
+}
+</code></pre>
+</li>
+</ol>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj247546(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj247546(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj247546(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

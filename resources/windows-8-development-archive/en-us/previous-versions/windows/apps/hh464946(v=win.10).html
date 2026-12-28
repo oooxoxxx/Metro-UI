@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common security scenarios - Common security scenarios (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Cryptography and PKI</span><span class="oa-sep">&rsaquo;</span><a href="hh464964(v=win.10).html">Cryptography and PKI</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-ancestor oa-nolink">Cryptography and PKI</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh464964(v=win.10).html">Cryptography and PKI</a><ul class="oa-lvl"><li><a class="oa-a" href="hh464989(v=win.10).html">Introduction to app security</a></li><li><a class="oa-a oa-current" href="hh464946(v=win.10).html" aria-current="page">Common security scenarios</a></li><li><a class="oa-a" href="hh464976(v=win.10).html">Encryption</a></li><li><a class="oa-a" href="hh464996(v=win.10).html">MACs, hashes, and signatures</a></li><li><a class="oa-a" href="hh464941(v=win.10).html">Certificates</a></li><li><a class="oa-a" href="hh465003(v=win.10).html">Manifest capabilities and extensions</a></li><li><a class="oa-a" href="hh465017(v=win.10).html">Samples</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Common security scenarios (Windows Runtime apps)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>There are a number of common scenarios targeted by the security namespaces.</p>
+<h2 id="creating-a-private-key-on-the-client-and-enrolling">Creating a private key on the client and enrolling</h2>
+<p>You can make an app that creates a certificate request, submits the request to a specific certification authority (CA), and installs the certificate response to the app container certificate store. The <a href="https://msdn.microsoft.com/en-us/library/Hh779820" data-linktype="external"><strong>CreateRequestAsync</strong></a> method generates a private key and stores it in the app specific store.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;There is no enrollment method in the <a href="https://msdn.microsoft.com/en-us/library/BR212075" data-linktype="external"><strong>CertificateEnrollmentManager</strong></a> class. To submit the request and obtain the issued certificate, you must use one of the following:</p>
+<ul>
+<li>XMLHttpRequest (JavaScript)</li>
+<li>HttpWebRequest (C#)</li>
+<li>IXMLHttpRequest (C++)</li>
+</ul>
+<p>&nbsp;</p>
+<p>Your app can enroll for certificates on a smart card in a similar manner.</p>
+<h2 id="creating-a-private-key-on-the-server">Creating a private key on the server</h2>
+<p>A website may require the use of client certificates for strong user authentication. The website can generate a private key and certificate on the server and then send them to the client for installation. Your app can require the user to authenticate by using a one time password upon first use. Then your app can obtain the certificate and key from the server and install them into the app container. The user can subsequently authenticate to the site by using the certificate without a password. If the user moves to a different computer or loses the certificate and key, your app can provide the client a copy from the server.</p>
+<h2 id="ssl-server-authentication-using-system-trusted-roots">SSL server authentication using system trusted roots</h2>
+<p>An app can establish an HTTPS connection to a secure web service and verify that the server certificate chains up through a system trusted root. By default, an app can read system trust stores, except for the user MY and REQUEST stores. For more information, see <a href="https://msdn.microsoft.com/en-us/library/Hh465029" data-linktype="external">Shared certificate stores</a>.</p>
+<h2 id="ssl-server-authentication-using-application-specific-trusted-roots">SSL server authentication using application-specific trusted roots</h2>
+<p>You can write an app that uses its own trust anchor rather than inheriting from system trust. When your app is installed, you can use the manifest to specify that the root certificate also be installed in a private store, and the app can use the root certificate to establish a secure HTTPS connection to the web server. The root need not be trusted through the Microsoft root program. The root is trusted only for your app and does not affect trust for other applications on the system. For more information about specifying exclusive trust in your application manifest, see the <a href="https://msdn.microsoft.com/en-us/library/Hh464981" data-linktype="external">Extensions</a> topic.</p>
+<h2 id="ssl-client-authentication-using-smart-cards">SSl client authentication using smart cards</h2>
+<p>Some financial institutions require that their customers use smart cards to authenticate to a secure server before performing financial transactions online. The institution creates an app that requires the certificate selected for user authentication be hardware-based. For more information about using the manifest to specify certificate selection criteria, see the <a href="https://msdn.microsoft.com/en-us/library/Hh464981" data-linktype="external">Extensions</a> topic.</p>
+<h2 id="ssl-client-authentication-using-application-specific-software-based-certificates-and-keys">SSL client authentication using application specific software-based certificates and keys</h2>
+<p>Some financial institutions issue account holders software-based certificates rather than smart card-based certificates. Apps from such institutions enrolls for the certificate from the institution's web server and installs the certificate and private key to a per-app specific store. The certificate authenticates a user to the financial institution web server. For more information about using the manifest to specify certificate stores, see the <a href="https://msdn.microsoft.com/en-us/library/Hh464981" data-linktype="external">Extensions</a> topic.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh464964(v=win.10).html" data-linktype="relative-path">Cryptography and PKI</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465023" data-linktype="external">Security namespaces</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464946(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464946(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh464946(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

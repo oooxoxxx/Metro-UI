@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing a Media Foundation Source that Interacts with the PlayReady Input Trust Authority (ITA) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>Developing PlayReady Windows Store and Web Apps</span><span class="oa-sep">&rsaquo;</span><a href="dn468834(v=ieb.10).html">Developing PlayReady Windows Store and Web Apps</a><span class="oa-sep">&rsaquo;</span><a href="dn468918(v=ieb.10).html">PlayReady Client SDK for Windows Store Apps</a><span class="oa-sep">&rsaquo;</span><a href="dn468932(v=ieb.10).html">Programming Guide</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-ancestor oa-nolink">Developing PlayReady Windows Store and Web Apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn468834(v=ieb.10).html">Developing PlayReady Windows Store and Web Apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn457475(v=ieb.10).html">Legal Notice</a></li><li><a class="oa-a oa-ancestor" href="dn468918(v=ieb.10).html">PlayReady Client SDK for Windows Store Apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn457457(v=ieb.10).html">Introduction to PlayReady Client SDK for Windows Store Apps</a></li><li><a class="oa-a" href="dn457445(v=ieb.10).html">Getting Started</a></li><li><a class="oa-a oa-ancestor" href="dn468932(v=ieb.10).html">Programming Guide</a><ul class="oa-lvl"><li><a class="oa-a" href="dn468978(v=ieb.10).html">Using the Proactive or Reactive Model</a></li><li><a class="oa-a oa-current" href="dn468983(v=ieb.10).html" aria-current="page">Writing a Media Foundation Source that Interacts with the PlayReady Input Trust Authority (ITA)</a></li><li><a class="oa-a" href="dn798511(v=ieb.10).html">PlayReady for Network Device Receivers</a></li></ul></li><li><a class="oa-a" href="dn468984(v=ieb.10).html">PlayReady Windows Store App Examples</a></li><li><a class="oa-a" href="dn468985(v=ieb.10).html">Microsoft.Media.PlayReadyClient Reference</a></li></ul></li><li><a class="oa-a" href="dn468909(v=ieb.10).html">PlayReady Encrypted Media Extension</a></li><li><a class="oa-a" href="dn457352(v=ieb.10).html">Appendices</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Writing a Media Foundation Source that Interacts with the PlayReady Input Trust Authority (ITA)</h1>
+<p>Media sources are objects that generate media data. For example, the data might come from a video file, a network stream, or a hardware device, such as a camera. Each media source contains one or more streams, and each stream delivers data of one type, such as audio or video. For more information about media sources, see <a href="https://msdn.microsoft.com/en-us/library/windows/desktop/ms697527(v=vs.85).aspx" data-linktype="external">Media Sources</a>.</p>
+<p>An Input Trust Authority (ITA) is a component that implements an input protection system for media content. An ITA translates policy from the content's native format into a common format that is used by other protected media path (PMP) components. It also provides a decryptor, if one is needed to decrypt the stream.</p>
+<p>This section describes how to add PlayReady ITA to a custom media source to provide support for protected content. For information on how to write a custom media source, see <a href="https://msdn.microsoft.com/en-us/library/windows/desktop/ms700134(v=vs.85).aspx" data-linktype="external">Writing a Custom Media Source</a>.</p>
+<h1 id="initializing-the-ita">Initializing the ITA</h1>
+<p>Usually, a player app will use the built-in PlayReady media source, but sometimes you might want to use a custom PlayReady media source. In this case, the media source needs to implement <strong>IMFTrustedInput</strong> so that the Media Foundation pipeline can get the ITA. In PlayReady Client SDK for Windows Store Apps, the <strong>Microsoft.Media.PlayReadyClient.PlayReadyWinRTTrustedInput</strong> class helps the source create the ITA. To instantiate this ITA, the media source needs to pass in some initialization data. The following schema describes how the initialization data should look.</p>
+<ol>
+<li><strong>GUID</strong>—the content protection system <strong>GUID</strong> (see the referenced <strong>GUID</strong>—either <strong>CLSID_PlayReadySystemID</strong>, <strong>CLSID_WMDRMSystemID</strong>, or <strong>CLSID_WTVSystemID</strong>).</li>
+<li><strong>DWORD</strong>—the stream count; use the actual stream count even if all streams are encrypted using the same data (note that zero is invalid).</li>
+<li><strong>DWORD</strong>—the next stream identifier; use -1 if all remaining streams are encrypted using the same data or you are providing serialized <strong>IPropertySet</strong> values.</li>
+<li><strong>DWORD</strong>—the next stream’s binary data size.</li>
+<li><strong>BYTE*</strong> - the next stream’s binary data.</li>
+<li>Repeat steps 3, 4, and 5 for each stream.</li>
+</ol>
+<p>For more information, see <a href="https://msdn.microsoft.com/en-us/library/microsoft.media.playreadyclient.playreadyitadataformat(v=IEB.10)" data-linktype="external">PlayReadyITADataFormat</a>.</p>
+<h1 id="passing-in-samples">Passing in Samples</h1>
+<p>This section describes how the PlayReady ITA determines the encryption parameters of incoming samples and distinguishes between clear and encrypted samples. The following schema describes how state transitions work in the PlayReady ITA.</p>
+<p>Look for a key identifier (KID) attribute on the sample.</p>
+<p>If a KID exists then:</p>
+<p>If the KID is <strong>GUID_NULL</strong> AND you don’t yet have a decryptor (and thus don’t yet have a KID):</p>
+<ol>
+<li>Then push the sample on (it’s a clear sample). This scenario should occur only when the content starts out clear. It should never occur once you see an encrypted sample.</li>
+</ol>
+<p>Else if the KID is either identical to the current KID OR the KID is <strong>GUID_NULL</strong>, then perform decryption with the current decryptor.</p>
+<p>Else (KID is different), then rotate to new decryptor and decrypt</p>
+<p>If a KID doesn’t exist then:</p>
+<p>If any other DRM-related attributes are set (for example, Sample ID) AND you don’t already have a decryptor (and thus don’t yet have a KID):</p>
+<ol>
+<li>Then push the sample on (it’s a clear sample). This scenario should only occur when the content starts out clear. It should never occur once you see an encrypted sample.</li>
+</ol>
+<p>Else if any other DRM-related attributes are set (for example, Sample ID) AND you already have a decryptor, then decrypt with the current decryptor.</p>
+<p>Else (no DRM attributes), then push the sample on (it’s a clear sample).</p>
+<div class="NOTE">
+<p>Note</p>
+<p>If a key rotation event is ever sent with <strong>GUID_NULL</strong> for the KID, processing of the event will fail. Sources should make sure the KID is valid when sending a key rotation event.</p>
+</div>
+<p>Recommendations:</p>
+<p>The source should not set any DRM attributes if the sample is clear. The following are the current DRM attributes supported by the ITA (this list is exhaustive).</p>
+<p>PacketCrossOffsets – MFSampleExtension_PacketCrossOffsets, used for cocktail (the symmetric key algorithm used to encrypt content in the legacy Windows Media DRM ecosystem).</p>
+<p>Sample ID – MFASFSampleExtension_Encryption_SampleID, used as part of the AES CTR IV.</p>
+<p>KID – MFSampleExtension_Content_KeyID, note that even GUID_NULL for this attribute means “sample is encrypted”—see behavior above.</p>
+<p>Sub-sample mapping / Sub-sample mapping split / Sample offsets—MFSampleExtension_Encryption_SubSampleMapping, MFSampleExtension_Encryption_SubSampleMappingSplit, MFSampleExtension_Encryption_SampleOffsets, all used to specify which part(s) of the sample to decrypt.</p>
+<ul>
+<li>MFSampleExtension_Encryption_SubSampleMapping—The data blob associated with this attribute should contain an array of byte ranges as <strong>DWORD</strong>s where every two <strong>DWORD</strong>s make a set. The first <strong>DWORD</strong> in each set is the number of clear bytes and the second <strong>DWORD</strong> of the set is the number of encrypted bytes. Note that a pair of 0s is not a valid set (either value can be 0, but not both). The array of byte ranges indicate which ranges to decrypt, including the possibility that the entire sample should not be decrypted. This attribute must be set on an <strong>IMFSample</strong> using <strong>IMFAttribute.SetBlob</strong>.</li>
+<li>MFSampleExtension_Encryption_SubSampleMappingSplit—This attribute is defined in mfapi.h as part of Media Foundation.</li>
+<li>MFSampleExtension_Encryption_SampleOffsets—The data blob associated with this attribute should contain an array of two offsets as <strong>QWORD</strong>s. The first <strong>QWORD</strong> indicates which block within the AES sample being decrypted. The second <strong>QWORD</strong> indicates which byte within the AES block is being decrypted. Its value is expected to be within 0 and MAXBYTE. This attribute must be set on an <strong>IMFSample</strong> using <strong>IMFAttribute.SetBlob</strong>.</li>
+</ul>
+<p>Setting the KID to a value other than <strong>GUID_NULL</strong> and a value that’s different than the current KID indicates key rotation.</p>
+<p>To indicate “use the previous decryptor”, the source can set one or more of the aforementioned attributes (any subset) except as mentioned in the previous step (key rotation). To keep things simple Microsoft recommends you do the following:</p>
+<ul>
+<li>If sample is clear, don’t set any DRM attributes.</li>
+<li>If sample is encrypted, set the correct KID on every sample.</li>
+<li>The source should never send a key rotation event with <strong>GUID_NULL</strong> for the KID.</li>
+</ul>
+<h1 id="how-to-send-a-key-rotation-kr-event">How to Send a Key Rotation (KR) Event</h1>
+<p>This section describes how key rotation should be set up in the PlayReady media source.</p>
+<h2 id="key-rotation-in-windows-81">Key Rotation in Windows 8.1</h2>
+<p>The source should send out an event with <strong>MfEvent</strong> type MEContentProtectionMetadata. The media stream uses this event to send protection system specific metadata to the decoder. For example, this event can be used to communicate a key rotation event. In this case, it should be sent as early as possible to give the decoder time to prepare itself before a sample encrypted with the new key identifier starts arriving.</p>
+<p>The attributes for this event include the following:</p>
+<ul>
+<li>MF_EVENT_STREAM_METADATA_KEYDATA – (Value: <strong>BLOB</strong>) Protection system specific data. This is an optional attribute.</li>
+<li>MF_EVENT_STREAM_METADATA_CONTENT_KEYIDS – (Value: <strong>BLOB</strong>) Content key identifiers with which the event is associated.</li>
+<li>MF_EVENT_STREAM_METADATA_SYSTEMID – (Value: <strong>BLOB</strong>) System identifier for which the key data is intended. This is an optional attribute.</li>
+</ul>
+<h2 id="see-also">See Also</h2>
+<h4 id="reference">Reference</h4>
+<p><a href="https://msdn.microsoft.com/en-us/library/microsoft.media.playreadyclient.playreadyitadataformat(v=IEB.10)" data-linktype="external">PlayReadyITADataFormat Enumeration</a><br>
+<a href="https://msdn.microsoft.com/en-us/library/microsoft.media.playreadyclient.playreadyitadatagenerator(v=IEB.10)" data-linktype="external">PlayReadyITADataGenerator Class</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn468983(v=ieb.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn468983(v=ieb.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn468983(v=ieb.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

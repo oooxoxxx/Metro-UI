@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to activate an app - How to activate an app (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="hh770837(v=win.10).html">Launching, resuming and multitasking</a><span class="oa-sep">&rsaquo;</span><span>How to activate an app</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a oa-ancestor" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">How to activate an app</span><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh465093(v=win.10).html" aria-current="page">How to activate an app</a></li><li><a class="oa-a" href="hh465115(v=win.10).html">How to suspend an app</a></li><li><a class="oa-a" href="hh465110(v=win.10).html">How to resume an app</a></li><li><a class="oa-a" href="dn997827(v=win.10).html">How to launch an app for results</a></li><li><a class="oa-a" href="mt203671(v=win.10).html">How to create and consume an app service</a></li><li><a class="oa-a" href="dn639128(v=win.10).html">Handling the Back button in a Windows Phone app</a></li><li><a class="oa-a" href="dn743860(v=win.10).html">Detecting when your app is running in Kid's Corner mode</a></li></ul></li><li><span class="oa-a oa-nolink">Auto-launching with AutoPlay</span></li><li><span class="oa-a oa-nolink">Transferring data in the background</span></li><li><span class="oa-a oa-nolink">Supporting your app with background tasks</span></li></ul></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to activate an app (XAML)</h1>
+
+					<p>Learn how to handle activation for your app. The example in this topic overrides the <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> method.</p>
+<p><strong>Roadmap:</strong> How does this topic relate to others? See:</p>
+<ul>
+<li><a href="br229583(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C# or Visual Basic</a></li>
+<li><a href="hh700360(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C++</a></li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-override-the-launch-handler">Step 1: Override the launch handler</h3>
+<p>When an app is activated, for any reason, the system sends the <a href="https://msdn.microsoft.com/library/br225018" data-linktype="external"><strong>Activated</strong></a> event. For a list of activation types, see the <a href="https://msdn.microsoft.com/library/br224693" data-linktype="external"><strong>ActivationKind</strong></a> enumeration.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/BR242324" data-linktype="external"><strong>Windows.UI.Xaml.Application</strong></a> class defines methods you can override to handle the various activation types. Several of the activation types have a specific method that you can override. For the other activation types, override the <a href="https://msdn.microsoft.com/en-us/library/BR242330" data-linktype="external"><strong>OnActivated</strong></a> method.</p>
+<p>Define the class for your application.</p>
+<pre><code class="lang-xaml">&lt;Application xmlns="https://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="https://schemas.microsoft.com/winfx/2006/xaml" 
+             x:Class="AppName.App" &gt;
+</code></pre>
+<p>Override the <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> method. This method is called whenever the user launches the app. The <a href="https://msdn.microsoft.com/library/br224731" data-linktype="external"><strong>LaunchActivatedEventArgs</strong></a> parameter contains the previous state of your app and the activation arguments.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;For Windows Phone Store apps, this method is called each time the user launches the app from Start tile or app list, even when the app is currently suspended in memory. On Windows, launching a suspended app from Start tile or app list doesn’t call this method.</p>
+<pre><code class="lang-csharp">using System;
+using Windows.ApplicationModel.Activation;
+using Windows.UI.Xaml;
+
+namespace AppName
+{
+   public partial class App
+   {
+      async protected override void OnLaunched(LaunchActivatedEventArgs args)
+      {
+         EnsurePageCreatedAndActivate();
+      }
+
+      // Creates the MainPage if it isn't already created.  Also activates
+      // the window so it takes foreground and input focus.
+      private MainPage EnsurePageCreatedAndActivate()
+      {
+         if (Window.Current.Content == null)
+         {
+             Window.Current.Content = new MainPage();
+         }
+
+         Window.Current.Activate();
+         return Window.Current.Content as MainPage;
+      }
+   }
+}
+</code></pre>
+<pre><code>Class App
+
+   Protected Overrides Sub OnLaunched(args As LaunchActivatedEventArgs)
+      Window.Current.Content = New MainPage()
+      Window.Current.Activate()
+   End Sub
+
+End Class
+</code></pre>
+<pre><code class="lang-cpp">using namespace Windows::ApplicationModel::Activation;
+using namespace Windows::Foundation;
+using namespace Windows::UI::Xaml;
+using namespace AppName;
+
+void App::OnLaunched(LaunchActivatedEventArgs^ args)
+{
+   EnsurePageCreatedAndActivate();
+}
+
+// Creates the MainPage if it isn't already created.  Also activates
+// the window so it takes foreground and input focus.
+void App::EnsurePageCreatedAndActivate()
+{
+    if (_mainPage == nullptr)
+    {
+        // Save the MainPage for use if we get activated later
+        _mainPage = ref new MainPage();
+    }
+    Window::Current-&gt;Content = _mainPage;
+    Window::Current-&gt;Activate();
+}
+</code></pre>
+<h3 id="step-2-restore-application-data-if-app-was-suspended-then-terminated">Step 2: Restore application data if app was suspended then terminated</h3>
+<p>When the user switches to your terminated app, the system sends the <a href="https://msdn.microsoft.com/library/br225018" data-linktype="external"><strong>Activated</strong></a> event, with <a href="https://msdn.microsoft.com/library/br224728" data-linktype="external"><strong>Kind</strong></a> set to <strong>Launch</strong> and <a href="https://msdn.microsoft.com/library/br224729" data-linktype="external"><strong>PreviousExecutionState</strong></a> set to <strong>Terminated</strong> or <strong>ClosedByUser</strong>. The app should load its saved application data and refresh its displayed content.</p>
+<pre><code class="lang-csharp">async protected override void OnLaunched(LaunchActivatedEventArgs args)
+{
+   if (args.PreviousExecutionState == ApplicationExecutionState.Terminated ||
+       args.PreviousExecutionState == ApplicationExecutionState.ClosedByUser)
+   {
+      // TODO: Populate the UI with the previously saved application data
+   }
+   else
+   {
+      // TODO: Populate the UI with defaults
+   }
+
+   EnsurePageCreatedAndActivate();
+}
+</code></pre>
+<pre><code>Protected Overrides Sub OnLaunched(args As Windows.ApplicationModel.Activation.LaunchActivatedEventArgs)
+   Dim restoreState As Boolean = False
+
+   Select Case args.PreviousExecutionState
+      Case ApplicationExecutionState.Terminated
+         ' TODO: Populate the UI with the previously saved application data
+         restoreState = True
+      Case ApplicationExecutionState.ClosedByUser
+         ' TODO: Populate the UI with the previously saved application data
+         restoreState = True
+      Case Else
+         ' TODO: Populate the UI with defaults
+   End Select
+
+   Window.Current.Content = New MainPage(restoreState)
+   Window.Current.Activate()
+End Sub
+</code></pre>
+<pre><code class="lang-cpp">void App::OnLaunched(Windows::ApplicationModel::Activation::LaunchActivatedEventArgs^ args)
+{
+   if (args-&gt;PreviousExecutionState == ApplicationExecutionState::Terminated ||
+       args-&gt;PreviousExecutionState == ApplicationExecutionState::ClosedByUser)
+   {
+      // TODO: Populate the UI with the previously saved application data
+   }
+   else
+   {
+      // TODO: Populate the UI with defaults
+   }
+
+   EnsurePageCreatedAndActivate();
+}
+</code></pre>
+<p>If the value of <a href="https://msdn.microsoft.com/library/br224729" data-linktype="external"><strong>PreviousExecutionState</strong></a> is <strong>NotRunning</strong>, the app failed to save its application data successfully and the app should start over as if it were being initially launched.</p>
+<h2 id="remarks">Remarks</h2>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>For Windows Phone Store apps, the <a href="https://msdn.microsoft.com/en-us/library/BR242339" data-linktype="external"><strong>Resuming</strong></a> event is always followed by <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a>, even when your app is currently suspended and the user re-launches your app from a primary tile or app list. Apps can skip initialization if there is already content set on the current window. You can check the <a href="https://msdn.microsoft.com/library/br224736" data-linktype="external"><strong>LaunchActivatedEventArgs.TileId</strong></a> property to determine if the app was launched from a primary or a secondary tile and, based on that information, decide whether you should present a fresh or resume app experience.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Tasks</strong></p>
+<p><a href="hh465115(v=win.10).html" data-linktype="relative-path">How to suspend an app</a></p>
+<p><a href="hh465110(v=win.10).html" data-linktype="relative-path">How to resume an app</a></p>
+<p><strong>Conceptual</strong></p>
+<p><a href="hh464925(v=win.10).html" data-linktype="relative-path">Application lifecycle</a></p>
+<p><strong>Guidelines</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external">Guidelines for app suspend and resume</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/library/br224766" data-linktype="external"><strong>Windows.ApplicationModel.Activation</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR242324" data-linktype="external"><strong>Windows.UI.Xaml.Application</strong></a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465093(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465093(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh465093(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

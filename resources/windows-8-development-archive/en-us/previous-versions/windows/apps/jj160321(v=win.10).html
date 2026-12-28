@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Async programming patterns - Async programming patterns and tips in Hilo (Windows Store apps using C++ and XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="dn263104(v=win.10).html">End-to-end samples</a><span class="oa-sep">&rsaquo;</span><span>Developing Hilo (C++ and XAML)</span><span class="oa-sep">&rsaquo;</span><a href="jj160316(v=win.10).html">Developing Hilo (C++ and XAML)</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a oa-ancestor" href="dn263104(v=win.10).html">End-to-end samples</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Doto Azure Mobile Services sample</span></li><li><span class="oa-a oa-nolink">Developing reader apps</span></li><li><span class="oa-a oa-nolink">Developing Hilo (JavaScript and HTML)</span></li><li><span class="oa-a oa-ancestor oa-nolink">Developing Hilo (C++ and XAML)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj160316(v=win.10).html">Developing Hilo (C++ and XAML)</a><ul class="oa-lvl"><li><a class="oa-a" href="jj591365(v=win.10).html">Getting started with Hilo</a></li><li><a class="oa-a" href="jj160320(v=win.10).html">Designing Hilo's UX</a></li><li><a class="oa-a" href="jj160326(v=win.10).html">Writing modern C++ code</a></li><li><a class="oa-a oa-current" href="jj160321(v=win.10).html" aria-current="page">Async programming patterns</a></li><li><a class="oa-a" href="jj160314(v=win.10).html">Working with tiles and the splash screen</a></li><li><a class="oa-a" href="jj160324(v=win.10).html">Using the MVVM pattern</a></li><li><a class="oa-a" href="jj554127(v=win.10).html">Using the Repository pattern</a></li><li><a class="oa-a" href="jj160315(v=win.10).html">Creating and navigating between pages</a></li><li><a class="oa-a" href="jj160312(v=win.10).html">Using controls</a></li><li><a class="oa-a" href="jj160325(v=win.10).html">Using touch</a></li><li><a class="oa-a" href="jj160318(v=win.10).html">Handling suspend, resume, and activation</a></li><li><a class="oa-a" href="jj160323(v=win.10).html">Improving performance</a></li><li><a class="oa-a" href="jj160322(v=win.10).html">Testing and deploying apps</a></li><li><a class="oa-a" href="jj591364(v=win.10).html">Meet the Hilo team</a></li><li><a class="oa-a" href="jj851098(v=win.10).html">DirectX quickstart</a></li><li><a class="oa-a" href="jj591366(v=win.10).html">Hilo table of contents</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Developing a Windows Store business app (C#, XAML, and Prism)</span></li></ul></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Async programming patterns and tips in Hilo (Windows Store apps using C++ and XAML)</h1>
+<p><strong>From:</strong> <a href="jj160316(v=win.10).html" data-linktype="relative-path"><strong>Developing an end-to-end Windows Store app using C++ and XAML: Hilo</strong></a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=259136" data-linktype="external"><img src="images/jj674098.pnp-logo-small(en-us,win.10).png" alt="" data-linktype="relative-path"></a></p>
+<p><a href="jj160326(v=win.10).html" data-linktype="relative-path">Previous page</a> | <a href="jj160314(v=win.10).html" data-linktype="relative-path">Next page</a></p>
+<p>Hilo contains many examples of continuation chains in C++, which are a common pattern for asynchronous programming in Windows Store apps. Here are some tips and guidance for using continuation chains, and examples of the various ways you can use them in your app.</p>
+<h2 id="download">Download</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=254477" data-linktype="external"><img src="images/jj674098.download-hilo(en-us,win.10).png" alt="" data-linktype="relative-path"></a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=272383" data-linktype="external"><img src="images/jj674098.download-book(en-us,win.10).png" alt="" data-linktype="relative-path"></a></p>
+<p>After you download the code, see <a href="jj591365(v=win.10).html" data-linktype="relative-path">Getting started with Hilo</a> for instructions.</p>
+<h2 id="you-will-learn">You will learn</h2>
+<ul>
+<li>Best practices for asynchronous programming in Windows Store apps using C++.</li>
+<li>How to cancel pending asynchronous operations.</li>
+<li>How to handle exceptions that occur in asynchronous operations.</li>
+<li>How to use parallel tasks with Windows Store apps that are written in Visual C++.</li>
+</ul>
+<h2 id="applies-to">Applies to</h2>
+<ul>
+<li>Windows Runtime for Windows&nbsp;8</li>
+<li>Visual&nbsp;C++ component extensions (C++/CX)</li>
+<li>Parallel Patterns Library (PPL)</li>
+</ul>
+<h2 id="ways-to-use-the-continuation-chain-pattern">Ways to use the continuation chain pattern</h2>
+<p>The asynchronous programming techniques that we use in Hilo fall under the general pattern known as a <em>continuation chain</em> or a .then ladder (pronounced dot-then ladder). A continuation chain is a sequence of PPL tasks that are connected by data flow relationships. The output of each task becomes the input of the next continuation in the chain. The start of the chain is usually a task that wraps a Windows Runtime asynchronous operation (an interface that derives from <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a>). We introduced continuation chains in <a href="jj160326(v=win.10).html" data-linktype="relative-path">Writing modern C++ code for Windows Store apps</a> in this guide.</p>
+<p>Here’s an example from Hilo that shows a continuation chain that begins with task that wraps an <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a>-derived interface.</p>
+<p>FileSystemRepository.cpp</p>
+<pre><code class="lang-cpp">task&lt;IPhotoImage^&gt; FileSystemRepository::GetSinglePhotoAsync(String^ photoPath)
+{
+    assert(IsMainThread());
+    String^ query = "System.ParsingPath:=\"" + photoPath + "\"";    
+    auto fileQuery = CreateFileQuery(KnownFolders::PicturesLibrary, query, IndexerOption::DoNotUseIndexer);
+    shared_ptr&lt;ExceptionPolicy&gt; policy = m_exceptionPolicy;
+    return create_task(fileQuery-&gt;GetFilesAsync(0, 1)).then([policy](IVectorView&lt;StorageFile^&gt;^ files) -&gt; IPhotoImage^
+    {
+        if (files-&gt;Size &gt; 0)
+        {
+            IPhotoImage^ photo = (ref new Photo(files-&gt;GetAt(0), ref new NullPhotoGroup(), policy))-&gt;GetPhotoImage();
+            create_task(photo-&gt;InitializeAsync());
+            return photo;
+        }
+        else
+        {
+            return nullptr;
+        }
+    }, task_continuation_context::use_current());
+}
+</code></pre>
+<p>In this example, the expected calling context for the <strong>FileSystemRepository::GetSinglePhotoAsync</strong> method is the main thread. The method creates a PPL task that wraps the result of the <a href="https://msdn.microsoft.com/library/br208052" data-linktype="external"><strong>GetFilesAsync</strong></a> method. The <strong>GetFilesAsync</strong> method is a helper function that returns an <strong>IAsyncOperation&lt; IVectorView&lt;StorageFile^&gt;^&gt;^</strong> handle.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> method creates continuations that run on the same thread or a different thread than the task that precedes them, depending on how you configure them. In this example, there is one continuation.</p>
+<p><strong>Note</strong>&nbsp;&nbsp; Because the initial task that the <a href="https://msdn.microsoft.com/en-us/library/Hh913025" data-linktype="external"><strong>concurrency::create_task</strong></a> function created wraps an <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a>-derived type, its continuations run by default in the context that creates the continuation chain, which in this example is the main thread.</p>
+<p>&nbsp;</p>
+<p>Some operations, such as those that interact with XAML controls, must occur in the main thread. For example, the <strong>PhotoImage</strong> object can be bound to a XAML control and therefore must be instantiated in the main thread. On the other hand, you must call blocking operations from a background thread only and not your app’s main thread. So, to avoid programming errors, you need to know whether each continuation will use the main thread or a background thread from the thread pool.</p>
+<p>There are a variety of ways to use the continuation chain pattern depending on your situation. Here are some variations of the basic continuation chain pattern:</p>
+<ul>
+<li>Value-based and task-based continuations.</li>
+<li>Unwrapped tasks.</li>
+<li>Allowing continuation chains to be externally canceled.</li>
+<li>Other ways of signaling cancellation.</li>
+<li>Canceling asynchronous operations that are wrapped by tasks.</li>
+<li>Using task-based continuations for exception handling.</li>
+<li>Assembling the outputs of multiple continuations.</li>
+<li>Using nested continuations for conditional logic.</li>
+<li>Showing progress from an asynchronous operation.</li>
+<li>Creating background tasks with create_async for interop scenarios.</li>
+<li>Dispatching functions to the main thread.</li>
+<li>Using the Asynchronous Agents Library.</li>
+</ul>
+<h3 id="value-based-and-task-based-continuations">Value-based and task-based continuations</h3>
+<p>The task that precedes a continuation is called the continuation’s <em>antecedent task</em> or <em>antecedent</em>. If an antecedent task is of type <strong>task&lt;T&gt;</strong>, a continuation of that task can either accept type <strong>T</strong> or type <strong>task&lt;T&gt;</strong> as its argument type. Continuations that accept type <strong>T</strong> are <em>value-based continuations</em>. Continuations that accept type <strong>task&lt;T&gt;</strong> are <em>task-based continuations</em>.</p>
+<p>The argument of a value-based continuation is the return value of the work function of the continuation’s antecedent task. The argument of a task-based continuation is the antecedent task itself. You can use the <a href="https://msdn.microsoft.com/en-us/library/Hh750017" data-linktype="external"><strong>task::get</strong></a> method to query for the output of the antecedent task.</p>
+<p>There are several behavioral differences between value-based and task-based continuations. Value-based continuations don't run if the antecedent task terminated in an exception. In contrast, task-based continuations run regardless of the exception status of the antecedent task. Also, value-based continuations inherit the cancellation token of their antecedent by default while task-based continuations don't.</p>
+<p>Most continuations are value-based continuations. You use task-based continuations in scenarios that involve exception handling and cancellation. See Allowing continuation chains to be externally canceled and Using task-based continuations for exception handling later in this topic for examples.</p>
+<h3 id="unwrapped-tasks">Unwrapped tasks</h3>
+<p>In most cases the work function of a PPL task returns type <strong>T</strong> if the task is of type <strong>task&lt;T&gt;</strong>, but returning type <strong>T</strong> is not the only possibility. You can also return a <strong>task&lt;T&gt;</strong> value from the work function that you pass to the <a href="https://msdn.microsoft.com/en-us/library/Hh913025" data-linktype="external"><strong>create_task</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> functions. In this case, you might expect PPL to create a task with type <strong>task&lt;task&lt;T&gt;&gt;</strong>, but this is not what happens. Instead, the resulting task has type <strong>task&lt;T&gt;</strong>. The automatic transformation of <strong>task&lt;task&lt;T&gt;&gt;</strong> to <strong>task&lt;T&gt;</strong> is called <em>unwrapping a task</em>.</p>
+<p>Unwrapping occurs at the type level. PPL schedules the inner task and uses its result as the result of the outer task. The outer task finishes when the inner task completes its work.</p>
+<p><img src="images/jj160321.async-unwrapping-tasks(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Task 1 in the diagram has a work function that returns an int. The type of task 1 is task&lt;int&gt;. Task 2 has a work function that returns task&lt;int&gt;, which is task 2a in the diagram. Task 2 waits for task 2a to finish, and returns the result of task 2a's work function as the result of task 2.</p>
+<p>Unwrapping tasks helps you put conditional dataflow logic in networks of related tasks. See Using nested continuations for conditional logic later on this page for scenarios and examples that require PPL to unwrap tasks. For a table of return types see "Lambda function return types and task return types" in <a href="hh780559(v=win.10).html" data-linktype="relative-path">Asynchronous programming in C++</a>.</p>
+<h3 id="allowing-continuation-chains-to-be-externally-canceled">Allowing continuation chains to be externally canceled</h3>
+<p>You can create continuation chains that respond to external cancellation requests. For example, when you display the image browser page in Hilo, the page starts an asynchronous operation that creates groups of photos by month and displays them. If you navigate away from the page before the display operation has finished, the pending operation that creates month group controls is canceled. Here are the steps.</p>
+<ol>
+<li>Create a <a href="https://msdn.microsoft.com/en-us/library/Hh749985" data-linktype="external"><strong>concurrency::cancellation_token_source</strong></a> object.</li>
+<li>Query the cancellation token source for a <a href="https://msdn.microsoft.com/en-us/library/Hh749975" data-linktype="external"><strong>concurrency::cancellation_token</strong></a> using the <a href="https://msdn.microsoft.com/en-us/library/Hh750092" data-linktype="external"><strong>cancellation_token_source::get_token</strong></a> method.</li>
+<li>Pass the cancellation token as an argument to the <a href="https://msdn.microsoft.com/en-us/library/Hh913025" data-linktype="external"><strong>concurrency::create_task</strong></a> function of the initial task in the continuation chain or to the <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> method of any continuation. You only need to do this once for each continuation chain because subsequent continuation tasks use the cancellation context of their antecedent task by default.</li>
+<li>To cancel the continuation chain while it's running, call the <a href="https://msdn.microsoft.com/en-us/library/Hh750076" data-linktype="external"><strong>cancel</strong></a> method of the cancellation token source from any thread context.</li>
+</ol>
+<p>Here is an example.</p>
+<p>ImageBrowserViewModel.cpp</p>
+<pre><code class="lang-cpp">void ImageBrowserViewModel::StartMonthAndYearQueries()
+{
+    assert(IsMainThread());
+    assert(!m_runningMonthQuery);
+    assert(!m_runningYearQuery);
+    assert(m_currentMode == Mode::Active || m_currentMode == Mode::Running || m_currentMode == Mode::Pending);
+
+    m_cancellationTokenSource = cancellation_token_source();
+    auto token = m_cancellationTokenSource.get_token();
+    StartMonthQuery(m_currentQueryId, token);
+    StartYearQuery(m_currentQueryId, token);
+}
+</code></pre>
+<p>The <strong>StartMonthAndYearQueries</strong> method creates the <a href="https://msdn.microsoft.com/en-us/library/Hh749985" data-linktype="external"><strong>concurrency::cancellation_token_source</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh749975" data-linktype="external"><strong>concurrency::cancellation_token</strong></a> objects and passes the cancellation token to the <strong>StartMonthQuery</strong> and <strong>StartYearQuery</strong> methods. Here is the implementation of <strong>StartMonthQuery</strong> method.</p>
+<p>ImageBrowserViewModel.cpp</p>
+<pre><code class="lang-cpp">void ImageBrowserViewModel::StartMonthQuery(int queryId, cancellation_token token)
+{
+    m_runningMonthQuery = true;
+    OnPropertyChanged("InProgress");
+    m_photoCache-&gt;Clear();
+    run_async_non_interactive([this, queryId, token]()
+    {
+        // if query is obsolete, don't run it.
+        if (queryId != m_currentQueryId) return;
+
+        m_repository-&gt;GetMonthGroupedPhotosWithCacheAsync(m_photoCache, token).then([this, queryId](task&lt;IVectorView&lt;IPhotoGroup^&gt;^&gt; priorTask)
+        {
+            assert(IsMainThread());
+            if (queryId != m_currentQueryId)  
+            {
+                // Query is obsolete. Propagate exception and quit.
+                priorTask.get();
+                return;
+            }
+
+            m_runningMonthQuery = false;
+            OnPropertyChanged("InProgress");
+            if (!m_runningYearQuery)
+            {
+                FinishMonthAndYearQueries();
+            }
+            try
+            {     
+                // Update display with results.
+                m_monthGroups-&gt;Clear();                   
+                for (auto group : priorTask.get())
+                {  
+                    m_monthGroups-&gt;Append(group);
+                }
+                OnPropertyChanged("MonthGroups");
+            }
+            // On exception (including cancellation), remove any partially computed results and rethrow.
+            catch (...)
+            {
+                m_monthGroups = ref new Vector&lt;IPhotoGroup^&gt;();
+                throw;
+            }
+        }, task_continuation_context::use_current()).then(ObserveException&lt;void&gt;(m_exceptionPolicy));
+    });
+}
+</code></pre>
+<p>The <strong>StartMonthQuery</strong> method creates a continuation chain. The head of the continuation chain and the chain's first continuation task are constructed by the the <strong>FileSystemRepository</strong> class's <strong>GetMonthGroupedPhotosWithCacheAsync</strong> method.</p>
+<p>FileSystemRepository.cpp</p>
+<pre><code class="lang-cpp">task&lt;IVectorView&lt;IPhotoGroup^&gt;^&gt; FileSystemRepository::GetMonthGroupedPhotosWithCacheAsync(shared_ptr&lt;PhotoCache&gt; photoCache, concurrency::cancellation_token token)
+{
+    auto queryOptions = ref new QueryOptions(CommonFolderQuery::GroupByMonth);
+    queryOptions-&gt;FolderDepth = FolderDepth::Deep;
+    queryOptions-&gt;IndexerOption = IndexerOption::UseIndexerWhenAvailable;
+    queryOptions-&gt;Language = CalendarExtensions::ResolvedLanguage();
+    auto fileQuery = KnownFolders::PicturesLibrary-&gt;CreateFolderQueryWithOptions(queryOptions);
+    m_monthQueryChange = (m_imageBrowserViewModelCallback != nullptr) ? ref new QueryChange(fileQuery, m_imageBrowserViewModelCallback) : nullptr;
+
+    shared_ptr&lt;ExceptionPolicy&gt; policy = m_exceptionPolicy;
+    auto sharedThis = shared_from_this();
+    return create_task(fileQuery-&gt;GetFoldersAsync()).then([this, photoCache, sharedThis, policy](IVectorView&lt;StorageFolder^&gt;^ folders) 
+    {
+        auto temp = ref new Vector&lt;IPhotoGroup^&gt;();
+        for (auto folder : folders)
+        {
+            auto photoGroup = ref new MonthGroup(photoCache, folder, sharedThis, policy);
+            temp-&gt;Append(photoGroup);
+        }
+        return temp-&gt;GetView();
+    }, token);
+}
+</code></pre>
+<p>This code passes a cancellation token to the <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> method at the first continuation task.</p>
+<p>The year and month queries can take a few seconds to run if there are many pictures to process. It is possible that the user might navigate away from the page while they are running. If this happens the queries are cancelled. The <strong>OnNavigatedFrom</strong> method in the Hilo app calls the <strong>CancelMonthAndYearQueries</strong> method. The <strong>CancelMonthAndYearQueries</strong> of the <strong>ImageBrowserViewModel</strong> class invokes the <a href="https://msdn.microsoft.com/en-us/library/Hh750076" data-linktype="external"><strong>cancel</strong></a> method of the cancellation token source.</p>
+<p>ImageBrowserViewModel.cpp</p>
+<pre><code class="lang-cpp">void ImageBrowserViewModel::CancelMonthAndYearQueries()
+{
+    assert(m_currentMode == Mode::Running);
+
+    if (m_runningMonthQuery)
+    {
+        m_runningMonthQuery = false;
+        OnPropertyChanged("InProgress");
+    }
+    m_runningYearQuery = false;
+    m_currentQueryId++;
+    m_cancellationTokenSource.cancel();
+}
+</code></pre>
+<p>Cancellation in PPL is cooperative. You can control the cancellation behavior of tasks that you implement. For the details about what happens when you call the cancellation token’s source cancel method, see "Canceling tasks" in <a href="hh780559(v=win.10).html" data-linktype="relative-path">Asynchronous programming in C++</a>.</p>
+<h3 id="other-ways-of-signaling-cancellation">Other ways of signaling cancellation</h3>
+<p>A value-based continuation won't start if the <a href="https://msdn.microsoft.com/en-us/library/Hh750076" data-linktype="external"><strong>cancel</strong></a> method of its associated cancellation token source has been called. It is also possible that the <strong>cancel</strong> method is called while a task in a continuation chain is running. If you want to know whether an external cancellation request has been signaled while running a task, you can call the <a href="https://msdn.microsoft.com/en-us/library/Hh750070" data-linktype="external"><strong>concurrency::is_task_cancellation_requested</strong></a> function to find out. The <strong>is_task_cancellation_requested</strong> function checks the status of the current task’s cancellation token. The function returns <strong>true</strong> if the <strong>cancel</strong> method has been called on the cancellation token source object that created the cancellation token. (For an example see <a href="hh699891(v=vs.140).html" data-linktype="relative-path">Using C++ in the Bing Maps Trip Optimizer sample</a>.)</p>
+<p><strong>Note</strong>&nbsp;&nbsp;You can call <a href="https://msdn.microsoft.com/en-us/library/Hh750070" data-linktype="external"><strong>is_task_cancellation_requested</strong></a> from within the body of the work function for any kind of task, including tasks created by <a href="https://msdn.microsoft.com/en-us/library/Hh913025" data-linktype="external"><strong>create_task</strong></a> function, the <a href="https://msdn.microsoft.com/en-us/library/Hh750102" data-linktype="external"><strong>create_async</strong></a> function and <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> method.</p>
+<p>&nbsp;</p>
+<p><strong>Tip</strong>&nbsp;&nbsp;Don't call <a href="https://msdn.microsoft.com/en-us/library/Hh750070" data-linktype="external"><strong>is_task_cancellation_requested</strong></a> within every iteration of a tight loop. In general, if you want to detect a cancellation request from within in a running task, poll for cancellation frequently enough to give you the response time you want without affecting your app's performance when cancellation is not requested.</p>
+<p>&nbsp;</p>
+<p>After you detect that a running task must process a cancellation request, perform whatever cleanup your app needs and then call the <a href="https://msdn.microsoft.com/en-us/library/Hh749945" data-linktype="external"><strong>concurrency::cancel_current_task</strong></a> function to end your task and notify the runtime that cancellation has occurred.</p>
+<p>Cancellation tokens are not the only way to signal cancellation requests. When you call asynchronous library functions, you sometimes receive a special signal value from the antecedent task, such as <strong>nullptr</strong>, to indicate that a cancellation was requested.</p>
+<h3 id="canceling-asynchronous-operations-that-are-wrapped-by-tasks">Canceling asynchronous operations that are wrapped by tasks</h3>
+<p>PPL tasks help you provide cancellation support in apps that use the asynchronous operations of the Windows Runtime. When you wrap an <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a>-derived interface in a task, PPL notifies the asynchronous operation (by calling the <a href="https://msdn.microsoft.com/en-us/library/BR206588" data-linktype="external"><strong>IAsyncInfo::Cancel</strong></a> method) if a cancellation request arrives.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;PPL's <a href="https://msdn.microsoft.com/en-us/library/Hh749975" data-linktype="external"><strong>concurrency::cancellation_token</strong></a> is a C++ type that can't cross the ABI. This means that you can't pass it as an argument to a public method of a public ref class. If you need a cancellation token in this situation, wrap the call to your public ref class's public async method in a PPL task that uses a cancellation token. Then, call the <a href="https://msdn.microsoft.com/en-us/library/Hh750070" data-linktype="external"><strong>concurrency::is_task_cancellation_requested</strong></a> function within the work function of the <a href="https://msdn.microsoft.com/en-us/library/Hh750102" data-linktype="external"><strong>create_async</strong></a> function inside the async method. The <strong>is_task_cancellation_requested</strong> function has access to the PPL task’s token, and returns <strong>true</strong> if the token has been signaled.</p>
+<p>&nbsp;</p>
+<h3 id="using-task-based-continuations-for-exception-handling">Using task-based continuations for exception handling</h3>
+<p>PPL tasks support deferred exception handling. You can use a task-based continuation to catch exceptions that occurred in any of the steps of a continuation chain.</p>
+<p>In Hilo we check for exceptions systematically, at the end of every continuation chain. To make this easy, we created a helper class that looks for exceptions and handles them according to a configurable policy. Here's the code.</p>
+<p>TaskExceptionsExtensions.h</p>
+<pre><code class="lang-cpp">    template&lt;typename T&gt;
+    struct ObserveException
+    {
+        ObserveException(std::shared_ptr&lt;ExceptionPolicy&gt; handler) : m_handler(handler)
+        {
+        }
+
+        concurrency::task&lt;T&gt; operator()(concurrency::task&lt;T&gt; antecedent) const
+        {
+            T result;
+            try 
+            {
+                result = antecedent.get();
+            }
+            catch(const concurrency::task_canceled&amp;)
+            {
+                // don't need to run canceled tasks through the policy
+            }
+            catch(const std::exception&amp;)
+            {
+                auto translatedException = ref new Platform::FailureException();
+                m_handler-&gt;HandleException(translatedException);
+                throw;
+            }
+            catch(Platform::Exception^ ex)
+            {
+                m_handler-&gt;HandleException(ex);
+                throw;
+            }
+            return antecedent;
+        }
+
+    private:
+        std::shared_ptr&lt;ExceptionPolicy&gt; m_handler;
+    };
+</code></pre>
+<h3 id="assembling-the-outputs-of-multiple-continuations">Assembling the outputs of multiple continuations</h3>
+<p>Continuation chains use a dataflow style of programming where the return value of an antecedent task becomes the input of a continuation task. In some situations the return value of the antecedent task doesn't contain everything you need for the next step. For example, you might need to merge the results of two continuation tasks before a third continuation can proceed. There are several techniques for handling this case. In Hilo we use a shared pointer (<a href="https://msdn.microsoft.com/en-us/library/Bb982026" data-linktype="external"><strong>std::shared_ptr</strong></a>) to temporarily hold intermediate values on the heap.</p>
+<p>For example, the next diagram shows the dataflow and control flow relationships of Hilo’s <strong>ThumbnailGenerator::CreateThumbnailFromPictureFileAsync</strong> method, which uses a continuation chain to create thumbnail images. Creating a thumbnail from a picture file requires asynchronous steps that don’t fit a straight-line dataflow pattern.</p>
+<p>In the diagram, the solid ovals represent asynchronous operations in the Windows Runtime. The dashed ovals are tasks that call synchronous functions. The arcs represent inputs and outputs. The dashed arrows are control flow dependencies for operations with side effects. The numbers show the order in which the operations occur in the <strong>CreateThumbnailFromPictureFileAsync</strong> method’s continuation chain.</p>
+<p><img src="images/jj160321.get-thumbnail-dataflow(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The diagram shows interactions that are too complex for linear dataflow. For example, the synchronous "Set pixel data" operation requires inputs from three separate asynchronous operations, and it modifies one of its inputs, which causes a sequencing constraint for a subsequent asynchronous flush operation. Here's the code for this example.</p>
+<p>ThumbnailGenerator.cpp</p>
+<pre><code class="lang-cpp">task&lt;InMemoryRandomAccessStream^&gt; ThumbnailGenerator::CreateThumbnailFromPictureFileAsync(
+    StorageFile^ sourceFile, 
+    unsigned int thumbSize)
+{
+    (void)thumbSize; // Unused parameter
+    auto decoder = make_shared&lt;BitmapDecoder^&gt;(nullptr);
+    auto pixelProvider = make_shared&lt;PixelDataProvider^&gt;(nullptr);
+    auto resizedImageStream = ref new InMemoryRandomAccessStream();
+    auto createThumbnail = create_task(
+        sourceFile-&gt;GetThumbnailAsync(
+        ThumbnailMode::PicturesView, 
+        ThumbnailSize));
+
+    return createThumbnail.then([](StorageItemThumbnail^ thumbnail)
+    {
+        IRandomAccessStream^ imageFileStream = 
+            static_cast&lt;IRandomAccessStream^&gt;(thumbnail);
+
+        return BitmapDecoder::CreateAsync(imageFileStream);
+
+    }).then([decoder](BitmapDecoder^ createdDecoder)
+    {
+        (*decoder) = createdDecoder;
+        return createdDecoder-&gt;GetPixelDataAsync( 
+            BitmapPixelFormat::Rgba8,
+            BitmapAlphaMode::Straight,
+            ref new BitmapTransform(),
+            ExifOrientationMode::IgnoreExifOrientation,
+            ColorManagementMode::ColorManageToSRgb);
+
+    }).then([pixelProvider, resizedImageStream](PixelDataProvider^ provider)
+    {
+        (*pixelProvider) = provider;
+        return BitmapEncoder::CreateAsync(
+            BitmapEncoder::JpegEncoderId, 
+            resizedImageStream);
+
+    }).then([pixelProvider, decoder](BitmapEncoder^ createdEncoder)
+    {
+        createdEncoder-&gt;SetPixelData(BitmapPixelFormat::Rgba8,
+            BitmapAlphaMode::Straight,
+            (*decoder)-&gt;PixelWidth,
+            (*decoder)-&gt;PixelHeight,
+            (*decoder)-&gt;DpiX,
+            (*decoder)-&gt;DpiY,
+            (*pixelProvider)-&gt;DetachPixelData());
+        return createdEncoder-&gt;FlushAsync();
+
+    }).then([resizedImageStream]
+    {
+        resizedImageStream-&gt;Seek(0);
+        return resizedImageStream;
+    });
+}
+</code></pre>
+<p>The example calls the <a href="https://msdn.microsoft.com/en-us/library/Ee410595" data-linktype="external"><strong>std::make_shared</strong></a> function to create shared containers for handles to the decoder and pixel provider objects that will be created by the continuations. The <strong>*</strong> (dereference) operator allows the continuations to set the shared containers and read their values.</p>
+<h3 id="using-nested-continuations-for-conditional-logic">Using nested continuations for conditional logic</h3>
+<p>Nested continuations let you defer creating parts of a continuation chain until run time. Nested continuations are helpful when you have conditional tasks in the chain and you need to capture local variables of tasks in a continuation chain for use in subsequent continuation tasks. Nested continuations rely on task unwrapping.</p>
+<p>Hilo’s image rotation operation uses nested continuations to handle conditional logic. The rotation operation behaves differently depending on whether the file format of the image being rotated supports the <a href="https://msdn.microsoft.com/en-us/library/Bb760505" data-linktype="external">Exchangeable Image File Format (EXIF)</a> orientation property. Here's the code.</p>
+<p>RotateImageViewModel.cpp</p>
+<pre><code class="lang-cpp">concurrency::task&lt;BitmapEncoder^&gt; RotateImageViewModel::SetEncodingRotation(BitmapEncoder^ encoder, shared_ptr&lt;ImageEncodingInformation&gt; encodingInfo, float64 rotationAngle, concurrency::task_continuation_context backgroundContext)
+{
+    // If the file format supports Exif orientation then update the orientation flag
+    // to reflect any user-specified rotation. Otherwise, perform a hard rotate 
+    // using the BitmapTransform class.
+    auto encodingTask = create_empty_task();
+    if (encodingInfo-&gt;usesExifOrientation)
+    {
+        // Try encoding with Exif with updated values.
+        auto currentExifOrientationDegrees = ExifExtensions::ConvertExifOrientationToDegreesRotation(ExifRotations(encodingInfo-&gt;exifOrientation));
+        auto newRotationAngleToApply = CheckRotationAngle(safe_cast&lt;unsigned int&gt;(rotationAngle + currentExifOrientationDegrees));
+        auto exifOrientationToApply = ExifExtensions::ConvertDegreesRotationToExifOrientation(newRotationAngleToApply);
+        auto orientedTypedValue = ref new BitmapTypedValue(static_cast&lt;unsigned short&gt;(exifOrientationToApply), PropertyType::UInt16);
+
+        auto properties = ref new Map&lt;String^, BitmapTypedValue^&gt;();
+        properties-&gt;Insert(EXIFOrientationPropertyName, orientedTypedValue);
+
+        encodingTask = encodingTask.then([encoder, properties]
+        { 
+            assert(IsBackgroundThread());
+            return encoder-&gt;BitmapProperties-&gt;SetPropertiesAsync(properties);
+        }, backgroundContext).then([encoder, encodingInfo] (task&lt;void&gt; setPropertiesTask)
+        {
+            assert(IsBackgroundThread());
+
+            try 
+            {
+                setPropertiesTask.get();
+            }
+            catch(Exception^ ex)
+            {
+                switch(ex-&gt;HResult)
+                {
+                case WINCODEC_ERR_UNSUPPORTEDOPERATION:
+                case WINCODEC_ERR_PROPERTYNOTSUPPORTED:
+                case E_INVALIDARG:
+                    encodingInfo-&gt;usesExifOrientation = false;
+                    break;
+                default:
+                    throw;
+                }
+            }
+
+        }, backgroundContext);
+    }
+
+    return encodingTask.then([encoder, encodingInfo, rotationAngle]
+    {
+        assert(IsBackgroundThread());
+        if (!encodingInfo-&gt;usesExifOrientation)
+        {
+            BitmapRotation rotation = static_cast&lt;BitmapRotation&gt;((int)floor(rotationAngle / 90));
+            encoder-&gt;BitmapTransform-&gt;Rotation = rotation;
+        }
+        return encoder;
+    });
+}
+</code></pre>
+<h3 id="showing-progress-from-an-asynchronous-operation">Showing progress from an asynchronous operation</h3>
+<p>Although the Hilo app doesn't report the progress of ongoing operations using a progress bar, you may want to. To learn more, see the blog post <a href="https://go.microsoft.com/fwlink/p/?linkid=257716" data-linktype="external">Keeping apps fast and fluid with asynchrony in the Windows Runtime</a>, which has some examples of how to use the <a href="https://msdn.microsoft.com/library/br206581" data-linktype="external">IAsyncActionWithProgress&lt;TProgress&gt;</a> and the <a href="https://msdn.microsoft.com/en-us/library/BR206594" data-linktype="external">IAsyncOperationWithProgress&lt;TProgress, TResult&gt;</a> interfaces.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Hilo shows the animated progress ring control during long-running asynchronous operations. For more info about how Hilo displays progress, see <a href="jj160312(v=win.10).html" data-linktype="relative-path">ProgressRing</a> in this guide.</p>
+<p>&nbsp;</p>
+<h3 id="creating-background-tasks-with-create_async-for-interop-scenarios">Creating background tasks with create_async for interop scenarios</h3>
+<p>Sometimes you must directly use the interfaces that are derived from <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a> in classes that you define. For example, the signatures of public methods of public ref classes in your app cannot include non-ref types such as <strong>task&lt;T&gt;</strong>. Instead, you expose asynchronous operations with one of the interfaces that derive from the <strong>IAsyncInfo</strong> interface. (A public ref class is a C++ class that has been declared with public visibility and the C++/CX ref keyword.)</p>
+<p>You can use the <a href="https://msdn.microsoft.com/en-us/library/Hh750102" data-linktype="external"><strong>concurrency::create_async</strong></a> function to expose a PPL task as an <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a> object.</p>
+<p>See <a href="https://msdn.microsoft.com/en-us/library/Hh750082" data-linktype="external">Creating Asynchronous Operations in C++ for Windows Store apps</a> for more info about the <strong>create_async</strong> function.</p>
+<h3 id="dispatching-functions-to-the-main-thread">Dispatching functions to the main thread</h3>
+<p>The continuation chain pattern works well for operations that the user initiates by interacting with XAML controls. Most operations begin on the main thread with an invocation of a view model property that is bound to a property of the XAML control. The view model creates a continuation chain that runs some tasks on the main thread and some tasks in the background. Updating the UI with the result of the operation takes place on the main thread.</p>
+<p>But not all updates to the UI are in response to operations that begin on the main thread. Some updates can come from external sources, such as network packets or devices. In these situations, your app may need to update XAML controls on the main thread outside of a continuation context. A continuation chain might not be what you need.</p>
+<p>There are two ways to handle this situation. One way is to create a task that does nothing and then schedule a continuation of that task that runs in the main thread using the result of the <a href="https://msdn.microsoft.com/en-us/library/Hh750085" data-linktype="external"><strong>concurrency::task_continuation_context::use_current</strong></a> function as an argument to the <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> method. This approach makes it easy to handle exceptions that arise during the operation. You can handle exceptions with a task-based continuation. The second option is familiar to Win32 programmers. You can use the <a href="https://msdn.microsoft.com/en-us/library/BR208211" data-linktype="external"><strong>CoreDispatcher</strong></a> class’s <a href="https://msdn.microsoft.com/en-us/library/Hh750317" data-linktype="external"><strong>RunAsync</strong></a> method to run a function in the main thread. You can get access to a <strong>CoreDispatcher</strong> object from the <a href="https://msdn.microsoft.com/library/br208313" data-linktype="external"><strong>Dispatcher</strong></a> property of the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> object. If you use the <strong>RunAsync</strong> method, you need to decide how to handle exceptions. By default, if you invoke <strong>RunAsync</strong> and ignore its return value, any exceptions that occur during the operation will be lost. If you don't want to lose exceptions you can wrap the <a href="https://msdn.microsoft.com/library/br206580" data-linktype="external"><strong>IAsyncAction^</strong></a> handle that the <strong>RunAsync</strong> method returns with a PPL task and add a task-based continuation that observes any exceptions of the task.</p>
+<p>Here's an example from Hilo.</p>
+<p>TaskExtensions.cpp</p>
+<pre><code class="lang-cpp">void run_async_non_interactive(std::function&lt;void ()&gt;&amp;&amp; action)
+{
+    Windows::UI::Core::CoreWindow^ wnd = Windows::ApplicationModel::Core::CoreApplication::MainView-&gt;CoreWindow;
+    assert(wnd != nullptr);
+
+    wnd-&gt;Dispatcher-&gt;RunAsync(
+        Windows::UI::Core::CoreDispatcherPriority::Low, 
+        ref new Windows::UI::Core::DispatchedHandler([action]()
+    {
+        action();
+    })); 
+} 
+</code></pre>
+<p>This helper function runs functions that are dispatched to the main thread at a low priority, so that they don't compete with actions on the UI.</p>
+<h3 id="using-the-asynchronous-agents-library">Using the Asynchronous Agents Library</h3>
+<p>Agents are a useful model for parallel programming, especially in stream-oriented apps such as UIs. Use message buffers to interact with agents. For more info see <a href="https://msdn.microsoft.com/en-us/library/Dd492627" data-linktype="external">Asynchronous Agents Library</a>.</p>
+<p>[Top]</p>
+<h2 id="tips-for-async-programming-in-windows-store-apps-using-c">Tips for async programming in Windows Store apps using C++</h2>
+<p>Here are some tips and guidelines that can help you write effective asynchronous code in Windows Store apps that use C++.</p>
+<ul>
+<li>Don’t program with threads directly.</li>
+<li>Use "Async" in the name of your async functions.</li>
+<li>Wrap all asynchronous operations of the Windows Runtime with PPL tasks.</li>
+<li>Return PPL tasks from internal async functions within your app.</li>
+<li>Return IAsyncInfo-derived interfaces from public async methods of public ref classes.</li>
+<li>Use public ref classes only for interop.</li>
+<li>Use modern, standard C++, including the std namespace.</li>
+<li>Use task cancellation consistently.</li>
+<li>Handle task exceptions using a task-based continuation.</li>
+<li>Handle exceptions locally when using the when_all function.</li>
+<li>Call view model objects only from the main thread.</li>
+<li>Use background threads whenever possible.</li>
+<li>Don't call blocking operations from the main thread.</li>
+<li>Don't call task::wait from the main thread.</li>
+<li>Be aware of special context rules for continuations of tasks that wrap async objects.</li>
+<li>Be aware of special context rules for the create_async function.</li>
+<li>Be aware of app container requirements for parallel programming.</li>
+<li>Use explicit capture for lambda expressions.</li>
+<li>Don't create circular references between ref classes and lambda expressions.</li>
+<li>Don't use unnecessary synchronization.</li>
+<li>Don't make concurrency too fine-grained.</li>
+<li>Watch out for interactions between cancellation and exception handling.</li>
+<li>Use parallel patterns.</li>
+<li>Be aware of special testing requirements for asynchronous operations.</li>
+<li>Use finite state machines to manage interleaved operations.</li>
+</ul>
+<h3 id="dont-program-with-threads-directly">Don’t program with threads directly</h3>
+<p>Although Windows Store apps cannot create new threads directly, you still have the full power of C++ libraries such as the PPL and the Asynchronous Agents Library. In general, use features of these libraries for all new code instead of programming with threads directly.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;When porting existing code, you can continue to use thread pool threads. See <a href="https://go.microsoft.com/fwlink/p/?linkid=231517" data-linktype="external">Thread pool sample</a> for a code example.</p>
+<p>&nbsp;</p>
+<h3 id="use-async-in-the-name-of-your-async-functions">Use "Async" in the name of your async functions</h3>
+<p>When you write a function or method that operates asynchronously, use "Async" as part of its name to make this immediately apparent. All async functions and methods in Hilo use this convention. The Windows Runtime also uses it for all async functions and methods.</p>
+<h3 id="wrap-all-asynchronous-operations-of-the-windows-runtime-with-ppl-tasks">Wrap all asynchronous operations of the Windows Runtime with PPL tasks</h3>
+<p>In Hilo, we wrap every async operation that we get from the Windows Runtime in a PPL task by using the <a href="https://msdn.microsoft.com/en-us/library/Hh913025" data-linktype="external"><strong>concurrency::create_task</strong></a> function. We found that PPL tasks are more convenient to work with than the lower-level async interfaces of the Windows Runtime. Unless you use PPL (or write custom wrapping code that checks <strong>HRESULT</strong> values), your app will ignore any errors that occur during the async operations of the Windows Runtime. In contrast, an async operation that is wrapped with a task will automatically propagate runtime errors by using PPL deferred exceptions.</p>
+<p>Also, PPL tasks give you an easy-to-use syntax for the continuation chain pattern.</p>
+<p>The only exception to this guidance is the case of fire-and-forget functions where you don't want notification of exceptions, which is an unusual situation.</p>
+<h3 id="return-ppl-tasks-from-internal-async-functions-within-your-app">Return PPL tasks from internal async functions within your app</h3>
+<p>We recommend that you return PPL tasks from all asynchronous functions and methods in your app, unless they are public, protected, or public protected methods of public ref classes. The <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a>-derived interfaces only for public async methods of public ref classes.</p>
+<h3 id="return-iasyncinfo-derived-interfaces-from-public-async-methods-of-public-ref-classes">Return IAsyncInfo-derived interfaces from public async methods of public ref classes</h3>
+<p>The compiler requires that any public, protected or public protected async methods of your app’s public ref classes return an <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a> type. The actual interface must be a handle to one of the 4 interfaces that derive from the <strong>IAsyncInfo</strong> interface:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br206580" data-linktype="external"><strong>IAsyncAction^</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br206598" data-linktype="external"><strong>IAsyncOperation&lt;TResult&gt;^</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br206581" data-linktype="external"><strong>IAsyncActionWithProgress&lt;TProgress&gt;^</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR206594" data-linktype="external"><strong>IAsyncOperationWithProgress&lt;TProgress, TResult&gt;^</strong></a></li>
+</ul>
+<p>In general, apps will expose public async methods in public ref classes only in cases of application binary interface (ABI) interop.</p>
+<h3 id="use-public-ref-classes-only-for-interop">Use public ref classes only for interop</h3>
+<p>Use public ref classes for interop across the ABI. For example, you must use public ref classes for view model classes that expose properties for XAML data binding.</p>
+<p>Don't declare classes that are internal to your app using the ref keyword. There are cases where this guidance doesn’t apply, for example, when you are creating a private implementation of an interface that must be passed across the ABI. In this situation, you need a private ref class. Such cases are rare.</p>
+<p>Similarly, we recommend that you use the data types in the <a href="https://msdn.microsoft.com/en-us/library/Hh710417" data-linktype="external"><strong>Platform</strong></a> namespace such as <a href="https://msdn.microsoft.com/en-us/library/Hh699879" data-linktype="external"><strong>Platform::String</strong></a> primarily in public ref classes and to communicate with Windows Runtime functions. You can use <a href="https://msdn.microsoft.com/en-us/library/wt3s3k55" data-linktype="external"><strong>std::wstring</strong></a> and <strong>wchar_t *</strong> within your app and convert to a <strong>Platform::String^</strong> handle when you cross the ABI.</p>
+<h3 id="use-modern-standard-c-including-the-std-namespace">Use modern, standard C++, including the std namespace</h3>
+<p>Windows Store apps should use the latest C++ coding techniques, standards and libraries. Use a modern programming style, and include the data types operations of the std namespace. For example, Hilo uses the <a href="https://msdn.microsoft.com/en-us/library/Bb982026" data-linktype="external"><strong>std::shared_ptr</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/9xd04bzs" data-linktype="external"><strong>std::vector</strong></a> types.</p>
+<p>Only the outermost layer of your app needs to use C++/CX. This layer interacts with XAML across the ABI and perhaps with other languages such as JavaScript or C#.</p>
+<h3 id="use-task-cancellation-consistently">Use task cancellation consistently</h3>
+<p>There are several ways to implement cancellation by using PPL tasks and <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a> objects. It's a good idea to choose one way and use it consistently throughout your app. A consistent approach to cancellation helps to avoid coding mistakes and makes code reviews easier. Your decision is a matter of taste, but here’s what worked well for Hilo.</p>
+<ul>
+<li>We determine support for external token-based cancellation for each continuation chain and not for each task in a continuation chain. In other words, if the first task in a continuation supports external cancellation using a cancellation token, then all tasks in that chain, including nested tasks, support token-based cancellation. If the first task doesn't support token-based cancellation, then no task in the chain supports token-based cancellation.</li>
+<li>We create a <a href="https://msdn.microsoft.com/en-us/library/Hh749985" data-linktype="external"><strong>concurrency::cancellation_token_source</strong></a> object whenever we start building a new continuation chain that needs to support cancellation that is initiated outside of the continuation chain itself. For example, in Hilo we use cancellation token source objects to allow pending async operations to be canceled when the user navigates away from the current page.</li>
+<li>We call the <a href="https://msdn.microsoft.com/en-us/library/Hh750092" data-linktype="external"><strong>get_token</strong></a> method of the cancellation token source. We pass the cancellation token as an argument to the <a href="https://msdn.microsoft.com/en-us/library/Hh913025" data-linktype="external"><strong>create_task</strong></a> function that creates the first task in the continuation chain. If there are nested continuations, we pass the cancellation token to the first task of each nested continuation chain. We don't pass a cancellation token to the <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> invocations that create continuations. Value-based continuations inherit the cancellation token of their antecedent task by default and don't need a cancellation token argument to be provided. Task-based continuations don't inherit cancellation tokens, but they generally perform cleanup actions that are required whether or not cancellation has occurred.</li>
+<li>When long-running tasks can be canceled, we call the <a href="https://msdn.microsoft.com/en-us/library/Hh750070" data-linktype="external"><strong>concurrency::is_task_cancellation_requested</strong></a> function periodically to check if a request for cancellation is pending. Then, after performing cleanup actions, we call the <a href="https://msdn.microsoft.com/en-us/library/Hh749945" data-linktype="external"><strong>concurrency::cancel_current_task</strong></a> function to exit the task and propagate the cancellation along the continuation chain.</li>
+<li>When an antecedent task uses alternative signaling techniques to indicate cancellation, such as returning <strong>nullptr</strong>, we call the <a href="https://msdn.microsoft.com/en-us/library/Hh749945" data-linktype="external"><strong>cancel_current_task</strong></a> function in the continuation to propagate the cancellation along the continuation chain. Sometimes receiving a null pointer from the antecedent task is the only mechanism for cancelling a continuation chain. In other words, not all continuation chains can be canceled externally. For example, in Hilo, we sometimes cancel a continuation chain when the user selects the Cancel button of the file picker. When this happens the async file picking operation returns <strong>nullptr.</strong></li>
+<li>We use a <strong>try</strong>/<strong>catch</strong> block in a task-based continuation whenever we need to detect whether a previous task in a continuation chain was canceled. In this situation, we catch the <a href="https://msdn.microsoft.com/en-us/library/Hh750106" data-linktype="external"><strong>concurrency::task_canceled</strong></a> exception.</li>
+<li>There is a <strong>try</strong>/<strong>catch</strong> block in Hilo’s <strong>ObserveException</strong> function object that prevents the <a href="https://msdn.microsoft.com/en-us/library/Hh750106" data-linktype="external"><strong>task_canceled</strong></a> exception from being unobserved. This stops the app from being terminated when a cancellation occurs and no other specific handling for the exception exists.</li>
+<li>If a Hilo component creates a cancelable task on behalf of another part of the app, we make sure that the task-creating function accepts a <a href="https://msdn.microsoft.com/en-us/library/Hh749975" data-linktype="external"><strong>cancellation_token</strong></a> as an argument. This allows the caller to specify the cancellation behavior.</li>
+</ul>
+<h3 id="handle-task-exceptions-using-a-task-based-continuation">Handle task exceptions using a task-based continuation</h3>
+<p>It’s a good idea to have a continuation at the end of each continuation chain that catches exceptions with a final lambda. We recommend only catching exceptions that you know how to handle. Other exceptions will be caught by the runtime and cause the app to terminate using the "fail fast" <a href="https://msdn.microsoft.com/en-us/library/8kt08e62" data-linktype="external"><strong>std::terminate</strong></a> function.</p>
+<p>In Hilo, every continuation chain ends with a continuation that calls Hilo’s <strong>ObserveException</strong> function object. See Using task-based continuations for exception handling on this page for more info and a code walkthrough.</p>
+<h3 id="handle-exceptions-locally-when-using-the-when_all-function">Handle exceptions locally when using the when_all function</h3>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/Hh749967" data-linktype="external"><strong>when_all</strong></a> function returns immediately when any of its tasks throws an exception. If this happens, some of the tasks may still be running. When an exception occurs, your handler must wait for the pending tasks.</p>
+<p>To avoid the complexity of having to test for exceptions and wait for tasks to complete, handle exceptions locally within the tasks that are managed by <a href="https://msdn.microsoft.com/en-us/library/Hh749967" data-linktype="external"><strong>when_all</strong></a>.</p>
+<p>For example, Hilo uses <a href="https://msdn.microsoft.com/en-us/library/Hh749967" data-linktype="external"><strong>when_all</strong></a> for loading thumbnail images. The exceptions are handled in the tasks and not propagated back to <strong>when_all</strong>. Hilo passes a configurable exception policy object to the tasks to ensure that the tasks can use the app’s global exception policy. Here's the code.</p>
+<p>ThumbnailGenerator.cpp</p>
+<pre><code class="lang-cpp">task&lt;Vector&lt;StorageFile^&gt;^&gt; ThumbnailGenerator::Generate( 
+    IVector&lt;StorageFile^&gt;^ files, 
+    StorageFolder^ thumbnailsFolder)
+{
+    vector&lt;task&lt;StorageFile^&gt;&gt; thumbnailTasks;
+
+    unsigned int imageCounter = 0;
+    for (auto imageFile : files)
+    {
+        wstringstream localFileName;
+        localFileName &lt;&lt; ThumbnailImagePrefix &lt;&lt; imageCounter++ &lt;&lt; ".jpg";
+
+        thumbnailTasks.push_back(
+            CreateLocalThumbnailAsync(
+            thumbnailsFolder,
+            imageFile, 
+            ref new String(localFileName.str().c_str()),
+            ThumbnailSize,
+            m_exceptionPolicy));
+    }
+
+    return when_all(begin(thumbnailTasks), end(thumbnailTasks)).then(
+        [](vector&lt;StorageFile^&gt; files)
+    {
+        auto result = ref new Vector&lt;StorageFile^&gt;();
+        for (auto file : files)
+        {
+            if (file != nullptr)
+            {
+                result-&gt;Append(file);
+            }
+        }
+
+        return result;
+    });
+}
+</code></pre>
+<p>Here's the code for each task.</p>
+<p>ThumbnailGenerator.cpp</p>
+<pre><code class="lang-cpp">task&lt;StorageFile^&gt; ThumbnailGenerator::CreateLocalThumbnailAsync(
+    StorageFolder^ folder,
+    StorageFile^ imageFile,
+    String^ localFileName,
+    unsigned int thumbSize,
+    std::shared_ptr&lt;ExceptionPolicy&gt; exceptionPolicy)
+{
+    auto createThumbnail = create_task(
+        CreateThumbnailFromPictureFileAsync(imageFile, thumbSize));
+
+    return createThumbnail.then([exceptionPolicy, folder, localFileName](
+        task&lt;InMemoryRandomAccessStream^&gt; createdThumbnailTask) 
+    {
+        InMemoryRandomAccessStream^ createdThumbnail;
+        try 
+        {
+            createdThumbnail = createdThumbnailTask.get();
+        }
+        catch(Exception^ ex)
+        {
+            exceptionPolicy-&gt;HandleException(ex);
+            // If we have any exceptions we won't return the results
+            // of this task, but instead nullptr.  Downstream 
+            // tasks will need to account for this.
+            return create_task_from_result&lt;StorageFile^&gt;(nullptr);
+        }
+
+        return InternalSaveToFile(folder, createdThumbnail, localFileName);
+    });
+}
+</code></pre>
+<h3 id="call-view-model-objects-only-from-the-main-thread">Call view model objects only from the main thread</h3>
+<p>Some methods and properties of view model objects are bound to XAML controls using data binding. When the UI invokes these methods and properties, it uses the main thread. Also, by convention, call all methods and properties of view model objects on the main thread.</p>
+<h3 id="use-background-threads-whenever-possible">Use background threads whenever possible</h3>
+<p>If the first task in a continuation chain wraps an asynchronous operation of the Windows Runtime, then by default the continuations run in the same thread as the <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> method. This is usually the main thread. This default is appropriate for operations that interact with XAML controls, but is not the right choice for many kinds of app-specific processing, such as applying image filters or performing other compute-intensive operations.</p>
+<p>Be sure to use the value that the <a href="https://msdn.microsoft.com/en-us/library/Hh750036" data-linktype="external"><strong>task_continuation_context::use_arbitrary</strong></a> function returns as an argument to the <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> method when you create continuations that should run in the background on thread pool threads.</p>
+<h3 id="dont-call-blocking-operations-from-the-main-thread">Don't call blocking operations from the main thread</h3>
+<p>Don't call long-running operations in the main thread. In general, a good rule of thumb is to not call user-written functions that block the main thread for more than 50 milliseconds at a time. If you need to call a long-running function, wrap it in a task that runs in the background.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;This tip concerns only the amount of time that you block the main thread, not the time that is required to complete an async operation. If an aysnc operation is very long, give the user a visual indication of its progress while keeping the main thread unblocked.</p>
+<p>&nbsp;</p>
+<p>For more info see <a href="hh994635(v=win.10).html" data-linktype="relative-path">Keep the UI thread responsive (Windows Store apps using C#/VB/C++ and XAML)</a>.</p>
+<h3 id="dont-call-taskwait-from-the-main-thread">Don't call task::wait from the main thread</h3>
+<p>Don't call the <a href="https://msdn.microsoft.com/en-us/library/Hh749955" data-linktype="external"><strong>task::wait</strong></a> method from the main thread (or any STA thread). If you need to do something in the main thread after a PPL task completes, use the <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> method to create a continuation task.</p>
+<h3 id="be-aware-of-special-context-rules-for-continuations-of-tasks-that-wrap-async-objects">Be aware of special context rules for continuations of tasks that wrap async objects</h3>
+<p>Windows Store apps using C++ use the <strong>/ZW</strong> compiler switch that affects the behavior of several functions. If you use these functions for desktop or console applications, be aware of the differences caused by whether you use the switch or not.</p>
+<p>With the <strong>/ZW</strong> switch, when you invoke the <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> method on a task that wraps an <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a> object, the default run-time context of the continuation is the current context. The current context is the thread that invoked the then method. This default applies to all continuations in a continuation chain, not just the first one. This special default for Windows Store apps makes coding easier. In most cases continuations of Windows Runtime operations need to interact with objects that require you to run from the app’s main thread. For an example see Ways to use the continuation chain pattern on this page.</p>
+<p>When a task doesn't wrap one of the <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a> interfaces, the then method produces a continuation that runs by default on a thread that the system chooses from the thread pool.</p>
+<p>You can override the default behavior by passing an additional continuation context parameter to the <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> method. In Hilo, we always provide this optional parameter when the first task of the continuation chain has been created by a separate component or a helper method of the current component.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;In Hilo, we found it useful to clarify our understanding of the thread context for our subroutines by using <strong>assert(IsMainThread())</strong> and <strong>assert(IsBackgroundThread())</strong> statements. In the Debug version of Hilo, these statements throw an exception if the thread being used is other than the one declared in the assertion. The implementations of the <strong>IsMainThread</strong> and <strong>IsBackgroundThread</strong> functions are in the Hilo source.</p>
+<p>&nbsp;</p>
+<h3 id="be-aware-of-special-context-rules-for-the-create_async-function">Be aware of special context rules for the create_async function</h3>
+<p>With the <strong>/ZW</strong> switch, the ppltasks.h header file provides the <a href="https://msdn.microsoft.com/en-us/library/Hh750102" data-linktype="external"><strong>concurrency::create_async</strong></a> function that allows you to create tasks that are automatically wrapped by one of the <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a> interfaces of the Windows Runtime. The <a href="https://msdn.microsoft.com/en-us/library/Hh913025" data-linktype="external"><strong>create_task</strong></a> and <strong>create_async</strong> functions have similar syntax and behavior, but there are some differences between them.</p>
+<p>When you pass a work function as an argument to the <a href="https://msdn.microsoft.com/en-us/library/Hh750102" data-linktype="external"><strong>create_async</strong></a> function, that work function can return <strong>void</strong>, an ordinary type <strong>T</strong>, <strong>task&lt;T&gt;</strong>, or a handle to any of the <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a>-derived interfaces such as <a href="https://msdn.microsoft.com/library/br206580" data-linktype="external"><strong>IAsyncAction^</strong></a> and <a href="https://msdn.microsoft.com/library/br206598" data-linktype="external"><strong>IAsyncOperation&lt;T&gt;^</strong></a>.</p>
+<p>When you call the <a href="https://msdn.microsoft.com/en-us/library/Hh750102" data-linktype="external"><strong>create_async</strong></a> function, the work function runs synchronously in the current context or asynchronously in the background, depending on the return type of the work function. If the return type of the work function is void or an ordinary type <strong>T</strong>, the work function runs in the background on a thread-pool thread. If the return type of the work function is a task or a handle to one of the interfaces that derive from <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a>, then the work function runs synchronously in the current thread. Running the work function synchronously is helpful in cases where it is a small function that does a small amount of set up before invoking another async function.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Unlike the <a href="https://msdn.microsoft.com/en-us/library/Hh750102" data-linktype="external"><strong>create_async</strong></a> function, when you call the <a href="https://msdn.microsoft.com/en-us/library/Hh913025" data-linktype="external"><strong>create_task</strong></a> function, it always runs in the background on a thread pool thread, regardless of the return type of the work function.</p>
+<p>&nbsp;</p>
+<p><strong>Note</strong>&nbsp;&nbsp;In Hilo, we found it useful to clarify our understanding of the thread context for our subroutines by using <strong>assert(IsMainThread())</strong> and <strong>assert(IsBackgroundThread())</strong> statements. In the Debug version of Hilo, these statements throw an exception if the thread being used is other than the one declared in the assertion. The implementations of the <strong>IsMainThread</strong> and <strong>IsBackgroundThread</strong> functions are in the Hilo source.</p>
+<p>&nbsp;</p>
+<h3 id="be-aware-of-app-container-requirements-for-parallel-programming">Be aware of app container requirements for parallel programming</h3>
+<p>You can use the PPL and the Asynchronous Agents Library in a Windows Store app, but you can’t use the Concurrency Runtime’s Task Scheduler or the Resource Manager components.</p>
+<h3 id="use-explicit-capture-for-lambda-expressions">Use explicit capture for lambda expressions</h3>
+<p>It’s a good idea to be explicit about the variables you capture in lambda expressions. For that reason we don’t recommend that you use the [=] or [&amp;] options for lambda expressions.</p>
+<p>Also, be aware of the object lifetime when you capture variables in lambda expressions. To prevent memory errors, don’t capture by reference any variables that contain stack-allocated objects. In addition, don’t capture member variables of transient classes, for the same reason.</p>
+<h3 id="dont-create-circular-references-between-ref-classes-and-lambda-expressions">Don't create circular references between ref classes and lambda expressions</h3>
+<p>When you create a lambda expression and capture the <strong>this</strong> handle by value, the reference count of the <strong>this</strong> handle is incremented. If you later bind the newly created lambda expression to a member variable of the class referenced by <strong>this</strong>, you create a circular reference that can result in a memory leak.</p>
+<p>Use <em>weak references</em> to capture the <strong>this</strong> reference when the resulting lambda would create a circular reference. For a code example see <a href="https://msdn.microsoft.com/en-us/library/Hh699859" data-linktype="external">Weak references and breaking cycles (C++/CX)</a>.</p>
+<h3 id="dont-use-unnecessary-synchronization">Don't use unnecessary synchronization</h3>
+<p>The programming style of Windows Store apps can make some forms of synchronization, such as locks, needed less often. When multiple continuation chains are running at the same time, they can easily use the main thread as a synchronization point. For example, the member variables of view model objects are always accessed from the main thread, even in a highly asynchronous app, and therefore you don’t need to synchronize them with locks.</p>
+<p>In Hilo, we are careful to access member variables of view model classes only from the main thread.</p>
+<h3 id="dont-make-concurrency-too-fine-grained">Don't make concurrency too fine-grained</h3>
+<p>Use concurrent operations only for long-running tasks. There is a certain amount of overhead in setting up an asynchronous call.</p>
+<h3 id="watch-out-for-interactions-between-cancellation-and-exception-handling">Watch out for interactions between cancellation and exception handling</h3>
+<p>PPL implements some parts of its task cancellation functionality by using exceptions. If you catch exceptions that you don’t know about, you may interfere with PPL's cancellation mechanism.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;If you only use cancellation tokens to signal cancellation and don't call the <a href="https://msdn.microsoft.com/en-us/library/Hh749945" data-linktype="external"><strong>cancel_current_task</strong></a> function, no exceptions will be used for cancellation.</p>
+<p>&nbsp;</p>
+<p><strong>Note</strong>&nbsp;&nbsp;If a continuation needs to check for cancellations or exceptions that occurred in tasks earlier in the continuation chain, make sure that the continuation is a task-based continuation.</p>
+<p>&nbsp;</p>
+<h3 id="use-parallel-patterns">Use parallel patterns</h3>
+<p>If your app performs heavy computations it is very likely that you need to use parallel programming techniques. There are a number of well-established patterns for effectively using multicore hardware. <a href="https://go.microsoft.com/fwlink/p/?linkid=257723" data-linktype="external">Parallel Programming with Microsoft Visual C++</a> is a resource for some of the most common patterns, with examples that use PPL and the Asynchronous Agents Library.</p>
+<h3 id="be-aware-of-special-testing-requirements-for-asynchronous-operations">Be aware of special testing requirements for asynchronous operations</h3>
+<p>Unit tests require special handling for synchronization when there are async calls. Most testing frameworks don't allow tests to wait for asynchronous results. You need special coding to work around this issue.</p>
+<p>In addition, when you test components that require some operations to occur in the main thread, you need a way to make sure the testing framework executes in the required thread context.</p>
+<p>In Hilo we addressed both of these issues with custom testing code. See <a href="jj160322(v=win.10).html" data-linktype="relative-path">Testing the app</a> in this guide for a description of what we did.</p>
+<h3 id="use-finite-state-machines-to-manage-interleaved-operations">Use finite state machines to manage interleaved operations</h3>
+<p>Async programs have more possible execution paths and potential feature interactions than synchronous programs. For example, if your app allows the user to press the back button while an async operation such as loading a file is in progress, you must account for this in your app’s logic. You might cancel the pending operation and restore the app’s state to what it was before the operation started.</p>
+<p>Allowing your app’s operations to be interleaved in a flexible way helps increase the user’s perception of the app’s speed and responsiveness. It is an important characteristic of Windows Store apps, but if you’re not careful it can be a source of bugs.</p>
+<p>Correctly handling the many execution paths and interactions that are possible with an async UI requires special programming techniques. Finite state machines are a good choice that can help you implement robust handling of interleaved operations of async operations. With a finite state machine, you explicitly describe what happens in each possible situation.</p>
+<p>Here is a diagram of a finite state machine from Hilo’s image browser view model.</p>
+<p><img src="images/jj160321.async-image-browser-finite-state-machine(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>In the diagram, each oval represents a distinct operational mode that an instance of the <strong>ImageBrowserViewModel</strong> class can have at run time. The arcs are named transitions between modes. Some state transitions occur when an async operation finishes. You can recognize them because they contain the word Finish in their name. All of the others occur when an async operation starts.</p>
+<p>The diagram shows what can happen in each operational mode. For example, the if the image browser is in the <strong>Running</strong> mode and an <strong>OnNavigatedFrom</strong> action occurs, then the resulting mode is <strong>Pending</strong>. Transitions are the result of</p>
+<ul>
+<li>user actions such as navigation requests</li>
+<li>program actions such as the completion of a previously started async operation</li>
+<li>external events such as notifications of network or file system events</li>
+</ul>
+<p>Not all transitions are available in each mode. For example, the transition labeled <strong>FinishMonthAndYearQueries</strong> can occur only in the <strong>Running</strong> mode.</p>
+<p>In the code, the named transitions are member functions of the <strong>ImageBrowserViewModel</strong> class. The image browser’s current operational mode is the value of the <strong>m_currentMode</strong> member variable, which stores values of the <strong>ImageBrowserViewModel::Mode</strong> enumeration.</p>
+<p>ImageBrowserViewModel.h</p>
+<pre><code class="lang-cpp">enum class Mode {
+    Default,        /* (0, 0, 0): no pending data changes, not updating, not visible */
+    Active,         /* (0, 0, 1): no pending data changes, not updating, visible */
+    Pending,        /* (1, 0, 0): pending data changes, not updating, not visible */
+    Running,        /* (0, 1, 1): no pending data changes, updating, visible  */    
+    NotAllowed      /* error state */
+};
+</code></pre>
+<p>Here is an example of the code that implements the <strong>ObserveFileChange</strong> transition in the diagram.</p>
+<p>ImageBrowserViewModel.cpp</p>
+<pre><code class="lang-cpp">// State transition occurs when file system changes invalidate the result of the current query.
+void ImageBrowserViewModel::ObserveFileChange()
+{
+    assert(IsMainThread());
+
+    switch (m_currentMode)
+    {
+    case Mode::Default:
+        m_currentMode = Mode::Pending;
+        break;
+
+    case Mode::Pending:
+        m_currentMode = Mode::Pending;
+        break;
+
+    case Mode::Active:
+        StartMonthAndYearQueries();
+        m_currentMode = Mode::Running;
+        break;
+
+    case Mode::Running:
+        CancelMonthAndYearQueries();
+        StartMonthAndYearQueries();
+        m_currentMode = Mode::Running;
+        break;
+    }
+}
+</code></pre>
+<p>The <strong>ObserveFileChange</strong> method responds to operating system notifications of external changes to the image files that the user is viewing. There are 4 cases to consider, depending on what is happening in the app at the time of notification. For example, if the image browser is currently running an async query, its mode is <strong>Running</strong>. In this mode, the <strong>ObserveFileChange</strong> action cancels the running query because the results are no longer needed and then starts a new query. The operational mode remains <strong>Running</strong>.</p>
+<p>[Top]</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj160321(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj160321(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj160321(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

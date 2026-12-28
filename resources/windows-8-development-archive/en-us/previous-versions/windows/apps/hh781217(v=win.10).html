@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executing code - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Performance</span><span class="oa-sep">&rsaquo;</span><a href="hh750312(v=win.10).html">Performance</a><span class="oa-sep">&rsaquo;</span><a href="hh465194(v=win.10).html">Best practices using JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">Performance</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750312(v=win.10).html">Performance</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994633(v=win.10).html">General best practices for performance</a></li><li><a class="oa-a" href="dn391697(v=win.10).html">Plan for performance</a></li><li><a class="oa-a oa-ancestor" href="hh465194(v=win.10).html">Best practices using JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="hh781223(v=win.10).html">The platform</a></li><li><a class="oa-a" href="hh849088(v=win.10).html">Reducing your app's loading time</a></li><li><a class="oa-a oa-current" href="hh781217(v=win.10).html" aria-current="page">Executing code</a></li><li><a class="oa-a" href="hh781221(v=win.10).html">Optimizing your app's lifecycle</a></li><li><a class="oa-a" href="hh781219(v=win.10).html">Writing efficient JavaScript</a></li><li><a class="oa-a" href="hh781225(v=win.10).html">Working with state efficiently</a></li><li><a class="oa-a" href="hh781216(v=win.10).html">Accessing the file system efficiently</a></li><li><a class="oa-a" href="hh781220(v=win.10).html">Managing layout efficiently</a></li><li><a class="oa-a" href="hh848311(v=win.10).html">Audio and video performance</a></li><li><a class="oa-a" href="hh849087(v=win.10).html">Animating</a></li><li><a class="oa-a" href="hh781218(v=win.10).html">Handling user input</a></li><li><a class="oa-a" href="hh781224(v=win.10).html">Using ListView</a></li><li><a class="oa-a" href="jj553524(v=win.10).html">Performance Analyzer for Windows Runtime apps using JavaScript</a></li><li><a class="oa-a" href="dn391693(v=win.10).html">Tool: Visual Studio</a></li><li><a class="oa-a" href="dn391695(v=win.10).html">Tool: Windows Performance Toolkit</a></li></ul></li><li><a class="oa-a" href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Executing code</h1>
+
+					<p>The code in an app defines its behavior. Understanding how your app executes its code can help you improve its performance.</p>
+<h2 id="how-your-app-executes-code">How your app executes code</h2>
+<p>Two of the most important things to know about how your app executes code is that app code is event driven and all components share the same thread.</p>
+<ul>
+<li><p><strong>Event driven</strong></p>
+<p>The Windows Store app using JavaScript platform is event-driven. This means that your code executes only when it's triggered by an event (the only exception is that code may also be executed at parse time).</p>
+</li>
+<li><p><strong>Single threaded</strong></p>
+<p>The Windows Store app using JavaScript platform is single-threaded. This means that all components of the platform run on the same thread, including both the UI and JavaScript code execution, and only one piece of code can execute at a time. The only way to run your code in another thread is to use web workers. Web workers create a parallel thread used only for JavaScript code execution. In Windows&nbsp;8, CPU cycles are taken away from background apps and given to the foreground app so that it can provide a more responsive UI.</p>
+</li>
+</ul>
+<p>The platform executes the code for each event in the queue one at a time, as shown in this illustration:</p>
+<p><img src="images/hh781217.eventqueue(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The illustration shows that the platform is currently processing a touch event handler, while a timer event, a <a href="https://msdn.microsoft.com/en-us/library/Hh441295" data-linktype="external"><strong>postMessage</strong></a> event, and another timer event wait in the queue to be processed. When code for one event handler is executing, the platform can't respond to any new events. If a new event takes place while the touch event handler code is executing (suppose the user touches another item on the screen), the new touch event handler can't be executed until the current one completes. If the initial touch event handler code is long running, there is a delay between the user's interaction and your app's response, resulting in a sluggish response times.</p>
+<p>There are ways to avoid these performance pitfalls. The next sections describe some of them.</p>
+<h2 id="avoid-running-code-that-takes-a-long-time-to-execute">Avoid running code that takes a long time to execute</h2>
+<p>When the user interacts with an app by touching the screen and you handle the interaction in an event, the app can't respond to the next user interaction until your code for the first event handler finishes. To ensure your app stays responsive, you can use these techniques to execute your code:</p>
+<ul>
+<li><p><strong>Use Web Workers to move execution to another thread</strong></p>
+<p>If your code takes a long time to execute, move it to a Web Worker. By using Web Workers an app can define a set of code to execute in another thread, separate from the main thread. One example of a good use of Web Workers is to calculate the computer's move in game where the user is playing against it. Typically, the code that calculates the computer's next move takes a lot of time to execute. If this code is executed on the main thread, the app can't respond to additional interactions from the user until the code finishes executing. Instead, the app can move the logic to a Web Worker to execute the logic on a different thread, and then inform the main thread after the computation is complete.</p>
+<p><strong>Tip</strong>&nbsp;&nbsp;While an expensive (long-running) operation is taking place on the main thread of the app, no other events can be processed. So, offload expensive work to a Web Worker. Some operations, such as calculating the next move in a game, take a long time to execute and can delay responses to other events.</p>
+<p>&nbsp;</p>
+</li>
+<li><p><strong>Use setImmediate to execute code on the UI thread</strong></p>
+<p>Another tool that can help keep your app responsive is the <a href="https://msdn.microsoft.com/en-us/library/Hh453394" data-linktype="external"><strong>setImmediate</strong></a> function. Use this function to define a callback method that executes when the platform has finished processing all events and made display updates.</p>
+<p>Although the <a href="https://msdn.microsoft.com/en-us/library/Hh453394" data-linktype="external"><strong>setImmediate</strong></a> function provides a way to execute code on the UI thread when no other events are waiting to be processed, it doesn't prevent new events from taking place while executing the callback. So, don't use the <strong>setImmediate</strong> function to execute expensive code. Use it only to perform quick operations without interfering with events that might have already been queued.</p>
+<p>Although <a href="https://msdn.microsoft.com/en-us/library/Hh453394" data-linktype="external"><strong>setImmediate</strong></a> can help an app more efficiently execute code on the UI thread, over-use of <strong>setImmediate</strong> can cause performance issues. Between queued <strong>setImmediate</strong> calls, execution could be yielded to the host, potentially allowing expensive operations such as a layout pass to take place. For this reason, we recommend that you batch related updates, such as UI updates, into a single <strong>setImmediate</strong> call.</p>
+</li>
+<li><p><strong>Avoid creating timers than run for less than 10ms</strong></p>
+<p>When you specify a time of less than 10ms for a timer function (such as <a href="https://msdn.microsoft.com/en-us/library/Hh453490" data-linktype="external"><strong>setTimeout</strong></a>), the system must load additional binaries to achieve the timer. Loading the extra binaries can degrade performance, so, when possible, avoid creating timers that run for less than 10ms.</p>
+</li>
+</ul>
+<h2 id="use-asynchronous-apis">Use asynchronous APIs</h2>
+<p>To help keep your app responsive, the platform provides asynchronous versions of many of its APIs. An asynchronous API executes in the background and informs the app after it's completed by firing an event. When calling an API from the main thread, use the asynchronous version if it's available.</p>
+<p>One common example of a useful asynchronous API is <a href="https://msdn.microsoft.com/en-us/library/Hh453379" data-linktype="external"><strong>XMLHttpRequest</strong></a>, which is a networking API. It lets an app initiate a request to a remote server. The time it takes to complete the request is unknown. This example executes an open operation asynchronously by passing <strong>true</strong> to the <a href="https://msdn.microsoft.com/en-us/library/Hh453349" data-linktype="external"><strong>XMLHttpRequest.open</strong></a> function to execute asynchronously.</p>
+<pre><code class="lang-javascript">var xhr = new XMLHttpRequest();
+xhr.onload = function(){
+// The request completed 
+};
+xhr.onerror = function(){
+// The request failed with an error
+};
+xhr.open("GET", "mysite.com/page.aspx", true);
+xhr.send(null);
+</code></pre>
+<p>When the code in the example executes, the main thread begins a background request to the specified URL and then continues executing other code. After the request completes, it raises the <a href="https://msdn.microsoft.com/en-us/library/Hh767437" data-linktype="external"><strong>load</strong></a> event. Your app can handle the event to process the <a href="https://msdn.microsoft.com/en-us/library/Hh453379" data-linktype="external"><strong>XMLHttpRequest</strong></a> results.</p>
+<p>If the example passed a value of <strong>false</strong> to the <a href="https://msdn.microsoft.com/en-us/library/Hh453349" data-linktype="external"><strong>XMLHttpRequest.open</strong></a> function instead, the JavaScript engine would block any other code from executing until the <a href="https://msdn.microsoft.com/en-us/library/Hh453379" data-linktype="external"><strong>XMLHttpRequest</strong></a> completed.</p>
+<p><strong>Tip</strong>&nbsp;&nbsp;When executing code on the main thread, use asynchronous APIs when they're available. When you use a synchronous API, all other code execution on the main thread is blocked until the API completes, so the app can't respond to new events while the API is executing.</p>
+<p>&nbsp;</p>
+<h2 id="cancel-ongoing-requests-where-appropriate">Cancel ongoing requests where appropriate</h2>
+<p>Requests, such as networking requests, are easily initiated, yet often forgotten. It's common for an app to initiate a network request and not cancel it after it's no longer needed.</p>
+<p>This often happens when apps implement the search contract and listen for the change event on the search box. Some apps must perform a network request to get results for the user, and initiate the request when the event fires. But often the app overlooks the previous search request: if there was a previous search request, it's no longer needed and should be cancelled.</p>
+<p>Most expensive APIs, such as <a href="https://msdn.microsoft.com/en-us/library/Hh453225" data-linktype="external"><strong>FileReader</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/Hh453379" data-linktype="external"><strong>XMLHttpRequest</strong></a>, provide a way to cancel the operation. By canceling, the app can regain those resources that would have been used to complete the operation.</p>
+<h2 id="use-the-scheduler">Use the scheduler</h2>
+<p>The scheduler API, introduced in Windows&nbsp;8.1, lets you set the priority of tasks (also known as <em>work items</em> or <em>jobs</em>) and manage them. This helps you write Windows Store apps that use system resources more efficiently and provide a more responsive experience for your users.</p>
+<p>To use the scheduler API, call the <a href="dn301941(v=win.10).html" data-linktype="relative-path"><strong>schedule</strong></a> function, specifying a task and a priority. Here's an example.</p>
+<pre><code class="lang-javascript">function scheduleTasks() {
+    var S = WinJS.Utilities.Scheduler;
+
+    WinJS.Utilities.startLog("example");
+    
+    S.schedule(function () {
+        WinJS.log("Running task at aboveNormal priority.", "example");
+    }, S.Priority.aboveNormal);
+    WinJS.log("Scheduled task at aboveNormal priority.", "example");
+    
+    S.schedule(function () {
+        WinJS.log("Running task at idle priority.", "example");
+    }, S.Priority.idle);
+    WinJS.log("Scheduled task at idle priority.", "example");
+
+    S.schedule(function () {
+        WinJS.log("Running task at belowNormal priority.", "example");
+    }, S.Priority.belowNormal);
+    WinJS.log("Scheduled task at belowNormal priority.", "example");
+
+    S.schedule(function () {
+        WinJS.log("Running task at normal priority.", "example");
+    }, S.Priority.normal);
+    WinJS.log("Scheduled task at normal priority.", "example");
+
+    S.schedule(function () {
+        WinJS.log("Running task at high priority.", "example");
+    }, S.Priority.high);
+    WinJS.log("Scheduled task at high priority.", "example");
+
+    S.schedule(function () {
+        WinJS.log("Running task at min priority.", "example");
+    }, S.Priority.min);
+    WinJS.log("Scheduled task at min priority.", "example");
+
+    S.schedule(function () {
+        WinJS.log("Running task at max priority.", "example");
+    }, S.Priority.max);
+    WinJS.log("Scheduled task at max priority.", "example");    
+}
+
+/* Produces the following output:
+
+example: Scheduled task at aboveNormal priority.
+example: Scheduled task at idle priority.
+example: Scheduled task at belowNormal priority.
+example: Scheduled task at normal priority.
+example: Scheduled task at high priority.
+example: Scheduled task at min priority.
+example: Scheduled task at max priority.
+example: Running task at max priority.
+example: Running task at high priority.
+example: Running task at aboveNormal priority.
+example: Running task at normal priority.
+example: Running task at belowNormal priority.
+example: Running task at idle priority.
+example: Running task at min priority.
+*/
+</code></pre>
+<p>The <a href="dn301941(v=win.10).html" data-linktype="relative-path"><strong>schedule</strong></a> function returns an object that implements the <a href="dn255156(v=win.10).html" data-linktype="relative-path"><strong>IJob</strong></a> interface, which you can use to pause, resume, and cancel the task that you scheduled.</p>
+<p>For more code that shows how to use the <a href="dn301941(v=win.10).html" data-linktype="relative-path"><strong>schedule</strong></a> function, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=304172" data-linktype="external">HTML Scheduler sample</a>.</p>
+<h2 id="manage-memory-consumption">Manage memory consumption</h2>
+<p>The <em>dispose model</em>, introduced in Windows&nbsp;8.1, is a pattern that allows elements and controls to optionally release resources at the end of their lifetime to prevent memory leaks. An element or control can implement it optionally. Windows Library for JavaScript 2.0 controls that have resources to release (for example, <a href="dn255188(v=win.10).html" data-linktype="relative-path"><strong>ItemContainer</strong></a>, <a href="dn301949(v=win.10).html" data-linktype="relative-path"><strong>SearchBox</strong></a>, and <a href="hh701253(v=win.10).html" data-linktype="relative-path"><strong>SettingsFlyout</strong></a>) implement this pattern. To use this pattern, call the control's dispose method (for example, <a href="dn255183(v=win.10).html" data-linktype="relative-path"><strong>ItemContainer.dispose</strong></a>, <a href="dn301946(v=win.10).html" data-linktype="relative-path"><strong>SearchBox.dispose</strong></a>, <a href="dn301965(v=win.10).html" data-linktype="relative-path"><strong>SettingsFlyout.dispose</strong></a>), when the control is no longer needed, such as when you're navigating away from a page or when the app is shutting down.</p>
+<p>Here's an example of how to use the dispose model. A custom date picker control is created and shown. This control includes a <a href="br211792(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a>, a <a href="br211681(v=win.10).html" data-linktype="relative-path"><strong>DatePicker</strong></a>, a <a href="https://msdn.microsoft.com/en-us/library/Hh453017" data-linktype="external"><strong>button</strong></a>, and a <a href="https://msdn.microsoft.com/en-us/library/Hh453133" data-linktype="external"><strong>div</strong></a>. A separate <strong>div</strong> containing 2 <strong>button</strong> controls is also declared. When the <strong>Create control</strong> button is clicked, a new instance of the custom date picker control is created and shown. When the <strong>Dispose</strong> button is clicked, all of the controls' resources are released, and all of the controls become unusable and unresponsive.</p>
+<pre><code class="lang-html">&lt;!-- ... --&gt;
+&lt;body&gt;
+    &lt;div id="listView" data-win-control="WinJS.UI.ListView"&gt;&lt;/div&gt;
+    &lt;div id="datePicker" data-win-control="WinJS.UI.DatePicker"&gt;&lt;/div&gt;
+    &lt;div&gt;
+        &lt;button id="createControl" onclick="onclickCreateControl()"&gt;1. Create control&lt;/button&gt;
+        &lt;button id="disposeButton" onclick="onclickDispose()"&gt;2. Dispose&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id="dateDiv"&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;!-- ... --&gt;
+</code></pre>
+<pre><code class="lang-javascript">function onclickCreateControl() {
+    // Create an example composite date picker control.
+    WinJS.Namespace.define("WinJS.Samples", {
+        CustomDatePicker: WinJS.Class.define(
+            function (element) {
+                this._element = element || document.createElement("div");
+                this._element.winControl = this;
+                this._disposed = false;
+                this._submitButton;
+                this._submitListener;
+                this._datePicker;
+                this._resultDiv;
+
+                WinJS.Utilities.addClass(this._element, "win-disposable");
+                this._createSubControls();
+                this._wireupEvents();
+            },
+            {
+                element: {
+                    get: function () {
+                        return this._element;
+                    }
+                },
+                _createSubControls: function () {
+                    var containerDiv = document.createElement("div");
+                    WinJS.Utilities.addClass(containerDiv, "customDatePicker");
+                    this._element.appendChild(containerDiv);
+
+                    // Create a date picker.
+                    var datePickerDiv = document.createElement("div");
+                    this._datePicker = new WinJS.UI.DatePicker(datePickerDiv);
+                    this._datePicker.current = new Date(2013, 0, 1);
+                    containerDiv.appendChild(datePickerDiv);
+
+                    // Create a button.
+                    var submitContainer = document.createElement("div");
+                    containerDiv.appendChild(submitContainer);
+                    this._submitButton = document.createElement("button");
+                    this._submitButton.textContent = "Submit";
+                    submitContainer.appendChild(this._submitButton);
+
+                    // Create a div for the result.
+                    this._resultDiv = document.createElement("div");
+                    containerDiv.appendChild(this._resultDiv);
+                },
+                _wireupEvents: function () {
+                    this._submitListener = this._handleSubmitClick.bind(this);
+                    this._submitButton.addEventListener("click", this._submitListener, false);
+                },
+                _handleSubmitClick: function () {
+                    this._reportResult.bind(this)();
+                },
+                _reportResult: function () {
+                    this._resultDiv.textContent = "You picked " + this._datePicker.current;
+                },
+                // Implement a dispose function.
+                dispose: function () {
+                    if (this._disposed) {
+                        return;
+                    }
+
+                    this._disposed = true;
+                    WinJS.Utilities.disposeSubTree(this.element);
+                    if (this._submitButton &amp;&amp; this._submitListener) {
+                        this._submitButton.removeEventListener("click", this._submitListener);
+                    }
+
+                    WinJS.log("CustomDatePicker disposed");
+                }
+            }
+        )
+    });
+
+    // Add the custom control to an existing &lt;div&gt; element on the page.
+    var customDatePicker = new WinJS.Samples.CustomDatePicker(document.getElementById("dateDiv"));
+}
+
+function onclickDispose() {
+    var listView = document.getElementById("listView").winControl;
+    var datePicker = document.getElementById("datePicker").winControl;
+    var dateDiv = document.getElementById("dateDiv").winControl;
+
+    WinJS.Utilities.startLog();
+
+    listView.dispose();
+    WinJS.log("ListView disposed");
+    datePicker.dispose();
+     WinJS.log("DatePicker disposed");
+    dateDiv.dispose();
+
+    listView.innerHTML = "";
+    datePicker.innerHTML = "";
+    dateDiv.innerHTML = "";
+
+    WinJS.Utilities.stopLog();
+}
+</code></pre>
+<p>For additional code that shows how to use the dispose model, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=321842" data-linktype="external">Dispose model sample</a>.</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781217(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781217(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh781217(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

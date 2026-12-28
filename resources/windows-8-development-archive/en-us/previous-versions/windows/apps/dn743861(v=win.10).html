@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customize the navigation control - Customize the navigation control (HTML and JavaScript) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211384(v=win.10).html">Build a Universal Windows 8 app</a><span class="oa-sep">&rsaquo;</span><a href="hh738343(v=win.10).html">Visual Studio templates</a><span class="oa-sep">&rsaquo;</span><a href="hh758331(v=win.10).html">JavaScript project templates</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><ul class="oa-lvl"><li><a class="oa-a" href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a></li><li><a class="oa-a" href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a></li><li><a class="oa-a" href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a></li><li><a class="oa-a" href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a></li><li><a class="oa-a oa-ancestor" href="br211384(v=win.10).html">Build a Universal Windows 8 app</a><ul class="oa-lvl"><li><a class="oa-a" href="hh974578(v=win.10).html">Get a developer license</a></li><li><a class="oa-a" href="dn614128(v=win.10).html">Register your Windows Phone</a></li><li><a class="oa-a oa-ancestor" href="hh738343(v=win.10).html">Visual Studio templates</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh758331(v=win.10).html">JavaScript project templates</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn743861(v=win.10).html" aria-current="page">Customize the navigation control</a></li></ul></li><li><a class="oa-a" href="hh758330(v=win.10).html">JavaScript item templates</a></li><li><a class="oa-a" href="hh768232(v=win.10).html">C#, VB, and C++ project templates</a></li><li><a class="oa-a" href="jj236469(v=win.10).html">C#, VB, and C++ item templates</a></li></ul></li><li><a class="oa-a" href="dn629632(v=win.10).html">Development tools for Windows Phone apps</a></li></ul></li><li><a class="oa-a" href="hh465051(v=win.10).html">Download, build, and run the Windows SDK samples</a></li></ul></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Customize the navigation control (HTML and JavaScript)</h1>
+
+					<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>For most Windows Runtime apps, you do not need to modify the navigation control provided in the Visual Studio <a href="hh758331(v=win.10).html" data-linktype="relative-path">project templates</a>. However, that's not true for every app. The navigation control is included as a standard project file so you can customize its behavior. This topic describes some scenarios in which you may want to customize the control to meet your own app requirements.</p>
+<p>The navigation control is implemented in navigator.js, which is included in all Visual Studio templates for Windows Runtime apps using HTML and JavaScript, except for the Blank App template. For more info on the navigation model provided by this control, see these topics:</p>
+<ul>
+<li><a href="hh758331(v=win.10).html" data-linktype="relative-path">JavaScript project templates</a></li>
+<li><a href="hh452768(v=win.10).html" data-linktype="external">QuickStart: using single page navigation</a></li>
+</ul>
+<p>If you change the navigation control in a way that isn't described in this topic, make sure that you test the changes thoroughly to avoid unintended consequences. For example, if single-page navigation isn't implemented correctly, it can result in memory leaks when you navigate away from a page. (To test your app for memory leaks, use the <a href="https://msdn.microsoft.com/library/windows/apps/jj819176.aspx" data-linktype="external">JavaScript memory analyzer</a>).</p>
+<p><strong>Note</strong>&nbsp;&nbsp;For help choosing the best navigation pattern for your app, see <a href="https://msdn.microsoft.com/en-us/library/Hh761500" data-linktype="external">Navigation patterns</a>. Also, see the <a href="dn263196(v=win.10).html" data-linktype="external">flat navigation pattern</a> in action as part of our <a href="dn263202(v=win.10).html" data-linktype="external">App features, start to finish</a> series.</p>
+<p>&nbsp;</p>
+<h2 id="customizing-page-animations">Customizing page animations</h2>
+<p>By default, the navigation control includes a <strong>WinJS.UI.Animation.enterPage</strong> function call. Animation Library functions like <strong>enterPage</strong> are used to provide a consistent look and feel for Windows Store apps. However, you might want to modify the implementation of animations to better fit your app requirements.</p>
+<p>By default, the navigation control checks whether a <code>getAnimationElements()</code> method has been implemented on a page. If the control finds this function, it calls it and expects the page to return any DOM elements that need to be animated.</p>
+<pre><code class="lang-javascript">    _getAnimationElements: function () {
+        if (this.pageControl &amp;&amp; this.pageControl.getAnimationElements) {
+            return this.pageControl.getAnimationElements();
+        }
+        return this.pageElement;
+    },
+</code></pre>
+<p>If DOM elements are returned from the page, the <code>_getAnimationElements()</code> method returns those page elements to the calling method (<code>_navigated</code>). Otherwise, this method returns the current page control. Either way, the navigation control passes the returned element(s) to the <strong>enterPage</strong> function (see the following code), which initiates a standard page animation.</p>
+<p>Let's say you want to customize the app's animation in the following ways:</p>
+<ul>
+<li>You want to use CSS3 <strong>@keyframes</strong> animations instead of the <strong>enterPage</strong> function. (Animation Library functions like <strong>enterPage</strong> provide a wrapper around CSS3.)</li>
+<li>You want to handle animations differently if an array of DOM elements, instead of the default current page control, is returned.</li>
+</ul>
+<p>To customize the animation in this example, replace the following code in navigator.js:</p>
+<pre><code class="lang-javascript">    _navigated: function () {
+        this.pageElement.style.visibility = "";
+        WinJS.UI.Animation.enterPage(this._getAnimationElements()).done();
+    },
+</code></pre>
+<p>with this code:</p>
+<pre><code class="lang-javascript">    _navigated: function () {
+        this.pageElement.style.visibility = "";
+        var elems = this._getAnimationElements();
+        // DOM element returned.
+        if (elems.style) {
+            elems.style.animationDuration = "1.5s";
+            elems.style.animationName = "enterElem";
+        }
+        // Array of DOM elements returned.
+        else {
+            for (var i = 0; i &lt; elems.length; i++) {
+                elems[i].style.animationDuration = "2s";
+                elems[i].style.animationName = "enterElem";
+            }
+        }
+    },
+</code></pre>
+<p>For the complete code, see <a href="https://go.microsoft.com/fwlink/p/?linkid=398291" data-linktype="external">Button-Tab Navigator sample</a>.</p>
+<p>In this code, we expect either a single element (like the current <strong>PageControl</strong>) or, if the page implements <code>getAnimationElements</code>, an array of DOM elements to be returned. In this example code, CSS3 animation values like <strong>animationDuration</strong> are set differently depending on what is returned.</p>
+<p>Next, implement the <code>getAnimationElements</code> function in one of your pages (for example, do this in a new page that you add to the Navigation template). The following code shows an example of this. The function returns an array with a single element.</p>
+<pre><code class="lang-javascript">    getAnimationElements: function () {
+        var animElem = document.querySelector(".elementsToAnimate");
+        return new Array(animElem);
+    },
+</code></pre>
+<p>Finally, to make this animation code work, add the following CSS3 <span class="no-loc" dir="ltr" lang="en-us">@keyframes</span> rule to your CSS file, typically in default.css:</p>
+<pre><code>@keyframes enterElem { 
+    from { 
+        transform: translateX(50px); 
+        opacity: 0; 
+    } 
+    to { 
+        transform: translateX(0px); 
+        opacity: 1; 
+    } 
+} 
+</code></pre>
+<h2 id="nesting-pages-inside-other-navigation-elements">Nesting pages inside other navigation elements</h2>
+<p>By default, the navigation control and any hosted pages occupy the entire screen. You can nest the navigation control inside other page elements if you want to customize the layout. (However, a navigation control nested inside another navigation control isn't supported.)</p>
+<p>Let's say you want to customize the layout in the following ways:</p>
+<ul>
+<li>You want to use buttons like tabs to navigate between pages.</li>
+<li>You want to host the buttons in the left column and host the pages in the right column. (In the Windows Phone UI, the buttons are on the top of the page instead of the left side.)
+<strong>Note</strong>&nbsp;&nbsp;If you only need to support Windows and not Windows Phone in your app, you can use a <a href="dn301893(v=win.10).html" data-linktype="relative-path"><strong>NavBar</strong></a> control as one alternative navigation method.
+&nbsp;</li>
+</ul>
+<p>To do this, create an app using, in this example, the Navigation template, and replace the following code in default.html:</p>
+<pre><code class="lang-html">    &lt;div&gt;
+        &lt;div id="contenthost" data-win-control="Application.PageControlNavigator" 
+            data-win-options="{home: '/pages/home/home.html'}"&gt;&lt;/div&gt;
+        &lt;!-- &lt;div id="appbar" data-win-control="WinJS.UI.AppBar"&gt;
+           &lt;button data-win-control="WinJS.UI.AppBarCommand" data-win-options="{
+               id:'cmd', label:'Command', icon:'placeholder'}" type="button"&gt;&lt;/button&gt;
+        &lt;/div&gt; --&gt;
+    &lt;/div&gt;
+</code></pre>
+<p>with this code:</p>
+<pre><code class="lang-html">    &lt;div id="appGrid"&gt;
+        &lt;div id="item1"&gt;
+            &lt;button class="btnPage1"&gt;1&lt;/button&gt;
+            &lt;button class="btnPage2"&gt;2&lt;/button&gt;
+            &lt;button class="btnPage3"&gt;3&lt;/button&gt;
+            &lt;button class="btnPage4"&gt;4&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div id="item2"&gt;
+            &lt;div id="contenthost" data-win-control="Application.PageControlNavigator" 
+                data-win-options="{home: '/pages/home/home.html'}"&gt;&lt;/div&gt;
+            &lt;!-- &lt;div id="appbar" data-win-control="WinJS.UI.AppBar"&gt;
+               &lt;button data-win-control="WinJS.UI.AppBarCommand" data-win-options="{
+                   id:'cmd', label:'Command', icon:'placeholder'}" type="button"&gt;&lt;/button&gt;
+            &lt;/div&gt; --&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+</code></pre>
+<p>In the preceding code, an HTML Grid control provides the two-column format for the app.</p>
+<p>Next, add three new page controls to the app, and add button click event handlers in default.js to navigate to each page. For the complete sample code, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=398291" data-linktype="external">Button-Tab Navigator sample</a>.</p>
+<p><strong>Tip</strong>&nbsp;&nbsp;To add a new page to your app, create a folder for the page in Solution Explorer. Open the shortcut menu for the new folder, and then choose <strong>Add</strong> &gt; <strong>New item</strong> &gt; <strong>Page Control</strong>.</p>
+<p>&nbsp;</p>
+<p>Add the following CSS code in default.css. The <code>#appGrid</code> selector specifies the HTML Grid properties, and <code>#item1</code> and <code>#item2</code> specify the properties for each column.</p>
+<pre><code>#appGrid {
+    display: -ms-grid;
+    border: blue;
+    -ms-grid-columns: 150px 100%;
+    -ms-grid-rows: 500px;
+}
+
+#item1 {
+  background: transparent;
+  border: orange solid 0px;
+  -ms-grid-row: 1;
+  -ms-grid-column: 1;
+}
+#item2 {
+  background: transparent;
+  border: green solid 0px;
+  -ms-grid-row: 1;
+  -ms-grid-column: 2;
+}
+
+button {
+    position: relative;
+    left: 50px;
+    border-radius: 30px;
+    padding: 1px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    font-size: x-large;
+    background-color: green;
+}
+
+.btnPage1 {
+    top: 150px;
+}
+
+.btnPage2 {
+    top: 175px;
+}
+
+.btnPage3 {
+    top: 200px;
+}
+
+.btnPage4 {
+    top: 225px;
+}
+</code></pre>
+<h2 id="running-the-page-unload-function-before-loading-a-new-page">Running the page unload function before loading a new page</h2>
+<p>By default, the navigation control loads a new page before calling the <code>unload</code> function in the page it's replacing. For some apps, this may result in unexpected behavior. If you want to call the <code>unload</code> function for the current page before loading the new page, you can change the <code>_navigating</code> function in navigator.js as follows.</p>
+<p>Replace the following code:</p>
+<pre><code class="lang-javascript">    function cleanup() { 
+        if (that._element.childElementCount &gt; 1) { 
+            var oldElement = that._element.firstElementChild; 
+            // Cleanup and remove previous element  
+            if (oldElement.winControl) { 
+                if (oldElement.winControl.unload) { 
+                    oldElement.winControl.unload(); 
+                } 
+                oldElement.winControl.dispose(); 
+            } 
+            oldElement.parentNode.removeChild(oldElement); 
+            oldElement.innerText = ""; 
+        } 
+    } 
+</code></pre>
+<p>with this code:</p>
+<pre><code class="lang-javascript">    var oldElement;
+
+    if (that._element.childElementCount &gt; 1) {
+        oldElement = that._element.firstElementChild;
+        if (oldElement.winControl) {
+            if (oldElement.winControl.unload) {
+                oldElement.winControl.unload();
+                }
+            }
+        }
+
+    function cleanup() {
+        // Cleanup and remove previous element 
+        if (oldElement) {
+            if (oldElement.winControl) {
+                oldElement.winControl.dispose();
+            }
+            oldElement.parentNode.removeChild(oldElement);
+            oldElement.innerText = "";
+        }
+    }
+</code></pre>
+<p>Now, the <code>unload</code> function for the current page will run before a new page gets loaded into the DOM. As before, the cleanup function that disposes the old page only runs after the new page loads; the cleanup function is called as a completion handler for the <strong>IPageControlMembers.render</strong> function.</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn743861(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn743861(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn743861(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

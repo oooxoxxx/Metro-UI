@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App and user data - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750302(v=win.10).html">Platform basics</a><span class="oa-sep">&rsaquo;</span><span>App data storage</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750302(v=win.10).html">Platform basics</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App capability declarations</span></li><li><span class="oa-a oa-nolink">App contracts and extensions</span></li><li><span class="oa-a oa-nolink">App resources and localization</span></li><li><span class="oa-a oa-ancestor oa-nolink">App data storage</span><ul class="oa-lvl"><li><a class="oa-a" href="hh464925(v=win.10).html">App lifecycle</a></li><li><a class="oa-a" href="hh464929(v=win.10).html">App packages and deployment</a></li><li><a class="oa-a oa-current" href="jj553522(v=win.10).html" aria-current="page">App and user data</a></li><li><a class="oa-a" href="hh464917(v=win.10).html">App data storage</a></li><li><a class="oa-a" href="jj553412(v=win.10).html">App data and IndexedDB</a></li></ul></li><li><span class="oa-a oa-nolink">File access and permissions</span></li></ul></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>App and user data</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>There are a number of places for Windows Runtime apps to store app data and user data. The right place to store data depends on the scenario and the language you choose to create your app. We outline the full range of storage mediums and highlight scenarios where each medium works best.</p>
+<h2 id="types-of-app-data">Types of app data</h2>
+<p>There are two kinds of data that apps frequently manage or interact with:</p>
+<ul>
+<li><p><strong>App data</strong></p>
+<p>Data that the app itself creates and manages. It is mutable data specific to the internal functions or configuration of a particular app. It includes runtime state, user preferences, reference content (such as the dictionary definitions in a dictionary app), and other settings. App data is tied to the existence of the app and is only meaningful to that app.</p>
+</li>
+<li><p><strong>User data</strong></p>
+<p>Data that the user creates and manages when using an app. It includes document or media files, email or communication transcripts, or database records holding content created by the user. Note that user-selected preferences or app configuration options are considered app data, not user data. User data may be useful or meaningful to more than one app. Often this is data that the user wants to manipulate or transmit as an entity independent of the app itself, such as a document.</p>
+</li>
+</ul>
+<p>Store your Windows Runtime apps app data in data stores that the system provides for that purpose, which are specific to that app and user. The system can then manage these data stores and keep them isolated from other apps and other users. The system preserves these data stores when the user installs an update to the app. The system also removes the contents of these data stores completely and cleanly when the user uninstalls the app. Don't store app data in storage locations intended for user data to circumvent these characteristics.</p>
+<p>Because the lifetime of app data stores are tied to the lifetime of the app, don't store user data such as documents or media in data stores intended for app data. Use the user's libraries and Microsoft OneDrive to store this sort of info.</p>
+<p>The tables summarize the various data locations available to your app, their limitations, and their recommended uses. Access to some data locations is limited within Windows Runtime apps using JavaScript, depending on the <a href="hh465373(v=win.10).html" data-linktype="relative-path">context</a> of the document. All storage size limitations are also constrained by the overall size of the storage medium.</p>
+<h2 id="user-data">User data</h2>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data location</th>
+<th>Available to</th>
+<th>Features and limitations</th>
+<th>Recommended use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Libraries accessed by the Windows Runtime <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> and <a href="https://msdn.microsoft.com/library/br207928" data-linktype="external"><strong>file pickers</strong></a></p></td>
+<td><ul>
+<li>Windows Runtime apps using JavaScript (local context)</li>
+<li>Windows Store apps using C++, C#, or Visual Basic</li>
+<li>Windows Store apps using DirectX with C++</li>
+</ul></td>
+<td><ul>
+<li>Load and save files to the user’s libraries</li>
+<li>Asynchronous API</li>
+<li>No size limitation</li>
+<li><strong>File and folder pickers:</strong>
+<ul>
+<li>Use file and folder pickers to let the user to control the selection or creation of the file.</li>
+</ul></li>
+<li><strong>Programmatic access:</strong>
+<ul>
+<li>Requires a capability in the package manifest for each library, with the exception of downloads where an app is allowed to write or read what it wrote.</li>
+<li>Requires an extension of the desired file type in the package manifest for files that can be opened for Documents or removable storage locations.</li>
+</ul></li>
+</ul></td>
+<td><p>Use for user data that is intended to survive the lifetime of the app or is managed independently by the user.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh826521" data-linktype="external">OneDrive</a></p></td>
+<td><ul>
+<li>Windows Runtime apps using JavaScript</li>
+<li>Windows Store apps using C++, C#, or Visual Basic</li>
+<li>Windows Store apps using DirectX</li>
+</ul></td>
+<td><ul>
+<li>Supports storage of user data in the cloud and is available to multiple device platforms</li>
+<li>A REST- and JavaScript Object Notation (JSON)-based API</li>
+<li>Restricted to a well-defined list of supported file formats</li>
+<li>Allows accessing content shared by other users</li>
+<li>Size quota is based on user account</li>
+</ul></td>
+<td><p>Use for user data that the user wants to access from multiple devices, platforms, or apps.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh767327" data-linktype="external">HTML5 File API</a></p></td>
+<td><ul>
+<li>Windows Runtime apps using JavaScript (web context and local context)</li>
+<li>Windows Store apps using C++, C#, or Visual Basic</li>
+<li>Windows Store apps using DirectX</li>
+</ul></td>
+<td><ul>
+<li>Web standard</li>
+</ul></td>
+<td><p>Preferred only for scenarios involving upload and download of files. For transfers that continue while the app is not active, use the Windows Runtime <a href="https://msdn.microsoft.com/en-us/library/BR207242" data-linktype="external"><strong>BackgroundTransfer</strong></a> from the local context.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>In addition to storage options described in this table, you can also use third-party database and cloud storage solutions.</p>
+<h2 id="app-data">App data</h2>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data location</th>
+<th>Available to</th>
+<th>Features and limitations</th>
+<th>Recommended use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><a href="hh464917(v=win.10).html" data-linktype="relative-path">Application Data APIs for the Windows Runtime</a></p></td>
+<td><ul>
+<li>Windows Runtime app using JavaScript (local context)</li>
+<li>Windows Store app using C++, C#, or Visual Basic</li>
+<li>Windows Store app using DirectX</li>
+</ul></td>
+<td><ul>
+<li>Provides a local data store and roaming data store</li>
+<li>Also provides a temporary data store that is subject to disk cleanup by the system</li>
+<li>Supports highly structured content (settings)</li>
+<li>Supports composite types (a set of settings that are managed as an atomic unit)</li>
+<li>Supports unstructured data (files)</li>
+<li>Settings use a synchronous API</li>
+<li>Files use an asynchronous API</li>
+<li>Settings are limited to 8K per setting or 64K per composite setting; there is no limit on number of settings, we recommend storing less than 1MB of data</li>
+<li>Files have no size limit</li>
+<li>Roaming files and settings are limited per package in overall size, as defined in the <a href="https://msdn.microsoft.com/library/br241625" data-linktype="external"><strong>ApplicationData.RoamingStorageQuota</strong></a> or roaming won't occur</li>
+<li>The system manages when roaming occurs, to preserve bandwidth and battery life. The HighPriority setting roams with higher frequency than other settings.</li>
+<li>No size limit on temporary data</li>
+</ul></td>
+<td><p>Use for settings and unstructured data files.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="jj553412(v=win.10).html" data-linktype="relative-path">IndexedDB</a></p></td>
+<td><ul>
+<li>Windows Runtime app using JavaScript (web context and local context)</li>
+</ul></td>
+<td><ul>
+<li>ISAM storage technology</li>
+<li>Indexed or sequential cursor navigation</li>
+<li>Storage is limited to 250MB per app</li>
+<li>For drives less than 30GB, storage is limited to 375MB among all installed apps</li>
+<li>For drives that are 30GB and larger, storage is limited to 4% of the drive size or 20GB, whichever is smaller, among all installed apps</li>
+<li>Web-based web context pages can only use <a href="jj553412(v=win.10).html" data-linktype="relative-path">IndexedDB</a> if the page's URL is in the <a href="https://msdn.microsoft.com/en-us/library/BR211416" data-linktype="external"><strong>ApplicationContentUriRules</strong></a> portion of the app’s package manifest, unless the you set the ms-enable-external-database-usage <a href="https://msdn.microsoft.com/en-us/library/Hh453376" data-linktype="external"><strong>meta</strong></a> tag on the app’s start page</li>
+</ul></td>
+<td><p>Use for structured and indexed data storage for use solely by JavaScript. It is principally intended for caching scenarios.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Gg269259" data-linktype="external">Extensible Storage Engine (ESE)</a></p></td>
+<td><ul>
+<li>Any app, but a developer must wrap the calls in a Windows Runtime object before it can be used by non-C/C++ callers</li>
+</ul></td>
+<td><ul>
+<li>ISAM storage technology</li>
+<li>Indexed or sequential cursor navigation</li>
+<li>Transactional data</li>
+<li>Robust data consistency even in the event of system crashes</li>
+<li>Cached data for fast retrieval</li>
+<li>Scalable to large sizes, commonly over 50 GB</li>
+<li>Stored in a flat binary file, placed on disk via other means, such as the Windows Runtime<a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>ApplicationData</strong></a> APIs</li>
+<li>Only C/C++ APIs are provided</li>
+</ul></td>
+<td><p>Use for structured and indexed data storage for use by C/C++ or wrapped in a developer-authored Windows Runtime object.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh779848" data-linktype="external">HTML5 Web Storage</a></p></td>
+<td><ul>
+<li>Windows Runtime app using JavaScript (web context and local context)</li>
+<li>Windows Store app using C++, C#, or Visual Basic (using the <a href="https://msdn.microsoft.com/en-us/library/BR227702" data-linktype="external"><strong>WebView</strong></a> control)</li>
+</ul></td>
+<td><ul>
+<li>Uses string key-value pairs</li>
+<li>Web standard</li>
+<li>Isolated from browser cache on a per-user and per-app basis</li>
+<li>Synchronous API</li>
+<li>Has a 10MB size limit</li>
+</ul></td>
+<td><p>Use <a href="https://msdn.microsoft.com/en-us/library/Hh466046" data-linktype="external"><strong>localStorage</strong></a> when you need lightweight storage in a web context and the Windows Runtime is not available. Don't use <a href="https://msdn.microsoft.com/en-us/library/Hh466054" data-linktype="external"><strong>sessionStorage</strong></a> because it only exists in memory and will not survive app termination. Use it only for momentary storage that is unlikely to be interrupted by the user switching away from the app.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="hh440965(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.sessionState</strong></a></p></td>
+<td><ul>
+<li>Windows Runtime app using JavaScript (local context)</li>
+</ul></td>
+<td><ul>
+<li>JavaScript object with app-defined properties</li>
+<li>Automatically saved by Windows Library for JavaScript on suspend to the local <a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>ApplicationData</strong></a></li>
+<li>No size limitations.</li>
+</ul></td>
+<td><p>Preferred only as a place to store transitory app state when the app suspends and is terminated, in order to resume in the same state.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="hh700820(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.local</strong></a> state storage</p></td>
+<td><ul>
+<li>Windows Runtime app using JavaScript (web context and local context)</li>
+</ul></td>
+<td><ul>
+<li>Convenience wrapper for <a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>ApplicationData</strong></a></li>
+<li>Falls back to an in-memory implementation when in a web context</li>
+</ul></td>
+<td><p>Use for JavaScript that must run in both a web context and local context.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="hh701151(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.roaming</strong></a> state storage</p></td>
+<td><ul>
+<li>Windows Runtime app using JavaScript (web context and local context)</li>
+</ul></td>
+<td><ul>
+<li>Convenience wrapper for <a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>ApplicationData</strong></a></li>
+<li>Falls back to an in-memory implementation when in a web context</li>
+</ul></td>
+<td><p>Use for JavaScript that must run in both a web context and local context.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>In addition to storage options described in this table, you can also use third-party database and cloud storage solutions.</p>
+<h2 id="server">Server</h2>
+<p>When your app interacts with web sites and web services, it can use some other data storage locations:</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data location</th>
+<th>Available to</th>
+<th>Features and limitations</th>
+<th>Recommended use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh767297" data-linktype="external">HTML5 Application Cache</a></p></td>
+<td><ul>
+<li>Windows Runtime app using JavaScript (web context and local context)</li>
+<li>Windows Runtime app using JavaScript (using a web-based <a href="https://msdn.microsoft.com/en-us/library/Hh767297" data-linktype="external">Application Cache</a> manifest)</li>
+</ul></td>
+<td><ul>
+<li>Web standard</li>
+<li>Allows pre-fetching of web-based app markup, scripts, style sheets, and resources to facilitate offline usage</li>
+<li>Local context pages can only use a web-based <a href="https://msdn.microsoft.com/en-us/library/Hh767297" data-linktype="external">Application Cache</a> to fetch resources that don't contain code. For example, you can use it to fetch images, audio, video, or xml for offline usage.</li>
+<li>Can't be written via script</li>
+<li>For a page in the web context to access the <a href="https://msdn.microsoft.com/en-us/library/Hh767297" data-linktype="external">Application Cache</a>, the page's URL must be added to <a href="https://msdn.microsoft.com/en-us/library/BR211416" data-linktype="external"><strong>ApplicationContentUriRules</strong></a> portion of the app's package manifest. Pages in the local context don't have this requirement.</li>
+</ul></td>
+<td><p>Use when content is read-only, delivered from a web server, and needs to be accessible while the device is offline. While the <a href="https://msdn.microsoft.com/en-us/library/Hh767297" data-linktype="external">HTML5 Application Cache</a> can be used to deliver individualized content, it is primarily intended as a caching strategy for offline access to data.</p></td>
+</tr>
+<tr class="even">
+<td><p>Cookies</p></td>
+<td><ul>
+<li>Windows Runtime app using JavaScript (web context and local context)</li>
+<li>Windows Store app using C++, C#, or Visual Basic (using the <a href="https://msdn.microsoft.com/en-us/library/BR227702" data-linktype="external"><strong>WebView</strong></a>)</li>
+<li>Apps using <a href="https://msdn.microsoft.com/en-us/library/Hh831151" data-linktype="external"><strong>IXMLHTTPRequest2</strong></a></li>
+</ul></td>
+<td><ul>
+<li>Web standard</li>
+<li>Isolated from browser cache on a per-user and per-app basis</li>
+<li>4K size limit per cookie; number of cookies is unlimited</li>
+<li>Cookies to and from a page in the local context to the web via XHR are subject to normal web cross-domain cookie sharing rules</li>
+</ul></td>
+<td><p>Use for data that must be shared with each request to a web server.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Cloud Services, OpenData Services, and Cloud Databases</p></td>
+<td><ul>
+<li>Any app</li>
+</ul></td>
+<td><ul>
+<li>Allows full cloud database solution</li>
+<li>Enables server side triggered or periodic processing</li>
+<li>Features depend upon cloud service adopting</li>
+</ul></td>
+<td><p>Preferred when working with content that is voluminous, generated by a third party source, or is also displayed on a website as well as in the app.</p></td>
+</tr>
+</tbody>
+</table>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj553522(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj553522(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj553522(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

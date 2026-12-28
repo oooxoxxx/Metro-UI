@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributing a managed Windows Runtime component - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><a href="hh441572(v=vs.140).html">Windows Runtime components</a><span class="oa-sep">&rsaquo;</span><a href="br230301(v=vs.140).html">Creating Windows Runtime Components in C# and Visual Basic</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a oa-ancestor" href="hh441572(v=vs.140).html">Windows Runtime components</a><ul class="oa-lvl"><li><a class="oa-a" href="hh441569(v=vs.140).html">Creating Windows Runtime Components in C++</a></li><li><a class="oa-a" href="hh755833(v=vs.140).html">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a></li><li><a class="oa-a oa-ancestor" href="br230301(v=vs.140).html">Creating Windows Runtime Components in C# and Visual Basic</a><ul class="oa-lvl"><li><a class="oa-a" href="hh972883(v=vs.140).html">Custom events and event accessors in Windows Runtime Components</a></li><li><a class="oa-a" href="hh975353(v=vs.140).html">Passing arrays to a Windows Runtime component</a></li><li><a class="oa-a" href="hh977010(v=vs.140).html">Diagnosing Windows Runtime component error conditions</a></li><li><a class="oa-a oa-current" href="jj614475(v=vs.140).html" aria-current="page">Distributing a managed Windows Runtime component</a></li><li><a class="oa-a" href="hh995050(v=vs.140).html">.NET Framework mappings of Windows Runtime types</a></li></ul></li><li><a class="oa-a" href="hh779077(v=vs.140).html">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a></li><li><a class="oa-a" href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a></li><li><a class="oa-a" href="dn169426(v=vs.140).html">Raising Events in Windows Runtime Components</a></li></ul></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Distributing a managed Windows Runtime component</h1>
+<p>&nbsp;</p>
+<p>You can distribute your Windows Runtime component by file copy. However, if your component consists of many files, installation can be tedious for your users. Also, errors in placing files or failure to set references might cause problems for them. You can package a complex component as a Visual Studio extension SDK, to make it easy to install and use. Users only need to set one reference for the entire package. They can easily locate and install your component by using the <strong>Extensions and Updates</strong> dialog box, as described in <a href="https://msdn.microsoft.com/library/dd293638.aspx" data-linktype="external">Installing and Managing Visual Studio Tools and Extensions</a>, in the MSDN Library.</p>
+<h2 id="planning-a-distributable-windows-runtime-component">Planning a distributable Windows Runtime component</h2>
+<p>Choose unique names for binary files, such as your .winmd files. We recommend the following format to ensure uniqueness:</p>
+<p><em>company</em>.<em>product</em>.<em>purpose</em>.<em>extension</em><br>
+For example: Microsoft.Cpp.Build.dll</p>
+<p>Your binary files will be installed in app packages, possibly with binary files from other developers. See "Extension SDKs" in <a href="https://msdn.microsoft.com/library/hh768146.aspx" data-linktype="external">How to: Create a Software Development Kit</a>, in the MSDN Library.</p>
+<p>To decide how to distribute your component, consider how complex it is. An extension SDK or similar package manager is recommended when:</p>
+<ul>
+<li><p>Your component consists of multiple files.</p>
+</li>
+<li><p>You provide versions of your component for multiple platforms (x86 and ARM, for example).</p>
+</li>
+<li><p>You provide both debug and release versions of your component.</p>
+</li>
+<li><p>Your component has files and assemblies that are used only at design time.</p>
+</li>
+</ul>
+<p>An extension SDK is particularly useful if more than one of the above are true.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>For complex components, the <a href="https://nuget.codeplex.com/" data-linktype="external">NuGet package management system</a> offers an open source alternative to extension SDKs. Like extension SDKs, NuGet enables you to create packages that simplify the installation of complex components. For a comparison of NuGet packages and Visual Studio extension SDKs, see <a href="https://msdn.microsoft.com/library/jj161096.aspx" data-linktype="external">Adding References Using NuGet Versus an Extension SDK</a> in the MSDN Library.</p>
+</div>
+<h2 id="distribution-by-file-copy">Distribution by file copy</h2>
+<p>If your component consists of a single .winmd file, or a .winmd file and a resource index (.pri) file, you can simply make the .winmd file available for users to copy. Users can put the file wherever they want to in a project, use the <strong>Add Existing Item</strong> dialog box to add the .winmd file to the project, and then use the <strong>Reference Manager</strong> dialog box to create a reference. If you include a .pri file or an .xml file, instruct users to place those files with the .winmd file.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Visual Studio 2012 always produces a .pri file when you build your Windows Runtime component, even if your project doesn't include any resources. If you have a test app for your component, you can determine whether the .pri file is used by examining the contents of the app package in the bin\debug\AppX folder. If the .pri file from your component doesn't appear there, you don't need to distribute it. Alternatively, you can use the <a href="jj552945(v=win.10).html" data-linktype="relative-path">MakePRI.exe tool</a> to dump the resource file from your Windows Runtime component project. For example, in the Visual Studio Command Prompt window, type:
+makepri dump /if MyComponent.pri /of MyComponent.pri.xml
+You can read more about .pri files in <a href="jj552947(v=win.10).html" data-linktype="relative-path">Resource Management System (Windows)</a>.</p>
+</div>
+<h2 id="distribution-by-extension-sdk">Distribution by extension SDK</h2>
+<p>A complex component usually includes Windows resources, but see the note about detecting empty .pri files in the previous section.</p>
+<h3 id="to-create-an-extension-sdk">To create an extension SDK</h3>
+<ol>
+<li><p>Make sure you have the Visual Studio 2012 SDK installed. You can download the Visual Studio SDK from the Visual Studio <a href="https://go.microsoft.com/fwlink/?linkid=251976" data-linktype="external">Downloads</a> page.</p>
+</li>
+<li><p>Create a new project using the <strong>VSIX Project</strong> template. You can find the template under <strong>Visual C#</strong> or <strong>Visual Basic</strong>, in the <strong>Extensibility</strong> category. This template is installed as part of the Visual Studio 2012 SDK. (<a href="https://msdn.microsoft.com/library/jj127119.aspx" data-linktype="external">Walkthrough: Creating an SDK using C# or Visual Basic</a>, in the MSDN Library, demonstrates the use of this template in a very simple scenario. )</p>
+</li>
+<li><p>Determine the folder structure for your SDK. The folder structure begins at the root level of your VSIX project, with the <strong>References</strong>, <strong>Redist</strong>, and <strong>DesignTime</strong> folders.</p>
+<ul>
+<li><p><strong>References</strong> is the location for binary files that your users can program against. The extension SDK creates references to these files in your users' Visual Studio projects.</p>
+</li>
+<li><p><strong>Redist</strong> is the location for other files that must be distributed with your binary files, in apps that are created by using your component.</p>
+</li>
+<li><p><strong>DesignTime</strong> is the location for files that are used only when developers are creating apps that use your component.</p>
+</li>
+</ul>
+<p>In each of these folders, you can create configuration folders. The permitted names are <strong>debug</strong>, <strong>retail</strong>, and <strong>CommonConfiguration</strong>. The <strong>CommonConfiguration</strong> folder is for files that are the same whether they're used by retail or debug builds. If you're only distributing retail builds of your component, you can put everything in <strong>CommonConfiguration</strong> and omit the other two folders.</p>
+<p>In each configuration folder, you can provide architecture folders for platform-specific files. If you use the same files for all platforms, you can supply a single folder named <strong>neutral</strong>. You can find details of the folder structure, including other architecture folder names, in <a href="https://msdn.microsoft.com/library/hh768146.aspx" data-linktype="external">How to: Create a Software Development Kit</a>, in the MSDN Library.&nbsp;(<a href="https://msdn.microsoft.com/library/hh768146.aspx" data-linktype="external">How to: Create a Software Development Kit</a> discusses both platform SDKs and extension SDKs. You may find it useful to collapse the section about platform SDKs, to avoid confusion. )</p>
+</li>
+<li><p>Create an SDK manifest file. The manifest specifies name and version information, the architectures your SDK supports, .NET Framework versions, and other information about the way Visual Studio uses your SDK. You can find details and an example in <a href="https://msdn.microsoft.com/library/hh768146.aspx" data-linktype="external">How to: Create a Software Development Kit</a>.</p>
+</li>
+<li><p>Build and distribute the extension SDK. For in-depth information, including localizing and signing the VSIX package, see <a href="https://msdn.microsoft.com/library/ff363239.aspx" data-linktype="external">VSIX Deployment</a> in the MSDN Library.</p>
+</li>
+</ol>
+<h2 id="see-also">See Also</h2>
+<p><a href="https://msdn.microsoft.com/library/hh768146.aspx" data-linktype="external">How to: Create a Software Development Kit</a><br>
+<a href="https://nuget.codeplex.com/" data-linktype="external">NuGet package management system</a><br>
+<a href="jj552947(v=win.10).html" data-linktype="relative-path">Resource Management System (Windows)</a><br>
+<a href="https://msdn.microsoft.com/library/dd293638.aspx" data-linktype="external">Installing and Managing Visual Studio Tools and Extensions</a><br>
+<a href="jj552945(v=win.10).html" data-linktype="relative-path">MakePRI.exe tool</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj614475(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj614475(v=vs.140)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj614475(v=vs.140).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

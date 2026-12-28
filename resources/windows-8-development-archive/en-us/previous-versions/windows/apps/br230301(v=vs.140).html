@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creating Windows Runtime Components in C# and Visual Basic - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><a href="hh441572(v=vs.140).html">Windows Runtime components</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a oa-ancestor" href="hh441572(v=vs.140).html">Windows Runtime components</a><ul class="oa-lvl"><li><a class="oa-a" href="hh441569(v=vs.140).html">Creating Windows Runtime Components in C++</a></li><li><a class="oa-a" href="hh755833(v=vs.140).html">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a></li><li><a class="oa-a oa-current" href="br230301(v=vs.140).html" aria-current="page">Creating Windows Runtime Components in C# and Visual Basic</a><ul class="oa-lvl"><li><a class="oa-a" href="hh972883(v=vs.140).html">Custom events and event accessors in Windows Runtime Components</a></li><li><a class="oa-a" href="hh975353(v=vs.140).html">Passing arrays to a Windows Runtime component</a></li><li><a class="oa-a" href="hh977010(v=vs.140).html">Diagnosing Windows Runtime component error conditions</a></li><li><a class="oa-a" href="jj614475(v=vs.140).html">Distributing a managed Windows Runtime component</a></li><li><a class="oa-a" href="hh995050(v=vs.140).html">.NET Framework mappings of Windows Runtime types</a></li></ul></li><li><a class="oa-a" href="hh779077(v=vs.140).html">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a></li><li><a class="oa-a" href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a></li><li><a class="oa-a" href="dn169426(v=vs.140).html">Raising Events in Windows Runtime Components</a></li></ul></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Creating Windows Runtime Components in C# and Visual Basic</h1>
+<p>&nbsp;</p>
+<p>Starting with the .NET Framework 4.5, you can use managed code to create your own Windows Runtime types, packaged in a Windows Runtime component. You can use your component in Windows 8.x Store apps with C++, JavaScript, Visual Basic, or C#. This article outlines the rules for creating a component, and discusses some aspects of .NET Framework support for the Windows Runtime. In general, that support is designed to be transparent to the .NET Framework programmer. However, when you create a component to use with JavaScript or C++, you need to be aware of differences in the way those languages support the Windows Runtime.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>If you are creating a component for use only in Windows 8.x Store apps with Visual Basic or C#, and the component does not contain Windows 8.x Store controls, consider using the <strong>Class Library (Windows Store apps)</strong> template instead of the <strong>Windows Runtime Component</strong> template. There are fewer restrictions on a simple class library.</p>
+</div>
+<p>This article contains the following sections:</p>
+<ul>
+<li><p><a href="">Declaring types in Windows Runtime Components</a></p>
+</li>
+<li><p><a href="">Debugging your component</a></p>
+</li>
+<li><p><a href="">Passing Windows Runtime types to managed code</a></p>
+</li>
+<li><p><a href="">Passing managed types to the Windows Runtime</a></p>
+</li>
+<li><p><a href="">Passing arrays</a></p>
+</li>
+<li><p><a href="">Overloaded methods</a></p>
+</li>
+<li><p><a href="">Implementing IStringable</a></p>
+</li>
+<li><p><a href="">Asynchronous operations</a></p>
+</li>
+<li><p><a href="">Throwing exceptions</a></p>
+</li>
+<li><p><a href="">Declaring and raising events</a></p>
+</li>
+<li><p><a href="">Next Steps</a></p>
+</li>
+</ul>
+<h2 id="declaring-types-in-windows-runtime-components">Declaring types in Windows Runtime Components</h2>
+<p>Internally, the Windows Runtime types in your component can use any .NET Framework functionality that's allowed in a Windows 8.x Store app. (See <a href="br230302(v=vs.140).html" data-linktype="relative-path">.NET for Windows Store apps overview</a> for more information.) Externally, the members of your types can expose only Windows Runtime types for their parameters and return values. The following list describes the limitations on .NET Framework types that are exposed from Windows Runtime Components.</p>
+<ul>
+<li><p>The fields, parameters, and return values of all the public types and members in your component must be Windows Runtime types.</p>
+<p>This restriction includes the Windows Runtime types that you create as well as types that are provided by the Windows Runtime itself. It also includes a number of .NET Framework types. The inclusion of these types is part of the support the .NET Framework provides to enable the natural use of the Windows Runtime in managed code: Your code appears to use familiar .NET Framework types instead of the underlying Windows Runtime types. For example, you can use .NET Framework primitive types such as <strong>Int32</strong> and <strong>Double</strong>, certain fundamental types such as <strong>DateTimeOffset</strong> and <strong>Uri</strong>, and some commonly used generic interface types such as <strong>IEnumerable&lt;T&gt;</strong> (<strong>IEnumerable(Of T)</strong> in Visual Basic) and <strong>IDictionary&lt;TKey,TValue&gt;</strong>. (Note that the type arguments of these generic types must be Windows Runtime types.) This is discussed in the sections <a href="">Passing Windows Runtime types to managed code</a> and <a href="">Passing managed types to the Windows Runtime</a>, later in this article.</p>
+</li>
+<li><p>Public classes and interfaces can contain methods, properties, and events. You can declare delegates for your events, or use the <strong>EventHandler&lt;T&gt;</strong> delegate. A public class or interface cannot:</p>
+<ul>
+<li><p>Be generic.</p>
+</li>
+<li><p>Implement an interface that is not a Windows Runtime interface. (However, you can create your own Windows Runtime interfaces and implement them.)</p>
+</li>
+<li><p>Derive from types that are not in the Windows Runtime, such as <a href="https://msdn.microsoft.com/en-us/library/system.exception(v=VS.140)" data-linktype="external">System.::..Exception</a> and <a href="https://msdn.microsoft.com/en-us/library/system.eventargs(v=VS.140)" data-linktype="external">System.::..EventArgs</a>.</p>
+</li>
+</ul>
+</li>
+<li><p>All public types must have a root namespace that matches the assembly name, and the assembly name must not begin with "Windows".</p>
+</li>
+</ul>
+<div class="NOTE">
+<p>Note</p>
+<p>By default, Visual Studio projects have namespace names that match the assembly name. In Visual Basic, the <strong>Namespace</strong> statement for this default namespace is not shown in your code.</p>
+</div>
+<ul>
+<li><p>Public structures can't have any members other than public fields, and those fields must be value types or strings.</p>
+</li>
+<li><p>Public classes must be <strong>sealed</strong> (<strong>NotInheritable</strong> in Visual Basic). If your programming model requires polymorphism, you can create a public interface and implement that interface on the classes that must be polymorphic.</p>
+</li>
+</ul>
+<h2 id="debugging-your-component">Debugging your component</h2>
+<p>If both your Windows 8.x Store app and your component are built with managed code, you can debug them at the same time.</p>
+<p>When you're testing your component as part of a Windows 8.x Store app using C++, you can debug managed and native code at the same time. The default is native code only.</p>
+<h3 id="to-debug-both-native-c-code-and-managed-code">To debug both native C++ code and managed code</h3>
+<ol>
+<li><p>Open the shortcut menu for your Visual C++&nbsp;project, and choose <strong>Properties</strong>.</p>
+</li>
+<li><p>In the property pages, under <strong>Configuration Properties</strong>, choose <strong>Debugging</strong>.</p>
+</li>
+<li><p>Choose <strong>Debugger Type</strong>, and in the drop-down list box change <strong>Native Only</strong> to <strong>Mixed (Managed and Native)</strong>. Choose <strong>OK</strong>.</p>
+</li>
+<li><p>Set breakpoints in native and managed code.</p>
+</li>
+</ol>
+<p>When you're testing your component as part of a Windows 8.x Store app using JavaScript, by default the solution is in JavaScript debugging mode. In Visual Studio and Visual Studio Express, you can't debug JavaScript and managed code at the same time.</p>
+<h3 id="to-debug-managed-code-instead-of-javascript">To debug managed code instead of JavaScript</h3>
+<ol>
+<li><p>Open the shortcut menu for your JavaScript project, and choose <strong>Properties</strong>.</p>
+</li>
+<li><p>In the property pages, under <strong>Configuration Properties</strong>, choose <strong>Debugging</strong>.</p>
+</li>
+<li><p>Choose <strong>Debugger Type</strong>, and in the drop-down list box change <strong>Script Only</strong> to <strong>Managed Only</strong>. Choose <strong>OK</strong>.</p>
+</li>
+<li><p>Set breakpoints in managed code and debug as usual.</p>
+</li>
+</ol>
+<h2 id="passing-windows-runtime-types-to-managed-code">Passing Windows Runtime types to managed code</h2>
+<p>As mentioned previously in the section <a href="">Declaring types in Windows Runtime Components</a>, certain .NET Framework types can appear in the signatures of members of public classes. This is part of the support that the .NET Framework provides to enable the natural use of the Windows Runtime in managed code. It includes primitive types and some classes and interfaces. When your component is used from JavaScript or from C++ code, it's important to know how your .NET Framework types appear to the caller. See <a href="hh779077(v=vs.140).html" data-linktype="relative-path">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a> for examples with JavaScript. This section discusses commonly used types.</p>
+<p>In the .NET Framework, primitive types like the <strong>Int32</strong> structure have many useful properties and methods, such as the <a href="https://msdn.microsoft.com/en-us/library/system.int32.tryparse(system.string%2csystem.int32%40)(v=VS.140)" data-linktype="external">TryParse</a> method. By contrast, primitive types and structures in the Windows Runtime only have fields. When you pass these types to managed code, they appear to be .NET Framework types, and you can use the properties and methods of the .NET Framework types as you normally would. The following list summarizes the substitutions that are made automatically in the IDE:</p>
+<ul>
+<li><p>For the Windows Runtime primitives <strong>Int32</strong>, <strong>Int64</strong>, <strong>Single</strong>, <strong>Double</strong>, <strong>Boolean</strong>, <strong>String</strong> (an immutable collection of Unicode characters), <strong>Enum</strong>, <strong>UInt32</strong>, <strong>UInt64</strong>, and <strong>Guid</strong>, use the type of the same name in the <strong>System</strong> namespace.</p>
+</li>
+<li><p>For <strong>UInt8</strong>, use <strong>System.Byte</strong>.</p>
+</li>
+<li><p>For <strong>Char16</strong>, use <strong>System.Char</strong>.</p>
+</li>
+<li><p>For the <strong>IInspectable</strong> interface, use <strong>System.Object</strong>.</p>
+</li>
+</ul>
+<p>If C# or Visual Basic provides a language keyword for any of these types, you can use the language keyword instead.</p>
+<p>In addition to primitive types, some basic, commonly used Windows Runtime types appear in managed code as their .NET Framework equivalents. For example, suppose your JavaScript code uses the <strong>Windows.Foundation.Uri</strong> class, and you want to pass it to a C# or Visual Basic method. The equivalent type in managed code is the .NET Framework <strong>System.Uri</strong> class, and that's the type to use for the method parameter. You can tell when a Windows Runtime type appears as a .NET Framework type, because IntelliSense in Visual Studio hides the Windows Runtime type when you're writing managed code, and presents the equivalent .NET Framework type. (Usually the two types have the same name. However, note that the <strong>Windows.Foundation.DateTime</strong> structure appears in managed code as <strong>System.DateTimeOffset</strong> and not as <strong>System.DateTime</strong>.)&nbsp;</p>
+<p>For some commonly used collection types, the mapping is between the interfaces that are implemented by a Windows Runtime type and the interfaces that are implemented by the corresponding .NET Framework type. As with the types mentioned above, you declare parameter types by using the .NET Framework type. This hides some differences between the types and makes writing .NET Framework code more natural. The following table lists the most common of these generic interface types, along with other common class and interface mappings.&nbsp;For a complete list of Windows Runtime types that the .NET Framework maps, see <a href="hh995050(v=vs.140).html" data-linktype="relative-path">.NET Framework mappings of Windows Runtime types</a>.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Windows Runtime</p></th>
+<th><p>.NET Framework</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><strong>IIterable&lt;T&gt;</strong></p></td>
+<td><p><strong>IEnumerable&lt;T&gt;</strong></p></td>
+</tr>
+<tr class="even">
+<td><p><strong>IVector&lt;T&gt;</strong></p></td>
+<td><p><strong>IList&lt;T&gt;</strong></p></td>
+</tr>
+<tr class="odd">
+<td><p><strong>IVectorView&lt;T&gt;</strong></p></td>
+<td><p><strong>IReadOnlyList&lt;T&gt;</strong></p></td>
+</tr>
+<tr class="even">
+<td><p><strong>IMap&lt;K, V&gt;</strong></p></td>
+<td><p><strong>IDictionary&lt;TKey, TValue&gt;</strong></p></td>
+</tr>
+<tr class="odd">
+<td><p><strong>IMapView&lt;K, V&gt;</strong></p></td>
+<td><p><strong>IReadOnlyDictionary&lt;TKey, TValue&gt;</strong></p></td>
+</tr>
+<tr class="even">
+<td><p><strong>IKeyValuePair&lt;K, V&gt;</strong></p></td>
+<td><p><strong>KeyValuePair&lt;TKey, TValue&gt;</strong></p></td>
+</tr>
+<tr class="odd">
+<td><p><strong>IBindableIterable</strong></p></td>
+<td><p><strong>IEnumerable</strong></p></td>
+</tr>
+<tr class="even">
+<td><p><strong>IBindableVector</strong></p></td>
+<td><p><strong>IList</strong></p></td>
+</tr>
+<tr class="odd">
+<td><p><strong>Windows.UI.Xaml.Data.INotifyPropertyChanged</strong></p></td>
+<td><p><strong>System.ComponentModel.INotifyPropertyChanged</strong></p></td>
+</tr>
+<tr class="even">
+<td><p><strong>Windows.UI.Xaml.Data.PropertyChangedEventHandler</strong></p></td>
+<td><p><strong>System.ComponentModel.PropertyChangedEventHandler</strong></p></td>
+</tr>
+<tr class="odd">
+<td><p><strong>Windows.UI.Xaml.Data.PropertyChangedEventArgs</strong></p></td>
+<td><p><strong>System.ComponentModel.PropertyChangedEventArgs</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<p>When a type implements more than one interface, you can use any of the interfaces it implements as a parameter type or return type of a member. For example, you can pass or return a Dictionary&lt;int, string&gt; (Dictionary(Of Integer, String) in Visual Basic) as IDictionary&lt;int, string&gt;, IReadOnlyDictionary&lt;int, string&gt;, or IEnumerable&lt;System.Collections.Generic.KeyValuePair&lt;TKey, TValue&gt;&gt;.</p>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>JavaScript uses the interface that appears first in the list of interfaces that a managed type implements. For example, if you return Dictionary&lt;int, string&gt; to JavaScript code, it appears as IDictionary&lt;int, string&gt; no matter which interface you specify as the return type. This means that if the first interface doesn't include a member that appears on later interfaces, that member isn't visible to JavaScript.</p>
+</div>
+<p>In the Windows Runtime, <strong>IMap&lt;K, V&gt;</strong> and <strong>IMapView&lt;K, V&gt;</strong> are iterated by using <strong>IKeyValuePair</strong>. When you pass them to managed code, they appear as <strong>IDictionary&lt;TKey, TValue&gt;</strong> and <strong>IReadOnlyDictionary&lt;TKey, TValue&gt;</strong>, so naturally you use <strong>System.Collections.Generic.KeyValuePair&lt;TKey, TValue&gt;</strong> to enumerate them.</p>
+<p>The way interfaces appear in managed code affects the way types that implement these interfaces appear. For example, the <strong>PropertySet</strong> class implements <strong>IMap&lt;K, V&gt;</strong>, which appears in managed code as <strong>IDictionary&lt;TKey, TValue&gt;</strong>. <strong>PropertySet</strong> appears as if it implemented <strong>IDictionary&lt;TKey, TValue&gt;</strong> instead of <strong>IMap&lt;K, V&gt;</strong>, so in managed code it appears to have an <strong>Add</strong> method, which behaves like the <strong>Add</strong> method on .NET Framework dictionaries. It doesn't appear to have an <strong>Insert</strong> method. You can see this example in the article <a href="hh779077(v=vs.140).html" data-linktype="relative-path">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a>.</p>
+<h2 id="passing-managed-types-to-the-windows-runtime">Passing managed types to the Windows Runtime</h2>
+<p>As discussed in the previous section, some Windows Runtime types can appear as .NET Framework types in the signatures of your component's members, or in the signatures of Windows Runtime members when you use them in the IDE. When you pass .NET Framework types to these members or use them as the return values of your component's members, they appear to the code on the other side as the corresponding Windows Runtime type. For examples of the effects this can have when your component is called from JavaScript, see the "Returning managed types from your component" section in <a href="hh779077(v=vs.140).html" data-linktype="relative-path">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a>.</p>
+<h2 id="passing-arrays">Passing arrays</h2>
+<p>In the Windows Runtime, all parameters are either for input or for output; there are no <strong>ref</strong> parameters (<strong>ByRef</strong> in Visual Basic). The contents of arrays that are passed to your Windows Runtime component must be intended either for input or for output. That is, arrays must not be treated as mutable. If an array is passed by value (<strong>ByVal</strong> in Visual Basic), you must apply the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.readonlyarrayattribute(v=VS.140)" data-linktype="external">ReadOnlyArrayAttribute</a> attribute or the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.writeonlyarrayattribute(v=VS.140)" data-linktype="external">WriteOnlyArrayAttribute</a> attribute to establish intent. See <a href="hh975353(v=vs.140).html" data-linktype="relative-path">Passing arrays to a Windows Runtime component</a>.</p>
+<h2 id="overloaded-methods">Overloaded methods</h2>
+<p>In the Windows Runtime, methods can be overloaded. However, if you declare multiple overloads with the same number of parameters, you must apply the <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.metadata.defaultoverloadattribute.aspx" data-linktype="external">Windows.Foundation.Metadata.DefaultOverloadAttribute</a> attribute to only one of those overloads. That overload is the only one you can call from JavaScript. For example, in the following code the overload that takes an <strong>int</strong> (<strong>Integer</strong> in Visual Basic) is the default overload.</p>
+<pre><code>public string OverloadExample(string s)
+{
+    return s;
+}
+[Windows.Foundation.Metadata.DefaultOverload()] 
+public int OverloadExample(int x)
+{
+    return x;
+} 
+
+Public Function OverloadExample(ByVal s As String) As String
+    Return s
+End Function
+&lt;Windows.Foundation.Metadata.DefaultOverload&gt; _
+Public Function OverloadExample(ByVal x As Integer) As Integer
+    Return x
+End Function
+</code></pre>
+<div class="WARNING">
+<p>Warning</p>
+<p>JavaScript allows you to pass any value to OverloadExample, and coerces the value to the type that is required by the parameter. You can call OverloadExample with "forty-two", "42", or 42.3, but all those values are passed to the default overload. The default overload in the previous example returns 0, 42, and 42 respectively.</p>
+</div>
+<p>You cannot apply the <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.metadata.defaultoverloadattribute.aspx" data-linktype="external">DefaultOverloadAttribute</a> attribute to constructors. All the constructors in a class must have different numbers of parameters.</p>
+<h2 id="implementing-istringable">Implementing IStringable</h2>
+<p>Starting with Windows 8.1, the Windows Runtime includes an <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.istringable.aspx" data-linktype="external">IStringable</a> interface whose single method, <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.istringable.tostring.aspx" data-linktype="external">IStringable.ToString</a>, provides basic formatting support comparable to that provided by <a href="https://msdn.microsoft.com/en-us/library/system.object.tostring(v=VS.140)" data-linktype="external">Object.::..ToString</a>. If you do choose to implement <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.istringable.aspx" data-linktype="external">IStringable</a> in a public managed type that is exported in a Windows Runtime component, the following restrictions apply:</p>
+<ul>
+<li><p>You can define the <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.istringable.aspx" data-linktype="external">IStringable</a> interface only in a "class implements" relationship, such as</p>
+<pre><code>public class NewClass : IStringable
+</code></pre>
+<p>in C#, or</p>
+<pre><code>Public Class NewClass : Implements IStringable
+</code></pre>
+<p>in Visual Basic.</p>
+</li>
+<li><p>You cannot implement <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.istringable.aspx" data-linktype="external">IStringable</a> on an interface.</p>
+</li>
+<li><p>You cannot declare a parameter to be of type <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.istringable.aspx" data-linktype="external">IStringable</a>.</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.istringable.aspx" data-linktype="external">IStringable</a> cannot be the return type of a method, property, or field.</p>
+</li>
+<li><p>You cannot hide your <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.istringable.aspx" data-linktype="external">IStringable</a> implementation from base classes by using a method definition such as the following:</p>
+<pre><code>public class NewClass : IStringable
+{
+   public new string ToString()
+   {
+      return "New ToString in NewClass";
+   }
+}
+</code></pre>
+<p>Instead, the <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.istringable.tostring.aspx" data-linktype="external">IStringable.ToString</a> implementation must always override the base class implementation. You can hide a <strong>ToString</strong> implementation only by invoking it on a strongly typed class instance.</p>
+</li>
+</ul>
+<p>Note that under a variety of conditions, calls from native code to a managed type that implements <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.istringable.aspx" data-linktype="external">IStringable</a> or hides its <strong>ToString</strong> implementation can produce unexpected behavior.</p>
+<h2 id="asynchronous-operations">Asynchronous operations</h2>
+<p>To implement an asynchronous method in your component, add "Async" to the end of the method name and return one of the Windows Runtime interfaces that represent asynchronous actions or operations: <a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.iasyncaction.aspx" data-linktype="external">IAsyncAction</a>, <a href="https://msdn.microsoft.com/library/br206581" data-linktype="external">IAsyncActionWithProgress&lt;TProgress&gt;</a>, <a href="https://msdn.microsoft.com/library/br206598" data-linktype="external">IAsyncOperation&lt;TResult&gt;</a>, or <a href="https://msdn.microsoft.com/library/windows/apps/br206594.aspx" data-linktype="external">IAsyncOperationWithProgress&lt;TResult, TProgress&gt;</a>.</p>
+<p>You can use .NET Framework tasks (the <a href="https://msdn.microsoft.com/en-us/library/system.threading.tasks.task(v=VS.140)" data-linktype="external">Task</a> class and generic <a href="https://msdn.microsoft.com/en-us/library/system.threading.tasks.task%601(v=VS.140)" data-linktype="external">Task&lt;TResult&gt;&lt;TResult&gt;&lt;'TResult&gt;(Of&nbsp;TResult)</a> class) to implement your asynchronous method. You must return a task that represents an ongoing operation, such as a task that is returned from an asynchronous method written in C# or Visual Basic, or a task that is returned from the <a href="https://msdn.microsoft.com/en-us/library/system.threading.tasks.task.run(system.action)(v=VS.140)" data-linktype="external">Task.::..Run</a> method. If you use a constructor to create the task, you must call its <a href="https://msdn.microsoft.com/en-us/library/system.threading.tasks.task.start(v=VS.140)" data-linktype="external">Task.::..Start</a> method before returning it.</p>
+<p>A method that uses <strong>await</strong> (<strong>Await</strong> in Visual Basic) requires the <strong>async</strong> keyword (<strong>Async</strong> in Visual Basic). If you expose such a method from a Windows Runtime component, apply the <strong>async</strong> keyword to the delegate that you pass to the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.asyncinfo.run(system.func%7bsystem.threading.cancellationtoken%2csystem.threading.tasks.task%7d)(v=VS.140)" data-linktype="external">Run</a> method.</p>
+<p>For asynchronous actions and operations that do not support cancellation or progress reporting, you can use the <a href="https://msdn.microsoft.com/en-us/library/system.windowsruntimesystemextensions.asasyncaction(system.threading.tasks.task)(v=VS.140)" data-linktype="external">WindowsRuntimeSystemExtensions.::..AsAsyncAction</a> or <a href="https://msdn.microsoft.com/en-us/library/system.windowsruntimesystemextensions.asasyncoperation%60%601(system.threading.tasks.task%7b%60%600%7d)(v=VS.140)" data-linktype="external">AsAsyncOperation&lt;TResult&gt;&lt;TResult&gt;&lt;'TResult&gt;(Of&nbsp;TResult)</a> extension method to wrap the task in the appropriate interface. For example, the following code implements an asynchronous method by using the <a href="https://msdn.microsoft.com/en-us/library/system.threading.tasks.task.run%60%601(system.func%7b%60%600%7d)(v=VS.140)" data-linktype="external">Task.::..Run&lt;TResult&gt;&lt;TResult&gt;&lt;'TResult&gt;(Of&nbsp;TResult)</a> method to start a task. The <a href="https://msdn.microsoft.com/en-us/library/system.windowsruntimesystemextensions.asasyncoperation%60%601(system.threading.tasks.task%7b%60%600%7d)(v=VS.140)" data-linktype="external">AsAsyncOperation&lt;TResult&gt;&lt;TResult&gt;&lt;'TResult&gt;(Of&nbsp;TResult)</a> extension method returns the task as a Windows Runtime asynchronous operation.</p>
+<pre><code>public static IAsyncOperation&lt;IList&lt;string&gt;&gt; DownloadAsStringsAsync(string id)
+{
+    return Task.Run&lt;IList&lt;string&gt;&gt;(async () =&gt;
+    {
+        var data = await DownloadDataAsync(id);
+        return ExtractStrings(data);
+    }).AsAsyncOperation();
+}
+
+
+</code></pre>
+<pre><code>Public Shared Function DownloadAsStringsAsync(ByVal id As String) _
+     As IAsyncOperation(Of IList(Of String))
+
+    Return Task.Run(Of IList(Of String))(
+        Async Function()
+            Dim data = Await DownloadDataAsync(id)
+            Return ExtractStrings(data)
+        End Function).AsAsyncOperation()
+End Function
+
+
+</code></pre>
+<p>The following JavaScript code shows how the method could be called by using a <a href="br211867(v=win.10).html" data-linktype="relative-path">WinJS.Promise</a> object. The function that is passed to the <a href="br229728(v=win.10).html" data-linktype="relative-path">then</a> method is executed when the asynchronous call completes. The <em>stringList</em> parameter contains the list of strings that is returned by the DownloadAsStringAsync method, and the function does whatever processing is required.</p>
+<pre><code>function asyncExample(id) {
+
+    var result = SampleComponent.Example.downloadAsStringAsync(id).then(
+        function (stringList) {
+            // Place code that uses the returned list of strings here.
+        });
+}
+</code></pre>
+<p>For asynchronous actions and operations that support cancellation or progress reporting, use the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.asyncinfo(v=VS.140)" data-linktype="external">AsyncInfo</a> class to generate a started task and to hook up the cancellation and progress reporting features of the task with the cancellation and progress reporting features of the appropriate Windows Runtime interface. For an example that supports both cancellation and progress reporting, see <a href="hh779077(v=vs.140).html" data-linktype="relative-path">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a>.</p>
+<p>Note that you can use the methods of the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.asyncinfo(v=VS.140)" data-linktype="external">AsyncInfo</a> class even if your asynchronous method doesn't support cancellation or progress reporting. If you use a Visual Basic lambda function or a C# anonymous method, don't supply parameters for the token and <a href="https://msdn.microsoft.com/en-us/library/system.iprogress%601(v=VS.140)" data-linktype="external">IProgress&lt;T&gt;&lt;T&gt;&lt;'T&gt;(Of&nbsp;T)</a> interface. If you use a C# lambda function, supply a token parameter but ignore it. The previous example, which used the <a href="https://msdn.microsoft.com/en-us/library/system.windowsruntimesystemextensions.asasyncoperation%60%601(system.threading.tasks.task%7b%60%600%7d)(v=VS.140)" data-linktype="external">AsAsyncOperation&lt;TResult&gt;&lt;TResult&gt;&lt;'TResult&gt;(Of&nbsp;TResult)</a> method, looks like this when you use the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.asyncinfo.run%60%601(system.func%7bsystem.threading.cancellationtoken%2csystem.threading.tasks.task%7b%60%600%7d%7d)(v=VS.140)" data-linktype="external">AsyncInfo.::..Run&lt;TResult&gt;&lt;TResult&gt;&lt;'TResult&gt;(Of&nbsp;TResult)(Func&lt;CancellationToken,&nbsp;Task&lt;TResult&gt;&gt;)(Func&lt;CancellationToken,&nbsp;Task&lt;TResult&gt;^&gt;^)(Func&lt;CancellationToken,&nbsp;Task&lt;'TResult&gt;&gt;)(Func(Of&nbsp;CancellationToken,&nbsp;Task(Of&nbsp;TResult)))</a> method overload instead:</p>
+<pre><code>public static IAsyncOperation&lt;IList&lt;string&gt;&gt; DownloadAsStringsAsync(string id)
+{
+    return AsyncInfo.Run&lt;IList&lt;string&gt;&gt;(async (token) =&gt;
+    {
+        var data = await DownloadDataAsync(id);
+        return ExtractStrings(data);
+    });
+}
+
+Public Shared Function DownloadAsStringsAsync(ByVal id As String) _
+    As IAsyncOperation(Of IList(Of String))
+
+    Return AsyncInfo.Run(Of IList(Of String))(
+        Async Function()
+            Dim data = Await DownloadDataAsync(id)
+            Return ExtractStrings(data)
+        End Function)
+End Function
+</code></pre>
+<p>If you create an asynchronous method that optionally supports cancellation or progress reporting, consider adding overloads that don't have parameters for a cancellation token or the <a href="https://msdn.microsoft.com/en-us/library/system.iprogress%601(v=VS.140)" data-linktype="external">IProgress&lt;T&gt;&lt;T&gt;&lt;'T&gt;(Of&nbsp;T)</a> interface.</p>
+<h2 id="throwing-exceptions">Throwing exceptions</h2>
+<p>You can throw any exception type that is included in the <a href="https://msdn.microsoft.com/en-us/library/BR230232" data-linktype="external">.NET for Windows apps</a>. You can't declare your own public exception types in a Windows Runtime component, but you can declare and throw non-public types.</p>
+<p>If your component doesn't handle the exception, a corresponding exception is raised in the code that called your component. The way the exception appears to the caller depends on the way the calling language supports the Windows Runtime.</p>
+<ul>
+<li>In JavaScript, the exception appears as an object in which the exception message is replaced by a stack trace. When you debug your app in Visual Studio, you can see the original message text displayed in the debugger exception dialog box, identified as "WinRT Information". You can't access the original message text from JavaScript code.</li>
+</ul>
+<div class="NOTE">
+<p>Note</p>
+<p>Currently, the stack trace contains the managed exception type, but we don't recommend parsing the trace to identify the exception type. Instead, use an <strong>HRESULT</strong> value as described later in this section.</p>
+</div>
+<ul>
+<li><p>In C++, the exception appears as a platform exception. If the managed exception's <a href="https://msdn.microsoft.com/en-us/library/system.exception.hresult(v=VS.140)" data-linktype="external">HResultHResultHResultHResult</a> property can be mapped to the <strong>HRESULT</strong> of a specific platform exception, the specific exception is used; otherwise, a <a href="https://msdn.microsoft.com/en-us/library/Hh710414" data-linktype="external">Platform::COMException</a> exception is thrown. The message text of the managed exception is not available to C++ code. If a specific platform exception was thrown, the default message text for that exception type appears; otherwise, no message text appears. See <a href="https://msdn.microsoft.com/en-us/library/Hh699896" data-linktype="external">Exceptions (C++/CX)</a>.</p>
+</li>
+<li><p>In C# or Visual Basic, the exception is a normal managed exception.</p>
+</li>
+</ul>
+<p>When you throw an exception from your component, you can make it easier for a JavaScript or C++ caller to handle the exception by throwing a non-public exception type whose <a href="https://msdn.microsoft.com/en-us/library/system.exception.hresult(v=VS.140)" data-linktype="external">HResultHResultHResultHResult</a> property value is specific to your component. The <strong>HRESULT</strong> is available to a JavaScript caller through the exception object's <strong>number</strong> property, and to a C++ caller through the <a href="https://msdn.microsoft.com/en-us/library/Hh710415" data-linktype="external">COMException::HResult</a> property.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Use a negative value for your <strong>HRESULT</strong>. A positive value is interpreted as success, and no exception is thrown in the JavaScript or C++ caller.</p>
+</div>
+<h2 id="declaring-and-raising-events">Declaring and raising events</h2>
+<p>When you declare a type to hold the data for your event, derive from <a href="https://msdn.microsoft.com/en-us/library/system.object(v=VS.140)" data-linktype="external">Object</a> instead of from <a href="https://msdn.microsoft.com/en-us/library/system.eventargs(v=VS.140)" data-linktype="external">EventArgs</a>, because <a href="https://msdn.microsoft.com/en-us/library/system.eventargs(v=VS.140)" data-linktype="external">EventArgs</a> is not a Windows Runtime type. Use <a href="https://msdn.microsoft.com/en-us/library/system.eventhandler%601(v=VS.140)" data-linktype="external">EventHandler&lt;TEventArgs&gt;&lt;TEventArgs&gt;&lt;'TEventArgs&gt;(Of&nbsp;TEventArgs)</a> as the type of the event, and use your event argument type as the generic type argument. Raise the event just as you would in a .NET Framework application.</p>
+<p>When your Windows Runtime component is used from JavaScript or C++, the event follows the Windows Runtime event pattern that those languages expect. When you use the component from C# or Visual Basic, the event appears as an ordinary .NET Framework event. An example is provided in <a href="hh779077(v=vs.140).html" data-linktype="relative-path">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a>.</p>
+<p>If you implement custom event accessors (declare an event with the <strong>Custom</strong> keyword, in Visual Basic), you must follow the Windows Runtime event pattern in your implementation. See <a href="hh972883(v=vs.140).html" data-linktype="relative-path">Custom events and event accessors in Windows Runtime Components</a>. Note that when you handle the event from C# or Visual Basic code, it still appears to be an ordinary .NET Framework event.</p>
+<h2 id="next-steps">Next steps</h2>
+<p>After you’ve created a Windows Runtime component for your own use, you may find that the functionality it encapsulates is useful to other developers. You have two options for packaging a component for distribution to other developers. See <a href="jj614475(v=vs.140).html" data-linktype="relative-path">Distributing a managed Windows Runtime component</a>.</p>
+<p>For more information about Visual Basic and C# language features, and .NET Framework support for the Windows Runtime, see <a href="https://msdn.microsoft.com/en-us/library/BR212458" data-linktype="external">Visual Basic and C# language reference</a>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="br230302(v=vs.140).html" data-linktype="relative-path">.NET for Windows Store apps overview</a><br>
+<a href="https://msdn.microsoft.com/en-us/library/BR230232" data-linktype="external">.NET for Windows apps</a><br>
+<a href="hh779077(v=vs.140).html" data-linktype="relative-path">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a><br>
+<a href="hh441572(v=vs.140).html" data-linktype="relative-path">Creating Windows Runtime Components</a><br>
+<a href="hh972883(v=vs.140).html" data-linktype="relative-path">Custom events and event accessors in Windows Runtime Components</a><br>
+<a href="hh975353(v=vs.140).html" data-linktype="relative-path">Passing arrays to a Windows Runtime component</a><br>
+<a href="hh995050(v=vs.140).html" data-linktype="relative-path">.NET Framework mappings of Windows Runtime types</a><br>
+<a href="hh977010(v=vs.140).html" data-linktype="relative-path">Diagnosing Windows Runtime component error conditions</a><br>
+<a href="https://msdn.microsoft.com/en-us/library/BR212458" data-linktype="external">Visual Basic and C# language reference</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/br230301(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/br230301(v=vs.140)</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

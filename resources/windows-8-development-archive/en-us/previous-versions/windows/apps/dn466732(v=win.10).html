@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supporting Encrypted Media Extensions with Microsoft PlayReady DRM in web browsers - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>White papers</span><span class="oa-sep">&rsaquo;</span><a href="hh465413(v=win.10).html">White papers</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">White papers</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465413(v=win.10).html">White papers</a><ul class="oa-lvl"><li><a class="oa-a" href="dn785189(v=win.10).html">Create a universal Windows app to access SAP data by using SAP Gateway for Microsoft</a></li><li><a class="oa-a" href="dn640582(v=win.10).html">Using network loopback in side-loaded Windows Store apps</a></li><li><a class="oa-a" href="dn630195(v=win.10).html">Brokered Windows Runtime Components for side-loaded Windows Store apps</a></li><li><a class="oa-a" href="hh465399(v=win.10).html">Developing connected applications</a></li><li><a class="oa-a" href="hh849625(v=win.10).html">Developing secure apps</a></li><li><a class="oa-a" href="dn449150(v=win.10).html">Developing a Human Interface Device (HID) app</a></li><li><a class="oa-a" href="hh465408(v=win.10).html">Windows Store apps using JavaScript versus traditional web apps</a></li><li><a class="oa-a" href="hh465404(v=win.10).html">The touch keyboard</a></li><li><a class="oa-a" href="jj856306(v=win.10).html">Managed desktop apps and Windows Runtime</a></li><li><a class="oa-a oa-current" href="dn466732(v=win.10).html" aria-current="page">Supporting Encrypted Media Extensions with Microsoft PlayReady DRM in web browsers</a></li></ul></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Supporting Encrypted Media Extensions with Microsoft PlayReady DRM in web browsers</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>The World Wide Web Consortium (W3C) Encrypted Media Extensions (EME) to HTML5 introduce the ability for websites to play Digital Rights Management (DRM) protected content without the use of plug-ins. Internet Explorer&nbsp;11 on Windows&nbsp;8.1 supports EME in combination with Microsoft PlayReady DRM. This guide describes how other browsers can similarly enable Microsoft PlayReady DRM playback on Windows&nbsp;8.1.</p>
+<p>This information applies to the following operating systems:</p>
+<ul>
+<li>Windows&nbsp;8.1</li>
+</ul>
+<h2 id="introduction">Introduction</h2>
+<h3 id="drm-in-browsers">DRM in browsers</h3>
+<p>Browsers have been able to play DRM protected content for some time, most commonly by supporting a DRM enabled version of Adobe&nbsp;Flash or Microsoft Silverlight. These components were provided as browser plug-ins. They, and their underlying media platforms, served to standardize the media pipelines and provided playback for end users at no charge for the plug-in.</p>
+<p>Plug-ins can limit which devices are compatible with web content, and this has encouraged expansions of HTML that allow browsers to directly support rich features with reduced need for plug-in components. A previous example was the addition of progressive playback of media content added in HTML5. This allowed browsers to play media files directly without the need for any media player plug-in. And now new specifications have defined HTML features that allow adaptive streaming playback of DRM protected media.</p>
+<p>With the release in Windows&nbsp;8.1, IE11 supports premium streaming extensions to HTML. These new extensions allow Internet Explorer to play premium video content from a variety of sources, and under a broad range of network and system constraints, without the use of browser plug-ins. The Windows&nbsp;8.1 design uses Microsoft PlayReady DRM, and works in both the traditional desktop and new experience desktop browser versions.</p>
+<p>Two W3C web specifications support this new capability in IE11 on Windows&nbsp;8.1:</p>
+<ul>
+<li>Media Source Extensions: This specification defines extensions to the <strong>HTMLMediaElement</strong> that support adaptive streaming. It allows JavaScript to dynamically construct streams for audio and video elements by appending segments to media <a href="https://msdn.microsoft.com/en-us/library/Dn298766" data-linktype="external"><strong>sourceBuffer</strong></a>. JavaScript can achieve adaptive streaming by adjusting the quality level of these appended segments in response to a range of networking or media rendering bottlenecks.</li>
+<li>Encrypted Media Extensions: This specification defines extensions to the <strong>HTMLMediaElement</strong> that support content protection systems. It allows the protection technologies supported by the browser to be identified, and defines methods for key exchanges that support playback of DRM protected media.</li>
+</ul>
+<p>The combination of adaptive streaming and DRM playback capabilities in web browsers will allow premium media consumption experiences supported entirely by JavaScript issued from web servers, and potentially hosted by interoperable browser solutions that work on devices of all kinds.</p>
+<p>IE11 supports Media Source Extensions and Encrypted Media Extensions for Microsoft PlayReady DRM. The purpose of this guide is to provide information that will allow other browsers to implement similar capability in browsers running on Windows&nbsp;8.1.</p>
+<h3 id="microsoft-playready-drm">Microsoft PlayReady DRM</h3>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=310162" data-linktype="external">Microsoft PlayReady</a> is a Digital Rights Management (DRM) system that provides support for devices and computers. It supports this in several ways:</p>
+<ul>
+<li>Microsoft PlayReady Porting Kit: Provides a readily deployable implementation and source code that allows Microsoft PlayReady client support on any device, regardless of operating system.</li>
+<li>Microsoft PlayReady License Servers: Used to host license services necessary to issue licenses for DRM protected content playback.</li>
+</ul>
+<p>There is also a Microsoft PlayReady PC software development kit (SDK) that provides a Windows desktop runtime for traditional Windows applications that have DRM capabilities. This SDK is still active, but is not the method used by IE11 to implement Microsoft PlayReady support.</p>
+<p>With the new app model first released in Windows&nbsp;8, a Microsoft PlayReady AppX Framework was also released. It supports app downloads from the Windows Store, and is staged along with other pre-installed apps so that it is part of the first run experience on Windows&nbsp;8 and later powered systems.</p>
+<p>IE11 in Windows&nbsp;8.1 takes advantage of the staged Microsoft PlayReady framework. Though not a Windows component (it is developed and compiled in separate processes), it is available in all media enabled Windows SKUs and thus is available for new experience browsers running on Windows&nbsp;8.1.</p>
+<h3 id="encrypted-media-extensions-cdm">Encrypted Media Extensions CDM</h3>
+<p>The Encrypted Media Extensions (EME) specification defines a Content Decryption Model (CDM) that translate generic EME APIs into specific data exchanges that a specific DRM solution may require. This allows EME to be generalized, leaving the system specific aspects to the CDM.</p>
+<p>The Microsoft PlayReady framework used by Windows&nbsp;8.1 apps includes CDM functionality. And the Microsoft PlayReady Porting Kit for devices includes CDM interface support as well. Using the framework for Windows&nbsp;8.1 systems and the CDM enabled porting kit for other devices allows Microsoft PlayReady to support browsers running on a wide variety of systems and devices.</p>
+<p>The goal of this guide is to describe in detail just the Windows&nbsp;8.1 aspect of this CDM support.</p>
+<h2 id="implementation">Implementation</h2>
+<h3 id="overview">Overview</h3>
+<p>Historically, apps that built on the Microsoft PlayReady SDK for Windows were responsible for licensing the technology, satisfying rigorous media pipeline requirements to ensure the media was protected once in decrypted form, and also had financial obligations associated with their Microsoft PlayReady license. The Microsoft PlayReady framework developed for Windows&nbsp;8 (and now extended with EME/CDM support for Windows&nbsp;8.1) offered strong advantages for apps that chose to use it:</p>
+<ul>
+<li>The technology was already licensed: As such, no separate license was necessary. The apps would build on publicly documented APIs and ship Microsoft PlayReady enabled systems with no additional licensing.</li>
+<li>The media pipeline was secured: The Microsoft PlayReady framework uses Microsoft Media Foundation implemented media services, and this pipeline was built and certified to meet DRM needs. Apps were free to use this pipeline with no additional certification (or re-certification on design changes) required.</li>
+</ul>
+<p>The EME implementation in IE11 uses updated Media Foundation APIs built specifically for EME support. This is the implementation recommended for other browsers (both desktop and new experience) running on Windows&nbsp;8.1 (and forward).</p>
+<table>
+<tbody>
+<tr class="odd">
+<td>Technology</td>
+<td>Description</td>
+</tr>
+<tr class="even">
+<td>Implement browser MSE/EME APIs using MF</td>
+<td>New Media Foundation APIs map directly to APIs described in the W3C MSE and EME standards.</td>
+</tr>
+<tr class="odd">
+<td>Attach the IMFMediaSourceExtension Object</td>
+<td>With MSE APIs mapped to their MF equivalents, the browser must attach an <a href="https://msdn.microsoft.com/en-us/library/Dn280726" data-linktype="external"><strong>IMFMediaSourceExtension</strong></a> object to an element.</td>
+</tr>
+<tr class="even">
+<td>PlayReady AppX Framework</td>
+<td>The AppX Framework would normally be registered based on a dependency declared in an app manifest. For new experience desktop browsers, this is done automatically at first user login.</td>
+</tr>
+<tr class="odd">
+<td>Support In Private</td>
+<td>Internet Explorer separates the Microsoft PlayReady license store for In Private use and deletes it when the In Private session is ended. This removes licenses that may have been stored during the In Private session.</td>
+</tr>
+<tr class="even">
+<td>Support Tab Suspension</td>
+<td>Tab Suspension separate tabs on new experience browsers into separate processes, and allows power management features in Microsoft&nbsp;WindowsWindows to manage which tabs remain active in background and which are suspended to improve the browser power profile. Tab Suspension has specific implementation requirements that browsers must meet to insure media experiences work properly.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="media-foundation-apis">Media Foundation APIs</h3>
+<p>To support Microsoft PlayReady EME, browsers must implement MSE and EME APIs onto their Media Foundation equivalents. Media Foundation APIs have been mapped directly to EME as shown in the following diagram:</p>
+<p><img src="images/dn466732.ie_ua_mf_api_cdm(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The APIs mappings allow Microsoft Win32 Classic Windows applications to build directly on MSE/EME features, and allow third party browsers to implement them as well. The specific Media Foundation MediaEngine APIs that correspond to EME interfaces are listed in the following table:</p>
+<p>The following table shows the APIs Mapping from MSE in JavaScript to Media Foundation MediaEngine in C++.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>JavaScript (MSE)</th>
+<th>MFMediaEngine C++</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>[Constructor]</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280691" data-linktype="external"><strong>IMFMediaEngineClassFactoryEx::CreateMediaSourceExtension</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298758" data-linktype="external"><strong>MediaSource</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280726" data-linktype="external"><strong>IMFMediaSourceExtension</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298766" data-linktype="external"><strong>MediaSource.sourceBuffers</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280736" data-linktype="external"><strong>IMFMediaSourceExtension::GetSourceBuffers</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298759" data-linktype="external"><strong>MediaSource.activeSourceBuffers</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280732" data-linktype="external"><strong>IMFMediaSourceExtension::GetActiveSourceBuffers</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298764" data-linktype="external"><strong>MediaSource.readyState</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280734" data-linktype="external"><strong>IMFMediaSourceExtension::GetReadyState</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298761" data-linktype="external"><strong>MediaSource.duration</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280733" data-linktype="external"><strong>IMFMediaSourceExtension::GetDuration</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn280739" data-linktype="external"><strong>IMFMediaSourceExtension::SetDuration</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298760" data-linktype="external"><strong>MediaSource.addSourceBuffer</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280731" data-linktype="external"><strong>IMFMediaSourceExtension::AddSourceBuffer</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298765" data-linktype="external"><strong>MediaSource.removeSourceBuffer</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280738" data-linktype="external"><strong>IMFMediaSourceExtension::RemoveSourceBuffer</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298762" data-linktype="external"><strong>MediaSource.endOfStream</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280740" data-linktype="external"><strong>IMFMediaSourceExtension::SetEndOfStream</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298763" data-linktype="external"><strong>MediaSource.isTypeSupported</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280737" data-linktype="external"><strong>IMFMediaSourceExtension::IsTypeSupported</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298840" data-linktype="external"><strong>SourceBuffer</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302049" data-linktype="external"><strong>IMFSourceBuffer</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298872" data-linktype="external"><strong>SourceBuffer.updating</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302069" data-linktype="external"><strong>IMFSourceBuffer::GetUpdating</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh466015" data-linktype="external"><strong>SourceBuffer.buffered</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302067" data-linktype="external"><strong>IMFSourceBuffer::GetBuffered</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298868" data-linktype="external"><strong>SourceBuffer.timestampOffset</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302068" data-linktype="external"><strong>IMFSourceBuffer::GetTimeStampOffset</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn302073" data-linktype="external"><strong>IMFSourceBuffer::SetTimeStampOffset</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh767374" data-linktype="external"><strong>SourceBuffer.audioTracks</strong></a></p></td>
+<td><p>No equivalent in Media Foundation</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298864" data-linktype="external"><strong>SourceBuffer.appendWindowStart</strong></a>;</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302066" data-linktype="external"><strong>IMFSourceBuffer::GetAppendWindowStart</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn302072" data-linktype="external"><strong>IMFSourceBuffer::SetAppendWindowStart</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298862" data-linktype="external"><strong>SourceBuffer.appendWindowEnd</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302065" data-linktype="external"><strong>IMFSourceBuffer::GetAppendWindowEnd</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn302071" data-linktype="external"><strong>IMFSourceBuffer::SetAppendWindowEnd</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298855" data-linktype="external"><strong>SourceBuffer.appendBuffer(ArrayBuffer data)</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302063" data-linktype="external"><strong>IMFSourceBuffer::Append</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298855" data-linktype="external"><strong>SourceBuffer.appendBufferArrayBufferView data)</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302063" data-linktype="external"><strong>IMFSourceBuffer::Append</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298859" data-linktype="external"><strong>SourceBuffer.appendStream</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302064" data-linktype="external"><strong>IMFSourceBuffer::AppendByteStream</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298851" data-linktype="external"><strong>SourceBuffer.abort</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302062" data-linktype="external"><strong>IMFSourceBuffer::Abort</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298865" data-linktype="external"><strong>SourceBuffer.remove</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302070" data-linktype="external"><strong>IMFSourceBuffer::Remove</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298843" data-linktype="external"><strong>SourceBufferList</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302050" data-linktype="external"><strong>IMFSourceBufferList</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298847" data-linktype="external"><strong>SourceBufferList.length</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302051" data-linktype="external"><strong>IMFSourceBufferList::GetLength</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p>getter <a href="https://msdn.microsoft.com/en-us/library/Dn298840" data-linktype="external"><strong>SourceBuffer</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302052" data-linktype="external"><strong>IMFSourceBufferList::GetSourceBuffer</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn308264" data-linktype="external"><strong>VideoPlaybackQuality</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh447940" data-linktype="external"><strong>IMFMEdiaEngineEx::GetStatistics</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn308265" data-linktype="external"><strong>VideoPlaybackQuality.creationTime</strong></a></p></td>
+<td><p>No Media Foundation equivalent</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn308267" data-linktype="external"><strong>VideoPlaybackQuality.totalVideoFrames</strong></a></p></td>
+<td><p><strong>MF_MEDIA_ENGINE_STATISTIC_FRAMES_RENDERED</strong> + <strong>MF_MEDIA_ENGINE_STATISTIC_FRAMES_DROPPED</strong></p>
+<p>These flags are defined in <a href="https://msdn.microsoft.com/en-us/library/Hh162855" data-linktype="external"><strong>MF_MEDIA_ENGINE_STATISTIC</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn308266" data-linktype="external"><strong>VideoPlaybackQuality.droppedVideoFrames</strong></a></p></td>
+<td><p><strong>MF_MEDIA_ENGINE_STATISTIC_FRAMES_DROPPED</strong></p>
+<p>This flag is defined in <a href="https://msdn.microsoft.com/en-us/library/Hh162855" data-linktype="external"><strong>MF_MEDIA_ENGINE_STATISTIC</strong></a>.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn455131" data-linktype="external"><strong>VideoPlaybackQuality.totalFrameDelay</strong></a></p></td>
+<td><p><strong>MF_MEDIA_ENGINE_STATISTIC_TOTAL_FRAME_DELAY</strong></p>
+<p>This flag is defined in <a href="https://msdn.microsoft.com/en-us/library/Hh162855" data-linktype="external"><strong>MF_MEDIA_ENGINE_STATISTIC</strong></a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh453196" data-linktype="external"><strong>DOMString URL.createObjectURL(MediaSource mediaSource)</strong></a></p></td>
+<td><p>No equivalent in Media Foundation</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn308257" data-linktype="external"><strong>HTMLVideoElement .getVideoPlaybackQuality</strong></a></p></td>
+<td><p>See VideoPlaybackQuality notes above</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh767381" data-linktype="external"><strong>AudioTrack.kind</strong></a></p></td>
+<td><p>No Media Foundation equivalent</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh767369" data-linktype="external"><strong>AudioTrack.language</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh447943" data-linktype="external"><strong>IMFMediaEngineEx::GetStreamAttribute</strong></a></p>
+<p>Note, pass <a href="https://msdn.microsoft.com/en-us/library/ms702257" data-linktype="external">MF_SD_LANGUAGE</a> as the value for the <em>guidMFAttribute</em> parameter.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn252101" data-linktype="external"><strong>AudioTrack.sourceBuffer</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280735" data-linktype="external"><strong>IMFMediaSourceExtension::GetSourceBuffer</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><strong>Events by target</strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn440521" data-linktype="external"><strong>MediaSource.sourceopen</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280727" data-linktype="external"><strong>IMFMediaSourceExtensionNotify</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn440520" data-linktype="external"><strong>MediaSource.sourceended</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280729" data-linktype="external"><strong>IMFMediaSourceExtensionNotify::OnSourceEnded</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn440519" data-linktype="external"><strong>MediaSource.sourceclose</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280728" data-linktype="external"><strong>IMFMediaSourceExtensionNotify::OnSourceClose</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn440527" data-linktype="external"><strong>SourceBuffer.updatestart</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302061" data-linktype="external"><strong>IMFSourceBufferNotify::OnUpdateStart</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn440528" data-linktype="external"><strong>SourceBuffer.update</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302056" data-linktype="external"><strong>IMFSourceBufferNotify::OnUpdate</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn440526" data-linktype="external"><strong>SourceBuffer.updateend</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302057" data-linktype="external"><strong>IMFSourceBufferNotif::OnUpdateEnd</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn440525" data-linktype="external"><strong>SourceBuffer.error</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302055" data-linktype="external"><strong>IMFSourceBufferNotify::OnError</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn440524" data-linktype="external"><strong>SourceBuffer.abort</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn302054" data-linktype="external"><strong>IMFSourceBufferNotify::OnAbort</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn440522" data-linktype="external"><strong>SourceBufferList.addsourcebuffer</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280675" data-linktype="external"><strong>IMFBufferListNotify::OnAddSourceBuffer</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn440523" data-linktype="external"><strong>SourceBufferList.removesourcebuffer</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280676" data-linktype="external"><strong>IMFBufferListNotify::OnRemoveSourceBuffer</strong></a></p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>The following table shows the APIs Mapping from EME in JavaScript to Media Foundation MediaEngine in C++.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>JavaScript (MSE)</th>
+<th>MFMediaEngine C++</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn252107" data-linktype="external"><strong>HTMLMediaElement.msKeys</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280694" data-linktype="external"><strong>IMFMediaEngineEME::get_Keys</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn252114" data-linktype="external"><strong>HTMLMediaElement.msSetMediaKeys</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280695" data-linktype="external"><strong>IMFMediaEngineEME::SetMediaKeys</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298838" data-linktype="external"><strong>onmsneedkey</strong></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="even">
+<td><p>[Constructor]</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn449732" data-linktype="external"><strong>IMFMediaEngineClassFactory2::CreateMediaKeys2</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298800" data-linktype="external"><strong>MSMediaKeys</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280711" data-linktype="external"><strong>IMFMediaKeys</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298826" data-linktype="external"><strong>MSMediaKeys.keySystem</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280724" data-linktype="external"><strong>IMFMediaKeys::get_KeySystem</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298818" data-linktype="external"><strong>MSMediaKeys.createSession</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280722" data-linktype="external"><strong>IMFMediaKeys::CreateSession</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298821" data-linktype="external"><strong>MSMediaKeys.isTypeSupported</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280692" data-linktype="external"><strong>IMFMediaEngineClassFactoryEx::IsTypeSupported</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280723" data-linktype="external"><strong>IMFMediaKeys::GetSuspendNotify</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280725" data-linktype="external"><strong>IMFMediaKeys::Shutdown</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298804" data-linktype="external"><strong>MediaKeySession</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280712" data-linktype="external"><strong>IMFMediaKeySession</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298810" data-linktype="external"><strong>MediaKeySession.error</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280718" data-linktype="external"><strong>IMFMediaKeySession::GetError</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298826" data-linktype="external"><strong>MediaKeySession.keySystem</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280719" data-linktype="external"><strong>IMFMediaKeySession::get_KeySystem</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298815" data-linktype="external"><strong>MediaKeySession.sessionId</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280720" data-linktype="external"><strong>IMFMediaKeySession::get_SessionId</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298817" data-linktype="external"><strong>MediaKeySession.update</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280721" data-linktype="external"><strong>IMFMediaKeySession::Update</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298806" data-linktype="external"><strong>MediaKeySession.close</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280717" data-linktype="external"><strong>IMFMediaKeySession::Close</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298826" data-linktype="external"><strong>HTMLSourceElement.keySystem</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280702" data-linktype="external"><strong>IMFMediaEngineSrcElementsEx::GetKeySystem</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><strong>Event interface additions</strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298785" data-linktype="external"><strong>MediaKeyMessageEvent</strong></a></p></td>
+<td><p>Equates to <a href="https://msdn.microsoft.com/en-us/library/Dn280713" data-linktype="external"><strong>IMFMediaKeySessionNotify</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298790" data-linktype="external"><strong>MediaKeyMessageEvent.message</strong></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298787" data-linktype="external"><strong>MediaKeyMessageEvent.destinationURL</strong></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298796" data-linktype="external"><strong>MediaKeyNeededEvent</strong></a></p></td>
+<td><p>Equates to <a href="https://msdn.microsoft.com/en-us/library/Dn280696" data-linktype="external"><strong>IMFMediaEngineNeedKeyNotify</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298797" data-linktype="external"><strong>MediaKeyNeededEvent.initData</strong></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="even">
+<td><p><strong>Events</strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298770" data-linktype="external"><strong>keyadded</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280714" data-linktype="external"><strong>IMFMediaKeySessionNotify::KeyAdded</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298775" data-linktype="external"><strong>keyerror</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280715" data-linktype="external"><strong>IMFMediaKeySessionNotify::KeyError</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298778" data-linktype="external"><strong>keymessage</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280716" data-linktype="external"><strong>IMFMediaKeySessionNotify::KeyMessage</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298838" data-linktype="external"><strong>msneedkey</strong></a></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn280697" data-linktype="external"><strong>IMFMediaEngineNeedKeyNotify::NeedKey</strong></a></p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="imfmediasourceextension-object">IMFMediaSourceExtension Object</h3>
+<p>With MSE APIs mapped to their Media Foundation equivalents, the browser must attach an <a href="https://msdn.microsoft.com/en-us/library/Dn280726" data-linktype="external"><strong>IMFMediaSourceExtension</strong></a> object to an element. One approach to doing this is:</p>
+<ol>
+<li><p>Implement URL.createObjectURL (MediaSource mediaSource) per the W3C MSE standard.</p>
+</li>
+<li><p>When a MediaSource object URL is set as a media element's source, pass the URL to Media Foundation through the <a href="https://msdn.microsoft.com/en-us/library/Hh448017" data-linktype="external"><strong>IMFMediaEngine::SetSource</strong></a> method.</p>
+</li>
+<li><p>When creating an instance of the media engine, pass in an object that implements <a href="https://msdn.microsoft.com/en-us/library/Hh447924" data-linktype="external"><strong>IMFMediaEngineExtension</strong></a> by setting the <a href="https://msdn.microsoft.com/en-us/library/Hh162843" data-linktype="external">MF_MEDIA_ENGINE_EXTENSION</a> attribute on the <a href="https://msdn.microsoft.com/en-us/library/ms704598" data-linktype="external"><strong>IMFAttributes</strong></a> store that is passed to <a href="https://msdn.microsoft.com/en-us/library/Hh447921" data-linktype="external"><strong>IMFMediaEngineClassFactory::CreateInstance</strong></a>.</p>
+</li>
+<li><p>Implement <a href="https://msdn.microsoft.com/en-us/library/Hh447924" data-linktype="external"><strong>IMFMediaEngineExtension</strong></a> such that calling <a href="https://msdn.microsoft.com/en-us/library/Hh447925" data-linktype="external"><strong>BeginCreateObject</strong></a> with type=MF_OBJECT_MEDIASOURCE along with a MediaSource URL causes the associated <a href="https://msdn.microsoft.com/en-us/library/Dn280726" data-linktype="external"><strong>IMFMediaSourceExtension</strong></a> instance to be asynchronously returned via the provided callback.</p>
+</li>
+</ol>
+<h3 id="playready-appx-framework">PlayReady AppX Framework</h3>
+<p>Four frameworks will be staged in Windows&nbsp;8.1. There are pairs for x86 and amd64 variants. In addition, compatibility with Windows&nbsp;8 Windows Store app required a specific version be maintained for them (under the family name <strong>Microsoft.Media.PlayReadyClient</strong>), and a new version provided with the added EME features.</p>
+<p>The AppX <a href="https://msdn.microsoft.com/en-us/library/BR240960" data-linktype="external"><strong>PackageManager</strong></a> tracks app dependencies on AppX Frameworks. These are normally declared in the app manifest, but new experience browsers are built as desktop apps and don’t have a manifest option. They must take an explicit reference on the framework to notify the Package Manager that the framework has a desktop app that needs the framework installed. That insures that the Package Manager will keep the framework active even if all Windows&nbsp;8 Windows Store app that need it have been removed.</p>
+<p>AppX Frameworks are normally restricted to use by Windows Store app only. In Windows&nbsp;8.1, the Microsoft PlayReady app package can be used by desktop or new experience desktop browsers. This happens automatically if the browser implements EME with Media Foundation APIs.</p>
+<h3 id="inprivate-browsing">InPrivate browsing</h3>
+<p>IE11 deletes Microsoft PlayReady licenses acquired during In Private browsing sessions. This practice is recommended for other browsers that implement EME.</p>
+<p>The new Microsoft PlayReady framework allows the app to specify the license store location (also called Hased Data Store or HDS) for any session. This default HDS is also specific to the app using the framework, so that licenses stored in it are isolated by app. The default HDS also includes Indiv data and any persistent licenses that may be acquired. For this reason, Microsoft recommends that it not be deleted.</p>
+<p>IE11 uses the default HDS for normal EME sessions, and specifies a separate HDS for In Private browsing using the Microsoft PlayReady HDS path feature. That allows the In Private HDS to be deleted with no impact on Indiv data or persistent licenses.</p>
+<p>Browsers can do the same thing using the optional <em>cdmStorePath</em> parameter of <a href="https://msdn.microsoft.com/en-us/library/Dn449732" data-linktype="external"><strong>IMFMediaEngineClassFactory2::CreateMediaKeys2</strong></a> to specify the directory path the Microsoft PlayReady CDM.</p>
+<pre><code>HRESULT CreateMediaKeys2(  
+        [annotation("_In_")] BSTR keySystem,  
+        [annotation("_In_")] BSTR defaultCdmStorePath,  
+        [annotation("_In_opt_")] BSTR inprivateCdmStorePath,  
+        [annotation("_COM_Outptr_")] IMFMediaKeys **ppKeys  
+        );
+</code></pre>
+<p>Windows Internet Explorer deletes the entire <em>cdmStorePath</em> directory when the In Private session ends. This means that any persistent licenses stored during In Private are deleted.</p>
+<h3 id="tab-suspension">Tab suspension</h3>
+<p>IE11 implements tab suspension to help minimize power consumption when users are using the browser.</p>
+<p>Tab Suspension allows browser tabs to be separately managed for background operation. Using tab suspension, Windows can manage demands on CPU when browsers have many tabs open.</p>
+<p>Some key systems require notification before being suspended, including Microsoft PlayReady. Before suspending a tab, browsers should perform the following steps for each unique key system running in the tab:</p>
+<ol>
+<li><p>Create a new Media Keys instance for the key system in the frame process.</p>
+</li>
+<li><p>Call <a href="https://msdn.microsoft.com/en-us/library/Dn280723" data-linktype="external"><strong>IMFMediaKeys::GetSuspendNotify</strong></a> to retrieve the key system’s suspend handler. The key system may return the <strong>HRESULTE_NOTIMPL</strong> when it does not need a suspend handler.</p>
+</li>
+<li><p>Before suspending the tab, call <a href="https://msdn.microsoft.com/en-us/library/Dn280682" data-linktype="external"><strong>IMFCdmSuspendNotify::Begin</strong></a>. If the suspend handler returns anything other than <strong>S_OK</strong>, abort the tab suspension and try again in a few minutes.</p>
+</li>
+<li><p>After suspending the tab, call <a href="https://msdn.microsoft.com/en-us/library/Dn280683" data-linktype="external"><strong>IMFCdmSuspendNotify::End</strong></a>.</p>
+</li>
+<li><p>Release the suspend handler and media keys created by the frame process.</p>
+</li>
+</ol>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn466732(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn466732(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn466732(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

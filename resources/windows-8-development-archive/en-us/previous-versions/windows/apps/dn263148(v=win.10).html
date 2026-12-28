@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add in-app purchases to a DirectX game - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="hh452744(v=win.10).html">Develop games</a><span class="oa-sep">&rsaquo;</span><span>Prepare your Windows Store DirectX game programming environment</span><span class="oa-sep">&rsaquo;</span><a href="dn166862(v=win.10).html">Add Windows Store features for DirectX 11 games</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a oa-ancestor" href="hh452744(v=win.10).html">Develop games</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Prepare your Windows Store DirectX game programming environment</span><ul class="oa-lvl"><li><a class="oa-a" href="dn166876(v=win.10).html">Prepare your Windows Store DirectX game programming environment</a></li><li><a class="oa-a oa-ancestor" href="dn166862(v=win.10).html">Add Windows Store features for DirectX 11 games</a><ul class="oa-lvl"><li><a class="oa-a" href="dn602564(v=win.10).html">Optimize performance for Windows Store Direct3D 11 apps with CoreDispatcher</a></li><li><a class="oa-a" href="dn166859(v=win.10).html">Add an app bar to a DirectX game</a></li><li><a class="oa-a" href="dn166858(v=win.10).html">Add your privacy policy in the settings charm to a DirectX game</a></li><li><a class="oa-a oa-current" href="dn263148(v=win.10).html" aria-current="page">Add in-app purchases to a DirectX game</a></li></ul></li><li><a class="oa-a" href="hh452788(v=win.10).html">Prepare your Windows game for publishing</a></li><li><a class="oa-a" href="dn166872(v=win.10).html">Port from DirectX 9 to Windows Store</a></li><li><a class="oa-a" href="dn166874(v=win.10).html">Port from OpenGL ES 2.0 to Direct3D 11.1</a></li><li><a class="oa-a" href="hh465149(v=win.10).html">DirectX game development and sample walkthroughs</a></li><li><a class="oa-a" href="hh465158(v=win.10).html">JavaScript support for Windows Store games</a></li><li><a class="oa-a" href="jj712230(v=win.10).html">Reversi, a Windows Store game in XAML, C#, and C++</a></li><li><a class="oa-a" href="dn194515(v=win.10).html">Additional game programming resources</a></li><li><a class="oa-a" href="dn344644(v=win.10).html">Windows 8.1 x86 and x64 graphics driver availability status</a></li></ul></li></ul></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Add in-app purchases to a DirectX game</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>You can offer products and features for players to buy while playing your Windows Store game. In this topic, we'll show you how to enable these offers in your game. This topic walks through an example to explore the required code, what the player should experience, and how to test an in-game purchase (with test code).</p>
+<p><strong>Note</strong>&nbsp;&nbsp;A customer can only make an in-game purchase if they've purchased a full version of your game.</p>
+<p>&nbsp;</p>
+<h2 id="enabling-in-game-purchases">Enabling in-game purchases</h2>
+<p>This topic shows code that can be added to the Marble Maze sample. This sample is a game in which the player rolls a marble across a board; when the game starts, the marble is white. This code allows the player to buy a different color marble while playing the game.</p>
+<p>The way to initiate the process of in-game purchasing depends on the design of your game. This example uses an app bar button to start the purchase. Here is the XAML code for the app bar button.</p>
+<pre><code class="lang-xaml">&lt;Button Style="{StaticResource AppBarButtonStyle}" 
+        AutomationProperties.Name="Change Marble" 
+        Click="ChangeMarbleButton_Click"&gt;
+    &lt;Button.ContentTemplate&gt;
+        &lt;DataTemplate&gt;
+            &lt;Path   Stroke="{Binding Foreground, RelativeSource={RelativeSource Mode=TemplatedParent}}" 
+                    Fill="White"
+                    Width="20" Height="20" StrokeThickness="2" Stretch="Uniform"&gt;
+                &lt;Path.Data&gt;
+                    &lt;EllipseGeometry Center="10,10" RadiusX="20" RadiusY="20" /&gt;
+                &lt;/Path.Data&gt;
+            &lt;/Path&gt;
+        &lt;/DataTemplate&gt;
+    &lt;/Button.ContentTemplate&gt;
+&lt;/Button&gt;
+</code></pre>
+<p>And, here is how the app bar and the initial (free) marble look in the sample.</p>
+<p><img src="images/dn263148.marbleappbar(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The app bar button triggers the <strong>ChangeMarbleButton_Click</strong> event handler. This example here shows the event handler.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;This code is for an actual in-game purchase. We'll show you code to test a purchase in the Simulating a purchase section later in this topic.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-cpp">// Get the license info
+// The next line is commented out for testing.
+auto licenseInformation = CurrentApp.LicenseInformation;
+
+// The next line is commented out for production/release.
+// auto  licenseInformation = CurrentAppSimulator::LicenseInformation;
+
+// Check to see if the player already owns the item.
+if (!licenseInformation-&gt;ProductLicenses-&gt;Lookup("blueMarble")-&gt;IsActive)
+{
+    // The player does not own the item. Purchase the marble.
+    concurrency::task&lt;Platform::String^&gt; purchaseOperation(CurrentApp::RequestProductPurchaseAsync("blueMarble", false));
+    purchaseOperation.then([this](task&lt;Platform::String^&gt; previousTask)
+    {
+        try 
+        { 
+            // This line raises an exception if the purchase fails.
+            previousTask.get(); 
+            auto licenseInformation = CurrentApp::LicenseInformation; 
+            if (licenseInformation-&gt;ProductLicenses-&gt;Lookup("blueMarble")-&gt;IsActive) 
+            { 
+                // Marble purchased.
+                m_renderer.SwitchMarble();
+            } 
+            else 
+            { 
+                // Marble not purchased.
+                // Notify the player.
+            } 
+        } 
+        catch(Platform::Exception^ exception) 
+        { 
+            // Purchase failed.
+            // Notify the player.
+        } 
+        });
+}
+else
+{
+    // The player does own the item.
+    // Switch the marble color.
+    m_renderer.SwitchMarble();
+}
+
+// Close the app bar.
+bottomAppBar-&gt;IsOpen = false;
+</code></pre>
+<p>The code in the preceding example first checks to see if the player already has the "blueMarble" product by using the <a href="https://msdn.microsoft.com/library/hh779785" data-linktype="external"><strong>CurrentApp::LicenseInformation::ProductLicenses::IsActive</strong></a> method. If the player doesn't have it, the code starts an asynchronous <a href="https://msdn.microsoft.com/en-us/library/Hh779780" data-linktype="external"><strong>RequestProductPurchaseAsync</strong></a> task.</p>
+<p>At this point, the <a href="https://msdn.microsoft.com/library/br225197" data-linktype="external"><strong>Windows.ApplicationModel.Store</strong></a> API presents a series of standard prompts to help the player buy the in-game product. The In-game purchase experience section of this topic demonstrates the experience for a player getting a different color marble.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The experience for testing a purchase during development is different. We'll walk through the testing experience in Simulating a purchase later in this topic.</p>
+<p>&nbsp;</p>
+<p>The task will return successfully whether the player confirms the purchase or not. So, when the task returns you must check to see if the product is active by calling the <a href="https://msdn.microsoft.com/library/hh779785" data-linktype="external"><strong>IsActive</strong></a> method again. However, if an error occurs during the purchase, the call to <code>previousTask.get()</code> raises an exception. Catch this exception in your code and handle it as a failed purchase.</p>
+<p>Now that the player has purchased the different color marble, our example displays the new marble. You must display the player's new purchase right away.</p>
+<h2 id="simulating-a-purchase">Simulating a purchase</h2>
+<p>In order to test your in-game purchase functionality, you must simulate a purchase. Testing requires you to change every reference of <a href="https://msdn.microsoft.com/library/hh779765" data-linktype="external"><strong>CurrentApp</strong></a> to <a href="https://msdn.microsoft.com/en-us/library/Hh779766" data-linktype="external"><strong>CurrentAppSimulator</strong></a> in your code. The example here shows the body of the event handler from the previous section with the changes necessary for simulating a purchase.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;You can use preprocessor directives and #ifdefs to change to simulation mode more easily.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-cpp">// Get the license info
+// The next line is commented out for testing.
+// auto licenseInformation = CurrentApp.LicenseInformation;
+
+// The next line is commented out for production/release.       
+auto  licenseInformation = CurrentAppSimulator::LicenseInformation;
+
+// Check to see if the player already owns the item.
+if (!licenseInformation-&gt;ProductLicenses-&gt;Lookup("blueMarble")-&gt;IsActive)
+{
+    // The player does not own the item. Purchase the marble.
+    concurrency::task&lt;Platform::String^&gt; purchaseOperation(CurrentAppSimulator::RequestProductPurchaseAsync("blueMarble", false));
+    purchaseOperation.then([this](task&lt;Platform::String^&gt; previousTask)
+    {
+        try 
+        { 
+            // This line raises an exception if the purchase fails.
+            previousTask.get(); 
+            auto licenseInformation = CurrentAppSimulator::LicenseInformation; 
+            if (licenseInformation-&gt;ProductLicenses-&gt;Lookup("blueMarble")-&gt;IsActive) 
+            { 
+                // Marble purchased.
+                m_renderer.SwitchMarble();
+            } 
+            else 
+            { 
+                // Marble not purchased.
+            } 
+        } 
+        catch(Platform::Exception^ exception) 
+        { 
+            // Purchase failed.
+        } 
+        });
+}
+else
+{
+    // The player does own the item.
+    // Switch the marble color.
+    m_renderer.SwitchMarble();
+}
+
+// Close the app bar.
+bottomAppBar-&gt;IsOpen = false;
+</code></pre>
+<p>When this code runs, the following test dialog is shown:</p>
+<p><img src="images/dn263148.marblesim(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>If you select <strong>Continue</strong>, the simulated purchase returns successfully. This is equivalent to the customer selecting <strong>Buy</strong> and paying for the product.</p>
+<p>If you select <strong>Cancel</strong>, the simulated purchase returns unsuccessfully. This is equivalent to the customer selecting <strong>Cancel</strong> or not paying for the product.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;In both cases, you must return the error code <strong>S_OK</strong>. The <a href="https://msdn.microsoft.com/library/br225197" data-linktype="external"><strong>Windows.ApplicationModel.Store</strong></a> API returns <strong>S_OK</strong> in both cases.</p>
+<p>&nbsp;</p>
+<h2 id="in-game-purchase-experience">In-game purchase experience</h2>
+<p>The <a href="https://msdn.microsoft.com/library/br225197" data-linktype="external"><strong>Windows.ApplicationModel.Store</strong></a> APIs display a standard set of prompts that confirm the purchase and payment.</p>
+<p>When the player chooses to purchase an item from the game, <a href="https://msdn.microsoft.com/library/br225197" data-linktype="external"><strong>Windows.ApplicationModel.Store</strong></a> queries the Windows Store for current info, such as the price of the item:</p>
+<p><img src="images/dn263148.marbleprice(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Then it displays the confirmation prompt:</p>
+<p><img src="images/dn263148.marbleconfirm(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The description the confirmation prompt displays is the description that you entered in the <strong>Description</strong> page for the in-game offer. For info about this description see <a href="https://msdn.microsoft.com/en-us/library/Hh694076" data-linktype="external">What to include in your app's description</a>.</p>
+<p>After the player clicks <strong>Yes</strong>, they must sign in to their Microsoft accountto confirm their identity. The player must do this for each in-app purchase to prevent fraudulent and unintentional purchases.</p>
+<p><img src="images/dn263148.marbleprocessing(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>After the purchase and the player's identity have been confirmed, payment for the purchase is processed using the player's default payment method. The player configures their default payment method in their Windows Store settings.</p>
+<p>When the transaction completes, a final confirmation prompt is given, and the customer clicks <strong>Close</strong> to return to the game.</p>
+<p><img src="images/dn263148.marblethankyou(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>At this point you must confirm that the purchase was successful and, if so, immediately perform the steps to implement the purchase. For example, you may need to add a new item to the player's inventory, or add a new menu option to enable a different theme. In this example, we display the marble in a new color:</p>
+<p><img src="images/dn263148.marbleblue(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh694067(v=win.10).html" data-linktype="external">Enable in-app purchases from your app (Windows)</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263148(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263148(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263148(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

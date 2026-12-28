@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creating trial apps for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="ff967558(v=vs.105).html" aria-current="page">Creating trial apps for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="hh286402(v=vs.105).html">How to implement a trial experience in an app for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="hh286399(v=vs.105).html">Advertising in apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj206949(v=vs.105).html">In-app purchase for Windows Phone 8</a></li><li><a class="oa-a" href="gg442301(v=vs.105).html">Updating apps in the Store for Windows Phone 8</a></li><li><a class="oa-a" href="ff967553(v=vs.105).html">How to link to Store content Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Creating trial apps for Windows Phone 8</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>You can design and implement a trial mode of your app in the Windows Phone Store. Experience shows that users enjoy trying out new products and are much more likely to buy an app if they have been able to try it before buying.</p>
+<p>The Windows&nbsp;Phone app platform makes it easy for you to provide trial and full versions of your apps within a single XAP package. Users who want to buy an app they are trying out can seamlessly access the familiar Store purchase experience from within the trial app.</p>
+<p>There are no restrictions around how you design the trial experience for your app. You can determine the extent of functionality that you want to expose to your user, whether the trial mode is of a limited duration, or how you want to encourage your user to buy your app. You can also determine whether an app’s data and state are maintained if a user chooses to purchase a trial app.</p>
+<p>When you submit your trial mode app to the Store, check the <strong>Trial Application</strong> box and the Store client will display a <strong>Try</strong> option view on the app’s detail page.</p>
+<p>This topic contains the following sections.</p>
+<ul>
+<li><a href="">Try-and-Buy overview</a></li>
+<li><a href="">Trial mode testing overview</a></li>
+<li><a href="">Trial app best practices</a></li>
+</ul>
+<h2 id="try-and-buy-overview">Try-and-Buy overview</h2>
+<p>To implement a trial mode for your app you must define and implement how trial behavior differs from full mode behavior. To run in the correct mode when executed by a user, your code must determine whether the app is running with trial or with full execution rights. To provide a purchase path your code must launch the Store client.</p>
+<p>The trial/full state of a user’s execution rights for an app are maintained in a license. When a user tries your app, it is installed on their phone along with a license that grants them the right to try the app. Trial licenses do not expire but when a user purchases an app they have been trying a full license is downloaded. The full license replaces the trial license and grants full rights to the app.</p>
+<p>To determine whether the license in place at run time is trial or full execution rights, Windows&nbsp;Phone supplies methods that return true if the app is running under a trial license and false if the app has been purchased and is running under a full license.</p>
+<p>To allow a trial user to purchase your app Windows&nbsp;Phone supplies methods that open the Store client to the app’s purchase page.</p>
+<p>XNA&nbsp;Framework developers should use the <a href="https://go.microsoft.com/fwlink/?linkid=201006" data-linktype="external">GamerServices.Guide</a> class to build your try and buy experience. Use the <a href="https://go.microsoft.com/fwlink/?linkid=201000" data-linktype="external">Guide.IsTrialMode</a> property to get current license mode and the <a href="https://go.microsoft.com/fwlink/?linkid=201002" data-linktype="external">Guide.ShowMarketplace</a> method to initiate the purchase experience.</p>
+<p>Windows&nbsp;Phone apps can use the XNA&nbsp;Framework methods described above or use the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.marketplace.licenseinformation.istrial(v=VS.105)" data-linktype="external">IsTrial()()()</a> method to get current license state directly, and the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.tasks.marketplacedetailtask.show(v=VS.105)" data-linktype="external">Show()()()</a> method of the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.tasks.marketplacedetailtask(v=VS.105)" data-linktype="external">MarketplaceDetailTask</a> class to initiate the purchase experience. To understand the trade-offs between choices see the Trial mode testing overview section below.</p>
+<h2 id="trial-mode-testing-overview">Trial mode testing overview</h2>
+<p>Determining trial state and navigation to the Store for purchase must be simulated by your code when you are testing or debugging your app. Methods for this functionality do not work in debug or testing mode because required licensing and Windows Phone Store ID properties are not created until after your app is complete and submitted.</p>
+<p>XNA&nbsp;Framework apps should always use the <a href="https://go.microsoft.com/fwlink/?linkid=201006" data-linktype="external">GamerServices.Guide</a> class for these functions. This class has built in trial and purchase simulation features. For more information, see <a href="https://go.microsoft.com/fwlink/?linkid=206578" data-linktype="external">Simulating Trial Mode for Marketplace Content</a>.</p>
+<p>Windows&nbsp;Phone apps can also use the GamerServices.Guide class or implement their own custom behavior. Using the <strong>GamerServices.Guide</strong> calls in a Windows&nbsp;Phone app may save some work simulating trial license state during debug and testing. Using the <strong>LicenseInformation.IsTrial</strong> and <strong>MarketplaceDetailTask.Show</strong> methods allows more opportunity to customize your trial testing and debugging methods.</p>
+<h2 id="trial-app-best-practices">Trial app best practices</h2>
+<p>This section describes the best practices you should consider when you create a trial app.</p>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><img src="images/jj206940.alert_caution(en-us,vs.105).gif" title="Important note" class="note" data-linktype="relative-path"><strong>Important Note:</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Cache license state if you check trial state frequently. Note that the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.marketplace.licenseinformation.istrial(v=VS.105)" data-linktype="external">IsTrial()()()</a> method and the <a href="https://go.microsoft.com/fwlink/?linkid=201000" data-linktype="external">Guide.IsTrialMode</a> property are designed to be event-driven. A typical call takes approximately 60 milliseconds or more.</p></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p>XNA apps should always use <a href="https://go.microsoft.com/fwlink/?linkid=201006" data-linktype="external">GamerServices.Guide</a> class to implement trial mode.</p>
+</li>
+<li><p>When setting the <a href="https://go.microsoft.com/fwlink/?linkid=195345" data-linktype="external">Guide.SimulateTrialMode</a> flag to TRUE, always enclose it in an <strong>#if DEBUG/#endif</strong> statement.</p>
+</li>
+<li><p>Check the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.marketplace.licenseinformation.istrial(v=VS.105)" data-linktype="external">IsTrial()()()</a> state when your app loads or resumes.</p>
+<p>You can avoid some potential trial design flaws especially if you cache the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.marketplace.licenseinformation.istrial(v=VS.105)" data-linktype="external">IsTrial()()()</a> state.</p>
+</li>
+<li><p>Do not rely on usage time limited trials to protect your app’s value.</p>
+<p>Typically, it is best to protect the value of your full mode app by limiting trial access to key code paths. A user may uninstall and retry an app without restriction so a trial design that offers full mode behavior for a limited time provides only inconvenience as a barrier to reuse.</p>
+</li>
+<li><p>Provide a way for users to buy your trial app before the end-of-trial.</p>
+</li>
+<li><p>Make sure that you help users understand why they want to buy your app, perhaps, by implementing your trial limit at a point in the app where they will naturally want more.</p>
+<p>For example, let users experience the first level of game play and require them to purchase the app to play higher levels, retain points, or to connect to a gaming service.</p>
+</li>
+</ul>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff967558(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff967558(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/ff967558(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

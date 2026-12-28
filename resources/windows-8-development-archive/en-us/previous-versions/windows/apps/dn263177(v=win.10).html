@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to connect to Windows Live using the C++ REST SDK - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229573(v=win.10).html">Connecting to networks and web services</a><span class="oa-sep">&rsaquo;</span><span>Using Windows Live Services to personalize apps</span><span class="oa-sep">&rsaquo;</span><a href="hh770854(v=win.10).html">Using Windows Live Services to personalize apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a oa-ancestor" href="br229573(v=win.10).html">Connecting to networks and web services</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Adding support for networking</span></li><li><span class="oa-a oa-nolink">Connecting to web services</span></li><li><span class="oa-a oa-nolink">Connecting with sockets</span></li><li><span class="oa-a oa-nolink">Connecting with WebSockets</span></li><li><span class="oa-a oa-ancestor oa-nolink">Using Windows Live Services to personalize apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh770854(v=win.10).html">Using Windows Live Services to personalize apps</a><ul class="oa-lvl"><li><a class="oa-a" href="hh920270(v=win.10).html">Quickstart: Personalizing your app</a></li><li><a class="oa-a oa-current" href="dn263177(v=win.10).html" aria-current="page">How to connect to Windows Live using the C++ REST SDK</a></li><li><a class="oa-a" href="hh968445(v=win.10).html">Requirements for Microsoft account sign-in</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Connecting to mobile services</span></li><li><span class="oa-a oa-nolink">Proximity and tapping</span></li><li><span class="oa-a oa-nolink">Accessing network connection state and managing network costs</span></li><li><span class="oa-a oa-nolink">Accessing and managing syndicated content</span></li></ul></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to connect to Windows Live using the C++ REST SDK</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>In a C++ Windows Runtime app, you use the Live SDK <a href="https://msdn.microsoft.com/en-us/library/Dn631844" data-linktype="external">REST reference</a> directly to connect to Windows Live services. C++ apps can't use the Live SDK (Microsoft.Live.DLL) because that SDK is only for .NET projects. However, the <a href="https://msdn.microsoft.com/library/jj988008(v=vs.120).aspx" data-linktype="external">C++ REST SDK</a>, which is included in Microsoft Visual Studio, provides a convenient native C++ API for making REST calls. This tutorial shows how to use the C++ REST SDK to sign into Microsoft OneDrive, which is one of the Live services, and then upload and download photos. It also demonstrates a best practice for connected apps—users can sign in, sign out, and know their connected status at all times.</p>
+<p>For general guidelines about the online connection experience, see <a href="hh968443(v=win.10).html" data-linktype="external">Guidelines for the Microsoft online experience</a>. Although the code examples in that article use C# with the Live SDK, and Javascript with the WL object, the guidelines are still relevant for C++ apps that use the Live REST endpoints directly.</p>
+<p><strong>Important</strong>&nbsp;&nbsp;The tutorial in this topic demonstrates a Windows Store app. You can also use the C++ REST SDK with a Windows Phone Store app.</p>
+<p>&nbsp;</p>
+<h2 id="what-you-need-to-know">What you need to know</h2>
+<h3 id="technologies">Technologies</h3>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/jj988008(v=vs.120).aspx" data-linktype="external">C++ REST SDK</a></li>
+</ul>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Visual Studio</li>
+<li>A Windows Store developer account.</li>
+<li>This tutorial assumes you have a basic familiarity with Windows Store apps written in C++. If that's not the case, consider starting with <a href="dn263168(v=win.10).html" data-linktype="relative-path">Hello World in C++</a> before attempting to work through this topic.</li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-reserve-an-app-name">Step 1: Reserve an app name</h3>
+<p>Before your app can connect to Live, it must be registered with the Windows Store. To register your app, you need to complete the first step in the submission process, which is to reserve the app's name.</p>
+<ol>
+<li>Navigate to your dashboard in the Windows Developer Center. If you are not already signed in, you will be prompted to do so.</li>
+<li>Click on the "Submit an app" link.</li>
+<li>Follow the instructions to reserve a unique name for your app. When this step shows as complete you will be able to connect to Live.</li>
+</ol>
+<h3 id="step-2-associate-the-app-with-the-windows-store">Step 2: Associate the app with the Windows Store</h3>
+<ol>
+<li>Create a new C++ Windows Store project using the Blank template and call it <strong>MyLiveApp</strong>. In the real world, you can give your project any name you like and use any project template.</li>
+<li>On the main menu, choose <strong>Store</strong> (or <strong>Project | Store</strong> depending on which edition of Visual Studio you are using) and then <strong>Associate App with the Store</strong>. Follow the wizard instructions to associate your app with the name you just reserved. Visual Studio will update the project's <strong>.appxmanifest</strong> file with the Package Display Name, Package Name, and other values based on your selection. It also gives your app the key it will need to connect to Live.</li>
+</ol>
+<h3 id="step-3-add-a-reference-to-the-c-rest-sdk">Step 3: Add a reference to the C++ REST SDK</h3>
+<ol>
+<li>Under <strong>Project | Properties</strong>, click the <strong>Add New Reference</strong> button to show the <strong>Add Reference</strong> dialog.</li>
+<li>In the left pane, expand the <strong>Windows</strong> node and then select <strong>Extensions</strong>. In the middle pane, check the box next to <strong>C++ REST SDK for Windows Store apps</strong>.</li>
+</ol>
+<h3 id="step-4-add-live_connecth-to-the-project">Step 4: Add live_connect.h to the project</h3>
+<p>The live_connect.h header file provides a convenient wrapper for connecting to Windows Live services, and is part of a sample project in the C++ REST SDK. Currently it is not an official SDK header and so it is not located in the include folder. We have to add its contents manually to our new project and modify it just a little.</p>
+<ol>
+<li><p>On the main menu, select <strong>Project | Add new Item</strong> and then select Header File (.h). Name the file "live_connect_MyLiveApp.h" (or whatever you like) and click OK.</p>
+</li>
+<li><p>Copy the contents of the live_connect.h file from the C++ REST SDK Code Gallery page <a href="http://casablanca.codeplex.com/sourcecontrol/latest" data-linktype="external">here</a> and paste them into the new file you just created, overwriting any existing content in the file.</p>
+</li>
+<li><p>Delete all the include statements and replace them with these:</p>
+<pre><code class="lang-cpp">#include &lt;basic_types.h&gt;
+#include &lt;http_client.h&gt;
+#include &lt;streams.h&gt;
+#include &lt;filestream.h&gt;
+</code></pre>
+<p>Basically we removed collection.h and pplxtasks.h because we already include collection.h and ppltasks.h in pch.h. For the rest, we modified the search path so that they will be found in the C++ REST Extension SDK folder (under \Program Files (x86)\Microsoft SDKs\...).</p>
+</li>
+<li><p>Add the following public member function to the live_client class:</p>
+<pre><code class="lang-cpp">/// &lt;summary&gt;
+/// Indicates whether the user is able to sign out of the app.
+/// &lt;/summary&gt;
+bool can_sign_out()
+{
+    return m_authenticator-&gt;CanSignOut;
+}
+</code></pre>
+</li>
+</ol>
+<h3 id="step-5-create-the-data-model">Step 5: Create the data model</h3>
+<p>The app retrieves user, album and photo data, so we create two classes to represent those objects. We also need data members to store the connection status. The data classes are declared as Bindable because the ListView objects are data-bound to them. We encapsulate the data classes as members in a single DataModel class, which we will then store as a global resource, and set as the DataContext for the MainPage.</p>
+<ol>
+<li><p>Add the following data classes to the MyLiveApp namespace in app.xaml.h:</p>
+<pre><code class="lang-cpp">    [Windows::UI::Xaml::Data::Bindable]
+    public ref class Album sealed
+    {
+    public:
+        property Platform::String^ Name;
+        property Platform::String^ ID;
+        property int Count;
+        property Windows::Foundation::Uri^ Link;
+    };
+
+    [Windows::UI::Xaml::Data::Bindable]
+    public ref class SkyDrivePhoto sealed
+    {
+    public:
+        property Platform::String^ Name;
+        property Platform::String^ ID;
+        property Platform::String^ ParentID;
+        property Platform::String^ PhotoSource;
+    };
+
+    [Windows::UI::Xaml::Data::Bindable]
+    public ref class Me sealed
+    {
+    public:
+        property Platform::String^ Id;
+        property Platform::String^ Name;
+        property Platform::String^ FirstName;
+        property Platform::String^ LastName;
+        property Platform::String^ Gender;
+        property Platform::String^ Locale;
+        property Platform::String^ UpdatedTime;
+    };
+
+    [Windows::UI::Xaml::Data::Bindable]
+    public ref class DataModel sealed : Windows::UI::Xaml::Data::INotifyPropertyChanged
+    {
+    public:
+        DataModel()
+        {
+            Status = "You're not signed in.";
+            AlbumDataSource = ref new Platform::Collections::Vector&lt;Album^&gt;();
+            PhotoDataSource = ref new Platform::Collections::Vector&lt;SkyDrivePhoto^&gt;();
+        }
+
+        property  Windows::Foundation::Collections::IVector&lt;Album^&gt;^ AlbumDataSource;
+        property  Windows::Foundation::Collections::IVector&lt;SkyDrivePhoto^&gt;^ PhotoDataSource;
+
+        property Platform::String^ Status
+        {
+            void set(Platform::String^ str)
+            {
+                _status = str;
+                PropertyChanged(this, ref new Windows::UI::Xaml::Data::PropertyChangedEventArgs("Status"));
+            }
+
+            Platform::String^ get(){ return _status; }
+        }
+
+        property Platform::String^ UserName
+        {
+            void set(Platform::String^ str)
+            {
+                _userName = str;
+                PropertyChanged(this, ref new Windows::UI::Xaml::Data::PropertyChangedEventArgs("UserName"));
+            }
+
+            Platform::String^ get(){ return _userName; }
+        }
+
+        virtual event Windows::UI::Xaml::Data::PropertyChangedEventHandler^ PropertyChanged;
+
+    internal:
+        property web::live::live_client&amp; LiveClient
+        {
+            web::live::live_client&amp; get()
+            {
+                return _liveClient;
+            }
+        }
+    private:
+        Platform::String^ _status;
+        Platform::String^ _userName;
+        web::live::live_client _liveClient;
+    };
+</code></pre>
+<p>Note that we also store an instance of the <code>web::live::live_client</code> class (defined in live_connect.h) here in the app class, so that it remains in memory for the lifetime of the app. This design is not required but it makes sense in this case because the only purpose of this app is to connect to OneDrive.</p>
+</li>
+<li><p>Add this code to app.xaml, just before the closing &lt;/Application&gt; tag. This markup causes the DataModel class to be instantiated when the app starts up:</p>
+<pre><code class="lang-xaml"> &lt;Application.Resources&gt;
+    &lt;local:DataModel x:Key="dataModel"&gt;&lt;/local:DataModel&gt;
+&lt;/Application.Resources&gt;
+</code></pre>
+<p>No changes to app.xaml.cpp are required.</p>
+</li>
+</ol>
+<h3 id="step-6-create-the-user-interface-main-page">Step 6: Create the user interface main page</h3>
+<p>In this example, we'll create a simple user interface with a single page to display the user's OneDrive photo albums, photos, their connection status, and a <a href="https://msdn.microsoft.com/en-us/library/Dn252814" data-linktype="external"><strong>SettingsFlyout</strong></a> to enable the user to sign in or out, and to view the app's Privacy policy. The flyout is invoked from the Settings charm. In the main page, one <a href="https://msdn.microsoft.com/en-us/library/BR242878" data-linktype="external"><strong>ListView</strong></a> displays each album in the user's OneDrive, and another displays the photos in the selected album.</p>
+<ol>
+<li><p>Replace the existing markup in mainpage.xaml with this markup that declares two side-by-side ListViews and some buttons:</p>
+<pre><code class="lang-xaml">    &lt;Page
+    x:Class="MyLiveApp.MainPage"
+    xmlns="https://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="https://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:MyLiveApp"
+    xmlns:d="https://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="https://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"&gt;
+
+    &lt;Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"&gt;
+        &lt;Grid.RowDefinitions&gt;
+            &lt;RowDefinition&gt;&lt;/RowDefinition&gt;
+            &lt;RowDefinition&gt;&lt;/RowDefinition&gt;
+        &lt;/Grid.RowDefinitions&gt;
+        &lt;Grid.ColumnDefinitions&gt;
+            &lt;ColumnDefinition&gt;&lt;/ColumnDefinition&gt;
+            &lt;ColumnDefinition&gt;&lt;/ColumnDefinition&gt;
+        &lt;/Grid.ColumnDefinitions&gt;
+        &lt;StackPanel Grid.ColumnSpan="2" Margin="50,10,10,10"&gt;
+            &lt;TextBlock Margin="20,10,10,10" Style="{StaticResource TitleTextBlockStyle}" FontSize="48"&gt;C++ REST SDK and OneDrive&lt;/TextBlock&gt;
+            &lt;TextBlock x:Name="Status" Text="{Binding Path=Status}" FontSize="16" HorizontalAlignment="Right" Margin="10,40,10,10"&gt;&lt;/TextBlock&gt;
+            &lt;TextBlock TextWrapping="Wrap" Margin="10,20,20,20" FontSize="16"&gt;Sign in to your OneDrive account by invoking the Settings pane and choosing Account. 
+                The greeting in the upper right clearly shows the user that they are connected.&lt;/TextBlock&gt;
+            &lt;Button Click="GetAlbums_Click"&gt;Show my OneDrive albums&lt;/Button&gt;
+            &lt;Button Click="Upload_Click"&gt;Upload a photo to the selected album&lt;/Button&gt;
+            &lt;Button Click="Download_Click"&gt;Download the currently selected photo.&lt;/Button&gt;
+        &lt;/StackPanel&gt;
+        &lt;ListView
+                x:Name="ItemsListView"
+            Grid.Row="1"
+                ItemsSource="{Binding Path=AlbumDataSource}"
+            SelectionMode="Single"
+            SelectionChanged="ItemsListView_SelectionChanged"
+                IsItemClickEnabled="True"
+                ItemClick="ItemsListView_ItemClick"&gt;
+            &lt;ListView.ItemTemplate&gt;
+                &lt;DataTemplate&gt;
+                    &lt;StackPanel&gt;
+                        &lt;TextBlock Text="{Binding Name}" FontSize="24" Margin="5,0,0,0" TextWrapping="Wrap"/&gt;
+                        &lt;TextBlock Text="{Binding Count}" FontSize="16" Margin="15,0,0,0"/&gt;
+                    &lt;/StackPanel&gt;
+                &lt;/DataTemplate&gt;
+            &lt;/ListView.ItemTemplate&gt;
+        &lt;/ListView&gt;
+        &lt;ListView
+            Grid.Row="1"
+                    Grid.Column="1"
+                x:Name="ItemsDetailListView"
+            SelectionMode="Single"
+            SelectionChanged="ItemDetails_SelectionChanged"
+                ItemsSource="{Binding Path=PhotoDataSource}"
+                IsItemClickEnabled="True"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                ItemClick="ItemsDetailListView_ItemClick"
+                    Margin="10,10,10,10"&gt;
+            &lt;ListView.ItemTemplate&gt;
+                &lt;DataTemplate&gt;
+                    &lt;StackPanel&gt;
+                        &lt;TextBlock Text="{Binding Name}" FontSize="24" Margin="5,0,0,0" TextWrapping="Wrap"/&gt;
+                        &lt;TextBlock Text="{Binding ID}" FontSize="16" Margin="15,0,0,0"/&gt;
+                        &lt;TextBlock Text="{Binding ParentID}" FontSize="16" Margin="15,0,0,0"/&gt;
+                        &lt;Image Height="150" Width="225" Source="{Binding PhotoSource}"/&gt;
+                    &lt;/StackPanel&gt;
+                &lt;/DataTemplate&gt;
+            &lt;/ListView.ItemTemplate&gt;
+        &lt;/ListView&gt;
+    &lt;/Grid&gt;
+&lt;/Page&gt;
+</code></pre>
+<p>This page has two <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>Windows::UI::Xaml::Controls::TextBlock</strong></a> elements that show the user's name and connected status, and a <a href="https://msdn.microsoft.com/en-us/library/BR242878" data-linktype="external"><strong>Windows::UI::Xaml::Controls::ListView</strong></a> that displays the high-level folders in the user's Albums collection. Each ListView item is an Album object, which we define in app.xaml.h. We bind to the Name and Count properties. When an album is selected, the first 10 photos in it are downloaded and displayed in the ListView in Column 1. The user can select a photo and click the button to download it.</p>
+</li>
+<li><p>In MainPage.xaml.h, inside the namespace block, replace the class definition with this code:</p>
+<pre><code class="lang-cpp">    public ref class MainPage sealed
+    {
+    public:
+        MainPage();
+
+    protected:
+        virtual void OnNavigatedTo(Windows::UI::Xaml::Navigation::NavigationEventArgs^ e) override;
+        virtual void OnNavigatedFrom(Windows::UI::Xaml::Navigation::NavigationEventArgs^ e) override;
+
+    private:
+        void GetAlbums_Click(Platform::Object^ sender, Windows::UI::Xaml::RoutedEventArgs^ e);
+        Windows::Foundation::EventRegistrationToken commandsRequestedEventRegistrationToken;
+        void OnCommandsRequested(Windows::UI::ApplicationSettings::SettingsPane^ settingsPane, Windows::UI::ApplicationSettings::SettingsPaneCommandsRequestedEventArgs^ e);
+        void OnSettingsCommand(Windows::UI::Popups::IUICommand^ command);
+        void ItemsListView_ItemClick(Platform::Object^ sender, Windows::UI::Xaml::Controls::ItemClickEventArgs^ e);
+        void ItemsDetailListView_ItemClick(Platform::Object^ sender, Windows::UI::Xaml::Controls::ItemClickEventArgs^ e);
+        void Upload_Click(Platform::Object^ sender, Windows::UI::Xaml::RoutedEventArgs^ e);
+        void Download_Click(Platform::Object^ sender, Windows::UI::Xaml::RoutedEventArgs^ e);
+        void ItemsListView_SelectionChanged(Platform::Object^ sender, Windows::UI::Xaml::Controls::SelectionChangedEventArgs^ e);
+        void ItemDetails_SelectionChanged(Platform::Object^ sender, Windows::UI::Xaml::Controls::SelectionChangedEventArgs^ e);
+        int m_selectedAlbumIndex;
+        int m_selectedPhotoIndex;
+    };
+</code></pre>
+</li>
+<li><p>In MainPage.xaml.cpp, replace the entire file contents with this code:</p>
+<pre><code>//
+// MainPage.xaml.cpp
+// Implementation of the MainPage class.
+//
+
+#include "pch.h"
+#include "App.xaml.h"
+#include "MainPage.xaml.h"
+#include "SettingsFlyout.xaml.h"
+#include &lt;string&gt;
+
+using namespace MyLiveApp;
+using namespace concurrency;
+using namespace std;
+using namespace web;
+using namespace web::http;
+using namespace web::http::client;
+using namespace web::live;
+
+
+using namespace Windows::UI::ApplicationSettings;
+using namespace Windows::UI::Popups;
+
+using namespace Platform;
+using namespace Platform::Collections;
+using namespace Windows::Foundation;
+using namespace Windows::Foundation::Collections;
+using namespace Windows::Storage::Pickers;
+using namespace Windows::Storage;
+using namespace Windows::UI::Xaml;
+using namespace Windows::UI::Xaml::Controls;
+using namespace Windows::UI::Xaml::Controls::Primitives;
+using namespace Windows::UI::Xaml::Data;
+using namespace Windows::UI::Xaml::Input;
+using namespace Windows::UI::Xaml::Media;
+using namespace Windows::UI::Xaml::Navigation;
+
+// The Blank Page item template is documented at https://go.microsoft.com/fwlink/p/?LinkId=234238
+
+MainPage::MainPage()
+{
+    InitializeComponent();
+
+    // Initialize the DataContext for this page to
+    // enable the ListViews to data-bind to our collections.
+    DataContext = App::Current-&gt;Resources-&gt;Lookup("dataModel");
+}
+
+#pragma region settingsflyout
+
+void MainPage::OnNavigatedTo(Windows::UI::Xaml::Navigation::NavigationEventArgs^ e)
+{
+    this-&gt;commandsRequestedEventRegistrationToken = SettingsPane::GetForCurrentView()-&gt;CommandsRequested += ref new TypedEventHandler&lt;SettingsPane^, SettingsPaneCommandsRequestedEventArgs^&gt;(this, &amp;MainPage::OnCommandsRequested);
+}
+
+void MainPage::OnNavigatedFrom(Windows::UI::Xaml::Navigation::NavigationEventArgs^ e)
+{
+    SettingsPane::GetForCurrentView()-&gt;CommandsRequested -= this-&gt;commandsRequestedEventRegistrationToken;
+}
+
+void MainPage::OnCommandsRequested(SettingsPane^ settingsPane, SettingsPaneCommandsRequestedEventArgs^ e)
+{
+    UICommandInvokedHandler^ handler = ref new UICommandInvokedHandler(this, &amp;MainPage::OnSettingsCommand);
+    SettingsCommand^ accountCommand = ref new SettingsCommand("account", "Account", handler);
+    e-&gt;Request-&gt;ApplicationCommands-&gt;Append(accountCommand);
+}
+
+void MainPage::OnSettingsCommand(Windows::UI::Popups::IUICommand^ command)
+{
+    if (command-&gt;Label == "Account")
+    {
+        auto mySettings = ref new MyLiveApp::SettingsFlyout();
+        mySettings-&gt;Show();
+    }
+}
+
+#pragma endregion settingsflyout
+
+
+// Invoked when the user clicks on the "Show my OneDrive albums" button.
+// This function populates the ListView in Column 0.
+void MainPage::GetAlbums_Click(Platform::Object^ sender, Windows::UI::Xaml::RoutedEventArgs^ e)
+{
+    // The DataModel instance was created when the app started. Here we 
+    // retrieve it from the app resources Map.
+    DataModel^ dm = safe_cast&lt;DataModel^&gt;(App::Current-&gt;Resources-&gt;Lookup("dataModel"));
+
+    // Don't try getting albums if we're not signed in. You could
+    // modify this code to show a useful message to the user.
+    if (dm-&gt;LiveClient.authentication_token().length() == 0)
+    {
+        dm-&gt;Status == "Not signed in.";
+        return;
+    }
+
+    // Make an asynchronous call to OneDrive's REST interface to get the
+    // user's album info, which is formatted as JSON objects, then parse
+    // the JSON, create local objects and store them in the data model for this page.
+    dm-&gt;LiveClient.get(L"me/albums")
+        .then([this, dm](web::json::value v) 
+        {
+            for (const auto&amp; it : v[L"data"])
+            {
+                const  auto&amp; album = it.second;
+                Album^ a = ref new Album();
+                a-&gt;Name = ref new String(album[L"name"].as_string().c_str());
+                a-&gt;ID = ref new String(album[L"id"].as_string().c_str());
+                a-&gt;Count = album[L"count"].as_integer();
+                a-&gt;Link = ref new Uri(ref new String(album[L"link"].as_string().c_str()));
+                dm-&gt;AlbumDataSource-&gt;Append(a);
+            }
+        // Perform updates on the UI thread
+        // to avoid the E_RPC_WRONG_THREAD exception.
+        }, task_continuation_context::use_current())
+        .then([dm](task&lt;void&gt; t)
+    {
+        try
+        {
+            // Handle exceptions in task chain.
+            t.get();
+        }
+
+        catch (const http_exception&amp; e)
+        {
+            wostringstream str;
+            str &lt;&lt; hex &lt;&lt; e.error_code();
+            dm-&gt;Status = L"Not connected. HTTP error code: " + ref new String(str.str().c_str());
+        }
+
+        catch (const exception&amp; e)
+        {
+            wostringstream str;
+            str &lt;&lt; e.what();
+            dm-&gt;Status = L"Not connected. Error: " + ref new String(str.str().c_str());
+        }
+    }, task_continuation_context::use_current());
+}
+
+// When the user clicks on an album in the ItemsListView in Column 0, the ItemsDetailListView in Column 1
+// loads the first 10 photos from that album. This is an asynchronous operation and the photos
+// may take a few seconds, or longer, to appear.
+void MainPage::ItemsListView_ItemClick(Platform::Object^ sender, Windows::UI::Xaml::Controls::ItemClickEventArgs^ e)
+{
+    Album^ a = static_cast&lt;Album^&gt;(e-&gt;ClickedItem);
+    auto lv = static_cast&lt;ListView^&gt;(sender);
+    lv-&gt;SelectedItem = a;
+    DataModel^ dm = safe_cast&lt;DataModel^&gt;(App::Current-&gt;Resources-&gt;Lookup("dataModel"));
+
+    // Remove photo data from the last selected album
+    dm-&gt;PhotoDataSource-&gt;Clear();
+
+    // Limit the number of photos to retrieve to 10
+    String^ str = a-&gt;ID + L"/photos?limit=10";
+
+    // Call the REST API and retrieve the photo data
+    dm-&gt;LiveClient.get(str-&gt;Data()).then([this, dm](web::json::value v)
+    {
+        for (const auto&amp; it : v[L"data"])
+        {
+            const auto&amp; photo = it.second;
+            SkyDrivePhoto^ p = ref new SkyDrivePhoto();
+
+            // Picture metadata:
+            p-&gt;Name = ref new String(photo[L"name"].as_string().c_str());
+            p-&gt;ID = ref new String(photo[L"id"].as_string().c_str());
+            p-&gt;ParentID = ref new String(photo[L"parent_id"].as_string().c_str());
+
+            // The picture data:
+            p-&gt;PhotoSource = ref new String(photo[L"source"].as_string().c_str());
+
+            // Add the photo to the data model for this page. The ListView in Column 1
+            // data binds to PhotoDataSource and automatically displays the 
+            // photos as they are appended.
+            dm-&gt;PhotoDataSource-&gt;Append(p);
+        }
+    }, task_continuation_context::use_current()).then([dm](task&lt;void&gt; t)
+    {
+        try
+        {
+            // Handle exceptions in task chain.
+            t.get();
+        }
+
+        catch (const http_exception&amp; e)
+        {
+            wostringstream str;
+            str &lt;&lt; hex &lt;&lt; e.error_code();
+            dm-&gt;Status = L"Not connected. HTTP error code: " + ref new String(str.str().c_str());
+        }
+
+        catch (const exception&amp; e)
+        {
+            wostringstream str;
+            str &lt;&lt; e.what();
+            dm-&gt;Status = L"Not connected. Error: " + ref new String(str.str().c_str());
+        }
+    });
+}
+
+// Enables the user to select a photo from their local pictures library and upload it
+// to the specified OneDrive folder.
+void MyLiveApp::MainPage::Upload_Click(Platform::Object^ sender, Windows::UI::Xaml::RoutedEventArgs^ e)
+{
+    auto openPicker = ref new FileOpenPicker();
+    openPicker-&gt;ViewMode = PickerViewMode::Thumbnail;
+    openPicker-&gt;SuggestedStartLocation = PickerLocationId::PicturesLibrary;
+    openPicker-&gt;FileTypeFilter-&gt;Append(".jpg");
+    openPicker-&gt;FileTypeFilter-&gt;Append(".jpeg");
+    openPicker-&gt;FileTypeFilter-&gt;Append(".png");
+
+    DataModel^ dm = safe_cast&lt;DataModel^&gt;(App::Current-&gt;Resources-&gt;Lookup("dataModel"));
+    String^ path = dm-&gt;AlbumDataSource-&gt;GetAt(m_selectedAlbumIndex)-&gt;ID + L"/files/";
+    StorageFile^ file;
+    create_task(openPicker-&gt;PickSingleFileAsync()).then(
+        [this, dm, file, path](StorageFile^ f)
+    {
+        String^ s = path + f-&gt;Name;
+        return dm-&gt;LiveClient.upload(s-&gt;Data(), f);
+    }).then([](task&lt;web::json::value&gt; t)
+    {
+        try
+        {
+            auto a = t.get();
+        }
+
+        catch (Platform::Exception^ e)
+        {
+            auto v = e-&gt;Message;
+        }
+
+        catch (std::exception&amp; e)
+        {
+            auto x = e.what();
+        }
+    });
+}
+
+// Enables the user to select a photo from the ItemsDetailListView
+// and download it to the local Pictures folder.
+void MyLiveApp::MainPage::Download_Click(Platform::Object^ sender, Windows::UI::Xaml::RoutedEventArgs^ e)
+{
+
+    DataModel^ dm = safe_cast&lt;DataModel^&gt;(App::Current-&gt;Resources-&gt;Lookup("dataModel"));
+
+    if (dm-&gt;PhotoDataSource-&gt;Size == 0)
+    {
+        // If no photos have been loaded yet, do nothing.
+        return;
+    }
+    String^ path = dm-&gt;PhotoDataSource-&gt;GetAt(0)-&gt;ID;
+    String^ name = dm-&gt;PhotoDataSource-&gt;GetAt(0)-&gt;Name;
+    create_task(KnownFolders::PicturesLibrary-&gt;CreateFileAsync(name,
+        CreationCollisionOption::GenerateUniqueName))
+        .then([dm, path](StorageFile^ f)
+    {
+        dm-&gt;LiveClient.download(path-&gt;Data(), f);
+    });
+}
+
+void MyLiveApp::MainPage::ItemsDetailListView_ItemClick(Platform::Object^ sender, Windows::UI::Xaml::Controls::ItemClickEventArgs^ e)
+{
+    auto lv = static_cast&lt;ListView^&gt;(sender);
+    lv-&gt;SelectedItem = e-&gt;ClickedItem;
+}
+
+void MyLiveApp::MainPage::ItemsListView_SelectionChanged(Platform::Object^ sender, Windows::UI::Xaml::Controls::SelectionChangedEventArgs^ e)
+{
+    auto lv = static_cast&lt;ListView^&gt;(sender);
+    m_selectedAlbumIndex = lv-&gt;SelectedIndex;
+}
+
+void MyLiveApp::MainPage::ItemDetails_SelectionChanged(Platform::Object^ sender, Windows::UI::Xaml::Controls::SelectionChangedEventArgs^ e)
+{
+    auto lv = static_cast&lt;ListView^&gt;(sender);
+    m_selectedPhotoIndex = lv-&gt;SelectedIndex;
+}
+</code></pre>
+<p>The http_client.h header contains the C++ REST SDK functions and type definitions and they are defined in the web::* namespaces. Most of the code in this file is infrastructure to make the Settings flyout work. Only the GetAlbums_Click method is related to the REST call to OneDrive. This method requires that the user is already logged in. If that is not the case, the method returns and does nothing. The code for signing in is in SettingsFlyout.xaml.cpp.</p>
+</li>
+</ol>
+<h3 id="step-7-add-the-settingsflyout-and-the-login-logic">Step 7: Add the SettingsFlyout and the login logic</h3>
+<p>For connected apps, there are strong guidelines on how the UI should expose information about the state of the connection, and how it should enable users to sign in and sign out, and how it should expose the privacy statement. If your app enables user to sign in manually, then that UI belongs in a SettingsFlyout, as does your privacy statement. You should also enable users to sign out from Live, but you need to be aware that if a user is signed into Windows with a domain account that is linked to a Microsoft account, they will not be able to sign out of Live from your app. For example, assume a user has a domain account JoeUser@Contoso.com and he linked that account to his Microsoft account Joe1234@hotmail.com. Joe can use the app when signed in to his computer on the domain account, but he is not allowed to sign out of the app unless he logs out of the computer and logs in under his Microsoft account. We handle that case in this app by hiding the Sign out button if the user is not able to sign out.</p>
+<ol>
+<li><p>In Solution Explorer, right-click on the project node and choose Add New Item. In the dialog, scroll to the bottom and select SettingsFlyout. Accept the default name and click OK.</p>
+</li>
+<li><p>In SettingsFlyout.xaml, replace the outermost StackPanel with this code:</p>
+<pre><code>    &lt;!-- This StackPanel acts as a root panel for vertical layout of the content sections --&gt;
+
+    &lt;StackPanel x:Name="content1"&gt;
+        &lt;StackPanel Style="{StaticResource SettingsFlyoutSectionStyle}"&gt;
+            &lt;TextBlock Margin="0,0,0,25" x:Name="userName" Text="{Binding Path=UserName}" Style="{StaticResource BodyTextBlockStyle}"/&gt;
+            &lt;Button x:Name="signInBtn" Margin="-3,0,0,0" Content="Sign In" Click="SignInClick" Visibility="Collapsed"/&gt;
+            &lt;Button x:Name="signOutBtn" Margin="-3,0,0,0" Content="Sign Out" Click="SignOutClick" Visibility="Collapsed"/&gt;
+            &lt;TextBlock x:Name="signOutMessage" Visibility="Collapsed" Margin="10,10,10,10" TextWrapping="WrapWholeWords"&gt;"You are signed in with a domain account that is linked to your Microsoft account. To sign out from this app, you must unlink the Microsoft account from the domain account. Go to Settings, Change PC Settings, Accounts, and click Disconnect."&lt;/TextBlock&gt;
+        &lt;/StackPanel&gt;
+        &lt;StackPanel Style="{StaticResource SettingsFlyoutSectionStyle}"&gt;
+            &lt;Button Padding="-5,0,0,0" Content="View privacy statement" Click="Privacy_Click" HorizontalAlignment="Left"/&gt;
+        &lt;/StackPanel&gt;
+    &lt;/StackPanel&gt;
+</code></pre>
+</li>
+<li><p>In SettingsFlyout.xaml.h, replace the entire page contents with this:</p>
+<pre><code>//
+// SettingsFlyout.xaml.h
+// Declaration of the SettingsFlyout class
+//
+
+#pragma once
+#include "live_connect.h"
+#include "SettingsFlyout.g.h"
+
+namespace MyLiveApp
+{
+
+    [Windows::Foundation::Metadata::WebHostHidden]
+    public ref class SettingsFlyout sealed
+    {
+    public:
+        SettingsFlyout();
+    private:
+        void SignInClick(Platform::Object^ sender, Windows::UI::Xaml::RoutedEventArgs^ e);
+        void SignOutClick(Platform::Object^ sender, Windows::UI::Xaml::RoutedEventArgs^ e);
+        void backClick(Platform::Object^ sender, Windows::UI::Xaml::Controls::BackClickEventArgs^ e);
+        void Privacy_Click(Platform::Object^ sender, Windows::UI::Xaml::RoutedEventArgs^ e);
+        Windows::Foundation::EventRegistrationToken backClickEventRegistrationToken;
+        bool _isSecondContentLayer;
+    };
+}
+
+</code></pre>
+</li>
+<li><p>In SettingsFlyout.xaml.cpp, replace the entire file with this code:</p>
+<pre><code>
+//
+// SettingsFlyout.xaml.cpp
+// Implementation of the SettingsFlyout class
+//
+
+#include "pch.h"
+#include "SettingsFlyout.xaml.h"
+#include "MainPage.xaml.h"
+#include &lt;http_client.h&gt;
+
+#include &lt;string&gt;
+
+using namespace std;
+using namespace concurrency;
+
+using  namespace web;
+using  namespace web::http;
+using  namespace web::http::client;
+using  namespace web::live;
+using namespace Windows::Security::Authentication::OnlineId;
+
+
+using namespace MyLiveApp;
+
+using namespace Platform;
+using namespace Platform::Collections;
+using namespace Windows::Foundation;
+using namespace Windows::Foundation::Collections;
+using namespace Windows::UI::Xaml;
+using namespace Windows::UI::Xaml::Controls;
+using namespace Windows::UI::Xaml::Controls::Primitives;
+using namespace Windows::UI::Xaml::Data;
+using namespace Windows::UI::Xaml::Input;
+using namespace Windows::UI::Xaml::Media;
+using namespace Windows::UI::Xaml::Navigation;
+using namespace Windows::UI::Popups;
+
+
+// The Settings Flyout item template is documented at https://go.microsoft.com/fwlink/p/?LinkId=273769
+
+MyLiveApp::SettingsFlyout::SettingsFlyout()
+{
+    InitializeComponent();
+    DataModel^ dm = safe_cast&lt;DataModel^&gt;(Application::Current-&gt;Resources-&gt;Lookup("dataModel"));
+    DataContext = dm;
+
+    if (dm-&gt;LiveClient.can_sign_out())
+    {
+        // We are signed in. Show sign out button only.
+        signOutBtn-&gt;Visibility = Windows::UI::Xaml::Visibility::Visible;
+        signInBtn-&gt;Visibility = Windows::UI::Xaml::Visibility::Collapsed;
+    }
+    else
+    {
+        if (dm-&gt;LiveClient.authentication_token() == L"")
+        {
+            // We are signed out. Show the sign in button.
+            signOutBtn-&gt;Visibility = Windows::UI::Xaml::Visibility::Collapsed;
+            signInBtn-&gt;Visibility = Windows::UI::Xaml::Visibility::Visible;
+        }
+        else
+        {
+            // We are signed in but can't sign out from here because we are
+            // signed in with a linked domain account. In this case we need 
+            // to display just the sign out message.
+            signOutBtn-&gt;Visibility = Windows::UI::Xaml::Visibility::Collapsed;
+            signInBtn-&gt;Visibility = Windows::UI::Xaml::Visibility::Collapsed;
+            signOutMessage-&gt;Visibility = Windows::UI::Xaml::Visibility::Visible;
+        }
+    }
+}
+
+/// &lt;summary&gt;
+/// This is the handler for the SettingsFlyout2 BackClick event. Original content is restored 
+/// and the event args are marked as handled.
+/// This handler is only attached when the second content layer is visible.
+/// &lt;/summary&gt;
+/// &lt;param name="sender"&gt;&lt;/param&gt;
+/// &lt;param name="e"&gt;&lt;/param&gt;
+void MyLiveApp::SettingsFlyout::backClick(Platform::Object^ sender, BackClickEventArgs^ e)
+{
+    // Return to previous content and remove BackClick handler
+    e-&gt;Handled = true;
+    this-&gt;_isSecondContentLayer = false;
+    this-&gt;Content = this-&gt;content1;
+    this-&gt;BackClick -= this-&gt;backClickEventRegistrationToken;
+}
+
+void MyLiveApp::SettingsFlyout::Privacy_Click(Platform::Object^ sender, Windows::UI::Xaml::RoutedEventArgs^ e)
+{
+    Button^ b = dynamic_cast&lt;Button^&gt;(sender);
+    if (b != nullptr)
+    {
+        // Attach BackClick handler to override default back button behavior
+        this-&gt;backClickEventRegistrationToken = this-&gt;BackClick += ref new BackClickEventHandler(this, &amp;SettingsFlyout::backClick);
+
+        // Create second layer of content
+        TextBlock^ header = ref new TextBlock();
+        header-&gt;Text = "MainPage Privacy Statement";
+        header-&gt;Style = static_cast&lt;Windows::UI::Xaml::Style^&gt;(Application::Current-&gt;Resources-&gt;Lookup("TitleTextBlockStyle"));
+        TextBlock^ tb = ref new TextBlock();
+        tb-&gt;Text = "This app is not capable of performing any data mining of any kind on your private data, nor does it contain any functionality to access your data after you have stored it on your local machine. For the Microsoft privacy statement, see the Microsoft web site.";
+        tb-&gt;Style = static_cast&lt;Windows::UI::Xaml::Style^&gt;(Application::Current-&gt;Resources-&gt;Lookup("BodyTextBlockStyle"));
+
+        StackPanel^ sp = ref new StackPanel();
+        sp-&gt;Children-&gt;Append(header);
+        sp-&gt;Children-&gt;Append(tb);
+        this-&gt;Content = sp;
+
+        this-&gt;_isSecondContentLayer = true;
+    }
+}
+
+
+void MyLiveApp::SettingsFlyout::SignInClick(Platform::Object^ sender, Windows::UI::Xaml::RoutedEventArgs^ e)
+{
+    DataModel^ model = safe_cast&lt;DataModel^&gt;(App::Current-&gt;Resources-&gt;Lookup("dataModel"));
+    model-&gt;Status = "Signing in...";
+    signInBtn-&gt;Visibility = Windows::UI::Xaml::Visibility::Collapsed;
+
+    // Specify the scopes we require. The method returns true if login is successful.
+    model-&gt;LiveClient.login(L"wl.signin wl.basic wl.photos wl.skydrive_update")
+    .then([this, model](bool isLoggedIn)
+    {        
+        if (!isLoggedIn)
+        {
+            throw std::exception();
+        }
+        // Request the "me" object from OneDrive
+        // and pass the return value to the next continuation
+        return model-&gt;LiveClient.get(L"me");      
+    })
+    // Parse the JSON-formatted response
+    .then([this, model](web::json::value v)
+        {
+            // This shows how to create objects from JSON data.
+            // In this demo we only use the Name string.
+            auto p = ref new Me();
+            p-&gt;Name = ref new String(v[L"name"].as_string().c_str());
+            p-&gt;FirstName = ref new String(v[L"first_name"].as_string().c_str());
+            p-&gt;LastName = ref new String(v[L"last_name"].as_string().c_str());
+
+            // Display the user's name to indicated a status of "connected".
+            model-&gt;Status = p-&gt;Name;
+
+            // Store the name in case we get disconnected and then are restored
+            // without signing in again, and need to update the status.
+            model-&gt;UserName = p-&gt;Name;
+
+            // Perform UI updates on the UI thread
+            // to avoid the E_RPC_WRONG_THREAD exception.
+        }, task_continuation_context::use_current())
+    // Trap exceptions thrown in the task chain.    
+    .then([](task&lt;void&gt; t)
+    {
+        try
+        {
+            t.get();
+        }
+        catch (exception e)
+        {
+            auto s = e.what();
+            throw e;
+        }
+    });
+}
+
+void MyLiveApp::SettingsFlyout::SignOutClick(Platform::Object^ sender, Windows::UI::Xaml::RoutedEventArgs^ e)
+{
+    DataModel^ dm = safe_cast&lt;DataModel^&gt;(Application::Current-&gt;Resources-&gt;Lookup("dataModel"));
+    dm-&gt;Status = "Signing out...";
+
+    // Proceed to sign out. The button can 
+    // only be clicked if CanSignOut is true.
+    dm-&gt;LiveClient.logout().then([dm](bool signedOut)
+    {
+        if (signedOut)
+        {
+            dm-&gt;Status = "Signed out.";
+        }
+    }, task_continuation_context::use_current());
+}
+</code></pre>
+<p>To sign in to Live, C++ apps use the <a href="https://msdn.microsoft.com/library/hh701028" data-linktype="external"><strong>OnlineIdAuthenticator</strong></a> and <a href="https://msdn.microsoft.com/library/hh701133" data-linktype="external"><strong>OnlineIdServiceTicketRequest</strong></a> classes from the <a href="https://msdn.microsoft.com/library/hh701371" data-linktype="external"><strong>Windows::Security::Authentication::OnlineId</strong></a> namespace. The classes enable the user of your app to authenticate their identity and log in to their personal Live account. the OnlineIdServiceTicketRequest is initialized with Windows Live <em>scopes</em> that specify what Live services the app is requesting. For more information about scopes, see <a href="https://msdn.microsoft.com/en-us/library/Hh243646" data-linktype="external">Scopes</a>. All this functionality is encapsulated in the live_client class that is defined in live_connect.h.</p>
+<p>The first time the user attempts to sign in, they will see a user interface from Windows that prompts them for their Microsoft account credentials, and asks them to specify synchronization preferences and to explicitly grant the app permission to log into their account. The user is only asked to grant this permission and specify preferences on the first login, or if they explicitly sign out. If a user is signed into Windows with a domain account that is linked to a Microsoft account (e.g. a Hotmail account) then they cannot sign out from Live without disconnecting the Microsoft account from the domain account. You do this by invoking the Settings pane, then choosing Change PC Settings, Accounts, then selecting the Microsoft account and clicking on "Disconnect" under the account information.</p>
+<p>In the MyLiveApp::SettingsFlyout::SignInClick method, we login and request the "me" object, which has basic information about the user who is logging in.</p>
+</li>
+<li><p>Now you should be able to build and run your app by pressing F5.</p>
+</li>
+</ol>
+<h2 id="complete-example">Complete example</h2>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263177(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263177(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263177(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

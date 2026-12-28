@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile and tile notification overview - Tile and tile notification overview (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Tiles, badges, and notifications</span><span class="oa-sep">&rsaquo;</span><a href="hh779725(v=win.10).html">Tiles, badges, and notifications</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Tiles, badges, and notifications</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh779725(v=win.10).html">Tiles, badges, and notifications</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh779724(v=win.10).html" aria-current="page">Tile and tile notification overview</a><ul class="oa-lvl"><li><a class="oa-a" href="hh781199(v=win.10).html">Using the notification queue</a></li><li><a class="oa-a" href="hh761491(v=win.10).html">The tile template catalog</a></li><li><a class="oa-a" href="dn632423(v=win.10).html">Using live tiles with different app types</a></li></ul></li><li><a class="oa-a" href="hh779719(v=win.10).html">Badge overview</a></li><li><a class="oa-a" href="hh465372(v=win.10).html">Secondary tiles overview</a></li><li><a class="oa-a" href="hh779727(v=win.10).html">Toast notification overview</a></li><li><a class="oa-a" href="hh781198(v=win.10).html">Tile and toast visual assets</a></li><li><a class="oa-a" href="hh831183(v=win.10).html">Globalization and accessibility for tile and toast notifications</a></li><li><a class="oa-a" href="hh779720(v=win.10).html">Lock screen overview</a></li><li><a class="oa-a" href="hh779722(v=win.10).html">Sending notifications</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Testing your app for accessibility (Windows Phone)</span></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Tile and tile notification overview (Windows Runtime apps)</h1>
+<p>This topic discusses the concepts and terminology surrounding app tiles, which are the Start screen tiles that represent and launch your app. An app tile is more than a big icon; it has the ability to display a continuously changing set of content that can be used to keep the user aware of events associated with that app (such as new social networking posts, new news headlines, or stock quotes) when the app is not running. A tile notification can originate either from a local API call or from the cloud. An interesting and useful tile can give a user incentive to launch your app, and this aspect of your app development should not be slighted.</p>
+<h2 id="tiles-and-tile-notifications">Tiles and tile notifications</h2>
+<p>Tiles are available in several sizes: small, medium, wide, and large. Most sizes can display text, images, app branding—either an app logo or a name—and notification <a href="hh779719(v=win.10).html" data-linktype="relative-path">badges</a>. A default tile, in as many sizes as the app supports, is included in the app package. The user can change a tile at any time to any supported size, to personalize their Start screen.</p>
+<p>The following illustration shows the Start screen with medium and wide tiles.</p>
+<p><img src="images/hh779724.start_screen_crop(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The content of a tile is defined in XML, based on a set of <a href="hh761491(v=win.10).html" data-linktype="relative-path">templates</a> provided by Windows. To define a tile's contents, you can simply fill in one of the templates with your own text and images. You can also use the <a href="hh969156(v=win.10).html" data-linktype="external">NotificationsExtensions</a> library (recommended), or create the XML payload from scratch and provide it as a string (not recommended).</p>
+<p>Depending on the template you select, your tile can contain text, images, or both. It can also display a <a href="hh779719(v=win.10).html" data-linktype="relative-path">badge</a> and either a logo or a short name. The badge is displayed in the lower right corner and the logo or short name in the lower left. You can see examples of badges, logos, and names in the illustration above.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Windows Phone Store apps do not have the option of displaying the logo on the tile, and the badge is shown in the upper right corner.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Although a badge is shown on a tile, it is not part of the tile's XML content and is not affected by tile updates. Badges have their own XML schema and are independently updated through their own set of APIs.</p>
+<p>&nbsp;</p>
+<p>By default, push, periodic, and scheduled notifications expire three days from the time when they are provided. Local tile notifications do not expire, but they can, and usually should, be given an expiration time. Because some notifications can be time-sensitive, there comes a time when those notifications are no longer valid and you no longer want that content shown. By using the expiration time, you can tell your tile to remove that content from the tile if it is currently displayed or to ignore the notification if it arrives after the expiration time.</p>
+<h2 id="working-with-tile-templates">Working with tile templates</h2>
+<p>Tiles are based on a non-extensible set of Windows-provided XML templates. Each template contains some mix of an image or images and text of different sizes. Use of these templates enables an app to maintain the expected Windows look and feel in their notifications. A template supplies a framework for the necessary XML image and text elements that can be specified by a notification.</p>
+<p>Tile templates for all tiles are available in two varieties: static and peek. The content of a peek tile scrolls up and down within the tile space to display the full communication; static tiles are fixed.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Peek templates used in Windows Phone Store apps flip rather than scroll.</p>
+<h2 id="default-tiles">Default tiles</h2>
+<p>When your app is first installed, it displays a <a href="hh465437(v=win.10).html" data-linktype="external">default tile</a> in the Start screen. Generally, it is just a representation of your logo or other branding. In the illustration above, the tiles for Windows Internet Explorer and the Windows Store are default tiles. Your default tile is defined in your app's manifest file and is displayed until the tile is updated through its first notification. The tile reverts to the default whenever it has no other notification to display.</p>
+<p>One choice that you make when you define your default tile has a permanent effect: if you do not provide a a particular logo image, the user cannot resize your app's tile to that size. Because notifications are size-specific, that means that your tile cannot receive a notification for a tile size with no logo image. This can only be changed by issuing an update to your app that includes the missing logo image for its default tile. If you include alternate tile sizes in your manifest, you can also declare which of them you would like the tile to use when it is installed, though the user has the option to change it after that time.</p>
+<p>The default tile also optionally defines a background color for your tile, to associate with your brand or simply to differentiate your tile. This color choice is also reflected in other areas of the Windows UI:</p>
+<ul>
+<li>The button color in any dialog box that is owned by your app</li>
+<li>The App Description page in the Windows Store</li>
+</ul>
+<p><strong>Note</strong>&nbsp;&nbsp;For Windows Phone Store apps, the color value "transparent" causes the tile to use the system's accent color, which is chosen by the user in <strong>Settings</strong>.</p>
+<p>A tile notification is defined as an XML document whose elements are defined in the <a href="https://msdn.microsoft.com/en-us/library/BR212859" data-linktype="external">tile schema</a>. Notifications can be sent to the tile by the app when it is running, retrieved periodically from a specified Uniform Resource Identifier (URI), or sent by a cloud-based service associated with the app. In the latter case, notifications are routed through the Windows Push Notification Services (WNS).</p>
+<p>For a full list of available tile templates, with explanations of each, see <a href="hh761491(v=win.10).html" data-linktype="relative-path">The tile template catalog</a>.</p>
+<h2 id="cycling-tile-notifications">Cycling tile notifications</h2>
+<p>By default, a tile shows a single notification until that notification expires or a new notification arrives to replace it. When an app enables cycling on its tile, the system will automatically rotate through up to five current notifications on the tile. Generally, the oldest notification is replaced in the queue when a new notification arrives. However, notifications can be given a tag so that a new notification with a specific tag will replace an older notification with the same tag, regardless of its place in the queue. For instance, a notification that shows the bid on a certain auction can be replaced in the queue when the top bid changes.</p>
+<p>Depending on the nature of your app and its notifications, you could potentially have outdated or duplicate notifications cycling on the tile. Tags can be used to prevent outdated notifications. For more information, see <a href="hh465429(v=win.10).html" data-linktype="external">How to use the notification queue with local notifications</a>.</p>
+<p>Notifications will be shown at random with a bias toward new content. The display order is determined entirely by Windows; you should not depend on any specific display order.</p>
+<h3 id="examples">Examples</h3>
+<ul>
+<li>Use cycling in a news app that sends five stories each day.</li>
+<li>Use cycling in a news app that sends up to five supplementary images to illustrate a single story.</li>
+<li>Use cycling with tags in a stock app that send three notifications every hour, each tagged for a specific stock.</li>
+</ul>
+<h2 id="secondary-tiles">Secondary tiles</h2>
+<p>A secondary tile allows a user to launch directly from the Start screen to a specific location or subexperience in an app. The app decides which content to offer as a pinning option, but the user chooses whether the secondary tile will be created or deleted. This lets a user personalize their Start screen with the experiences they use the most.</p>
+<p>A secondary tile is independent of the main app tile and can receive tile notifications independently. When the secondary tile is activated, an activation context is presented to the parent app so that it can launch in the context of the secondary tile.</p>
+<p>For more information on secondary tiles, see <a href="hh465372(v=win.10).html" data-linktype="relative-path">Secondary tiles overview</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=231469" data-linktype="external">App tiles and badges sample</a></p>
+<p><a href="hh465437(v=win.10).html" data-linktype="external">Quickstart: Creating a default tile using the Visual Studio manifest editor</a></p>
+<p><a href="hh465439(v=win.10).html" data-linktype="external">Quickstart: Sending a tile update</a></p>
+<p><a href="hh761491(v=win.10).html" data-linktype="relative-path">The tile template catalog</a></p>
+<p><a href="hh465429(v=win.10).html" data-linktype="external">How to use the notification queue with local notifications</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465403" data-linktype="external">Guidelines and checklist for tiles and badges</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR212859" data-linktype="external">Tiles XML schema</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR208661" data-linktype="external"><strong>Windows.UI.Notifications API reference</strong></a></p>
+<p><a href="hh779719(v=win.10).html" data-linktype="relative-path">Badge overview</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779724(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779724(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh779724(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

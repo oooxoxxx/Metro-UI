@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publishing to the Windows Store - Publishing Direct3D Windows Store apps to the Windows Store (DirectX and C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><span>How tos (DirectX)</span><span class="oa-sep">&rsaquo;</span><a href="jj262109(v=win.10).html">How tos (DirectX)</a><span class="oa-sep">&rsaquo;</span><a href="hh994923(v=win.10).html">Developing for feature levels</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-ancestor oa-nolink">How tos (DirectX)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj262109(v=win.10).html">How tos (DirectX)</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh994923(v=win.10).html">Developing for feature levels</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="jj552948(v=win.10).html" aria-current="page">Publishing to the Windows Store</a></li><li><a class="oa-a" href="jj262110(v=win.10).html">Implementing shadow buffers</a></li></ul></li><li><a class="oa-a" href="hh994935(v=win.10).html">Writing code for Windows Store apps</a></li><li><a class="oa-a" href="hh994920(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh994932(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="hh994930(v=win.10).html">Launching and resuming apps</a></li><li><a class="oa-a" href="jj852088(v=win.10).html">Direct2D printing from apps</a></li></ul></li></ul></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Publishing Direct3D Windows Store apps to the Windows Store (DirectX and C++)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>There are some requirements you must consider when you are building a Windows Store app using DirectX with C++ that you plan on publishing to the Windows Store. This topic discusses how to specify the minimum Direct3D feature level that your application supports, and how to publish that information in your app description on the Windows Store.</p>
+<h2 id="supporting-direct3d-feature-levels-across-the-range-of-graphics-hardware">Supporting Direct3D feature levels across the range of graphics hardware</h2>
+<p>When planning your Windows Store app using DirectX, review the following considerations:</p>
+<ul>
+<li>The Windows Store policy for Direct3D apps</li>
+<li>The minimum Direct3D feature level your app supports</li>
+<li>Any additional feature levels your app supports</li>
+<li>Publishing your feature level requirements in your Windows Store description</li>
+</ul>
+<p>As discussed in <a href="hh994923(v=win.10).html" data-linktype="relative-path">Developing for different Direct3D feature levels</a>, it is recommended that you provide full app functionality at Direct3D feature level 9_1 to reach the broadest range of customers. You can provide enhanced visuals and effects when your app is running on hardware that supports higher feature levels.</p>
+<h2 id="windows-store-policy-for-windows-store-apps-using-directx">Windows Store policy for Windows Store apps using DirectX</h2>
+<p>The practical considerations for Windows Store app using DirectX developers are as follows:</p>
+<ul>
+<li>Apps that publish an ARM package must provide full app features on Direct3D feature level 9_1, in all packages (including x86 and x64) published for that app.</li>
+<li>Apps that only publish x86 and/or x64 packages may specify a higher minimum feature level on the Windows Store portal "Selling Details" page. This will restrict availability of your app only to systems that support the feature level you have specified. Note that when you require a higher minimum feature level, your app must still launch and run at feature level 9_1 to display a message describing which feature level is required.</li>
+<li>Optionally, your app detects the exact set of feature levels available at launch time, and takes advantage of whatever capabilities are available. In other words, make sure that your app works well at feature level 9_1, and detects higher feature levels like 9_3 and 10_0 when it launches so you can provide a better visual experience when those higher feature levels are available.</li>
+</ul>
+<h2 id="specifying-a-minimum-feature-level-for-the-windows-store">Specifying a minimum feature level for the Windows Store</h2>
+<p>In the "Selling Details" page for your app on the Windows Store portal, you can specify the minimum Direct3D feature level supported by your app. Making your app available on all systems means that your app must work on systems that support feature level 9_1 and higher. We recommend you support a minimum feature level of 9_1, since this support will make your app available on all Windows 8 and Windows RT systems. When you provide an ARM package for your app, this is the only choice available.</p>
+<p>If your app only includes x86 and/or x64 app packages, and your app requires a higher Direct3D feature level to run well, you have the option of specifying one of the higher minimum feature levels on the "Selling Details" page. This will restrict the availability of your app to those systems which have hardware supporting the feature level you have specified. Note that even when you specify a higher feature level, your app must still launch and run at feature level 9_1 to display a message to the customer describing your hardware requirements. This is required because it is possible for the customer to change their graphics hardware after your app is installed.</p>
+<h2 id="supporting-multiple-feature-levels">Supporting multiple feature levels</h2>
+<p><a href="hh994923(v=win.10).html" data-linktype="relative-path">Developing for different Direct3D feature levels (DirectX and C++)</a> describes best practices for supporting multiple feature levels within a single app. By doing so, you can ensure that your app runs on all systems yet provides a richer visual experience for those customers who have more capable graphics hardware.</p>
+<h2 id="publishing-your-feature-level-requirements-to-customers">Publishing your feature level requirements to customers</h2>
+<p>On the Windows Store portal there is a "Description" page for entering information about your app. One of the parts of the description includes "Recommended hardware". If your app runs on all systems, then you do not enter any graphics hardware information in this section.</p>
+<p>If you have specified one of the higher minimum supported Direct3D feature levels on the "Selling Details" page, you should do the following:</p>
+<ul>
+<li><p>Add a line to the "Recommended hardware" section indicating the required feature level. For example, if you have specified that your app runs on feature level 9_3 and higher, then in the "Recommended hardware" section you should include this line:</p>
+<p><em>Requires Direct3D feature level 9_3 or higher.</em></p>
+</li>
+<li><p>Detect at launch time what Direct3D feature levels are supported by the current system. If the system does not support the Direct3D feature level you have specified on the Windows Store portal, then you should display a message to the user like this one:</p>
+<p><em>Your system provides Direct3D feature level 9_1, but this app requires Direct3D feature level 9_3 or higher.</em></p>
+<p>In the message, make sure to list the system’s actual highest feature level.</p>
+</li>
+</ul>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh994923(v=win.10).html" data-linktype="relative-path">Developing for different Direct3D feature levels (DirectX and C++)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj552948(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj552948(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj552948(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

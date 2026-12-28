@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manifest capabilities and extensions - Manifest capabilities and extensions (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Cryptography and PKI</span><span class="oa-sep">&rsaquo;</span><a href="hh464964(v=win.10).html">Cryptography and PKI</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-ancestor oa-nolink">Cryptography and PKI</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh464964(v=win.10).html">Cryptography and PKI</a><ul class="oa-lvl"><li><a class="oa-a" href="hh464989(v=win.10).html">Introduction to app security</a></li><li><a class="oa-a" href="hh464946(v=win.10).html">Common security scenarios</a></li><li><a class="oa-a" href="hh464976(v=win.10).html">Encryption</a></li><li><a class="oa-a" href="hh464996(v=win.10).html">MACs, hashes, and signatures</a></li><li><a class="oa-a" href="hh464941(v=win.10).html">Certificates</a></li><li><a class="oa-a oa-current" href="hh465003(v=win.10).html" aria-current="page">Manifest capabilities and extensions</a></li><li><a class="oa-a" href="hh465017(v=win.10).html">Samples</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Manifest capabilities and extensions (Windows Runtime apps)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>A manifest file is required during installation of your app. The manifest defines the application identity, metadata, capabilities, extensions, and other attributes. Capabilities and extensions are of particular importance to certificates used with apps. Capabilities can be used to define whether an app can share certificate stores outside of the app container in which it is running. Extensions can be used to install certificates along with the application, specify whether to inherit from system trust, and set certificate selection criteria.</p>
+<h2 id="capabilities">Capabilities</h2>
+<p>You can use the Capabilities element in your manifest file to indicate what actions your app is allowed to take. The sharedUserCertificates capability, in particular, must be specified if you want your application to be able to read certificates and keys from the trusted user store or from a smart card. These certificates are contained in the trusted user MY store and the Smart Card Trusted Roots store. The following example shows you how to specify the sharedUserCertificates capability.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The sharedUserCertificates capability is case-sensitive.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-xml">  &lt;Capabilities&gt;
+    &lt;Capability Name="internetClient" /&gt;
+    &lt;Capability Name="privateNetworkClientServer" /&gt;
+    &lt;Capability Name="sharedUserCertificates" /&gt;
+  &lt;/Capabilities&gt;
+</code></pre>
+<h2 id="extensions">Extensions</h2>
+<p>The Certificates extension enables you to install certificates with the application, specify whether to inherit from system trust, and set certificate selection criteria.</p>
+<h3 id="certificates-extension-schema">Certificates extension schema</h3>
+<pre><code class="lang-xml">&lt;!--CERTIFICATES EXTENSION SCHEMA--&gt;
+&lt;xs:complexType name="CT_Certificates"&gt;
+     &lt;xs:sequence&gt;
+          &lt;xs:element name="Certificate" type="CT_CertificateContent" minOccurs="0" maxOccurs="100"/&gt;
+          &lt;xs:element name="TrustFlags" type="CT_CertificateTrustFlags" minOccurs="0"/&gt;
+          &lt;xs:element name="SelectionCriteria" type="CT_CertificateSelectionCriteria" minOccurs="0"/&gt;
+     &lt;/xs:sequence&gt;
+&lt;/xs:complexType&gt;
+
+&lt;xs:complexType name="CT_CertificateContent"&gt;
+     &lt;xs:attribute name="StoreName" type="ST_CertificateStoreName" use="required"/&gt;
+     &lt;xs:attribute name="Content" type="ST_FileName" use="required"/&gt;
+&lt;/xs:complexType&gt;
+
+&lt;xs:complexType name="CT_CertificateTrustFlags"&gt;
+     &lt;xs:attribute name="ExclusiveTrust" type="xs:boolean" use="required "/&gt;
+&lt;/xs:complexType&gt;
+
+&lt;xs:complexType name="CT_CertificateSelectionCriteria "&gt;
+     &lt;xs:attribute name="HardwareOnly" type="xs:boolean" use="optional"/&gt;
+     &lt;xs:attribute name="AutoSelect" type="xs:boolean" use="optional"/&gt;
+&lt;/xs:complexType&gt;
+
+&lt;xs:simpleType name="ST_CertificateStoreName"&gt;
+     &lt;xs:restriction base="xs:string"&gt;
+          &lt;xs:pattern value="[-_A-Za-z0-9]+"/&gt;
+          &lt;xs:maxLength value="50"/&gt;
+     &lt;/xs:restriction&gt;
+&lt;/xs:simpleType&gt;
+</code></pre>
+<h3 id="certificates-extension-content">Certificates extension content</h3>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Attribute</th>
+<th>Description</th>
+<th>Allowed text</th>
+<th>Optional</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Certificate</p></td>
+<td></td>
+<td><p>The certificate to be installed in the app container specific certificate store. The store is specified by the StoreName attribute. The certificate is specified by the Content attribute.</p></td>
+<td></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><p>StoreName</p></td>
+<td><p>Specifies the name of the certificate store. This can be a well-known store such as Root, CA, or TrustedPeople or a custom name.</p>
+<p>A special store named Issuer can contain a name list of issuers to be used for certificate selection.</p></td>
+<td><p>Can contain alphanumeric characters, "-", "_", and white space.</p>
+<p>This can be any name allowed as a registry key name.</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><p>Content</p></td>
+<td><p>File path of the certificate to be added to the store.</p></td>
+<td><p>Can be any valid file path.</p>
+<p>The certificate file must be in a format supported by Windows.</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="even">
+<td><p>TrustFlags</p></td>
+<td></td>
+<td><p>Flags that define certificate validation behavior.</p></td>
+<td></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><p>ExclusiveTrust</p></td>
+<td><p>True specifies that the application will not inherit from system trust.</p></td>
+<td><p>True</p>
+<p>False</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="even">
+<td><p>SelectionCriteria</p></td>
+<td></td>
+<td><p>Flags that specify certificate selection criteria.</p></td>
+<td></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><p>HardwareOnly</p></td>
+<td><p>True specifies that the selected certificate must be hardware-based.</p></td>
+<td><p>True</p>
+<p>False</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><p>AutoSelect</p></td>
+<td><p>True specifies that the selected certificate be automatically selected from within the app container.</p></td>
+<td><p>True</p>
+<p>False</p></td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="certificates-extension-sample-1">Certificates extension sample #1</h3>
+<pre><code class="lang-xml">&lt;Extensions&gt;
+  &lt;!--Certificates Extension--&gt;
+  &lt;Extension Category="Microsoft.Windows.Certificates"&gt;
+    &lt;Certificates&gt;
+        &lt;Certificate StoreName="Root" Content="Certificates\Root\myroot1.cer"/&gt;
+        &lt;Certificate StoreName="Root" Content="myroot2.cer"/&gt;
+        &lt;Certificate StoreName="TrustedPeople" Content="mypeer1.sst"/&gt;
+        &lt;Certificate StoreName="Issuer" Content="myissuer.cer"/&gt;
+        &lt;TrustFlags ExclusiveTrust="true"/&gt;
+        &lt;SelectionCriteria HardwareOnly="true" AutoSelect="true"/&gt;
+    &lt;/Certificates&gt;
+  &lt;/Extension&gt;
+&lt;/Extensions&gt;
+</code></pre>
+<h3 id="certificates-extension-sample-2">Certificates extension sample #2</h3>
+<pre><code class="lang-xml">&lt;Extensions&gt;
+  &lt;!--Certificates Extension--&gt;
+  &lt;Extension Category="windows.certificates"&gt;
+    &lt;Certificates&gt;
+        &lt;Certificate StoreName="Root" Content="myroot.cer" /&gt;
+        &lt;Certificate StoreName="CA" Content="mystandca.cer"/&gt;
+        &lt;TrustFlags ExclusiveTrust="true" /&gt;
+        &lt;SelectionCriteria AutoSelect="true" /&gt;
+    &lt;/Certificates&gt;
+  &lt;/Extension&gt;
+&lt;/Extensions&gt;
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh464964(v=win.10).html" data-linktype="relative-path">Cryptography and PKI</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465003(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465003(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh465003(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

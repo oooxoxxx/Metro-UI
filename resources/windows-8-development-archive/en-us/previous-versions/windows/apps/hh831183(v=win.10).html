@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Globalization and accessibility for tile and toast notifications - Globalization and accessibility for tile and toast notifications (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Tiles, badges, and notifications</span><span class="oa-sep">&rsaquo;</span><a href="hh779725(v=win.10).html">Tiles, badges, and notifications</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Tiles, badges, and notifications</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh779725(v=win.10).html">Tiles, badges, and notifications</a><ul class="oa-lvl"><li><a class="oa-a" href="hh779724(v=win.10).html">Tile and tile notification overview</a></li><li><a class="oa-a" href="hh779719(v=win.10).html">Badge overview</a></li><li><a class="oa-a" href="hh465372(v=win.10).html">Secondary tiles overview</a></li><li><a class="oa-a" href="hh779727(v=win.10).html">Toast notification overview</a></li><li><a class="oa-a" href="hh781198(v=win.10).html">Tile and toast visual assets</a></li><li><a class="oa-a oa-current" href="hh831183(v=win.10).html" aria-current="page">Globalization and accessibility for tile and toast notifications</a></li><li><a class="oa-a" href="hh779720(v=win.10).html">Lock screen overview</a></li><li><a class="oa-a" href="hh779722(v=win.10).html">Sending notifications</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Testing your app for accessibility (Windows Phone)</span></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Globalization and accessibility for tile and toast notifications (Windows Runtime apps)</h1>
+<p>This topic discusses the steps that you should take to globalize your tile and toast notifications through localization, scaling, and <a href="hh452681(v=win.10).html" data-linktype="relative-path">accessibility</a>. We discuss the protocols by which you reference text and images that are either part of your app's package or saved to local storage, the avenues by which you address different languages and cultures, ease of access settings, and the sizing of your images on different devices. If you are already using the <a href="hh465228(v=win.10).html" data-linktype="external">app resources platform</a> in your apps, you will be familiar with these structural and naming conventions.</p>
+<p>Text can be localized by storing the strings in different languages in a resource file—Resources.resjson (JavaScript) or Resources.resw (C# and C++).</p>
+<p>Images can be localized, scaled, and made accessible through high contrast. How images are handled depends on their source.</p>
+<ul>
+<li><p><strong>Local images</strong>. Images in local storage (ms-appdata:///local/) are not handled by the resources platform discussed in this topic. Because the system does not choose the appropriate file version, the app itself must ensure that the appropriate file versions are placed into local storage.</p>
+</li>
+<li><p><strong>Cloud images</strong>. A query string can be appended to the image's URL. The table below shows the different query strings.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;To add a query string to the image Uniform Resource Identifier (URI) when you retrieve an image from a web server, you must override the default and set the <a href="https://msdn.microsoft.com/en-us/library/BR212857" data-linktype="external"><strong>addImageQuery</strong></a> attribute to "true" in the tile or toast notification XML payload. The addImageQuery attribute appears in the visual, binding, and image elements of both the <a href="https://msdn.microsoft.com/en-us/library/BR212859" data-linktype="external">tile</a> and <a href="https://msdn.microsoft.com/en-us/library/BR230849" data-linktype="external">toast</a> schemas. If addImageQuery is explicitly set in more than one of those elements, the value in a child element overrides the value in its parent or other ancestor. For instance, an addImageQuery value of "true" in an image element overrides an addImageQuery of "false" in its parent binding element.</p>
+<p>&nbsp;</p>
+</li>
+</ul>
+<table>
+    <colgroup>
+    <col>
+    <col>
+    <col>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th>Type</th>
+    <th>Query string</th>
+    <th>Possible values</th>
+    <th>Example</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td>Scale</td>
+    <td>ms-scale</td>
+    <td><ul>
+    <li>80 (Start screen only)</li>
+    <li>100</li>
+    <li>140</li>
+    <li>180</li>
+    </ul></td>
+    <td>?ms-scale=100</td>
+    </tr>
+    <tr class="even">
+    <td>Accessibility</td>
+    <td>ms-contrast</td>
+    <td><ul>
+    <li>standard</li>
+    <li>black</li>
+    <li>white</li>
+    </ul></td>
+    <td>?ms-contrast=standard</td>
+    </tr>
+    <tr class="odd">
+    <td>Localization</td>
+    <td>ms-lang</td>
+    <td>The <a href="https://go.microsoft.com/fwlink/p/?linkid=241419" data-linktype="external">BCP-47</a> language tag specified in the notification template's <a href="https://msdn.microsoft.com/en-us/library/BR212857" data-linktype="external"><strong>lang</strong></a> attribute, or the default app language if <strong>lang</strong> is omitted.</td>
+    <td>?ms-lang=en-US</td>
+    </tr>
+    </tbody>
+</table>
+    
+    &nbsp;
+<h2 id="how-to-structure-your-app-package-for-globalization-and-accessibility">How to structure your app package for globalization and accessibility</h2>
+<p><strong>Note</strong>&nbsp;&nbsp;The structure and naming conventions shown in this topic are only one scheme for naming and organizing files for globalization. You can use file name decorations (such as "scale-140"), arrange the files in appropriately named folders, or use a combination of the two as we outline in this topic.</p>
+<p>&nbsp;</p>
+<ul>
+<li>Text
+<ul>
+<li><p>Create a folder named "strings". This container is optional, but allows for better organization.</p>
+</li>
+<li><p>In the "strings" folder, create a subfolder for your default language, named with its BCP-47 specification (for instance, "en-US"). In that subfolder, add a Resources.resjson file (for JavaScript) or Resources.resw file (for C# and C++) that contains the strings for your default language. An example is shown here:</p>
+<pre><code>/ProjectFolder
+    /strings
+        /en-US
+            resources.resjson
+</code></pre>
+</li>
+<li><p><strong>Localization</strong>: Add another folder for each supported non-default language, named with their BCP-47 specifications. In each folder, place a Resources.resjson or Resources.resw file that contains the localized strings for that language. An example is shown here:</p>
+<pre><code>/ProjectFolder
+    /strings
+        /en-US
+            resources.resjson
+        /fr-FR
+            resources.resjson
+        /ja-JP
+            resources.resjson
+</code></pre>
+</li>
+</ul>
+</li>
+<li>Images
+<strong>Note</strong>&nbsp;&nbsp;This applies only to images provided in the app's package (ms-appx), not to images in local storage (ms-appdata:///local/).
+&nbsp;
+<ul>
+<li><p>Create a folder named "images". Add the images for your default language, named with its BCP-47 specification, directly to the root of this folder.</p>
+</li>
+<li><p><strong>Localization</strong>: Within the "images" folder, create folders for each supported non-default language, each named with their BCP-47 specification. Add the images for each language to their respective folder as shown here:</p>
+<pre><code>/ProjectFolder
+    /images
+        welcome.png
+        /fr-FR
+            welcome.png
+        /ja-JP
+            welcome.png
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;Corresponding image files for different languages must all have the same file name.</p>
+<p>&nbsp;</p>
+</li>
+<li><p><strong>Accessibility</strong>: Under each language-specific folder, including the default language, create a folder for each supported contrast setting. Within each of those folders, place the image file specific to that contrast setting. Note that all of the files still have the same file name.</p>
+<pre><code>/ProjectFolder
+    /images
+        welcome.png
+        /contrast-black
+            welcome.png
+        /contrast-white
+            welcome.png
+        /fr-FR
+            welcome.png
+            /contrast-black
+                welcome.png
+            /contrast-white
+                welcome.png
+        /ja-JP
+            welcome.png
+            /contrast-black
+                welcome.png
+            /contrast-white
+                welcome.png
+</code></pre>
+</li>
+<li><p><strong>Scaling</strong>: Each of the images discussed above should be supplied in scale-specific variants, with their file names decorated with the proper scale identifier. Note that this decoration is not recognized by the <a href="hh465228(v=win.10).html" data-linktype="external">app resources platform</a> as part of the file name, so that all of these files still effectively have the same name. The following example shows an image structure for en-US and ja-JP language resources. A single image is available for every scale and contrast value in both languages.</p>
+<pre><code>/ProjectFolder
+    /images
+        welcome.scale-80.png
+        welcome.scale-100.png
+        welcome.scale-140.png
+
+        /contrast-black
+            welcome.scale-80.png
+            welcome.scale-100.png
+            welcome.scale-140.png
+        /contrast-white
+            welcome.scale-80.png
+            welcome.scale-100.png
+            welcome.scale-140.png
+        /ja-JP
+            welcome.scale-80.png
+            welcome.scale-100.png
+            welcome.scale-140.png
+
+            /contrast-black
+                welcome.scale-80.png
+                welcome.scale-100.png
+                welcome.scale-140.png
+            /contrast-white
+                welcome.scale-80.png
+                welcome.scale-100.png
+                welcome.scale-140.png
+</code></pre>
+</li>
+</ul>
+</li>
+</ul>
+<p>For more information, see these topics:</p>
+<ul>
+<li><a href="hh465006(v=win.10).html" data-linktype="external">Globalizing your app</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh465405" data-linktype="external">Designing for globalization and localization (concepts)</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=227301" data-linktype="external">Application resources and localization samples</a></li>
+<li><a href="jj155763(v=win.10).html" data-linktype="relative-path">Making tiles accessible</a></li>
+</ul>
+<h2 id="how-to-use-localized-images-and-text-in-a-notification">How to use localized images and text in a notification</h2>
+<p>This section explains how to refer to your globalized resources in your notifications so that Windows can select the appropriate version based on the device settings.</p>
+<h3 id="text">Text</h3>
+<p>In the <a href="https://msdn.microsoft.com/en-us/library/BR212856" data-linktype="external"><strong>text</strong></a> element of your template content, use the "ms-resource:" prefix in the text body, followed by the string tag as defined in the Resources.resjson or Resources.resw file. For instance, assume that you have a \fr-FR\Resources.resjson file that contains the following entry:</p>
+<pre><code>"greeting" : "Bonjour",
+</code></pre>
+<p>The element &lt;text id="1"&gt;ms-resource:greeting&lt;/text&gt; in your template's XML content would cause that string to be retrieved if the UI language was determined to be French.</p>
+<p>If the body of a <a href="https://msdn.microsoft.com/en-us/library/BR212856" data-linktype="external"><strong>text</strong></a> element omits the "ms-resource:" prefix, it is treated as literal text.</p>
+<h3 id="local-images">Local images</h3>
+<h3 id="images-included-in-the-app-package">Images included in the app package</h3>
+<p>Add the "ms-appx:///" prefix to the resource path in your template's <a href="https://msdn.microsoft.com/en-us/library/BR212855" data-linktype="external"><strong>image</strong></a> element. For example:</p>
+<pre><code class="lang-xml">&lt;image id="1" src="ms-appx:///images/welcome.png"/&gt;
+</code></pre>
+<p>For images included in the app package, Windows identifies the correct image through the file structure and/or decoration to the file name. When you provide a globalized image resource in your template, supply only the file name.</p>
+<ul>
+<li>Correct: &lt;image id="1" src="ms-appx:///images/welcome.png"/&gt;</li>
+<li>Incorrect: &lt;image id="1" src="ms-appx:///images/welcome.scale-100.png"/&gt;</li>
+<li>Incorrect: &lt;image id="1" src="ms-appx:///images/contrast-black/welcome.scale-100.png"/&gt;</li>
+</ul>
+<h3 id="images-saved-to-local-storage">Images saved to local storage</h3>
+<p>Add the "ms-appdata:///local/" prefix to the path to the file relative to local storage (<a href="https://msdn.microsoft.com/library/br241621" data-linktype="external"><strong>Windows.Storage.ApplicationData.current.localFolder</strong></a>). Image versions in local storage cannot be recognized by Windows based on the storage structure as in the <a href="hh465228(v=win.10).html" data-linktype="external">app resources platform</a>.</p>
+<pre><code class="lang-xml">&lt;image id="1" src="ms-appdata:///local/welcome.png"/&gt;
+</code></pre>
+<h3 id="images-saved-in-the-roaming-or-temp-folders">Images saved in the Roaming or Temp folders</h3>
+<p>These images cannot be used.</p>
+<h3 id="web-images">Web images</h3>
+<p>Use an HTTP handler to inspect the query string for the language, scale, and contrast, the values of which can then be used.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh465006(v=win.10).html" data-linktype="external">Globalizing your app</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh846296" data-linktype="external">Choosing your app images</a></p>
+<p><a href="jj155763(v=win.10).html" data-linktype="relative-path">Making tiles accessible</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=227301" data-linktype="external">Application resources and localization samples</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR212859" data-linktype="external">Tiles XML schema</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR230849" data-linktype="external">Toast XML schema</a></p>
+<p><a href="hh779724(v=win.10).html" data-linktype="relative-path">Tile and tile notification overview</a></p>
+<p><a href="hh465437(v=win.10).html" data-linktype="external">Quickstart: Creating a default tile using the Visual Studio manifest editor</a></p>
+<p><a href="hh465448(v=win.10).html" data-linktype="external">Quickstart: Sending a toast notification</a></p>
+<p><a href="hh761491(v=win.10).html" data-linktype="relative-path">The tile template catalog</a></p>
+<p><a href="hh761494(v=win.10).html" data-linktype="relative-path">The toast template catalog</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465403" data-linktype="external">Guidelines and checklist for tiles and badges</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465391" data-linktype="external">Guidelines and checklist for toast notifications</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh831183(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh831183(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh831183(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

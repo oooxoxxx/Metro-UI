@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart: Handling contact actions - Quickstart: Handling contact actions (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229565(v=win.10).html">How tos (HTML)</a><span class="oa-sep">&rsaquo;</span><a href="br211367(v=win.10).html">Managing user info</a><span class="oa-sep">&rsaquo;</span><a href="hh464939(v=win.10).html">Managing user contacts and appointments</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a oa-ancestor" href="br229565(v=win.10).html">How tos (HTML)</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263202(v=win.10).html">App features, start to finish</a></li><li><a class="oa-a" href="br211362(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh465228(v=win.10).html">Defining app resources</a></li><li><a class="oa-a" href="hh700412(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="br229561(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br211370(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a oa-ancestor" href="br211367(v=win.10).html">Managing user info</a><ul class="oa-lvl"><li><a class="oa-a" href="dn448918(v=win.10).html">Authentication and User Identity</a></li><li><a class="oa-a oa-ancestor" href="hh464939(v=win.10).html">Managing user contacts and appointments</a><ul class="oa-lvl"><li><a class="oa-a" href="jj153343(v=win.10).html">Quickstart: Selecting user contacts</a></li><li><a class="oa-a" href="dn518237(v=win.10).html">Managing contact cards</a></li><li><a class="oa-a oa-current" href="dn518338(v=win.10).html" aria-current="page">Quickstart: Handling contact actions</a></li><li><a class="oa-a" href="dn495338(v=win.10).html">Quickstart: Managing appointments</a></li></ul></li></ul></li><li><a class="oa-a" href="hh770838(v=win.10).html">Launching, resuming and multitasking</a></li><li><a class="oa-a" href="hh465132(v=win.10).html">Adding multimedia</a></li><li><a class="oa-a" href="br211360(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><a class="oa-a" href="jj193599(v=win.10).html">Adding trials, in-app products, and ads</a></li><li><a class="oa-a" href="hh465006(v=win.10).html">Globalizing your app</a></li></ul></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Quickstart: Handling contact actions (HTML)</h1>
+
+					<p>Through the <a href="https://msdn.microsoft.com/en-us/library/br242317(v=win.10)" data-linktype="external"><strong>Windows.UI.WebUI</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/br224766(v=win.10)" data-linktype="external"><strong>Windows.ApplicationModel.Activation</strong></a> namespaces, you can provide data to an app when it's activated for several contact actions (<a href="https://msdn.microsoft.com/en-us/library/dn263363(v=win.10)" data-linktype="external"><strong>Windows.ApplicationModel.Contacts.ContactLaunchActionVerbs</strong></a>). Here, we'll show you how to handle app activation when a user attempts to make a phone call to a contact, send a message to a contact, or get the map to a contact's address. These app activation actions can occur from a contact card retrieved from the <strong>Windows Search</strong> experience or from within an app. A contact card can be displayed from within an app with the <a href="https://msdn.microsoft.com/en-us/library/dn263570(v=win.10)" data-linktype="external"><strong>ContactManager.ShowContactCard</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/dn263597(v=win.10)" data-linktype="external"><strong>ContactManager.ShowDelayLoadedContactCard</strong></a> methods. Handling app activation for contact actions is supported starting with Windows&nbsp;8.1.</p>
+<p>Here we reference the <a href="https://go.microsoft.com/fwlink/p/?linkid=320151" data-linktype="external">Handling Contact Actions sample</a>. This sample demonstrates how to handle app activation for contact actions through the API of the <a href="https://msdn.microsoft.com/en-us/library/br242317(v=win.10)" data-linktype="external"><strong>Windows.UI.WebUI</strong></a> namespace from within Windows Store apps.</p>
+<p>The sample provides three scenarios:</p>
+<ol>
+<li>Handling an activation to make a call (<a href="https://msdn.microsoft.com/en-us/library/dn263364(v=win.10)" data-linktype="external"><strong>ContactLaunchActionVerbs.call</strong></a>)</li>
+<li>Handling an activation to send a message (<a href="https://msdn.microsoft.com/en-us/library/dn263371(v=win.10)" data-linktype="external"><strong>ContactLaunchActionVerbs.message</strong></a>)</li>
+<li>Handling an activation to map an address (<a href="https://msdn.microsoft.com/en-us/library/dn263368(v=win.10)" data-linktype="external"><strong>ContactLaunchActionVerbs.map</strong></a>)</li>
+</ol>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>We recommend that you be familiar with Microsoft Visual Studio and its associated templates.</li>
+<li>We recommend that you be familiar with JavaScript development.</li>
+</ul>
+<h3 id="include-manifest-registrations-for-each-action-that-the-app-needs-to-support">Include manifest registrations for each action that the app needs to support</h3>
+<p>In the AppxManifest.xml or Package.appxmanifest file, update the <strong>Package</strong> element to accept the Windows&nbsp;8.1 manifest schema and include the manifest registrations for each action that the app needs to support. These registrations allow the app to be launched when any of the contact actions or protocol schemes occur.</p>
+<pre><code class="lang-xml">&lt;Package xmlns="https://schemas.microsoft.com/appx/2010/manifest" xmlns:m2="https://schemas.microsoft.com/appx/2013/manifest"&gt;
+.
+.
+      &lt;Extensions&gt;
+        &lt;Extension Category="windows.protocol"&gt;
+          &lt;Protocol Name="tel"/&gt;
+        &lt;/Extension&gt;        
+        &lt;m2:Extension Category="windows.contact"&gt;
+          &lt;m2:Contact&gt;
+            &lt;m2:ContactLaunchActions&gt;
+              &lt;m2:LaunchAction Verb="call"&gt;
+                &lt;m2:ServiceId&gt;telephone&lt;/m2:ServiceId&gt;
+              &lt;/m2:LaunchAction&gt;
+              &lt;m2:LaunchAction Verb="message"&gt;
+                &lt;m2:ServiceId&gt;skype.com&lt;/m2:ServiceId&gt;
+              &lt;/m2:LaunchAction&gt;            
+              &lt;m2:LaunchAction Verb="map"/&gt;
+            &lt;/m2:ContactLaunchActions&gt;
+          &lt;/m2:Contact&gt;
+        &lt;/m2:Extension&gt;
+      &lt;/Extensions&gt;      
+</code></pre>
+<h3 id="determine-the-scenario-to-act-on">Determine the scenario to act on</h3>
+<p>The app is launched when either the <strong>contact</strong> or <strong>protocol</strong> <a href="https://msdn.microsoft.com/en-us/library/br224693(v=win.10)" data-linktype="external"><strong>Windows.ApplicationModel.Activation.ActivationKind</strong></a> activation type occurs.</p>
+<p>The scenario to act on is determined by the contact action that is performed. For example, if the user clicks <strong>Call</strong> on a contact's phone number, the event action is <a href="https://msdn.microsoft.com/en-us/library/dn263364(v=win.10)" data-linktype="external"><strong>ContactLaunchActionVerbs.call</strong></a>, and the scenario to act on is <strong>S1-Call</strong>.</p>
+<p>Because we recommend that apps that implement the <strong>Windows.Contact.call</strong> action also implement support for the <strong>tel: protocol</strong>, you need to also act on the <strong>S1-Call</strong> scenario when the <strong>protocol</strong> <a href="https://msdn.microsoft.com/en-us/library/br224693(v=win.10)" data-linktype="external"><strong>Windows.ApplicationModel.Activation.ActivationKind</strong></a> is detected.</p>
+<pre><code class="lang-csharp">    function activated(eventObject) {
+        var url = null;
+        var arg = null;
+
+        if (eventObject.detail.kind === Windows.ApplicationModel.Activation.ActivationKind.contact) {
+            // If activated for a contact, launch the appropriate action handling scenario.
+            arg = eventObject.detail;
+            if (eventObject.detail.verb === Windows.ApplicationModel.Contacts.ContactLaunchActionVerbs.call) {
+                url = scenarios[0].url;
+            } else if (eventObject.detail.verb === Windows.ApplicationModel.Contacts.ContactLaunchActionVerbs.message) {
+                url = scenarios[1].url;
+            } else if (eventObject.detail.verb === Windows.ApplicationModel.Contacts.ContactLaunchActionVerbs.map) {
+                url = scenarios[2].url;
+            } else {
+                WinJS.log &amp;&amp; WinJS.log("This app can't handle the contact action verb it was activated for.", "sample", "error");
+                return;
+            }
+        } else if (eventObject.detail.kind === Windows.ApplicationModel.Activation.ActivationKind.protocol) {
+            // If activated for a protocol, launch the call scenario
+            arg = eventObject.detail;
+            url = scenarios[0].url;
+        } else if (eventObject.detail.kind === Windows.ApplicationModel.Activation.ActivationKind.launch) {
+            // Otherise, navigate to either the first scenario or to the last running scenario
+            // before suspension or termination.
+            url = WinJS.Application.sessionState.lastUrl || scenarios[0].url;
+        }
+
+        if (url !== null) {
+            // Use setPromise to indicate to the system that the splash screen must not be torn down
+            // until after processAll and navigate complete asynchronously.
+            eventObject.setPromise(WinJS.UI.processAll().then(function () {
+                return WinJS.Navigation.navigate(url, arg);
+            }));
+        }
+    }
+
+    WinJS.Navigation.addEventListener("navigated", function (eventObject) {
+        var url = eventObject.detail.location;
+        var host = document.getElementById("contentHost");
+        // Call unload method on current scenario, if there is one
+        host.winControl &amp;&amp; host.winControl.unload &amp;&amp; host.winControl.unload();
+        WinJS.Utilities.empty(host);
+        eventObject.detail.setPromise(WinJS.UI.Pages.render(url, host, eventObject.detail.state).then(function () {
+            WinJS.Application.sessionState.lastUrl = url;
+        }));
+    });
+</code></pre>
+<h3 id="provide-data-to-the-app-when-its-activated-with-a-call">Provide data to the app when it's activated with a call</h3>
+<p>Determine whether we're getting a contact call event or a <strong>tel: protocol</strong> call event.</p>
+<p>The data passed in here for the contact call event are <strong>ServiceId</strong> and <strong>ServiceUserId</strong>. The sample uses the phone number of the selected contact and prints, for example, "Call activation was received. The phone number to call is (555) 555-0100."</p>
+<p>The data passed in here for the <strong>tel: protocol</strong> call event are <strong>URI schemeName</strong> and <strong>path</strong>. The sample uses the phone number of the selected contact and prints, for example, "Tel: activation was received. The phone number to call is (555) 555-0100."</p>
+<pre><code class="lang-csharp">(function () {
+    "use strict";
+    var page = WinJS.UI.Pages.define("/html/S1-Call.html", {
+        processed: function (element, callArgs) {
+            // callArgs is the parameter passed to navigation in the activated event handler.
+            if (callArgs) {
+                if (callArgs.serviceId) {
+                    if (callArgs.serviceId === "telephone") {
+                        WinJS.log &amp;&amp; WinJS.log("Call activation was received. The phone number to call is " + callArgs.serviceUserId + ".", "sample", "status");
+                    } else {
+                        WinJS.log &amp;&amp; WinJS.log("This app doesn't support calling by using the " + callArgs.serviceId + " service.", "sample", "error");
+                    }
+                } else if (callArgs.uri) {
+                    if (callArgs.uri.schemeName === "tel") {
+                        WinJS.log &amp;&amp; WinJS.log("Tel: activation was received. The phone number to call is " + callArgs.uri.path + ".", "sample", "status");
+                    } else {
+                        WinJS.log &amp;&amp; WinJS.log("This app doesn't support the " + callArgs.uri.schemeName + " protocol.", "sample", "error");
+                    }
+                }
+            }
+        },
+        ready: function (element, options) {
+        }
+    });
+})();
+</code></pre>
+<h3 id="provide-data-to-the-app-when-its-activated-with-a-message-send">Provide data to the app when it's activated with a message send</h3>
+<p>The data passed in here for the contact send-message event are <strong>ServiceId</strong> and <strong>ServiceUserId</strong>. The sample uses the contact’s user id for the particular service and prints, for example, "Send message activation was received. The service to use is contoso.com. The user ID to message is userid10".</p>
+<pre><code class="lang-csharp">(function () {
+    "use strict";
+    var page = WinJS.UI.Pages.define("/html/S2-Send-Message.html", {
+        processed: function (element, messageArgs) {
+            // messageArgs is the parameter passed to navigation in the activated event handler.
+            if (messageArgs) {
+                WinJS.log &amp;&amp; WinJS.log("Send message activation was received. The service to use is " + messageArgs.serviceId + ". The user ID to message is " + 
+                messageArgs.serviceUserId + ".", "sample", "status");
+            }
+        },
+        ready: function (element, options) {
+        }
+    });
+})();
+</code></pre>
+<h3 id="provide-data-to-the-app-when-its-activated-with-a-map-request">Provide data to the app when it's activated with a map request</h3>
+<p>The data passed in here for the contact map-request event is <a href="https://msdn.microsoft.com/en-us/library/dn297277(v=win.10)" data-linktype="external"><strong>ContactAddress</strong></a>. The sample uses the contact's street address and prints, for example, "Map address activation was received. The street address to map is One Microsoft Way".</p>
+<pre><code class="lang-javascript">(function () {
+    "use strict";
+    var page = WinJS.UI.Pages.define("/html/S3-Map-Address.html", {
+        processed: function (element, mapArgs) {
+            // mapArgs is the parameter passed to navigation in the activated event handler.
+            if (mapArgs) {
+                var address = mapArgs.address;
+                WinJS.log &amp;&amp; WinJS.log("Map address activation was received. The street address to map is " +
+                    (address.streetAddress ? address.streetAddress : "unspecified") + ".", "sample", "status");
+            }
+        },
+        ready: function (element, options) {
+        }
+    });
+})();
+</code></pre>
+<h2 id="summary-and-next-steps">Summary and next steps</h2>
+<p>Now you have a basic understanding of how to handle app activation for contact actions. Download the <a href="https://go.microsoft.com/fwlink/p/?linkid=320151" data-linktype="external">Handling Contact Actions sample</a> from the <a href="https://go.microsoft.com/fwlink/p/?linkid=226952" data-linktype="external">code gallery</a> to see the complete sample of how to handle app activation for contact actions.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=320151" data-linktype="external">Handling Contact Actions sample</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn518338(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn518338(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn518338(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

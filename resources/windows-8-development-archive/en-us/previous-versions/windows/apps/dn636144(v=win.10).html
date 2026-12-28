@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to port a Windows Runtime app using JavaScript to Windows Phone - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>Porting Windows Runtime apps to Windows Phone 8.1</span><span class="oa-sep">&rsaquo;</span><a href="dn596093(v=win.10).html">Porting Windows Runtime apps to Windows Phone 8.1</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn596093(v=win.10).html">Porting Windows Runtime apps to Windows Phone 8.1</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn636144(v=win.10).html" aria-current="page">How to port a Windows Runtime app using JavaScript to Windows Phone</a></li><li><a class="oa-a" href="dn632432(v=win.10).html">WinJS API changes for Windows Phone 8.1(Windows Runtime apps using JavaScript and HTML)</a></li></ul></li><li><a class="oa-a" href="dn263113(v=win.10).html">Porting Windows Store apps to Windows 8.1</a></li></ul></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to port a Windows Runtime app using JavaScript to Windows Phone</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>This article describes a step-by-step process for porting your Windows Runtime app using JavaScript from Windows&nbsp;8.1 to Windows Phone 8.1. The easiest way to do this is by creating a new Microsoft Visual Studio solution based on the Windows Phone template for Windows Runtime apps. You can reuse a lot of the code in your Windows Runtime app on Windows Phone, but some code will need to be revised. This article uses a concrete example of porting a specific Windows Runtime app to Windows Phone in order to demonstrate some of the major issues you can encounter.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<ul>
+<li>If you want to reduce the amount of maintenance required for upkeep of your Windows Runtime app using JavaScript, it is suggested that you use the <strong>Universal</strong> project template in Visual Studio. The benefit is that you can reuse the exact same code files between the Windows and Windows Phone versions of your app. However, it does require more work up front to port an existing Windows Runtime app using JavaScript to the <strong>Universal</strong> template.</li>
+<li>This walkthrough uses a published code sample as an example for how to port a Windows Runtime app to Windows Phone. You can download the entire code sample — both the Windows and Windows Phone version — from <a href="https://go.microsoft.com/fwlink/p/?linkid=392930" data-linktype="external">Code Gallery</a>.</li>
+</ul>
+<p>&nbsp;</p>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li><a href="dn632432(v=win.10).html" data-linktype="relative-path">WinJS API changes for Windows Phone 8.1</a></li>
+<li><a href="hh465451(v=win.10).html" data-linktype="external">Controls by function</a></li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-plan-the-windows-phone-version-of-a-windows-runtime-app">Step 1: Plan the Windows Phone version of a Windows Runtime app</h3>
+<p>Before you open Visual Studio and begin porting your app to Windows Phone, take a minute to survey the contents of your app. Broadly speaking, you can divide the files and artifacts within your app into two categories: content, layout, and form factor on one hand; data, resources, and business logic on the other. The data and business logic backing your Windows Runtime app can stay almost entirely the same; little or no change should be needed. This category includes items like XML data files or JavaScript libraries that perform data operations. The other category (content, layout, and form factor items) includes HTML pages, Cascading Style Sheets (CSS) files, and some visual assets. Those probably do need to be revised to some degree to fit the form factor of a Windows Phone device.</p>
+<p>When considering which category a file in the project falls into, consider some of the following questions:</p>
+<ul>
+<li>Is the file "platform-agnostic"? For example, could it be reused in a normal Web page running in the browser without any changes?</li>
+<li>Can you reuse your visual assets? That is, can you reuse your store logo, splash screen, square tile, for the Windows Phone app?</li>
+<li>Is your app designed for landscape or portrait orientation? Most users interact with their Windows Phone device in portrait orientation, whereas most Windows apps are optimized for landscape. Also, unless your app is locked in one orientation, your app needs to react appropriately when the user turns the device.</li>
+</ul>
+<p>One major issue you need to resolve is navigation. If your Windows Runtime app only has a single page without navigation, you can probably share the single HTML page between the two platform versions without too many revisions. However, if you use multiple page controls with a <a href="dn301893(v=win.10).html" data-linktype="relative-path"><strong>NavBar</strong></a> control or <a href="dn255137(v=win.10).html" data-linktype="relative-path"><strong>Hub</strong></a> control to switch between pages, you need to decide on a different navigation scheme for your Windows Phone Store app using JavaScript. Neither the <strong>Hub</strong> control nor the <strong>NavBar</strong> control are supported on Windows Phone (see <a href="dn632432(v=win.10).html" data-linktype="relative-path">WinJS API changes for Windows Phone 8.1</a>).</p>
+<p>If your Windows Runtime app uses a <a href="dn255137(v=win.10).html" data-linktype="relative-path"><strong>Hub</strong></a> control for layout or navigation, then you can use the new <a href="dn624879(v=win.10).html" data-linktype="relative-path"><strong>Pivot</strong></a> control on Windows Phone. Updating your HTML or JavaScript code to use the <strong>Pivot</strong> control is very easy (see below). Keep in mind that the <strong>Pivot</strong> control, unlike the <strong>Hub</strong> control, does not provide a <a href="dn255139(v=win.10).html" data-linktype="relative-path"><strong>onheaderinvoked</strong></a> to respond to user interaction with the headers of <a href="dn624871(v=win.10).html" data-linktype="relative-path"><strong>PivotItem</strong></a> objects. If your app's navigation experience relies on this functionality, you need to reconsider how your app switches between pages.</p>
+<p>If your Windows Runtime app uses a <a href="dn301893(v=win.10).html" data-linktype="relative-path"><strong>NavBar</strong></a> control for navigation, then you'll need to make a choice. You could replace the <strong>NavBar</strong> control with an <a href="br229670(v=win.10).html" data-linktype="relative-path"><strong>AppBar</strong></a> and then add code to your <strong>AppBar</strong> to handle button clicks. However, keep in mind that the <strong>AppBar</strong> on Windows Phone can only display four buttons in the minimized app bar. If your app has more than four pages, the additional page navigation buttons need to be displayed as text (when the app bar is fully shown).</p>
+<p>The <a href="br229670(v=win.10).html" data-linktype="relative-path"><strong>AppBar</strong></a> is also a good place for users to access the settings page for your Windows Runtime app app (if your app has a settings page). The <a href="hh701253(v=win.10).html" data-linktype="relative-path"><strong>SettingsFlyout</strong></a> control is not supported on Windows Phone, so you should consider moving a link to your app's setting page to the <strong>AppBar</strong>.</p>
+<h3 id="step-2-create-the-new-windows-phone-project-in-visual-studio">Step 2: Create the new Windows Phone project in Visual Studio</h3>
+<p>You can create a new Windows Phone Store app using JavaScript by using Microsoft Visual Studio&nbsp;2013 Update&nbsp;2.</p>
+<ol>
+<li>Open Visual Studio.</li>
+<li>In Visual Studio, click <strong>File</strong>, <strong>New</strong>, <strong>Project</strong>.</li>
+<li>In the <strong>New Project</strong> dialog box, expand <strong>Templates</strong>, expand <strong>JavaScript</strong>, expand <strong>Store Apps</strong>, and select <strong>Windows Phone Apps</strong>.</li>
+<li>Select the type of project that you want to create. For the <a href="https://go.microsoft.com/fwlink/p/?linkid=392930" data-linktype="external">Building efficient Windows Store apps with JavaScript</a> code sample referenced in this article, the <strong>Navigation App</strong> template is used.</li>
+<li>Enter a name for your project.
+<strong>Note</strong>&nbsp;&nbsp; The final, published name for your app should probably be similar to your Windows Runtime app for Windows, but should clearly be targeted for Windows Phone. For example, <a href="https://go.microsoft.com/fwlink/p/?linkid=392930" data-linktype="external">Building efficient Windows Store apps with JavaScript</a> becomes "Building efficient apps with JavaScript for Windows Phone."
+&nbsp;</li>
+</ol>
+<h3 id="step-3-move-platform-agnostic-files-to-the-windows-phone-store-app-using-javascript-project">Step 3: Move platform agnostic files to the Windows Phone Store app using JavaScript project</h3>
+<p>There are many files that work without any change on Windows Phone 8.1. These files can be simply copied from your Windows project over to the Windows Phone project. Some examples are data files (like XML documents), resources, visual assets, HTML fragments that don't use Windows Library for JavaScript (WinJS) controls, or 'pure' JavaScript files.</p>
+<p>To copy files from one Visual Studio solution to another solution</p>
+<ol>
+<li>If it's open, close the Windows Phone project in Visual Studio.</li>
+<li>In Windows Explorer, copy your files from the directory for the Windows version of the app to the corresponding sub-directory in the Windows Phone version of the app.</li>
+<li>Open your Windows Phone project in Visual Studio.</li>
+<li>In <strong>Solution Explorer</strong>, right-click the directory where you want to add the files and then choose <strong>Add</strong>, <strong>Existing Item</strong>.</li>
+<li>In the <strong>Add Existing Item</strong> dialog box, navigate to the directory for the Windows Phone project and select all of the files that you moved. Click <strong>Add</strong> after you've selected all of the items.</li>
+</ol>
+<p>After adding your items to the Windows Phone project, you need to integrate them into your app. For JavaScript (*.js) and CSS (*.css) files, you need to add references to the files in the HTML in your app. For visual assets, you need to open the package.appxmanifest file and add the references to the copied visual assets (on the <strong>Visual Assets</strong> tab in the <strong>Manifest Designer</strong>).</p>
+<p>For example, in the <a href="https://go.microsoft.com/fwlink/p/?linkid=392930" data-linktype="external">Building efficient Windows Store apps with JavaScript</a> code sample, the data.js (/js/data.js), jquery-2.03.js (/js/jquery-2.03.js ), and searchLOC.js (/js/searchLOC.js) files can be moved directly into the Windows Phone project. They contain non-platform specific code or Windows Library for JavaScript features that are supported on both platforms.</p>
+<p>Reference copied files in default.html of a Windows Phone project</p>
+<pre><code class="lang-html">    &lt;script src="/js/searchLOC.js"&gt;&lt;/script&gt;
+    &lt;script src="/js/data.js"&gt;&lt;/script&gt;
+    &lt;script src="/js/jquery-2.0.3.js"&gt;&lt;/script&gt;
+</code></pre>
+<p><strong>Caution</strong>&nbsp;&nbsp; HTML pages that you move over from the Windows project can contain references to the WinJS. These references need to be changed on Windows Phone to point towards the phone-specific versions of the library files.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-html">&lt;!-- WinJS references --&gt;
+&lt;link href="//Microsoft.Phone.WinJS.2.1/css/ui-dark.css" rel="stylesheet" /&gt;
+&lt;script src="//Microsoft.Phone.WinJS.2.1/js/base.js"&gt;&lt;/script&gt;
+&lt;script src="//Microsoft.Phone.WinJS.2.1/js/ui.js"&gt;&lt;/script&gt;
+</code></pre>
+<p><strong>Tip</strong>&nbsp;&nbsp; If you use the Universal application solution for your Windows Runtime app using JavaScript, you can store platform-agnostic files within the <strong>Shared</strong> project. By doing so, you make the same files available to both the Windows and Windows Phone version of your projects.</p>
+<p>&nbsp;</p>
+<h3 id="step-4-move-platform-specific-files-to-the-windows-phone-store-app-using-javascript-solution">Step 4: Move platform-specific files to the Windows Phone Store app using JavaScript solution</h3>
+<p>Your Windows Runtime app project probably contains two very important files: default.html and default.js (/js/default.js). These two files provide the "structure" framework that girds your app. (Although you can rename these two files in your app, in this article it is assumed that your existing Windows Runtime app uses these two files by the template default names.) The Windows Phone Store app using JavaScript project template in Visual Studio includes both default.html and default.js files, whose purpose is the same as their counterparts in the Windows project. This raises the obvious question: can you reuse those two files as-is without major refactoring? The answer is different for the each of the two files.</p>
+<p>The default.html file provides several important functions for your app: it contains the global script and style references as well as providing a basic structure of your app's presentation and layout. As mentioned previously, the SCRIPT and LINK tags that reference the WinJS on Windows Phone are different. For Windows Runtime apps on Windows, default.html is a good place to create a <a href="dn301893(v=win.10).html" data-linktype="relative-path"><strong>NavBar</strong></a> control (for global navigation) and a host element for displaying different pages in your app. Windows Phone doesn't support the <strong>NavBar</strong> control, so if your default.html file contains a <strong>NavBar</strong> control you must change it to use a supported control (such as <a href="br229670(v=win.10).html" data-linktype="relative-path"><strong>AppBar</strong></a>). It is not recommended that you reuse the default.html file from your Windows project in your Windows Phone project.</p>
+<p>For example, in the <a href="https://go.microsoft.com/fwlink/p/?linkid=392930" data-linktype="external">Building efficient Windows Store apps with JavaScript</a> code sample, the default.html file had to be refactored to use an <a href="br229670(v=win.10).html" data-linktype="relative-path"><strong>AppBar</strong></a> control rather than a <a href="dn301893(v=win.10).html" data-linktype="relative-path"><strong>NavBar</strong></a>. This leads to two major changes. First, the location that each button points to is moved to the <strong>value</strong> attribute of the button that hosts the <a href="hh700497(v=win.10).html" data-linktype="relative-path"><strong>AppBarCommand</strong></a> control. Second, the first four <strong>AppBarCommand</strong> controls are placed in the 'global' section for the <strong>AppBar</strong> and all the <strong>AppBarCommand</strong> controls are placed in the "selection" section. This is because Windows Phone only displays the last four <strong>AppBarCommand</strong> controls declared in the "global" section.</p>
+<p>Also note that the names of the individual pages has been shortened to one to two words. The smaller form factor of the Windows Phone device doesn't display long, wordy labels very well. You may need to shorten the labels on the navigation buttons in your app.</p>
+<p>The default.html file for BuildingEfficientApps_Phone</p>
+<pre><code class="lang-html">&lt;body&gt;
+    &lt;div id="contenthost" data-win-control="Application.PageControlNavigator" data-win-options="{home: '/pages/home/home.html'}"&gt;&lt;/div&gt;
+    &lt;!-- The global navigation bar for the app. --&gt;
+    &lt;div id="navBar" data-win-control="WinJS.UI.AppBar"&gt;
+        &lt;button id="homeNav"
+                value="/pages/home/home.html"
+                data-win-control="WinJS.UI.AppBarCommand"
+                data-win-options="{
+                    icon: 'home',
+                    label: 'Home',
+                    section: 'global'
+            }"&gt;&lt;/button&gt;
+        &lt;button id="handlingErrors"
+                value="/pages/handlingErrors/handlingErrors.html"
+                data-win-control="WinJS.UI.AppBarCommand"
+                data-win-options="{
+                    icon: 'help',
+                    label: 'Errors',
+                    section: 'global'
+                }"&gt;&lt;/button&gt;
+        &lt;button id="chainedAsync"
+                value="/pages/chainedAsync/chainedAsync.html"
+                data-win-control="WinJS.UI.AppBarCommand"
+                data-win-options="{
+                icon: 'link',
+                label: 'Async',
+                section: 'global'
+            }"&gt;&lt;/button&gt;
+        &lt;button id="dispose"
+                value="/pages/dispose/dispose.html"
+                data-win-control="WinJS.UI.AppBarCommand"
+                data-win-options="{
+                icon: 'delete',
+                label: 'Dispose',
+                section: 'global'
+            }"&gt;&lt;/button&gt;
+        &lt;!-- 'Selection' controls --&gt;
+        &lt;button id="scheduler"
+                value="/pages/scheduler/scheduler.html"
+                data-win-control="WinJS.UI.AppBarCommand"
+                data-win-options="{
+                icon: 'clock',
+                label: 'Scheduler API',
+                section: 'selection'
+            }"&gt;&lt;/button&gt;
+        &lt;button id="worker"
+                value="/pages/worker/worker.html"
+                data-win-control="WinJS.UI.AppBarCommand"
+                data-win-options="{
+                icon: 'repair',
+                label: 'Web Worker API',
+                section: 'selection'
+            }"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+</code></pre>
+<p>The default.js file, unlike default.html, can probably be reused between the two projects. The default.js file provides the plumbing for the app's lifecycle. It contains the handlers for the <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.onactivated</strong></a> and <a href="br229839(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.oncheckpoint</strong></a> events, as well as a call to <a href="br229705(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.start</strong></a>. All of those APIs are supported on Windows and Windows Phone.</p>
+<p><strong>Caution</strong>&nbsp;&nbsp; One major difference between Windows and Windows Phone is the behavior of apps when the user navigates away from them. For example, when a user clicks the hardware's back button on a Windows Phone, the app continues running. Your app needs to account for this behavior in the handler for the <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.onactivated</strong></a>event.</p>
+<p>&nbsp;</p>
+<p>Managing app suspension and resumption in default.js</p>
+<pre><code class="lang-javascript">WinJS.Application.addEventListener("activated", function (args) {
+
+    var activation = Windows.ApplicationModel.Activation;
+
+    if (args.detail.kind === activation.ActivationKind.launch) {
+        if (args.detail.previousExecutionState === activation.ApplicationExecutionState.running ||
+            args.detail.previousExecutionState === activation.ApplicationExecutionState.suspended) {
+            
+            // The app has already been launched before, no need for set-up.
+            return;
+        }
+    }
+});
+</code></pre>
+<p>For example, in the <a href="https://go.microsoft.com/fwlink/p/?linkid=392930" data-linktype="external">Building efficient Windows Store apps with JavaScript</a> code sample, the default.js file is mostly reused. Besides the code already mentioned, it contains the handler for the <a href="hh974768(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.onerror</strong></a> event, which is supported on both Windows and Windows Phone. Some extra code needed to be added, though, to support navigation. The Windows Phone version of <a href="https://go.microsoft.com/fwlink/p/?linkid=392930" data-linktype="external">Building efficient Windows Store apps with JavaScript</a> uses an <a href="br229670(v=win.10).html" data-linktype="relative-path"><strong>AppBar</strong></a> control rather than a <a href="dn301893(v=win.10).html" data-linktype="relative-path"><strong>NavBar</strong></a>. The <a href="hh700497(v=win.10).html" data-linktype="relative-path"><strong>AppBarCommand</strong></a> controls in the <strong>AppBar</strong> needed event handlers assigned to their button click events to provide page navigation, as shown in the following code.</p>
+<p>Wiring up navigation logic to an AppBar control in default.js of BuildingEfficientApps_Phone</p>
+<pre><code class="lang-javascript">// Add button-click event handlers to each of the AppBarCommand controls.
+function setUpNavigation() {
+    var appBarCommands = document.querySelectorAll('#navBar .win-command');
+    for (var i = 0; i &lt; appBarCommands.length; i++) {
+        appBarCommands[i].addEventListener('click', appBarClick);
+    }
+}
+
+// Handle a button-click event so that the app navigates to a new page.
+function appBarClick(evt) {
+    var clickedButton = evt.target;
+    var location = clickedButton.value;
+    nav.navigate(location);
+}
+</code></pre>
+<p>Some files you can copy over to your Windows Phone Store app using JavaScript project, but you need to refactor small sections of code that are specific to the platform. For example, if your app has a custom control that integrates a WinJS control, you need to check to see whether that control is supported on Windows Phone. As another example, you might have a Web Worker in your app that imports the WinJS library using <strong>importScripts</strong>. You need to update the location of the WinJS in the JavaScript file for the Web Worker.</p>
+<p>For more information about supported controls, see <a href="dn632432(v=win.10).html" data-linktype="relative-path">WinJS API changes for Windows Phone 8.1</a> and <a href="hh465453(v=win.10).html" data-linktype="external">Controls list</a>.</p>
+<p>In the <a href="https://go.microsoft.com/fwlink/p/?linkid=392930" data-linktype="external">Building efficient Windows Store apps with JavaScript</a> code sample, the JavaScript files LOC-worker.js (/js/LOC-worker.js) and SearchLOCControl.js (/js/SearchLOCControl.js) can be reused in the Windows Phone project, but are slightly revised. The LOC-worker.js file only needs a single change: the location of the WinJS library needed to be updated.</p>
+<p>Updating the location of WinJS in a Web Worker</p>
+<pre><code class="lang-javascript">(function () {
+    "use strict";
+
+    self.addEventListener("message", function (message) {
+
+        // Updated with the location of the WinJS library on Windows Phone.
+        importScripts("//Microsoft.Phone.WinJS.2.1/js/base.js", "searchLoC.js");
+
+        LOCPictures.getCollection(message.data).
+            then(
+                function (response) {
+                    postMessage(response);
+                });
+    });
+})();
+</code></pre>
+<p>The <code>SearchLOCControl.Control</code> custom control contains a <a href="dn301949(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.SearchBox</strong></a> control, which is not supported on Windows Phone. To update the custom control to work on Windows Phone, the <strong>SearchBox</strong> control needed to be replaced with a INPUT text box and the events handlers need to be adjusted slightly.</p>
+<p>Replace a WinJS control</p>
+<pre><code class="lang-javascript">(function () {
+    "use strict";
+
+    WinJS.Namespace.define("SearchLOCControl", {
+        Control: WinJS.Class.define(function (element) {
+                                                // Other initializing code.
+
+            var htmlString = "&lt;h3&gt;Library of Congress Picture Search&lt;/h3&gt;" +
+
+               // Replaced WinJS.UI.SearchBox DIV element with INPUT element in string.
+               "&lt;input type='search' id='searchQuery' placeholder='Browse pictures' /&gt;" +
+
+                  "&lt;br/&gt;&lt;br/&gt;" +
+                  "&lt;div id='searchResults' class='searchList'&gt;&lt;/div&gt;" +
+                  "&lt;div id='searchResultsTemplate' data-win-control='WinJS.Binding.Template'&gt;" +
+                     "&lt;div class='searchResultsItem'&gt;" +
+                        "&lt;img src='#' data-win-bind='src: pictureThumb' /&gt;" +
+                        "&lt;div class='details'&gt;" +
+                           "&lt;p data-win-bind='textContent: title'&gt;&lt;/p&gt;" +
+                           "&lt;p data-win-bind='textContent: date'&gt;&lt;/p&gt;" +
+                        "&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;";
+            var that = this;
+
+            // NOTE: This is an unusual technique for accomplishing this
+            // task. The code here is written specifically to be terse.
+            MSApp.execUnsafeLocalFunction(function () {
+                $(that.element).append(htmlString);
+                WinJS.UI.processAll().done(function () {
+                    that.searchQuery = $("#searchQuery")[0];
+
+                                                                                // Replaced handler for querysubmitted event to change event.
+                    that.searchQuery.onchange = that.submitQuery;
+                });
+            });
+
+
+        }, {
+            submitQuery: function (evt) {
+
+                // Changed event handler to get value of INPUT element.
+                var queryString = evt.target.value;
+                                                                
+                                                                // Other query submission code.
+            },
+           
+            // Other SearchLOCControl.Control members.
+
+        })
+    })
+})();
+</code></pre>
+<h3 id="step-5-revise-app-pages-content-layout-or-style-assets">Step 5: Revise app pages, content, layout, or style assets</h3>
+<p>The Page Controls in your app provide the basic form and layout of the pages in your Windows Runtime app, so it's likely that they need to be revised for Windows Phone. (The term <em>Page Control</em> here refers specifically to the HTML, CSS, and JavaScript files that together comprise a single "page" in a Windows Runtime app. These controls are usually added together using the <strong>Add New Item</strong> dialog box. The individual files usually have a similar naming convention.) With Page Controls, you need to consider not just what features and controls are supported on Windows Phone, but also the form factor and layout that they've been designed for. For Page Controls that contain few WinJS controls or have dynamic styling, you can probably copy the files over directly to your Windows Phone project. Other Page Controls need to be completely rewritten. The key is determining how to address each page.</p>
+<p>For each Page Control in your app, consider the following questions:</p>
+<ul>
+<li>First off, does a Windows Phone version of your app need such a page? You may find that certain parts of your app don't translate well to a mobile platform.</li>
+<li>How many WinJS controls does the page use? Does it use any controls that are unsupported on Windows Phone?</li>
+<li>How much does a page rely on a specific form factor or layout? Is the page intended to be displayed in landscape or portrait orientation? Does it have CSS styles that specify exact height, width, spacing, margin, alignment, or any other formatting of elements on the screen?</li>
+</ul>
+<p>If you decide to copy a Page Control to your Windows Phone project "as-is", keep in mind that you must ensure that the HTML page references the correct version of the WinJS. Also, the Page Control project item in Visual Studio includes a <a href="dn255082(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.BackButton</strong></a> control in the template's HTML. The <strong>BackButton</strong> control is not supported on Windows Phone, which has a back button built into the device. With any Page Control that you copy to a Windows Phone project, you need to remove any <strong>BackButton</strong> controls. In addition, the default CSS file for a Page Control sets the left margin for the page at 120 pixels. For some mobile devices, this margin size might be too large.</p>
+<p>In the <a href="https://go.microsoft.com/fwlink/p/?linkid=392930" data-linktype="external">Building efficient Windows Store apps with JavaScript</a> code sample, several of the Page Controls can be copied over to the Windows Phone project with minimal changes. The "Home", "Handling Errors", and "Chained asynchronous" pages can be added to the Windows Phone version of the app with very few changes. After removing the <a href="dn255082(v=win.10).html" data-linktype="relative-path"><strong>BackButton</strong></a> controls, shortening the <strong>margin-left</strong> style in the CSS, and updating the references to the WinJS, the pages are ready. The JavaScript "code-behind" files need no changes whatsoever because all of the WinJS APIs used in the files are supported on Windows Phone.</p>
+<p>Revised HTML file for a Page Control ported to Windows Phone</p>
+<pre><code class="lang-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;title&gt;handlingErrors&lt;/title&gt;
+
+    &lt;!-- WinJS references updated for Windows Phone --&gt;
+    &lt;link href="//Microsoft.Phone.WinJS.2.1/css/ui-dark.css" rel="stylesheet" /&gt;
+    &lt;script src="//Microsoft.Phone.WinJS.2.1/js/base.js"&gt;&lt;/script&gt;
+    &lt;script src="//Microsoft.Phone.WinJS.2.1/js/ui.js"&gt;&lt;/script&gt;
+
+    &lt;link href="handlingErrors.css" rel="stylesheet" /&gt;
+    &lt;script src="handlingErrors.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="handlingErrors fragment"&gt;
+        &lt;header aria-label="Header content" role="banner"&gt;
+            &lt;h1 class="titlearea win-type-ellipsis"&gt;
+
+                &lt;!-- Removed the BackButton control declared here. --&gt;
+                &lt;span class="pagetitle"&gt;Handling errors&lt;/span&gt;
+
+            &lt;/h1&gt;
+        &lt;/header&gt;
+        &lt;section aria-label="Main content" role="main"&gt;
+            &lt;!-- When clicked, this button raises a custom error. --&gt;
+            &lt;button id="throwError"&gt;Throw an error!&lt;/button&gt;
+
+            &lt;!-- ERROR: AppBarCommands must be button elements
+                must be contained within AppBar controls. --&gt;
+            &lt;!--&lt;div data-win-control="WinJS.UI.AppBarCommand"&gt;&lt;/div&gt;--&gt;
+        &lt;/section&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Revised CSS file for a Page Control ported to Windows Phone</p>
+<pre><code>.handlingErrors section[role=main] {
+
+    /* Reduced the margin-left style by 100 pixels for the main content.
+    margin-left: 20px;
+    margin-right: 120px;
+}
+</code></pre>
+<p>However, some of the Page Controls in the <a href="https://go.microsoft.com/fwlink/p/?linkid=392930" data-linktype="external">Building efficient Windows Store apps with JavaScript</a> code sample need moderate to considerable revisions for a Windows Phone Store app using JavaScript. For example, the "Scheduler API" Page Control uses a <a href="dn255137(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.Hub</strong></a> control, which is not supported on Windows Phone. The Page Control needs to be revised so that it uses a <a href="dn624879(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.Pivot</strong></a> control instead. The members of the <strong>Pivot</strong> control are almost exactly the same as the <strong>Hub</strong> control, with the exception that the <a href="dn624877(v=win.10).html" data-linktype="relative-path"><strong>Pivot.items</strong></a> member returns an array of <a href="dn624871(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.PivotItem</strong></a> controls and the <a href="dn255145(v=win.10).html" data-linktype="relative-path"><strong>Hub.sections</strong></a> property returns an array of <a href="dn255127(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.HubSection</strong></a> controls.</p>
+<p>HTML Page Control with Pivot control instead of Hub</p>
+<pre><code class="lang-javascript">&lt;div id="featuredHub" data-win-control="WinJS.UI.Pivot"&gt;
+    &lt;div data-win-control="WinJS.UI.PivotItem"
+        data-win-options="{
+            header: 'Featured Collection 1'
+        }"
+        class="section"&gt;
+    &lt;/div&gt;
+    &lt;div data-win-control="WinJS.UI.PivotItem"
+        data-win-options="{
+            header: 'Featured Collection 2'
+        }"
+        class="section"&gt;
+    &lt;/div&gt;
+    &lt;div data-win-control="WinJS.UI.PivotItem"
+        data-win-options="{
+            header: 'Featured Collection 3'
+        }"
+        class="section"&gt;
+    &lt;/div&gt;
+    &lt;div data-win-control="WinJS.UI.PivotItem"
+        data-win-options="{
+            header: 'Featured Collection 4'
+        }"
+        class="section"&gt;
+    &lt;/div&gt;
+    &lt;div data-win-control="WinJS.UI.PivotItem"
+        data-win-options="{
+            header: 'Featured Collection 5'
+        }"
+        class="section"&gt;
+    &lt;/div&gt;
+    &lt;div data-win-control="WinJS.UI.PivotItem"
+        data-win-options="{
+            header: 'Featured Collection 6'
+        }"
+        class="section"&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Again, keeping form factor and screen size in mind is important when porting a Windows Runtime app to Windows Phone. With the Scheduler API page in the <a href="https://go.microsoft.com/fwlink/p/?linkid=392930" data-linktype="external">Building efficient Windows Store apps with JavaScript</a> code sample, the Windows version of the app displayed six items for each hub section. The Windows Phone, with a smaller screen size, can't display six items in each <a href="dn624871(v=win.10).html" data-linktype="relative-path"><strong>PivotItem</strong></a> control easily, requiring that the number of items displayed be reduced to two.</p>
+<pre><code class="lang-javascript">(function () {
+    "use strict";
+
+    var dataRequest, jobOwnerToken;
+    var scheduler = WinJS.Utilities.Scheduler;
+
+    WinJS.UI.Pages.define("/pages/scheduler/scheduler.html", {
+        ready: function (element, options) {
+            performance.mark("navigated to scheduler");
+
+            dataRequest = Data.featuredCollections.
+                then(function (collections) {
+                    performance.mark("got collection");
+
+                    var hub = element.querySelector("#featuredHub");
+                    if (!hub) { return; }
+
+                    // The hubSections variable is assigned to by calling
+                    // Pivot.items rather than Hub.sections.
+                    var hubSections = hub.winControl.items;
+                    var hubSection;
+                    var collection;
+                    var priority;
+
+                    jobOwnerToken = scheduler.createOwnerToken();
+
+                    for (var i = 0; i &lt; hubSections.length; i++) {
+                        hubSection = hubSections.getItem(i);
+                        collection = collections.getItem(i);
+ 
+                        priority == (i &lt; 2) ? scheduler.Priority.normal : scheduler.Priority.idle;
+
+                        scheduler.schedule(function () {
+                            populateSection(this.section, this.collection)
+                            },
+                            priority,
+                            { section: hubSection, collection: collection },
+                            "adding hub section").
+                        owner = jobOwnerToken;
+                    }
+                });
+            },
+
+            unload: function () {
+                dataRequest &amp;&amp; dataRequest.cancel();
+                jobOwnerToken &amp;&amp; jobOwnerToken.cancelAll();
+            }
+
+            // Other PageControl members …
+        });
+
+    function populateSection(section, collection) {
+        performance.mark("creating a hub section");
+        section.data.header = collection.data.title;
+
+        var contentElement = section.data.contentElement;
+        contentElement.innerHTML = "";
+
+        var pictures = collection.data.pictures;
+
+        // Any more than two pictures per PivotItem doesn't display very well
+        // on Phone, so each PivotItem only displays two.
+        for (var i = 0; i &lt; 2; i++) {
+
+            $(contentElement).append("&lt;img src='" + pictures[i].pictureThumb + "' /&gt;");
+            (i % 2) &amp;&amp; $(contentElement).append("&lt;br/&gt;")
+        }
+    }
+})();
+</code></pre>
+<h2 id="remarks">Remarks</h2>
+<p>As you saw in this article, the process for porting a Windows Runtime app to Windows Phone can be a relatively straightforward process. A lot of code written for the Windows version of the Windows Runtime app can be reused on Windows Phone without too many changes. The key here is to understand what features are supported on each platform and how your need to adjust the layout and design of your Windows Runtime app for the Windows Phone form factor.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="dn632432(v=win.10).html" data-linktype="relative-path">WinJS API changes for Windows Phone 8.1</a></p>
+<p><a href="hh465453(v=win.10).html" data-linktype="external">Controls list</a></p>
+<p><a href="hh465345(v=win.10).html" data-linktype="relative-path">Controls by function</a></p>
+<p><a href="hh758331(v=win.10).html" data-linktype="relative-path">JavaScript project templates for Store apps</a></p>
+<p><a href="jj655409(v=win.10).html" data-linktype="relative-path">How to customize Visual Studio template data</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn609832" data-linktype="external">Build apps that target Windows and Windows Phone (Windows Runtime apps using C#/VB and XAML)</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn636144(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn636144(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn636144(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

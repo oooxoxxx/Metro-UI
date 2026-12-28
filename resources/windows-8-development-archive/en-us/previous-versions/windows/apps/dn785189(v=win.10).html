@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create a Universal Windows app to access SAP data by using SAP Gateway for Microsoft - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>White papers</span><span class="oa-sep">&rsaquo;</span><a href="hh465413(v=win.10).html">White papers</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">White papers</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465413(v=win.10).html">White papers</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn785189(v=win.10).html" aria-current="page">Create a universal Windows app to access SAP data by using SAP Gateway for Microsoft</a></li><li><a class="oa-a" href="dn640582(v=win.10).html">Using network loopback in side-loaded Windows Store apps</a></li><li><a class="oa-a" href="dn630195(v=win.10).html">Brokered Windows Runtime Components for side-loaded Windows Store apps</a></li><li><a class="oa-a" href="hh465399(v=win.10).html">Developing connected applications</a></li><li><a class="oa-a" href="hh849625(v=win.10).html">Developing secure apps</a></li><li><a class="oa-a" href="dn449150(v=win.10).html">Developing a Human Interface Device (HID) app</a></li><li><a class="oa-a" href="hh465408(v=win.10).html">Windows Store apps using JavaScript versus traditional web apps</a></li><li><a class="oa-a" href="hh465404(v=win.10).html">The touch keyboard</a></li><li><a class="oa-a" href="jj856306(v=win.10).html">Managed desktop apps and Windows Runtime</a></li><li><a class="oa-a" href="dn466732(v=win.10).html">Supporting Encrypted Media Extensions with Microsoft PlayReady DRM in web browsers</a></li></ul></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Create a Universal Windows app to access SAP data by using SAP Gateway for Microsoft</h1>
+
+					<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Learn how to build a Universal Windows app that can access SAP data by using SAP Gateway for Microsoft.</p>
+<p>This article describes how you can develop a Windows Store app to get authorized access to SAP. Authorized access is a prerequisite for a Windows Store App or a Windows Phone Store app that reads and writes SAP data by using the SAP Gateway for Microsoft (GWM).</p>
+<p>For a complete code sample that demonstrates the solution described in this article, see the <a href="https://go.microsoft.com/fwlink/?linkid=511099" data-linktype="external">SAP Gateway for Microsoft sample</a>.</p>
+<h2 id="before-you-begin">Before you begin</h2>
+<p>The following are prerequisites for the procedures in this article.</p>
+<ul>
+<li><p><strong>Visual Studio 2013</strong> with Update 2 or later, which you can download from <a href="https://www.visualstudio.com/downloads/download-visual-studio-vs" data-linktype="external">here</a>.</p>
+</li>
+<li><p><strong>SAP Gateway for Microsoft (GWM)</strong> deployed and configured in Microsoft Azure. See the documentation for <a href="https://go.microsoft.com/fwlink/?linkid=507635" data-linktype="external">SAP Gateway for Microsoft</a>.</p>
+</li>
+<li><p><strong>An organizational account in Microsoft Azure</strong> with access permissions to GWM. See <a href="https://msdn.microsoft.com/library/office/dn605894(v=office.15).aspx" data-linktype="external">Create an organizational user account</a>.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>Login to your organizational account and change the temporary password after the account is created by navigating to login.microsoftonline.com.</p>
+<p>Contact your GWM administrator to add permissions for your organizational account to access GWM.</p>
+</li>
+<li><p><strong>An SAP OData endpoint</strong> with sample data in it. See the documentation for <a href="https://go.microsoft.com/fwlink/?linkid=507635" data-linktype="external">SAP Gateway for Microsoft</a>.</p>
+</li>
+<li><p><strong>A basic familiarity with Azure AD</strong>. See <a href="https://msdn.microsoft.com/library/azure/dn655157.aspx" data-linktype="external">Getting started with Azure AD</a>.</p>
+</li>
+<li><p>A basic familiarity with how the authentication flow works in the OAuth2.0 APIs for common consent. See <a href="https://msdn.microsoft.com/library/dn645542.aspx" data-linktype="external">Authorization Code Grant Flow</a>.</p>
+</li>
+</ul>
+<h2 id="understand-authentication-and-authorization-to-gwm-with-oauth-20-in-azure-ad">Understand authentication and authorization to GWM with OAuth 2.0 in Azure AD</h2>
+<p>Azure Active Directory (Azure AD) uses OAuth 2.0 to grant you authorized access to web applications and web APIs in your Azure AD tenant, such as SAP Gateway for Microsoft (GWM). Access to GWM from a Windows app is implemented by using the OAuth 2.0 Authorization Code Grant flow. In this flow, the organizational user delegates access to the Windows app. This transaction is protected and mediated by the exchange of an authorization code from Azure AD for an access token that provides access to the resource. In this exchange, the client application never "sees" the user’s credentials, and the user agent or browser environment never "sees" the access token.</p>
+<p>The process is as follows.</p>
+<ol>
+<li><p>The app starts the flow by redirecting the user agent to the Azure AD authorization endpoint (login.windows.net). The user signs in there.</p>
+</li>
+<li><p>The Azure AD authorization endpoint redirects the user agent to the redirect Uri of the app with an authorization code.</p>
+</li>
+<li><p>The app requests access from the Azure AD token issuance endpoint with the authorization code.</p>
+</li>
+<li><p>The Azure AD token issuance endpoint returns an access token and a refresh token. The refresh token can be used to request a new access token when the current access token expires.</p>
+</li>
+<li><p>The app uses the access token to authenticate to GWM. After the access token is validated by GWM, SAP data is returned to the app.</p>
+</li>
+</ol>
+<p>For a detailed description and diagram of the OAuth flow used by Azure AD, see <a href="https://msdn.microsoft.com/library/azure/dn645542.aspx" data-linktype="external">Authorization Code Grant Flow</a>.</p>
+<h2 id="build-a-sample-universal-windows-app-to-access-gwm-data">Build a sample Universal Windows app to access GWM data</h2>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Create the project</strong></p>
+<ol>
+<li>In Visual Studio 2013, create a blank Universal Windows app.
+<ol>
+<li>Select <strong>File &gt; New &gt; Project</strong>.</li>
+<li>In the <strong>New Project</strong> dialog box, in the left menu, select <strong>Templates &gt; Visual C# &gt; Store Apps &gt; Universal Apps</strong>, and then select the <strong>Blank App (Universal Apps)</strong> project template.</li>
+<li>Name the project and click <strong>OK</strong>. The example described in this article uses the name SAP2UniveralApp.</li>
+</ol>
+</li>
+<li>Add the Json.Net package to the SAP2UniversalApp project to handle JSON data received from GWM.
+<ol>
+<li>In Solution Explorer, right-click the SAP2UniversalApp.Windows project, and then click <strong>Manage NuGet Packages</strong>.</li>
+<li>In the <strong>Manage NuGet Packages</strong> dialog box, select <strong>Online</strong> in the left menu, and then enter Json.Net in the search box.</li>
+<li>In the list of search results, select Json.NET, and then click the <strong>Install</strong> button beside it. Click <strong>Close</strong> after it’s installed.</li>
+<li>Repeat these same steps for the SAP2UniversalApp.WindowsPhone project.</li>
+</ol>
+</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Register the app in Microsoft Azure AD and add GWM permissions for it</strong></p>
+<ol>
+<li><p>Login into the <a href="https://manage.windowsazure.com/" data-linktype="external">Windows Azure management portal</a>with your Azure service administrator account.</p>
+</li>
+<li><p>Select <strong>Active Directory</strong>.</p>
+</li>
+<li><p>Select the directory associated with GWM. (The example in this article assumes that the directory is named GWMDemo.)</p>
+</li>
+<li><p>In the top navigation bar, choose <strong>APPLICATIONS</strong>.</p>
+</li>
+<li><p>Choose <strong>Add</strong> on the command bar at the bottom of the screen.</p>
+</li>
+<li><p>In the dialog box that opens, choose <strong>Add an application my organization is developing</strong>.</p>
+</li>
+<li><p>In the <strong>ADD APPLICATION</strong> dialog box, give the application a name. The example described in this article uses the name SAP2WindowsUniveralApp.</p>
+</li>
+<li><p>Choose <strong>Native Client Application</strong> as the application type, and then click the right arrow button.</p>
+</li>
+<li><p>On the second page of the dialog box, set a <strong>Redirect URI</strong> for your app. This will be used to redirect your authorization code from Azure in the authorization code grant flow. The example described in this article uses <code>http://my_gwm.cloudapp.net/</code>.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;You can also choose to use your app’s callback URI obtained by calling the <a href="https://msdn.microsoft.com/library/windows/apps/br227025" data-linktype="external">Windows.Security.Authentication.Web.WebAuthenticationBroker.GetCurrentApplicationCallbackUri</a> method.</p>
+</li>
+<li><p>Check the checkmark button. The Azure dashboard for the application opens with a success message.</p>
+</li>
+<li><p>Choose <strong>CONFIGURE</strong> at the top of the page.</p>
+</li>
+<li><p>Scroll to the <strong>CLIENT ID</strong> and make a copy of it. You will need this value for a later procedure.</p>
+</li>
+<li><p>In the <strong>permissions to other applications</strong> section, select your GWM service application.</p>
+</li>
+<li><p>Open the <strong>Delegated Permissions</strong> drop-down list and select the permissions to the GWM service that your app requires.</p>
+</li>
+<li><p>Click <strong>Save</strong> at the bottom of the screen.</p>
+</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Add a data model class for GWM data</strong></p>
+<ol>
+<li><p>In Visual Studio, right-click the SAP2UniversalApp.Shared project and select <strong>Add &gt; Class</strong>. Add a new class file to the project named DataModel.cs. This is the data model for the data that your app gets from the GWM.</p>
+</li>
+<li><p>In DataModel.cs, add following code.</p>
+<p>The fields defined below are only an example. Change the names and types of the fields (and the number of fields) to match the data from the SAP OData endpoint.</p>
+<pre><code class="lang-csharp">public class DataModel
+{
+    public string Title
+    {
+        get
+        {
+            return String.Format("{0}-{1}", Brand, Model);
+        }
+    }
+    public string Brand { get; set; }
+    public string Model { get; set; }
+    public string Year { get; set; }
+    public string Engine { get; set; }
+    public string ExtColor { get; set; }
+    public string Price { get; set; }
+    public string Status { get; set; }
+    public string ContactPhone { get; set; }
+}
+</code></pre>
+</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Add a helper class to authenticate to Azure AD</strong></p>
+<ol>
+<li><p>In Visual Studio, right-click the SAP2UniversalApp.Shared project and select <strong>Add &gt; Class</strong>. Add a new class file to the project named AADAuthHelper.cs. This class implements the Azure OAuth authorization code grant flow.</p>
+</li>
+<li><p>In AADAuthHelper.cs, add the following <strong>using</strong> statements.</p>
+<pre><code class="lang-csharp">using System.Net;
+using System.Net.Http;
+using System.Threading.Tasks;
+using Newtonsoft.Json.Linq;
+</code></pre>
+</li>
+<li><p>Add following code.</p>
+<pre><code class="lang-csharp">internal class AADAuthHelper
+{
+    internal static AADAuthHelper Instance = new AADAuthHelper();
+
+    private AADAuthHelper() { }
+
+    private const string Authority = "&lt;value&gt;";
+    private const string ClientID = "&lt;value&gt;";
+    private const string ResourceId = "&lt;value&gt;";
+    internal const string AppRedirectUrl = "&lt;value&gt;";
+
+    private string refreshToken;
+    private Tuple&lt;string, DateTimeOffset&gt; accessToken;
+
+    internal bool IsAuthenticated
+    {
+        get { return !string.IsNullOrEmpty(this.refreshToken); }
+    }
+
+    internal async Task&lt;string&gt; GetAccessToken()
+    {
+        if (this.accessToken == null ||
+            string.IsNullOrEmpty(this.accessToken.Item1) ||
+            this.accessToken.Item2 &lt;= DateTimeOffset.UtcNow)
+        {
+            await RenewAccessToken();
+        }
+
+        return this.accessToken.Item1;
+    }
+
+    internal string AuthorizeUrl
+    {
+        get
+        {
+            return string.Format("https://login.windows.net/{0}/oauth2/authorize?response_type=code&amp;redirect_uri={1}&amp;client_id={2}&amp;resource={3}&amp;state={4}",
+                Authority,
+                AppRedirectUrl,
+                ClientID,
+                ResourceId,
+                Guid.NewGuid().ToString());
+        }
+    }
+
+    internal async Task AcquireTokenWithAuthorizeCode(string authCode)
+    {
+        HttpClient client = new HttpClient();
+        HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post,
+            string.Format("https://login.windows.net/{0}/oauth2/token", Authority));
+        string tokenreq = string.Format(
+                "grant_type=authorization_code&amp;code={0}&amp;client_id={1}&amp;redirect_uri={2}",
+                authCode,
+                ClientID,
+                WebUtility.UrlEncode(AppRedirectUrl));
+
+        request.Content = new StringContent(tokenreq, Encoding.UTF8, "application/x-www-form-urlencoded");
+        HttpResponseMessage response = await client.SendAsync(request);
+        string responseString = await response.Content.ReadAsStringAsync();
+
+        JObject tokens = JObject.Parse(responseString);
+        this.refreshToken = (string)tokens["refresh_token"];
+        var accessTokenString = (string)tokens["access_token"];
+        var accessTokenExpireOnSecond = (double)tokens["expires_on"];
+        var accessTokenExpireOn = DateTimeOffset.Parse("1970/01/01 00:00:00Z");
+        accessTokenExpireOn = accessTokenExpireOn.AddSeconds(accessTokenExpireOnSecond);
+        this.accessToken = new Tuple&lt;string, DateTimeOffset&gt;(accessTokenString, accessTokenExpireOn);
+    }
+
+    private async Task RenewAccessToken()
+    {
+        HttpClient client = new HttpClient();
+        HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post,
+            string.Format("https://login.windows.net/{0}/oauth2/token", Authority));
+        string tokenreq = string.Format(
+                "grant_type=refresh_token&amp;refresh_token={0}&amp;resource={1}&amp;client_id={2}",
+                this.refreshToken,
+                WebUtility.UrlEncode(ResourceId),
+                ClientID);
+        request.Content = new StringContent(tokenreq, Encoding.UTF8, "application/x-www-form-urlencoded");
+        HttpResponseMessage response = await client.SendAsync(request);
+        string responseString = await response.Content.ReadAsStringAsync();
+
+        JObject tokens = JObject.Parse(responseString);
+        var accessTokenString = (string)tokens["access_token"];
+        var accessTokenExpireOnSecond = (double)tokens["expires_on"];
+        var accessTokenExpireOn = DateTimeOffset.Parse("1970/01/01 00:00:00Z");
+        accessTokenExpireOn = accessTokenExpireOn.AddSeconds(accessTokenExpireOnSecond);
+        this.accessToken = new Tuple&lt;string, DateTimeOffset&gt;(accessTokenString, accessTokenExpireOn);
+    }
+}
+</code></pre>
+</li>
+<li><p>Set the constant field <strong>Authority</strong> to your Azure tenant name. In the example described in this article, the organization account is &lt;user&gt;@some_domain.onmicrosoft.com, so the authority is some_domain.onmicrosoft.com.</p>
+<pre><code class="lang-csharp">private const string Authority = "some_domain.onmicrosoft.com";
+</code></pre>
+</li>
+<li><p>Insert the client ID that you saved from Azure AD in an earlier procedure as another constant field. The following is an example.</p>
+<pre><code class="lang-csharp">private const string ClientID = "682a0d7e-80cd-4430-9029-a3273cd79931";
+</code></pre>
+</li>
+<li><p>Set the constant field <strong>ResourceId</strong> to the APP ID URI of GWM. Obtain this value from the administrator who deployed and configured GWM in Azure. The following is an example.</p>
+<pre><code class="lang-csharp">private const string ResourceId = "http://my_gwm.cloudapp.net/";
+</code></pre>
+</li>
+<li><p>Insert the Redirect Uri that you configured in Azure AD in an earlier procedure as another constant field.</p>
+<pre><code class="lang-csharp">internal const string AppRedirectUrl = "http://my_gwm.cloudapp.net/";
+</code></pre>
+</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Add UI for the Windows Store app</strong></p>
+<ol>
+<li><p>Edit MainPage.xaml in the project SAP2UniversalApp.Windows. The example described in this article uses the following XAML for the main Grid.</p>
+<pre><code class="lang-xaml">&lt;Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"&gt;
+    &lt;Grid.RowDefinitions&gt;
+        &lt;RowDefinition Height="*"/&gt;
+    &lt;/Grid.RowDefinitions&gt;
+    &lt;Grid.ColumnDefinitions&gt;
+        &lt;ColumnDefinition Width="360"/&gt;
+        &lt;ColumnDefinition Width="*"/&gt;
+    &lt;/Grid.ColumnDefinitions&gt;
+
+    &lt;StackPanel Grid.Row="0" Grid.Column="0" Margin="30,30,30,0"&gt;
+        &lt;Border Background="Transparent"  BorderBrush="Gray" BorderThickness="5"&gt;
+            &lt;Button x:Name="SAPGWM" Click="SAPGWM_Click" HorizontalAlignment="Center" BorderBrush="Gray"&gt;
+                &lt;StackPanel Width="auto"&gt;
+                    &lt;TextBlock Text="Get Data" FontSize="40" /&gt;
+                    &lt;TextBlock Text="Click to access GWM data" FontSize="16"/&gt;
+                &lt;/StackPanel&gt;
+            &lt;/Button&gt;
+        &lt;/Border&gt;
+    &lt;/StackPanel&gt;
+
+    &lt;StackPanel Grid.Row="0" Grid.Column="1" Margin="30,30,30,0"&gt;
+        &lt;Border Background="Transparent"  BorderBrush="Gray" BorderThickness="5"&gt;
+            &lt;StackPanel&gt;
+                &lt;TextBlock x:Name="HelpText"  Text="This is the sample Windows Store app for retrieving GWM data." TextWrapping="Wrap" FontSize="40" /&gt;
+                &lt;WebView x:Name="SignInPage" Height="800" NavigationStarting="SignInPage_NavigationStarting"/&gt;
+                &lt;ListView x:Name="DataList" ItemsSource="{Binding}"&gt;
+                    &lt;ListView.ItemTemplate&gt;
+                        &lt;DataTemplate&gt;
+                            &lt;StackPanel&gt;
+                                &lt;TextBlock Grid.Row="0" Grid.ColumnSpan="3" Text="{Binding Title}" FontSize="35"/&gt;
+                                &lt;TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Engine}" FontSize="20"/&gt;
+                                &lt;TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ExtColor}" FontSize="20"/&gt;
+                                &lt;TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding Price}" FontSize="20"/&gt;
+                                &lt;TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding Status}" FontSize="20"/&gt;
+                                &lt;TextBlock Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding ContactPhone}" FontSize="20"/&gt;
+                            &lt;/StackPanel&gt;
+                        &lt;/DataTemplate&gt;
+                    &lt;/ListView.ItemTemplate&gt;
+                &lt;/ListView&gt;
+            &lt;/StackPanel&gt;
+        &lt;/Border&gt;
+    &lt;/StackPanel&gt;
+&lt;/Grid&gt;
+</code></pre>
+</li>
+<li><p>Edit MainPage.xaml.cs. Add the following using statements.</p>
+<pre><code class="lang-csharp">using System.Collections.ObjectModel;
+using System.Threading.Tasks;
+</code></pre>
+</li>
+<li><p>Add the following method to handle the click event on the Button in the UI.</p>
+<pre><code class="lang-csharp">private async void SAPGWM_Click(object sender, RoutedEventArgs e)
+{
+    if (!AADAuthHelper.Instance.IsAuthenticated)
+    {
+        HelpText.Visibility = Visibility.Collapsed;
+        SignInPage.Navigate(new Uri(AADAuthHelper.Instance.AuthorizeUrl));
+    }
+    else
+    {
+        await GetData();
+    }
+}
+</code></pre>
+</li>
+<li><p>Add the following method to handle the Azure authorization code after the user signs in and is redirected back to the app.</p>
+<pre><code class="lang-csharp">private async void SignInPage_NavigationStarting(WebView sender, WebViewNavigationStartingEventArgs args)
+{
+    if (args.Uri.AbsoluteUri.StartsWith(AADAuthHelper.AppRedirectUrl))
+    {
+        sender.Stop();
+
+        var querys = args.Uri.Query.Substring(1).Split('&amp;');
+        string code = null;
+        foreach (string query in querys)
+        {
+            if (query.StartsWith("code="))
+            {
+                code = query.Substring(5);
+                break;
+            }
+        }
+
+        if (string.IsNullOrEmpty(code)) throw new UnauthorizedAccessException();
+
+        await AADAuthHelper.Instance.AcquireTokenWithAuthorizeCode(code);
+        await GetData();
+    }
+}
+</code></pre>
+</li>
+<li><p>Add the following method to retrieve data from GWM.</p>
+<pre><code class="lang-csharp">private async Task&lt;IAsyncAction&gt; GetData()
+{
+    DataModel[] gwmData = await GWMDataHelper.Instance.GetGWMData();
+    return this.Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal, () =&gt;
+    {
+        SignInPage.Visibility = Visibility.Collapsed;
+        DataList.DataContext = new ObservableCollection&lt;DataModel&gt;(gwmData);
+    });
+}
+</code></pre>
+</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Add UI for the Windows Phone Store app</strong></p>
+<ol>
+<li><p>Edit MainPage.xaml in the project SAP2UniversalApp.WindowsPhone. The example described in this article uses the following XAML for the main Grid. This is the XAML provided above for the Windows app, adjusted for the screen size of a Windows Phone app.</p>
+<pre><code class="lang-xaml">&lt;Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"&gt;
+    &lt;Grid.RowDefinitions&gt;
+        &lt;RowDefinition Height="60"/&gt;
+        &lt;RowDefinition Height="*"/&gt;
+    &lt;/Grid.RowDefinitions&gt;
+    &lt;Grid.ColumnDefinitions&gt;
+        &lt;ColumnDefinition Width="*"/&gt;
+    &lt;/Grid.ColumnDefinitions&gt;
+
+    &lt;StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,0"&gt;
+        &lt;Button x:Name="SAPGWM" Click="SAPGWM_Click" HorizontalAlignment="Center" BorderBrush="Gray"&gt;
+            &lt;StackPanel Width="auto"&gt;
+                &lt;TextBlock Text="Get Data" FontSize="20" /&gt;
+            &lt;/StackPanel&gt;
+        &lt;/Button&gt;
+    &lt;/StackPanel&gt;
+
+    &lt;StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,0"&gt;
+        &lt;TextBlock x:Name="HelpText"  Text="This is the sample application of Windows 8 to retrieve GWM data." TextWrapping="Wrap" FontSize="20" /&gt;
+        &lt;WebView x:Name="SignInPage" Height="600" NavigationStarting="SignInPage_NavigationStarting"/&gt;
+        &lt;ListView x:Name="DataList" ItemsSource="{Binding}"&gt;
+            &lt;ListView.ItemTemplate&gt;
+                &lt;DataTemplate&gt;
+                    &lt;StackPanel&gt;
+                        &lt;TextBlock Text="{Binding Title}" FontSize="28"/&gt;
+                        &lt;TextBlock Text="{Binding Engine}" FontSize="20"/&gt;
+                        &lt;TextBlock Text="{Binding ExtColor}" FontSize="20"/&gt;
+                        &lt;TextBlock Text="{Binding Price}" FontSize="20"/&gt;
+                        &lt;TextBlock Text="{Binding Status}" FontSize="20"/&gt;
+                        &lt;TextBlock Text="{Binding ContactPhone}" FontSize="20"/&gt;
+                    &lt;/StackPanel&gt;
+                &lt;/DataTemplate&gt;
+            &lt;/ListView.ItemTemplate&gt;
+        &lt;/ListView&gt;
+    &lt;/StackPanel&gt;
+&lt;/Grid&gt;
+</code></pre>
+</li>
+<li><p>In MainPage.xaml.cs of the Windows Phone project, use the same code as in MainPage.xaml.cs of the Windows App.</p>
+</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Get the GWM data</strong></p>
+<ol>
+<li><p>In Visual Studio, right-click the SAP2UniversalApp.Shared project and select <strong>Add &gt; Class</strong>. Add a new class file to the project named GWMDataHelper.cs. This class retrieves the GWM data.</p>
+</li>
+<li><p>Edit GWMDataHelper.cs to retrieve data from GWM. Add the following using statements.</p>
+<pre><code class="lang-csharp">using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Threading.Tasks;
+using Newtonsoft.Json.Linq;
+</code></pre>
+</li>
+<li><p>Add the following constant fields. Get the SAP end point from your GWM administrator. Replace the SAP OData query with the query string you want.</p>
+<pre><code class="lang-csharp">// Replace the value with your SAP OData endpoint stem. End it with a single forward slash.
+const string SAPEndPoint = "http://my_gwm.cloudapp.net:8080/perf/sap/opu/odata/sap/ZCAR_POC_SRV";
+// Replace parameter with an OData object and optional query parameters.
+const string SAPODataQuery = "/DataCollection?$top=10";
+</code></pre>
+</li>
+<li><p>Add the following method.</p>
+<pre><code class="lang-csharp">    internal class GWMDataHelper
+        internal async Task&lt;DataModel[]&gt; GetGWMData()
+        {
+            var accessToken = AADAuthHelper.Instance.GetAccessToken();
+            string requestUrl = SAPEndPoint + SAPODataQuery;
+            using (HttpClient client = new HttpClient())
+            {
+                using (HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, requestUrl))
+                {
+                    request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", await accessToken);
+                    request.Headers.Add("Accept", "application/json");
+                    HttpResponseMessage response = await client.SendAsync(request);
+                    string dataString = await response.Content.ReadAsStringAsync();
+
+                    return JObject.Parse(dataString)["d"]["results"].ToObject&lt;DataModel[]&gt;();
+                }
+            }
+
+        }
+</code></pre>
+</li>
+</ol>
+<p>Now run and test the Windows app or the Windows Phone app. After you click the <strong>Get Data</strong> button, wait a few seconds for the data to appear in the user interface.</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn785189(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn785189(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn785189(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

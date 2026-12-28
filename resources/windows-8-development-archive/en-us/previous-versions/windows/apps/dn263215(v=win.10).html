@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creating your first Windows Store app: a tutorial for Android developers - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>Port your app to the Windows Runtime</span><span class="oa-sep">&rsaquo;</span><a href="dn751495(v=win.10).html">Port your app to the Windows Runtime</a><span class="oa-sep">&rsaquo;</span><a href="jj945421(v=win.10).html">Move from Android to WinRT</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-ancestor oa-nolink">Port your app to the Windows Runtime</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn751495(v=win.10).html">Port your app to the Windows Runtime</a><ul class="oa-lvl"><li><a class="oa-a" href="dn465800(v=win.10).html">User interface</a></li><li><a class="oa-a" href="dn465799(v=win.10).html">Languages, tools and frameworks</a></li><li><a class="oa-a" href="dn465798(v=win.10).html">Port your game</a></li><li><a class="oa-a" href="dn456354(v=win.10).html">Latest APIs and technologies</a></li><li><a class="oa-a" href="dn439796(v=win.10).html">The Windows Store, Windows Phone Store and app certification</a></li><li><a class="oa-a" href="dn393982(v=win.10).html">Videos: moving from iOS and Android</a></li><li><a class="oa-a" href="hh452743(v=win.10).html">Move from Windows Phone Silverlight to Windows Runtime 8</a></li><li><a class="oa-a" href="dn263237(v=win.10).html">Move from WPF and Microsoft Silverlight to WinRT</a></li><li><a class="oa-a oa-ancestor" href="jj945421(v=win.10).html">Move from Android to WinRT</a><ul class="oa-lvl"><li><a class="oa-a" href="dn275875(v=win.10).html">Getting started</a></li><li><a class="oa-a oa-current" href="dn263215(v=win.10).html" aria-current="page">Creating your first Windows Store app: a tutorial for Android developers</a></li><li><a class="oa-a" href="dn263246(v=win.10).html">Task mappings</a></li><li><a class="oa-a" href="dn263231(v=win.10).html">Platform mappings</a></li><li><a class="oa-a" href="jj692563(v=win.10).html">Additional resources</a></li></ul></li><li><a class="oa-a" href="jj945493(v=win.10).html">Move from iOS to WinRT</a></li><li><a class="oa-a" href="hh465151(v=win.10).html">Move from the web to WinRT</a></li></ul></li></ul></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Creating your first Windows Store app: a tutorial for Android developers</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>This tutorial shows you how to create, build, and run your first Windows Store app with Visual Studio&nbsp;2013. Although all developers can benefit from this tutorial, this info is presented specifically from an Android developer's perspective.</p>
+<h2 id="lesson-1-set-up-your-app-development-environment">Lesson 1: Set up your app development environment</h2>
+<p>Before you can start creating your first Windows Store app, set up your app development environment.</p>
+<h3 id="step-1-install-windows81">Step 1: Install Windows&nbsp;8.1</h3>
+<p>To install Windows&nbsp;8.1, do one of the following.</p>
+<ul>
+<li>We recommend either creating a separate disk partition and installing Windows&nbsp;8.1 on it, or creating a bootable virtual hard disk (VHD) file with Windows&nbsp;8.1 installed on it.</li>
+<li>If you're running Mac OS X, you can use <a href="jj945423(v=win.10).html" data-linktype="relative-path">Boot Camp</a> to create a separate disk partition and install Windows&nbsp;8.1 on it for dual booting. Or you can use apps like <a href="jj945424(v=win.10).html" data-linktype="relative-path">Parallels Desktop</a>, <a href="jj945425(v=win.10).html" data-linktype="relative-path">VirtualBox</a>, or <a href="jj945426(v=win.10).html" data-linktype="relative-path">VMware Fusion</a> to run Windows&nbsp;8.1 on a virtual machine inside of Mac OS X. See <a href="jj945492(v=win.10).html" data-linktype="relative-path">Setting up your Mac</a>.</li>
+</ul>
+<p>To get Windows&nbsp;8.1, go to the <a href="https://go.microsoft.com/fwlink/p/?linkid=302144" data-linktype="external">Windows&nbsp;8.1 for Developers</a> page.</p>
+<h3 id="step-2-install-visual-studio2013">Step 2: Install Visual Studio&nbsp;2013</h3>
+<p>Microsoft Visual Studio is the IDE, similar to Eclipse, that you can use to create Windows Store apps. To get an edition of Visual Studio that's specially designed for creating Windows Store apps—Visual Studio&nbsp;2013—go to the "Essential downloads" section of the <a href="https://go.microsoft.com/fwlink/p/?linkid=302144" data-linktype="external">Windows&nbsp;8.1 for Developers</a> page.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Visual Studio&nbsp;2013 only creates Windows Store apps for Windows&nbsp;8.1.</p>
+<p>&nbsp;</p>
+<h3 id="step-3-get-a-developer-license">Step 3: Get a developer license</h3>
+<p>A developer license lets you install, develop, test, and evaluate Windows Store apps before you submit them to the Windows Store for further testing and certification. These licenses are free. The first time you run Visual Studio&nbsp;2013, it will automatically help you get a developer license. Although these licenses expire every few months, Visual Studio will automatically help you renew any expired developer licenses as needed.</p>
+<p>In the next lesson, you'll learn how to create your first Windows Store app project.</p>
+<p>Top</p>
+<h2 id="lesson-2-create-your-first-project">Lesson 2: Create your first project</h2>
+<p>In the previous lesson, you set up your development environment, which included installing a special edition of Visual Studio. In Visual Studio, you start creating an app for Windows&nbsp;8.1 by creating a Windows Store app project. This project contains all of the files that make up your app's source code.</p>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Eclipse Tip</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>The Windows Store app project template in Visual Studio is similar to the <strong>Android Application Project</strong> template that is included in the Android Development Tools (ADT) Bundle or that is added to Eclipse after you install the Android Development Tools (ADT) plugin.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>In this lesson, you'll create your first Windows Store app project. If you want to create a Windows Phone 8.1 app, you can start with a different project and the steps will be almost exactly the same. If you want to create a project for both desktop/tablet and phone devices, create a Universal Windows app. Again, the steps will be almost identical.</p>
+<ol>
+<li><p>Open Visual Studio&nbsp;2013.</p>
+</li>
+<li><p>Click <strong>File</strong> &gt; <strong>New Project</strong>.</p>
+</li>
+<li><p><strong>Blank App (XAML)</strong> should already be selected. If not, expand <strong>Installed</strong> &gt; <strong>Templates</strong> &gt; <strong>Visual C#</strong> &gt; <strong>Windows Store</strong> &gt; <strong>Windows Apps</strong> and click <strong>Blank App (Windows)</strong>, as shown in the following screen shot.</p>
+<p><img src="images/dn263215.vs_myfirstapp(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>In the <strong>Name</strong> box, you can type a name for your project, for example <code>MyFirstApp</code>. This will be the project's directory name and the name that will appear in the Visual Studio&nbsp;<strong>Solution Explorer</strong> window for the project.</p>
+</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th>Eclipse Tips</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>A Visual Studio project's directory is similar to an Eclipse Workspace.</p>
+    <p>The Visual Studio&nbsp;<strong>Solution Explorer</strong> window is similar to Eclipse's <strong>Package Explorer</strong>.</p></td>
+    </tr>
+    </tbody>
+</table>
+    
+    &nbsp;
+<ol start="5">
+<li><p>In the <strong>Locaton</strong> box, you can type or browse to a location to store the project's files, or leave the default location.</p>
+</li>
+<li><p>In the <strong>Solution name</strong> box, you can type a name for the project's containing solution name. For this tutorial, leave the default solution name (for example, <code>MyFirstApp</code>). You can use solutions to organize multiple related projects.</p>
+</li>
+<li><p>Click <strong>OK</strong>.</p>
+</li>
+</ol>
+<p>You may have noticed that Visual Studio offers several project templates to choose from. Here are some of these project templates described.</p>
+<ul>
+<li><strong>Blank App (XAML)</strong>: A single page that has no predefined controls or layout.</li>
+<li><strong>Grid App (XAML)</strong>: Three pages that navigate among grouped items arranged in a grid. Dedicated pages display group and item details.</li>
+<li><strong>Split App (XAML)</strong>: Two pages that navigate among grouped items. The first page allows group selection, while the second page displays an item list next to details for the selected item.</li>
+<li><strong>Class Library (Windows Store apps)</strong>: A managed class library for Windows Store apps or Windows Runtime components.</li>
+<li><strong>Windows Runtime Component</strong>: A Windows Runtime component that can be used by Windows Store apps, regardless of the supported programming languages in which the apps are written.</li>
+<li><strong>Unit Test Library (Windows Store apps)</strong>: A set of unit tests that can be used to test Windows Store apps, Windows Runtime components, or class libraries for Windows Store apps.</li>
+</ul>
+<p>For this tutorial, you'll be using a combination of Extensible Application Markup Language (XAML) and C# to create your first Windows Store app. XAML (pronounced "zammel") is a declarative language that is used to create the UI for Windows Store apps. If you've done any Android UI development, you'll be comfortable with XAML, as it's an XML file. You're not limited to XAML and C# for your Windows Store apps. You can also use a combination of XAML and Microsoft Visual Basic, XAML and Microsoft Visual C++, or HTML and JavaScript.</p>
+<p>In the next lesson, you'll explore the project that you just created.</p>
+<p>Top</p>
+<h2 id="lesson-3-explore-the-project">Lesson 3: Explore the project</h2>
+<p>In the previous lesson, you created your first Windows Store app project. In this lesson, you'll explore the project and learn about some of its core files and directories. You can find these files and directories in the Visual Studio&nbsp;<strong>Solution Explorer</strong> window for your project, as shown in the following screen shot.</p>
+<p><img src="images/dn263215.vs_myfirstapp_solutionexplorer(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h3 id="packageappxmanifest-file">Package.appxmanifest file</h3>
+<p>This is the app's manifest. It is an XML document containing info that the system needs to deploy, display, and update a Windows Store app.</p>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Android Tip</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>The <code>Package.appxmanifest</code> file in a Windows Store app project is similar to the <code>AndroidManifest.xml</code> file that's used by Android apps.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Here are some key points about the manifest file.</p>
+<ul>
+<li>It includes package identity, package dependencies, required capabilities, visual elements, and extensibility points.</li>
+<li>Every app package must include one package manifest file.</li>
+<li>The manifest file is digitally signed as part of signing the app's package.</li>
+<li>After signing, you can't modify the manifest file without invalidating the package's signature.</li>
+<li>After the package has been installed, the package manifest file appears in the directory for the installed package.</li>
+</ul>
+<p>If you double-click the manifest file in the <strong>Solution Explorer</strong> window, you'll see a UI that you can use to edit the manifest file's various properties. However, we won't be editing the manifest file in this tutorial.</p>
+<h3 id="mainpagexaml-and-mainpagexamlcs-files">MainPage.xaml and MainPage.xaml.cs files</h3>
+<p>XAML is the declarative language that is used to create the UI for Windows Store apps. <code>MainPage.xaml</code> is the default page for your app. This is where you'll create your app's UI. <code>MainPage.xaml.cs</code> is the associated C# code that goes along with your UI.</p>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Visual Studio Tip</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>The <code>*.xaml.cs</code> file that is associated with a <code>*.xaml</code> file is called a <em>code-behind</em> file.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Eclipse Tip</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>The relationship between <code>*.xaml</code> and <code>*.xaml.cs</code> files in Windows Store app development is similar to the relationship between layouts and activities in Android app development. When you create a generic Android app, an <code>activity_main.xml</code> file is created in the \<code>res</code>\<code>layout</code>\ directory. This is where you define the UI for your Android app. Also, a <code>MainActivity.java</code> file is created in the \<code>src</code>\ directory. This is where you write the code that goes along with the UI. In our Windows Store app project, the <code>MainPage.xaml</code> file corresponds to the <code>activity_main.xml</code> file in Android, and the <code>MainPage.xaml.cs</code> file corresponds to the <code>MainActivity.java</code> file, respectively.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="appxaml-and-appxamlcs-files">App.xaml and App.xaml.cs files</h3>
+<p>The <code>App.xaml</code> file can be used to store info about app-wide resources, for example the <code>StandardStyle.xaml</code> file in the project's \<code>Common</code>\ directory. The <code>App.xaml.cs</code> file provides app-specific behavior; in fact, this is where the connection to the <code>MainPage.xaml</code> file is specified as the app's default page.</p>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Android Tip</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>To set the default activity for an Android app in the <code>AndroidManifest.xml</code> file, the markup typically looks something like this.</p>
+<pre><code>&lt;activity
+    android:name="com.example.myfirstapp.MainActivity"
+    android:label="@string/app_name" &gt;
+      &lt;intent-filter&gt;
+          &lt;action android:name="android.intent.action.MAIN" /&gt;
+          &lt;category android:name="android.intent.category.LAUNCHER" /&gt;
+      &lt;/intent-filter&gt;
+&lt;/activity&gt;</code></pre>
+<p>If you open the <code>App.xaml.cs</code> file in Visual Studio and browse toward the end of the <strong>OnLaunched</strong> method, you'll see code that looks something like this.</p>
+<pre class="sourceCode csharp" id="cb2"><code class="sourceCode cs"><div class="sourceLine" id="cb2-1" data-line-number="1"> rootFrame.<span class="fu">Navigate</span>(<span class="kw">typeof</span>(MainPage), e.<span class="fu">Arguments</span>);</div></code></pre>
+<p>This code displays the <code>MainPage.xaml</code> file's UI after the app starts.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="assets-directory">Assets directory</h3>
+<p>The \<code>Assets</code>\ directory contains default artwork used for things like the app's tiles and splash screen.</p>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Eclipse Tip</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>The items in the \<code>Assets</code>\ directory in a Windows Store app project are similar to items in the \<code>res</code>\<code>drawable-*</code> directories of Android projects.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>In the next lesson, you'll learn how to run your app.</p>
+<p>Top</p>
+<h2 id="lesson-4-run-the-app">Lesson 4: Run the app</h2>
+<p>In the previous lesson, you explored the Windows Store app project that Visual Studio created. Now run the project's app to see what happens. There are three different ways to run the app: on the local machine, in the simulator, or on a remote machine. In this lesson, you'll learn how to run an app in each of these ways.</p>
+<h3 id="local-machine">Local machine</h3>
+<p>To run the app on your local development machine, in Visual Studio, on the <strong>Standard</strong> toolbar, click the <strong>Local Machine</strong> button (<img src="images/dn263215.vs_localmachine(en-us,win.10).png" alt="" data-linktype="relative-path">). Here's what Visual Studio does.</p>
+<ol>
+<li>Builds the app.</li>
+<li>Packages the app.</li>
+<li>Deploys and installs the app on the local machine.</li>
+<li>Starts the app.</li>
+</ol>
+<p>Of course, there's nothing much to see yet, but the app is indeed running. If you're curious, you can go to the Windows&nbsp;<strong>Start</strong> screen and verify that the app is indeed installed.</p>
+<h3 id="simulator">Simulator</h3>
+<p>If you don't want to deploy your app to your local machine, one alternative is to use the simulator that's included with Visual Studio. The simulator is like the emulator you can use with Eclipse and Android. However, unlike the Android emulator, you don't have to create something like an Android Virtual Device (AVD). Visual Studio does this for you automatically. To run your app in the simulator, do this.</p>
+<ol>
+<li>In Visual Studio, on the <strong>Standard</strong> toolbar, next to the <strong>Local Machine</strong> button, click the drop-down arrow (<img src="images/dn263215.vs_localmachine_dropdown(en-us,win.10).png" alt="" data-linktype="relative-path">).</li>
+<li>Click <strong>Simulator</strong>.</li>
+<li>Click the <strong>Simulator</strong> button (<img src="images/dn263215.vs_simulator(en-us,win.10).png" alt="" data-linktype="relative-path">).</li>
+</ol>
+<p>Visual Studio does this.</p>
+<ol>
+<li>Builds the app.</li>
+<li>Packages the app.</li>
+<li>Starts the simulator.</li>
+<li>Deploys and installs the app on the simulator.</li>
+<li>Starts the app in the simulator.</li>
+</ol>
+<p>There are several reasons why you may want to run your app in the simulator instead of on your local machine.</p>
+<ul>
+<li>The simulator enables you to simulate touch events, which is helpful if your local machine's monitor doesn't support touch.</li>
+<li>The simulator enables you to change rotation from portrait to landscape modes, so that you can see how your app looks in various screen orientations.</li>
+<li>You won't clutter your local computer's <strong>Start</strong> screen with the apps that you're testing.</li>
+</ul>
+<h3 id="remote-machine">Remote machine</h3>
+<p>Another alternative is to deploy your app to a remote machine that is on the same network as your local development machine.</p>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Android Tip</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>In Visual Studio, deploying an app to a remote machine is similar in Android to using a real device for testing.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Setting up app deployment to a remote machine involves several steps. But it is worth the effort, especially if you want to test your apps on devices like Microsoft Surface Pro. Here's how to set it up.</p>
+<ol>
+<li>From the remote machine, download and install the Remote Tools for Visual Studio. Make sure to download and install the tools that match the remote machine's operating system architecture: x86, x64, or ARM. To get the tools, go to the "Related SDKs" section of the <a href="https://go.microsoft.com/fwlink/p/?linkid=302144" data-linktype="external">Windows&nbsp;8.1 for Developers</a> page.</li>
+<li>On the remote machine, run <strong>Remote Debugger</strong>. When you start the remote debugger for the first time, the <strong>Remote Debugging Configuration</strong> dialog box appears.</li>
+<li>If the Windows Web Services API is not installed, click the install button.</li>
+<li>Select the types of networks that you want the remote debugger to communicate with (for example, <strong>Domain networks, such as a workplace network</strong>). You must select at least one network type.</li>
+<li>Click <strong>Configure remote debugging</strong> to configure the remote machine's firewall and start the Remote Debugging Monitor.</li>
+<li>Once the Remote Debugging Monitor is running, you'll see it on the remote machine's desktop.</li>
+</ol>
+<p>After the Remote Debugger is running, you can deploy your app to the remote machine. Do this in Visual Studio from the local machine.</p>
+<ol>
+<li>On the <strong>Standard</strong> toolbar, next to the <strong>Local Machine</strong> (or <strong>Simulator</strong>) button, click the drop-down arrow.</li>
+<li>Click <strong>Remote Machine</strong>.</li>
+<li>In the <strong>Remote Debug Connections</strong> dialog box, browse to and click the remote machine entry, and click <strong>Select</strong>.</li>
+<li>On the <strong>Standard</strong> toolbar, click the <strong>Remote Machine</strong> button (<img src="images/dn263215.vs_remotemachine(en-us,win.10).png" alt="" data-linktype="relative-path">).</li>
+</ol>
+<p>Here's what Visual Studio does.</p>
+<ol>
+<li>Builds the app.</li>
+<li>Packages the app.</li>
+<li>Connects to the remote machine.</li>
+<li>Deploys and installs the app on the remote machine.</li>
+<li>Starts the app on the remote machine.</li>
+</ol>
+<p>If this is the first time you've connected to the remote machine from Visual Studio, a dialog box may appear, prompting you to check the remote machine's console to get a developer license. Just as you need a developer license on a local development machine to run apps from Visual Studio, you also need a developer license on the remote machine to run apps from Visual Studio. Simply follow the on-screen steps on the remote machine's console.</p>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Visual Studio Tip</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>After you've chosen where you want your app to run (local machine, simulator, or remote machine), you can now use the Visual Studio&nbsp;<strong>Debug</strong> menu to run the app in debug mode, step through the code, and so on.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>In the next lesson, you'll start building the app's UI.</p>
+<p>Top</p>
+<h2 id="lesson-5-build-a-user-interface">Lesson 5: Build a user interface</h2>
+<p>A Windows Store app is a collection of pages that make up the app's UI. Each page is designed for the end user to interact with the app. A page is composed of layout controls and various widgets. The end user can see only one page at a time.</p>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Android Tips</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>A Windows Store app page is similar to an Android activity.</p>
+<p>Unlike Android, in Windows Store apps there are no system-level "back" or app-level "up" buttons. However, developers can implement navigation within their Windows Store apps through similar "back" or "up" button patterns. You'll explore this later in Lesson 7.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>This table maps Android widgets to their Windows Store counterparts. For more info, see <a href="dn263246(v=win.10).html" data-linktype="relative-path">Task mappings from Android to Windows</a>.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Purpose</th>
+<th>Android</th>
+<th>Windows Store</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Display text</p></td>
+<td><p><strong>TextView</strong></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p>Edit text</p></td>
+<td><p><strong>EditText</strong></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Radio button</p></td>
+<td><p><strong>RadioButton</strong></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/BR227544" data-linktype="external"><strong>RadioButton</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p>Check box</p></td>
+<td><p><strong>CheckBox</strong></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/BR209316" data-linktype="external"><strong>CheckBox</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Time input</p></td>
+<td><p><strong>TimePicker</strong></p></td>
+<td><p><a href="br229736(v=win.10).html" data-linktype="relative-path"><strong>TimePicker</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p>Date input</p></td>
+<td><p><strong>DatePicker</strong></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn298584" data-linktype="external"><strong>DatePicker</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Submit button</p></td>
+<td><p><strong>Button</strong></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p>Show progress</p></td>
+<td><p><strong>ProgressBar</strong></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/BR227529" data-linktype="external"><strong>ProgressBar</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Display a list of components</p></td>
+<td><p><strong>LinearLayout</strong></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p>Vertical list of components</p></td>
+<td><p><strong>ListView</strong></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/BR242878" data-linktype="external"><strong>ListView</strong></a></p></td>
+</tr>
+<tr class="odd">
+<td><p>2-dimensional grid</p></td>
+<td><p><strong>GridView</strong></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a></p></td>
+</tr>
+<tr class="even">
+<td><p>Display an image</p></td>
+<td><p><strong>ImageView</strong></p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/BR242752" data-linktype="external"><strong>Image</strong></a></p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>There are of course many more of these. As with many app development platforms, there are many ways to perform the same task. For example, instead of using a <strong>ListView</strong> to display a vertical list in a Windows Store app, you could also use a <strong>StackPanel</strong> and set its orientation property accordingly. Also, you could use a <a href="https://msdn.microsoft.com/en-us/library/BR227538" data-linktype="external"><strong>ProgressRing</strong></a> instead of a <strong>ProgressBar</strong> to display progress changes in a different way.</p>
+<p>In this lesson, you'll learn how to create a UI for your Windows Store app.</p>
+<h3 id="step-1-add-a-text-field">Step 1: Add a text field</h3>
+<p>For your UI, you'll want a label that tells the user what to do, a box where the user can type some text, and a button. In Visual Studio, start by adding the text field to the app, like this.</p>
+<ol>
+<li>In the <strong>Solution Explorer</strong> window, open the <code>MainPage.xaml</code> file.</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th>Visual Studio Tip</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>When you open a <code>*.xaml</code> file, you'll see a split <strong>Design</strong>/<strong>XAML</strong> view by default. By default, the top view contains a visual designer, and the bottom view contains the markup that's generated by the designer. If you want to modify the XAML directly and you need more screen space in the <strong>XAML</strong> view, either click the up/down arrow button (<img src="images/dn263215.vs_updownbutton(en-us,win.10).png" data-linktype="relative-path">) between the <strong>Design</strong> and <strong>XAML</strong> views to show more of the <strong>XAML</strong> view, or click the double-chevron button (<img src="images/dn263215.vs_doublechevronbutton(en-us,win.10).png" data-linktype="relative-path">) between the <strong>Design</strong> and <strong>XAML</strong> views to minimize the <strong>Design</strong> view completely.</p></td>
+    </tr>
+    </tbody>
+</table>
+    
+    &nbsp;
+<ol start="2">
+<li><p>Add a <code>&lt;StackPanel&gt;</code> element to the <code>&lt;Grid&gt;</code> element that Visual Studio added to the page when it was first created. Set its <strong>x:Name</strong> attribute to "theStackPanel" and its <strong>Orientation</strong> attribute to "Vertical". Your markup should look like this.</p>
+<pre><code class="lang-xaml">&lt;Grid Background="{StaticResource ApplicationPageBackgroundThemeBrush}"&gt;
+    &lt;StackPanel x:Name="theStackPanel" Orientation="Vertical"&gt;&lt;/StackPanel&gt;
+&lt;/Grid&gt;
+</code></pre>
+</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th>Visual Studio Tip</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>You can also drag a <strong>StackPanel</strong> control from the <strong>Toolbox</strong> window onto the visual designer and then change the accompanying default XAML code that Visual Studio generates to match the preceding markup. However, sometimes you'll find that it's easier to type out XAML code when you want to get the controls initially positioned and nested just the way you want. Also, note that one of the characteristics of a <strong>StackPanel</strong> control is that it automatically positions any of its child controls. Dragging controls to different locations inside of a <strong>StackPanel</strong> just rearranges the accompanying XAML code to match their relationships visually.</p></td>
+    </tr>
+    </tbody>
+</table>
+    
+    &nbsp;
+    
+<table>
+    <colgroup>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th>Android Tips</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>The <strong>StackPanel</strong> class in Windows Store apps is equivalent to the <strong>LinearLayout</strong> class in Android apps. It enables you to lay out child elements in either a vertical or horizontal orientation.</p>
+    <p>The <strong>x:Name</strong> attribute in Windows Store apps is similar to the <strong>android:id</strong> attribute in Android apps. However, you don't have to provide an <strong>x:Name</strong> attribute for purely visual elements.</p>
+    <p>The <strong>Orientation</strong> attribute in Windows Store apps is identical to the <strong>android:Orientation</strong> attribute of the <strong>LinearLayout</strong> class in Android apps. The default value for the <strong>Orientation</strong> attribute is "Vertical".</p></td>
+    </tr>
+    </tbody>
+</table>
+    
+    &nbsp;
+<ol start="3">
+<li><p>Now add a <code>&lt;TextBox&gt;</code> element inside of the <code>&lt;StackPanel&gt;</code> element. Be sure to provide an <strong>x:Name</strong> attribute for it ("theMessage") so that you can refer to it later in code. Your markup should look like this.</p>
+<pre><code class="lang-xaml">&lt;Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"&gt;
+    &lt;StackPanel x:Name="theStackPanel" Orientation="Vertical"&gt;
+        &lt;TextBox x:Name="theMessage"&gt;&lt;/TextBox&gt;
+    &lt;/StackPanel&gt;
+&lt;/Grid&gt;
+</code></pre>
+</li>
+</ol>
+<h3 id="step-2-add-string-resources">Step 2: Add string resources</h3>
+<p>Next, you'll be adding a label to your page to tell the user what to do. While you might add a <code>&lt;TextBlock&gt;</code> element and set its <strong>Text</strong> attribute to the instructional text that you want to display, it goes against best practices for localization. Before you add the label to the page, add a resource file to your project to store the text that you want to display in the UI.</p>
+<p>To add a resource file, do this.</p>
+<ol>
+<li><p>Right-click the project in the <strong>Solution Explorer</strong> window, and click <strong>Add</strong> &gt; <strong>New Folder</strong>, as shown in the following screen shot. Name the folder <code>Strings</code>.</p>
+<p><img src="images/dn263215.vs_addnewfolder(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Right-click the <code>Strings</code> folder, and click <strong>Add</strong> &gt; <strong>New Folder</strong>. Name the folder <code>en-US</code>.</p>
+</li>
+<li><p>Right-click the <code>en-US</code> folder, and click <strong>Add</strong> &gt; <strong>New Item</strong>.</p>
+</li>
+<li><p>In the middle pane, click <strong>Resources File (.resw)</strong>, and click <strong>Add</strong>, as shown in the following screen shot.<img src="images/dn263215.vs_addnewitem(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th>Android Tip</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>A resources (<code>*.resw</code>) file in Windows Store apps is similar to the \<code>res</code>\<code>values</code>\<code>strings.xml</code> file in Android projects.</p></td>
+    </tr>
+    </tbody>
+</table>
+    
+    &nbsp;
+    
+    Your **Solution Explorer** window should now look like the following screen shot.
+    
+    ![](images/Dn263215.vs_resources(en-us,WIN.10).png)
+<ol start="5">
+<li><p>If the <code>Resources.resw</code> file did not open automatically, double-click it in the <strong>Solution Explorer</strong> window to open it.</p>
+</li>
+<li><p>In the <strong>Name</strong> field, type "messageLabel.Text". In the <strong>Value</strong> field, type "Enter a message". Your results should look like the following screen shot.</p>
+<p><img src="images/dn263215.vs_messagelabel(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<p>The string resource's name is important. The first part is the name of the visual element that the resource will be used for (in this case, <code>messageLabel</code>). The second part is the name of the property of the visual element that you want to use the resource for (in this case, the <strong>Text</strong> property).</p>
+<h3 id="step-3-add-a-label">Step 3: Add a label</h3>
+<p>Now that you have a resources file, you're ready to add the label to your page. Open the <code>MainPage.xaml</code> file, and add a <code>&lt;TextBlock&gt;</code> element before the <code>&lt;TextBox&gt;</code> element. Set its <strong>x:Name</strong> attribute to "messageLabel", and set its <strong>Text</strong> attribute to a blank string. To use the correct string resource, set the label's <strong>x:Uid</strong> attribute to the matching resource name ("messageLabel"). Your markup should now look like this.</p>
+<pre><code class="lang-xaml">&lt;Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"&gt;
+    &lt;StackPanel x:Name="theStackPanel" Orientation="Vertical"&gt;
+        &lt;TextBlock x:Uid="messageLabel" x:Name="messageLabel" Text=""&gt;&lt;/TextBlock&gt;
+        &lt;TextBox x:Name="theMessage"&gt;&lt;/TextBox&gt;
+    &lt;/StackPanel&gt;
+&lt;/Grid&gt;
+</code></pre>
+<h3 id="step-4-add-a-button">Step 4: Add a button</h3>
+<p>Finally, add a button to this page so that you can send the text that the user types to a second page. Before you add the button, be sure to add an entry in the <code>Resources.resw</code> file. Set the entry's <strong>Name</strong> field to <code>sendButton.Content</code>, and set the <strong>Value</strong> field to <code>Send</code>. Your results should look like the following screen shot.</p>
+<p><img src="images/dn263215.vs_sendbutton(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Now, add a <code>&lt;Button&gt;</code> element after the <code>&lt;TextBox&gt;</code> element. Set its <strong>x:Name</strong> attribute to "sendButton", and set its <strong>Content</strong> attribute to a blank string. Also, set its <strong>x:Uid</strong> attribute to "sendButton" for localization. Your markup should now look like this.</p>
+<pre><code class="lang-xaml">&lt;Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"&gt;
+    &lt;StackPanel x:Name="theStackPanel" Orientation="Vertical"&gt;
+        &lt;TextBlock x:Uid="messageLabel" x:Name="messageLabel" Text=""&gt;&lt;/TextBlock&gt;
+        &lt;TextBox x:Name="theMessage"&gt;&lt;/TextBox&gt;
+        &lt;Button x:Uid="sendButton" x:Name="sendButton" Content=""&gt;&lt;/Button&gt;
+    &lt;/StackPanel&gt;
+&lt;/Grid&gt;
+</code></pre>
+<p>Now try running your app to see what happens: in Visual Studio, on the <strong>Debug</strong> menu, click <strong>Start Debugging</strong>. To stop the app, on the <strong>Debug</strong> menu, click <strong>Stop Debugging</strong>. You'll notice that clicking the <code>Send</code> button doesn't do anything yet. We'll take care of that in the next lesson.</p>
+<p>Top</p>
+<h2 id="lesson-6-create-a-second-page">Lesson 6: Create a second page</h2>
+<p>In the previous lesson, you created a UI that accepts text input from a user. In this lesson, you'll create a second page in your app to display the user's text input after the user clicks the <code>Send</code> button.</p>
+<h3 id="step-1-create-the-second-page">Step 1: Create the second page</h3>
+<ol>
+<li><p>In the <strong>Solution Explorer</strong> window, right-click the project, and click <strong>Add</strong> &gt; <strong>New Item</strong>. In the middle pane, click <strong>Blank Page</strong>. Name it <code>SecondPage.xaml</code>, and click <strong>Add</strong>, as shown in the following screen shot.</p>
+<p><img src="images/dn263215.vs_addnewpage(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>If the <code>SecondPage.xaml</code> file did not open automatically, double-click it in the <strong>Solution Explorer</strong> window to open it.</p>
+</li>
+<li><p>Add a <code>&lt;TextBlock&gt;</code> element to the <code>&lt;Grid&gt;</code> element. Set its <strong>x:Name</strong> attribute to "messageFromUser". Your markup should look like this.</p>
+<pre><code class="lang-xaml">&lt;Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"&gt;
+    &lt;TextBlock x:Name="messageFromUser"&gt;&lt;/TextBlock&gt;
+&lt;/Grid&gt;
+</code></pre>
+</li>
+</ol>
+<h3 id="step-2-respond-to-the-send-button">Step 2: Respond to the Send button</h3>
+<p>Now you can display the user's text input from <code>MainPage</code> onto <code>SecondPage</code>, like this.</p>
+<ol>
+<li><p>Open the <code>MainPage.xaml</code> file.</p>
+</li>
+<li><p>Add a <strong>Click</strong> attribute to the <code>&lt;Button&gt;</code> element, and set it to "sendButton_Click". You'll code the implementation for this in a moment. Your markup should now look like this.</p>
+<pre><code class="lang-xaml">&lt;Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"&gt;
+    &lt;StackPanel x:Name="theStackPanel" Orientation="Vertical"&gt;
+        &lt;TextBlock x:Uid="messageLabel" x:Name="messageLabel" Text=""&gt;&lt;/TextBlock&gt;
+        &lt;TextBox x:Name="theMessage"&gt;&lt;/TextBox&gt;
+        &lt;Button x:Uid="sendButton" x:Name="sendButton" Content="" Click="sendButton_Click"&gt;&lt;/Button&gt;
+    &lt;/StackPanel&gt;
+&lt;/Grid&gt;
+</code></pre>
+</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th>Android Tip</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>The <strong>Click</strong> attribute of the Windows Store apps&nbsp;<code>&lt;Button&gt;</code> element is similar to the <strong>android:onClick</strong> attribute of the Android <code>&lt;Button&gt;</code> element.</p></td>
+    </tr>
+    </tbody>
+</table>
+    
+    &nbsp;
+<ol start="3">
+<li>Open the <code>MainPage.xaml.cs</code> file (the code-behind file for the <code>MainPage.xaml</code> file), and add a definition for the <code>sendButton_Click</code> method.</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th>Visual Studio Tip</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>If you don't see the <code>MainPage.xaml.cs</code> file in the <strong>Solution Explorer</strong> window, expand the <code>MainPage.xaml</code> file to show the <code>MainPage.xaml.cs</code> code-behind file. Then double-click the <code>MainPage.xaml.cs</code> file to see its code, as shown in the following screen shot.</p>
+    <img src="images/dn263215.vs_myfirstapp_solutionexplorer2(en-us,win.10).png" data-linktype="relative-path"></td>
+    </tr>
+    </tbody>
+</table>
+    
+    &nbsp;
+    
+    Your code should look like this.
+    
+    ``` csharp
+    public sealed partial class MainPage : Page
+    {
+        public MainPage()
+        {
+            this.InitializeComponent();
+        }
+    
+        private void sendButton_Click(object sender, RoutedEventArgs e)
+        {
+        
+        }
+    }
+    ```
+<ol start="4">
+<li><p>Add code to the <code>sendButton_Click</code> method to navigate to <code>SecondPage</code> to display the user's text input. Your code should look like this.</p>
+<pre><code class="lang-csharp">public sealed partial class MainPage : Page
+{
+    public MainPage()
+    {
+        this.InitializeComponent();
+    }
+
+
+    private void sendButton_Click(object sender, RoutedEventArgs e)
+    {
+        // Get the user's text from the &lt;TextBox&gt; element.
+        var message = this.theMessage.Text;
+
+        // If there is no text, provide some default text.
+        if (string.IsNullOrEmpty(message))
+        {
+            message = "Hello, World!";
+        }
+
+        // Show SecondPage.xaml.
+        this.Frame.Navigate(typeof(SecondPage), message);
+    }
+}
+</code></pre>
+</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th>Android Tip</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>In Android you would create an instance of the <strong>Intent</strong> class and call the <strong>startActivity</strong> method to go to the second page, with code like this.</p>
+    <pre><code>public void sendButton_Click(View view) {
+        Intent intent = new Intent(this, SecondPageActivity.class);
+        startActivity(intent);
+    }</code></pre></td>
+    </tr>
+    </tbody>
+</table>
+    
+    &nbsp;
+<p>If you run the app now, clicking the <code>Send</code> button shows <code>SecondPage</code>. However, it doesn't yet display the user's text from <code>MainPage</code>. We'll code this in the next step.</p>
+<h3 id="step-3-display-the-text-input">Step 3: Display the text input</h3>
+<ol>
+<li><p>Open the <code>SecondPage.xaml.cs</code> file (the code-behind file for the <code>SecondPage.xaml</code> file).</p>
+</li>
+<li><p>Add the <strong>OnNavigatedTo</strong> method, and this code.</p>
+<pre><code class="lang-csharp">protected override void OnNavigatedTo(NavigationEventArgs e)
+{
+    // Get the user's text that was sent from MainPage.xaml.
+    var message = (string)e.Parameter;
+
+    // Show the user's text in the &lt;TextBlock&gt; element.
+    this.messageFromUser.Text = message;
+}
+</code></pre>
+</li>
+</ol>
+<p>Run the app, and click the <code>Send</code> button. <code>SecondPage</code> appears with the user's text showing. Notice though that there's no way to get back to <code>MainPage</code> from <code>SecondPage</code>. You'll solve this problem in the next lesson.</p>
+<p>Top</p>
+<h2 id="lesson-7-add-back-navigation">Lesson 7: Add "back" navigation</h2>
+<p>There is no hardware "back" button for Windows&nbsp;8 devices. However, you can add "back" navigation with a UI component and some code. In this lesson, you'll learn how to go back to <code>MainPage</code> from <code>SecondPage</code>.</p>
+<ol>
+<li><p>Open the <code>SecondPage.xaml</code> file. Wrap the <code>&lt;TextBlock&gt;</code> element in a <code>&lt;StackPanel&gt;</code> element, and change the <code>&lt;StackPanel&gt;</code> element's orientation to vertical. Your markup should look like this.</p>
+<pre><code class="lang-xaml">&lt;Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"&gt;
+    &lt;StackPanel Orientation="Vertical"&gt;
+        &lt;TextBlock x:Name="messageFromUser"&gt;&lt;/TextBlock&gt;
+    &lt;/StackPanel&gt;
+&lt;/Grid&gt;
+</code></pre>
+</li>
+<li><p>Open the <code>Resources.resw</code> file, and add a new entry. Set the entry's <strong>Name</strong> field to <code>goBack.Content</code>, and set the <strong>Value</strong> field to <code>Go back</code>.</p>
+</li>
+<li><p>Open the <code>SecondPage.xaml</code> file. Add a <code>&lt;Button&gt;</code> element after the <code>&lt;TextBlock&gt;</code> element, specifying the <strong>x:Name</strong>, <strong>x:Uid</strong>, <strong>Content</strong>, and <strong>Click</strong> attributes to "goBack", "goBack", a blank string, and "goBack_Click", respectively. Your markup should now look like this.</p>
+<pre><code class="lang-xaml">&lt;Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"&gt;
+    &lt;StackPanel Orientation="Vertical"&gt;
+        &lt;TextBlock x:Name="messageFromUser"&gt;&lt;/TextBlock&gt;
+        &lt;Button x:Name="goBack" x:Uid="goBack" Content="" Click="goBack_Click"&gt;&lt;/Button&gt;
+    &lt;/StackPanel&gt;
+&lt;/Grid&gt;
+</code></pre>
+</li>
+<li><p>Open the <code>SecondPage.xaml.cs</code> file, and add an implementation of the <code>goBack_Click</code> method. Your code should look like this.</p>
+<pre><code class="lang-csharp">public sealed partial class SecondPage : Page
+{
+    public SecondPage()
+    {
+        this.InitializeComponent();
+    }
+
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        // Get the user's text that was sent from MainPage.xaml.
+        var message = (string)e.Parameter;
+
+        // Show the user's text in the &lt;TextBlock&gt; element.
+        this.messageFromUser.Text = message;
+    }
+
+    private void goBack_Click(object sender, RoutedEventArgs e)
+    {
+        // Go back to MainPage.xaml, if the page allows.
+        if (this.Frame.CanGoBack)
+        {
+            this.Frame.GoBack();
+        }
+    }
+}
+</code></pre>
+</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th>Android Tip</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>To do something similar in Android, you would enable "up" in the action bar in your activity's <strong>onCreate</strong> method, with code that looks something like this.</p>
+    <pre><code>@Override
+    public void onCreate(Bundle savedInstanceState) {
+        ...
+        getActionBar().setDisplayHomeAsUpEnabled(true);
+        ...
+    }</code></pre></td>
+    </tr>
+    </tbody>
+</table>
+    
+    &nbsp;
+<p>Now run the app, click the <code>Send</code> button, and click the <code>Go back</code> button.</p>
+<p>Top</p>
+<h2 id="next-steps">Next steps</h2>
+<p>You have just created, designed, coded, and ran your first Windows Store app. To learn more about building Windows Store apps, see these resources, created specifically for Android developers.</p>
+<ul>
+<li><a href="jj945421(v=win.10).html" data-linktype="relative-path">Resources for Android developers</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/JJ945420" data-linktype="external">API mappings from Android to Windows</a></li>
+<li><a href="dn263246(v=win.10).html" data-linktype="relative-path">Task mappings from Android to Windows</a></li>
+<li><a href="jj692563(v=win.10).html" data-linktype="relative-path">Additional resources for Android developers</a></li>
+</ul>
+<p>Top</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263215(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263215(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263215(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In-app purchase testing for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a><span class="oa-sep">&rsaquo;</span><a href="jj206949(v=vs.105).html">In-app purchase for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="ff967558(v=vs.105).html">Creating trial apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh286399(v=vs.105).html">Advertising in apps for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="jj206949(v=vs.105).html">In-app purchase for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="jj206950(v=vs.105).html">In-App Purchase API overview for Windows Phone 8</a></li><li><a class="oa-a oa-current" href="jj681689(v=vs.105).html" aria-current="page">In-app purchase testing for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="gg442301(v=vs.105).html">Updating apps in the Store for Windows Phone 8</a></li><li><a class="oa-a" href="ff967553(v=vs.105).html">How to link to Store content Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>In-app purchase testing for Windows Phone 8</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>In-app purchase is a new feature in Windows&nbsp;Phone&nbsp;8 that gives app users the ability to purchase items from within your Windows&nbsp;Phone&nbsp;8 app. You have three options for testing in-app purchase capabilities in your app before publishing the app for purchase.</p>
+<p>You can test in-app purchase in your Windows Phone app by following one of these techniques.</p>
+<ul>
+<li><p>Creating a Dev Center beta app and adding beta in-app products</p>
+</li>
+<li><p>Adding the mock in-app purchase library to your solution</p>
+</li>
+<li><p>Setting up an in-app purchase mock service by using IIS</p>
+</li>
+</ul>
+<h2 id="creating-a-dev-center-beta-app-and-adding-beta-in-app-products">Creating a Dev Center beta app and adding beta in-app products</h2>
+<p>One method of testing your app’s in-app feature is to create a Dev Center beta app and add beta in-app products. In the Windows Phone Dev Center, you can upload your app to the Windows Phone Store as a beta app. Then, add your beta in-app products to the app. Test the in-app purchase process with the beta app.</p>
+<h2 id="adding-the-mock-in-app-purchase-library-to-your-solution">Adding the mock in-app purchase library to your solution</h2>
+<p>As an alternative to testing in-app purchase by creating a Dev Center beta app, you can add the mock in-app purchase library to your solution. In Visual Studio, add the mock in-app purchase library as an additional project to your solution. This library contains mock in-app purchase functions that can be used to test your app's in-app purchase functionality by using the emulator. You must modify your app to call the functions contained in the mock library when testing your app locally.</p>
+<p>This simple mock library is designed to make it easier to work with in-app purchase without needing to set up an actual service. The library is a thin wrapper around the In-App Purchase APIs. Based on how you initialize the library, it will either mock all the responses of the products you defined for testing or pass through all calls to the live In-App Purchase API. This allows you to target various test scenarios by using the real APIs or mock APIs based on changing a flag value.</p>
+<p>The library is designed to mimic the way in-app purchase works. When in "Mock Mode" the library maintains a list of your receipts as well as state information for every license. This allows you to exercise the entire browse, search, purchase, and fulfillment flow. When in "Mock Mode" the library doesn’t activate the in-app mock purchase screen, but provides a simple message box to complete the in-app purchase flow while testing in the emulator.</p>
+<h3 id="downloading-the-mock-in-app-purchase-library-and-sample-app">Downloading the mock in-app purchase library and sample app</h3>
+<p>Download the mock in-app purchase library and sample app from the <a href="https://go.microsoft.com/fwlink/?linkid=269984" data-linktype="external">Mock In-App Purchase Library</a>.</p>
+<h3 id="using-the-mock-in-app-purchase-library">Using the mock in-app purchase library</h3>
+<p>The mock in-app purchase library is written in C# code.</p>
+<p>In each .cs file that you use in-app purchase functionality, include the following using statement code block:</p>
+<pre><code class="lang-csharp">#if DEBUG
+using MockIAPLib;
+using Store = MockIAPLib;
+#else
+using Windows.ApplicationModel.Store;
+#endif
+</code></pre>
+<p>This statement allows you to switch between testing in-app purchase by using the mock library or making real in-app purchase calls as a published app. When you test, you must build your app in debug mode. For debug mode, in the <strong>Solution Configurations</strong> drop-down list in Visual Studio, click <strong>Debug</strong>. When you’re ready to build your app for Windows Phone Store deployment, change to release mode by selecting <strong>Release</strong> from the <strong>Solution Configurations</strong> drop-down list.</p>
+<p>To initialize the mock library, add the following code to the App.xaml.cs file at the end of the App constructor:</p>
+<pre><code class="lang-csharp">            SetupMockIAP();
+</code></pre>
+<p>Then, add the SetupMockIAP method to initialize the mock library and add factious products. A sample SetupMockIAP method looks like the following:</p>
+<pre><code class="lang-csharp">        private void SetupMockIAP()
+        {
+#if DEBUG
+            MockIAP.Init();
+
+            MockIAP.RunInMockMode(true);
+            MockIAP.SetListingInformation(1, "en-us", "A description", "1", "TestApp");
+
+            // Add some more items manually.
+            ProductListing p = new ProductListing
+            {
+                Name = "img.2",
+                ImageUri = new Uri("/Res/Image/2.jpg", UriKind.Relative),
+                ProductId = "img.2",
+                ProductType = Windows.ApplicationModel.Store.ProductType.Durable,
+                Keywords = new string[] { "image" },
+                Description = "An image",
+                FormattedPrice = "1.0",
+                Tag = string.Empty
+            };
+            MockIAP.AddProductListing("img.2", p);
+#endif
+        }
+</code></pre>
+<p>Notice that the code contained in the method will be executed only when the project is running in debug mode.</p>
+<p>An alternate way to populate the in-app purchase products is to use an XML snippet that lists all the offers you want to use for testing.</p>
+<p>The XML looks like the following:</p>
+<pre><code>&lt;?xml version="1.0"?&gt;
+&lt;ProductListings&gt;
+    &lt;ProductListing Key="test1" Purchased="true" Fulfilled="true"&gt;
+        &lt;Name&gt;Testproduct&lt;/Name&gt;
+        &lt;Description&gt;A sample product listing&lt;/Description&gt;
+        &lt;ProductId&gt;test.durable.1&lt;/ProductId&gt;
+        &lt;ProductType&gt;Durable&lt;/ProductType&gt;
+        &lt;FormattedPrice&gt;$1.00&lt;/FormattedPrice&gt;
+        &lt;ImageUri&gt;&lt;/ImageUri&gt;
+        &lt;Keywords&gt;test;product&lt;/Keywords&gt;
+        &lt;Tag&gt;Additional text&lt;/Tag&gt;
+    &lt;/ProductListing&gt;
+&lt;/ProductListings&gt;
+</code></pre>
+<p>To load this XML in the "Mock Store", you use the following method call:</p>
+<pre><code class="lang-csharp">MockIAP.PopulateIAPItemsFromXml(Xml);
+</code></pre>
+<div class="NOTE">
+<p>Note</p>
+<p>When using the XML format, you can preset whether an item is Purchased and Fulfilled by setting these attributes to true or false.</p>
+</div>
+<p>The following code shows how to load the products for testing.</p>
+<pre><code class="lang-csharp">ListingInformation li = await CurrentApp.LoadListingInformationAsync();
+</code></pre>
+<div class="NOTE">
+<p>Note</p>
+<p>This function call is the same when testing using the mock library and when running as a published app. The library has an API that you can use to clear the mock cache, of data such as receipts and state info. Call the MockIAP.ClearCache method to clear the mock cache.</p>
+</div>
+<p>For additional details about using the mock library, download the mock library and sample app as described in the Download the mock in-app purchase library and sample app section of this topic.</p>
+<h2 id="setting-up-an-in-app-purchase-mock-service-by-using-iis">Setting up an in-app purchase mock service by using IIS</h2>
+<p>As an alternative to testing in-app purchase by creating a Dev Center beta app or by adding the mock in-app purchase library to your solution, you also can set up an in-app purchase mock service by using Microsoft Internet Information Services (IIS).</p>
+<p>Using Visual Studio, you can use the Windows Phone emulator to test your app’s in-app purchase behavior. The Windows Phone emulator connects to the mock service that’s deployed either to your local machine or to a server that can be reached from the emulator.</p>
+<h3 id="benefits-of-testing-in-app-purchase-by-using-the-mock-service">Benefits of testing in-app purchase by using the mock service</h3>
+<p>The in-app purchase mock service offers the following benefits:</p>
+<ul>
+<li><p>Helps you test the end-to-end flow of in-app purchases during your development process by using the Windows Phone emulator.</p>
+</li>
+<li><p>Doesn’t require you to submit any data in the Dev Center or change any code to have this solution function.</p>
+</li>
+<li><p>Allows for you to iterate quickly through product configuration changes and integration with your app.</p>
+</li>
+<li><p>Allows you to simulate the platform interaction between your app and the Windows Phone platform.</p>
+</li>
+</ul>
+<p>The following diagram illustrates the actions that are relevant when you use the in-app purchase mock service.</p>
+<p><img src="images/jj681689.ap_con_iapmockservice(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p>Each flow in the preceding diagram is described in the following list.</p>
+<ul>
+<li><p><strong>A) Deploy mock service:</strong> Download and set up the mock service on IIS.</p>
+</li>
+<li><p><strong>B) Add product list:</strong> Add and configure the mock product list (catalog) for your app to test.</p>
+</li>
+<li><p><strong>C) List products:</strong> Retrieve the list of mock products.</p>
+</li>
+<li><p><strong>D) Purchase products:</strong> Choose the mock products to purchase and make purchase from mock service.</p>
+</li>
+<li><p><strong>E) Enumerate licenses:</strong> Enumerate all licenses available for products in your app and determine whether the products have already been licensed, or whether fulfillment of some products is still required.</p>
+</li>
+<li><p><strong>F) Fulfillment acknowledged:</strong> Acknowledge that the mock products have successfully been purchased.</p>
+</li>
+<li><p><strong>G) Get receipts:</strong> Retrieve receipts for all mock products purchased.</p>
+</li>
+<li><p><strong>H) Fulfill:</strong> (Optional) Download digital content from your server.</p>
+</li>
+<li><p><strong>I) Send license receipt:</strong> (Optional) If fulfillment of a purchase requires digital content, download this content by services you own or manage, passing the digitally signed receipt for the purchase to the server.</p>
+</li>
+</ul>
+<h3 id="prerequisites">Prerequisites</h3>
+<p>Before you start, make sure that you have the following software installed on your computer:</p>
+<ul>
+<li><p>Visual Studio 2010 or later versions</p>
+</li>
+<li><p>IIS 7 and ASP.NET 4.5</p>
+<p>For installation steps, see <a href="https://technet.microsoft.com/en-us/library/hh831475.aspx" data-linktype="external">Install IIS and ASP.NET Modules</a>.</p>
+</li>
+<li><p>Web Deploy</p>
+<p>To deploy the mock service deployment package, Web Deploy (msdeploy.exe) must be installed on the computer that runs the deployment file. For info about how to install Web Deploy, see <a href="https://go.microsoft.com/?linkid=9278654" data-linktype="external">Introducing Web Deploy</a>.</p>
+</li>
+</ul>
+<p>You may also need to install HTTP Activation for WCF services and create a firewall exception for HTTP requests to IIS. For more info, see <a href="jj684580(v=vs.105).html" data-linktype="relative-path">How to connect to a local web service from the Windows Phone 8 emulator</a>.</p>
+<h3 id="setting-up-the-emulator">Setting up the emulator</h3>
+<p>The following steps are needed to set up the emulator:</p>
+<ol>
+<li><p>Deploy the mock service on a local machine.</p>
+</li>
+<li><p>Configure the emulator to connect to the mock service.</p>
+</li>
+<li><p>Configure the product catalog so that it’s used by your app.</p>
+</li>
+<li><p>Update your app manifest to use a particular APP ID.</p>
+</li>
+</ol>
+<h3 id="step-1---deploy-the-mock-service-on-a-local-machine">Step 1 - Deploy the mock service on a local machine</h3>
+<p>The following deployment steps involve downloading and setting up the mock catalog service deployment package.</p>
+<h4 id="download-the-mock-catalog-service-deployment-package">Download the mock catalog service deployment package</h4>
+<p>To deploy the mock catalog service to IIS you must download the Mock Catalog Service Deployment Package which is contained as a zip file in the <a href="https://go.microsoft.com/fwlink/?linkid=269986" data-linktype="external">Mock Catalog Service Source Code</a>.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>For custom deployment scenarios, download and modify the <a href="https://go.microsoft.com/fwlink/?linkid=269986" data-linktype="external">Mock Catalog Service Source Code</a>.</p>
+</div>
+<h4 id="set-up-the-mock-service-on-iis">Set up the mock service on IIS</h4>
+<ol>
+<li><p>Open IIS Manager.</p>
+</li>
+<li><p>In the <strong>Connections</strong> pane, right-click the <strong>Sites</strong> node in the hierarchy, and then click <strong>Add Website</strong>.</p>
+</li>
+<li><p>In the <strong>Add Website</strong> dialog box, set the <strong>Site name</strong> to the following:</p>
+<p>IAPCatalogMockService</p>
+</li>
+<li><p>Set the <strong>Physical Path</strong> to the following:</p>
+<p>&lt;path&gt;\IapcatalogMockService\CatalogMockService</p>
+</li>
+<li><p>Set the permissions of the folder where this site is deployed so that IIS_IUSRS has access.</p>
+</li>
+<li><p>Deploy CatalogMock service package, which uses the site named IAPCatalogMockService, based on the following steps:</p>
+<ol>
+<li><p>Open the Command Prompt window as an Administrator.</p>
+</li>
+<li><p>Open the folder named Mock-Project-Deployment Package\Deployment Package.</p>
+</li>
+<li><p>Deploy the mock service by entering the following at the command prompt:</p>
+<p>CatalogServiceMockDeploymentPackage.deploy.cmd /Y</p>
+</li>
+</ol>
+</li>
+</ol>
+<p>For more info about IIS, see <a href="https://technet.microsoft.com/en-us/library/cc772350(v=ws.10).aspx" data-linktype="external">Create a Web Site (IIS 7)</a>. Note that deployment instructions related to the mock service is also available in the CatalogServiceMockDeploymentPackage.deploy-readme.txt file.</p>
+<h4 id="verify-that-the-mock-service-is-available-and-deployed-correctly">Verify that the mock service is available and deployed correctly</h4>
+<ol>
+<li><p>Get the list of commands supported by running the following GET request:</p>
+<p><a href="https://localhost/v8/help" data-linktype="external">https://localhost/v8/help</a></p>
+<p>The response should contain the following:</p>
+</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    <col>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th><p>URI</p></th>
+    <th><p>Method</p></th>
+    <th><p>Description</p></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>/catalog/apps/{appid}</p></td>
+    <td><p>GET</p></td>
+    <td><p>Service at https://localhost/v8/catalog/apps/{APPID}</p></td>
+    </tr>
+    <tr class="even">
+    <td><p>/catalog/apps/{appid}/iaps</p></td>
+    <td><p>POST</p></td>
+    <td><p>Service at https://localhost/v8/catalog/apps/{APPID}/iaps</p></td>
+    </tr>
+    <tr class="odd">
+    <td><p>/images/{imageid}</p></td>
+    <td><p>GET</p></td>
+    <td><p>Service at https://localhost/v8/images/{IMAGEID}</p></td>
+    </tr>
+    </tbody>
+</table>
+<ol start="2">
+<li><p>Be able to view the preconfigured image returned by making the following GET request:</p>
+<p>http://[machine IP address]/v8/images/102a19e4-e6f2-495a-acc7-203bb6c742b9?imagetype=icon_iap</p>
+</li>
+</ol>
+<div class="NOTE">
+<p>Note</p>
+<p>You can retrieve the machine IP address by entering ipconfig from the command window (cmd.exe).</p>
+</div>
+<pre><code>Window IP Configuration will be displayed in the command window. Find the IP address next to **IPv4 Address** in the **Ethernet adapter vEthernet (Internal Ethernet Port Windows Phone Emulator Internal Switch)** section.
+
+Verify other calls the service will handle by reviewing the file named Testcalls.txt. The Testcalls.txt file can be found at the root of the download package. For more info, see Download the mock catalog service deployment package.
+</code></pre>
+<h3 id="step-2---configure-the-emulator-to-connect-with-the-mock-catalog-service">Step 2 - Configure the emulator to connect with the mock catalog service</h3>
+<p>This section describes how to configure the Windows Phone emulator to connect to the mock service that you deployed on the server. If you have deployed the mock service on the same machine where you have your Windows Phone emulator set up, you will need to get the IP address associated with the emulator. This section describes how to get the IP address associated with the emulator.</p>
+<p>Follow these steps to point the emulator to the mock service:</p>
+<ol>
+<li><p>Install Windows&nbsp;Phone&nbsp;SDK&nbsp;8.0, if it’s not already installed.</p>
+</li>
+<li><p>Remove the read-only flag on the VHD.</p>
+<ol>
+<li><p>Opened <strong>File Explorer</strong> and navigate to C:\Program Files (x86)\Microsoft SDKs\Windows Phone\v8.0\Emulation\Images.</p>
+</li>
+<li><p>Removed the read-only attribute for each differential VHD. For instance, right-click on file <strong>Flash.480x800.vhd</strong> -&gt; <strong>Properties</strong>. Clear <strong>Read-only</strong>, and then press <strong>OK</strong>.</p>
+</li>
+</ol>
+</li>
+<li><p>Open <strong>Disk Management</strong>.</p>
+<ul>
+<li><p>Select <strong>Action</strong>, and then select <strong>Attach VHD</strong> to mount a new Visual Hard Drive (Disk) on your machine.</p>
+<p>Repeat this step for each of the supported resolutions you want to use.</p>
+</li>
+</ul>
+</li>
+<li><p>Find the windows partition that contains the <strong>HOSTS</strong> file by using the following steps:</p>
+<ol>
+<li><p>Using <strong>File Explorer</strong>, navigate to the <strong>etc</strong> folder located at <strong>[drive]\Windows\System32\drivers\etc</strong>.</p>
+</li>
+<li><p>Open <strong>Notepad</strong> as an Administrator.</p>
+</li>
+<li><p>From <strong>Notepad</strong>, open the HOST file based on the path found in the <strong>File Explorer</strong>.</p>
+</li>
+<li><p>Add entry to the HOST file by following the format:</p>
+<p>#&lt;IP address of the emulator mock service&gt; marketplaceedgeservice.windowsphone.com</p>
+</li>
+</ol>
+</li>
+</ol>
+<table>
+        <colgroup>
+        <col>
+        </colgroup>
+        <thead>
+        <tr class="header">
+        <th><img src="images/jj206940.alert_caution(en-us,vs.105).gif" title="Important note" class="note" data-linktype="relative-path"><strong>Important Note:</strong></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="odd">
+        <td><p>Be certain to follow this step so the mock service will function correctly.</p></td>
+        </tr>
+        </tbody>
+</table>
+    
+    5.  Save the file. Be sure not to save the file as a .txt file.
+<ol start="5">
+<li><p>Detach VHD Disk that you created previously by right-clicking the Disk and selecting <strong>Detach VHD</strong>.</p>
+</li>
+<li><p>Use <strong>Hyper V-Manager</strong> to remove the cached copy of the VHD based on the following steps:</p>
+<ol>
+<li><p>Launch <strong>Hyper V-Manager</strong>.</p>
+</li>
+<li><p>Connect to your local machine.</p>
+<p>You will see Virtual Machines listed. Look for <strong>Emulator WVGA.%computername%</strong>.</p>
+</li>
+<li><p>Right-click <strong>Shutdown</strong> if the emulator hasn’t closed.</p>
+</li>
+<li><p>Right-click <strong>Delete</strong>.</p>
+</li>
+</ol>
+</li>
+<li><p>When running the emulator from your Windows Phone app, make sure you run the same emulator for the VHD in which you updated the above host file.</p>
+</li>
+</ol>
+<h3 id="step-3---configure-the-product-catalog-for-your-app-to-use">Step 3 - Configure the product catalog for your app to use</h3>
+<p>Configure your in-app purchase product catalog by modifying the associated XML. You will find the XML file named iapcatalog.xml in the folder where the mock service is deployed.</p>
+<p>The mock service uses XML as input. The service reads this XML file (iapcatalog.xml) based on the path to the app's directory.</p>
+<p>The XML is formatted as follows:</p>
+<pre><code>&lt;Catalog&gt;
+  &lt;Item&gt; 
+    &lt;ProductId&gt;Test1&lt;/ProductId&gt; &lt;!—The unique Product Identifier --&gt;
+    &lt;Title&gt;Test Item 1&lt;/Title&gt; 
+    &lt;Description&gt;This is a test item&lt;/Description&gt;
+    &lt;Type&gt;iapconsumable&lt;/Type&gt;
+    &lt;Tag&gt;
+      { Order: 1, Rewards: [ { Name: 'Credits', Quantity: 100 }, { Name: 'Coins', Quantity: 10000 } ] }
+    &lt;/Tag&gt;
+  &lt;/Item&gt;
+&lt;/Catalog&gt;
+</code></pre>
+<p>For more info about the elements in the product catalog XML file, see <a href="https://msdn.microsoft.com/en-us/library/windowsphone/help/jj206721(v=vs.105).aspx" data-linktype="external">In-app product properties</a>.</p>
+<h3 id="step-4---update-your-manifest-to-use-a-particular-app-id">Step 4 - Update your manifest to use a particular APP ID</h3>
+<p>Update the manifest file for your app to use the APP ID that you used to communicate with the mock service.</p>
+<p>In Visual Studio, update the value to the following:</p>
+<p>ee29a261-80d0-4bdf-89bd-28b1ebbc8bd3</p>
+<h3 id="run-your-app">Run your app</h3>
+<p>You can now run your app in test mode. The app will call the mock service rather than attempting to call the Store service.</p>
+<h2 id="see-also">See Also</h2>
+<h4 id="other-resources">Other Resources</h4>
+<p><a href="jj684580(v=vs.105).html" data-linktype="relative-path">How to connect to a local web service from the Windows Phone 8 Emulator</a></p>
+<p><a href="https://www.asp.net/web-forms/tutorials/deployment/deployment-to-a-hosting-provider/deployment-to-a-hosting-provider-deploying-to-iis-as-a-test-environment-5-of-12" data-linktype="external">Deploying an ASP.NET Web Application to IIS as a Test Environment</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj681689(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj681689(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj681689(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

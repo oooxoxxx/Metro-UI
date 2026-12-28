@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 2: Manage app lifecycle and state (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a><span class="oa-sep">&rsaquo;</span><a href="dn631758(v=win.10).html">Create your first Windows Store app using JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><ul class="oa-lvl"><li><a class="oa-a" href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a></li><li><a class="oa-a oa-ancestor" href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn631758(v=win.10).html">Create your first Windows Store app using JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="hh986964(v=win.10).html">Part 1: Create a &quot;Hello, world&quot; app (HTML)</a></li><li><a class="oa-a oa-current" href="hh986966(v=win.10).html" aria-current="page">Part 2: Manage app lifecycle and state (HTML)</a><ul class="oa-lvl"><li><a class="oa-a" href="jj663503(v=win.10).html">Part 2 complete code (HTML)</a></li></ul></li><li><a class="oa-a" href="jj663505(v=win.10).html">Part 3: PageControl objects and navigation (HTML)</a></li><li><a class="oa-a" href="jj841108(v=win.10).html">Part 4: Layout and orientation (HTML)</a></li><li><a class="oa-a" href="jj856913(v=win.10).html">Part 5: File access and pickers (HTML)</a></li></ul></li><li><a class="oa-a" href="dn631759(v=win.10).html">Create your first Windows Phone Store app using JavaScript</a></li><li><a class="oa-a" href="hh465037(v=win.10).html">Roadmap for Windows Runtime apps using JavaScript</a></li></ul></li><li><a class="oa-a" href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a></li><li><a class="oa-a" href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a></li><li><a class="oa-a" href="br211384(v=win.10).html">Build a Universal Windows 8 app</a></li><li><a class="oa-a" href="hh465051(v=win.10).html">Download, build, and run the Windows SDK samples</a></li></ul></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Part 2: Manage app lifecycle and state (HTML)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>You can launch several apps and switch between them without having to worry about slowing down the system or running the battery down. That's because the system automatically suspends (and sometimes terminates) apps that are running in the background. By saving an app's state when it's suspended or terminated and restoring the state when it's relaunched, you can make it seem as though your app never stopped running.</p>
+<p>Learn how to:</p>
+<ul>
+<li>Save state using different types of roaming storage</li>
+<li>Restore your app's state the next time the app is launched</li>
+</ul>
+<p><strong>Tip</strong>&nbsp;&nbsp;</p>
+<p>If you want to skip the tutorial and go straight to the code, see <a href="https://go.microsoft.com/fwlink/p/?linkid=259141" data-linktype="external">Getting started with JavaScript: Complete code for the tutorial series</a>.</p>
+<p>&nbsp;</p>
+<h2 id="before-you-start">Before you start...</h2>
+<ul>
+<li>This is the second tutorial in a series. Before you start this tutorial, read <a href="hh986964(v=win.10).html" data-linktype="relative-path">Part 1: Create a "Hello, world!" app</a>. We start with the code you created for Part 1.</li>
+</ul>
+<h2 id="about-the-apps-lifecycle">About the app's lifecycle</h2>
+<p>In the <a href="hh986964(v=win.10).html" data-linktype="relative-path">previous tutorial</a>, we described how the default.js file contains code that handles our app's activation. Before we go back to the code, let's talk a bit about our app's lifecycle.</p>
+<p>At any given point, an app is not running, running, or suspended.</p>
+<p><img src="images/dn629636.js_tut_state_diagram(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>An app can be suspended when the user switches away from it or when the device enters a low power state. While your app is suspended, it continues to reside in memory so that users can quickly and reliably switch between suspended apps, resuming them. When your app is suspended and then resumed, you don't have to write any extra code to make it look as though it had been running the entire time.</p>
+<p>The operating system can also terminate a suspended app at any time to free up memory for other apps or to save power. When your app is terminated, it stops running and is unloaded from memory.</p>
+<p>When the user closes an app by pressing Alt+F4 or using the close gesture, the app is suspended for 10 seconds and then terminated.</p>
+<p>The operating system notifies your app when it suspends it, but doesn't provide additional notification when it terminates the app. That means your app must handle the suspended event and use it to save its state and release its exclusive resources and file handles immediately.</p>
+<p>To create a good user experience, we want our app to look like it never stopped running. That means the app needs to retain any data the user entered, settings they changed, and so on. That means we need to save our app's state when we suspend the app, in case the operating system terminates it, so that we can restore its state later.</p>
+<p>There are two types of data for you to manage in your app: <em>app data</em> and <em>session data</em>.</p>
+<p>In the next steps, we learn how to update our app to save these types of data. What state do we need to save? Right now, the only thing the user can change is their name entry. The user can also click the <strong>Say "Hello"</strong> button to generate a personalized greeting.</p>
+<h2 id="step-1-save-app-data">Step 1: Save app data</h2>
+<p>App data persists across sessions and must always be accessible to the user. In our app, the <a href="https://msdn.microsoft.com/en-us/library/Hh466236" data-linktype="external"><strong>value</strong></a> of the <code>nameInput</code><a href="https://msdn.microsoft.com/en-us/library/Hh453271" data-linktype="external"><strong>input</strong></a> box is app data—a setting that should appear in the app whenever the user runs it. Because your app has only up to five seconds to run code in the suspending event handler, you need to ensure that your important app data is saved to persistent storage by the time the app is suspended (or terminated). The best way to do this is to save app data incrementally when it changes.</p>
+<p>We can use the <a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>Windows.Storage.ApplicationData</strong></a> object to help us manage our app data. This object has a <a href="https://msdn.microsoft.com/library/br241624" data-linktype="external"><strong>roamingSettings</strong></a> property that returns an <a href="https://msdn.microsoft.com/library/br241599" data-linktype="external"><strong>ApplicationDataContainer</strong></a>. We can use this roaming <strong>ApplicationDataContainer</strong> to store user data that persists across sessions. Let's store the user's name and the rating in the roaming <strong>ApplicationDataContainer</strong> as the user types it in.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;This tutorial shows how to use <a href="https://msdn.microsoft.com/library/br241624" data-linktype="external"><strong>roamingSettings</strong></a>. The roaming settings app data container makes it easy to store data in a way that is accessible to the user across multiple machines. Basically, the data is uploaded to the cloud in the background for you. You can also use the local settings app data container (<a href="https://msdn.microsoft.com/library/br241622" data-linktype="external"><strong>localSettings</strong></a>), but you should only use it when you want to store machine-specific info.</p>
+<p>&nbsp;</p>
+<p>We start here with the code from <a href="hh986964(v=win.10).html" data-linktype="relative-path">Part 1: Create a "Hello, world!" app</a>.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To save app data</strong></p>
+<ol>
+<li><p>In your default.js file, create an event handler for the <code>nameInput</code><a href="https://msdn.microsoft.com/en-us/library/Hh453271" data-linktype="external"><strong>input</strong></a> box's <a href="https://msdn.microsoft.com/en-us/library/Hh441307" data-linktype="external"><strong>change</strong></a> event. Name the event handler <code>nameInputChanged</code>. Add this code just after the <code>buttonClickHandler</code> we created in <a href="hh986964(v=win.10).html" data-linktype="relative-path">Part 1</a>.</p>
+<pre><code class="lang-javascript">    function nameInputChanged(eventInfo) {
+
+    }
+</code></pre>
+</li>
+<li><p>Use the <code>eventInfo</code> object's <a href="https://msdn.microsoft.com/en-us/library/ms534638" data-linktype="external"><strong>srcElement</strong></a> property to access the <code>nameInput</code> control. (The <strong>srcElement</strong> property retrieves the element that fired the event.)</p>
+<pre><code class="lang-javascript">    function nameInputChanged(eventInfo) {
+        var nameInput = eventInfo.srcElement;
+
+    }
+</code></pre>
+</li>
+<li><p>Save the user's name in the <a href="https://msdn.microsoft.com/library/br241599" data-linktype="external"><strong>ApplicationDataContainer</strong></a> for roaming settings:</p>
+<ol>
+<li>Call the <a href="https://msdn.microsoft.com/library/br241619" data-linktype="external"><strong>Windows.Storage.ApplicationData.current</strong></a> property to get our app's <a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>ApplicationData</strong></a> object.</li>
+<li>Then call the <a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>ApplicationData</strong></a> object's <a href="https://msdn.microsoft.com/library/br241624" data-linktype="external"><strong>roamingSettings</strong></a> property to get our <a href="https://msdn.microsoft.com/library/br241599" data-linktype="external"><strong>ApplicationDataContainer</strong></a> for roaming settings.</li>
+</ol>
+<p>Now we can store the user's name using whatever key we want. Let's store the user name as "userName".</p>
+<pre><code class="lang-javascript">    function nameInputChanged(eventInfo) {
+        var nameInput = eventInfo.srcElement;
+
+        // Store the user's name for multiple sessions.
+        var appData = Windows.Storage.ApplicationData.current;
+        var roamingSettings = appData.roamingSettings;
+        roamingSettings.values["userName"] = nameInput.value;
+    }
+</code></pre>
+</li>
+<li><p>In <a href="hh986964(v=win.10).html" data-linktype="relative-path">Part 1: Create a "Hello, world" app</a>, we used the <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>onactivated</strong></a> event handler to register our event handlers. Now, let's add some more code to register the <code>nameInputChanged</code> event handler with the <code>nameInput</code> control.</p>
+<pre><code class="lang-javascript">    app.onactivated = function (args) {
+        if (args.detail.kind === activation.ActivationKind.launch) {
+            if (args.detail.previousExecutionState !== activation.ApplicationExecutionState.terminated) {
+                // TODO: This application has been newly launched. Initialize
+                // your application here.
+            } else {
+                // TODO: This application has been reactivated from suspension.
+                // Restore application state here.
+            }
+            args.setPromise(WinJS.UI.processAll().then(function completed() {
+
+                // Retrieve the button and register our event handler. 
+                var helloButton = document.getElementById("helloButton");
+                helloButton.addEventListener("click", buttonClickHandler, false);
+
+                // Retrieve the input element and register our
+                // event handler.
+                var nameInput = document.getElementById("nameInput");
+                nameInput.addEventListener("change", nameInputChanged);
+
+            }));
+
+        }
+    };
+</code></pre>
+</li>
+<li><p>Now let's save the state of the Rating control when it changes. All we need to do is update the event handler we created in <a href="hh986964(v=win.10).html" data-linktype="relative-path">Part 1</a> to save the value to our <a href="https://msdn.microsoft.com/library/br241624" data-linktype="external"><strong>roamingSettings</strong></a> app container. Let's save the rating as <code>greetingRating</code>.</p>
+<pre><code class="lang-javascript">    function ratingChanged(eventInfo) {
+
+        var ratingOutput = document.getElementById("ratingOutput");
+        ratingOutput.innerText = eventInfo.detail.tentativeRating;
+
+        // Store the rating for multiple sessions.
+        var appData = Windows.Storage.ApplicationData.current;
+        var roamingSettings = appData.roamingSettings;
+        roamingSettings.values["greetingRating"] = eventInfo.detail.tentativeRating;
+    }
+</code></pre>
+</li>
+</ol>
+<p>Now, when you run the app, your name and rating is saved when you enter it in the text box. But when you relaunch the app, your name doesn't reappear. That's because we need to add code to load the state that we just saved. We do that in Step 3. But before we do that, let's learn how to save our session data.</p>
+<h2 id="step-2-save-session-data">Step 2: Save session data</h2>
+<p>Session data is temporary data that is relevant to the user’s current session in your app. A session ends when the user closes the app using the close gesture or Alt + F4, reboots the computer, or logs off the computer. In our app, the <a href="https://msdn.microsoft.com/en-us/library/Hh780068" data-linktype="external"><strong>innerText</strong></a> of the <code>greetingOutput</code><a href="https://msdn.microsoft.com/en-us/library/Hh453133" data-linktype="external"><strong>div</strong></a> is session data. We restore it only if Windows suspends and terminates the app. To store session data, use the <a href="hh440965(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.sessionState</strong></a> object.</p>
+<p>When do we store our session data? Our default.js file contains an <a href="br229839(v=win.10).html" data-linktype="relative-path"><strong>oncheckpoint</strong></a> event handler that we can use. This event handler gets called when Windows is about to suspend our app. However, it's best to save our session data incrementally, as it changes, just like we did for our app data, so we'll save our session data whenever the user clicks the "Say Hello" button.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To save session data</strong></p>
+<ul>
+<li><p>In default.js, update the <code>buttonClickHandler</code> function you created in <a href="hh986964(v=win.10).html" data-linktype="relative-path">Part 1: Create a "Hello, world!" app</a> so that it stores the personalized greeting.</p>
+<p>Because the personalized greeting needs to be saved only for the session, we store it in a <a href="hh440965(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.sessionState</strong></a> object. To use the <strong>sessionState</strong> object, we just add a property to it and set that property's value. Let's call the property <code>greetingOutput</code>.</p>
+<pre><code class="lang-javascript">    function buttonClickHandler(eventInfo) {
+
+        var userName = document.getElementById("nameInput").value;
+        var greetingString = "Hello, " + userName + "!";
+        document.getElementById("greetingOutput").innerText = greetingString;
+
+        // Save the session data. 
+        WinJS.Application.sessionState.greetingOutput = greetingString;
+    }
+</code></pre>
+</li>
+</ul>
+<p>That's all we need to do to save our app's state before our app is terminated. Now we need to learn how to restore our app's state the next time the user launches the app.</p>
+<h2 id="step-3-restore-the-apps-state">Step 3: Restore the app's state</h2>
+<p>Let's take a close look at the code in the <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>onactivated</strong></a> event handler that handles app activation.</p>
+<p>The first thing the code does is obtain a reference to our app and store it in a variable named <code>app</code>. Then it creates a variable named <code>activation</code> that refers to the <a href="https://msdn.microsoft.com/library/br224766" data-linktype="external"><strong>Windows.ApplicationModel.Activation</strong></a> namespace. Both of these steps are completely optional and only serve to reduce the amount of typing you have to do to refer to your app or the <strong>Windows.ApplicationModel.Activation</strong> namespace.</p>
+<pre><code class="lang-javascript">    var app = WinJS.Application;
+    var activation = Windows.ApplicationModel.Activation;
+</code></pre>
+<p>Next, the code defines an activated event handler. The handler checks to see what type of activation just happened. It does work only if the activation is a <a href="https://msdn.microsoft.com/library/br224693" data-linktype="external"><strong>launch</strong></a> activation. When another type of activation happens, the handler doesn't do anything.</p>
+<p>(You can expand the event handler to respond to other type of activations, but that's not covered in this tutorial. For more info, see <a href="hh464925(v=win.10).html" data-linktype="relative-path">Application lifecycle</a>.)</p>
+<pre><code class="lang-javascript">    app.onactivated = function (args) {
+        if (args.detail.kind === activation.ActivationKind.launch) {
+          
+</code></pre>
+<p>Next, the handler checks the previous execution state to see how the app was last shut down.</p>
+<pre><code class="lang-javascript">            if (args.detail.previousExecutionState !== activation.ApplicationExecutionState.terminated) {
+                // TODO: This application has been newly launched. Initialize
+                // your application here.
+            } else {
+                // TODO: This application has been reactivated from suspension.
+                // Restore application state here.
+            }
+</code></pre>
+<p>When the previous execution state is <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external"><strong>terminated</strong></a>, that means that, the last time the app ran, Windows successfully suspended the app and then terminated it. If the app wasn't terminated, the handler treats it as though it's being launched for the first time.</p>
+<p>Finally, the handler calls <a href="hh440975(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.processAll</strong></a> method and the code that we added to register our event handlers. It calls this code every time the app launches, regardless of the previous execution state.</p>
+<pre><code class="lang-javascript">            if (args.detail.previousExecutionState !== activation.ApplicationExecutionState.terminated) {
+                // TODO: This application has been newly launched. Initialize
+                // your application here.
+            } else {
+                // TODO: This application has been reactivated from suspension.
+                // Restore application state here.
+            }
+            args.setPromise(WinJS.UI.processAll().then(function completed() {
+
+                // Retrieve the div that hosts the Rating control.
+                var ratingControlDiv = document.getElementById("ratingControlDiv");
+
+                // Retrieve the actual Rating control.
+                var ratingControl = ratingControlDiv.winControl;
+
+                // Register the event handler. 
+                ratingControl.addEventListener("change", ratingChanged, false);
+
+                // Retrieve the button and register our event handler. 
+                var helloButton = document.getElementById("helloButton");
+                helloButton.addEventListener("click", buttonClickHandler, false);
+
+                // Retrieve the input element and register our
+                // event handler.
+                var nameInput = document.getElementById("nameInput");
+                nameInput.addEventListener("change", nameInputChanged);
+
+            }));
+
+        }
+    };
+</code></pre>
+<p>Now that we understand what the <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>onactivated</strong></a> event handler does, let's use it to restore our app's state.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To restore our app's state</strong></p>
+<ol>
+<li><p>When the <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>previousExecutionState</strong></a> is <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external"><strong>terminated</strong></a>, load our personalized greeting.</p>
+<p>In the <strong>else</strong> clause where the comments say to restore the app's state, check to see whether <a href="hh440965(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.sessionState</strong></a>.<code>greetingOutput</code> has a value. If it does have a value, retrieve the <code>greetingOutput</code> div element and use it to display the greeting.</p>
+<pre><code class="lang-javascript">    app.onactivated = function (args) {
+        if (args.detail.kind === activation.ActivationKind.launch) {
+            if (args.detail.previousExecutionState !== activation.ApplicationExecutionState.terminated) {
+                // TODO: This application has been newly launched. Initialize
+                // your application here.
+            } else {
+                // TODO: This application has been reactivated from suspension.
+                // Restore application state here.
+
+                // Retrieve our greetingOutput session state info, 
+                // if it exists. 
+                var outputValue = WinJS.Application.sessionState.greetingOutput;
+                if (outputValue) {
+                    var greetingOutput = document.getElementById("greetingOutput");
+                    greetingOutput.innerText = outputValue;
+                }
+            }
+            args.setPromise(WinJS.UI.processAll().then(function completed() {
+
+                // Retrieve the div that hosts the Rating control.
+                var ratingControlDiv = document.getElementById("ratingControlDiv");
+
+                // Retrieve the actual Rating control.
+                var ratingControl = ratingControlDiv.winControl;
+
+                // Register the event handler. 
+                ratingControl.addEventListener("change", ratingChanged, false);
+
+                // Retrieve the button and register our event handler. 
+                var helloButton = document.getElementById("helloButton");
+                helloButton.addEventListener("click", buttonClickHandler, false);
+
+                // Retrieve the input element and register our
+                // event handler.
+                var nameInput = document.getElementById("nameInput");
+                nameInput.addEventListener("change", nameInputChanged);
+
+            }));
+
+        }
+    };
+</code></pre>
+</li>
+<li><p>Now we load the user name and rating. Because we want the user name and rating data to persist over multiple sessions, we stored it in the <a href="https://msdn.microsoft.com/library/br241624" data-linktype="external"><strong>roamingSettings</strong></a> app data container. Let's add some code to retrieve the app data container and display the user name and rating, if they exist.</p>
+<p>We want this code to execute regardless of how the app shut down the last time it was run (we only need to check the previous execution state for session data), so we add it outside the <strong>if</strong> clause that checks the app's previous execution state. Let's add it inside the <a href="br229728(v=win.10).html" data-linktype="relative-path"><strong>then</strong></a> handler for <a href="hh440975(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.processAll</strong></a>, where we register for our events.</p>
+<pre><code class="lang-javascript">    app.onactivated = function (args) {
+        if (args.detail.kind === activation.ActivationKind.launch) {
+            if (args.detail.previousExecutionState !== activation.ApplicationExecutionState.terminated) {
+                // TODO: This application has been newly launched. Initialize
+                // your application here.
+            } else {
+                // TODO: This application has been reactivated from suspension.
+                // Restore application state here.
+
+                // Retrieve our greetingOutput session state info, 
+                // if it exists. 
+                var outputValue = WinJS.Application.sessionState.greetingOutput;
+                if (outputValue) {
+                    var greetingOutput = document.getElementById("greetingOutput");
+                    greetingOutput.innerText = outputValue;
+                }
+            }
+            args.setPromise(WinJS.UI.processAll().then(function completed() {
+
+                // Retrieve the div that hosts the Rating control.
+                var ratingControlDiv = document.getElementById("ratingControlDiv");
+
+                // Retrieve the actual Rating control.
+                var ratingControl = ratingControlDiv.winControl;
+
+                // Register the event handler. 
+                ratingControl.addEventListener("change", ratingChanged, false);
+
+                // Retrieve the button and register our event handler. 
+                var helloButton = document.getElementById("helloButton");
+                helloButton.addEventListener("click", buttonClickHandler, false);
+
+                // Retrieve the input element and register our
+                // event handler.
+                var nameInput = document.getElementById("nameInput");
+                nameInput.addEventListener("change", nameInputChanged);
+
+                // Restore app data. 
+                var roamingSettings = Windows.Storage.ApplicationData.current.roamingSettings;
+
+                // Restore the user name.
+                var userName =
+                    Windows.Storage.ApplicationData.current.roamingSettings.values["userName"];
+                if (userName) {
+                    nameInput.value = userName;
+                }
+
+                // Restore the rating. 
+                var greetingRating = roamingSettings.values["greetingRating"];
+                if (greetingRating) {
+                    ratingControl.userRating = greetingRating;
+                    var ratingOutput = document.getElementById("ratingOutput");
+                    ratingOutput.innerText = greetingRating;
+                }
+
+            }));
+
+        }
+    };
+</code></pre>
+</li>
+</ol>
+<p>Now you can build and run the app, and see how it saves and restores the session state. So far, you've tested your app by running it in debug mode, and stopping it by selecting <strong>Stop Debugging</strong> in Microsoft Visual Studio. But doing this causes the app to perform a normal shutdown, and the <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Suspending</strong></a> event doesn't occur. Fortunately, Visual Studio lets you simulate suspending, terminating, and restoring an app.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To simulate suspending, terminating, and restoring an app in Visual Studio</strong></p>
+<ol>
+<li><p>Press F5 to run the app in debug mode.</p>
+</li>
+<li><p>Enter your name in the input box and click "Say "Hello"". The greeting is displayed.</p>
+</li>
+<li><p>Press Alt+Tab to return to Visual Studio.</p>
+</li>
+<li><p>Open the drop down menu next to the <strong>Suspend</strong> button on the <strong>Debug Location</strong> toolbar .</p>
+<p>The <strong>Debug</strong> toolbar is shown by default while the debugger is running. If you don't see it, select <strong>View</strong> &gt; <strong>Toolbars</strong> &gt; <strong>Debug Location</strong> to show it.</p>
+<p><img src="images/hh986966.js_tut_suspendandshutdown(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Select <strong>Suspend and shutdown</strong>.</p>
+<p>Visual Studio simulates suspending and terminating your app, so the <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Suspending</strong></a> event occurs and your state management code is executed.</p>
+</li>
+<li><p>Press F5 to run the app again. The app is restored to its previous state.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Congratulations, you're done with the tutorial! You learned how to manage your app's lifecycle and save state. This tutorial showed you only two of the ways you can save app state. To learn more about the other ways you can save state, see <a href="hh465109(v=win.10).html" data-linktype="external">Managing app data</a> and <a href="hh781225(v=win.10).html" data-linktype="relative-path">Working with state efficiently</a>.</p>
+<h2 id="download-the-sample">Download the sample</h2>
+<p>Did you get stuck, or do you want to check your work? If so, <a href="https://go.microsoft.com/fwlink/p/?linkid=259141" data-linktype="external">download the Getting started with JavaScript sample</a>.</p>
+<h2 id="next-steps">Next steps</h2>
+<p>In the next part of this tutorial series, you learn how to create a more complex app. Go to <a href="jj663505(v=win.10).html" data-linktype="relative-path">Part 3: PageControl objects and navigation</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=259141" data-linktype="external">Getting started with JavaScript: Complete code for the tutorial series</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=269853" data-linktype="external">Programming Windows 8 Apps with HTML, CSS, and JavaScript (ebook)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh986966(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh986966(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh986966(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

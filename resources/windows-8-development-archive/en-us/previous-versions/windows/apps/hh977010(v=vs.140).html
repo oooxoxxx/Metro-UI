@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnosing Windows Runtime component error conditions - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><a href="hh441572(v=vs.140).html">Windows Runtime components</a><span class="oa-sep">&rsaquo;</span><a href="br230301(v=vs.140).html">Creating Windows Runtime Components in C# and Visual Basic</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a oa-ancestor" href="hh441572(v=vs.140).html">Windows Runtime components</a><ul class="oa-lvl"><li><a class="oa-a" href="hh441569(v=vs.140).html">Creating Windows Runtime Components in C++</a></li><li><a class="oa-a" href="hh755833(v=vs.140).html">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a></li><li><a class="oa-a oa-ancestor" href="br230301(v=vs.140).html">Creating Windows Runtime Components in C# and Visual Basic</a><ul class="oa-lvl"><li><a class="oa-a" href="hh972883(v=vs.140).html">Custom events and event accessors in Windows Runtime Components</a></li><li><a class="oa-a" href="hh975353(v=vs.140).html">Passing arrays to a Windows Runtime component</a></li><li><a class="oa-a oa-current" href="hh977010(v=vs.140).html" aria-current="page">Diagnosing Windows Runtime component error conditions</a></li><li><a class="oa-a" href="jj614475(v=vs.140).html">Distributing a managed Windows Runtime component</a></li><li><a class="oa-a" href="hh995050(v=vs.140).html">.NET Framework mappings of Windows Runtime types</a></li></ul></li><li><a class="oa-a" href="hh779077(v=vs.140).html">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a></li><li><a class="oa-a" href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a></li><li><a class="oa-a" href="dn169426(v=vs.140).html">Raising Events in Windows Runtime Components</a></li></ul></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Diagnosing Windows Runtime component error conditions</h1>
+<p>&nbsp;</p>
+<p>This article provides additional information about restrictions on Windows Runtime&nbsp;Components written with managed code. It expands on the information that is provided in error messages from <a href="https://msdn.microsoft.com/en-us/library/Hh925576" data-linktype="external">Winmdexp.exe (Windows Runtime Metadata Export Tool)</a>, and complements the information on restrictions that is provided in <a href="br230301(v=vs.140).html" data-linktype="relative-path">Creating Windows Runtime Components in C# and Visual Basic</a>.</p>
+<p>This article doesn’t cover all errors. The errors discussed here are grouped by general category, and each category includes a table of associated error messages. Search for message text (omitting specific values for placeholders) or for message number. If you don’t find the information you need here, please help us improve the documentation by using the feedback button at the end of this article. Include the error message. Alternatively, you can file a bug at the <a href="https://go.microsoft.com/fwlink/p/?linkid=251130" data-linktype="external">Microsoft Connect website</a>.</p>
+<p>This article contains the following sections:</p>
+<ul>
+<li><p><a href="">When implementing async pattern, error message provides incorrect type</a></p>
+</li>
+<li><p><a href="">Missing references to mscorlib.dll and/or System.Runtime.dll</a></p>
+</li>
+<li><p><a href="">Operator overloading is not allowed</a></p>
+</li>
+<li><p><a href="">Constructors on a class have the same number of parameters</a></p>
+</li>
+<li><p><a href="">Must specify a default for overloads that have the same number of parameters</a></p>
+</li>
+<li><p><a href="">Namespace errors and invalid names for the output file</a></p>
+</li>
+<li><p><a href="">Exporting types that aren't valid Windows Runtime types</a></p>
+</li>
+<li><p><a href="">Structures that contain fields of disallowed types</a></p>
+</li>
+<li><p><a href="">Restrictions on arrays in member signatures</a></p>
+</li>
+<li><p><a href="">Array parameters must specify whether array contents are readable or writable</a></p>
+</li>
+<li><p><a href="">Member with a parameter named "value"</a></p>
+</li>
+</ul>
+<h2 id="error-message-for-implementing-async-interface-provides-incorrect-type">Error message for implementing async interface provides incorrect type</h2>
+<p>Managed Windows Runtime components cannot implement the Windows Runtime interfaces that represent asynchronous actions or operations (<a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.iasyncaction.aspx" data-linktype="external">IAsyncAction</a>, <a href="https://msdn.microsoft.com/library/br206581" data-linktype="external">IAsyncActionWithProgress&lt;TProgress&gt;</a>, <a href="https://msdn.microsoft.com/library/br206598" data-linktype="external">IAsyncOperation&lt;TResult&gt;</a>, or <a href="https://msdn.microsoft.com/library/windows/apps/br206594.aspx" data-linktype="external">IAsyncOperationWithProgress&lt;TResult, TProgress&gt;</a>). Instead, the .NET Framework provides the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.asyncinfo(v=VS.140)" data-linktype="external">AsyncInfo</a> class for generating async operations in Windows Runtime components. The error message that Winmdexp.exe displays when you try to implement an async interface incorrectly refers to this class by its former name, <strong>AsyncInfoFactory</strong>. The .NET Framework no longer includes the <strong>AsyncInfoFactory</strong> class.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Error number</p></th>
+<th><p>Message text</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>WME1084</p></td>
+<td><p>Type '{0}' implements Windows Runtime async interface '{1}'. Windows Runtime types cannot implement async interfaces. Please use the System.Runtime.InteropServices.WindowsRuntime.AsyncInfoFactory class to generate async operations for export to Windows Runtime.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="missing-references-to-mscorlibdll-or-systemruntimedll">Missing references to mscorlib.dll or System.Runtime.dll</h2>
+<p>This issue occurs only when you use Winmdexp.exe from the command line. We recommend that you use the <strong>/reference</strong> option to include references to both mscorlib.dll and System.Runtime.dll from the .NET Framework core reference assemblies, which are located in "%ProgramFiles(x86)%\Reference Assemblies\Microsoft\Framework\.NETCore\v4.5" ("%ProgramFiles%\..." on a 32-bit computer).</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Error number</p></th>
+<th><p>Message text</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>WME1009</p></td>
+<td><p>No reference was made to mscorlib.dll. A reference to this metadata file is required in order to export correctly.</p></td>
+</tr>
+<tr class="even">
+<td><p>WME1090</p></td>
+<td><p>Could not determine the core reference assembly. Please make sure mscorlib.dll and System.Runtime.dll is referenced using the /reference switch.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="operator-overloading-is-not-allowed">Operator overloading is not allowed</h2>
+<p>In a Windows Runtime component written in managed code, you cannot expose overloaded operators on public types.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>In the error message, the operator is identified by its metadata name, such as op_Addition, op_Multiply, op_ExclusiveOr, op_Implicit (implicit conversion), and so on.</p>
+</div>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Error number</p></th>
+<th><p>Message text</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>WME1087</p></td>
+<td><p>'{0}' is an operator overload. Managed types cannot expose operator overloads in the Windows Runtime.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="constructors-on-a-class-have-the-same-number-of-parameters">Constructors on a class have the same number of parameters</h2>
+<p>In the Windows Runtime, a class can have only one constructor with a given number of parameters; for example, you can't have one constructor that has a single parameter of type <a href="https://msdn.microsoft.com/en-us/library/system.string(v=VS.140)" data-linktype="external">String</a> and another that has a single parameter of type <strong>int</strong> (<strong>Integer</strong> in Visual Basic). The only workaround is to use a different number of parameters for each constructor.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Error number</p></th>
+<th><p>Message text</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>WME1099</p></td>
+<td><p>Type '{0}' has multiple constructors with '{1}' argument(s). Windows Runtime types cannot have multiple constructors with the same number of arguments.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="must-specify-a-default-for-overloads-that-have-the-same-number-of-parameters">Must specify a default for overloads that have the same number of parameters</h2>
+<p>In the Windows Runtime, overloaded methods can have the same number of parameters only if one overload is specified as the default overload. See "Overloaded Methods" in <a href="br230301(v=vs.140).html" data-linktype="relative-path">Creating Windows Runtime Components in C# and Visual Basic</a>.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Error number</p></th>
+<th><p>Message text</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>WME1059</p></td>
+<td><p>Multiple {0}-parameter overloads of '{1}.{2}' are decorated with Windows.Foundation.Metadata.DefaultOverloadAttribute.</p></td>
+</tr>
+<tr class="even">
+<td><p>WME1085</p></td>
+<td><p>The {0}-parameter overloads of {1}.{2} must have exactly one method specified as the default overload by decorating it with Windows.Foundation.Metadata.DefaultOverloadAttribute.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="namespace-errors-and-invalid-names-for-the-output-file">Namespace errors and invalid names for the output file</h2>
+<p>In the Windows Runtime, all the public types in a Windows metadata (.winmd) file must be in a namespace that shares the .winmd file name, or in sub-namespaces of the file name. For example, if your Visual Studio 2012 project is named A.B (that is, your Windows Runtime component is A.B.winmd), it can contain public classes A.B.Class1 and A.B.C.Class2, but not A.Class3 (WME0006) or D.Class4 (WME1044).</p>
+<div class="NOTE">
+<p>Note</p>
+<p>These restrictions apply only to public types, not to private types used in your implementation.</p>
+</div>
+<p>In the case of A.Class3, you can either move Class3 to another namespace or change the name of the Windows Runtime component to A.winmd. Although WME0006 is a warning, you should treat it as an error. In the previous example, code that calls A.B.winmd will be unable to locate A.Class3.&nbsp;</p>
+<p>In the case of D.Class4, no file name can contain both D.Class4 and classes in the A.B namespace, so changing the name of the Windows Runtime component is not an option. You can either move D.Class4 to another namespace, or put it in another Windows Runtime component.</p>
+<p>The file system can't distinguish between uppercase and lowercase, so namespaces that differ by case are not allowed (WME1067).</p>
+<p>Your component must contain at least one <strong>public sealed</strong> type (<strong>Public NotInheritable</strong> in Visual Basic). If not, you will get WME1042 or WME1043, depending on whether your component contains private types.</p>
+<p>A type in a Windows Runtime component cannot have a name that is the same as a namespace (WME1068).</p>
+<div class="WARNING">
+<p>Warning</p>
+<p>If you call Winmdexp.exe directly and don't use the <strong>/out</strong> option to specify a name for your Windows Runtime component, Winmdexp.exe tries to generate a name that includes all the namespaces in the component. Renaming namespaces can change the name of your component.</p>
+</div>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Error number</p></th>
+<th><p>Message text</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>WME0006</p></td>
+<td><p>'{0}' is not a valid winmd file name for this assembly. All types within a Windows Metadata file must exist in a sub namespace of the namespace that is implied by the file name. Types that do not exist in such a sub namespace cannot be located at runtime. In this assembly, the smallest common namespace that could serve as a filename is '{1}'.</p></td>
+</tr>
+<tr class="even">
+<td><p>WME1042</p></td>
+<td><p>Input module must contain at least one public type that is located inside a namespace.</p></td>
+</tr>
+<tr class="odd">
+<td><p>WME1043</p></td>
+<td><p>Input module must contain at least one public type that is located inside a namespace. The only types found inside namespaces are private.</p></td>
+</tr>
+<tr class="even">
+<td><p>WME1044</p></td>
+<td><p>A public type has a namespace ('{1}') that shares no common prefix with other namespaces ('{0}'). All types within a Windows Metadata file must exist in a sub namespace of the namespace that is implied by the file name.</p></td>
+</tr>
+<tr class="odd">
+<td><p>WME1067</p></td>
+<td><p>Namespace names cannot differ only by case: '{0}', '{1}'.</p></td>
+</tr>
+<tr class="even">
+<td><p>WME1068</p></td>
+<td><p>Type '{0}' cannot have the same name as namespace '{1}'.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="exporting-types-that-arent-valid-windows-runtime-types">Exporting types that aren't valid Windows Runtime types</h2>
+<p>The public interface of your component must expose only Windows Runtime types. However, the .NET Framework provides mappings for a number of commonly used types that are slightly different in the .NET Framework and the Windows Runtime. This enables the .NET Framework developer to work with familiar types instead of learning new ones. You can use these mapped .NET Framework types in the public interface of your component. See "Declaring types in Windows Runtime Components" and "Passing Windows Runtime types to managed code" in <a href="br230301(v=vs.140).html" data-linktype="relative-path">Creating Windows Runtime Components in C# and Visual Basic</a>, and <a href="hh995050(v=vs.140).html" data-linktype="relative-path">.NET Framework mappings of Windows Runtime types</a>.</p>
+<p>Many of these mappings are interfaces. For example, <a href="https://msdn.microsoft.com/en-us/library/system.collections.generic.ilist%601(v=VS.140)" data-linktype="external">IList&lt;T&gt;&lt;T&gt;&lt;'T&gt;(Of&nbsp;T)</a> maps to the Windows Runtime interface <a href="https://msdn.microsoft.com/library/br206631" data-linktype="external">IVector&lt;T&gt;</a>. If you use List&lt;string&gt; (List(Of String) in Visual Basic) instead of IList&lt;string&gt; as a parameter type, Winmdexp.exe provides a list of alternatives that includes all the mapped interfaces implemented by <a href="https://msdn.microsoft.com/en-us/library/system.collections.generic.list%601(v=VS.140)" data-linktype="external">List&lt;T&gt;&lt;T&gt;&lt;'T&gt;(Of&nbsp;T)</a>. If you use nested generic types, such as List&lt;Dictionary&lt;int, string&gt;&gt; (List(Of Dictionary(Of Integer, String)) in Visual Basic), Winmdexp.exe offers choices for each level of nesting. These lists can become quite long.</p>
+<p>In general, the best choice is the interface that is closest to the type. For example, for Dictionary&lt;int, string&gt;, the best choice is most likely IDictionary&lt;int, string&gt;.</p>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>JavaScript uses the interface that appears first in the list of interfaces that a managed type implements. For example, if you return Dictionary&lt;int, string&gt; to JavaScript code, it appears as IDictionary&lt;int, string&gt; no matter which interface you specify as the return type. This means that if the first interface doesn't include a member that appears on later interfaces, that member isn't visible to JavaScript.</p>
+</div>
+<div class="WARNING">
+<p>Warning</p>
+<p>Avoid using the non-generic <a href="https://msdn.microsoft.com/en-us/library/system.collections.ilist(v=VS.140)" data-linktype="external">IList</a> and <a href="https://msdn.microsoft.com/en-us/library/system.collections.ienumerable(v=VS.140)" data-linktype="external">IEnumerable</a> interfaces if your component will be used by JavaScript. These interfaces map to <a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.interop.ibindablevector.aspx" data-linktype="external">IBindableVector</a> and <a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.interop.ibindableiterator.aspx" data-linktype="external">IBindableIterator</a>, respectively. They support binding for XAML controls, and are invisible to JavaScript. JavaScript issues the run-time error "The function 'X' has an invalid signature and cannot be called."</p>
+</div>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Error number</p></th>
+<th><p>Message text</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>WME1033</p></td>
+<td><p>Method '{0}' has parameter '{1}' of type '{2}'. '{2}' is not a valid Windows Runtime parameter type.</p></td>
+</tr>
+<tr class="even">
+<td><p>WME1038</p></td>
+<td><p>Method '{0}' has a parameter of type '{1}' in its signature. Although this type is not a valid Windows Runtime type, it implements interfaces that are valid Windows Runtime types. Consider changing the method signature to use one of the following types instead: '{2}'.</p></td>
+</tr>
+<tr class="odd">
+<td><p>WME1039</p></td>
+<td><p>Method '{0}' has a parameter of type '{1}' in its signature. Although this generic type is not a valid Windows Runtime type, the type or its generic parameters implement interfaces that are valid Windows Runtime types. {2}</p>
+<div class="alert">
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><img src="images/br230301.s-e6f6a65cf14f462597b64ac058dbe1d0-system-media-system-caps-note(vs.140).jpeg" data-linktype="relative-path">Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>For {2}, Winmdexp.exe appends a list of alternatives, such as "Consider changing the type 'System.Collections.Generic.List&lt;T&gt;' in the method signature to one of the following types instead: 'System.Collections.Generic.IList&lt;T&gt;, System.Collections.Generic.IReadOnlyList&lt;T&gt;, System.Collections.Generic.IEnumerable&lt;T&gt;'."</p></td>
+</tr>
+</tbody>
+</table>
+</div></td>
+</tr>
+<tr class="even">
+<td><p>WME1040</p></td>
+<td><p>Method '{0}' has a parameter of type '{1}' in its signature. Instead of using a managed Task type, use Windows.Foundation.IAsyncAction, Windows.Foundation.IAsyncOperation, or one of the other Windows Runtime async interfaces. The standard .NET await pattern also applies to these interfaces. Please see System.Runtime.InteropServices.WindowsRuntime.AsyncInfo for more information about converting managed task objects to Windows Runtime async interfaces.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="structures-that-contain-fields-of-disallowed-types">Structures that contain fields of disallowed types</h2>
+<p>In the Windows Runtime, a structure can contain only fields, and only structures can contain fields. Those fields must be public. Valid field types include enumerations, structures, and primitive types.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Error number</p></th>
+<th><p>Message text</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>WME1060</p></td>
+<td><p>Structure '{0}' has field '{1}' of type '{2}'. '{2}' is not a valid Windows Runtime field type. Each field in a Windows Runtime structure can only be UInt8, Int16, UInt16, Int32, UInt32, Int64, UInt64, Single, Double, Boolean, String, Enum, or itself a structure.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="restrictions-on-arrays-in-member-signatures">Restrictions on arrays in member signatures</h2>
+<p>In the Windows Runtime, arrays in member signatures must be one-dimensional with a lower bound of 0 (zero). Nested array types such as myArray[][] (myArray()() in Visual Basic) are not allowed.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>This restriction does not apply to arrays you use internally in your implementation.</p>
+</div>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Error number</p></th>
+<th><p>Message text</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>WME1034</p></td>
+<td><p>Method '{0}' has an array of type '{1}' with non-zero lower bound in its signature. Arrays in Windows Runtime method signatures must have a lower bound of zero.</p></td>
+</tr>
+<tr class="even">
+<td><p>WME1035</p></td>
+<td><p>Method '{0}' has a multi-dimensional array of type '{1}' in its signature. Arrays in Windows Runtime method signatures must be one dimensional.</p></td>
+</tr>
+<tr class="odd">
+<td><p>WME1036</p></td>
+<td><p>Method '{0}' has a nested array of type '{1}' in its signature. Arrays in Windows Runtime method signatures cannot be nested.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="array-parameters-must-specify-whether-array-contents-are-readable-or-writable">Array parameters must specify whether array contents are readable or writable</h2>
+<p>In the Windows Runtime, parameters must be read-only or write-only. Parameters cannot be marked <strong>ref</strong> (<strong>ByRef</strong> without the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.outattribute(v=VS.140)" data-linktype="external">OutAttribute</a> attribute in Visual Basic). This applies to the contents of arrays, so array parameters must indicate whether the array contents are read-only or write-only. The direction is clear for <strong>out</strong> parameters (<strong>ByRef</strong> parameter with the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.outattribute(v=VS.140)" data-linktype="external">OutAttribute</a> attribute in Visual Basic), but array parameters that are passed by value (<strong>ByVal</strong> in Visual Basic) must be marked. See <a href="hh975353(v=vs.140).html" data-linktype="relative-path">Passing arrays to a Windows Runtime component</a>.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Error number</p></th>
+<th><p>Message text</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>WME1101</p></td>
+<td><p>Method '{0}' has parameter '{1}' which is an array, and which has both {2} and {3}. In the Windows Runtime, the contents array parameters must be either readable or writable. Please remove one of the attributes from '{1}'.</p></td>
+</tr>
+<tr class="even">
+<td><p>WME1102</p></td>
+<td><p>Method '{0}' has an output parameter '{1}' which is an array, but which has {2}. In the Windows Runtime, the contents of output arrays are writable. Please remove the attribute from '{1}'.</p></td>
+</tr>
+<tr class="odd">
+<td><p>WME1103</p></td>
+<td><p>Method '{0}' has parameter '{1}' which is an array, and which has either a System.Runtime.InteropServices.InAttribute or a System.Runtime.InteropServices.OutAttribute. In the Windows Runtime, array parameters must have either {2} or {3}. Please remove these attributes or replace them with the appropriate Windows Runtime attribute if necessary.</p></td>
+</tr>
+<tr class="even">
+<td><p>WME1104</p></td>
+<td><p>Method '{0}' has parameter '{1}' which is not an array, and which has either a {2} or a {3}. Windows Runtime does not support marking non-array parameters with {2} or {3}.</p></td>
+</tr>
+<tr class="odd">
+<td><p>WME1105</p></td>
+<td><p>Method '{0}' has parameter '{1}' with a System.Runtime.InteropServices.InAttribute or System.Runtime.InteropServices.OutAttribute. Windows Runtime does not support marking parameters with System.Runtime.InteropServices.InAttribute or System.Runtime.InteropServices.OutAttribute. Please consider removing System.Runtime.InteropServices.InAttribute and replace System.Runtime.InteropServices.OutAttribute with 'out' modifier instead.</p>
+<p>Method '{0}' has parameter '{1}' with a System.Runtime.InteropServices.InAttribute or System.Runtime.InteropServices.OutAttribute. Windows Runtime only supports marking ByRef parameters with System.Runtime.InteropServices.OutAttribute, and does not support other usages of those attributes.</p></td>
+</tr>
+<tr class="even">
+<td><p>WME1106</p></td>
+<td><p>Method '{0}' has parameter '{1}' which is an array. In the Windows Runtime, the contents of array parameters must be either readable or writable. Please apply either {2} or {3} to '{1}'.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="member-with-a-parameter-named-value">Member with a parameter named "value"</h2>
+<p>In the Windows Runtime, return values are considered to be output parameters, and the names of parameters must be unique. By default, Winmdexp.exe gives the return value the name "value". If your method has a parameter named "value", you will get error WME1092. There are two ways to correct this:</p>
+<ul>
+<li><p>Give your parameter a name other than "value" (in property accessors, a name other than "returnValue").</p>
+</li>
+<li><p>Use the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.returnvaluenameattribute(v=VS.140)" data-linktype="external">ReturnValueNameAttribute</a> attribute to change the name of the return value, as shown here:</p>
+<pre><code>using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.WindowsRuntime;
+
+[return: ReturnValueName("average")]
+public int GetAverage(out int lowValue, out int highValue)
+
+Imports System.Runtime.InteropServices
+Imports System.Runtime.InteropServices.WindowsRuntime
+
+Public Function GetAverage(&lt;Out&gt; ByRef lowValue As Integer, _
+&lt;Out&gt; ByRef highValue As Integer) As &lt;ReturnValueName("average")&gt; String
+</code></pre>
+</li>
+</ul>
+<div class="NOTE">
+<p>Note</p>
+<p>If you change the name of the return value, and the new name collides with the name of another parameter, you will get error WME1091.</p>
+</div>
+<p>JavaScript code can access the output parameters of a method by name, including the return value. For an example, see the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.returnvaluenameattribute(v=VS.140)" data-linktype="external">ReturnValueNameAttribute</a> attribute.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Error number</p></th>
+<th><p>Message text</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>WME1091</p></td>
+<td><p>The method '{0}' has the return value named '{1}' which is the same as a parameter name. Windows Runtime method parameters and return value must have unique names.</p></td>
+</tr>
+<tr class="even">
+<td><p>WME1092</p></td>
+<td><p>The method '{0}' has a parameter named '{1}' which is the same as the default return value name. Consider using another name for the parameter or use the System.Runtime.InteropServices.WindowsRuntime.ReturnValueNameAttribute to explicitly specify the name of the return value.</p>
+<div class="alert">
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><img src="images/br230301.s-e6f6a65cf14f462597b64ac058dbe1d0-system-media-system-caps-note(vs.140).jpeg" data-linktype="relative-path">Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>The default name is "returnValue" for property accessors and "value" for all other methods.</p></td>
+</tr>
+</tbody>
+</table>
+</div></td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">See Also</h2>
+<p><a href="br230301(v=vs.140).html" data-linktype="relative-path">Creating Windows Runtime Components in C# and Visual Basic</a><br>
+<a href="https://msdn.microsoft.com/en-us/library/Hh925576" data-linktype="external">Winmdexp.exe (Windows Runtime Metadata Export Tool)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh977010(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh977010(v=vs.140)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh977010(v=vs.140).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

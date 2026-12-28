@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 3: Add navigation and views (Windows Runtime apps using C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><ul class="oa-lvl"><li><a class="oa-a" href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a></li><li><a class="oa-a" href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a></li><li><a class="oa-a oa-ancestor" href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263168(v=win.10).html">Part 1: Create a &quot;Hello, world&quot; app (Windows Runtime apps using C++)</a></li><li><a class="oa-a" href="dn263169(v=win.10).html">Part 2: Manage life cycle and state (Windows Runtime apps using C++)</a></li><li><a class="oa-a oa-current" href="dn263172(v=win.10).html" aria-current="page">Part 3: Add navigation and views (Windows Runtime apps using C++)</a></li><li><a class="oa-a" href="dn263165(v=win.10).html">Part 4: Enable file pickers (Windows Runtime apps using C++)</a></li><li><a class="oa-a" href="hh700360(v=win.10).html">Roadmap for Windows Runtime apps using C++</a></li></ul></li><li><a class="oa-a" href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a></li><li><a class="oa-a" href="br211384(v=win.10).html">Build a Universal Windows 8 app</a></li><li><a class="oa-a" href="hh465051(v=win.10).html">Download, build, and run the Windows SDK samples</a></li></ul></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Part 3: Add navigation and views (Windows Runtime apps using C++)</h1>
+
+					<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>This part of the C++ tutorial series teaches how to add pages and navigation, arrange controls and content on a page, and adapt the page layout to different orientations and views. We're going to use the design tools in Visual Studio, but you can also create and modify a UI by typing XAML directly into the code editor.</p>
+<p>The UI design for your Store app is about defining its pages, the navigation between the pages, and the layout of content and commands on each page. <a href="https://msdn.microsoft.com/en-us/library/Hh761500" data-linktype="external">Navigation patterns</a> can help you choose the best navigation pattern for your app.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;See the two primary navigation patterns (<a href="dn440584(v=win.10).html" data-linktype="relative-path">Flat navigation</a> and <a href="dn440585(v=win.10).html" data-linktype="relative-path">Hierarchical navigation</a>) in action as part of our <a href="dn263202(v=win.10).html" data-linktype="external">App features, start to finish</a> series.</p>
+<p>&nbsp;</p>
+<h2 id="before-you-start">Before you start...</h2>
+<ul>
+<li>This is the third tutorial in a series. Before you start this tutorial, read <a href="dn263168(v=win.10).html" data-linktype="relative-path">Hello World in C++</a> and <a href="dn263169(v=win.10).html" data-linktype="relative-path">Manage app lifecycle and state</a>.</li>
+<li>You can view the complete code for this tutorial in the <a href="https://go.microsoft.com/fwlink/p/?linkid=327685" data-linktype="external">Hello World (C++)</a> sample on Code Gallery.</li>
+</ul>
+<h2 id="step-1-add-pages-and-navigation">Step 1: Add pages and navigation</h2>
+<p>In this tutorial, we go over the basics of creating a user interface in XAML. To learn these basics, you create in your HelloWorld app a simple photo viewer that enables the user to pick an image from the Pictures Library and then view the image and some info about the image file.</p>
+<p>The first thing to do is add a new page and a way to get to it from the MainPage.</p>
+<h3 id="add-the-photo-viewer-page">Add the photo viewer page</h3>
+<p>We start with the code from <a href="dn263169(v=win.10).html" data-linktype="relative-path">Manage app lifecycle and state</a>.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To add a page</strong></p>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, select the HelloWorld project, and then choose <strong>Project</strong> &gt; <strong>Add New Item</strong>.</p>
+</li>
+<li><p>In the <strong>Add New Item</strong> dialog box, under <strong>Visual C++</strong> in the left pane, select <strong>Windows Store</strong>.</p>
+</li>
+<li><p>In the center pane, select <strong>Basic Page</strong>.</p>
+</li>
+<li><p>Name it "PhotoPage.xaml" .</p>
+</li>
+<li><p>Choose the <strong>Add</strong> button. The XAML and code-behind files for your page are added to the project.</p>
+<p>Here's the <strong>Add New Item</strong> dialog box.</p>
+<p><img src="images/dn263172.xaml_cpp_newitem_2013(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To change the app title</strong></p>
+<ol>
+<li><p>In the new page, delete the Page.Resources node that holds the page-specific AppName resource. We want to use the shared app name that we defined in the previous tutorial.</p>
+</li>
+<li><p>Select the <strong>TextBlock</strong> named <code>pageTitle</code>. In the <strong>Properties</strong> window, choose the button for the <strong>Properties</strong> view. (<img src="images/jj215600.propertiesbutton(en-us,win.10).png" alt="" data-linktype="relative-path">).</p>
+</li>
+<li><p>In the <strong>Properties</strong> window, under <strong>Common</strong>, choose the <em>property marker</em> for the <a href="https://msdn.microsoft.com/en-us/library/BR209676" data-linktype="external"><strong>Text</strong></a> property. The property menu opens.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The <em>property marker</em> is the small box symbol to the right of a property value. In this case, the <a href="https://msdn.microsoft.com/en-us/library/BR209676" data-linktype="external"><strong>Text</strong></a> property marker is green to indicate that it's set to a <a href="hh758287(v=win.10).html" data-linktype="relative-path">resource</a>.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>On the property menu, select <strong>Edit Resource</strong>. The <strong>Edit Resource</strong> dialog box opens.</p>
+</li>
+<li><p>In the <strong>Edit Resource</strong> dialog box, change the value from "My Application" to "Hello, photo!".<img src="images/dn263172.vs2013_edit_resource(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Choose the <strong>OK</strong> button.</p>
+<p>After you edit the resource, the Extensible Application Markup Language (XAML) for the resource definition in App.xaml is updated like this:</p>
+<pre><code class="lang-xaml">&lt;x:String x:Key="AppName"&gt;Hello, photo!&lt;/x:String&gt;
+</code></pre>
+<p>(If you prefer, you can just edit the XAML directly in the code editor.)</p>
+</li>
+<li><p>Add a new basic page to the phone project. In the TitlePanel, delete the PageTitle TextBlock and change the Text property to the AppName static resource. The node now looks like this:</p>
+<pre><code class="lang-xaml">        &lt;!-- TitlePanel --&gt;
+        &lt;StackPanel Grid.Row="0" Margin="24,17,0,28"&gt;
+            &lt;TextBlock Text="{StaticResource AppName}" Style="{ThemeResource 
+            TitleTextBlockStyle}" Typography.Capitals="SmallCaps"/&gt;
+        &lt;/StackPanel&gt;
+</code></pre>
+<p>The earlier change to the resource is now reflected in the phone design surface as well. It, too, says "Hello Photo!".</p>
+</li>
+</ol>
+<h3 id="add-navigation">Add navigation</h3>
+<p>The XAML UI framework provides a built-in navigation model that uses <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frames</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR227503" data-linktype="external"><strong>Pages</strong></a> and works much like the navigation in a web browser. The <strong>Frame</strong> control hosts <strong>Pages</strong>, and has a navigation history that you can use to go forward and back through pages you've visited. You can also pass data between the pages.</p>
+<p>In the first two tutorials, you saw the code in App.xaml.cpp that creates a <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> and navigates to <code>MainPage</code> when the app is started. Here, you add a similar command to <code>MainPage</code> to navigate to the new <code>PhotoPage</code>.</p>
+<p>In a traditional desktop app, you might add a button to navigate from the main page to the new photo page. When you design a Store app, it's important to consider the placement of commands. Many commands are best kept off of the main content area so that the layout stays simple and elegant.</p>
+<p>Store apps provide app bars so that you can group commands that don't have to appear all the time. A user can access the commands by swiping from the bottom edge of the screen (also the top edge in Windows Store apps), or by opening the shortcut menu. In a Windows store app, the top app bar is typically used for navigation. In the Windows Phone 8.1 app, we don't have a top app bar, so we'll use the bottom one.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To add a navigation app bar in Windows 8.1 (by using the Document Outline and Properties windows)</strong></p>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, open MainPage.xaml.</p>
+</li>
+<li><p>In the <strong>Document Outline</strong> window (Ctrl+Alt+T), expand the "pageRoot" element, and then open the shortcut menu for <a href="https://msdn.microsoft.com/en-us/library/Hh702575" data-linktype="external"><strong>TopAppBar</strong></a> and choose <strong>Add CommandBar</strong>. We only use <a href="https://msdn.microsoft.com/en-us/library/Hh701927" data-linktype="external"><strong>AppBar</strong></a> for complex layouts.</p>
+<p><img src="images/dn263172.vs2013_docoutline_appbar(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>In the <strong>Document Outline</strong> window, you now see a <strong>CommandBar</strong> node. Expand the node, and then open the shortcut menu for <a href="https://msdn.microsoft.com/en-us/library/Dn279430" data-linktype="external"><strong>PrimaryCommands</strong></a> and choose <strong>Add AppBarButton</strong>. An <a href="https://msdn.microsoft.com/en-us/library/Dn279244" data-linktype="external"><strong>AppBarButton</strong></a> is added to the <a href="https://msdn.microsoft.com/en-us/library/Dn279427" data-linktype="external"><strong>CommandBar</strong></a> and is selected.</p>
+</li>
+<li><p>Under <strong>Icon</strong> in the <strong>Properties</strong> window (F4), select "Pictures" on the <a href="https://msdn.microsoft.com/en-us/library/Dn252844" data-linktype="external"><strong>Symbol</strong></a> drop-down list.</p>
+</li>
+<li><p>Under <strong>Common</strong> in the <strong>Properties</strong> window, change the <a href="https://msdn.microsoft.com/en-us/library/Dn279261" data-linktype="external"><strong>Label</strong></a> value from "AppBarButton" to "Pictures".</p>
+</li>
+<li><p>Now choose the <strong>Events</strong> button (<img src="images/jj215600.eventsbutton(en-us,win.10).png" alt="" data-linktype="relative-path">).</p>
+</li>
+<li><p>Select the <a href="https://msdn.microsoft.com/en-us/library/BR227737" data-linktype="external"><strong>Click</strong></a> event at the top of the event list and name it "PhotoPageButton_Click".</p>
+<p>Here's the XAML that the tools produced for you:</p>
+<pre><code class="lang-xaml">&lt;Page.TopAppBar&gt;
+    &lt;CommandBar&gt;
+        &lt;AppBarButton Label="Pictures" Icon="Pictures" Click="PhotoPageButton_Click"/&gt;
+    &lt;/CommandBar&gt;
+&lt;/Page.TopAppBar&gt;
+</code></pre>
+</li>
+<li><p>Place the cursor in the event handler name and press F12 for Go To Definition. Add this code to the handler function:</p>
+<pre><code class="lang-cpp">if (this-&gt;Frame != nullptr)
+{
+    this-&gt;Frame-&gt;Navigate(TypeName(PhotoPage::typeid));
+}
+</code></pre>
+</li>
+<li><p>Now #include PhotoPage.xaml.h at the top of MainPage.xaml.cpp. (Just start typing and statement completion will help you finish the job.)</p>
+</li>
+<li><p>Press F5 to build and run the app. To open the app bar, swipe from the top or bottom edge of the screen, or right-click the app.</p>
+</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To add a navigation app bar and button in Windows Phone 8.1 (by using the XAML editor)</strong></p>
+<ol>
+<li><p>Open MainPage.xaml and after the <code>Page.Resources</code> closing tag, start typing <code>"Page.Bot"</code>. Statement completion will offer <a href="https://msdn.microsoft.com/en-us/library/Hh702573" data-linktype="external"><strong>BottomAppBar</strong></a>. Press <strong>Tab</strong> to accept it. Then, between the two <strong>BottomAppBar</strong> tags, use statement completion to add a <a href="https://msdn.microsoft.com/en-us/library/Dn279427" data-linktype="external"><strong>CommandBar</strong></a>, and in the <strong>CommandBar</strong> add an <a href="https://msdn.microsoft.com/en-us/library/Dn279244" data-linktype="external"><strong>AppBarButton</strong></a>. In the button's opening tag, use statement completion to add <code>Icon="Pictures", Label= "Pictures</code>". Start typing "Click=", let the smart tag create the event handler for you, and accept the name it proposes. (Unfortunately, user-provided names are not currently supported.) We want to call the event handler <code>PhotoPageButton_Click</code>, so now do a project-wide search and replace (Ctrl+Shift+H), and then rebuild (Ctrl+Shift+B).</p>
+<p><img src="images/dn263172.vs2013_statement_completion_xaml(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<pre><code class="lang-xaml"> &lt;Page.BottomAppBar&gt;
+        &lt;CommandBar&gt;
+            &lt;AppBarButton Icon="Pictures" Label="Pictures" Click="PhotoPageButton_Click"/&gt;
+        &lt;/CommandBar&gt;
+    &lt;/Page.BottomAppBar&gt;
+</code></pre>
+</li>
+<li><p>Place the cursor in the event handler name and press F12 for Go To Definition. Add this code to the handler function:</p>
+<pre><code class="lang-cpp">if (this-&gt;Frame != nullptr)
+{
+    this-&gt;Frame-&gt;Navigate(TypeName(PhotoPage::typeid));
+}
+</code></pre>
+</li>
+<li><p>Now #include PhotoPage.xaml.h at the top of MainPage.xaml.cpp.</p>
+</li>
+<li><p>Open the shortcut menu for the Windows Phone 8.1 project in <strong>Solution Explorer</strong> and choose <strong>Set as Startup Project</strong>. Press F5 to build and run the app. The first row of the app bar is already visible; choose the ellipses button at the right to expand it fully.</p>
+</li>
+</ol>
+<p><img src="images/jj215600.xaml_hw3_nav(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h2 id="step-2-add-controls-and-content-to-a-page">Step 2: Add controls and content to a page</h2>
+<p>Before we add content to the photo page, let's review some fundamental points about layout in XAML.</p>
+<ul>
+<li><p>The XAML layout system supports both static and fluid layouts. In general, we recommend that you use a fluid layout and let the XAML rendering engine automatically resize and arrange the UI elements for different display sizes and orientations.</p>
+</li>
+<li><p>Most app content is organized into nested groups in <a href="https://msdn.microsoft.com/en-us/library/BR227511" data-linktype="external"><strong>Panel</strong></a> controls. The most common panels are <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> for fluid layouts, and <a href="https://msdn.microsoft.com/en-us/library/BR209267" data-linktype="external"><strong>Canvas</strong></a> for static layouts. You use a <strong>Grid</strong> to arrange content in rows and columns, and a <strong>StackPanel</strong> to arrange content vertically or horizontally. Both <strong>Grids</strong> and <strong>StackPanels</strong> can contain nested <strong>Grids</strong> and <strong>StackPanels</strong>. You use a <strong>Canvas</strong> when you want to control all aspects of positioning and sizing.</p>
+</li>
+<li><p>You can specify size and position of child elements such as <strong>TextBlocks</strong>, <strong>Image</strong> controls, <strong>ListViews</strong>, and so on, by setting properties such as <a href="https://msdn.microsoft.com/en-us/library/BR208720" data-linktype="external"><strong>HorizontalAlignment</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR208749" data-linktype="external"><strong>VerticalAlignment</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR208724" data-linktype="external"><strong>Margin</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR209459" data-linktype="external"><strong>Padding</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR208751" data-linktype="external"><strong>Width</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR208718" data-linktype="external"><strong>Height</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR208733" data-linktype="external"><strong>MinWidth</strong></a>/<a href="https://msdn.microsoft.com/en-us/library/BR208728" data-linktype="external"><strong>MaxWidth</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/BR208731" data-linktype="external"><strong>MinHeight</strong></a>/<a href="https://msdn.microsoft.com/en-us/library/BR208726" data-linktype="external"><strong>MaxHeight</strong></a>.</p>
+</li>
+<li><p>In a universal Windows app, the Windows&nbsp;8.1 and Windows Phone 8.1 projects have their own UI pages because UI controls that look good on a large screen don't always looks as good on a small screen, and vice versa. However, although you might use different controls or layouts in your two projects, the general principles of layout apply to all Store apps. And in simple layouts like this app, the XAML for the two projects is very similar.</p>
+</li>
+</ul>
+<h3 id="add-a-layout-grid-windows-81">Add a layout grid (Windows 8.1)</h3>
+<p>Let's start by adding a content grid. It will have 3 rows. The first 2 have a fixed height, and the last row fills the remaining available space. We'll use the XAML designer tools, although you can produce the same XAML by typing directly into the editor.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To add a Grid panel to PhotoPage.xaml</strong></p>
+<ol>
+<li>
+<ol>
+<li><p>Open PhotoPage.xaml.</p>
+</li>
+<li><p>Drag a <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a> from the <strong>Toolbox</strong> to the design surface, in the middle of the page.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a> is added to the page, and the designer sets some properties based on its best guess at the layout you want. A blue highlight appears around the <strong>Grid</strong> to indicate that it's now the active object.</p>
+</li>
+<li><p>With the new Grid still selected, press F4 to show the <strong>Properties</strong> window, and in the <strong>Name</strong> text box, enter "contentRoot" as the name of the <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a>.</p>
+<p><img src="images/dn263172.vs2013_grid_name(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+</li>
+<li><p>Choose the property marker for each of the following <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a> properties, and then choose <strong>Reset</strong>: <a href="https://msdn.microsoft.com/en-us/library/BR208751" data-linktype="external"><strong>Width</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR208718" data-linktype="external"><strong>Height</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR208720" data-linktype="external"><strong>HorizontalAlignment</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR208749" data-linktype="external"><strong>VerticalAlignment</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/BR208724" data-linktype="external"><strong>Margin</strong></a>.</p>
+</li>
+<li><p>Under <strong>Layout</strong>, set both the left <a href="https://msdn.microsoft.com/en-us/library/BR208724" data-linktype="external"><strong>Margin</strong></a> and the bottom <strong>Margin</strong> to "120" for the Windows app. For the Windows Phone 8.1 app set each margin to 20.</p>
+<p><img src="images/jj215600.xaml_margins(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>In the designer, dotted lines known as grid rails appear along the top and left sides of the <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a>. To add a row, move the pointer over the left grid rail. The pointer changes to an arrow that has a plus (+) sign, and an orange line shows where the row will be added.</p>
+<p><img src="images/jj215600.xaml_hw3_gridrowadd(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Click anywhere on the left grid rail to add a row.</p>
+</li>
+<li><p>Repeat the previous step to add another row to the <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a>.</p>
+<p>There are now 3 rows in the <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a>. When the pointer is over the grid rail, a small fly-out appears so that you can use it to select sizing options and adjust the row <a href="https://msdn.microsoft.com/en-us/library/BR208718" data-linktype="external"><strong>Height</strong></a> property.</p>
+</li>
+<li><p>Move the pointer over the grid rail in the first row until the fly-out appears.</p>
+</li>
+<li><p>Choose the down-arrow button to open the menu and then choose <strong>Pixel</strong>.</p>
+<p><img src="images/jj215600.xaml_hw3_gridrowpixel(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Move the pointer over the grid rail again, and then in the fly-out, select the number value.</p>
+</li>
+<li><p>Type "50" and press Enter to set the <a href="https://msdn.microsoft.com/en-us/library/BR208718" data-linktype="external"><strong>Height</strong></a> property to 50 pixels.</p>
+<p><img src="images/jj215600.xaml_hw3_gridrowvalue(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Repeat steps 9-12 to set the second row <a href="https://msdn.microsoft.com/en-us/library/BR208718" data-linktype="external"><strong>Height</strong></a> to 70 pixels.</p>
+<p>The last row is set to the default value of "1*" (1 asterisk), which means it will use the remaining available space.</p>
+</li>
+</ol>
+<p>Now, let's look at the XAML that's produced by our Grid settings:</p>
+<pre><code class="lang-xaml">&lt;Grid x:Name="contentRoot" Grid.Row="1" Margin="120,0,0,120"&gt;
+    &lt;Grid.RowDefinitions&gt;
+        &lt;RowDefinition Height="50"/&gt;
+        &lt;RowDefinition Height="70"/&gt;
+        &lt;RowDefinition/&gt;
+    &lt;/Grid.RowDefinitions&gt;
+&lt;/Grid&gt;
+</code></pre>
+<p>Notice how rows are defined in this Grid, and then notice this setting in the opening <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a> tag: <code>Grid.Row="1"</code>. This Grid attribute is a reference to the parent grid. Remember that the Grid we just added is nested in the root Grid for the page. The <code>Grid.Row</code> attribute specifies which row of the parent Grid a control is placed in. The row and column numbering is zero-based, so "1" is actually the second row of the parent Grid. If you look at the XAML, notice that the first row, Row 0, is occupied by a grid that holds the page title and back button.</p>
+<p>The designer sets the Grid row based on where you drop a XAML element when you add it. You can also manually modify it.</p>
+<h3 id="add-controls-to-the-photo-page-windows-81">Add controls to the photo page (Windows 8.1)</h3>
+<p>Now you add controls to the <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a>. You add a <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a> to get a picture from the Pictures library, an <a href="https://msdn.microsoft.com/en-us/library/BR242752" data-linktype="external"><strong>Image</strong></a> control to show the picture, and some <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> controls to show information about the picture file. You use <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanels</strong></a> in the last grid row to arrange the <strong>Image</strong> and <strong>TextBlock</strong> controls.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To add controls to the page</strong></p>
+<ol>
+<li><p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Add a "Get photo" button</strong></p>
+<ol>
+<li>In the <strong>Document Outline</strong> window (Ctrl+Alt+T), select the "contentRoot" panel.</li>
+<li>Drag a <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a> control from the <strong>Toolbox</strong> to the first grid row.</li>
+<li>In the <strong>Properties</strong> window, choose the property marker for <a href="https://msdn.microsoft.com/en-us/library/BR208720" data-linktype="external"><strong>HorizontalAlignment</strong></a> and reset its properties, and then do the same for <a href="https://msdn.microsoft.com/en-us/library/BR208749" data-linktype="external"><strong>VerticalAlignment</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR208724" data-linktype="external"><strong>Margin</strong></a>.</li>
+<li>Set the button's <a href="https://msdn.microsoft.com/en-us/library/BR209366" data-linktype="external"><strong>Content</strong></a> property (in the <strong>Common</strong> category) to "Get photo".</li>
+</ol>
+</li>
+<li><p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Add an Image-name <strong>TextBlock</strong></strong></p>
+<ol>
+<li><p>With "contentRoot" selected in the <strong>Document Outline</strong> window, drag a <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> control from the <strong>Toolbox</strong> to the second grid row.</p>
+</li>
+<li><p>In the <strong>Properties</strong> window, reset these <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> properties: <a href="https://msdn.microsoft.com/en-us/library/BR208720" data-linktype="external"><strong>HorizontalAlignment</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR208749" data-linktype="external"><strong>VerticalAlignment</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/BR208724" data-linktype="external"><strong>Margin</strong></a>.</p>
+</li>
+<li><p>Expand the <strong>Miscellaneous</strong> group and find the <strong>Style</strong> property.</p>
+</li>
+<li><p>In the Style property menu, select <strong>System Resource</strong> &gt; <strong>SubheaderTextBlockStyle</strong>.</p>
+<p><img src="images/dn263172.xaml_cpp_proppane_styleresourcemenu_2013(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+</li>
+<li><p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Add an Image control and Border</strong></p>
+<ol>
+<li><p>With "contentRoot" selected in the <strong>Document Outline</strong> window, drag a <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> from the <strong>Toolbox</strong> to the last grid row.</p>
+</li>
+<li><p>In the <strong>Properties</strong> window, reset these <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> properties: <a href="https://msdn.microsoft.com/en-us/library/BR208751" data-linktype="external"><strong>Width</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR208718" data-linktype="external"><strong>Height</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR208720" data-linktype="external"><strong>HorizontalAlignment</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR208749" data-linktype="external"><strong>VerticalAlignment</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/BR208724" data-linktype="external"><strong>Margin</strong></a>.</p>
+</li>
+<li><p>Set the <a href="https://msdn.microsoft.com/en-us/library/BR209643" data-linktype="external"><strong>Orientation</strong></a> property of the <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> to <a href="https://msdn.microsoft.com/en-us/library/BR227470" data-linktype="external"><strong>Horizontal</strong></a>.</p>
+</li>
+<li><p>In the <a href="https://msdn.microsoft.com/en-us/library/BR208735" data-linktype="external"><strong>Name</strong></a> text box for the <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a>, type "imagePanel", and then press Enter.</p>
+</li>
+<li><p>With the <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> selected, drag a <a href="https://msdn.microsoft.com/en-us/library/BR209250" data-linktype="external"><strong>Border</strong></a> control from the <strong>Toolbox</strong> to the <strong>StackPanel</strong>.</p>
+</li>
+<li><p>Under <strong>Brush</strong> in the <strong>Properties</strong> window, select <a href="https://msdn.microsoft.com/en-us/library/BR209251" data-linktype="external"><strong>Background</strong></a>.</p>
+</li>
+<li><p>Select the solid-color brush style and then set the color value to "#FF808080".</p>
+</li>
+<li><p>Repeat the preceding two steps for the <a href="https://msdn.microsoft.com/en-us/library/BR209254" data-linktype="external"><strong>BorderBrush</strong></a> property.</p>
+<p><img src="images/jj215600.xaml_hw3_brushprop(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Drag an <a href="https://msdn.microsoft.com/en-us/library/BR242752" data-linktype="external"><strong>Image</strong></a> control from the <strong>Toolbox</strong> to the <a href="https://msdn.microsoft.com/en-us/library/BR209250" data-linktype="external"><strong>Border</strong></a>.</p>
+</li>
+<li><p>In the <a href="https://msdn.microsoft.com/en-us/library/BR208735" data-linktype="external"><strong>Name</strong></a> text box for the <a href="https://msdn.microsoft.com/en-us/library/BR242752" data-linktype="external"><strong>Image</strong></a>, type "displayImage", and then press Enter.</p>
+</li>
+<li><p>In the <strong>Common</strong> property group, in the drop-down list in the <a href="https://msdn.microsoft.com/en-us/library/BR242760" data-linktype="external"><strong>Source</strong></a> property box, select "Logo.png".</p>
+</li>
+<li><p>In the <strong>Document Outline</strong> window, select the <a href="https://msdn.microsoft.com/en-us/library/BR209250" data-linktype="external"><strong>Border</strong></a> that contains the <a href="https://msdn.microsoft.com/en-us/library/BR242752" data-linktype="external"><strong>Image</strong></a> and then, in the <strong>Layout</strong> group in the <strong>Properties</strong> window, reset the <a href="https://msdn.microsoft.com/en-us/library/BR208751" data-linktype="external"><strong>Width</strong></a> property.</p>
+</li>
+</ol>
+</li>
+<li><p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Add the image info</strong></p>
+<ol>
+<li><p>Drag a <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> control from the <strong>Toolbox</strong> to the "imagePanel" <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a>, to the right of the <a href="https://msdn.microsoft.com/en-us/library/BR242752" data-linktype="external"><strong>Image</strong></a> control.</p>
+<p>Here, you don't have to reset any layout properties because <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a> handle the sizing of their child elements differently. For more info, see <a href="hh969155(v=win.10).html" data-linktype="relative-path">Quickstart: Adding layout controls</a>.</p>
+</li>
+<li><p>Select the <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> so that the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> is no longer selected, and then drag another <strong>TextBlock</strong> to the the <strong>StackPanel</strong>. Do this two more times.</p>
+<p>Four <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> controls are now lined up horizontally to the right of the <a href="https://msdn.microsoft.com/en-us/library/BR242752" data-linktype="external"><strong>Image</strong></a> control.</p>
+</li>
+<li><p>Select the first <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> and set its <a href="https://msdn.microsoft.com/en-us/library/BR209676" data-linktype="external"><strong>Text</strong></a> property to "File name:".</p>
+</li>
+<li><p>Select the third <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> and set its <a href="https://msdn.microsoft.com/en-us/library/BR209676" data-linktype="external"><strong>Text</strong></a> property to "Path:".</p>
+</li>
+</ol>
+</li>
+</ol>
+<p>The photo viewer UI for theWindows&nbsp;8.1 app now looks like the following picture. It looks similar for the Windows Phone 8.1 app if you turn the design surface to landscape mode. Later we'll add XAML markup that will cause the layout to correctly adjust for portrait mode. The layout is nearly complete, but you still have to fix the appearance of the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlocks</strong></a> that show the picture info.</p>
+<p><img src="images/jj215600.xaml_hw3_app2(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>To fix the layout and formatting of the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlocks</strong></a> you added, you group the controls into a vertical <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a>.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To group items into a StackPanel</strong></p>
+<ol>
+<li><p>In the <strong>Document Outline</strong> window, select the first <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> in the "imagePanel" <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a>.</p>
+</li>
+<li><p>Press Shift and then click the last <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> in the group. The four <strong>TextBlock</strong> controls are now selected.</p>
+</li>
+<li><p>Open the shortcut menu for the group of selected <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> controls, and then choose <strong>Group Into</strong> &gt; <strong>StackPanel</strong>.</p>
+<p>A <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> is added to the page, and the four <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> controls are in it.</p>
+</li>
+<li><p>Under <strong>Layout</strong> in the <strong>Properties</strong> window, set the <a href="https://msdn.microsoft.com/en-us/library/BR209643" data-linktype="external"><strong>Orientation</strong></a> property of the <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> to <a href="https://msdn.microsoft.com/en-us/library/BR227470" data-linktype="external"><strong>Vertical</strong></a>.</p>
+</li>
+<li><p>Set the <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> left <a href="https://msdn.microsoft.com/en-us/library/BR208724" data-linktype="external"><strong>Margin</strong></a> to "20".</p>
+</li>
+</ol>
+<p>The last thing to do is to format the picture-info text. You use built-in styles for the text, and set some margins to create space between the elements.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To style the text</strong></p>
+<ol>
+<li>In the <strong>Document Outline</strong> window, select the first <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> in the "imagePanel" <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a>.</li>
+<li>Press Ctrl, and then select the third <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> in the group. Two <strong>TextBlock</strong> controls are now selected.</li>
+<li>Under <strong>Miscellaneous</strong> in the <strong>Properties</strong> window, on the menu for the <a href="https://msdn.microsoft.com/en-us/library/BR208849" data-linktype="external"><strong>Style</strong></a> property, choose <strong>System Resource</strong> &gt; <strong>CaptionTextBlockStyle</strong>.</li>
+<li>Select the second and fourth <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> controls in the group.</li>
+<li>For these controls, set the <a href="https://msdn.microsoft.com/en-us/library/BR208849" data-linktype="external"><strong>Style</strong></a> property to <strong>System Resource</strong> &gt; <strong>BodyTextBlockStyle</strong>. Set the left <a href="https://msdn.microsoft.com/en-us/library/BR208724" data-linktype="external"><strong>Margin</strong></a> property value to 10, and the bottom value to 30.</li>
+</ol>
+<p>The complete XAML for the grid we added now looks like this:</p>
+<pre><code class="lang-xaml"> &lt;Grid x:Name="contentRoot" Grid.Row="1" Margin="120,0,0,120"&gt;
+            &lt;Grid.RowDefinitions&gt;
+                &lt;RowDefinition Height="50"/&gt;
+                &lt;RowDefinition Height="70"/&gt;
+                &lt;RowDefinition/&gt;
+            &lt;/Grid.RowDefinitions&gt;
+            &lt;Button Content="Get photo"  FontFamily="Global User Interface"/&gt;
+            &lt;StackPanel x:Name="imagePanel" Grid.Row="2" Orientation="Horizontal"&gt;
+                &lt;Border BorderBrush="Gray" BorderThickness="1" Background="Gray"&gt;
+                    &lt;Image x:Name="displayImage" Source="Assets/Logo.png" Margin="0,-9,0,9" d:IsLocked="True"/&gt;
+                &lt;/Border&gt;
+                &lt;StackPanel Margin="20,0,0,0"&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="FileName:" Style="{StaticResource CaptionTextBlockStyle}"/&gt;
+                    &lt;TextBlock x:Name="tbName" TextWrapping="Wrap" Text="TextBlock" Style="{StaticResource BodyTextBlockStyle}"/&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="Path:" Style="{StaticResource CaptionTextBlockStyle}"/&gt;
+                    &lt;TextBlock x:Name="tbPath" TextWrapping="Wrap" Text="TextBlock" Style="{StaticResource BodyTextBlockStyle}"/&gt;
+                &lt;/StackPanel&gt;
+            &lt;/StackPanel&gt;
+            &lt;TextBlock Grid.Row="1" TextWrapping="Wrap" Text="TextBlock"/&gt;
+        &lt;/Grid&gt;
+</code></pre>
+<p>Press F5 to build and run the app. Navigate to the photo page. It now looks like this:</p>
+<p><img src="images/dn263172.xaml_hw3_cpp(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h2 id="add-the-layout-grid-and-controls-windows-phone-81">Add the layout grid and controls (Windows Phone 8.1)</h2>
+<p>The layout grid for the Windows Phone project is mostly the same with a few important changes. If you like, you can follow the same steps that you used for the Windows 8.1 project, and make the changes noted below.</p>
+<p>Or if you would rather just get on with it, here's the XAML to replace the content grid that is already provided in PhotoPage.xaml in the Windows Phone project:</p>
+<pre><code class="lang-xaml">       &lt;Grid x:Name="contentRoot" Grid.Row="1" Margin="20,0,10,10"&gt;
+            &lt;Grid.RowDefinitions&gt;
+                &lt;RowDefinition Height="50"/&gt;
+                &lt;RowDefinition Height="50"/&gt;
+                &lt;RowDefinition/&gt;
+            &lt;/Grid.RowDefinitions&gt;
+            &lt;Button Content="Get photo"/&gt;
+            &lt;TextBlock Grid.Row="1" TextWrapping="Wrap" Text="TextBlock"/&gt;
+            &lt;StackPanel x:Name="imagePanel" Grid.Row="2" Orientation="Vertical"&gt;
+                &lt;Border BorderBrush="Gray" BorderThickness="7" Background="Gray"&gt;
+                    &lt;Image x:Name="displayImage" Source="Assets/Logo.png"/&gt;
+                &lt;/Border&gt;
+                &lt;StackPanel Margin="10,0,0,0"&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="File name:" 
+               Style="{ThemeResource BodyTextBlockStyle}"/&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="TextBlock" 
+                Margin="10,0,0,0" Style="{StaticResource BodyTextBlockStyle}"/&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="Path:" 
+               Style="{ThemeResource BodyTextBlockStyle}"/&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="TextBlock" 
+               Style="{StaticResource BodyTextBlockStyle}" Margin="10,0,0,0"/&gt;
+                &lt;/StackPanel&gt;
+            &lt;/StackPanel&gt;
+        &lt;/Grid&gt;
+</code></pre>
+<p>Notice these differences between the Windows XAML and the Windows Phone XAML:</p>
+<ul>
+<li>The height of Row 1 in the Windows Phone UI is reduced to 50 pixels.</li>
+<li>The margins are smaller in the Windows Phone UI.</li>
+<li>The Windows Phone UI has no predefined <strong>CaptionTextBlockStyle</strong>, so we use <strong>BodyTextBlockStyle</strong> only. (You can create a caption style if you like.)</li>
+</ul>
+<h2 id="step-3-adapt-the-page-layout-to-different-orientations-and-views">Step 3: Adapt the page layout to different orientations and views</h2>
+<p>So far, you've designed the Windows app to be viewed full screen in the landscape orientation, and the Windows Phone app to be viewed in portrait mode. But the UI in both platforms must adapt to different orientations. In addition, the Windows UI has to adapt to user-initiated window resizing.</p>
+<h3 id="use-different-views-in-visual-studio">Use different views in Visual Studio</h3>
+<p>To see what the app looks like in different views, you can use the <strong>Device</strong> window in Visual Studio. (The <strong>Device</strong> window is available only when a XAML page is active.) In the <strong>Device</strong> window, you can simulate various views, displays, and display options for your app. In this tutorial, you examine how to use the <strong>Orientation</strong> options. To view the UI at different screen resolutions, you use the <strong>Display</strong> options. A well-designed fluid layout adapts so that it looks good on different screens.</p>
+<p><img src="images/dn263172.xaml_cpp_devicepane_2013(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>In the Windows project, let’s try the portrait orientation to see how the app looks.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To use different views in Visual Studio</strong></p>
+<ol>
+<li><p>In the <strong>Device</strong> window, choose the <strong>Portrait</strong> button (<img src="images/jj215600.viewportrait(en-us,win.10).png" alt="" data-linktype="relative-path">). The designer changes to simulate the portrait view.</p>
+<p>This is what the app looks like when it's rotated to the portrait orientation, and the view is too narrow. You have to adjust the width of the app UI.</p>
+<p><img src="images/jj215600.xaml_designerportrait(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Choose the <strong>Landscape</strong> button to switch back to the default view.</p>
+</li>
+<li><p>Now switch to the Windows Phone project and switch the designer to landscape view:</p>
+<p><img src="images/dn263172.vs2013_phone_landscape_1_cpp(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<h3 id="adjust-the-portrait-view-in-windows-81">Adjust the portrait view in Windows 8.1</h3>
+<p>Now, let's fix the portrait view in the Windows project.</p>
+<p>When you change the <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> from <a href="https://msdn.microsoft.com/en-us/library/BR227470" data-linktype="external"><strong>Horizontal</strong></a> to <strong>Vertical</strong>, the <a href="https://msdn.microsoft.com/en-us/library/BR209250" data-linktype="external"><strong>Border</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR242752" data-linktype="external"><strong>Image</strong></a> resize automatically. This is an example of fluid layout. The <strong>StackPanel</strong> lets its child elements stretch in the direction that it's oriented, and constrains them in the opposing orientation. Instead of setting the image to a fixed size, you let the layout panel arrange and size its child elements.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To adjust the portrait view</strong></p>
+<ol>
+<li><p>In PhotoPage.xaml, add this block of XAML after the <code>contentRoot</code><a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a> element:</p>
+<pre><code class="lang-xaml">        &lt;VisualStateManager.VisualStateGroups&gt;
+            &lt;VisualStateGroup&gt;
+                &lt;VisualState x:Name="Landscape"&gt;
+                    &lt;Storyboard&gt;
+                    &lt;/Storyboard&gt;
+                &lt;/VisualState&gt;
+
+                &lt;VisualState x:Name="Portrait"&gt;
+                    &lt;Storyboard&gt;
+                        &lt;ObjectAnimationUsingKeyFrames 
+                            Storyboard.TargetProperty="(StackPanel.Orientation)" 
+                            Storyboard.TargetName="imagePanel"&gt;
+                            &lt;DiscreteObjectKeyFrame KeyTime="0"&gt;
+                                &lt;DiscreteObjectKeyFrame.Value&gt;
+                                    &lt;Orientation&gt;Vertical&lt;/Orientation&gt;
+                                &lt;/DiscreteObjectKeyFrame.Value&gt;
+                            &lt;/DiscreteObjectKeyFrame&gt;
+                        &lt;/ObjectAnimationUsingKeyFrames&gt;
+                        &lt;ObjectAnimationUsingKeyFrames 
+                            Storyboard.TargetProperty="(FrameworkElement.Margin)" 
+                            Storyboard.TargetName="imagePanel"&gt;
+                            &lt;DiscreteObjectKeyFrame KeyTime="0"&gt;
+                                &lt;DiscreteObjectKeyFrame.Value&gt;
+                                    &lt;Thickness&gt;0,0,20,0&lt;/Thickness&gt;
+                                &lt;/DiscreteObjectKeyFrame.Value&gt;
+                            &lt;/DiscreteObjectKeyFrame&gt;
+                        &lt;/ObjectAnimationUsingKeyFrames&gt;
+                    &lt;/Storyboard&gt;
+                &lt;/VisualState&gt;
+            &lt;/VisualStateGroup&gt;
+        &lt;/VisualStateManager.VisualStateGroups&gt;
+</code></pre>
+</li>
+<li><p>In the root Page opening tag, start typing "SizeChanged" and let Visual Studio create an event handler for you. Accept the default name, press F12 to go to the implementation, and then add this code:</p>
+<pre><code class="lang-cpp">if (e-&gt;NewSize.Height / e-&gt;NewSize.Width &gt;= 1)
+{
+    VisualStateManager::GoToState(this, "Portrait", true);
+}
+else
+{
+    VisualStateManager::GoToState(this, "Landscape", true);
+}
+</code></pre>
+</li>
+<li><p>Repeat the previous two steps for the Windows Phone 8.1 project.</p>
+</li>
+</ol>
+<p>For a Windows app, you can test different orientations, views, and resolutions by using the simulator in Visual Studio. To run your app in the simulator, first make sure that the Windows project is set as the startup project. Then select <strong>Simulator</strong> in the drop-down list next to the <strong>Start Debugging</strong> button on the Standard toolbar. For more information about testing the app in the simulator, see <a href="https://go.microsoft.com/fwlink/p/?linkid=237304" data-linktype="external">Running Windows Store apps from Visual Studio</a>.</p>
+<p>The app now looks like this in when you run it in the simulator in portrait orientation:</p>
+<p><img src="images/dn263172.xaml_designerportrait2_cpp(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Now set the Windows Phone project as the startup project and press F5 to test it in the same way.</p>
+<h2 id="summary">Summary</h2>
+<p>Congratulations! You're done with the third tutorial, which taught how to add new pages to your app and use the tools in Visual Studio to create a user interface.</p>
+<h2 id="see-the-code">See the code</h2>
+<p>Did you get stuck, or do you want to check your work? If so, see the complete code in the <a href="https://go.microsoft.com/fwlink/p/?linkid=327685" data-linktype="external">Hello World (C++)</a> sample on Code Gallery.</p>
+<h2 id="next-steps">Next steps</h2>
+<p>The next part of this tutorial series teaches how to access and work with files. See <a href="dn263165(v=win.10).html" data-linktype="relative-path">File access and pickers (C++)</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>For designers</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh761500" data-linktype="external">Navigation patterns</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh761499" data-linktype="external">Command patterns</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn439352" data-linktype="external">Layout</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn439322" data-linktype="external">Guidelines for back buttons</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn449149" data-linktype="external">Guidelines for hub controls</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465302" data-linktype="external">Guidelines for app bars (Windows Store apps)</a></p>
+<p><a href="jj156027(v=win.10).html" data-linktype="relative-path">Making the app bar accessible</a></p>
+<p><strong>For developers (XAML)</strong></p>
+<p><a href="hh781230(v=win.10).html" data-linktype="relative-path">Adding app bars (XAML)</a></p>
+<p><a href="hh771188(v=win.10).html" data-linktype="relative-path">Navigating between pages (XAML)</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=310072" data-linktype="external">XAML Hub control sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=242388" data-linktype="external">XAML AppBar control sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=389440" data-linktype="external">XAML Navigation sample</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn251843" data-linktype="external"><strong>Windows.UI.Xaml.Controls Hub class</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh701927" data-linktype="external"><strong>Windows.UI.Xaml.Controls AppBar class</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn279427" data-linktype="external"><strong>Windows.UI.Xaml.Controls CommandBar class</strong></a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263172(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263172(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263172(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

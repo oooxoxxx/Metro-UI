@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 2: Manage app lifecycle and state (Windows Store apps using C#/VB and XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a><span class="oa-sep">&rsaquo;</span><a href="dn631757(v=win.10).html">Create your first Windows Store app using C# or Visual Basic</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn631757(v=win.10).html">Create your first Windows Store app using C# or Visual Basic</a><ul class="oa-lvl"><li><a class="oa-a" href="hh986965(v=win.10).html">Part 1: Create a &quot;Hello, world&quot; app (Windows Store apps using C#/VB and XAML)</a></li><li><a class="oa-a oa-current" href="hh986968(v=win.10).html" aria-current="page">Part 2: Manage app lifecycle and state (Windows Store apps using C#/VB and XAML)</a><ul class="oa-lvl"><li><a class="oa-a" href="jj676794(v=win.10).html">Part 2 Complete code (Windows Store apps using C#/VB and XAML)</a></li></ul></li><li><a class="oa-a" href="jj215600(v=win.10).html">Part 3: Navigation, layout, and views</a></li><li><a class="oa-a" href="jj655411(v=win.10).html">Part 4: File access and pickers</a></li><li><a class="oa-a" href="br211380(v=win.10).html">Part 5: Create a blog reader (Windows Store apps using C#/VB and XAML)</a></li></ul></li><li><a class="oa-a" href="dn631760(v=win.10).html">Create your first Windows Phone Store app using C# or Visual Basic</a></li><li><a class="oa-a" href="br229583(v=win.10).html">Roadmap for Windows Runtime apps using C# or Visual Basic</a></li></ul></li><li><a class="oa-a" href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a></li><li><a class="oa-a" href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a></li><li><a class="oa-a" href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a></li><li><a class="oa-a" href="br211384(v=win.10).html">Build a Universal Windows 8 app</a></li><li><a class="oa-a" href="hh465051(v=win.10).html">Download, build, and run the Windows SDK samples</a></li></ul></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Part 2: Manage app lifecycle and state (Windows Store apps using C#/VB and XAML)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>In Windows&nbsp;8, you can launch a bunch of apps and switch between them without having to worry about slowing down the system or running the battery down. That's because the system automatically suspends (and sometimes terminates) apps that are running in the background for you. A well-designed app can be suspended, terminated, and relaunched by the system and seem as though it were running the entire time.</p>
+<p><strong>Important</strong>&nbsp;&nbsp;This tutorial is intended for use with Microsoft Visual Studio&nbsp;2013 and Windows&nbsp;8.1. Parts of it will not work correctly with Microsoft Visual Studio&nbsp;2012 and Windows&nbsp;8.</p>
+<p>&nbsp;</p>
+<p>In this tutorial, you learn how to:</p>
+<ul>
+<li>Save state using different types of storage</li>
+<li>Restore your app's state the next time the app is launched</li>
+</ul>
+<h2 id="before-you-start">Before you start...</h2>
+<ul>
+<li>This is the second tutorial in a series. Before you start this tutorial, read <a href="hh986965(v=win.10).html" data-linktype="relative-path">Part 1: Create a "Hello, world!" app</a>.</li>
+<li>You can see the complete code for this tutorial in <a href="jj676794(v=win.10).html" data-linktype="relative-path">Part 2 complete code</a>.</li>
+</ul>
+<h2 id="about-the-apps-lifecycle">About the app's lifecycle</h2>
+<p>Before you go back to the code, let's talk a bit about the app's lifecycle. Activation marks the beginning of the app's lifecycle. At any given point, an app is not running, running, or suspended.</p>
+<p><img src="images/dn629636.js_tut_state_diagram(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>An app can be suspended when the user switches away from it or when Windows enters a low power state. While your app is suspended, it continues to reside in memory so that users can quickly and reliably switch between suspended apps, resuming them. When your app is suspended and then resumed, you don't have to write any extra code to make it look as though it had been running the entire time.</p>
+<p>But Windows can also terminate a suspended app at any time to free up memory for other apps or to save power. When your app is terminated, it stops running and is unloaded from memory.</p>
+<p>When the user closes an app by pressing Alt+F4 or using the close gesture, the app is suspended for 10 seconds and then terminated.</p>
+<p>Windows notifies your app when it suspends it, but doesn't provide additional notification when it terminates the app. That means your app must handle the suspended event and use it to save its state and release its exclusive resources and file handles immediately.</p>
+<p>To create a good user experience, you want your app to look like it never stopped running. The app needs to retain any data the user entered, settings they changed, and so on. That means you need to save your app's state when it's suspended, in case Windows terminates it, so that you can restore its state later.</p>
+<p>There are two types of data for you to manage in your app: <em>app data</em> and <em>session data</em>.</p>
+<p>In the next steps, you learn how to update the app to save these types of data. What state do you need to save? Right now, the only thing the user can change is their name entry. The user can also click the <strong>Say "Hello"</strong> button to generate a personalized greeting.</p>
+<h2 id="step-1-using-suspensionmanager">Step 1: Using SuspensionManager</h2>
+<p>In <a href="hh986965(v=win.10).html" data-linktype="relative-path">Part 1: Create a "Hello, world" app</a>, you replaced the default MainPage file with one based on the <strong>Basic Page</strong> template. When you used the <strong>Basic Page</strong> template, Microsoft Visual Studio added several files to the project in the Common folder. One of these files contains the <code>SuspensionManager</code> class. <code>SuspensionManager</code> is a helper class that simplifies lifecycle management for the app. It does several things for you. It saves and restores the navigation state of the <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> that hosts the app pages. In a single-page app, saving the navigation state doesn't seem very important, but it becomes very important when you add multiple pages to an app. It also gives each page the opportunity to save and restore its state. <code>SuspensionManager</code> serializes the page state data and writes it to an XML file in your app's local storage.</p>
+<p>To use the <code>SuspensionManager</code> class in the app, you first need to register the main app <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a>. When you are done, <code>SuspensionManager</code> knows about each page in the app, and it can save and restore the navigation state. You register the <strong>Frame</strong> immediately after it's created in the <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> method in App.xaml.cs/vb.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To use SuspensionManager</strong></p>
+<ol>
+<li><p>Double-click App.xaml.cs/vb in <strong>Solution Explorer</strong> to open it.</p>
+</li>
+<li><p>In the <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> method, call the <code>SuspensionManager.RegisterFrame</code> method to register the root <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a>.</p>
+<pre><code class="lang-csharp">HelloWorld.Common.SuspensionManager.RegisterFrame(rootFrame, "appFrame");
+</code></pre>
+<pre><code>HelloWorld.Common.SuspensionManager.RegisterFrame(rootFrame, "appFrame")
+</code></pre>
+</li>
+</ol>
+<p>Add this code after the new <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> is created, as shown here.</p>
+<pre><code class="lang-csharp">            if (rootFrame == null)
+            {
+                // Create a Frame to act as the navigation context and navigate to the first page
+                rootFrame = new Frame();
+                HelloWorld.Common.SuspensionManager.RegisterFrame(rootFrame, "appFrame");
+            ...
+</code></pre>
+<pre><code>        If rootFrame Is Nothing Then
+            ' Create a Frame to act as the navigation context and navigate to the first page
+            rootFrame = New Frame()
+            HelloWorld.Common.SuspensionManager.RegisterFrame(rootFrame, "appFrame")
+        ...
+</code></pre>
+<h2 id="step-2-save-the-apps-state">Step 2: Save the app's state</h2>
+<p>Generally, there are two types of data for you to manage in your app: <em>app data</em> and <em>session data</em>. App data is persistent across sessions and must always be accessible to the user. In your app, the <a href="https://msdn.microsoft.com/en-us/library/BR209702" data-linktype="external"><strong>Text</strong></a> of the <code>nameInput</code><a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a> is app data. Always save important app data incrementally throughout the life of your app. Because your app has only up to five seconds to run code in the suspending event handler, you need to ensure that your important app data is saved to persistent storage by the time it's suspended.</p>
+<p>Windows provides a <a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>Windows.Storage.ApplicationData</strong></a> object to help you manage your app data. This object has a <a href="https://msdn.microsoft.com/library/br241624" data-linktype="external"><strong>RoamingSettings</strong></a> property that returns an <a href="https://msdn.microsoft.com/library/br241599" data-linktype="external"><strong>ApplicationDataContainer</strong></a>. You can use this <strong>ApplicationDataContainer</strong> to store app data that persists across sessions. Let's store the user's name in the roaming <strong>ApplicationDataContainer</strong> as the user types it in.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;This tutorial shows how to use <a href="https://msdn.microsoft.com/library/br241624" data-linktype="external"><strong>RoamingSettings</strong></a>. The roaming settings app data container makes it easy to store data in a way that is accessible to the user across multiple machines. Basically, the data is uploaded to the cloud in the background for you. You can also use the local settings app data container (<a href="https://msdn.microsoft.com/library/br241622" data-linktype="external"><strong>LocalSettings</strong></a>), but you should only use it when you want to store machine-specific info.</p>
+<p>&nbsp;</p>
+<p>Save persistent app data as often as it makes sense in your application. Here, you handle the <a href="https://msdn.microsoft.com/en-us/library/BR209706" data-linktype="external"><strong>TextBox.TextChanged</strong></a> event and save the user name as the user enters it.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To save app data</strong></p>
+<ol>
+<li><p>Double-click MainPage.xaml in <strong>Solution Explorer</strong> to open it.</p>
+</li>
+<li><p>In Extensible Application Markup Language (XAML) or design view, select the <code>nameInput</code><a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a> that you added to MainPage.xaml.</p>
+</li>
+<li><p>In the <strong>Properties</strong> panel, click the Events button (<img src="images/jj215600.eventsbutton(en-us,win.10).png" alt="" data-linktype="relative-path">).</p>
+</li>
+<li><p>Find the <a href="https://msdn.microsoft.com/en-us/library/BR209706" data-linktype="external"><strong>TextChanged</strong></a> event in the event list. In the text box for the event, type "NameInput_TextChanged" as the name of the function that handles the <strong>TextChanged</strong> event.</p>
+</li>
+<li><p>Press Enter. The event handler method is created and opened in the code editor so you can add code that's executed when the event occurs.</p>
+</li>
+<li><p>Add this code to the event handler in the code behind page. In the event handler, you save the <code>nameInput</code> text in <code>roamingSettings</code>.</p>
+<pre><code class="lang-csharp">            Windows.Storage.ApplicationDataContainer roamingSettings = 
+                Windows.Storage.ApplicationData.Current.RoamingSettings;
+            roamingSettings.Values["userName"] = nameInput.Text;
+</code></pre>
+<pre><code>        Dim roamingSettings = Windows.Storage.ApplicationData.Current.RoamingSettings
+        roamingSettings.Values("userName") = nameInput.Text
+</code></pre>
+</li>
+<li><p>Press F5 to build and run the app. Your name is saved as you enter it into the text box.</p>
+</li>
+</ol>
+<p>Session data is temporary data that is relevant to the user’s current session in your app. A session ends when the user closes the app using the close gesture or Alt + F4, reboots the computer, or logs off the computer. In your app, the <a href="https://msdn.microsoft.com/en-us/library/BR209676" data-linktype="external"><strong>Text</strong></a> of the <code>greetingOutput</code><a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> is session data. You restore it only if Windows suspends and terminates the app. You need to save the navigation state of the app <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a>, so the app can be restored to the same page it was on, and so the <code>SuspensionManager</code> knows which page to restore the state of. You also need to save the state of the page itself. This is where you save the <code>greetingOutput</code> text. You use the <code>SuspensionManager</code> class to save session state in the <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Application.Suspending</strong></a> event handler.</p>
+<p>(For more info about the other ways you can save state, see <a href="hh465109(v=win.10).html" data-linktype="external">Managing app data</a> and <a href="hh781225(v=win.10).html" data-linktype="relative-path">Working with state efficiently</a>.)</p>
+<p>The App.xaml.cs/vb file contains a handler for the <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Application.Suspending</strong></a> event. This event handler gets called when Windows is about to suspend your app. This is your opportunity to save the state of the app in case it gets terminated. You use the <code>SuspensionManager</code> class to simplify saving session state. It saves the navigation state of the app, and gives you the opportunity to save the session state of the active page.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To save the session state</strong></p>
+<ol>
+<li><p>Double-click App.xaml.cs/vb in <strong>Solution Explorer</strong> to open it.</p>
+</li>
+<li><p>In App.xaml.cs/vb, add the <strong>async</strong> keyword to the <code>OnSuspending</code> method signature.</p>
+<p>For more info about asynchronous programming, see <a href="hh452713(v=win.10).html" data-linktype="relative-path">Quickstart: Calling asynchronous APIs in C# or Visual Basic</a>.</p>
+</li>
+<li><p>In the <code>OnSuspending</code> method, call the <code>SuspensionManager.SaveAsync</code> method.</p>
+<pre><code class="lang-csharp">            await HelloWorld.Common.SuspensionManager.SaveAsync();
+</code></pre>
+<pre><code>        Await HelloWorld.Common.SuspensionManager.SaveAsync()
+</code></pre>
+<p>Calling <code>SaveAsync</code> saves the navigation state of the <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> and then gives your <a href="https://msdn.microsoft.com/en-us/library/BR227503" data-linktype="external"><strong>Page</strong></a> the opportunity to save its content.</p>
+<p>Here's the full <code>OnSuspending</code> method with the updates made.</p>
+<pre><code class="lang-csharp">        /// &lt;summary&gt;
+        /// Invoked when application execution is being suspended.  Application state is saved
+        /// without knowing whether the application will be terminated or resumed with the contents
+        /// of memory still intact.
+        /// &lt;/summary&gt;
+        /// &lt;param name="sender"&gt;The source of the suspend request.&lt;/param&gt;
+        /// &lt;param name="e"&gt;Details about the suspend request.&lt;/param&gt;
+
+        private async void OnSuspending(object sender, SuspendingEventArgs e)
+        {
+            var deferral = e.SuspendingOperation.GetDeferral();
+            //TODO: Save application state and stop any background activity
+            await HelloWorld.Common.SuspensionManager.SaveAsync();
+            deferral.Complete();
+        }
+</code></pre>
+<pre><code>    ''' &lt;summary&gt;
+    ''' Invoked when application execution is being suspended.  Application state is saved
+    ''' without knowing whether the application will be terminated or resumed with the contents
+    ''' of memory still intact.
+    ''' &lt;/summary&gt;
+    ''' &lt;param name="sender"&gt;The source of the suspend request.&lt;/param&gt;
+    ''' &lt;param name="e"&gt;Details about the suspend request.&lt;/param&gt;
+
+    Private Async Sub OnSuspending(sender As Object, e As SuspendingEventArgs) Handles Me.Suspending
+        Dim deferral = e.SuspendingOperation.GetDeferral()
+        ' TODO: Save application state and stop any background activity
+        Await HelloWorld.Common.SuspensionManager.SaveAsync()
+        deferral.Complete()
+    End Sub
+</code></pre>
+</li>
+<li><p>Double-click MainPage.xaml.cs/vb in <strong>Solution Explorer</strong> to open it.</p>
+</li>
+<li><p>In MainPage.xaml.cs/vb, add this code to the <code>navigationHelper_SaveState</code> method to save the page state.</p>
+<pre><code class="lang-csharp">            e.PageState["greetingOutputText"] = greetingOutput.Text;
+</code></pre>
+<pre><code>            e.PageState("greetingOutputText") = greetingOutput.Text
+</code></pre>
+<p>The <code>SuspensionManager</code> class serializes and saves the <code>PageState</code> dictionary to an XML file. Data saved in <code>PageState</code> is saved only for this session. You save the <code>greetingOutput</code> text here.</p>
+<p>Here's the full code of the <code>navigationHelper_SaveState</code> method.</p>
+<pre><code class="lang-csharp">private void navigationHelper_SaveState(object sender, SaveStateEventArgs e)
+{
+    e.PageState["greetingOutputText"] = greetingOutput.Text;
+}
+</code></pre>
+<pre><code>Private Sub NavigationHelper_SaveState(sender As Object, e As Common.SaveStateEventArgs)
+    e.PageState("greetingOutputText") = greetingOutput.Text
+End Sub
+</code></pre>
+</li>
+<li><p>Click <strong>Build</strong> &gt; <strong>Build solution</strong> to make sure the app builds with no errors.</p>
+</li>
+</ol>
+<p>That's all you need to do to save your app's state before your app is terminated. Now you need to learn how to restore your app's state the next time the user launches the app.</p>
+<h2 id="step-3-restore-the-apps-state">Step 3: Restore the app's state</h2>
+<p>Earlier, you saw that the App.xaml.cs/vb file contains code that handles your app's activation. There are many different ways to activate an app. Here we look at the <a href="https://msdn.microsoft.com/library/br224693" data-linktype="external"><strong>Launch</strong></a> activation and the <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> method.</p>
+<p>An app is launched whenever it wasn't running and then the user activates it. When an app is launched, Windows displays a splash screen for the app.</p>
+<p>Let's take a look at the code in App.xaml.cs/vb that handles app activation. The code defines an override of the <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> method. The code in this method is executed only if the activation is a <a href="https://msdn.microsoft.com/library/br224693" data-linktype="external"><strong>Launch</strong></a> activation. (You can override other methods to handle other kinds of activation, but we don't do it here. For more info, see <a href="hh464925(v=win.10).html" data-linktype="relative-path">Application lifecycle</a>.)</p>
+<p>First, the code declares a <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> and tries to assign the current window contents to it.</p>
+<pre><code class="lang-csharp">Frame rootFrame = Window.Current.Content as Frame;
+</code></pre>
+<pre><code>Dim rootFrame As Frame = TryCast(Window.Current.Content, Frame)
+</code></pre>
+<p>If the window already contains a <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a>, that indicates that the app is already initialized, so initializing the <strong>Frame</strong> is skipped.</p>
+<p>If the app isn't initialized, the code creates a <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> to host the app pages. You register the <strong>Frame</strong> with the <code>SuspensionManager</code>. This is the code you added in Step 1.</p>
+<p>Next, the code checks the previous execution state to see how the app was last shut down. When the previous execution state is <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external"><strong>Terminated</strong></a> it means that the last time the app ran, Windows successfully suspended the app and then terminated it. In that case, you need to restore the app's state.</p>
+<pre><code class="lang-csharp">            // Do not repeat app initialization when the Window already has content,
+            // just ensure that the window is active
+            if (rootFrame == null)
+            {
+                // Create a Frame to act as the navigation context and navigate to the first page
+                rootFrame = new Frame();
+                HelloWorld.Common.SuspensionManager.RegisterFrame(rootFrame, "appFrame");
+
+                if (e.PreviousExecutionState == ApplicationExecutionState.Terminated)
+                {
+                    //TODO: Load state from previously suspended application
+                }
+
+                // Place the frame in the current Window
+                Window.Current.Content = rootFrame;
+            }
+</code></pre>
+<pre><code>        ' Do not repeat app initialization when the Window already has content,
+        ' just ensure that the window is active
+
+        If rootFrame Is Nothing Then
+            ' Create a Frame to act as the navigation context and navigate to the first page
+            rootFrame = New Frame()
+            HelloWorld.Common.SuspensionManager.RegisterFrame(rootFrame, "appFrame")
+
+            If e.PreviousExecutionState = ApplicationExecutionState.Terminated Then
+                ' TODO: Load state from previously suspended application
+            End If
+            ' Place the frame in the current Window
+            Window.Current.Content = rootFrame
+        End If
+</code></pre>
+<p>Next, the code checks if the <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> contains any content. If the app is already running, or the navigation state was restored, the <strong>Frame</strong> already has content. Otherwise, the <strong>Frame</strong> navigates to the first page in the app. In this case, it navigates to MainPage.</p>
+<pre><code class="lang-csharp">            if (rootFrame.Content == null)
+            {
+                // When the navigation stack isn't restored navigate to the first page,
+                // configuring the new page by passing required information as a navigation
+                // parameter
+                if (!rootFrame.Navigate(typeof(MainPage), e.Arguments))
+                {
+                    throw new Exception("Failed to create initial page");
+                }
+            }
+</code></pre>
+<pre><code>        If rootFrame.Content Is Nothing Then
+            ' When the navigation stack isn't restored navigate to the first page,
+            ' configuring the new page by passing required information as a navigation
+            ' parameter
+            If Not rootFrame.Navigate(GetType(MainPage), e.Arguments) Then
+                Throw New Exception("Failed to create initial page")
+            End If
+        End If
+</code></pre>
+<p>Finally, the code activates the window.</p>
+<pre><code class="lang-csharp">            // Ensure the current window is active
+            Window.Current.Activate();
+</code></pre>
+<pre><code>        ' Ensure the current window is active
+        Window.Current.Activate()
+</code></pre>
+<p>Now that you know what happens when the app is launched, let's look at how to restore the app state.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To restore the app's state</strong></p>
+<ol>
+<li><p>In App.xaml.cs/vb, add the <strong>async</strong> keyword to the <code>OnLaunched</code> method signature.</p>
+<pre><code class="lang-csharp">protected async override void OnLaunched(LaunchActivatedEventArgs e)
+</code></pre>
+<pre><code>Protected Overrides Async  Sub _
+    OnLaunched(e As Windows.ApplicationModel.Activation.LaunchActivatedEventArgs))
+</code></pre>
+</li>
+<li><p>If the app was terminated, call the <code>SuspensionManager.RestoreAsync</code> method.</p>
+<p>Calling <code>RestoreAsync</code> restores the navigation state of the <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> and then gives the <a href="https://msdn.microsoft.com/en-us/library/BR227503" data-linktype="external"><strong>Page</strong></a> the opportunity to restore its content.</p>
+<pre><code class="lang-csharp">            if (e.PreviousExecutionState == ApplicationExecutionState.Terminated)
+            {
+                //TODO: Load state from previously suspended application
+                await HelloWorld.Common.SuspensionManager.RestoreAsync();
+            }
+</code></pre>
+<pre><code>        If e.PreviousExecutionState = ApplicationExecutionState.Terminated Then
+            ' TODO: Load state from previously suspended application
+            Await HelloWorld.Common.SuspensionManager.RestoreAsync()
+        End If
+</code></pre>
+</li>
+<li><p>In MainPage.xaml.cs/vb, add code to the <code>navigationHelper_LoadState</code> method to restore the page state.</p>
+<ol>
+<li><p>First, check to see if the <code>PageState</code> dictionary exists and has a key named <code>greetingOutputText</code>. If the key exists, use it to restore the <code>greetingOutput</code> text.</p>
+<pre><code class="lang-csharp">            // Restore values stored in session state.
+            if (e.PageState != null &amp;&amp; e.PageState.ContainsKey("greetingOutputText"))
+            {
+                greetingOutput.Text = e.PageState["greetingOutputText"].ToString();
+            }
+</code></pre>
+<pre><code>        ' Restore values stored in session state.
+        If e.PageState IsNot Nothing AndAlso e.PageState.ContainsKey("greetingOutputText") Then
+            greetingOutput.Text = e.PageState("greetingOutputText").ToString()
+        End If
+</code></pre>
+</li>
+<li><p>Next, load the user name. Because you want the user name data to persist over multiple sessions, you store it in the <a href="https://msdn.microsoft.com/library/br241624" data-linktype="external"><strong>RoamingSettings</strong></a> app data container. Let's add some code to see whether the user name exists and, if it does, display it.</p>
+<pre><code class="lang-csharp">            // Restore values stored in app data.
+            Windows.Storage.ApplicationDataContainer roamingSettings = 
+                Windows.Storage.ApplicationData.Current.RoamingSettings;
+            if (roamingSettings.Values.ContainsKey("userName"))
+            {
+                nameInput.Text = roamingSettings.Values["userName"].ToString();
+            }
+</code></pre>
+<pre><code>        ' Restore values stored in app data.
+        Dim roamingSettings =
+            Windows.Storage.ApplicationData.Current.RoamingSettings
+
+        If roamingSettings.Values.ContainsKey("userName") Then
+            nameInput.Text = roamingSettings.Values("userName").ToString()
+        End If
+</code></pre>
+</li>
+</ol>
+<p>Here's the complete code for the <code>navigationHelper_LoadState</code> method.</p>
+<pre><code class="lang-csharp">        /// &lt;summary&gt;
+        /// Populates the page with content passed during navigation.  Any saved state is also
+        /// provided when recreating a page from a prior session.
+        /// &lt;/summary&gt;
+        /// &lt;param name="navigationParameter"&gt;The parameter value passed to
+        /// &lt;see cref="Frame.Navigate(Type, Object)"/&gt; when this page was initially requested.
+        /// &lt;/param&gt;
+        /// &lt;param name="pageState"&gt;A dictionary of state preserved by this page during an earlier
+        /// session.  This will be null the first time a page is visited.&lt;/param&gt;
+        private void navigationHelper_LoadState(object sender, LoadStateEventArgs e)
+        {
+            // Restore values stored in session state.
+            if (e.PageState != null &amp;&amp; e.PageState.ContainsKey("greetingOutputText"))
+            {
+                greetingOutput.Text = e.PageState["greetingOutputText"].ToString();
+            }
+
+
+            // Restore values stored in app data.
+            Windows.Storage.ApplicationDataContainer roamingSettings =
+                Windows.Storage.ApplicationData.Current.RoamingSettings;
+            if (roamingSettings.Values.ContainsKey("userName"))
+            {
+                nameInput.Text = roamingSettings.Values["userName"].ToString();
+            }
+        }
+</code></pre>
+<pre><code>    ''' &lt;summary&gt;
+    ''' Populates the page with content passed during navigation.  Any saved state is also
+    ''' provided when recreating a page from a prior session.
+    ''' &lt;/summary&gt;
+    ''' &lt;param name="sender"&gt;
+    ''' The source of the event; typically &lt;see cref="NavigationHelper"/&gt;
+    ''' &lt;/param&gt;
+    ''' &lt;param name="e"&gt;Event data that provides both the navigation parameter passed to
+    ''' &lt;see cref="Frame.Navigate"/&gt; when this page was initially requested and
+    ''' a dictionary of state preserved by this page during an earlier
+    ''' session.  The state will be null the first time a page is visited.&lt;/param&gt;
+    Private Sub NavigationHelper_LoadState(sender As Object, e As Common.LoadStateEventArgs)
+        ' Restore values stored in session state.
+        If e.PageState IsNot Nothing AndAlso e.PageState.ContainsKey("greetingOutputText") Then
+            greetingOutput.Text = e.PageState("greetingOutputText").ToString()
+        End If
+
+        ' Restore values stored in app data.
+        Dim roamingSettings =
+            Windows.Storage.ApplicationData.Current.RoamingSettings
+
+        If roamingSettings.Values.ContainsKey("userName") Then
+            nameInput.Text = roamingSettings.Values("userName").ToString()
+        End If
+    End Sub
+</code></pre>
+</li>
+</ol>
+<p>Now you can build and run the app, and see how the session state is saved and restored. So far, you've tested your app by running it in debug mode, and stopped it by selecting <strong>Debug</strong> &gt; <strong>Stop Debugging</strong> in Visual Studio. But doing this causes the app to perform a normal shutdown, and the <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Suspending</strong></a> event doesn't occur. Fortunately, Visual Studio lets you simulate suspending, terminating, and restoring an app.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To simulate suspending, terminating, and restoring an app in Visual Studio</strong></p>
+<ol>
+<li><p>Press F5 to run the app in debug mode.</p>
+</li>
+<li><p>Enter your name in the input box and click "Say "Hello"". The greeting is displayed.</p>
+</li>
+<li><p>Press Alt+Tab to return to Visual Studio.</p>
+</li>
+<li><p>Open the drop down menu next to the <strong>Suspend</strong> button on the <strong>Debug Location</strong> toolbar.</p>
+<p>The <strong>Debug Location</strong> toolbar appears by default while the debugger is running. If you don't see it, click <strong>View</strong> &gt; <strong>Toolbars</strong> &gt; <strong>Debug Location</strong> to show it.</p>
+<p><img src="images/hh986968.suspendandshutdown(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Select <strong>Suspend and shutdown</strong>.</p>
+<p>Visual Studio simulates suspending and terminating your app, so the <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Suspending</strong></a> event occurs and your state management code is executed.</p>
+</li>
+<li><p>Press F5 to run the app again. The app is restored to its previous state.</p>
+</li>
+<li><p>Change the name in the text box, and click "Say "Hello"".</p>
+</li>
+<li><p>Press Alt+Tab to return to Visual Studio.</p>
+</li>
+<li><p>Close the app by selecting <strong>Debug</strong> &gt; <strong>Stop Debugging</strong>.</p>
+</li>
+<li><p>Press F5 to run the app again.</p>
+<p>Now, the user name is restored because it was saved as you typed it in. The greeting is not restored because the <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Suspending</strong></a> event didn't occur, so the session state wasn't saved.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Congratulations, you're done with the second tutorial! You learned how to save app data and session state in a Windows Store app.</p>
+<h2 id="see-the-code">See the code</h2>
+<p>Did you get stuck, or do you want to check your work? If so, see <a href="jj676794(v=win.10).html" data-linktype="relative-path">Part 2 complete code</a>.</p>
+<h2 id="next-steps">Next steps</h2>
+<p>In the next part of this tutorial series, you learn how to use the design tools in Visual Studio to create a more complex UI. Go to <a href="jj215600(v=win.10).html" data-linktype="relative-path">Part 3: Navigation, layout, and views</a>.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh986968(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh986968(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh986968(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

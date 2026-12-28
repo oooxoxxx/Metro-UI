@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new in MakePRI.exe configuration - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750302(v=win.10).html">Platform basics</a><span class="oa-sep">&rsaquo;</span><span>App resources and localization</span><span class="oa-sep">&rsaquo;</span><a href="hh710212(v=win.10).html">App resources and localization</a><span class="oa-sep">&rsaquo;</span><a href="jj552947(v=win.10).html">Resource Management System</a><span class="oa-sep">&rsaquo;</span><a href="jj552946(v=win.10).html">MakePRI.exe configuration</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750302(v=win.10).html">Platform basics</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App capability declarations</span></li><li><span class="oa-a oa-nolink">App contracts and extensions</span></li><li><span class="oa-a oa-ancestor oa-nolink">App resources and localization</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh710212(v=win.10).html">App resources and localization</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj552947(v=win.10).html">Resource Management System</a><ul class="oa-lvl"><li><a class="oa-a" href="jj552943(v=win.10).html">Examples of how resources are chosen</a></li><li><a class="oa-a" href="jj552945(v=win.10).html">MakePRI.exe command options</a></li><li><a class="oa-a oa-ancestor" href="jj552946(v=win.10).html">MakePRI.exe configuration</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn263117(v=win.10).html" aria-current="page">What's new in MakePRI.exe configuration</a></li></ul></li><li><a class="oa-a" href="jj552944(v=win.10).html">Format-specific indexers</a></li><li><a class="oa-a" href="dn636143(v=win.10).html">Interaction with design tools and Windows Phone apps</a></li></ul></li><li><a class="oa-a" href="jj655406(v=win.10).html">URI schemes</a></li><li><a class="oa-a" href="jj673578(v=win.10).html">Language matching</a></li><li><a class="oa-a" href="jj236471(v=win.10).html">NumeralSystem values</a></li><li><a class="oa-a" href="dn263115(v=win.10).html">International fonts</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">App data storage</span></li><li><span class="oa-a oa-nolink">File access and permissions</span></li></ul></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>What's new in MakePRI.exe configuration</h1>
+<p>This topic describes configuration changes for the MakePRI.exe tool to support the resource pack generation pipeline for Windows&nbsp;8.1 and later.</p>
+<ul>
+<li>majorVersion attribute
+<ul>
+<li>Schema for majorVersion</li>
+<li>Example for majorVersion</li>
+<li>Deprecating /vma message</li>
+</ul>
+</li>
+<li>targetOsVersion attribute
+<ul>
+<li>Schema for targetOsVersion</li>
+<li>Example for targetOsVersion</li>
+<li>Internal PRI version</li>
+<li>targetOsVersion in dump file</li>
+<li>File compatibility</li>
+</ul>
+</li>
+<li>isDeploymentMergeable attribute
+<ul>
+<li>Schema for isDeploymentMergeable</li>
+<li>Example for isDeploymentMergeable</li>
+<li>isDeploymentMergeable in dump file</li>
+</ul>
+</li>
+<li>Packaging node
+<ul>
+<li>Example of AutoResourcePackage along a specific dimension</li>
+<li>Example of manual ResourcePackage</li>
+<li>Nongoals of packaging node</li>
+</ul>
+</li>
+<li>Parsing the packaging node</li>
+<li>Handling candidates (found in the index) with multi-qualifier-sets</li>
+<li>Default configuration file</li>
+</ul>
+<h2 id="majorversion-attribute">majorVersion attribute</h2>
+<p>The /vma flag is deprecated for Windows&nbsp;8.1 and later. Instead, provide the major version number through configuration of the PRI file. If you provide a version value in both the /vma flag and the config file, MakePRI.exe gives preference to the value read from the config file. The major version defaults to 1 if none is provided.</p>
+<h3 id="schema-for-majorversion">Schema for majorVersion</h3>
+<p>This is the schema for <strong>majorVersion</strong>:</p>
+<pre><code>&lt;xs:element name="resources"&gt;
+  &lt;xs:complexType&gt;
+    &lt;xs:sequence&gt;
+      ...
+      ...
+      ...
+    &lt;/xs:sequence&gt;
+    &lt;xs:attribute name="majorVersion" type="xs:positiveInteger" use="optional" /&gt;
+  &lt;/xs:complexType&gt;
+&lt;/xs:element&gt;      
+</code></pre>
+<h3 id="example-for-majorversion">Example for majorVersion</h3>
+<p>This example shows how to use <strong>majorVersion</strong>:</p>
+<pre><code>&lt;resources majorVersion="2"&gt;
+    &lt;index root="\" startIndexAt="\"&gt;
+    ...
+    ...
+       &lt;/index&gt;
+&lt;/resources&gt;
+</code></pre>
+<h3 id="deprecating-vma-message">Deprecating /vma message</h3>
+<p>MakePRI.exe shows this message if the /vma flag is used:</p>
+<pre><code>'/VersionMajor(vma) flag has been deprecated. Please specify major version in 
+the configuration file using 'majorVersion' attribute on 'resources' node. 
+For more information, refer to &lt;msdn link&gt;
+</code></pre>
+<p>The help text for the /vma flag is tagged with this "deprecated" string:</p>
+<pre><code>/VersionMajor(vma): &lt;INTEGER&gt; [Deprecated] Major version number for index, default is 1
+</code></pre>
+<h2 id="targetosversion-attribute">targetOsVersion attribute</h2>
+<p>The format of the PRI XML configuration file is changed in Windows&nbsp;8.1 and later to support various optimizations. To support building PRI files that are compatible with Windows&nbsp;8, the <strong>targetOsVersion</strong> optional attribute is added to the 'resources' node to indicate the target operating system version. By default, MakePRI.exe will generate the latest file format.</p>
+<h3 id="schema-for-targetosversion">Schema for targetOsVersion</h3>
+<p>This is the schema for <strong>targetOsVersion</strong>:</p>
+<pre><code>&lt;xs:element name="resources"&gt;
+  &lt;xs:complexType&gt;
+    &lt;xs:sequence&gt;
+      ...
+      ...
+      ...
+    &lt;/xs:sequence&gt;
+    &lt;xs:attribute name="targetOsVersion" type="xs:string" use="optional" /&gt;
+  &lt;/xs:complexType&gt;
+&lt;/xs:element&gt;      
+</code></pre>
+<p>These values are supported:</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Target</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><span></span>Windows&nbsp;8</p></td>
+<td><p>6.2.1</p></td>
+</tr>
+<tr class="even">
+<td><p><span></span>Windows&nbsp;8.1</p></td>
+<td><p>6.3.0</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Here are error strings for particular scenarios:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Error string</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A <strong>targetOsVersion</strong> other than "6.2.1" or "6.3.0" is specified</td>
+<td>Invalid Configuration: Invalid <strong>targetOsVersion</strong> specified.</td>
+</tr>
+<tr class="even">
+<td>'packaging' node is specified with "6.2.1"</td>
+<td>Invalid Configuration: 'Packaging' node is not supported with this <strong>targetOsVersion</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="example-for-targetosversion">Example for targetOsVersion</h3>
+<p>This example shows how to use <strong>targetOsVersion</strong>:</p>
+<pre><code>&lt;resources targetOsVersion="6.2.1"&gt;
+    &lt;index root="\" startIndexAt="\"&gt;
+    ...
+    ...
+       &lt;/index&gt;
+&lt;/resources&gt;
+</code></pre>
+<h3 id="internal-pri-version">Internal PRI version</h3>
+<p>The <strong>targetOsVersion</strong> value internally maps to an MRM number that is referenced in file MrmFiles.h:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>targetOsVersion</strong> value</th>
+<th>Target</th>
+<th>MRM number</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6.2.1</td>
+<td>Windows&nbsp;8</td>
+<td>mrmfile0</td>
+</tr>
+<tr class="even">
+<td>6.3.0</td>
+<td>Windows&nbsp;8.1</td>
+<td>mrmfile1</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="targetosversion-in-dump-file">targetOsVersion in dump file</h3>
+<p>MakePRI.exe adds the <strong>targetOsVersion</strong> value to the detailed dump file:</p>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8" standalone="yes"?&gt;
+&lt;PriInfo&gt;
+    &lt;PriHeader&gt;
+            &lt;TargetOS version="6.2.1"/&gt;
+        &lt;WindowsEnvironment version="1.3" checksum="701192710"/&gt;
+        &lt;AutoMerge&gt;false&lt;/AutoMerge&gt;
+    &lt;/PriHeader&gt;
+      ...
+      ...
+&lt;/PriInfo&gt;
+</code></pre>
+<h3 id="file-compatibility">File compatibility</h3>
+<p>Windows&nbsp;8.1 supports Windows&nbsp;8 PRI files. But, if you try to use a Windows&nbsp;8.1 PRI file on a Windows&nbsp;8 computer, you receive a failure because the file format is different.</p>
+<h2 id="isdeploymentmergeable-attribute">isDeploymentMergeable attribute</h2>
+<p>The <strong>isDeploymentMergeable</strong> attribute will cause MakePRI.exe to set a flag in the PRI file that causes:</p>
+<ul>
+<li>Deployment merge to identify that this PRI file can merge.</li>
+<li>GetFullyQualifiedReference to return an error in case this flag is set and the resource manager has been initialized with a file.</li>
+</ul>
+<p>The default value of this attribute is <strong>TRUE</strong>. MakePRI.exe only sets the flag in PRI if you target Windows&nbsp;8.1. If you supply this attribute with a config that targets Windows&nbsp;8, MakePRI.exe ignores it with no error or warning.</p>
+<p>We recommend that you set <strong>isDeploymentMergeable</strong> for ResourcePack creation in Windows&nbsp;8.1 and later.</p>
+<h3 id="schema-for-isdeploymentmergeable">Schema for isDeploymentMergeable</h3>
+<p>This is the schema for <strong>isDeploymentMergeable</strong>:</p>
+<pre><code>&lt;xs:element name="resources"&gt;
+  &lt;xs:complexType&gt;
+    &lt;xs:sequence&gt;
+      ...
+      ...
+      ...
+    &lt;/xs:sequence&gt;
+    &lt;xs:attribute name="isDeploymentMergeable" type="xs:boolean " use="optional" /&gt;
+  &lt;/xs:complexType&gt;
+&lt;/xs:element&gt;      
+</code></pre>
+<h3 id="example-for-isdeploymentmergeable">Example for isDeploymentMergeable</h3>
+<p>This example shows how to use <strong>isDeploymentMergeable</strong>:</p>
+<pre><code>&lt;resources targetOsVersion="6.2.1", isDeploymentMergeable="true"&gt;
+    &lt;index root="\" startIndexAt="\"&gt;
+    ...
+    ...
+       &lt;/index&gt;
+&lt;/resources&gt;
+</code></pre>
+<h3 id="isdeploymentmergeable-in-dump-file">isDeploymentMergeable in dump file</h3>
+<p>MakePRI.exe adds the <strong>isDeploymentMergeable</strong> value to the detailed dump file:</p>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8" standalone="yes"?&gt;
+&lt;PriInfo&gt;
+    &lt;PriHeader&gt;
+            &lt;TargetOS version="6.2.1"/&gt;
+        &lt;WindowsEnvironment version="1.2" checksum="701192710"/&gt;
+        &lt;AutoMerge&gt;false&lt;/AutoMerge&gt;
+        &lt;IsDeploymentMergeable&gt;false&lt;/IsDeploymentMergeable&gt;
+
+    &lt;/PriHeader&gt;
+      ...
+      ...
+&lt;/PriInfo&gt;
+</code></pre>
+<h2 id="packaging-node">Packaging node</h2>
+<p>The PRI XML configuration file supports a new 'packaging' node that defines PRI split information. The schema for the 'packaging' node is defined for both automatic (support for AutoResourcePackage along a specific dimension) and manual configuration:</p>
+<pre><code>&lt;xs:element name="packaging" maxOccurs="1" minOccurs="0"&gt;
+  &lt;xs:complexType&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name="autoResourcePackage" maxOccurs="unbounded" minOccurs="0"&gt;
+        &lt;xs:complexType&gt;
+          &lt;xs:attribute name="qualifier" type="xs:string" use="required" /&gt;
+        &lt;/xs:complexType&gt;
+      &lt;/xs:element&gt;
+      &lt;xs:element name="resourcePackage" maxOccurs="unbounded" minOccurs="0"&gt;
+        &lt;xs:complexType&gt;
+          &lt;xs:sequence&gt;
+            &lt;xs:element name="qualifierSet" maxOccurs="unbounded" minOccurs="0"&gt;
+              &lt;xs:complexType&gt;
+                &lt;xs:attribute name="definition" type="xs:string" use="required" /&gt;
+              &lt;/xs:complexType&gt;
+            &lt;/xs:element&gt;
+          &lt;/xs:sequence&gt;
+          &lt;xs:attribute name="name" type="xs:string" use="required" /&gt;
+        &lt;/xs:complexType&gt;
+      &lt;/xs:element&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+&lt;/xs:element&gt;
+</code></pre>
+<h3 id="example-of-autoresourcepackage-along-a-specific-dimension">Example of AutoResourcePackage along a specific dimension</h3>
+<p>This example shows how to use "AutoResourcePackage along a specific dimension":</p>
+<pre><code>  &lt;packaging&gt;
+    &lt;autoResourcePackage qualifier="Language"/&gt;
+    &lt;autoResourcePackage qualifier="Scale"/&gt;
+    &lt;autoResourcePackage qualifier="DXFeatureLevel"/&gt;
+  &lt;/packaging&gt;
+</code></pre>
+<h3 id="example-of-manual-resourcepackage">Example of manual ResourcePackage</h3>
+<p>This example shows how to use "manual ResourcePackage":</p>
+<pre><code>  &lt;packaging&gt;
+    &lt;resourcePackage name="Germany"&gt;
+      &lt;qualifierSet definition="lang-de-de"/&gt;
+      &lt;qualifierSet definition="lang-es-es"/&gt;
+    &lt;/resourcePackage&gt;  
+    &lt;resourcePackage name="France"&gt;
+      &lt;qualifierSet definition="lang-fr-fr"/&gt;
+    &lt;/resourcePackage&gt;  
+    &lt;resourcePackage name="HighRes1"&gt;
+      &lt;qualifierSet definition="scale-140"/&gt;
+    &lt;/resourcePackage&gt;
+    &lt;resourcePackage name="HighRes2"&gt;
+      &lt;qualifierSet definition="scale-180"/&gt;
+    &lt;/resourcePackage&gt;
+  &lt;/packaging&gt;
+</code></pre>
+<h3 id="nongoals-of-packaging-node">Nongoals of packaging node</h3>
+<p>MakePRI.exe doesn't explicitly block generation of resource PRI files along any specific dimension. Restrictions along a certain set of dimensions are defined and implemented externally by either <a href="https://msdn.microsoft.com/en-us/library/Hh446767" data-linktype="external">MakeAppx.exe</a> or other tools in the pipeline.</p>
+<h2 id="parsing-the-packaging-node">Parsing the packaging node</h2>
+<p>MakePRI.exe parses the 'packaging' node after all the 'index' nodes to populate all the default qualifiers. MakePRI.exe collects parsed info in these data structures.</p>
+<pre><code>enum ResourcePackageMode {
+    None,
+    AutoPackQualifier,
+    ManualPack
+}
+
+ResourcePackageMode         eResourcePackageMode;
+list&lt;string&gt;              RPQualifierList; // To store AutoResourcePackage Qualifiers
+map&lt;string, list&lt;string&gt;&gt;   RPNameToQSIMap; // To store ResourcePackage name to QualifierSet list mapping.
+</code></pre>
+<p>Here are some error and warning strings for particular scenarios:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Type of issue</th>
+<th>String</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>More than one mode found in the configuration. For example, Manual and AutoResourcePackage specified.</td>
+<td>Error</td>
+<td>Invalid Configuration: 'packaging' node cannot have more than one mode of operation.</td>
+</tr>
+<tr class="even">
+<td>No candidates are found for the QualifierSet listed for 'ResourcePackage' node.</td>
+<td>Warning</td>
+<td>Invalid Configuration: No candidates found for &lt;Resource Package Name&gt;.</td>
+</tr>
+<tr class="odd">
+<td>No candidates found for qualifier listed under ‘AutoResourcePackage’ node.</td>
+<td>Warning</td>
+<td>Invalid Configuration: No candidates found for qualifier &lt;qualifier name&gt;. Resource Package not generated.</td>
+</tr>
+<tr class="even">
+<td>A default qualifier is listed under resource package.</td>
+<td>Error</td>
+<td>Invalid Configuration: &lt;Qualifiername&gt;=&lt;QualifierValue&gt; is a default qualifier and its candidates cannot be added to a resource package.</td>
+</tr>
+<tr class="odd">
+<td>None of the modes are found. That is, empty 'packaging' node found.</td>
+<td>Warning</td>
+<td>Invalid Configuration: No packaging mode specified.</td>
+</tr>
+<tr class="even">
+<td>AutoResourcePackage qualifier contains multiple qualifiers. For example, language_scale.</td>
+<td>Error</td>
+<td>Invalid Configuration : AutoResourcePackage with multiple qualifiers is not supported.</td>
+</tr>
+<tr class="odd">
+<td>ResourcePackage QualifierSet contains multiple qualifiers. For example, language-en-us_scale-100</td>
+<td>Error</td>
+<td>Invalid Configuration : QualifierSet with multiple qualifiers is not supported.</td>
+</tr>
+<tr class="even">
+<td>Duplicate resourcepack name found.</td>
+<td>Error</td>
+<td>Invalid Configuration : Duplicate resource pack name &lt;rpname&gt;.</td>
+</tr>
+<tr class="odd">
+<td>Same qualifier set defined in two resource packages.</td>
+<td>Error</td>
+<td>Invalid Configuration: Multiple instances of QualifierSet "&lt;qualifier tags&gt;" found.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="handling-candidates-found-in-the-index-with-multi-qualifier-sets">Handling candidates (found in the index) with multi-qualifier-sets</h2>
+<p>MakePRI.exe explicitly blocks multi-qualifier set for packaging in the configuration file. However, candidates with multi-qualifier sets can still be found in the project. MakePRI.exe doesn't generate an error if these candidates are found in the project.</p>
+<p>If 'AutoResourcePackage' is provided as a packaging option, any candidates (found in the index) that belong to multi-qualifier-sets are placed in a resource package based on the qualifier priority.</p>
+<p>For example, suppose AutoResourcePackage is provided on Languages and Scale, and a multi-qual candidate is found (en-us\logo.scale-100.jpg). MakePRI.exe places the candidate in 'en-us' resource PRI instead of 'scale' resource PRI because 'Language' is higher priority than 'Scale.'</p>
+<p>For example, suppose AutoResourcePackage is provided on Languages, and a multi-qual candidate is found (en-us\logo.scale-100.jpg). MakePRI.exe places the candidate in 'en-us' resource PRI because 'scale' doesn’t exist.</p>
+<h2 id="default-configuration-file">Default configuration file</h2>
+<p>MakePRI.exe generates this configuration when the <strong>createconfig</strong> option is specified:</p>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8" standalone="yes"?&gt;
+&lt;resources targetOsVersion="6.3.0" majorVersion="1"&gt;
+  &lt;packaging&gt;
+    &lt;autoResourcePackage qualifier="Language"/&gt;
+    &lt;autoResourcePackage qualifier="Scale"/&gt;
+    &lt;autoResourcePackage qualifier="DXFeatureLevel"/&gt;
+  &lt;/packaging&gt;
+    &lt;index root="\" startIndexAt="\"&gt;
+        &lt;default&gt;
+            &lt;qualifier name="Language" value="en-us"/&gt;
+            &lt;qualifier name="Contrast" value="standard"/&gt;
+            &lt;qualifier name="Scale" value="100"/&gt;
+            &lt;qualifier name="HomeRegion" value="001"/&gt;
+            &lt;qualifier name="TargetSize" value="256"/&gt;
+            &lt;qualifier name="LayoutDirection" value="LTR"/&gt;
+            &lt;qualifier name="Configuration" value=""/&gt;
+            &lt;qualifier name="AlternateForm" value=""/&gt;
+            &lt;qualifier name="DXFeatureLevel" value="DX9"/&gt;
+    &lt;/default&gt;
+        &lt;indexer-config type="folder" foldernameAsQualifier="true" filenameAsQualifier="true" qualifierDelimiter="."/&gt;
+        &lt;indexer-config type="resw" convertDotsToSlashes="true" initialPath=""/&gt;
+        &lt;indexer-config type="resjson" initialPath=""/&gt;
+        &lt;indexer-config type="PRI"/&gt;
+    &lt;/index&gt;
+    &lt;!--&lt;index startIndexAt="Start Index Here" root="Root Here"&gt;--&gt;
+    &lt;!--        &lt;indexer-config type="resfiles" qualifierDelimiter="."/&gt;--&gt;
+    &lt;!--        &lt;indexer-config type="priinfo" emitStrings="true" emitPaths="true"/&gt;--&gt;
+    &lt;!--&lt;/index&gt;--&gt;
+&lt;/resources&gt;
+</code></pre>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263117(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263117(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263117(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

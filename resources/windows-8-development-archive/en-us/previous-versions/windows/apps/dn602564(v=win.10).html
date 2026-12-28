@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimize performance for Windows Store Direct3D 11 apps with CoreDispatcher - Optimize input latency for Windows Store DirectX games - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="hh452744(v=win.10).html">Develop games</a><span class="oa-sep">&rsaquo;</span><span>Prepare your Windows Store DirectX game programming environment</span><span class="oa-sep">&rsaquo;</span><a href="dn166862(v=win.10).html">Add Windows Store features for DirectX 11 games</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a oa-ancestor" href="hh452744(v=win.10).html">Develop games</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Prepare your Windows Store DirectX game programming environment</span><ul class="oa-lvl"><li><a class="oa-a" href="dn166876(v=win.10).html">Prepare your Windows Store DirectX game programming environment</a></li><li><a class="oa-a oa-ancestor" href="dn166862(v=win.10).html">Add Windows Store features for DirectX 11 games</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn602564(v=win.10).html" aria-current="page">Optimize performance for Windows Store Direct3D 11 apps with CoreDispatcher</a></li><li><a class="oa-a" href="dn166859(v=win.10).html">Add an app bar to a DirectX game</a></li><li><a class="oa-a" href="dn166858(v=win.10).html">Add your privacy policy in the settings charm to a DirectX game</a></li><li><a class="oa-a" href="dn263148(v=win.10).html">Add in-app purchases to a DirectX game</a></li></ul></li><li><a class="oa-a" href="hh452788(v=win.10).html">Prepare your Windows game for publishing</a></li><li><a class="oa-a" href="dn166872(v=win.10).html">Port from DirectX 9 to Windows Store</a></li><li><a class="oa-a" href="dn166874(v=win.10).html">Port from OpenGL ES 2.0 to Direct3D 11.1</a></li><li><a class="oa-a" href="hh465149(v=win.10).html">DirectX game development and sample walkthroughs</a></li><li><a class="oa-a" href="hh465158(v=win.10).html">JavaScript support for Windows Store games</a></li><li><a class="oa-a" href="jj712230(v=win.10).html">Reversi, a Windows Store game in XAML, C#, and C++</a></li><li><a class="oa-a" href="dn194515(v=win.10).html">Additional game programming resources</a></li><li><a class="oa-a" href="dn344644(v=win.10).html">Windows 8.1 x86 and x64 graphics driver availability status</a></li></ul></li></ul></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Optimize input latency for Windows Store DirectX games</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Input latency can significantly impact the experience of a game, and optimizing it can make a game feel more polished. Additionally, proper input event optimization can improve battery life. Learn how to choose the right CoreDispatcher input event processing options to make sure your game handles input as smoothly as possible.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;<strong>DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT</strong> is not currently supported for Windows Phone 8.1. However, much of the rest of the guidance is applicable to Windows Phone 8.1 DirectX apps.</p>
+<p>&nbsp;</p>
+<h2 id="input-latency">Input latency</h2>
+<p>Input latency is the time it takes the system to respond to user input. The response is often a change in what’s displayed on the screen, or what’s heard through audio feedback.</p>
+<p>Every input event, whether it comes from a touch pointer, mouse pointer, or keyboard, generates a message to be processed by an event handler. Modern touch digitizers and gaming peripherals report input events at a minimum of 100Hz per pointer, which means that apps can receive 100 events or more per second per pointer (or keystroke). This rate of updates is amplified if multiple pointers are happening concurrently, or a higher precision input device is used (for example, a gaming mouse). The event message queue can fill up very quickly.</p>
+<p>It’s important to understand the input latency demands of your game so that events are processed in a way that is best for the scenario. There is no one solution for all games.</p>
+<h2 id="power-efficiency">Power efficiency</h2>
+<p>In the context of input latency, "power efficiency" refers to how much a game uses the GPU. A game that uses less GPU resources is more power efficient and allows for longer battery life. This also holds true for the CPU.</p>
+<p>If a game can draw the whole screen at less than 60 frames per second (currently, the maximum rendering speed on most displays) without degrading the user's experience, it will be more power efficient by drawing less often. Some games only update the screen in response to user input, so those games should not draw the same content repeatedly at 60 frames per second.</p>
+<h2 id="choosing-what-to-optimize-for">Choosing what to optimize for</h2>
+<p>When designing a DirectX app, you need to make some choices. Does the app need to render 60 frames per second to present smooth animation, or does it only need to render in response to input? Does it need to have the lowest possible input latency, or can it tolerate a little bit of delay? Will my users expect my app to be judicious about battery usage?</p>
+<p>The answers to these questions will likely align your app with one of the following scenarios:</p>
+<ol>
+<li>Render on demand. Games in this category only need to update the screen in response to specific types of input. Power efficiency is excellent because the app doesn’t render identical frames repeatedly, and input latency is low because the app spends most of its time waiting for input. Board games and news readers are examples of apps that might fall into this category.</li>
+<li>Render on demand with transient animations. This scenario is similar to the first scenario except that certain types of input will start an animation that isn’t dependent on subsequent input from the user. Power efficiency is good because the game doesn’t render identical frames repeatedly, and input latency is low while the game is not animating. Interactive children’s games and board games that animate each move are examples of apps that might fall into this category.</li>
+<li>Render 60 frames per second. In this scenario, the game is constantly updating the screen. Power efficiency is poor because it renders the maximum number of frames the display can present. Input latency is high because DirectX blocks the thread while content is being presented. Doing so prevents the thread from sending more frames to the display than it can show to the user. First person shooters, real-time strategy games, and physics-based games are examples of apps that might fall into this category.</li>
+<li>Render 60 frames per second and achieve the lowest possible input latency. Similar to scenario 3, the app is constantly updating the scree, so power efficiency will be poor. The difference is that the game responds to input on a separate thread so that input processing isn’t blocked by presenting graphics to the display. Online multiplayer games, fighting games or rhythm/timing games might fall into this category because they support move inputs within extremely tight event windows.</li>
+</ol>
+<h2 id="implementation">Implementation</h2>
+<p>Most DirectX games are driven by what is known as the game loop. The basic algorithm is to perform these steps until the user quits the game or app:</p>
+<ol>
+<li>Process input</li>
+<li>Update the game state</li>
+<li>Draw the game content</li>
+</ol>
+<p>When the content of a DirectX game is rendered and ready to be presented to the screen, the game loop waits until the GPU is ready to receive a new frame before waking up to process input again.</p>
+<p>We’ll show the implementation of the game loop for each of the scenarios mentioned earlier by iterating on a simple jigsaw puzzle game. The source code for this app can be found in the MSDN samples gallery at <a href="https://code.msdn.microsoft.com/windowsapps/coredispatcher-event-47f41a34" data-linktype="external">https://code.msdn.microsoft.com/windowsapps/CoreDispatcher-event-47f41a34</a>. The decision points, benefits, and tradeoffs discussed with each implementation can serve as a guide to help you optimize your apps for low latency input and power efficiency.</p>
+<h2 id="scenario-1-render-on-demand">Scenario 1: Render on demand</h2>
+<p>The first iteration of the jigsaw puzzle game only updates the screen when a user moves a puzzle piece. A user can either drag a puzzle piece into place or snap it into place by selecting it and then touching the correct destination. In the second case, the puzzle piece will jump to the destination with no animation or effects.</p>
+<p>The code has a single-threaded game loop within the <a href="https://msdn.microsoft.com/library/hh700505" data-linktype="external"><strong>IFrameworkView::Run</strong></a> method that uses <strong>CoreProcessEventsOption::ProcessOneAndAllPending</strong>. Using this option dispatches all currently available events in the queue. If no events are pending, the game loop waits until one appears.</p>
+<pre><code>void App::Run()
+{
+    // Notify the swap chain that this app intends to render each frame faster
+    // than the display's vertical refresh rate (typically 60Hz). Apps that cannot
+    // deliver frames this quickly should set this to 2.
+    m_deviceResources-&gt;SetMaximumFrameLatency(1);
+
+    while (!m_windowClosed)
+    {
+        // Wait for system events or input from the user.
+        // ProcessOneAndAllPending will block the thread until events appear and are processed.
+        CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(CoreProcessEventsOption::ProcessOneAndAllPending);
+
+        // If any of the events processed resulted in a need to redraw the window contents, then we will re-render the
+        // scene and present it to the display.
+        if (m_updateWindow || m_state-&gt;StateChanged())
+        {
+            m_main-&gt;Render();
+            m_deviceResources-&gt;Present();
+
+            m_updateWindow = false;
+            m_state-&gt;Validate();
+        }
+    }
+}
+</code></pre>
+<h2 id="scenario-2-render-on-demand-with-transient-animations">Scenario 2: Render on demand with transient animations</h2>
+<p>In the second iteration, the game is modified so that when a user selects a puzzle piece and then touches the correct destination for that piece, it animates across the screen until it reaches its destination.</p>
+<p>As before, the code has a single-threaded game loop that uses <strong>ProcessOneAndAllPending</strong> to dispatch input events in the queue. The difference now is that during an animation, the loop changes to use <strong>CoreProcessEventsOption::ProcessAllIfPresent</strong> so that it doesn’t wait for new input events. If no events are pending, <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>ProcessEvents</strong></a> returns immediately and allows the app to present the next frame in the animation. When the animation is complete, the loop switches back to <strong>ProcessOneAndAllPending</strong> to limit screen updates.</p>
+<pre><code>void App::Run()
+{
+    // Notify the swap chain that this app intends to render each frame faster
+    // than the display's vertical refresh rate (typically 60Hz). Apps that cannot
+    // deliver frames this quickly should set this to 2.
+    m_deviceResources-&gt;SetMaximumFrameLatency(1);
+
+    while (!m_windowClosed)
+    {
+        // 2. Switch to a continuous rendering loop during the animation.
+        if (m_state-&gt;Animating())
+        {
+            // Process any system events or input from the user that is currently queued.
+            // ProcessAllIfPresent will not block the thread to wait for events. This is the desired behavior when
+            // trying to present a smooth animation to the user.
+            CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(CoreProcessEventsOption::ProcessAllIfPresent);
+
+            m_state-&gt;Update();
+            m_main-&gt;Render();
+            m_deviceResources-&gt;Present();
+        }
+        else
+        {
+            // Wait for system events or input from the user.
+            // ProcessOneAndAllPending will block the thread until events appear and are processed.
+            CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(CoreProcessEventsOption::ProcessOneAndAllPending);
+
+            // If any of the events processed resulted in a need to redraw the window contents, then we will re-render the
+            // scene and present it to the display.
+            if (m_updateWindow || m_state-&gt;StateChanged())
+            {
+                m_main-&gt;Render();
+                m_deviceResources-&gt;Present();
+
+                m_updateWindow = false;
+                m_state-&gt;Validate();
+            }
+        }
+    }
+}
+</code></pre>
+<p>To support the transition between <strong>ProcessOneAndAllPending</strong> and <strong>ProcessAllIfPresent</strong>, the app must track state to know if it’s animating. In the jigsaw puzzle app, you do this by adding a new method that can be called during the game loop on the GameState class. The animation branch of the game loop drives updates in the state of the animation by calling GameState’s new Update method.</p>
+<h2 id="scenario-3-render-60-frames-per-second">Scenario 3: Render 60 frames per second</h2>
+<p>In the third iteration, the app displays a timer that shows the user how long they’ve been working on the puzzle. Because it displays the elapsed time up to the millisecond, it must render 60 frames per second to keep the display up to date.</p>
+<p>As in scenarios 1 and 2, the app has a single-threaded game loop. The difference with this scenario is that because it’s always rendering, it no longer needs to track changes in the game state as was done in the first two scenarios. As a result, it can default to use <strong>ProcessAllIfPresent</strong> for processing events. If no events are pending, <strong>ProcessEvents</strong> returns immediately and proceeds to render the next frame.</p>
+<pre><code>void App::Run()
+{
+    // Notify the swap chain that this app intends to render each frame faster
+    // than the display's vertical refresh rate (typically 60Hz). Apps that cannot
+    // deliver frames this quickly should set this to 2.
+    m_deviceResources-&gt;SetMaximumFrameLatency(1);
+
+    while (!m_windowClosed)
+    {
+        if (m_windowVisible)
+        {
+            // 3. Continuously render frames and process system events and input as they appear in the queue.
+            // ProcessAllIfPresent will not block the thread to wait for events. This is the desired behavior when
+            // trying to present smooth animations to the user.
+            CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(CoreProcessEventsOption::ProcessAllIfPresent);
+
+            m_state-&gt;Update();
+            m_main-&gt;Render();
+            m_deviceResources-&gt;Present();
+        }
+        else
+        {
+            // 3. If the window isn't visible, there is no need to continuously render.
+            // Process events as they appear until the window becomes visible again.
+            CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(CoreProcessEventsOption::ProcessOneAndAllPending);
+        }
+    }
+}
+</code></pre>
+<p>This approach is the easiest way to write a game because there’s no need to track additional state to determine when to render. It achieves the fastest rendering possible along with reasonable input responsiveness on a timer interval.</p>
+<p>However, this ease of development comes with a price. Rendering at 60 frames per second uses more power than rendering on demand. It’s best to use <strong>ProcessAllIfPresent</strong> when the game is changing what is displayed every frame. It also increases input latency by as much as 16.7ms because the app is now blocking the game loop on the display’s sync interval instead of on <strong>ProcessEvents</strong>. Some input events might be dropped because the queue is only processed once per frame (60Hz).</p>
+<h2 id="scenario-4-render-60-frames-per-second-and-achieve-the-lowest-possible-input-latency">Scenario 4: Render 60 frames per second and achieve the lowest possible input latency</h2>
+<p>Some games may be able to ignore or compensate for the increase in input latency seen in scenario 3. However, if low input latency is critical to the game’s experience and sense of player feedback, games that render 60 frames per second need to process input on a separate thread.</p>
+<p>The fourth iteration of the jigsaw puzzle game builds on scenario 3 by splitting the input processing and graphics rendering from the game loop into separate threads. Having separate threads for each ensures that input is never delayed by graphics output; however, the code becomes more complex as a result. In scenario 4, the input thread calls <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>ProcessEvents</strong></a> with <a href="https://msdn.microsoft.com/library/br208217" data-linktype="external"><strong>CoreProcessEventsOption::ProcessUntilQuit</strong></a>, which waits for new events and dispatches all available events. It continues this behavior until the window is closed or the game calls <a href="https://msdn.microsoft.com/library/br208260" data-linktype="external"><strong>CoreWindow::Close</strong></a>.</p>
+<pre><code>void App::Run()
+{
+    // 4. Start a thread dedicated to rendering and dedicate the UI thread to input processing.
+    m_main-&gt;StartRenderThread();
+
+    // ProcessUntilQuit will block the thread and process events as they appear until the App terminates.
+    CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(CoreProcessEventsOption::ProcessUntilQuit);
+}
+
+void JigsawPuzzleMain::StartRenderThread()
+{
+    // If the render thread is already running then do not start another one.
+    if (IsRendering())
+    {
+        return;
+    }
+
+    // Create a task that will be run on a background thread.
+    auto workItemHandler = ref new WorkItemHandler([this](IAsyncAction^ action)
+    {
+        // Notify the swap chain that this app intends to render each frame faster
+        // than the display's vertical refresh rate (typically 60Hz). Apps that cannot
+        // deliver frames this quickly should set this to 2.
+        m_deviceResources-&gt;SetMaximumFrameLatency(1);
+
+        // Calculate the updated frame and render once per vertical blanking interval.
+        while (action-&gt;Status == AsyncStatus::Started)
+        {
+            // Execute any work items that have been queued by the input thread.
+            ProcessPendingWork();
+
+            // Take a snapshot of the current game state. This allows the renderers to work with a
+            // set of values that won't be changed while the input thread continues to process events.
+            m_state-&gt;SnapState();
+
+            m_sceneRenderer-&gt;Render();
+            m_deviceResources-&gt;Present();
+        }
+
+        // Ensure that all pending work items have been processed before terminating the thread.
+        ProcessPendingWork();
+    });
+
+    // Run the task on a dedicated high priority background thread.
+    m_renderLoopWorker = ThreadPool::RunAsync(workItemHandler, WorkItemPriority::High, WorkItemOptions::TimeSliced);
+}
+</code></pre>
+<p>The <strong>DirectX (XAML) template</strong> in Microsoft Visual Studio&nbsp;2013 splits the game loop into multiple threads in a similar fashion. It uses the <a href="https://msdn.microsoft.com/en-us/library/Dn298460" data-linktype="external"><strong>Windows::UI::Core::CoreIndependentInputSource</strong></a> object to start a thread dedicated to handling input and also creates a rendering thread independent of the XAML UI thread. For more details on these templates, read the <a href="jj554502(v=win.10).html" data-linktype="relative-path">Get started with DirectX</a>.</p>
+<h2 id="additional-ways-to-reduce-input-latency">Additional ways to reduce input latency</h2>
+<h3 id="use-waitable-swap-chains">Use waitable swap chains</h3>
+<p>DirectX games respond to user input by updating what the user sees on-screen. On a 60Hz display, the screen refreshes every 16.7ms (1 second/60 frames). Figure 1 shows the approximate life cycle and response to an input event relative to the 16.7ms refresh signal (VBlank) for an app that renders 60 frames per second:</p>
+<p>Figure 1</p>
+<p><img src="images/dn602564.input_latency1(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>In Windows&nbsp;8.1, DXGI introduced the <strong>DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT</strong> flag for the swap chain, which allows apps to easily reduce this latency without requiring them to implement heuristics to keep the Present queue empty. Swap chains created with this flag are referred to as waitable swap chains. Figure 2 shows the approximate life cycle and response to an input event when using waitable swap chains:</p>
+<p>Figure 2</p>
+<p><img src="images/dn602564.input_latency2(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>What we see from these diagrams is that games can potentially reduce input latency by two full frames in Windows&nbsp;8.1 if they are capable of rendering and presenting each frame within the 16.7ms budget defined by the display’s refresh rate. The jigsaw puzzle sample uses waitable swap chains and controls the Present queue limit by calling:<code> m_deviceResources-&gt;SetMaximumFrameLatency(1);</code></p>
+<p><strong>Note</strong>&nbsp;&nbsp;<strong>DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT</strong> is not currently supported for Windows Phone 8.1.</p>
+<p>&nbsp;</p>
+<h3 id="disable-touch-visualizations">Disable touch visualizations</h3>
+<p>To reduce latency between touch input and the presented frame, you may also want to disable the touch visualization effect that Windows&nbsp;8.1 enables by default (the glow underneath the finger on touch). While we don’t recommend disabling touch visualizations as common practice for all cases, it can be appropriate when building highly responsive applications that don’t benefit as much from visual touch feedback. For example, users won’t benefit from touch feedback when using the virtual controller in the <a href="https://code.msdn.microsoft.com/windowsapps/metro-style-directx-18f98448" data-linktype="external">XAML DirectX 3D shooting game sample</a>. Disabling touch visualizations can save roughly one frame, or 16.7ms, of input latency. To disable touch visualizations, add the following code within the <a href="https://msdn.microsoft.com/library/hh700509" data-linktype="external"><strong>IFrameworkView::SetWindow</strong></a> method.</p>
+<pre><code>// Disable all pointer visual feedback for better performance when using touch.
+auto pointerVisualizationSettings = PointerVisualizationSettings::GetForCurrentView();
+pointerVisualizationSettings-&gt;IsContactFeedbackEnabled = false; 
+pointerVisualizationSettings-&gt;IsBarrelButtonFeedbackEnabled = false;
+</code></pre>
+<h3 id="monitor-performance-telemetry">Monitor performance telemetry</h3>
+<p>To make it easier for the camera to detect when the frame that handles the input event is rendered to the screen, the jigsaw puzzle game is instrumented to toggle the app’s background color when the pointer event is processed. This instrumentation is contained within a conditional compiler directive (<code>#ifdef MEASURE_LATENCY</code>).</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn602564(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn602564(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn602564(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

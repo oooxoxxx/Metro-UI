@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart: Connecting apps using tapping or browsing - Quickstart: Connecting apps using tapping or browsing (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229573(v=win.10).html">Connecting to networks and web services</a><span class="oa-sep">&rsaquo;</span><span>Proximity and tapping</span><span class="oa-sep">&rsaquo;</span><a href="hh465221(v=win.10).html">Proximity and tapping</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a oa-ancestor" href="br229573(v=win.10).html">Connecting to networks and web services</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Adding support for networking</span></li><li><span class="oa-a oa-nolink">Connecting to web services</span></li><li><span class="oa-a oa-nolink">Connecting with sockets</span></li><li><span class="oa-a oa-nolink">Connecting with WebSockets</span></li><li><span class="oa-a oa-nolink">Using Windows Live Services to personalize apps</span></li><li><span class="oa-a oa-nolink">Connecting to mobile services</span></li><li><span class="oa-a oa-ancestor oa-nolink">Proximity and tapping</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465221(v=win.10).html">Proximity and tapping</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh465205(v=win.10).html" aria-current="page">Quickstart: Connecting apps using tapping or browsing</a></li><li><a class="oa-a" href="hh465213(v=win.10).html">Quickstart: Publishing and subscribing to messages using tapping</a></li><li><a class="oa-a" href="jj659926(v=win.10).html">Testing and troubleshooting proximity in apps</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Accessing network connection state and managing network costs</span></li><li><span class="oa-a oa-nolink">Accessing and managing syndicated content</span></li></ul></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Quickstart: Connecting apps using tapping or browsing (XAML)</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>This topic walks you through the code you need to make your app capable of connecting to another instance of your app running on another device using Proximity.</p>
+<p>Proximity is a great way for users on two devices to share your app experience and data. App users can initiate the shared app connection by tapping two devices together or by discovering a peer app within wireless range. When the connection has been established, a socket transfers data between the apps.</p>
+<p>To initiate a connection between two instances of the app using a tap gesture, most devices must have NFC. On a PC, this connection channel can be made over Bluetooth, Wi-Fi Direct, or an infrastructure network. On Windows Phone, the connection can be established over Bluetooth or an infrastructure network. Wi-Fi Direct is not supported on Windows Phone. This means that tapping to connect works between a Windows Phone and a PC, but that communication is restricted to using either Bluetooth or an infrastructure network.</p>
+<p>Using the Proximity browsing feature, a user on one device can discover your app running on nearby devices without tapping them together. When a user discovers a peer app on a nearby device, the user can request a connection to the peer app. On a PC, browsing uses Wi-Fi Direct. On a Windows Phone, browsing uses Bluetooth. Therefore, an app running on a PC cannot discover a peer app running on a phone by browsing, and vice versa.</p>
+<p>The sample in this topic shows you how to use Proximity and the <a href="https://msdn.microsoft.com/library/br241203" data-linktype="external"><strong>PeerFinder</strong></a> class to create a long-term socket connection with a peer app on another device.</p>
+<p>For connections triggered by a tap, if the peer app is not running in the foreground on the target device, then Proximity invites the user to activate the app on the target device. If the peer app is not installed on the target device, then Proximity invites the user on the target device to install the app from the Store. For more details on activating apps using a tap gesture, see "Activating apps using Proximity" in <a href="hh465221(v=win.10).html" data-linktype="relative-path">Proximity and tapping</a>.</p>
+<p><strong>Objective:</strong> Create a connection between two devices by using Proximity tapping or wireless browsing.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>Microsoft Visual Studio Express&nbsp;2012 for Windows&nbsp;8</p>
+<h2 id="instructions">Instructions</h2>
+<h3 id="1-create-a-new-project-and-enable-proximity">1. Create a new project and enable Proximity</h3>
+<ol>
+<li>Open Visual Studio Express&nbsp;2012 for Windows&nbsp;8 and select <strong>New Project</strong> from the <strong>File</strong> menu. In the <strong>Visual C#</strong> or <strong>Visual Basic</strong> section, select <strong>Windows store</strong> and then select <strong>Blank app (XAML)</strong>. Name the app <strong>ProximityConnect</strong> and click <strong>OK.</strong></li>
+<li>Open the Package.appxmanifest file and select the <strong>Capabilities</strong> tab. Select the <strong>Proximity</strong> capability to enable Proximity. Close and save the manifest file.</li>
+</ol>
+<h3 id="2-add-xaml-ui">2. Add XAML UI</h3>
+<p>Open the MainPage.xaml file and replace the default Grid element with the following XAML.</p>
+<pre><code class="lang-xaml">&lt;Grid Background="{StaticResource ApplicationPageBackgroundThemeBrush}"&gt;
+    &lt;StackPanel Margin="20"&gt;
+        &lt;StackPanel Orientation="Horizontal"&gt;
+            &lt;TextBlock FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"&gt;Display Name&lt;/TextBlock&gt;
+            &lt;TextBox x:Name="DisplayNameTextBox" Width="300"/&gt;
+        &lt;/StackPanel&gt;
+        &lt;StackPanel Orientation="Horizontal"&gt;
+            &lt;Button x:Name="AdvertiseForPeersButton" Content="Advertise For a Connection" 
+                    Click="AdvertiseForPeersButton_Click" /&gt;
+            &lt;Button x:Name="AcceptConnectionButton" Content="Accept Connection" 
+                    Click="AcceptConnectionButton_Click" /&gt;
+            &lt;Button x:Name="FindPeersButton" Content="Browse for Peers" 
+                    Click="FindPeersButton_Click" /&gt;
+            &lt;Button x:Name="StopFindingPeersButton" Content="Stop Browsing for Peers" 
+                    Click="StopFindingPeersButton_Click" /&gt;
+        &lt;/StackPanel&gt;
+        &lt;StackPanel Orientation="Horizontal"&gt;
+            &lt;TextBox x:Name="SendMessageTextBox" Width="300" Height="30" /&gt;
+            &lt;Button x:Name="SendMessageButton" Content="Send Message" 
+                    Click="SendMessageButton_Click" /&gt;
+        &lt;/StackPanel&gt;
+        &lt;TextBlock x:Name="MessageBlock" Width="600" HorizontalAlignment="Left"/&gt;
+    &lt;/StackPanel&gt;
+&lt;/Grid&gt;
+</code></pre>
+<h3 id="3-add-click-event-handlers">3. Add click event handlers</h3>
+<p>In this step, you add the code for the click events of the XAML buttons, and a method for writing to the UI thread. The code in the event handler for the AdvertiseForPeersButton button sets the peer name for the local device and starts the <strong>PeerFinder</strong>. If triggered connections are supported (tapping), the code identifies the event handler for the <strong>TriggeredConnectionStateChanged</strong> event. In the <strong>TriggeredConnectionStateChanged</strong> event handler, the code opens a stream socket to send text messages between the peer apps.</p>
+<p>The code in the event handler for the FindPeersButton button calls the <strong>FindAllPeersAsync</strong> method to browse for devices within wireless range. When one or more peers is found, the sample calls the <strong>ConnectAsync</strong> method to connect to the first peer found. This is for sample purposes only. You should present the user with a list of possible peers to choose from, and then connect to the peer that the user chooses.</p>
+<p>The code includes an event handler for the <strong>ConnectionRequested</strong> event that occurs when a peer opens a connection with you by calling the <strong>ConnectAsync</strong> method. You can click the <strong>Accept Connection</strong> button to accept the connection.</p>
+<p>The code in the event handler for the StopFindingPeersButton button calls the stop method to stop advertising and browsing for peers whether within wireless range or from a tap gesture.</p>
+<p>In the MainPage.xaml.cs or MainPage.xaml.vb file, replace the default OnNavigatedTo event handler in the <strong>MainPage</strong> class with the following code.</p>
+<pre><code class="lang-csharp">protected override void OnNavigatedTo(NavigationEventArgs e)
+{
+    DisplayNameTextBox.Text = Windows.Networking.Proximity.PeerFinder.DisplayName;
+    Windows.Networking.Proximity.PeerFinder.ConnectionRequested += ConnectionRequested;
+
+    // If activated from launch or from the background, create a peer connection.
+    var args = e.Parameter as Windows.ApplicationModel.Activation.LaunchActivatedEventArgs;
+    if (args != null &amp;&amp; args.Kind == Windows.ApplicationModel.Activation.ActivationKind.Launch)
+    {
+        if (args.Arguments == "Windows.Networking.Proximity.PeerFinder:StreamSocket")
+        {
+            AdvertiseForPeersButton_Click(null, null);
+        }
+    }
+}
+
+protected override void OnNavigatingFrom(NavigatingCancelEventArgs e)
+{
+    if (_started)
+    {
+        // Detach the callback handler (there can only be one PeerConnectProgress handler).
+        Windows.Networking.Proximity.PeerFinder.TriggeredConnectionStateChanged -= TriggeredConnectionStateChanged;
+        // Detach the incoming connection request event handler.
+        Windows.Networking.Proximity.PeerFinder.ConnectionRequested -= ConnectionRequested;
+        Windows.Networking.Proximity.PeerFinder.Stop();
+        CloseSocket();
+        _started = false;
+    }
+}
+
+// Write a message to MessageBlock on the UI thread.
+private Windows.UI.Core.CoreDispatcher messageDispatcher = Window.Current.CoreWindow.Dispatcher;
+
+async private void WriteMessageText(string message, bool overwrite = false)
+{
+    await messageDispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal,
+        () =&gt;
+        {
+            if (overwrite)
+                MessageBlock.Text = message;
+            else
+                MessageBlock.Text += message;
+        });
+}
+
+bool _started = false;
+
+// Click event handler for "Advertise" button.
+private void AdvertiseForPeersButton_Click(object sender, RoutedEventArgs e)
+{
+    if (_started) 
+    {
+        WriteMessageText("You are already advertising for a connection.\n");
+        return; 
+    }
+
+    Windows.Networking.Proximity.PeerFinder.DisplayName = DisplayNameTextBox.Text;
+
+    if ((Windows.Networking.Proximity.PeerFinder.SupportedDiscoveryTypes &amp;
+         Windows.Networking.Proximity.PeerDiscoveryTypes.Triggered) ==
+         Windows.Networking.Proximity.PeerDiscoveryTypes.Triggered)
+    {
+        Windows.Networking.Proximity.PeerFinder.TriggeredConnectionStateChanged +=
+            TriggeredConnectionStateChanged;
+
+        WriteMessageText("You can tap to connect a peer device that is " +
+                         "also advertising for a connection.\n");
+    }
+    else
+    {
+        WriteMessageText("Tap to connect is not supported.\n");
+    }
+
+    if ((Windows.Networking.Proximity.PeerFinder.SupportedDiscoveryTypes &amp;
+         Windows.Networking.Proximity.PeerDiscoveryTypes.Browse) !=
+         Windows.Networking.Proximity.PeerDiscoveryTypes.Browse)
+    {
+        WriteMessageText("Peer discovery using Wi-Fi Direct is not supported.\n");
+    }
+
+   Windows.Networking.Proximity.PeerFinder.Start();
+   _started = true;
+}
+
+private void TriggeredConnectionStateChanged(
+    object sender,
+    Windows.Networking.Proximity.TriggeredConnectionStateChangedEventArgs e)
+{
+    if (e.State == Windows.Networking.Proximity.TriggeredConnectState.PeerFound)
+    {
+        WriteMessageText("Peer found. You may now pull your devices out of proximity.\n");
+    }
+    if (e.State == Windows.Networking.Proximity.TriggeredConnectState.Completed)
+    {
+        WriteMessageText("Connected. You may now send a message.\n");
+        SendMessage(e.Socket);
+    }
+}
+
+// Click event handler for "Browse" button.
+async private void FindPeersButton_Click(object sender, RoutedEventArgs e)
+{
+    if ((Windows.Networking.Proximity.PeerFinder.SupportedDiscoveryTypes &amp;
+         Windows.Networking.Proximity.PeerDiscoveryTypes.Browse) !=
+         Windows.Networking.Proximity.PeerDiscoveryTypes.Browse)
+    {
+        WriteMessageText("Peer discovery using Wi-Fi Direct is not supported.\n");
+        return;
+    }
+
+    try
+    {
+        var peerInfoCollection = await Windows.Networking.Proximity.PeerFinder.FindAllPeersAsync();
+        if (peerInfoCollection.Count &gt; 0)
+        {
+            // Connect to first peer found - example only.
+            // In your app, provide the user with a list of available peers.
+            ConnectToPeer(peerInfoCollection[0]);
+        }
+    }
+    catch (Exception err)
+    {
+        WriteMessageText("Error finding peers: " + err.Message + "\n");
+    }
+}
+
+async private void ConnectToPeer(Windows.Networking.Proximity.PeerInformation peerInfo)
+{
+    WriteMessageText("Peer found. Connecting to " + peerInfo.DisplayName + "\n");
+    try
+    {
+        Windows.Networking.Sockets.StreamSocket socket =
+            await Windows.Networking.Proximity.PeerFinder.ConnectAsync(peerInfo);
+
+        WriteMessageText("Connection successful. You may now send messages.\n");
+        SendMessage(socket);
+    }
+    catch (Exception err)
+    {
+        WriteMessageText("Connection failed: " + err.Message + "\n");
+    }
+
+    requestingPeer = null;
+}
+
+// Click event handler for "Stop" button.
+private void StopFindingPeersButton_Click(object sender, RoutedEventArgs e)
+{
+    _started = false;
+    Windows.Networking.Proximity.PeerFinder.Stop();
+    if (proximitySocket != null) { CloseSocket(); }
+}
+
+// Handle external connection requests.
+Windows.Networking.Proximity.PeerInformation requestingPeer;
+
+private void ConnectionRequested(object sender,
+    Windows.Networking.Proximity.ConnectionRequestedEventArgs e)
+{
+    requestingPeer = e.PeerInformation;
+    WriteMessageText("Connection requested by " + requestingPeer.DisplayName + ". " +
+        "Click 'Accept Connection' to connect.");
+}
+
+private void AcceptConnectionButton_Click(object sender, RoutedEventArgs e)
+{
+    if (requestingPeer == null)
+    {
+        WriteMessageText("No peer connection has been requested.");
+        return;
+    }
+
+    ConnectToPeer(requestingPeer);
+}
+</code></pre>
+<pre><code>Protected Overrides Sub OnNavigatedTo(e As Navigation.NavigationEventArgs)
+    DisplayNameTextBox.Text = Windows.Networking.Proximity.PeerFinder.DisplayName
+    AddHandler Windows.Networking.Proximity.PeerFinder.ConnectionRequested, AddressOf ConnectionRequested
+
+    ' If activated from launch or from the background, create a peer connection.
+    Dim args = TryCast(e.Parameter, Windows.ApplicationModel.Activation.LaunchActivatedEventArgs)
+    If args IsNot Nothing AndAlso args.Kind = Windows.ApplicationModel.Activation.ActivationKind.Launch Then
+
+        If args.Arguments = "Windows.Networking.Proximity.PeerFinder:StreamSocket" Then
+            AdvertiseForPeersButton_Click()
+        End If
+    End If
+End Sub
+
+Protected Overrides Sub OnNavigatingFrom(e As Navigation.NavigatingCancelEventArgs)
+    If _started Then
+        ' Detach the callback handler (there can only be one PeerConnectProgress handler).
+        RemoveHandler Windows.Networking.Proximity.PeerFinder.TriggeredConnectionStateChanged, AddressOf TriggeredConnectionStateChanged
+        ' Detach the incoming connection request event handler.
+        RemoveHandler Windows.Networking.Proximity.PeerFinder.ConnectionRequested, AddressOf ConnectionRequested
+        Windows.Networking.Proximity.PeerFinder.Stop()
+        CloseSocket()
+        _started = False
+    End If
+End Sub
+
+' Write a message to MessageBlock on the UI thread.
+Private Async Sub WriteMessageText(message As String, Optional overwrite As Boolean = False)
+    Await Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal,
+        Sub()
+            If overwrite Then
+                MessageBlock.Text = message
+            Else
+                MessageBlock.Text &amp;= message
+            End If
+        End Sub)
+End Sub
+
+Private _started As Boolean = False
+
+' Click event handler for "Advertise" button.
+Private Sub AdvertiseForPeersButton_Click()
+
+    If _started Then
+        WriteMessageText("You are already advertising for a connection." &amp; vbCrLf)
+        Return
+    End If
+
+    Windows.Networking.Proximity.PeerFinder.DisplayName = DisplayNameTextBox.Text
+
+    If ((Windows.Networking.Proximity.PeerFinder.SupportedDiscoveryTypes And
+         Windows.Networking.Proximity.PeerDiscoveryTypes.Triggered) =
+         Windows.Networking.Proximity.PeerDiscoveryTypes.Triggered) Then
+
+        AddHandler Windows.Networking.Proximity.PeerFinder.TriggeredConnectionStateChanged,
+            AddressOf TriggeredConnectionStateChanged
+
+        WriteMessageText("You can tap to connect a peer device that is " &amp;
+                         "also advertising for a connection." &amp; vbCrLf)
+    Else
+        WriteMessageText("Tap to connect is not supported." &amp; vbCrLf)
+    End If
+
+    If (Windows.Networking.Proximity.PeerFinder.SupportedDiscoveryTypes And
+        Windows.Networking.Proximity.PeerDiscoveryTypes.Browse) &lt;&gt;
+        Windows.Networking.Proximity.PeerDiscoveryTypes.Browse Then
+
+        WriteMessageText("Peer discovery using Wifi-Direct is not supported." &amp; vbCrLf)
+    End If
+
+    Windows.Networking.Proximity.PeerFinder.Start()
+    _started = True
+End Sub
+
+Private Sub TriggeredConnectionStateChanged(
+    sender As Object,
+    e As Windows.Networking.Proximity.TriggeredConnectionStateChangedEventArgs)
+
+    If e.State = Windows.Networking.Proximity.TriggeredConnectState.PeerFound Then
+
+        WriteMessageText("Peer found. You may now pull your devices out of proximity." &amp; vbCrLf)
+    End If
+
+    If e.State = Windows.Networking.Proximity.TriggeredConnectState.Completed Then
+        WriteMessageText("Connected. You may now send a message." &amp; vbCrLf)
+        SendMessage(e.Socket)
+    End If
+End Sub
+
+' Click event handler for "Browse" button.
+Private Async Sub FindPeersButton_Click()
+    If (Windows.Networking.Proximity.PeerFinder.SupportedDiscoveryTypes And
+        Windows.Networking.Proximity.PeerDiscoveryTypes.Browse) &lt;&gt;
+        Windows.Networking.Proximity.PeerDiscoveryTypes.Browse Then
+
+        WriteMessageText("Peer discovery using Wifi-Direct is not supported." &amp; vbCrLf)
+        Return
+    End If
+
+    Try
+        Dim peerInfoCollection = Await Windows.Networking.Proximity.PeerFinder.FindAllPeersAsync()
+        If peerInfoCollection.Count &gt; 0 Then
+            ' Connect to first peer found - example only.
+            ' In your app, provide the user with a list of available peers.
+            ConnectToPeer(peerInfoCollection(0))
+        End If
+    Catch err As Exception
+        WriteMessageText("Error finding peers: " &amp; err.Message &amp; vbCrLf)
+    End Try
+End Sub
+
+Private Async Sub ConnectToPeer(peerInfo As Windows.Networking.Proximity.PeerInformation)
+
+    WriteMessageText("Peer found. Connecting to " &amp; peerInfo.DisplayName &amp; vbCrLf)
+    Try
+        Dim socket = Await Windows.Networking.Proximity.PeerFinder.ConnectAsync(peerInfo)
+
+        WriteMessageText("Connection successful. You may now send messages." &amp; vbCrLf)
+        SendMessage(socket)
+    Catch err As Exception
+        WriteMessageText("Connection failed: " &amp; err.Message &amp; vbCrLf)
+    End Try
+
+    requestingPeer = Nothing
+End Sub
+
+' Click event handler for "Stop" button.
+Private Sub StopFindingPeersButton_Click()
+
+    _started = False
+    Windows.Networking.Proximity.PeerFinder.Stop()
+    If proximitySocket IsNot Nothing Then CloseSocket()
+End Sub
+
+' Handle external connection requests.
+Private requestingPeer As Windows.Networking.Proximity.PeerInformation
+
+Private Sub ConnectionRequested(sender As Object,
+    e As Windows.Networking.Proximity.ConnectionRequestedEventArgs)
+
+    requestingPeer = e.PeerInformation
+
+    WriteMessageText("Connection requested by " &amp; requestingPeer.DisplayName &amp; ". " &amp;
+        "Click 'Accept Connection' to connect.")
+End Sub
+
+Private Sub AcceptConnectionButton_Click()
+    If requestingPeer Is Nothing Then
+        WriteMessageText("No peer connection has been requested.")
+        Return
+    End If
+
+    ConnectToPeer(requestingPeer)
+End Sub
+</code></pre>
+<h3 id="4-add-the-code-to-send-and-receive-messages-using-the-supplied-streamsocket">4. Add the code to send and receive messages using the supplied StreamSocket</h3>
+<p>When a successful connection is made, the code passes the <a href="https://msdn.microsoft.com/library/br226882" data-linktype="external"><strong>StreamSocket</strong></a> object that was created by the connection to the SendMessage function. The SendMessage function opens a network connection with the proximate device, which enables you to send messages back and forth. Be sure to always call the <strong>close</strong> method of the <strong>StreamSocket</strong> object when you are finished with it.</p>
+<p>In the MainPage.xaml.cs or MainPage.xaml.vb file, add the following code after the SendMessageButton_Click method.</p>
+<pre><code class="lang-csharp">private void SendMessageButton_Click(object sender, RoutedEventArgs e)
+{
+     if (proximitySocket != null)
+    {
+        SendMessageText();
+    }
+    else
+    {
+        WriteMessageText("You must enter proximity to send a message.\n");
+    }
+}
+
+Windows.Networking.Sockets.StreamSocket proximitySocket;
+Windows.Storage.Streams.DataWriter dataWriter;
+
+// Reference socket streams for writing and reading messages.
+private void SendMessage(Windows.Networking.Sockets.StreamSocket socket)
+{
+    // PeerFinder has not been started.
+    if (!_started)
+    {
+        CloseSocket();
+        return;
+    }
+
+    // Get the network socket from the proximity connection.
+    proximitySocket = socket;
+
+    // Create DataWriter for writing messages to peers.
+    dataWriter = new Windows.Storage.Streams.DataWriter(proximitySocket.OutputStream);
+
+    // Listen for messages from peers.
+    Windows.Storage.Streams.DataReader dataReader =
+            new Windows.Storage.Streams.DataReader(proximitySocket.InputStream);
+    StartReader(proximitySocket, dataReader);
+}
+
+
+// Send a message to the socket.
+private async void SendMessageText()
+{
+    string msg = SendMessageTextBox.Text;
+
+    if (msg.Length &gt; 0)
+    {
+        var msgLength = dataWriter.MeasureString(msg);
+        dataWriter.WriteInt32(msg.Length);
+        dataWriter.WriteString(msg);
+        try
+        {
+            await dataWriter.StoreAsync();
+            WriteMessageText("Message sent: " + msg + "\n");
+        }
+        catch (Exception e)
+        {
+            WriteMessageText("Send error: " + e.Message + "\n");
+            CloseSocket();
+        }
+    }
+}
+
+// Read out and print the message received from the socket.
+private async void StartReader(Windows.Networking.Sockets.StreamSocket socket,
+   Windows.Storage.Streams.DataReader reader)
+{
+    try
+    {
+        uint bytesRead = await reader.LoadAsync(sizeof(uint));
+        if (bytesRead &gt; 0)
+        {
+            uint strLength = (uint)reader.ReadUInt32();
+            bytesRead = await reader.LoadAsync(strLength);
+            if (bytesRead &gt; 0)
+            {
+                String message = reader.ReadString(strLength);
+                WriteMessageText("Received message: " + message + "\n");
+                StartReader(socket, reader); // Start another reader
+            }
+            else
+            {
+                WriteMessageText("The peer app closed the socket\n");
+                reader.Dispose();
+                CloseSocket();
+            }
+        }
+        else
+        {
+            WriteMessageText("The peer app closed the socket\n");
+            reader.Dispose();
+            CloseSocket();
+        }
+    }
+    catch 
+    {
+        WriteMessageText("The peer app closed the socket\n");
+        reader.Dispose();
+        CloseSocket();
+    }
+}
+
+private void CloseSocket()
+{
+    if (proximitySocket != null)
+    {
+        proximitySocket.Dispose();
+        proximitySocket = null;
+    }
+
+    if (dataWriter != null)
+    {
+        dataWriter.Dispose();
+        dataWriter = null;
+    }
+}
+
+public void Dispose()
+{
+    CloseSocket();
+}
+</code></pre>
+<pre><code>Private Sub SendMessageButton_Click()
+
+    If proximitySocket IsNot Nothing Then
+        SendMessageText()
+    Else
+        WriteMessageText("You must enter proximity to send a message." &amp; vbCrLf)
+    End If
+End Sub
+
+Private proximitySocket As Windows.Networking.Sockets.StreamSocket
+Private dataWriter As Windows.Storage.Streams.DataWriter
+
+' Reference socket streams for writing and reading messages.
+Private Sub SendMessage(socket As Windows.Networking.Sockets.StreamSocket)
+
+    ' PeerFinder has not been started.
+    If Not _started Then
+        CloseSocket()
+        Return
+    End If
+
+    ' Get the network socket from the proximity connection.
+    proximitySocket = socket
+
+    ' Create DataWriter for writing messages to peers.
+    dataWriter = New Windows.Storage.Streams.DataWriter(proximitySocket.OutputStream)
+
+    ' Listen for messages from peers.
+    Dim dataReader = New Windows.Storage.Streams.DataReader(proximitySocket.InputStream)
+    StartReader(proximitySocket, dataReader)
+End Sub
+
+
+' Send a message to the socket.
+Private Async Sub SendMessageText()
+    Dim msg = SendMessageTextBox.Text
+
+    If msg.Length &gt; 0 Then
+        Dim msgLength = dataWriter.MeasureString(msg)
+        dataWriter.WriteInt32(msg.Length)
+        dataWriter.WriteString(msg)
+        Try
+            Await dataWriter.StoreAsync()
+            WriteMessageText("Message sent: " &amp; msg &amp; vbCrLf)
+        Catch e As Exception
+            WriteMessageText("Send error: " &amp; e.Message &amp; vbCrLf)
+            CloseSocket()
+        End Try
+    End If
+End Sub
+
+' Read out and print the message received from the socket.
+Private Async Sub StartReader(socket As Windows.Networking.Sockets.StreamSocket,
+   reader As Windows.Storage.Streams.DataReader)
+
+    Try
+        Dim bytesRead As UInteger = Await reader.LoadAsync(4)
+        If bytesRead &gt; 0 Then
+            Dim strLength = CType(reader.ReadUInt32(), UInteger)
+            bytesRead = Await reader.LoadAsync(strLength)
+            If (bytesRead &gt; 0) Then
+                Dim message = reader.ReadString(strLength)
+                WriteMessageText("Received message: " &amp; message &amp; vbCrLf)
+                StartReader(socket, reader) ' Start another reader
+            Else
+                WriteMessageText("The peer app closed the socket" &amp; vbCrLf)
+                reader.Dispose()
+                CloseSocket()
+            End If
+        Else
+            WriteMessageText("The peer app closed the socket" &amp; vbCrLf)
+            reader.Dispose()
+            CloseSocket()
+        End If
+    Catch
+        WriteMessageText("The peer app closed the socket" &amp; vbCrLf)
+        reader.Dispose()
+        CloseSocket()
+    End Try
+End Sub
+
+Private Sub CloseSocket()
+    If proximitySocket IsNot Nothing Then
+        proximitySocket.Dispose()
+        proximitySocket = Nothing
+    End If
+
+    If dataWriter IsNot Nothing Then
+        dataWriter.Dispose()
+        dataWriter = Nothing
+    End If
+End Sub
+
+Public Sub Dispose()
+    CloseSocket()
+End Sub
+</code></pre>
+<h3 id="5-add-the-code-to-activate-the-app-on-a-peer-from-a-tap">5. Add the code to activate the app on a peer from a tap</h3>
+<p>In the code that you added earlier to set up the connection methods and event handlers, you included code in the OnNavigatedTo event handler to complete a socket connection if the app is activated by a tap. In order for that code to function correctly, the launch event arguments must be passed to the main page when it is navigated to. This is done in the OnLaunched event handler, which runs when the app is activated.</p>
+<p>Open the App.xaml.cs or App.xaml.vb file and replace the default OnLaunched method with the following.</p>
+<pre><code class="lang-csharp">protected override void OnLaunched(LaunchActivatedEventArgs args)
+{
+    if (Window.Current.Content == null)
+    {
+        var rootFrame = new Frame();
+        rootFrame.Navigate(typeof(MainPage), args);
+        Window.Current.Content = rootFrame;
+    }
+    else
+    {
+        var rootFrame = Window.Current.Content as Frame;
+        rootFrame.Navigate(typeof(MainPage), args);
+    }
+
+    // Ensure the current window is active
+    Window.Current.Activate();
+}
+</code></pre>
+<h3 id="6-run-the-app">6. Run the app</h3>
+<p>To see the app in action, run it on two devices that have Proximity enabled. Click the <strong>Advertise for a Connection</strong> button in both apps, and then tap the devices together. If you have two Windows devices with Wi-Fi Direct enabled on both devices, you can click the <strong>Browse for Peers</strong> button on one device to create the connection. If you have two phones and Bluetooth is enabled on both devices, you can also tap <strong>Browse for Peers</strong> on one phone to create the connection.</p>
+<p><strong>Important</strong>&nbsp;&nbsp;</p>
+<p>This quickstart must be run on two devices. For scenarios that use a tap gesture, each device must have a Proximity device, such as a Near-Field Communication (NFC) radio, installed. For scenarios that use wireless browsing, you need two PCs with Wi-Fi Direct enabled, or two Windows Phones with Bluetooth enabled. If you don't have hardware that supports Proximity tapping, such as an NFC radio, you can use the Proximity driver sample that is part of the Windows Driver Kit (WDK) samples. You can use the sample driver to simulate a tap gesture over a network connection between two Windows devices. For information on how to download the WDK, see <a href="https://go.microsoft.com/fwlink/p/?linkid=136508" data-linktype="external">Windows Driver Kit (WDK)</a>. After you have installed the WDK and samples, you can find the Proximity driver sample in the src\nfp directory in the location where you installed the WDK samples. See the NetNfpProvider.html file in the src\nfp\net directory for instructions on building and running the simulator. After you start the simulator, it runs in the background while your Proximity app is running in the foreground. Your app must be in the foreground for the tap simulation to work.</p>
+<p>&nbsp;</p>
+<h2 id="summary-and-next-steps">Summary and next steps</h2>
+<p>In this tutorial, you created an app that uses a tap gesture or wireless browsing to connect devices.</p>
+<p>You can also use tap gestures to publish and subscribe to messages. For an example, see <a href="hh465213(v=win.10).html" data-linktype="relative-path">Quickstart: Publishing and subscribing to messages using Tapping</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh465221(v=win.10).html" data-linktype="relative-path">Proximity and tapping overview</a></p>
+<p><a href="hh465213(v=win.10).html" data-linktype="relative-path">Quickstart: Publishing and subscribing to messages using tapping</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465215" data-linktype="external"><strong>Guidelines for Proximity</strong></a></p>
+<p><a href="jj659926(v=win.10).html" data-linktype="relative-path">Testing and troubleshooting Proximity in apps</a></p>
+<p><a href="https://msdn.microsoft.com/library/br241250" data-linktype="external"><strong>Windows.Networking.Proximity namespace</strong></a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=245082" data-linktype="external">Proximity sample</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465205(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465205(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh465205(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creating and retrieving resources in Windows Runtime apps - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><a href="br230302(v=vs.140).html">.NET for Store apps overview</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a oa-ancestor" href="br230302(v=vs.140).html">.NET for Store apps overview</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh694557(v=vs.140).html" aria-current="page">Creating and retrieving resources in Windows Runtime apps</a></li></ul></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Creating and retrieving resources in Windows Runtime apps</h1>
+<p>&nbsp;</p>
+<p>The Windows 8 operating system introduces a new resource model for Windows 8.x Store apps that replaces the hub-and-spoke model common to .NET Framework desktop apps. This topic discusses this new resource model and explains how to create, deploy, and retrieve resources in Windows 8.x Store apps.</p>
+<h2 id="resources-in-windows-8x-store-apps">Resources in Windows 8.x Store apps</h2>
+<p>.NET Framework desktop apps use a hub-and-spoke model for packaging and deploying resources. Typically, resources for the app's neutral culture (the culture whose resources are used if no localized resources are available) are embedded in the app's main executable. Localized resources for each additional culture are embedded in a stand-alone satellite assembly that contains only resources and no executable code.</p>
+<p>In contrast, Windows 8.x Store apps use a single resource file. This file is called a package resource index (PRI) file and stores resources for all languages, cultures, and scale factors.</p>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>Resource fallback rules determine which resources are loaded if the localized resources for a specific culture or the current culture cannot be found.</p>
+</div>
+<p>In desktop apps, you can use either text files or XML (.resx) files to create resources. The <a href="https://msdn.microsoft.com/en-us/library/ccec7sz1" data-linktype="external">Resource File Generator</a> (Resgen.exe) is used to compile these files into binary resources (.resources) files. You use the compiler to embed the resources of the neutral culture in the main app assembly, and you use the <a href="https://msdn.microsoft.com/en-us/library/c405shex" data-linktype="external">Assembly Linker</a> (AL.exe) to embed all other localized resources into satellite assemblies. You can then retrieve individual resources by using the <a href="https://msdn.microsoft.com/en-us/library/system.resources.resourcemanager(v=VS.140)" data-linktype="external">System.Resources.::..ResourceManager</a> class, or enumerate resources by using the <a href="https://msdn.microsoft.com/en-us/library/system.resources.resourcereader(v=VS.140)" data-linktype="external">ResourceReader</a> class.</p>
+<p>In Windows 8.x Store apps, you use .resw files to create resources. Despite the difference of file extension, the .resw file format is identical to the .resx file format, except that .resw files may contain only strings and file paths. You can use the Visual Studio <a href="https://msdn.microsoft.com/en-us/library/feh4ww6k" data-linktype="external">resource editors</a> to create and edit resources. At compile time, all the .resw files for an app are packed into a single PRI file by the MakePRI utility and included with the app's deployment package. At run time, the <a href="https://go.microsoft.com/fwlink/p/?linkid=238182" data-linktype="external">Windows.ApplicationModel.Resources.ResourceLoader</a> class and the types in the <a href="https://go.microsoft.com/fwlink/p/?linkid=238194" data-linktype="external">Windows.ApplicationModel.Resources.Core</a> namespace provide access to app resources.</p>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>Although the <a href="https://msdn.microsoft.com/en-us/library/ccec7sz1" data-linktype="external">Resource File Generator</a> (Resgen.exe) is primarily for use in desktop apps, you can also use this tool to decompile satellite assemblies into .resw files, which can then be compiled into a PRI file.</p>
+</div>
+<div class="WARNING">
+<p>Warning</p>
+<p>Although the <a href="https://msdn.microsoft.com/en-us/library/system.resources.resourcemanager(v=VS.140)" data-linktype="external">System.Resources.::..ResourceManager</a> class is included in the .NET for Windows 8.x Store apps, we do not recommend its use. Use <a href="https://msdn.microsoft.com/en-us/library/system.resources.resourcemanager(v=VS.140)" data-linktype="external">ResourceManager</a> only in libraries that are developed as Portable Class Library projects and that target multiple platforms.</p>
+</div>
+<h2 id="creating-resource-files">Creating resource files</h2>
+<p>Visual Studio's <a href="https://msdn.microsoft.com/en-us/library/feh4ww6k" data-linktype="external">resource editors</a> provide the easiest and most convenient way to create a .resw file. These editors provide a user interface that hides the underlying XML file format of the .resw file. Using Visual Studio to create and edit a resource file has two main advantages:</p>
+<ul>
+<li><p>It eliminates the need to create a resource file manually and to ensure that its XML format is valid.</p>
+</li>
+<li><p>It handles the process of using the MakePRI utility to compile the resource, pack it into a PRI file, and include it in the app's deployment package.</p>
+</li>
+</ul>
+<p>To create a resource file for a Windows 8.x Store app, in <strong>Solution Explorer</strong>, open the shortcut menu for the project, choose <strong>Add</strong>, <strong>New Item</strong>, and then choose <strong>Resources File</strong> from the list of items.</p>
+<p>In desktop apps, you use the <a href="https://msdn.microsoft.com/en-us/library/system.resources.neutralresourceslanguageattribute(v=VS.140)" data-linktype="external">NeutralResourcesLanguageAttribute</a> attribute to define your app's neutral culture. In Windows 8.x Store apps, this attribute is ignored when the PRI file is created and when the Windows <a href="https://go.microsoft.com/fwlink/p/?linkid=238182" data-linktype="external">ResourceLoader</a> class is used to extract resources.</p>
+<p>In Windows 8.x Store apps, you designate the names of localized resource files by creating a folder to store the resources and images of a supported culture. You can then describe the resource by using the culture name (such as "ko-kr") followed by the default resource name and resource file extension (such as "ko-kr\Resources.resw").</p>
+<h2 id="deploying-resource-files">Deploying resource files</h2>
+<p>Visual Studio handles all the details of app deployment for resource files that are part of a Visual Studio project. It automatically generates a configuration file for all resources that are part of a project, uses the MakePRI tool to include the resources in a single PRI file, and places the PRI file in the app's deployment package.</p>
+<p>Because all resources are included in a single PRI file instead of a collection of individual files, modifying an existing resource file or adding support for a new localized culture by adding a resource file requires the entire app to be rebuilt and redistributed.</p>
+<h2 id="retrieving-resources-from-resource-files">Retrieving resources from resource files</h2>
+<p>To retrieve resources in a Windows 8.x Store app, you instantiate a Windows Runtime&nbsp;<a href="https://go.microsoft.com/fwlink/p/?linkid=238182" data-linktype="external">Windows.ApplicationModel.Resources.ResourceLoader</a> object or one of the types in the <a href="https://go.microsoft.com/fwlink/p/?linkid=238194" data-linktype="external">Windows.ApplicationModel.Resources.Core</a> namespace. Although the .NET Framework <a href="https://msdn.microsoft.com/en-us/library/system.resources.resourcemanager(v=VS.140)" data-linktype="external">System.Resources.::..ResourceManager</a> class is supported in Windows 8.x Store apps, we do not recommend its use. Use <a href="https://msdn.microsoft.com/en-us/library/system.resources.resourcemanager(v=VS.140)" data-linktype="external">ResourceManager</a> only when you develop Portable Class Library projects that target multiple platforms. The following table lists <a href="https://msdn.microsoft.com/en-us/library/system.resources.resourcemanager(v=VS.140)" data-linktype="external">ResourceManager</a> members and their simple equivalents in the <a href="https://go.microsoft.com/fwlink/p/?linkid=238182" data-linktype="external">Windows.ApplicationModel.Resources.ResourceLoader</a> class or the types in the <a href="https://go.microsoft.com/fwlink/p/?linkid=238194" data-linktype="external">Windows.ApplicationModel.Resources.Core</a> namespace.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>ResourceManager member</p></th>
+<th><p>Equivalent member of ResourceLoader or other Windows Runtime type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/system.resources.resourcemanager.getstring(system.string)(v=VS.140)" data-linktype="external">ResourceManager.::..GetString(String)(String^)(String)(String)</a></p></td>
+<td><p><a href="https://go.microsoft.com/fwlink/p/?linkid=238183" data-linktype="external">Windows.ApplicationModel.Resources.ResourceLoader.GetString(String)</a></p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/system.resources.resourcemanager.getstring(system.string%2csystem.globalization.cultureinfo)(v=VS.140)" data-linktype="external">ResourceManager.::..GetString(String,&nbsp;CultureInfo)(String^,&nbsp;CultureInfo^)(String,&nbsp;CultureInfo)(String,&nbsp;CultureInfo)</a></p></td>
+<td><p><a href="https://go.microsoft.com/fwlink/p/?linkid=238184" data-linktype="external">Windows.ApplicationModel.Resources.Core.ResourceMap.GetValue(String, ResourceContext)</a></p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/system.resources.resourcemanager.%23ctor(system.string%2csystem.reflection.assembly)(v=VS.140)" data-linktype="external">ResourceManager.::..ResourceManager(String,&nbsp;Assembly)(String^,&nbsp;Assembly^)(String,&nbsp;Assembly)(String,&nbsp;Assembly)</a></p></td>
+<td><p><a href="https://go.microsoft.com/fwlink/p/?linkid=238185" data-linktype="external">Windows.ApplicationModel.Resources.ResourceLoader.ResourceLoader()</a></p>
+<p>-or-</p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=238186" data-linktype="external">Windows.ApplicationModel.Resources.ResourceLoader.ResourceLoader(String)</a></p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-simple-hello-world-example">A simple "Hello World" example</h2>
+<p>The following is a simple example of a Windows 8.x Store app that displays localized strings. Its neutral culture is Russian (Russia), but it also includes resources for the English (United States) and French (France) cultures. If the app is run on a system whose current culture is English (United States), it displays a greeting in English; otherwise, it displays the default Russian greeting. Finally, regardless of the current culture, it uses the <a href="https://go.microsoft.com/fwlink/p/?linkid=238610" data-linktype="external">Windows.ApplicationModel.Resources.Core.ResourceContext</a> and <a href="https://go.microsoft.com/fwlink/p/?linkid=238612" data-linktype="external">Windows.ApplicationModel.Resources.Core.ResourceMap</a> objects to display a greeting in French.</p>
+<p>To display output to a <strong>TextBlock</strong> control, the example requires adding the following &lt;TextBlock&gt; tag to BlankPage.xaml:</p>
+<pre><code>&lt;Grid Background="{StaticResource PageBackgroundBrush}"&gt;
+   &lt;TextBlock x:Name="outputBlock" /&gt;
+&lt;/Grid&gt;
+</code></pre>
+<p>The application code is then called from the BlankPage class constructor as follows:</p>
+<pre><code>public BlankPage()
+{
+
+    InitializeComponent();
+    Example.Run(outputBlock);
+}
+
+Public Sub New()
+
+    ' This call is required by the designer.
+    InitializeComponent()
+
+    ' Add any initialization after the InitializeComponent() call.
+    Example.Run(outputBlock)
+End Sub
+</code></pre>
+<p>The example requires that you create the following resources:</p>
+<ul>
+<li><p>A Russian language resource named "Greeting" whose value is "Привет!". The string should be added to a resource file named Resources.resw at the project's root level.</p>
+</li>
+<li><p>An English language resource named "Greeting" whose value is "Hi there!". To create the resource file, add a folder named en-US to your project, and then add a resource file named Resources.resw to the folder.</p>
+</li>
+<li><p>A French language resource named "Greeting" whose value is " Bonjour!". To create the resource file, add a folder named fr-FR to your project, and then add a resource file named Resources.resw to the folder.</p>
+</li>
+</ul>
+<p>The following example displays the appropriate localized strings in the <strong>TextBlock</strong> control.</p>
+<pre><code>using System;
+using System.Globalization;
+using Windows.ApplicationModel.Resources;
+using Windows.ApplicationModel.Resources.Core;
+using Windows.UI.Xaml.Controls;
+
+public class Example
+{
+    public static void Run(Windows.UI.Xaml.Controls.TextBlock outputBlock)
+    {
+        outputBlock.Text += String.Format("\nThe current culture is {0}.\n", CultureInfo.CurrentCulture.Name);
+        ResourceLoader rl = new ResourceLoader();
+
+        // Display greeting using the resources of the current culture.
+        string greeting = rl.GetString("Greeting");
+        outputBlock.Text += String.Format("{0}\n", String.IsNullOrEmpty(greeting) ? "Здравствуйте" :  greeting);
+
+
+        // Display greeting using fr-FR resources.
+        ResourceContext ctx = new Windows.ApplicationModel.Resources.Core.ResourceContext();
+        ctx.Languages =  new string[] { "fr-FR" } ;
+
+        ResourceMap rmap = ResourceManager.Current.MainResourceMap.GetSubtree("Resources");
+        string newGreeting = rmap.GetValue("Greeting", ctx).ValueAsString();
+
+        outputBlock.Text += String.Format("\n\nCulture of Current Context: {0}\n", ctx.Languages[0]);
+        outputBlock.Text += String.Format("{0}\n", String.IsNullOrEmpty(newGreeting) ? greeting : newGreeting);
+
+    }
+}
+
+Imports System.Globalization
+Imports Windows.ApplicationModel.Resources
+Imports Windows.ApplicationModel.Resources.Core
+Imports Windows.UI.Xaml.Controls
+
+Public Class Example
+    Public Shared Sub Run(outputBlock As Windows.UI.Xaml.Controls.TextBlock)
+        outputBlock.Text += String.Format("{1}The current culture is {0}.{1}",
+                                          CultureInfo.CurrentCulture.Name, vbCrLf)
+        Dim rl As ResourceLoader = New ResourceLoader()
+
+        ' Display greeting using the resources of the current culture.
+        Dim greeting As String = rl.GetString("Greeting")
+        outputBlock.Text += String.Format("{0}{1}",
+                                          If(String.IsNullOrEmpty(greeting), "Здравствуйте", greeting),
+                                          vbCrLf)
+
+        ' Display greeting using fr-FR resources.
+        Dim ctx As ResourceContext = New Windows.ApplicationModel.Resources.Core.ResourceContext()
+        ctx.Languages = {"fr-FR"}
+
+        Dim rmap As ResourceMap = ResourceManager.Current.MainResourceMap.GetSubtree("Resources")
+        Dim newGreeting As String = rmap.GetValue("Greeting", ctx).ValueAsString()
+
+        outputBlock.Text += String.Format("{1}{1}Culture of Current Context: {0}{1}",
+                                          ctx.Languages(0), vbCrLf)
+        outputBlock.Text += String.Format("{0}{1}", If(String.IsNullOrEmpty(newGreeting),
+                                                       greeting, newGreeting), vbCrLf)
+    End Sub
+End Class
+</code></pre>
+<p>When you compile and run the application, it displays output like the following on a system whose culture is en-US:</p>
+<pre><code>The current culture is en-US.
+Hi there!
+
+Culture of Current Context: fr-FR
+Bonjour!
+</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/f45fce5x" data-linktype="external">Resources in Desktop Apps</a><br>
+<a href="https://msdn.microsoft.com/en-us/library/feh4ww6k" data-linktype="external">Visual Studio resource editors</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh694557(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh694557(v=vs.140)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh694557(v=vs.140).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

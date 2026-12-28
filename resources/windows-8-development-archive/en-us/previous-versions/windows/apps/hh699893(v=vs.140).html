@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++ - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><a href="hh441572(v=vs.140).html">Windows Runtime components</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a oa-ancestor" href="hh441572(v=vs.140).html">Windows Runtime components</a><ul class="oa-lvl"><li><a class="oa-a" href="hh441569(v=vs.140).html">Creating Windows Runtime Components in C++</a></li><li><a class="oa-a" href="hh755833(v=vs.140).html">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a></li><li><a class="oa-a" href="br230301(v=vs.140).html">Creating Windows Runtime Components in C# and Visual Basic</a></li><li><a class="oa-a" href="hh779077(v=vs.140).html">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a></li><li><a class="oa-a oa-current" href="hh699893(v=vs.140).html" aria-current="page">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a><ul class="oa-lvl"><li><a class="oa-a" href="hh699889(v=vs.140).html">Overview</a></li><li><a class="oa-a" href="hh699884(v=vs.140).html">Using JavaScript</a></li><li><a class="oa-a" href="hh699891(v=vs.140).html">Using C++</a></li><li><a class="oa-a" href="hh699886(v=vs.140).html">Interoperating between JavaScript and C++</a></li><li><a class="oa-a" href="hh924764(v=vs.140).html">Migrating existing code</a></li></ul></li><li><a class="oa-a" href="dn169426(v=vs.140).html">Raising Events in Windows Runtime Components</a></li></ul></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</h1>
+<p>&nbsp;</p>
+<p>The articles in this part of the documentation describe how to use JavaScript and Visual C++ to create a Windows 8.x Store app named Bing Maps Trip Optimizer. Unlike a website, a Windows 8.x Store app that uses JavaScript is not deployed page-by-page from a web server. Instead, it's installed on a machine by a user. Like any other Windows app, a JavaScript Windows 8.x Store app has direct access to the underlying platform and can share information with other apps.</p>
+<p>Use C++ in your JavaScript Windows 8.x Store app to fully harness the power of the computer. Bing Maps Trip Optimizer uses JavaScript to define the UI and the <a href="https://msdn.microsoft.com/en-us/library/Dd492418" data-linktype="external">Parallel Patterns Library</a> (PPL) in a Windows Runtime C++ component to perform computationally expensive algorithms in parallel on all available CPUs to improve overall performance. You can also use libraries such as <a href="https://msdn.microsoft.com/en-us/library/Hh265137" data-linktype="external">C++ Accelerated Massive Parallelism (C++ AMP)</a> to perform computationally intensive work on the graphics processing unit (GPU).</p>
+<div class="NOTE">
+<p>Note</p>
+<p>To download the Windows 8.x Store version of the Bing Maps Trip Optimizer source code, see <a href="https://go.microsoft.com/fwlink/?linkid=238189" data-linktype="external">Bing Maps trip optimizer sample</a>.</p>
+</div>
+<p>The Bing Maps Trip Optimizer app is based on existing code that uses HTML and JavaScript to define the UI and a C++ ActiveX control to perform the background processing. This part of the documentation also describes how we migrated the ActiveX version of the app to a Windows 8.x Store app and some of the considerations to make when you migrate existing JavaScript and ActiveX code to Windows 8.x Store app code. To download the ActiveX version of the source code, see <a href="https://code.msdn.microsoft.com/windowsdesktop/bing-maps-trip-optimizer-003021ae" data-linktype="external">Bing Maps Trip Optimizer</a>.</p>
+<div class="TIP">
+<p>Tip</p>
+<p>When we converted the ActiveX version of Bing Maps Trip Optimizer to be a Windows 8.x Store app, we maintained the use of JavaScript and C++. However, if you were to create this app from scratch, you could use other languages. For example, you could use XAML to define your UI and the .NET Framework to perform the route computation. For information about how to choose the right language and technologies for your app, see <a href="https://msdn.microsoft.com/library/windows/apps/br211386" data-linktype="external">Getting started with Windows Store apps</a>.
+You can also create a mixed-language app that uses JavaScript and the .NET Framework. For information about this kind of app, see <a href="br230301(v=vs.140).html" data-linktype="relative-path">Creating Windows Runtime Components in C# and Visual Basic</a>.</p>
+</div>
+<p>Although Bing Maps Trip Optimizer illustrates design patterns that we consider to be best practices for using JavaScript and C++ to create Windows 8.x Store apps, you can adapt many of the implementation details to fit your own practices and the unique requirements of the app you are developing. For example, the C++ part of the app uses the <a href="https://msdn.microsoft.com/library/windows/desktop/hh405057(v=vs.85).aspx" data-linktype="external">IXMLHTTPRequest2</a> interface to process HTTP requests. You can follow the same pattern in your app. When we consider a Bing Maps Trip Optimizer implementation to be essential for successful app development, we emphasize it in this documentation.</p>
+<h2 id="in-this-article">In this article</h2>
+<ul>
+<li><p><a href="">Introducing Bing Maps Trip Optimizer</a></p>
+</li>
+<li><p><a href="">Prerequisites</a></p>
+</li>
+<li><p><a href="">Who should read this documentation?</a></p>
+</li>
+<li><p><a href="">What this documentation covers</a></p>
+</li>
+<li><p><a href="">What this documentation doesn’t cover</a></p>
+</li>
+<li><p><a href="">Next steps</a></p>
+</li>
+<li><p><a href="">Related articles</a></p>
+</li>
+</ul>
+<h2 id="introducing-bing-maps-trip-optimizer">Introducing Bing Maps Trip Optimizer</h2>
+<p>Bing Maps Trip Optimizer computes the shortest route among a set of locations (this classic computing problem is also known as the <em>traveling salesman problem</em>). The traveling salesman problem is traditionally solved by using a brute-force technique: compute each possible route among all locations and choose the shortest. This problem becomes exponentially more difficult as you increase the number of locations. Because a brute-force approach might not solve larger problems in a reasonable time, Bing Maps Trip Optimizer uses a technique known as <em>ant colony optimization</em> algorithm to more quickly and efficiently approximate the shortest route.</p>
+<p>The Bing Maps Trip Optimizer UI is written in HTML and JavaScript. The UI collects locations from the user and displays the shortest route among all locations on a Bing Maps AJAX control. The shortest route computation and the interaction with the Bing Maps Representational State Transfer (REST) API are written in C++. Smooth interoperability between languages is a key in the Windows Runtime because it enables you to combine the best features of each language into one application. In the case of Bing Maps Trip Optimizer, HTML and JavaScript define the UI and C++performs the more computationally-intensive operations.</p>
+<p><img src="images/hh699893.088b0fc0-2cc2-4ef0-a1a0-5f6a7adfcf53(vs.140).jpeg" alt="" data-linktype="relative-path"></p>
+<p>Although many Windows 8.x Store apps use a dark presentation theme to help extend battery life in mobile devices, we maintained the light presentation to more closely match the Bing Maps website. Maintaining the light theme also helps you compare the differences between the Windows 8.x Store and ActiveX versions of the app.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>The main goal of Bing Maps Trip Optimizer is to demonstrate how to interoperate between JavaScript and C++. We also wanted to show how to adapt existing code for use in a Windows 8.x Store app. Therefore, the UI does not conform to all of the user experience (UX) guidelines that make a great Windows 8.x Store app. Read <a href="https://msdn.microsoft.com/en-us/library/Hh868264" data-linktype="external">Design case study: Website to Windows Store app</a> to learn how to transform your website to create a truly rich user experience.</p>
+</div>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li><p>Windows 8</p>
+</li>
+<li><p>Visual Studio 2012</p>
+</li>
+<li><p>Familiarity with JavaScript and C++ programming</p>
+</li>
+<li><p>A <a href="https://msdn.microsoft.com/library/ff428642.aspx" data-linktype="external">Bing Maps Key</a></p>
+</li>
+</ul>
+<p>Consider whether to read <a href="br229565(v=win.10).html" data-linktype="external">Developing Windows Store apps (JavaScript)</a> if you are unfamiliar with how to use JavaScript in a Windows 8.x Store app. This walks you through the steps to create a complete but basic JavaScript Windows 8.x Store app.</p>
+<p>For more information about how a JavaScript web app differs from a JavaScript Windows 8.x Store app that's written for the Windows Runtime, see <a href="hh465408(v=win.10).html" data-linktype="relative-path">Windows Store apps using JavaScript versus traditional web apps</a>.</p>
+<h2 id="who-should-read-this-documentation">Who should read this documentation?</h2>
+<p>You might be interested in this sample and documentation if you want to write a Windows 8.x Store app in JavaScript and you also want to use C++ to:</p>
+<ul>
+<li><p>Improve performance or perform computationally-intensive operations.</p>
+</li>
+<li><p>Access Windows operating system services that are not accessible through the Windows Runtime in the current version.</p>
+</li>
+<li><p>Reuse existing code that's already written and tested.</p>
+</li>
+</ul>
+<p>We hope that you use the principles and practices in this documentation to create your own JavaScript Windows 8.x Store app that also uses C++. A background or strong interest in C++ will help you get the most out of this documentation. If you don't have experience with C++, you can still benefit if you have experience with similar programming languages or the .NET Framework.</p>
+<p>If you want a basic introduction about how to create a Windows Runtime component in C++ that's callable from a Windows 8.x Store app that's built by using JavaScript, see <a href="hh441569(v=vs.140).html" data-linktype="relative-path">Creating Windows Runtime Components in C++</a>.</p>
+<h2 id="what-this-documentation-covers">What this documentation covers</h2>
+<p>The articles in this part of the documentation teach how to:</p>
+<ul>
+<li><p>Use Visual Studio to create a JavaScript Windows 8.x Store app that references a C++ Windows Runtime component.</p>
+</li>
+<li><p>Separate JavaScript code into modules that reference the web and Windows Runtime components.</p>
+</li>
+<li><p>Create a C++ Windows Runtime component that performs computationally intensive operations.</p>
+</li>
+<li><p>Interoperate between JavaScript and C++.</p>
+</li>
+<li><p>Migrate code, for example, existing COM code, for use in a Windows 8.x Store app.</p>
+</li>
+</ul>
+<h2 id="what-this-documentation-doesnt-cover">What this documentation doesn't cover</h2>
+<p>This documentation doesn't cover the following aspects of Windows 8.x Store app development:</p>
+<ul>
+<li><p>Application design principles.</p>
+</li>
+<li><p>C++ or JavaScript programming basics.</p>
+</li>
+<li><p>In-depth details about the ant colony optimization algorithm.</p>
+</li>
+<li><p>How to troubleshoot behavior or performance issues in your app.</p>
+</li>
+<li><p>How to prepare your app for use in other locales.</p>
+</li>
+<li><p>How to certify your app and publish it to the Windows Store.</p>
+</li>
+</ul>
+<p>The focus of this app is on interoperability between JavaScript and C++. Therefore, we did not implement every feature that makes a great Windows 8.x Store app. One important feature that we did not implement is the ability to restore the app state when the user runs it after it is closed (for example, after rebooting). For an example that demonstrates this feature, see <a href="https://code.msdn.microsoft.com/windowsapps/app-activating-and-ec15b168" data-linktype="external">App activation and suspension sample</a>.</p>
+<p>The following resources may help you understand Windows 8.x Store app development.</p>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/hh465427(v=vs.85).aspx" data-linktype="external">Planning Windows Store apps</a><br>
+Provides considerations to keep in mind when you plan your Windows 8.x Store apps.</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh699871" data-linktype="external">Visual C++ Language Reference (C++/CX)</a><br>
+Describes the C++ programming model for creating Windows 8.x Store apps and components. Describes how native C++ can interop directly with languages such as JavaScript without the need for intermediate software layers.</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/d1et7k7c(v=vs.85).aspx" data-linktype="external">JavaScript Language Reference</a><br>
+Explains the Microsoft implementation of JavaScript, which complies with the ECMAScript 5th Edition language specification. The Microsoft implementation also provides additional features that are not included in the Ecma Standards.</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/6d156cff-36c6-425a-acf8-e1f02d4f7869" data-linktype="external">Quick Start: Debugging apps (JavaScript)</a><br>
+Provides an overview about how to debug JavaScript Windows 8.x Store apps.</p>
+</li>
+<li><p><a href="hh465228(v=win.10).html" data-linktype="external">Defining app resources</a><br>
+Describes how to define app resources to improve maintainability and localization.</p>
+</li>
+<li><p><a href="">1FF5B6DB-4761-482D-80C4-44CA99352BD3</a><br>
+Describes the steps that are required to publish an app to the Windows Store.</p>
+</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<p>We recommend that you read <a href="hh699889(v=vs.140).html" data-linktype="relative-path">Overview of the Bing Maps Trip Optimizer sample</a> for information about how to load and run the project and the overall application flow. The following table describes the articles in this part of the documentation so that you can more easily refer to them.</p>
+<h2 id="related-articles">Related articles</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Title</p></th>
+<th><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><a href="hh699889(v=vs.140).html" data-linktype="relative-path">Overview of the Bing Maps Trip Optimizer sample</a></p></td>
+<td><p>Describes the fundamental characteristics of the Bing Maps Trip Optimizer project, for example, how it's created and structured, and how it's built.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="hh699884(v=vs.140).html" data-linktype="relative-path">Using JavaScript in the Bing Maps Trip Optimizer sample</a></p></td>
+<td><p>Describes how the JavaScript portion of the app is organized and how the local and web contexts communicate with each other.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="hh699891(v=vs.140).html" data-linktype="relative-path">Using C++ in the Bing Maps Trip Optimizer sample</a></p></td>
+<td><p>Describes the C++ component of the Bing Maps Trip Optimizer.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="hh699886(v=vs.140).html" data-linktype="relative-path">Interoperating between JavaScript and C++ in the Bing Maps Trip Optimizer sample</a></p></td>
+<td><p>Describes how the JavaScript and C++ parts of the Bing Maps Trip Optimizer sample interoperate.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="hh924764(v=vs.140).html" data-linktype="relative-path">Migrating existing code in the Bing Maps Trip Optimizer sample</a></p></td>
+<td><p>Highlights some of key guidelines that we followed when we migrated from the ActiveX version of Bing Maps Trip Optimizer to a Windows 8.x Store app.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">See Also</h2>
+<p><a href="hh441572(v=vs.140).html" data-linktype="relative-path">Creating Windows Runtime Components</a></p>
+<p><a href="">0B71E4A4-5D8A-4A20-B2EC-E40062675EC1</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh699893(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh699893(v=vs.140)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh699893(v=vs.140).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

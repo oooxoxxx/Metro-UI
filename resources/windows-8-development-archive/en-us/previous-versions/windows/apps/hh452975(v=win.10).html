@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transferring data in the background - Transferring data in the background (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="hh770837(v=win.10).html">Launching, resuming and multitasking</a><span class="oa-sep">&rsaquo;</span><span>Transferring data in the background</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a oa-ancestor" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">How to activate an app</span></li><li><span class="oa-a oa-nolink">Auto-launching with AutoPlay</span></li><li><span class="oa-a oa-ancestor oa-nolink">Transferring data in the background</span><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh452975(v=win.10).html" aria-current="page">Transferring data in the background</a></li></ul></li><li><span class="oa-a oa-nolink">Supporting your app with background tasks</span></li></ul></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Transferring data in the background (XAML)</h1>
+<p>Use the <a href="https://msdn.microsoft.com/en-us/library/BR207242" data-linktype="external"><strong>Windows.Networking.BackgroundTransfer</strong></a> APIs provided in the Windows Runtime to enhance your app with advanced file download and upload features that run in the background during app suspension, demonstrate per operation lifecycle management, and persist beyond app termination. This feature is ideal for large file download and upload operations using the HTTP and HTTPS protocols. FTP is supported, but only when conducting download operations.</p>
+<p>Background Transfer runs separately from the calling app and is primarily designed for long-term transfer operations for resources like video, music, and large images. For these scenarios, using Background Transfer is essential because downloads continue to progress even when the app is suspended. On phone, background transfers continue to progress even when the app is terminated. For more information on the lifecycle of an app, review the <a href="hh464925(v=win.10).html" data-linktype="relative-path">Application lifecycle</a> documentation.</p>
+<p><strong>Note</strong>&nbsp;&nbsp; If you are downloading small resources that are likely to complete quickly, you should use <a href="https://msdn.microsoft.com/en-us/library/Dn298639" data-linktype="external"><strong>HttpClient</strong></a> APIs instead of Background Transfer.</p>
+<p>&nbsp;</p>
+<h2 id="how-does-the-background-transfer-feature-work">How does the Background Transfer feature work?</h2>
+<p>When an app uses Background Transfer to initiate a transfer, the request is configured and initialized using <a href="https://msdn.microsoft.com/en-us/library/BR207126" data-linktype="external"><strong>BackgroundDownloader</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/BR207140" data-linktype="external"><strong>BackgroundUploader</strong></a> class objects. Each transfer operation is handled individually by the system and separate from the calling app. Progress information is available if you want to give status to the user in your app's UI, and your app can pause, resume, cancel, or even read from the data while the transfer is occurring. The way transfers are handled by the system promotes smart power usage and prevents problems that can arise when a connected app encounters events like app suspension, termination, or sudden network status changes.</p>
+<p>Watch this brief video for a demonstration of a simple file download using Background Transfer.</p>
+<h2 id="can-my-app-use-background-transfer-to-create-authenticated-file-requests">Can my app use Background Transfer to create authenticated file requests?</h2>
+<p>Background Transfer provides methods that support basic server and proxy credentials, cookies, and the use of custom HTTP headers (via <a href="https://msdn.microsoft.com/en-us/library/BR207146" data-linktype="external"><strong>SetRequestHeader</strong></a>) for each transfer operation.</p>
+<h2 id="how-does-this-feature-adapt-to-network-status-changes-or-unexpected-shutdowns">How does this feature adapt to network status changes or unexpected shutdowns?</h2>
+<p>The Background Transfer feature maintains a consistent experience for each transfer operation when network status changes occur by intelligently leveraging connectivity and carrier data-plan status information provided by the <a href="https://msdn.microsoft.com/en-us/library/Hh700381" data-linktype="external">Connectivity</a> feature. To define behavior for different network scenarios, an app sets a cost policy for each operation using values defined by <a href="https://msdn.microsoft.com/en-us/library/BR207138" data-linktype="external"><strong>BackgroundTransferCostPolicy</strong></a>.</p>
+<p>For example, the cost policy defined for an operation can indicate that the operation should be paused automatically when the device is using a metered network. The transfer is then automatically resumed (or restarted) when a connection to an "unrestricted" network has been established. For more information on how networks are defined by cost, see <a href="https://msdn.microsoft.com/library/br207292" data-linktype="external"><strong>NetworkCostType</strong></a>.</p>
+<p>While the Background Transfer feature has its own mechanisms for handling network status changes, there are other general connectivity considerations for network-connected apps. Read <a href="hh452983(v=win.10).html" data-linktype="external">Leveraging available network connection information</a> for additional info.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>For Windows Phone Store apps, there are features that allow the user to monitor and restrict the amount of data that is transferred based on the type of connection, roaming status, and the user's data plan. Because of this, background transfers may be paused on the phone even when the <a href="https://msdn.microsoft.com/en-us/library/BR207138" data-linktype="external"><strong>BackgroundTransferCostPolicy</strong></a> indicates that the transfer should proceed.</p>
+<p>The following table indicates when background transfers are allowed on the phone for each <a href="https://msdn.microsoft.com/en-us/library/BR207138" data-linktype="external"><strong>BackgroundTransferCostPolicy</strong></a> value, given the current state of the phone. You can use the <a href="https://msdn.microsoft.com/library/br207244" data-linktype="external"><strong>ConnectionCost</strong></a> class to determine the phone's current state.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Phone State</th>
+<th>UnrestrictedOnly</th>
+<th>Default</th>
+<th>Always</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Connected to WiFi</td>
+<td>Allow</td>
+<td>Allow</td>
+<td>Allow</td>
+</tr>
+<tr class="even">
+<td>Metered Connection, not roaming, under data limit, on track to stay under limit</td>
+<td>Deny</td>
+<td>Allow</td>
+<td>Allow</td>
+</tr>
+<tr class="odd">
+<td>Metered Connection, not roaming, under data limit, on track to exceed limit</td>
+<td>Deny</td>
+<td>Deny</td>
+<td>Allow</td>
+</tr>
+<tr class="even">
+<td>Metered Connection, roaming, under data limit</td>
+<td>Deny</td>
+<td>Deny</td>
+<td>Allow</td>
+</tr>
+<tr class="odd">
+<td>Metered Connection, over data limit. This state only occurs when the user enables "Restrict background data in the Data Sense UI.</td>
+<td>Deny</td>
+<td>Deny</td>
+<td>Deny</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/Dn279025" data-linktype="external"><strong>RequestUnconstrainedDownloadsAsync</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Dn279038" data-linktype="external"><strong>RequestUnconstrainedUploadsAsync</strong></a> are not supported on phone. Calls to these APIs will compile successfully but will fail at runtime with an E_NOT_IMPL exception.</p>
+<h2 id="learn-more-about-background-transfer">Learn more about Background Transfer</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="hh757628(v=win.10).html" data-linktype="relative-path">Transferring a file from a network resource</a></td>
+<td><p>Add the capability to securely download and upload files to your Windows Store app.</p></td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR207242" data-linktype="external"><strong>Background Transfer API reference</strong></a></td>
+<td><p>API documentation for the entire Background Transfer Windows Runtime namespace.</p></td>
+</tr>
+<tr class="odd">
+<td><a href="https://go.microsoft.com/fwlink/p/?linkid=245064" data-linktype="external">Background Transfer sample</a></td>
+<td><p>This sample demonstrates the power-friendly, cost-aware, and flexible behavior of the Background Transfer API for Windows Store apps.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="dn440594(v=win.10).html" data-linktype="relative-path">Connecting to an HTTP server using Windows.Web.Http</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452975(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452975(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh452975(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

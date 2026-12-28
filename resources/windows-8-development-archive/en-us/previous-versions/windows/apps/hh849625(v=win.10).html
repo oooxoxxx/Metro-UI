@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developing secure apps - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>White papers</span><span class="oa-sep">&rsaquo;</span><a href="hh465413(v=win.10).html">White papers</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">White papers</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465413(v=win.10).html">White papers</a><ul class="oa-lvl"><li><a class="oa-a" href="dn785189(v=win.10).html">Create a universal Windows app to access SAP data by using SAP Gateway for Microsoft</a></li><li><a class="oa-a" href="dn640582(v=win.10).html">Using network loopback in side-loaded Windows Store apps</a></li><li><a class="oa-a" href="dn630195(v=win.10).html">Brokered Windows Runtime Components for side-loaded Windows Store apps</a></li><li><a class="oa-a" href="hh465399(v=win.10).html">Developing connected applications</a></li><li><a class="oa-a oa-current" href="hh849625(v=win.10).html" aria-current="page">Developing secure apps</a></li><li><a class="oa-a" href="dn449150(v=win.10).html">Developing a Human Interface Device (HID) app</a></li><li><a class="oa-a" href="hh465408(v=win.10).html">Windows Store apps using JavaScript versus traditional web apps</a></li><li><a class="oa-a" href="hh465404(v=win.10).html">The touch keyboard</a></li><li><a class="oa-a" href="jj856306(v=win.10).html">Managed desktop apps and Windows Runtime</a></li><li><a class="oa-a" href="dn466732(v=win.10).html">Supporting Encrypted Media Extensions with Microsoft PlayReady DRM in web browsers</a></li></ul></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Developing secure apps</h1>
+
+					<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Windows Store apps using JavaScript enable developers to combine the versatility and expressiveness of web technologies alongside a wide range of powerful APIs available in the Windows Runtime. These apps have all the power of conventional native applications and need to be just as secure. Fortunately, the platform was designed with security in mind and includes several security "guardrails" that, when combined with best practices, make it easy to create a secure app.</p>
+<h2 id="common-sources-of-data">Common sources of data</h2>
+<p>Windows Store apps have access to the vast sources of data that exist on the web today. Each of these sources of data requires secure handling by developers and should always be validated to ensure that malicious scripts or other dangerous content can't compromise the app.</p>
+<p>You even need to check for and remove malicious code in data that comes from a trusted source, such as a back-end web service. The data might be modified in transit, or the back-end service itself might have been compromised. To ensure the security of the app and to protect its users, check all data that the app receives from the network.</p>
+<p>The first step to ensure security is to identify the points where data flows into the app. Here are some common sources of data that could potentially compromise your app:</p>
+<ul>
+<li>HTML Document Object Model (DOM) APIs:
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh453379" data-linktype="external"><strong>XMLHttpRequest</strong></a> content</li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-edge/webview" data-linktype="absolute-path"><strong>invokeScriptAsync (HTML)</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Dn299342" data-linktype="external"><strong>InvokeScriptAsync (XAML)</strong></a></li>
+</ul>
+</li>
+<li>HTML5 APIs
+<ul>
+<li>PostMessage content</li>
+<li>WebSocket content</li>
+</ul>
+</li>
+<li>Windows Runtime APIs
+<ul>
+<li>SMS messages</li>
+<li>RSS and atom content</li>
+</ul>
+</li>
+</ul>
+<p>These are just a few examples of untrusted data sources. The first step in securing your app is to take an inventory of the data that originates from the network.</p>
+<h2 id="security-contexts-and-script-filtering">Security contexts and script filtering</h2>
+<p>The infrastructure for Windows Store apps using JavaScript was designed to help developers avoid common security issues that can result from the unsafe handling of untrusted data. One new feature that can help improve security is support for local and web contexts. These contexts enable developers to design their apps from the ground up to segregate untrusted content, such as remote JavaScript, from trusted code and data included in the app's package.</p>
+<p>Standard frame isolation separates the web and local contexts, and their contexts are determined automatically based on the origin of the content. For example, content referred via the <code>ms-appx://</code> protocol is automatically loaded into a local context frame, while remote web content loaded by an <a href="https://msdn.microsoft.com/en-us/library/Hh465955" data-linktype="external"><strong>iframe</strong></a> is always loaded in the web context. The two contexts have different security properties and access levels (described in <a href="hh465373(v=win.10).html" data-linktype="relative-path">Features and restrictions by context</a>). While the two contexts have different access levels, convenient intra-frame communication is available using the <a href="https://msdn.microsoft.com/en-us/library/Hh441295" data-linktype="external"><strong>postMessage</strong></a> infrastructure.</p>
+<p>The automatic script filtering of the DOM methods drops any dynamic content that is considered unsafe and prevents it from being injected into the DOM, while allowing benign markup to remain intact. If the content is intended to be added to an existing DOM element, it's safe to use the <a href="https://msdn.microsoft.com/en-us/library/Hh780068" data-linktype="external"><strong>innerText</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/Hh780114" data-linktype="external"><strong>outerText</strong></a> properties to add the content.</p>
+<p><strong>Security Warning:</strong> Note that automatically filter scripting is not applied when you use <a href="https://msdn.microsoft.com/en-us/library/Hh780068" data-linktype="external"><strong>innerText</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh780114" data-linktype="external"><strong>outerText</strong></a> to set the text of a <a href="https://msdn.microsoft.com/en-us/library/Hh453476" data-linktype="external"><strong>script</strong></a> element.</p>
+<p>While automatic script filtering is a great "guardrail" that can prevent unexpected security attacks from harming the user, don't let it be your app's only defense. When automatic script filtering blocks content, it throws an error that can affect the user experience. Also, third-party libraries that work with data might use APIs that aren't automatically filtered, which can lead to security issues. It's a best practice to avoid relying on automatic script filtering as a universal defense and instead perform proactive filtering within your code. Performing explicit filtering of untrusted data is the best way to ensure that your app remains safe.</p>
+<h2 id="validate-the-origin-of-invokescriptasync-and-postmessage-data">Validate the origin of invokeScriptAsync and postMessage data</h2>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/BR227702" data-linktype="external"><strong>WebView</strong></a> (XAML) and <a href="https://learn.microsoft.com/en-us/microsoft-edge/webview" data-linktype="absolute-path"><strong>x-ms-webview</strong></a> (HTML) controls have methods similar to the <a href="https://msdn.microsoft.com/en-us/library/Hh441295" data-linktype="external"><strong>postMessage</strong></a> method for an <a href="https://msdn.microsoft.com/en-us/library/Hh465955" data-linktype="external"><strong>iframe</strong></a> that allows for communication across contexts. The <a href="https://msdn.microsoft.com/en-us/library/Dn299342" data-linktype="external"><strong>InvokeScriptAsync (XAML)</strong></a> and <a href="https://learn.microsoft.com/en-us/microsoft-edge/webview" data-linktype="absolute-path"><strong>invokeScriptAsync (HTML)</strong></a>.md) methods are the primary way to transfer data between the local and web contexts in a Windows Store app.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/Hh441295" data-linktype="external"><strong>postMessage</strong></a> method is the primary way to transfer data between the local and web contexts in a Windows Store app using JavaScript app. Instead of using the script element or hacking across domains to create mash-up apps (apps that combine data from different sources on the web), use <strong>postMessage</strong>. Using frame-based separation between local and remote sources enables developers to include remote content, such as maps or advertisements, while keeping the document and resource access isolated by using the same-origin policy.</p>
+<p>To safely use <a href="https://msdn.microsoft.com/en-us/library/Hh441295" data-linktype="external"><strong>postMessage</strong></a> and <strong>invokeScriptAsync</strong> methods to pass messages between local and remote documents, check the source origin of a <strong>postMessage</strong> or <strong>invokeScriptAsync</strong> response before using the data. This is necessary because many apps include multiple remote <a href="https://msdn.microsoft.com/en-us/library/Hh465955" data-linktype="external"><strong>iframe</strong></a> or <strong>WebView</strong> elements, each with a different origin and trust level. Typically, an app uses a single <a href="https://msdn.microsoft.com/en-us/library/Hh831225" data-linktype="external"><strong>onmessage</strong></a> handler function for each page that handles messages from all the <strong>iframe</strong> or <strong>WebView</strong> elements on that page.</p>
+<p>This example shows how to call the <a href="https://learn.microsoft.com/en-us/microsoft-edge/webview" data-linktype="absolute-path"><strong>invokeScriptAsync (HTML)</strong></a> method.</p>
+<pre><code class="lang-javascript">// The application is calling for a specific function inside of the webview
+var asyncOp = webView.invokeScriptAsync(“startAnimation”, “500”);
+    
+asyncOp.oncomplete = function(e){
+    // Even though the risk is less with the invokeScript message
+    // still make sure not to use eval on the return value.
+}
+
+asyncOp.start();
+</code></pre>
+<p>This example shows how to call the <a href="https://msdn.microsoft.com/en-us/library/Dn299342" data-linktype="external"><strong>InvokeScriptAsync (XAML)</strong></a> method.</p>
+<pre><code class="lang-csharp">async void webview_DOMContentLoaded(WebView sender, WebViewDOMContentLoadedEventArgs args)
+{
+    var operation = await webview.InvokeScriptAsync("startAnimation", new string[] { "500" });
+
+    if (operation == "success")
+    {
+        // Handle the message.
+    }
+} 
+</code></pre>
+<p>To improve the security of the <strong>WebView</strong> controls, we’ve restricted when the <strong>window.external.notify()</strong> function can be used from <strong>WebView</strong> content. These restrictions prevent untrusted content, or content that has been tampered with, from sending messages that are executed without validation to the host. For content to be able to send notifications one of the following conditions must be true:</p>
+<ul>
+<li>The source of the page is from the local system via <a href="https://msdn.microsoft.com/en-us/library/BR227711" data-linktype="external"><strong>NavigateToString</strong></a>, <strong>NavigateToStream</strong> or <strong>ms-appx-web:///</strong>.</li>
+<li>The source of the page is delivered via <strong>https://</strong> and the site domain name is listed in the <strong>Content URIs</strong> section of the app package manifest.</li>
+</ul>
+<p>For example:</p>
+<pre><code class="lang-javascript">webview.addEventListener("MSWebViewScriptNotify", handleScriptNotifyEvents);
+function handleScriptNotifyEvents(e) {
+        if (e.callingUri === "https://msgnotify.example.net/") {
+            if(e.value === "msg1")
+            {
+                // Process the message.);
+            }
+        }
+    }
+</code></pre>
+<pre><code class="lang-csharp">webview.ScriptNotify += webview_ScriptNotify;
+webview.Navigate(new Uri("https://msgnotify.sample.net/"));
+void webview_ScriptNotify(object sender, NotifyEventArgs e)
+{
+    if (e.CallingUri == new Uri("https://msgnotify.sample.net/"))
+    {
+        if (e.Value == "msg1")
+        {
+            // Process the message.
+        }
+    }
+}
+</code></pre>
+<p>This example shows two versions of an <a href="https://msdn.microsoft.com/en-us/library/Hh831225" data-linktype="external"><strong>onmessage</strong></a> handler: the first is not secure and the second one is secure.</p>
+<pre><code class="lang-javascript">// This message handler is not secure because it does not implement an origin check
+window.addEventListener('message', function (e) { 
+    div.innerHTML = window.toStaticHTML(e.data); 
+}, false);
+
+// Secure message handler, validates message domain origin 
+window.addEventListener('message', function (e) {
+    if (e.origin === 'http://data.contoso.com') { 
+        div.innerHTML = window.toStaticHTML(e.data); 
+    }
+}, false);
+</code></pre>
+<p>In most cases, an app wants to accept messages from one or two <a href="https://msdn.microsoft.com/en-us/library/Hh465955" data-linktype="external"><strong>iframe</strong></a> elements that send map coordinates or other legitimate mash-up content, while it rejects other message content from untrusted entities, such as advertisements or comment streams. Filtering messages by origin is a great way to reduce the attack surface of an app and ensure that untrusted data is rejected. Make sure to check the origin of your data whenever you handle the <a href="https://msdn.microsoft.com/en-us/library/Hh831225" data-linktype="external"><strong>onmessage</strong></a> event.</p>
+<h2 id="automatic-script-filtering">Automatic script filtering</h2>
+<p>Always perform script filtering and validation on untrusted data sources. How you validate the data depends on what the data is for. To add simple, static data to the DOM, use DOM APIs that ignore dynamic elements. This approach lets you display the content safely, because any script or dynamic elements in the data are displayed as simple text, rather than being interpreted as code. You can use methods such as <a href="https://msdn.microsoft.com/en-us/library/Hh465804" data-linktype="external"><strong>createTextNode</strong></a> to populate an element with the untrusted data, which can then be added to the document DOM by calling <a href="https://msdn.microsoft.com/en-us/library/Hh465756" data-linktype="external"><strong>appendChild</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/Hh453064" data-linktype="external"><strong>importNode</strong></a>. If the content is intended to be added to an existing DOM element, it's safe to use the <a href="https://msdn.microsoft.com/en-us/library/Hh780068" data-linktype="external"><strong>innerText</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/Hh780114" data-linktype="external"><strong>outerText</strong></a> properties to add the content.</p>
+<p>This example adds dynamic content in a way that isn't secure.</p>
+<pre><code class="lang-javascript">// Do not use this code.
+// Avoid adding untrusted dynamic content
+// Unsafe method 1
+var myDiv = document.createElement("div");
+myDiv.innerHTML = xhr.responseText 
+document.body.appendChild(myDiv);
+
+// Unsafe method 2
+document.writeln(xhr.responseText);
+</code></pre>
+<p>The next example shows the secure way to add the content:</p>
+<pre><code class="lang-javascript">// Forcing untrusted content into static text is safe
+
+// method 1
+var myDiv = document.createElement("div");
+myDiv.innerText = xhr.responseText 
+document.body.appendChild(myDiv);
+
+// method 2
+var myData = document.createTextNode(xhr.responseText);
+document.body.appendChild(myData);
+
+// method3
+var oDiv = document.getElementById("div1");
+oDiv.outerText = xhr.responseText;
+</code></pre>
+<p>When the untrusted data contains markup, use the <a href="https://msdn.microsoft.com/en-us/library/Hh466094" data-linktype="external"><strong>window.toStaticHTML</strong></a> DOM method to filter out unsafe markup while keeping safe data intact.</p>
+<pre><code class="lang-javascript">// The untrusted data contains unsafe dynamic content
+var unTrustedData = "&lt;img src='https://www.contoso.com/logo.jpg' on-click='calltoUnsafeCode();'/&gt;";
+
+// Safe dynamic content can be added to the DOM without introducing errors
+var safeData = window.toStaticHTML(unTrustedData);
+
+// The content of the data is now 
+// "&lt;img src='https://www.contoso.com/logo.jpg'/&gt;" 
+// and is safe to add because it was filtered
+document.write(safeData);
+</code></pre>
+<h2 id="bypassing-automatic-script-filtering">Bypassing automatic script filtering</h2>
+<p>DOM APIs that enable you to inject dynamic markup are automatically filtered, but explicit execution inputs, such as <code>eval</code>, are not. You can use eval to bypass automatic filtering and execute dynamic script that you know is safe. Here's a list of script execution methods that the system doesn't automatically filter for unsafe content:</p>
+<ul>
+<li>eval</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh770715" data-linktype="external"><strong>execScript</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh453490" data-linktype="external"><strong>setTimeout</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh453487" data-linktype="external"><strong>setInterval</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh767331" data-linktype="external"><strong>MSApp.execUnsafeLocalFunction</strong></a></li>
+</ul>
+<p>Because the system does provide automatic filtering to these methods, don't use them to execute untrusted data without filtering or encoding it yourself first.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/Hh767331" data-linktype="external"><strong>MSApp.execUnsafeLocalFunction</strong></a> API enables a function to bypass the automatic script filtering that is normally applied to dynamic markup content in the local context. This is helpful when you want to use a markup-generating template library, such as JQuery, that would otherwise be impeded by automatic filtering.</p>
+<p>As is the case when using the eval method, using <a href="https://msdn.microsoft.com/en-us/library/Hh767331" data-linktype="external"><strong>MSApp.execUnsafeLocalFunction</strong></a> to processes untrusted data sources can lead to security issues. Security problems are possible because the template libraries may internally write the untrusted data to the document. When in doubt about the origins of any data, use a safe encoding library or the <a href="https://msdn.microsoft.com/en-us/library/Hh466094" data-linktype="external"><strong>toStaticHTML</strong></a> method to ensure that data is stripped of unsafe elements and code.</p>
+<h2 id="using-secure-parsers">Using secure parsers</h2>
+<p>Using the JavaScript eval method to generate a local JavaScript object from a server side JavaScript Object Notation (JSON) response is a common, but dangerous, web development practice. This example uses the eval method to process JSON data:</p>
+<pre><code class="lang-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div id="foo"&gt;&lt;/div&gt;
+    &lt;script type="text/javascript"&gt;
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "https://contoso.com/json.js", false);
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4) {
+                if (xhr.status == 200) {
+
+                             // DO NOT USE, UNSAFE
+                    var myObject = eval('(' + xhr.responseTxt + ')');
+                }
+            }
+        };
+        xhr.send();
+     &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>A security issue can occur if an attacker uses active eavesdropping to tamper with the data you pass to the eval method. Instead of using eval, use the JSON.parse DOM method to convert the JSON text to an object. The JSON.parse method rejects any non-JSON script that could introduce an attack.</p>
+<p>The next example uses the JSON.parse method instead of eval.</p>
+<pre><code class="lang-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div id="foo"&gt;&lt;/div&gt;
+    &lt;script type="text/javascript"&gt;
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "http://remote-server.com/json.js", false);
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4) {
+                if (xhr.status == 200) {
+                    var myObject = JSON.parse(xhr.responseText);
+                }
+            }
+        };
+        xhr.send();
+     &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2 id="protect-sensitive-data">Protect sensitive data</h2>
+<p>Make sure that your app handles sensitive data properly. To maintain safe custody of user data, use SSL whenever sensitive data is sent back and forth to remote servers. Security attack tools are widely available. Assume that parties with malicious intent will inevitably seek to attack any app that is not using SSL so that they can intercept private data.</p>
+<p>In addition to privacy protection, SSL provides benefits for the integrity of applications. SSL keeps attackers from tampering with JSON or other network data streams. It's critical to protect the integrity of your traffic when you pass network data to Windows Runtime APIs, because these APIs can access the user's system.</p>
+<h2 id="require-https-connections">Require HTTPS connections</h2>
+<p>It's easy to force all remote content to be transmitted and received through Secure Hypertext Transfer Protocol (HTTPS). You just add a simple HTML meta tag to your start page, like this:</p>
+<pre><code class="lang-html">&lt;meta name="ms-https-connections-only" content="true"/&gt;
+</code></pre>
+<p>Adding this meta-tag causes any non-HTTPS navigation to throw an error and protects the user from connection tampering, such as Domain Name System (DNS) cache poisoning or Address Resolution Protocol (ARP) cache spoofing.</p>
+<p>Windows Store apps using JavaScript support private certificate bundling with the application package for those developers that don't have an existing PKI infrastructure.</p>
+<h2 id="using-the-xdomainrequest">Using the XDomainRequest</h2>
+<p>Unlike conventional browsers, local script and markup in the Windows Store apps using JavaScript have unrestricted cross-domain access to web services when using use <a href="https://msdn.microsoft.com/en-us/library/Hh453379" data-linktype="external"><strong>XMLHttpRequest</strong></a>. By default, <strong>XMLHttpRequest</strong> makes cookie-authenticated requests to a given site when interacting with a web service or obtaining JSON data. The usage of cookies with cross-domain requests introduces two security vulnerabilities:</p>
+<ul>
+<li>If the app is compromised, attackers can gain access to the cookies for all sites authenticated to the local context.</li>
+<li>Any non-SSL <a href="https://msdn.microsoft.com/en-us/library/Hh453379" data-linktype="external"><strong>XMLHttpRequest</strong></a> traffic might be intercepted.</li>
+</ul>
+<p>Because of these issues, only use <a href="https://msdn.microsoft.com/en-us/library/Hh453379" data-linktype="external"><strong>XMLHttpRequest</strong></a> when you need authenticated access, and be sure to use it over an SSL connection. If you don't need authenticated access, use the<a href="https://msdn.microsoft.com/en-us/library/Hh767443" data-linktype="external"><strong>XDomainRequest</strong></a> instead. <strong>XDomainRequest</strong> allows for cross-origin traffic similar to an <strong>XMLHttpRequest</strong> but doesn't use cookies or referrer headers. This increases both the security and privacy of cross-domain requests, leading to an all-around safer app.</p>
+<h2 id="restrict-navigation-domains">Restrict navigation domains</h2>
+<p>An app's navigation domain is set by its app manifest, which lives inside the app's package. Restricting the list of possible navigation domains is important to avoid the possibility that attackers might redirect a user’s application session to a domain that they can control, so that they can perform phishing attacks or other harmful activities.</p>
+<p>A simple best practice is to avoid using wildcards when including URIs, because many sub-domains of large web services provide the ability to host arbitrary pages or other content that an attacker might take advantage of. For more info, see <a href="https://msdn.microsoft.com/en-us/library/BR211416" data-linktype="external"><strong>ApplicationContentUriRules</strong></a>.</p>
+<h2 id="use-the-webview-control-where-possible">Use the WebView control where possible</h2>
+<p>The <strong>WebView</strong> control has more security measures in place than a traditional <a href="https://msdn.microsoft.com/en-us/library/Hh465955" data-linktype="external"><strong>iframe</strong></a>, so utilizing this control for hosting web content will minimize the chances of arbitrary web content compromising app code. The <strong>WebView</strong> provides the same security features for Windows Store apps using HTML/JavaScript and those using XAML. By using <a href="https://msdn.microsoft.com/en-us/library/BR211416" data-linktype="external"><strong>ApplicationContentUriRules</strong></a> in the package manifest, a developer can allow communication between the <strong>WebView</strong> control and the hosting app. In addition there are ways to communicate with local content. For more information on the communication see <a href="https://blogs.windows.com/windows/b/appbuilder/archive/2013/07/17/what-s-new-in-webview-in-windows-8-1.aspx" data-linktype="external">What's new in WebView in Windows 8.1</a>, and <a href="https://blogs.windows.com/windows/b/appbuilder/archive/2013/10/01/blending-apps-and-sites-with-the-html-x-ms-webview.aspx" data-linktype="external">Blending apps and sites with the HTML x-ms-webview</a>.</p>
+<h2 id="use-the-html5-sandbox-attribute-where-possible">Use the HTML5 sandbox attribute where possible</h2>
+<p>The HTML5 <a href="https://msdn.microsoft.com/en-us/library/Hh465955" data-linktype="external"><strong>iframe</strong></a><a href="https://msdn.microsoft.com/en-us/library/Hh441129" data-linktype="external"><strong>sandbox</strong></a> attribute imposes additional restrictions on the content in an <strong>iframe</strong>. Although the standard Windows Store app using JavaScript environment provides some security protections based on content origin, the <strong>sandbox</strong> attribute provides an additional layer of defense. This attribute helps developers restrict untrusted content within a page, such as advertisements or other arbitrary content. Adding the <strong>sandbox</strong> attribute prevents content from:</p>
+<ul>
+<li>Accessing to DOM of the parent page</li>
+<li>Executing scripts</li>
+<li>Embedding forms</li>
+<li>Reading or writing cookies</li>
+<li>Accessing local storage</li>
+<li>Accessing local SQL databases</li>
+</ul>
+<p>Using the sandbox attribute to restrict web content's access to your app can greatly increase the security of your app.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh465373(v=win.10).html" data-linktype="relative-path">Features and restrictions by context</a></p>
+<p><a href="https://msdn.microsoft.com/library/bb498012.aspx" data-linktype="external">Inspect your gadget</a></p>
+<p><a href="https://msdn.microsoft.com/security/aa973814.aspx" data-linktype="external">Anti-cross-site scripting library</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh441295" data-linktype="external"><strong>postMessage</strong></a></p>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-edge/webview" data-linktype="absolute-path"><strong>invokeScriptAsync (HTML)</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn299342" data-linktype="external"><strong>InvokeScriptAsync (XAML)</strong></a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh849625(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh849625(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh849625(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

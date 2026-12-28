@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guidance on using the App Specific Hardware ID (ASHWID) to implement per-device app logic - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750300(v=win.10).html">Device and sensors overviews</a><span class="oa-sep">&rsaquo;</span><span>Guidance on using the App Specific Hardware ID (ASHWID) to implement per-device app logic</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a oa-ancestor" href="hh750300(v=win.10).html">Device and sensors overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Motion and device orientation</span></li><li><span class="oa-a oa-nolink">Device protocol APIs (USB, Bluetooth, HID)</span></li><li><span class="oa-a oa-ancestor oa-nolink">Guidance on using the App Specific Hardware ID (ASHWID) to implement per-device app logic</span><ul class="oa-lvl"><li><a class="oa-a oa-current" href="jj553431(v=win.10).html" aria-current="page">Guidance on using the App Specific Hardware ID (ASHWID) to implement per-device app logic</a><ul class="oa-lvl"><li><a class="oa-a" href="jj835815(v=win.10).html">App Specific Hardware ID (ASHWID) cloud component</a></li></ul></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Guidance on using the App Specific Hardware ID (ASHWID) to implement per-device app logic</h1>
+<p>This topic shows how an app with a <a href="jj835815(v=win.10).html" data-linktype="relative-path">cloud component</a> may use the Application Specific Hardware Identifier (ASHWID for short) in conjunction with its back-end service to implement per-device logic. Apps that employ per-device licensing policies are examples of apps that belong to this category.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;This topic assumes a thorough understanding of cryptology and experience with content licensing.</p>
+<p>&nbsp;</p>
+<h2 id="introduction">Introduction</h2>
+<p>Windows Store apps are designed to easily share data and content across multiple devices. While consumers enjoy these experiences, content licensors often need a mechanism to limit content distribution to a fixed number of devices. Some apps such as content licensing apps need to conform to per-device licensing policies. In conjunction with a back-end cloud service, the Application Specific Hardware Identifier (ASHWID for short) provides a solution. The ASHWID provides a strong binding between the app/package and the device by representing several individual hardware characteristics. In order to protect user privacy, the ASHWID varies from app to app. Unless the underlying hardware has changed, two calls from the same app will result in identical ASHWIDs. However, the ASHWID changes if the hardware profile of the device changes, such as when the user unplugs a USB Bluetooth adapter. The back-end cloud service can verify the ASHWID and compare it with previously reported values. Though the ASHWID varies, it can be parsed to detect if the variance was simply due to a minor change such as an addition of memory to the system. The level of tolerance for variance is up to the implementation of the back-end cloud service. The specific elements that constitute the ASHWID and guidance on how to parse them is provided in subsequent sections.</p>
+<p>At a high-level, an app can follow these steps:</p>
+<ol>
+<li>In the app, the client code calls the <a href="https://msdn.microsoft.com/en-us/library/JJ160331" data-linktype="external"><strong>HardwareIdentification.GetPackageSpecificToken</strong></a> method and returns the ASHWID to the server back-end for the app.</li>
+<li>The cloud service verifies whether the value came from Windows and can be trusted.</li>
+<li>The cloud service compares the obtained ASHWID to previously recorded values provided by this user to determine whether they match and decides whether the device falls within the degree of tolerance allowed by the service.</li>
+<li>The cloud service either allows or disallows the use of its content on the particular device.</li>
+</ol>
+<h2 id="useful-terms">Useful terms</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Definitions used in this topic</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><span id="Package_ID"></span><span id="package_id"></span><span id="PACKAGE_ID"></span><a href="https://msdn.microsoft.com/library/br224668" data-linktype="external"><strong>Package ID</strong></a></p></td>
+<td><p>Consists of a 5 part tuple consisting of the package name, publisher, version, resource and <a href="https://msdn.microsoft.com/library/br241810" data-linktype="external"><strong>architecture</strong></a> (x86,x64,ARM or neutral).</p></td>
+</tr>
+<tr class="even">
+<td><p><span id="Package_full_name"></span><span id="package_full_name"></span><span id="PACKAGE_FULL_NAME"></span><a href="https://msdn.microsoft.com/library/br224671" data-linktype="external"><strong>Package full name</strong></a></p></td>
+<td><p>Concatenated Package ID with the publisher name hashed. ( &lt;package name&gt;_&lt;Version&gt;_&lt;Architecture&gt;_&lt; Resources&gt;_&lt;Base32(SHA256(Publisher))&gt;) e.g. microsoft.office_15.0.0.0_x86_en-us_tf9ntdy1vxe7p (the last term is the hash of the publisher) .</p></td>
+</tr>
+<tr class="odd">
+<td><p><span id="Package_family_name"></span><span id="package_family_name"></span><span id="PACKAGE_FAMILY_NAME"></span><a href="https://msdn.microsoft.com/library/br224670" data-linktype="external"><strong>Package family name</strong></a></p></td>
+<td><p>Package name concatenated with the hashed publisher name.</p></td>
+</tr>
+<tr class="even">
+<td><p><span id="Cryptographic_nonce"></span><span id="cryptographic_nonce"></span><span id="CRYPTOGRAPHIC_NONCE"></span>Cryptographic <a href="https://msdn.microsoft.com/en-us/library/Cc232136" data-linktype="external"><em>nonce</em></a></p></td>
+<td><p>In security engineering, a nonce is a number that is used only once. This is typically implemented as a random number that is large enough to reduce the probability of number reuse. A nonce is used in authentication protocols to prevent replay attacks. .</p></td>
+</tr>
+<tr class="odd">
+<td><p><span id="ASHWID"></span><span id="ashwid"></span>ASHWID</p></td>
+<td><p>App Specific Hardware ID.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="structure-of-an-ashwid">Structure of an ASHWID</h2>
+<p>An ASHWID encapsulates several individual hardware characteristics of the particular device on which an app is running. The ASHWID is deliberately designed to be different for each app/package so as to prevent system wide behavior targeting and to protect the user’s privacy. The ASHWID is not designed to enable platform wide advertising scenarios.</p>
+<p>An ASHWID is generated using the components that make up the device. Each component, when present, contributes to a section of the returned ASHIWD byte stream. Nine components are listed below:</p>
+<ol>
+<li>CPU ID of the processor</li>
+<li>Size of the memory</li>
+<li>Serial number of the disk device</li>
+<li>Network adapter (such as NIC MAC address)</li>
+<li>Audio adapter</li>
+<li>Docking station</li>
+<li>Bluetooth address</li>
+<li>Mobile broadband device ID</li>
+<li>BIOS</li>
+</ol>
+<p>An ASHWID may not comprise of exactly nine component IDs. Possible reasons include:</p>
+<ul>
+<li>The target hardware may not have exactly nine individual components. For example, your desktop is unlikely to have a docking station.</li>
+<li>The device may have multiple components of the same type. For example, there may be two audio adapters.</li>
+<li>Each physical disk drive contributes a component ID. A desktop system with 3 physical disk drives returns 3 component IDs.</li>
+<li>When connected to a docking station, a tablet returns the component IDs for the additional network (Ethernet) adapter and the audio adapter (from HDMI or the analog audio out port).</li>
+</ul>
+<p>As shown below, you can identify the section of the byte stream that represents each component.</p>
+<p>The byte stream consists of multiple groups of four bytes. The first two bytes contain the type of the component and the next two bytes contain the value. Use the table below to identify the type of each component:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Byte Stream representation</th>
+<th>Component</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1,0</td>
+<td>Processor</td>
+</tr>
+<tr class="even">
+<td>2,0</td>
+<td>Memory</td>
+</tr>
+<tr class="odd">
+<td>3,0</td>
+<td>Disk Device</td>
+</tr>
+<tr class="even">
+<td>4,0</td>
+<td>Network Adapter</td>
+</tr>
+<tr class="odd">
+<td>5,0</td>
+<td>Audio Adapter</td>
+</tr>
+<tr class="even">
+<td>6,0</td>
+<td>Docking Station</td>
+</tr>
+<tr class="odd">
+<td>7,0</td>
+<td>Mobile Broadband</td>
+</tr>
+<tr class="even">
+<td>8,0</td>
+<td>Bluetooth</td>
+</tr>
+<tr class="odd">
+<td>9,0</td>
+<td>System BIOS</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="sample-ashwids">Sample ASHWIDS</h3>
+<p>The order of enumeration of the different component IDs is not necessarily sequential. The following streams show a few sample ASHWIDs. Note that in the stream the number of component IDs as well as their order can vary.</p>
+<ul>
+<li><p><strong>7,0,124,215</strong>,3,0,206,143,8,0,128,55,5,0,12,222,5,0,128,255,6,0,1,0,4,0,20,22,4,0,48,155,1,0,250,155,2,0,162,217,9,0,92,101</p>
+<p>Mobile Broadband found on Samsung Intel Core i5 slate.</p>
+</li>
+<li><p>7,0,124,215,3,0,206,143,8,0,128,55,<strong>5,0,126,129,5,0,12,222,5,0,128,255</strong>,6,0,1,0,<strong>4,0,20,22,4,0,48,155,4,0,178,193</strong> ,1,0,250,155,2,0,162,217,9,0,92,101</p>
+<p>Three different audio adapters on the same device when docked and three different network adapters when docked.</p>
+</li>
+<li><p><strong>3,0,188,97,3,0,76,128,3,0,250,138</strong>,5,0,220,130,6,0,1,0,4,0,20,164,1,0,204,49,2,0,226,37,9,0,22,72</p>
+<p>Three different disks found on a desktop.</p>
+</li>
+<li><p>3,0,24,211 ,5,0,182,46,5,0,54,49,<strong>6,0,1,0</strong>,4,0,203,9,1,0,148,99,2,0,162,255,9,0,140,234</p>
+<p>Nvidia Tegra 3 device. You may notice that the stream " 6,0,1,0" corresponds to the docking station, regardless of device or form factor.</p>
+</li>
+</ul>
+<h2 id="generating-the-ashwid-on-the-client">Generating the ASHWID on the client</h2>
+<h3 id="using-the-api">Using the API</h3>
+<p><a href="https://msdn.microsoft.com/en-us/library/JJ160331" data-linktype="external"><strong>HardwareIdentification.GetPackageSpecificToken</strong></a> method provides a means for Windows Store apps to generate an ASHWID of the device they are running on. Two apps calling this API return different ASHWIDs on the same device. For a given app/package, the ASHWID is not affected by:</p>
+<ul>
+<li>OS re-installs</li>
+<li>A push button reset</li>
+<li>OS SKU upgrade</li>
+<li>Version updates for an app</li>
+<li>Changing users on the same device</li>
+</ul>
+<p>The cloud service component of a Windows Store app can validate that the ASHWID is genuine by using an optional nonce, the signature and the certificate. This WinRT API is available via a projection in every supported programming language.</p>
+<h3 id="using-an-optional-nonce">Using an optional nonce</h3>
+<p>An app has the option to pass in a cryptographic nonce as an input to the<a href="https://msdn.microsoft.com/en-us/library/JJ160331" data-linktype="external"><strong>GetPackageSpecificToken</strong></a> method. By providing a different nonce every time, the cloud has the ability to verify that the returned ASHWID actually came from Windows and was not replayed by the user. A nonce helps to validate the freshness of the ASHWID and provides mitigation against <a href="https://msdn.microsoft.com/en-us/library/Aa738652" data-linktype="external">replay attacks</a>. If a cloud service makes use of a nonce, it has a way to check whether the ASHWID was generated after the cloud service had sent the nonce. Passing in a null nonce is not recommended unless your cloud service is not concerned about replay attacks.</p>
+<h3 id="sample-client-side-code">Sample client side code</h3>
+<p>See <a href="https://msdn.microsoft.com/en-us/library/JJ160331" data-linktype="external"><strong>HardwareIdentification.GetPackageSpecificToken</strong></a> for examples of client side code to create an ASHWID.</p>
+<h2 id="processing-the-ashwid-in-the-cloud">Processing the ASHWID in the cloud</h2>
+<h3 id="accounting-for-hardware-drift">Accounting for hardware drift</h3>
+<p>The components that make up a device can change. This change is referred to as ‘hardware drift’. The ASHWID from a given device may change for a variety of reasons depending on when it is queried:</p>
+<ul>
+<li>Users may decide to upgrade or augment their existing devices resulting in a change in the components that affect the ASHWID.</li>
+<li>Users may temporarily connect peripherals to their devices that add to the list of components.</li>
+<li>Power management devices (for slates and devices running on ARM processors) might switch off certain hardware components to conserve battery life.</li>
+</ul>
+<p>Hardware drift is the reason why the app should not consume the ASHWID byte stream as is. If a few hardware components change or are switched off, the API returns a different ASHWID. The app risks the possibility of incorrectly identifying the same device as a new device. Here are some plausible scenarios that may cause hardware drift:</p>
+<ul>
+<li>Towards the end of the day, a user wants to make the battery last until she gets home, so she switches off Bluetooth and Wi-Fi, while keeping 3G/4G on for connectivity with the cloud.</li>
+<li>A user plugs in a USB 3G data card.</li>
+<li>The underlying OS/System on Chip power management may switch off certain cores.</li>
+</ul>
+<p>In each situation, one of the ways the app can account for hardware drift is to compute a score by attaching weights to each of the returned component IDs based on its business logic. The computed score must pass the threshold set by the cloud component to be identified as the same device.</p>
+<p>Below is a simple illustration for just one way you can handle hardware drift within the cloud service:</p>
+<pre><code>If  [(Component_1_previous == Component_1_current) x Weight_1 + 
+(Component_2_previous == Component_2_current) x Weight_2 + 
+(Component_3_previous == Component_3_current) x Weight_3 + ……..
+(Component_n_previous == Component_n_current) x Weight_n]  
+&gt;= [Threshold_for_being_the_same_device]
+Then It_is_the_same_device  
+</code></pre>
+<h3 id="using-relative-weights-in-device-identification">Using relative weights in device identification</h3>
+<p>Relative weights depend on your business logic and what you determine to be an acceptable hardware drift. No explicit recommendations are made for the value of the weights. Some components are less likely to vary than others and deserve higher weights. For example, the BIOS is less likely to change than the audio adapter. Multiple disk drives may show up depending on the number of drives connected to the system. The component ID for the drive that the OS is installed on is less likely to change. The processor component ID on most x86/x86-64 systems is pretty stable. If you find that the docking station component returns the same component ID, it would make sense to assign a zero weight to it.</p>
+<h3 id="authenticating-the-ashwid-in-the-cloud">Authenticating the ASHWID in the cloud</h3>
+<p>The returned ASHWID is signed. This provides a means for the app to verify that the returned ASHWID came from Windows. Passing in a shifting nonce as input protects against replay attacks.</p>
+<p>The ASHWID is hashed using a private key in the client. The diagram below shows the format of the signature.</p>
+<p><img src="images/jj553431.ashwid-signature(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h3 id="certificate-revocation-lists">Certificate Revocation lists</h3>
+<p>There is a remote possibility that the private key is compromised. If this happens, your app (client or cloud) does not need to have extra code to update the key as long as you enable revocation checking for all certificates in the chain.</p>
+<h3 id="guidance-for-the-cloud-side-workflow">Guidance for the cloud side workflow</h3>
+<p>Here is a workflow that the developer of the cloud side component may follow. Upon receiving the certificate, signature and the hardware ID , these steps verify the authenticity of the ASHWID:</p>
+<ol>
+<li>Verify the trustworthiness and the validity of the certificate. This step assumes that the “Microsoft Assurance Designation Root 2011” root certificate is trusted on the cloud system. The root certificate needs to be manually added to the trusted root store on Windows-based servers.
+<ol>
+<li>Certificate blob has the PKCS#7 formatted certificate chain. Build and verify that the cert chain is trusted. Trust chain verification failures due to expired leaf cert should be ignored.</li>
+<li>Make sure the certificate chain is checked against revocation failures. It is recommended to ignore the revocation failures due to offline CDPs.</li>
+<li>Check to make sure the leaf certificate has the “1.3.6.1.4.1.311.10.5.40” EKU.</li>
+<li>Query the public key for the root certificate in the cert chain, and check it against the public key of the “Microsoft Assurance Designation Root 2011” root certificate to make sure they match.</li>
+</ol>
+</li>
+<li>Verify that the ASHWID is genuinely produced by trusted Windows code.
+<ol>
+<li><p>Signature blob is the signed blob of the SHA1 hash of the concatenation of the nonce (when present) and the ASHWID.</p>
+</li>
+<li><p>Use the leaf certificate to verify that the signed hash signature matches the original nonce that was sent from the cloud service and the received hardware byte stream.</p>
+</li>
+</ol>
+</li>
+</ol>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="jj835815(v=win.10).html" data-linktype="relative-path">App Specific Hardware ID (ASHWID) cloud component</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/JJ160332" data-linktype="external"><strong>HardwareToken</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/JJ160334" data-linktype="external"><strong>HardwareToken.Certificate</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/JJ160336" data-linktype="external"><strong>HardwareToken.Signature</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/JJ160330" data-linktype="external"><strong>HardwareIdentification</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/JJ160331" data-linktype="external"><strong>HardwareIdentification.GetPackageSpecificToken</strong></a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj553431(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj553431(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj553431(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples of how resources are chosen - Examples of how resources are chosen in the Resource Management System - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750302(v=win.10).html">Platform basics</a><span class="oa-sep">&rsaquo;</span><span>App resources and localization</span><span class="oa-sep">&rsaquo;</span><a href="hh710212(v=win.10).html">App resources and localization</a><span class="oa-sep">&rsaquo;</span><a href="jj552947(v=win.10).html">Resource Management System</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750302(v=win.10).html">Platform basics</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App capability declarations</span></li><li><span class="oa-a oa-nolink">App contracts and extensions</span></li><li><span class="oa-a oa-ancestor oa-nolink">App resources and localization</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh710212(v=win.10).html">App resources and localization</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj552947(v=win.10).html">Resource Management System</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="jj552943(v=win.10).html" aria-current="page">Examples of how resources are chosen</a></li><li><a class="oa-a" href="jj552945(v=win.10).html">MakePRI.exe command options</a></li><li><a class="oa-a" href="jj552946(v=win.10).html">MakePRI.exe configuration</a></li><li><a class="oa-a" href="jj552944(v=win.10).html">Format-specific indexers</a></li><li><a class="oa-a" href="dn636143(v=win.10).html">Interaction with design tools and Windows Phone apps</a></li></ul></li><li><a class="oa-a" href="jj655406(v=win.10).html">URI schemes</a></li><li><a class="oa-a" href="jj673578(v=win.10).html">Language matching</a></li><li><a class="oa-a" href="jj236471(v=win.10).html">NumeralSystem values</a></li><li><a class="oa-a" href="dn263115(v=win.10).html">International fonts</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">App data storage</span></li><li><span class="oa-a oa-nolink">File access and permissions</span></li></ul></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Examples of how resources are chosen in the Resource Management System</h1>
+<p>These are examples of how the Resource Management System chooses resource candidates based on a particular context.</p>
+<p>For a detailed description, see the <a href="jj552947(v=win.10).html" data-linktype="relative-path">ResourceContext</a> section of the <a href="jj552947(v=win.10).html" data-linktype="relative-path">Resource Management System</a> topic.</p>
+<h2 id="example-of-choosing-a-resource-candidate">Example of choosing a resource candidate</h2>
+<p>For these files:</p>
+<pre><code>en/images/logo.scale-180.jpg
+en/images/logo.scale-140.jpg
+en/images/logo.scale-100.jpg  
+fr/images/logo.scale-100.jpg
+fr/images/contrast-high/logo.scale-180.jpg
+fr/images/contrast-high/logo.scale-100.jpg
+de/images/logo.jpg
+</code></pre>
+<p>Suppose the settings in the current context are the following:</p>
+<pre><code>Application language: en-US; fr-FR;
+Scale: 100
+Contrast: Standard
+</code></pre>
+<p>The Resource Management System throws out three files because high contrast and the German language do not match the context defined by the settings. We are left with:</p>
+<pre><code>en/images/logo.scale-180.jpg
+en/images/logo.scale-140.jpg
+en/images/logo.scale-100.jpg  
+fr/images/logo.scale-100.jpg
+</code></pre>
+<p>For the remaining candidates, the Resource Management System uses the highest-priority context qualifier, language, to find that the English resources rank higher than the French ones in the settings:</p>
+<pre><code>en/images/logo.scale-180.jpg
+en/images/logo.scale-140.jpg
+en/images/logo.scale-100.jpg
+</code></pre>
+<p>Then the Resource Management System uses the second-highest priority context qualifier, scale, to determine the resource, so the resource returned is:</p>
+<pre><code>en/images/logo.scale-100.jpg
+</code></pre>
+<p>You can use the advanced <a href="https://msdn.microsoft.com/en-us/library/BR206045" data-linktype="external"><strong>ResolveAll</strong></a> method to retrieve all of the candidates in the order that they match the context settings. For the example above, <strong>ResolveAll</strong> returns candidates in the following order:</p>
+<pre><code>en/images/logo.scale-100.jpg  
+en/images/logo.scale-140.jpg
+en/images/logo.scale-180.jpg
+fr/images/logo.scale-100.jpg
+</code></pre>
+<h2 id="example-of-producing-a-fallback-choice">Example of producing a fallback choice</h2>
+<p>For these files:</p>
+<pre><code>en/images/logo.scale-180.jpg
+en/images/logo.scale-140.jpg
+en/images/logo.scale-100.jpg  
+fr/images/contrast-standard/logo.scale-180.jpg
+fr/images/contrast-standard/logo.scale-100.jpg
+de/images/contrast-standard/logo.jpg
+</code></pre>
+<p>Suppose the current settings are the following:</p>
+<pre><code>User language: de-DE;
+Scale: 100
+Contrast: High
+</code></pre>
+<p>All the files are thrown out because they do not match the context.</p>
+<p>So we go into a default pass, where the default (see <a href="jj552947(v=win.10).html" data-linktype="relative-path">Compiling resources (MakePRI.exe)</a>) during creation of the PRI file was:</p>
+<pre><code>Language: fr-FR;
+Scale: 100
+Contrast: Standard
+</code></pre>
+<p>This leaves all resources that either match the current user or the default.</p>
+<pre><code>fr/images/contrast-standard/logo.scale-180.jpg
+fr/images/contrast-standard/logo.scale-100.jpg
+de/images/contrast-standard/logo.jpg
+</code></pre>
+<p>Then Resource Management System uses the highest-priority context qualifier, language, to return the named resource with the highest score.</p>
+<pre><code>de/images/contrast-standard/logo.jpg
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="jj552947(v=win.10).html" data-linktype="relative-path">Resource Management System</a></p>
+<p><a href="jj552947(v=win.10).html" data-linktype="relative-path">Resource Management System, ResourceContext</a></p>
+<p><a href="jj552947(v=win.10).html" data-linktype="relative-path">Resource Management System, Compiling resources (MakePRI.exe)</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR206045" data-linktype="external"><strong>NamedResource.ResolveAll</strong></a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj552943(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj552943(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj552943(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

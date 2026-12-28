@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raising Events in Windows Runtime Components - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><a href="hh441572(v=vs.140).html">Windows Runtime components</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a oa-ancestor" href="hh441572(v=vs.140).html">Windows Runtime components</a><ul class="oa-lvl"><li><a class="oa-a" href="hh441569(v=vs.140).html">Creating Windows Runtime Components in C++</a></li><li><a class="oa-a" href="hh755833(v=vs.140).html">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a></li><li><a class="oa-a" href="br230301(v=vs.140).html">Creating Windows Runtime Components in C# and Visual Basic</a></li><li><a class="oa-a" href="hh779077(v=vs.140).html">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a></li><li><a class="oa-a" href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a></li><li><a class="oa-a oa-current" href="dn169426(v=vs.140).html" aria-current="page">Raising Events in Windows Runtime Components</a></li></ul></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Raising Events in Windows Runtime Components</h1>
+
+					<p>&nbsp;</p>
+<p>If your Windows Runtime component raises an event of a user-defined delegate type on a background thread (worker thread) and you want JavaScript to be able to receive the event, you can implement and/or raise it in one of these ways:</p>
+<ol>
+<li><p><a href="">(Option 1) Raise the event through the CoreDispatcher</a> to marshal the event to the JavaScript thread context. Although typically this is the best option, in some scenarios it might not provide the fastest performance.</p>
+</li>
+<li><p><a href="">(Option 2) Use EventHandler&lt;Object&gt; but lose type information</a> (but lose the event type information). If Option 1 is not feasible or its performance is not adequate, then this is a good second choice if loss of type information is acceptable.</p>
+</li>
+<li><p><a href="">(Option 3) Create your own proxy and stub</a> for the component. This option is the most difficult to implement, but it preserves type information and might provide better performance compared to Option 1 in demanding scenarios.</p>
+</li>
+</ol>
+<p>If you just raise an event on a background thread without using one of these options, a JavaScript client will not receive the event.</p>
+<h2 id="background">Background</h2>
+<p>All Windows Runtime components and apps are fundamentally COM objects, no matter what language you use to create them. In the Windows API, most of the components are <em>agile</em> COM objects that can communicate equally well with objects on the background thread and on the UI thread. If a COM object can’t be made agile, then it requires helper objects known as proxies and stubs to communicate with other COM objects across the UI thread-background thread boundary. (In COM terms, this is known as communication between thread apartments.)</p>
+<p>Most of the objects in the Windows API are either agile or have proxies and stubs built in. However, proxies and stubs can’t be created for generic types such as <a href="https://msdn.microsoft.com/library/br225997" data-linktype="external">Windows.Foundation.TypedEventHandler&lt;TSender, TResult&gt;</a> because they are not complete types until you provide the type argument. It's only with JavaScript clients that the lack of proxies or stubs becomes an issue, but if you want your component to be usable from JavaScript as well as from C++ or a .NET language, then you must use one of the following three options.</p>
+<h2 id="option-1-raise-the-event-through-the-coredispatcher">(Option 1) Raise the event through the CoreDispatcher</h2>
+<p>You can send events of any user-defined delegate type by using the <a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.core.coredispatcher.aspx" data-linktype="external">Windows.UI.Core.CoreDispatcher</a>, and JavaScript will be able to receive them. If you are unsure which option to use, try this one first. If latency between the event firing and the event handling becomes an issue, then try one of the other options.</p>
+<p>The following example shows how to use the CoreDispatcher to raise a strongly-typed event. Notice that the type argument is Toast, not Object.</p>
+<pre><code>
+public event EventHandler&lt;Toast&gt; ToastCompletedEvent;
+private void OnToastCompleted(Toast args)
+{
+    var completedEvent = ToastCompletedEvent;
+    if (completedEvent != null)
+    {
+        completedEvent(this, args);
+    }
+}
+
+public void MakeToastWithDispatcher(string message)
+{
+    Toast toast = new Toast(message);
+    // Assume you have a CoreDispatcher at class scope.
+    // Initialize it here, then use it from the background thread.
+    var window = Windows.UI.Core.CoreWindow.GetForCurrentThread();
+    m_dispatcher = window.Dispatcher;
+
+    Task.Run( () =&gt;
+    {
+        if (ToastCompletedEvent != null)
+        {
+            m_dispatcher.RunAsync(CoreDispatcherPriority.Normal,
+            new DispatchedHandler(() =&gt;
+            {
+                this.OnToastCompleted(toast);
+            })); // end m_dispatcher.RunAsync
+         }
+     }); // end Task.Run
+}
+</code></pre>
+<h2 id="option-2-use-eventhandlerltobjectgt-but-lose-type-information">(Option 2) Use EventHandler&amp;lt;Object&amp;gt; but lose type information</h2>
+<p>Another way to send an event from a background thread is to use <strong>Windows.Foundation.EventHandler&lt;Object&gt;</strong> as the type of the event. Windows provides this concrete instantiation of the generic type and provides a proxy and stub for it. The downside is that the type information of your event args and sender is lost. C++ and .NET clients must know through documentation what type to cast back to when the event is received. JavaScript clients don’t need the original type information. They find the arg properties, based on their names in the metadata.</p>
+<p>This example shows how to use <strong>Windows.Foundation.EventHandler&lt;Object&gt;</strong> in C#:</p>
+<pre><code>public sealed Class1
+{
+// Declare the event
+public event EventHandler&lt;Object&gt; ToastCompletedEvent;
+
+    // Raise the event
+    public async void MakeToast(string message)
+    {
+        Toast toast = new Toast(message);
+        // Fire the event from a background thread to allow this thread to continue 
+        Task.Run(() =&gt;
+        {
+            if (ToastCompletedEvent != null)
+            {
+                OnToastCompleted(toast);
+            }
+        });
+    }
+
+    private void OnToastCompleted(Toast args)
+    {
+        var completedEvent = ToastCompletedEvent;
+        if (completedEvent != null)
+        {
+            completedEvent(this, args);
+        }
+    }
+}
+</code></pre>
+<p>You consume this event on the JavaScript side like this:</p>
+<pre><code>toastCompletedEventHandler: function (event) {
+
+        var toastType = event.toast.toastType; 
+        document.getElementById("toasterOutput").innerHTML = "&lt;p&gt;Made " + toastType + " toast&lt;/p&gt;";
+    },
+</code></pre>
+<h2 id="option-3-create-your-own-proxy-and-stub">(Option 3) Create your own proxy and stub</h2>
+<p>For potential performance gains on user-defined event types that have fully-preserved type information, you have to create your own proxy and stub objects and embed them in your app package. Typically, you have to use this option only in rare situations where neither of the other two options are adequate. Also, there is no guarantee that this option will provide better performance than the other two options. Actual performance depends on many factors.&nbsp;Use the Visual Studio profiler or other profiling tools to measure actual performance in your application and determine whether the event is in fact a bottleneck.</p>
+<p>The rest of this article shows how to use C# to create a basic Windows Runtime component, and then use C++ to create a DLL for the proxy and stub that will enable JavaScript to consume a <a href="https://msdn.microsoft.com/library/br225997" data-linktype="external">Windows.Foundation.TypedEventHandler&lt;TSender, TResult&gt;</a> event that's raised by the component in an async operation. (You can also use C++ or Visual Basic to create the component. The steps that are related to creating the proxies and stubs are the same.) This walkthrough is based on <a href="https://code.msdn.microsoft.com/creating-a-windows-runtime-460a535f" data-linktype="external">Creating a Windows Runtime in-process component sample (C++/CX)</a> and helps explain its purposes.</p>
+<p>This walkthrough has these parts:</p>
+<ol>
+<li><p>: Here you will create two basic Windows Runtime classes. One class exposes an event of type <a href="https://msdn.microsoft.com/library/br225997" data-linktype="external">Windows.Foundation.TypedEventHandler&lt;TSender, TResult&gt;</a> and the other class is the type that's returned to JavaScript as the argument for <strong>TValue</strong>. These classes can't communicate with JavaScript until you complete the later steps.<a href="">No text is specified for bookmark or legacy link '#bkmk_CreateComponent'.</a></p>
+</li>
+<li><p>: This app activates the main class object, calls a method, and handles an event that's raised by the Windows Runtime component.<a href="">No text is specified for bookmark or legacy link '#bkmk_ProgramJavaScriptApp'.</a></p>
+</li>
+<li><p>: These are required by the tools that generate the proxy and stub classes.<a href="">No text is specified for bookmark or legacy link '#bkmk_GenerateGUIDs'.</a></p>
+</li>
+<li><p>: You then use the IDL file to generate the C source code for the proxy and stub.<a href="">No text is specified for bookmark or legacy link '#bkmk_GenerateProxyAndStub'.</a></p>
+</li>
+<li><p>&nbsp;<a href="">No text is specified for bookmark or legacy link '#bkmk_BuildDLL'.</a></p>
+</li>
+<li><p>: Register the proxy-stub objects so that the COM runtime can find them, and reference the proxy-stub DLL in the app project. <a href="">No text is specified for bookmark or legacy link '#bkmk_RegisterProxyAndStub'.</a></p>
+</li>
+</ol>
+<h3 id="to-create-the-windows-runtime-component">To create the Windows Runtime component</h3>
+<ol>
+<li><p>In Visual Studio, on the menu bar, choose <strong>File</strong> &gt; <strong>New Project</strong>. In the <strong>New Project</strong> dialog box, expand <strong>JavaScript</strong> &gt; <strong>Windows Store</strong> and then select <strong>Blank App</strong>. Name the project <strong>ToasterApplication</strong> and then choose the <strong>OK</strong> button.</p>
+</li>
+<li><p>Add a C# Windows Runtime component to the solution: In <strong>Solution Explorer</strong>, open the shortcut menu for the solution and then choose <strong>Add</strong> &gt; <strong>New Project</strong>. Expand <strong>Visual C#</strong> &gt; <strong>Windows Store</strong> and then select <strong>Windows Runtime Component</strong>. Name the project <strong>ToasterComponent</strong> and then choose the <strong>OK</strong> button. ToasterComponent will be the root namespace for the components you will create in later steps.</p>
+<p>In <strong>Solution Explorer</strong>, open the shortcut menu for the solution and then choose <strong>Properties</strong>. In the <strong>Property Pages</strong> dialog box, select <strong>Configuration Properties</strong> in the left pane, and then at the top of the dialog box, set <strong>Configuration</strong> to <strong>Debug</strong> and <strong>Platform</strong> to <strong>x86</strong>, <strong>x64</strong>, or <strong>ARM</strong>. Choose the <strong>OK</strong> button.</p>
+</li>
+</ol>
+<div class="IMPORTANT">
+<p>Important</p>
+<p><strong>Platform</strong> = <strong>Any CPU</strong> won’t work because it's not valid for the native-code Win32 DLL that you'll add to the solution later.</p>
+</div>
+<ol start="3">
+<li><p>In <strong>Solution Explorer</strong>, rename class1.cs to ToasterComponent.cs so that it matches the name of the project. Visual Studio automatically renames the class in the file to match the new file name.</p>
+</li>
+<li><p>In the .cs file, add a using directive for the Windows.Foundation namespace to bring <strong>TypedEventHandler</strong> into scope.</p>
+</li>
+<li><p>When you require proxies and stubs, your component must use interfaces to expose its public members. In ToasterComponent.cs, define an interface for the toaster, and another one for the Toast that the toaster produces.</p>
+</li>
+</ol>
+<div class="NOTE">
+<p>Note</p>
+<p>In C# you can skip this step. Instead, first create a class, and then open its shortcut menu and choose <strong>Refactor</strong> &gt; <strong>Extract Interface</strong>. In the code that's generated, manually give the interfaces public accessibility.</p>
+</div>
+<pre><code>    public interface IToaster
+        {
+            void MakeToast(String message);
+            event TypedEventHandler&lt;Toaster, Toast&gt; ToastCompletedEvent;
+    
+        }
+        public interface IToast
+        {
+            String ToastType { get; }
+        }
+
+The **IToast** interface has a string that can be retrieved to describe the type of toast. The **IToaster** interface has a method to make toast, and an event to indicate that the toast is made. Because this event returns the particular piece (that is, type) of toast, it's known as a typed event.
+</code></pre>
+<ol start="6">
+<li><p>Next, we need classes that implement these interfaces, and are public and sealed so that they are accessible from the JavaScript app that you'll program later.</p>
+<pre><code>public sealed class Toast : IToast
+    {
+        private string _toastType;
+
+        public string ToastType
+        {
+            get
+            {
+                return _toastType;
+            }
+        }
+        internal Toast(String toastType)
+        {
+            _toastType = toastType;
+        }
+
+    }
+    public sealed class Toaster : IToaster
+    {
+        public event TypedEventHandler&lt;Toaster, Toast&gt; ToastCompletedEvent;
+
+        private void OnToastCompleted(Toast args)
+        {
+            var completedEvent = ToastCompletedEvent;
+            if (completedEvent != null)
+            {
+                completedEvent(this, args);
+            }
+        }
+
+        public void MakeToast(string message)
+        {
+            Toast toast = new Toast(message);
+            // Fire the event from a thread-pool thread to enable this thread to continue 
+            Windows.System.Threading.ThreadPool.RunAsync(
+            (IAsyncAction action) =&gt;
+            {
+                if (ToastCompletedEvent != null)
+                {
+                    OnToastCompleted(toast);
+                }
+            });
+        }
+    }
+</code></pre>
+<p>In the preceding code, we create the toast and then spin up a thread-pool work item to fire the notification. Although the IDE might suggest that you apply the <strong>await</strong> keyword to the async call, it isn’t necessary in this case because the method doesn’t do any work that depends on the results of the operation.</p>
+</li>
+</ol>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>The async call in the preceding code uses <strong>ThreadPool.RunAsync</strong> solely to demonstrate a simple way to fire the event on a background thread. You could write this particular method as shown in the following example, and it would work fine because the .NET Task scheduler automatically marshals async/await calls back to the UI thread.</p>
+</div>
+<pre><code>    public async void MakeToast(string message)
+    {
+        Toast toast = new Toast(message)
+        await Task.Delay(new Random().Next(1000));
+        OnToastCompleted(toast);
+    }
+
+If you build the project now, it should build cleanly.
+</code></pre>
+<h3 id="to-program-the-javascript-app">To program the JavaScript app</h3>
+<ol>
+<li><p>Now we can add a button to the JavaScript app to cause it to use the class we just defined to make toast. Before we do this, we must add a reference to the ToasterComponent project we just created. In <strong>Solution Explorer</strong>, open the shortcut menu for the ToasterApplication project, choose <strong>Add</strong> &gt; <strong>References</strong>, and then choose the <strong>Add New Reference</strong> button. In the <strong>Add Reference</strong> dialog box, in the left pane under <strong>Solution</strong>, select the component project, and then in the middle pane, select ToasterComponent. Choose the <strong>OK</strong> button.</p>
+</li>
+<li><p>In <strong>Solution Explorer</strong>, open the shortcut menu for the ToasterApplication project and then choose <strong>Set as Startup Project</strong>.</p>
+</li>
+<li><p>At the end of the default.js file, add a namespace to contain the functions to call the component and be called back by it. The namespace will have two functions, one to make toast and one to handle the toast-complete event. The implementation of makeToast creates a Toaster object, registers the event handler, and makes the toast. So far, the event handler doesn’t do much, as shown here:</p>
+<pre><code class="lang-javascript">WinJS.Namespace.define("ToasterApplication", {
+        makeToast: function () {
+
+            var toaster = new ToasterComponent.Toaster();
+        //toaster.addEventListener("ontoastcompletedevent", ToasterApplication.toastCompletedEventHandler);
+        toaster.ontoastcompletedevent = ToasterApplication.toastCompletedEventHandler;
+        toaster.makeToast("Peanut Butter");
+
+        },
+
+        toastCompletedEventHandler: function (event) {
+            // The sender of the event (the delegate’s first type parameter)
+            // is mapped to event.target. The second argument of the delegate
+            // is contained in event, which means event in this case is a 
+            // Toast class, with a toastType string.
+            var toastType = event.toastType;
+
+            document.getElementById("toasterOutput").innerHTML = "&lt;p&gt;Made " + toastType + " toast&lt;/p&gt;";
+        },
+
+    }); 
+</code></pre>
+</li>
+<li><p>The makeToast function must be hooked up to a button. Update default.html to include a button and some space to output the result of making toast:</p>
+<pre><code class="lang-html">&lt;body&gt;
+    &lt;h1&gt;Click the button to make toast&lt;/h1&gt;
+    &lt;button onclick="ToasterApplication.makeToast()"&gt;Make Toast!&lt;/button&gt;
+    &lt;div id="toasterOutput"&gt;
+        &lt;p&gt;No Toast Yet...&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+</code></pre>
+<p>If we weren’t using a <strong>TypedEventHandler</strong>, we would now be able to run the app on the local machine and click the button to make toast. But in our app, nothing happens. To find out why, let’s debug the managed code that fires the ToastCompletedEvent. Stop the project, and then on the menu bar, choose <strong>Debug</strong> &gt; <strong>Toaster Application properties</strong>. Change <strong>Debugger Type</strong> to <strong>Managed Only</strong>. Again on the menu bar, choose <strong>Debug</strong> &gt; <strong>Exceptions</strong>, and then select <strong>Common Language Runtime Exceptions</strong>.</p>
+<p>Now run the app and click the make-toast button. The debugger catches an invalid cast exception. Although it’s not obvious from its message, this exception is occurring because proxies are missing for that interface.</p>
+<p><img src="images/dn169426.67bf4299-df66-4f73-814c-150f5bd433f4(vs.140).jpeg" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<p>The first step in creating a proxy and stub for a component is to add a unique ID or GUID to the interfaces. However, the GUID format to use differs depending on whether you're coding in C#, Visual Basic, or another .NET language, or in C++.</p>
+<h3 id="to-generate-guids-for-the-components-interfaces">To generate GUIDs for the component's interfaces</h3>
+<ul>
+<li><p><strong>For C#, Visual Basic, or other .NET languages:</strong></p>
+<ol>
+<li><p>On the menu bar, choose <strong>Tools</strong> &gt; <strong>Create GUID</strong>. In the dialog box, select <strong>5. [Guid(“xxxxxxxx-xxxx...xxxx)]</strong>. Choose the <strong>New GUID</strong> button and then choose the <strong>Copy</strong> button.</p>
+</li>
+<li><p>Go back to the interface definition, and then paste the new GUID just before the <strong>IToaster</strong> interface, as shown in the following example. (Don't use the GUID in the example. Every unique interface should have its own GUID.)</p>
+<pre><code>[Guid("FC198F74-A808-4E2A-9255-264746965B9F")]
+    public interface IToaster...
+</code></pre>
+</li>
+<li><p>Add a using directive for the <strong>System.Runtime.InteropServices</strong> namespace.</p>
+</li>
+<li><p>Repeat these steps for the <strong>IToast</strong> interface.</p>
+</li>
+</ol>
+</li>
+<li><p><strong>For C++:</strong></p>
+<ol>
+<li><p>On the menu bar, choose <strong>Tools</strong> &gt; <strong>Create GUID</strong>. In the dialog box, select <strong>3. static const struct GUID = {...}</strong>. Choose the <strong>New GUID</strong> button and then choose the <strong>Copy</strong> button.</p>
+<p><img src="images/dn169426.10a74dcb-5061-4869-ac15-f60b2346f516(vs.140).jpeg" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Paste the GUID just before the <strong>IToaster</strong> interface definition. After you paste, the GUID should resemble the following example. (Don't use the GUID in the example. Every unique interface should have its own GUID.)</p>
+<pre><code>// {F8D30778-9EAF-409C-BCCD-C8B24442B09B}
+    static const GUID &lt;&lt;name&gt;&gt; = { 0xf8d30778, 0x9eaf, 0x409c, { 0xbc, 0xcd, 0xc8, 0xb2, 0x44, 0x42, 0xb0, 0x9b } };
+</code></pre>
+</li>
+<li><p>Add a using directive for <strong>Windows.Foundation.Metadata</strong> to bring <strong>GuidAttribute</strong> into scope.</p>
+</li>
+<li><p>Now manually convert the const GUID to a GuidAttribute so that it's formatted as shown in the following example. Notice that the curly braces are replaced with brackets and parentheses, and the trailing semicolon is removed.</p>
+<pre><code>// {E976784C-AADE-4EA4-A4C0-B0C2FD1307C3}
+    [GuidAttribute(0xe976784c, 0xaade, 0x4ea4, 0xa4, 0xc0, 0xb0, 0xc2, 0xfd, 0x13, 0x7, 0xc3)]
+    public interface IToaster
+    {...
+</code></pre>
+</li>
+<li><p>Repeat these steps for the <strong>IToast</strong> interface.</p>
+</li>
+</ol>
+</li>
+</ul>
+<p>Now that the interfaces have unique IDs, we can create an IDL file by feeding the .winmd file into the <strong>winmdidl</strong> command-line tool, and then generate the C source code for the proxy and stub by feeding that IDL file into the MIDL command-line tool. Visual Studio do this for us if we create post-build events as shown in the following steps.</p>
+<h3 id="to-generate-the-proxy-and-stub-source-code">To generate the proxy and stub source code</h3>
+<ol>
+<li><p>To add a custom post-build event, in <strong>Solution Explorer</strong>, open the shortcut menu for the ToasterComponent project and then choose <strong>Properties</strong>. In the left pane of the property pages, select <strong>Build Events</strong>, and then choose the <strong>Edit Post-build</strong> button. Add the following commands to the post-build command line. (The batch file must be called first to set the environment variables to find the <strong>winmdidl</strong> tool.)</p>
+<pre><code>call "$(DevEnvDir)..\..\vc\vcvarsall.bat" $(PlatformName)
+winmdidl /outdir:output "$(TargetPath)"
+midl /metadata_dir "%WindowsSdkDir%References\CommonConfiguration\Neutral" /iid "$(ProjectDir)$(TargetName)_i.c" /env win32 /h "$(ProjectDir)$(TargetName).h" /winmd "Output\$(TargetName).winmd" /W1 /char signed /nologo /winrt /dlldata "$(ProjectDir)dlldata.c" /proxy "$(ProjectDir)$(TargetName)_p.c" "Output\$(TargetName).idl"
+
+
+</code></pre>
+</li>
+</ol>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>For an ARM or x64 project configuration, change the MIDL /env parameter to x64 or arm32.</p>
+</div>
+<ol start="2">
+<li><p>To make sure the IDL file is regenerated every time the .winmd file is changed, change <strong>Run the post-build event</strong> to <strong>When the build updates the project output</strong>.</p>
+<p>The <strong>Build Events</strong> property page should resemble this:</p>
+<p><img src="images/dn169426.8f75cb52-8653-4721-bb79-be341ee06f19(vs.140).jpeg" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Rebuild the solution to generate and compile the IDL.</p>
+<p>You can verify that MIDL correctly compiled the solution by looking for ToasterComponent.h, ToasterComponent_i.c, ToasterComponent_p.c, and dlldata.c in the ToasterComponent project directory.</p>
+</li>
+</ol>
+<h3 id="to-compile-the-proxy-and-stub-code-into-a-dll">To compile the proxy and stub code into a DLL</h3>
+<ol>
+<li><p>Now that you have the required files, you can compile them to produce a DLL, which is a C++ file. To make this as easy as possible, add a new project to support building the proxies. Open the shortcut menu for the ToasterApplication solution and then choose <strong>Add</strong> &gt; <strong>New Project</strong>. In the left pane of the <strong>New Project</strong> dialog box, expand <strong>Visual C++</strong> &gt; <strong>Windows Store</strong>, and then in the middle pane, select <strong>DLL (Windows Store apps)</strong>. (Notice that this is NOT a C++ Windows Runtime Component project.) Name the project <strong>Proxies</strong> and then choose the <strong>OK</strong> button. These files will be updated by the post-build events when something changes in the C# class.</p>
+</li>
+<li><p>By default, the Proxies project generates header .h files and C++ .cpp files. Because the DLL is built from the files produced from MIDL, the .h and .cpp files are not required. In <strong>Solution Explorer</strong>, open the shortcut menu for them, choose <strong>Remove</strong>, and then confirm the deletion.</p>
+</li>
+<li><p>Now that the project is empty, you can add back the MIDL-generated files. Open the shortcut menu for the Proxies project, and then choose <strong>Add</strong> &gt; <strong>Existing Item</strong>. In the dialog box, navigate to the ToasterComponent project directory and select these files: ToasterComponent.h, ToasterComponent_i.c, ToasterComponent_p.c, and dlldata.c files. Choose the <strong>Add</strong> button.</p>
+</li>
+<li><p>In the Proxies project, create a .def file to define the DLL exports described in dlldata.c. Open the shortcut menu for the project, and then choose <strong>Add</strong> &gt; <strong>New Item</strong>. In the left pane of the dialog box, select <strong>Code</strong> and then in the middle pane, select <strong>Module-Definition File</strong>. Name the file proxies.def and then choose the <strong>Add</strong> button. Open this .def file and modify it to include the EXPORTS that are defined in dlldata.c:</p>
+<pre><code>EXPORTS
+    DllCanUnloadNow         PRIVATE
+    DllGetClassObject       PRIVATE
+</code></pre>
+</li>
+<li><p>If you build the project now, it will fail. To correctly compile this project, you have to change how the project is compiled and linked. In <strong>Solution Explorer</strong>, open the shortcut menu for the Proxies project and then choose <strong>Properties</strong>. Change the property pages as follows:</p>
+<ul>
+<li><p>In the left pane, select <strong>C/C++</strong> &gt; <strong>Preprocessor</strong>, and then in the right pane, select <strong>Preprocessor Definitions</strong>, choose the down-arrow button, and then select <strong>Edit</strong>. Add these definitions in the box:</p>
+<pre><code>WIN32;_WINDOWS
+</code></pre>
+</li>
+<li><p>Under <strong>C/C++</strong> &gt; <strong>Precompiled Headers</strong>, change <strong>Precompiled Header</strong> to <strong>Not Using Precompiled Headers</strong>, and then choose the <strong>Apply</strong> button.</p>
+</li>
+<li><p>Under <strong>Linker</strong> &gt; <strong>General</strong>, change <strong>Ignore Import Library</strong> to <strong>Yes</strong>, and then choose the <strong>Apply</strong> button.</p>
+</li>
+<li><p>Under <strong>Linker</strong> &gt; <strong>Input</strong>, select <strong>Additional Dependencies</strong>, choose the down-arrow button, and then select <strong>Edit</strong>. Add this text in the box:</p>
+<pre><code>rpcrt4.lib;runtimeobject.lib
+</code></pre>
+<p>Do not paste these libs directly into the list row. Use the Edit box to ensure that MSBuild in Visual Studio will maintain the correct additional dependencies.</p>
+</li>
+</ul>
+<p>When you have made these changes, choose the <strong>OK</strong> button in the Property Pages dialog box.</p>
+</li>
+<li><p>Next, take a dependency on the ToasterComponent project. This ensures that the Toaster will build before the proxy project builds. This is required because the Toaster project is responsible for generating the files to build the proxy.</p>
+<p>Open the shortcut menu for the Proxies project and then choose <strong>Project Dependencies</strong>. Select the check boxes to indicate that the Proxies project depends on the ToasterComponent project, to ensure that Visual Studio builds them in the correct order.</p>
+</li>
+<li><p>Verify that the solution builds correctly by choosing <strong>Build</strong> &gt; <strong>Rebuild Solution</strong> on the Visual Studio menu bar.</p>
+</li>
+</ol>
+<h3 id="to-register-the-proxy-and-stub">To register the proxy and stub</h3>
+<ol>
+<li><p>In the ToasterApplication project, open the shortcut menu for package.appxmanifest and then choose <strong>Open With</strong>. In the <strong>Open With</strong> dialog box, select <strong>XML Text Editor</strong> and then choose the <strong>OK</strong> button. We are going to paste in some XML that provides a windows.activatableClass.proxyStub extension registration and which are based on the GUIDs in the proxy. To find the GUIDs to use in the .appxmanifest file, open ToasterComponent_i.c. Find entries that resemble the ones in the following example. Also notice the definitions for <strong>IToast</strong>, <strong>IToaster</strong>, and a third interface—a typed event handler that has two parameters: a Toaster and Toast. This matches the event that's defined in the <strong>Toaster</strong> class. Notice that the GUIDs for <strong>IToast</strong> and <strong>IToaster</strong> match the GUIDs that are defined on the interfaces in the C# file. Because the typed event handler interface is autogenerated, the GUID for this interface is also autogenerated.</p>
+<pre><code>MIDL_DEFINE_GUID(IID, IID___FITypedEventHandler_2_ToasterComponent__CToaster_ToasterComponent__CToast,0x1ecafeff,0x1ee1,0x504a,0x9a,0xf5,0xa6,0x8c,0x6f,0xb2,0xb4,0x7d);
+
+
+MIDL_DEFINE_GUID(IID, IID___x_ToasterComponent_CIToast,0xF8D30778,0x9EAF,0x409C,0xBC,0xCD,0xC8,0xB2,0x44,0x42,0xB0,0x9B);
+
+
+MIDL_DEFINE_GUID(IID, IID___x_ToasterComponent_CIToaster,0xE976784C,0xAADE,0x4EA4,0xA4,0xC0,0xB0,0xC2,0xFD,0x13,0x07,0xC3);
+</code></pre>
+<p>Now we copy the GUIDs, paste them in package.appxmanifest in a node that we add and name <strong>Extensions</strong>, and then reformat them. The manifest entry resembles the following example—but again, remember to use your own GUIDs. Notice that the ClassId GUID in the XML is the same as ITypedEventHandler2. This is because that GUID is the first one that's listed in ToasterComponent_i.c. The GUIDs here are case-insensitive. Instead of manually reformatting the GUIDs for <strong>IToast</strong> and <strong>IToaster</strong>, you can go back into the interface definitions and get the GuidAttribute value, which has the correct format. In C++, there is a correctly-formatted GUID in the comment. In any case, you must manually reformat the GUID that's used for both the ClassId and the event handler.</p>
+<pre><code>&lt;Extensions&gt; &lt;!—Use your own GUIDs!!!--&gt;
+    &lt;Extension Category="windows.activatableClass.proxyStub"&gt;
+      &lt;ProxyStub ClassId="1ecafeff-1ee1-504a-9af5-a68c6fb2b47d"&gt;
+        &lt;Path&gt;Proxies.dll&lt;/Path&gt;
+        &lt;Interface Name="IToast" InterfaceId="F8D30778-9EAF-409C-BCCD-C8B24442B09B"/&gt;
+        &lt;Interface Name="IToaster"  InterfaceId="E976784C-AADE-4EA4-A4C0-B0C2FD1307C3"/&gt;  
+        &lt;Interface Name="ITypedEventHandler_2_ToasterComponent__CToaster_ToasterComponent__CToast" InterfaceId="1ecafeff-1ee1-504a-9af5-a68c6fb2b47d"/&gt;
+      &lt;/ProxyStub&gt;      
+    &lt;/Extension&gt;
+  &lt;/Extensions&gt;
+</code></pre>
+<p>Paste the <strong>Extensions</strong> XML node as a direct child of the <strong>Package</strong> node, and a peer of, for example, the <strong>Resources</strong> node.</p>
+</li>
+<li><p>Before moving on, it’s important to ensure that:</p>
+<ul>
+<li><p>The ProxyStub ClassId is set to the first GUID in the ToasterComponent_i.c file. Use the first GUID that's defined in this file for the classId. (This might be the same as the GUID for ITypedEventHandler2.)</p>
+</li>
+<li><p>The <strong>Path</strong> is the package relative path of the proxy binary. (In this walkthrough, proxies.dll is in the same folder as ToasterApplication.winmd.)</p>
+</li>
+<li><p>The GUIDs are in the correct format. (This is easy to get wrong.)</p>
+</li>
+<li><p>The interface IDs in the manifest match the IIDs in ToasterComponent_i.c file.</p>
+</li>
+<li><p>The interface names are unique in the manifest. Because these are not used by the system, you can choose the values. It is a good practice to choose interface names that clearly match interfaces that you have defined. For generated interfaces, the names should be indicative of the generated interfaces. You can use the ToasterComponent_i.c file to help you generate interface names.</p>
+</li>
+</ul>
+</li>
+<li><p>If you try to run the solution now, you will get an error that proxies.dll is not part of the payload. Open the shortcut menu for the <strong>References</strong> folder in the ToasterApplication project and then choose <strong>Add Reference</strong>. Select the check box next to the Proxies project. Also, make sure that the check box next to ToasterComponent is also selected. Choose the <strong>OK</strong> button.</p>
+<p>The project should now build. Run the project and verify that you can make toast.</p>
+</li>
+</ol>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn169426(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn169426(v=vs.140)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn169426(v=vs.140).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work with the DirectX app template's device resources - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a><span class="oa-sep">&rsaquo;</span><a href="dn481529(v=win.10).html">Get started developing a simple DirectX game for the Windows Store</a><span class="oa-sep">&rsaquo;</span><a href="dn481536(v=win.10).html">Use the Microsoft Visual Studio 2013 DirectX templates</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><ul class="oa-lvl"><li><a class="oa-a" href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a></li><li><a class="oa-a" href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a></li><li><a class="oa-a" href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a></li><li><a class="oa-a oa-ancestor" href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a><ul class="oa-lvl"><li><a class="oa-a" href="hh465061(v=win.10).html">Prerequisites for developing a Windows Store app using DirectX</a></li><li><a class="oa-a oa-ancestor" href="dn481529(v=win.10).html">Get started developing a simple DirectX game for the Windows Store</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn481536(v=win.10).html">Use the Microsoft Visual Studio 2013 DirectX templates</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn481540(v=win.10).html" aria-current="page">Work with the DirectX app template's device resources</a></li><li><a class="oa-a" href="dn481534(v=win.10).html">Understand the DirectX app template's rendering pipeline</a></li><li><a class="oa-a" href="dn481541(v=win.10).html">Work with shaders and shader resources</a></li></ul></li><li><a class="oa-a" href="dn481538(v=win.10).html">Use the WDC DirectX game learning template</a></li></ul></li><li><a class="oa-a" href="hh465077(v=win.10).html">How to set up your DirectX Windows Store app to display a view</a></li><li><a class="oa-a" href="jj126138(v=win.10).html">Roadmap for Windows Store apps using DirectX and C++</a></li></ul></li><li><a class="oa-a" href="br211384(v=win.10).html">Build a Universal Windows 8 app</a></li><li><a class="oa-a" href="hh465051(v=win.10).html">Download, build, and run the Windows SDK samples</a></li></ul></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Work with the DirectX app template's device resources</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Understand the role of the Microsoft DirectX Graphics Infrastructure (DXGI) in your Windows Store DirectX game. DXGI is a set of APIs used to configure and manage low-level graphics and graphics adapter resources. Without it, you'd have no way to draw your game's graphics to a window.</p>
+<p>Think of DXGI this way: to directly access the GPU and manage its resources, you must have a way to describe it to your app. The most important piece of info you need about the GPU is the place to draw pixels so it can send those pixels to the screen. Typically this is called the "back buffer"—a location in GPU memory where you can draw the pixels and then have it "flipped" or "swapped" and sent to the screen on a refresh signal. DXGI lets you acquire that location and the means to use that buffer (called a <em>swap chain</em> because it is a chain of swappable buffers, allowing for multiple buffering strategies).</p>
+<p>To do this, you need access to write to the swap chain, and a handle to the window that will display the current back buffer for the swap chain. You also need to connect the two to ensure that the operating system will refresh the window with the contents of the back buffer when you request it to do so.</p>
+<p>The overall process for drawing to the screen is as follows:</p>
+<ul>
+<li>Get a <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> for your app.</li>
+<li>Get an interface for the Direct3D device and context.</li>
+<li>Create the swap chain to display your rendered image in the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a>.</li>
+<li>Create a render target for drawing and populate it with pixels.</li>
+<li>Present the swap chain!</li>
+</ul>
+<h2 id="get-a-corewindow-for-your-app">Get a CoreWindow for your app</h2>
+<p>In the DirectX app template, the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> object for your app is obtained in the view provider's implementation of the</p>
+<p><a href="https://msdn.microsoft.com/library/hh700509" data-linktype="external"><strong>IFrameworkView::SetWindow</strong></a> method (see App.cpp). (For more information on <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a>, see <a href="hh465077(v=win.10).html" data-linktype="relative-path">How to set up your app to display a view</a>.)Additionally, the view provider passes a reference to the app class's <strong>DeviceResources</strong> object (see DeviceResources.cpp), where it is assigned as a class-level member for use with Direct3D configuration methods.</p>
+<p>This is a good place to hook up any window-specific display events.</p>
+<p>Here's an example of connecting your device resources to a <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a>, and registering the basic necessary input event callbacks. (This code is in App.cpp.)</p>
+<pre><code class="lang-cpp">// Called when the CoreWindow object is created (or recreated).
+void App::SetWindow(CoreWindow^ window)
+{
+ m_coreWindow = window;
+ m_deviceResources-&gt;SetWindow(m_coreWindow.Get());
+
+    window-&gt;SizeChanged += 
+        ref new TypedEventHandler&lt;CoreWindow^, WindowSizeChangedEventArgs^&gt;(this, &amp;App::OnWindowSizeChanged);
+
+    window-&gt;VisibilityChanged +=
+        ref new TypedEventHandler&lt;CoreWindow^, VisibilityChangedEventArgs^&gt;(this, &amp;App::OnVisibilityChanged);
+
+    window-&gt;Closed += 
+        ref new TypedEventHandler&lt;CoreWindow^, CoreWindowEventArgs^&gt;(this, &amp;App::OnWindowClosed);
+
+}
+</code></pre>
+<p>If your own app needs to handle other events on the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a>, hook up those handlers here too.</p>
+<h2 id="get-an-interface-for-the-direct3d-device-and-context">Get an interface for the Direct3D device and context</h2>
+<p>At the same time, your app must acquire an interface for the Direct3D hardware (the GPU), represented as instances of <a href="https://msdn.microsoft.com/en-us/library/Dn280493" data-linktype="external"><strong>ID3D11Device</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Dn280498" data-linktype="external"><strong>ID3D11DeviceContext</strong></a>. The former is a virtual representation of the GPU resources, and the latter is a device-agnostic abstraction of the rendering pipeline and process. Here's an easy way to think of it: <strong>ID3D11Device</strong> contains the graphics methods you call infrequently, usually before any rendering occurs, to acquire and configure the set of resources you need to start drawing pixels. <strong>ID3D11DeviceContext</strong>, on the other hand, contains the methods you call every frame: loading in buffers and views and other resources, changing output-merger and rasterizer state, managing shaders, and drawing the results of passing those resources through the states and shaders.</p>
+<p>There's one very important part of this process: setting the feature level. The feature level tells DirectX the minimum level of hardware your app supports, with D3D_FEATURE_LEVEL_9_1 as the lowest feature set and D3D_FEATURE_LEVEL_11_1 as the current highest. The DirectX app template supports 9_1 as the minimum. Take some time to read up on Direct3D <a href="hh994923(v=win.10).html" data-linktype="relative-path">feature levels</a> and assess for yourself the minimum feature level you want to support in your game and to understand the implications of your choice.</p>
+<p>The template obtains references (pointers) to both the Direct3D device and device context and stores them as class-level variables on the <strong>DeviceResources</strong> instance (as <strong>ComPtr</strong> smart pointers). These are the references you should use if you make modifications to the graphics configuration provided in the template.</p>
+<p>(This code is in the <strong>CreateDeviceResources</strong> method implementation in DeviceResources.cpp.)</p>
+<pre><code class="lang-cpp">// This flag adds support for surfaces with a color-channel ordering different
+    // from the API default. It is required for compatibility with Direct2D.
+    UINT creationFlags = D3D11_CREATE_DEVICE_BGRA_SUPPORT;
+
+    // This array defines the set of DirectX hardware feature levels this app will support.
+    // Note the ordering should be preserved.
+    // Don't forget to declare your app's minimum required feature level in its
+    // description.  All apps are assumed to support 9.1 unless otherwise stated.
+    D3D_FEATURE_LEVEL featureLevels[] =
+    {
+        D3D_FEATURE_LEVEL_11_1,
+        D3D_FEATURE_LEVEL_11_0,
+        D3D_FEATURE_LEVEL_10_1,
+        D3D_FEATURE_LEVEL_10_0,
+        D3D_FEATURE_LEVEL_9_3,
+        D3D_FEATURE_LEVEL_9_2,
+        D3D_FEATURE_LEVEL_9_1
+    };
+
+    // Create the Direct3D 11 API device object and a corresponding context.
+    ComPtr&lt;ID3D11Device&gt; device;
+    ComPtr&lt;ID3D11DeviceContext&gt; context;
+
+    HRESULT hr = D3D11CreateDevice(
+        nullptr,                    // Specify nullptr to use the default adapter.
+        D3D_DRIVER_TYPE_HARDWARE,   // Create a device using the hardware graphics driver.
+        0,                          // Should be 0 unless the driver is D3D_DRIVER_TYPE_SOFTWARE.
+        creationFlags,              // Set debug and Direct2D compatibility flags.
+        featureLevels,              // List of feature levels this app can support.
+        ARRAYSIZE(featureLevels),   // Size of the list above.
+        D3D11_SDK_VERSION,          // Always set this to D3D11_SDK_VERSION for Windows Store apps.
+        &amp;device,                    // Returns the Direct3D device created.
+        &amp;m_d3dFeatureLevel,         // Returns feature level of device created.
+        &amp;context                    // Returns the device immediate context.
+        );
+
+    if (FAILED(hr))
+    {
+         // Handle device interface creation failure if it occurs.
+    }
+
+    // Store pointers to the Direct3D 11.1 API device and immediate context.
+ device.As(&amp;m_d3dDevice);
+ context.As(&amp;m_d3dContext);
+
+    // Create the DXGI device object to use in other factories, such as Direct2D.
+    ComPtr&lt;IDXGIDevice3&gt; dxgiDevice;
+    m_d3dDevice.As(&amp;dxgiDevice);
+</code></pre>
+<h2 id="create-the-swap-chain">Create the swap chain</h2>
+<p>Okay, you have a window to draw into and an interface to the GPU to use for that drawing. Now let's see how the template brings them together.</p>
+<p>First, you tell DXGI what values to use for the properties of the swap chain, by using a <a href="https://msdn.microsoft.com/en-us/library/Hh404528" data-linktype="external"><strong>DXGI_SWAP_CHAIN_DESC1</strong></a> structure. Six fields are particularly important:</p>
+<ul>
+<li><strong>BufferUsage</strong>: Set this to DXGI_USAGE_RENDER_TARGET_OUTPUT. This indicates that the swap chain will be drawn into as a Direct3D render-target resource, such as a Texture2D resource.</li>
+<li><strong>Width</strong> and <strong>Height</strong>: Set these to the current size of the render target that your device context draws into, which should be the same as the size of the window. If the size of the render target is smaller than the window, set the <strong>Scaling</strong> field accordingly. (Many modern GPU devices support hardware-based scaling.)</li>
+<li><strong>SwapEffect</strong>: Always set this to DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL.</li>
+<li><strong>Format</strong>: By default, the template sets this to DXGI_FORMAT_B8G8R8A8_UNORM, which specifies 32-bit color (8 bits for each of the three RGB color channels, and 8 bits for the alpha channel.)</li>
+<li><strong>BufferCount</strong>: The template sets this to 2, for a traditional double-buffer behavior and the minimum for Windows Store certification. Set it to 3 for a triple buffer if your graphics content takes more than one monitor refresh to render a single frame (for example, more than 16 ms).</li>
+</ul>
+<p>After you have specified a configuration for the swap chain, you must acquire a DXGI "adapter" and the factory for it, and then use that factory to create the swap chain with a call to <a href="https://msdn.microsoft.com/en-us/library/Hh404559" data-linktype="external"><strong>IDXGIFactory2::CreateSwapChainForCoreWindow</strong></a>. Short form? Get the <a href="https://msdn.microsoft.com/en-us/library/Dn280493" data-linktype="external"><strong>ID3D11Device</strong></a> reference you created previously, upclass it to the base <a href="https://msdn.microsoft.com/en-us/library/Dn280345" data-linktype="external"><strong>IDXGIDevice3</strong></a>, and then call <a href="https://msdn.microsoft.com/en-us/library/Bb174531" data-linktype="external"><strong>IDXGIDevice::GetAdapter</strong></a> to acquire the adapter. Get the parent factory for that adapter by calling <a href="https://msdn.microsoft.com/en-us/library/Bb174542" data-linktype="external"><strong>IDXGIFactory2::GetParent</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/Hh404556" data-linktype="external"><strong>IDXGIFactory2</strong></a> inherits from <a href="https://msdn.microsoft.com/en-us/library/Bb174541" data-linktype="external"><strong>IDXGIObject</strong></a>), and use that same factory to create the swap chain, as seen in the following code sample.</p>
+<pre><code class="lang-cpp">DXGI_SWAP_CHAIN_DESC1 swapChainDesc = { 0 };
+
+swapChainDesc.Width = static_cast&lt;UINT&gt;(m_d3dRenderTargetSize.Width); // Match the size of the window.
+swapChainDesc.Height = static_cast&lt;UINT&gt;(m_d3dRenderTargetSize.Height);
+swapChainDesc.Format = DXGI_FORMAT_B8G8R8A8_UNORM; // This is the most common swap chain format.
+swapChainDesc.Stereo = false;
+swapChainDesc.SampleDesc.Count = 1; // Don't use multi-sampling.
+swapChainDesc.SampleDesc.Quality = 0;
+swapChainDesc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+swapChainDesc.BufferCount = 2; // Use double-buffering to minimize latency.
+swapChainDesc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL; // All Windows Store apps must use this SwapEffect.
+swapChainDesc.Flags = 0;
+swapChainDesc.Scaling = DXGI_SCALING_NONE;
+swapChainDesc.AlphaMode = DXGI_ALPHA_MODE_IGNORE;
+
+// This sequence obtains the DXGI factory that was used to create the Direct3D device interface.
+ComPtr&lt;IDXGIDevice3&gt; dxgiDevice;
+DX::ThrowIfFailed(
+            m_d3dDevice.As(&amp;dxgiDevice)
+);
+
+ComPtr&lt;IDXGIAdapter&gt; dxgiAdapter;
+DX::ThrowIfFailed(
+            dxgiDevice-&gt;GetAdapter(&amp;dxgiAdapter)
+);
+
+ComPtr&lt;IDXGIFactory2&gt; dxgiFactory;
+            dxgiAdapter-&gt;GetParent(IID_PPV_ARGS(&amp;dxgiFactory));
+
+dxgiFactory-&gt;CreateSwapChainForCoreWindow(
+            m_d3dDevice.Get(),
+            reinterpret_cast&lt;IUnknown*&gt;(m_window.Get()),
+            &amp;swapChainDesc,
+            nullptr,
+            &amp;m_swapChain
+);
+</code></pre>
+<p>If you're just starting out, it's probably best to use the default configurations that are provided in the template because those settings meet the specific requirements of Windows Store apps.</p>
+<p>Now you've got a window from the operating system, a way to access the GPU and its resources, and a swap chain to display the rendering results. All that's left is to wire the whole thing together!</p>
+<h2 id="create-a-render-target-for-drawing">Create a render target for drawing</h2>
+<p>The shader pipeline needs a resource to draw pixels into. As you see in the DirectX app template, the simplest way to create this resource is to define a <a href="https://msdn.microsoft.com/en-us/library/Ff476635" data-linktype="external"><strong>ID3D11Texture2D</strong></a> resource as a back buffer for the pixel shader to draw into, and then read that texture into the swap chain.</p>
+<p>To do this, you create a render-target <em>view</em>. In Direct3D, a view is a way to access a specific resource. In this case, the view enables the pixel shader to write into the texture as it completes its per-pixel operations.</p>
+<p>Let's look at the code for this in the <strong>DeviceResources</strong> class, in the <strong>CreateWindowSizeDependentResources</strong> method. First, the code creates a back buffer to use as a render target, returning a view to the render-target texture resource.</p>
+<pre><code class="lang-cpp">// Create a render-target view of the swap chain back buffer.
+    ComPtr&lt;ID3D11Texture2D&gt; backBuffer;
+
+    m_swapChain-&gt;GetBuffer(0, IID_PPV_ARGS(&amp;backBuffer));
+    m_d3dDevice-&gt;CreateRenderTargetView(
+            backBuffer.Get(),
+            nullptr,
+            &amp;m_d3dRenderTargetView
+    );
+</code></pre>
+<p>The template also creates a <em>depth-stencil buffer</em>. A depth-stencil buffer is also an <a href="https://msdn.microsoft.com/en-us/library/Ff476635" data-linktype="external"><strong>ID3D11Texture2D</strong></a> resource, and is typically used to determine which pixels have draw priority during rasterization based on the distance of the objects in the scene from the camera. A depth-stencil buffer can also be used for stencil effects, where specific pixels are discarded or ignored during rasterization. This buffer must be the same size as the render target. Note that you cannot read from or render to the depth-stencil buffer's texture resource because it is used exclusively by the shader pipeline before and during final rasterization.</p>
+<p>The template also creates a view for the depth-stencil buffer as an <a href="https://msdn.microsoft.com/en-us/library/Ff476377" data-linktype="external"><strong>ID3D11DepthStencilView</strong></a>. If you don't supply this view, no per-pixel depth testing is performed and the objects in your scene may seem a bit inside-out at the very least!</p>
+<pre><code class="lang-cpp">// Create a depth-stencil view for use with 3D rendering if needed.
+    CD3D11_TEXTURE2D_DESC depthStencilDesc(
+        DXGI_FORMAT_D24_UNORM_S8_UINT, 
+        static_cast&lt;UINT&gt;(m_d3dRenderTargetSize.Width),
+        static_cast&lt;UINT&gt;(m_d3dRenderTargetSize.Height),
+        1, // This depth stencil view has only one texture.
+        1, // Use a single mipmap level.
+        D3D11_BIND_DEPTH_STENCIL
+        );
+
+    ComPtr&lt;ID3D11Texture2D&gt; depthStencil;
+    
+    m_d3dDevice-&gt;CreateTexture2D(
+            &amp;depthStencilDesc,
+            nullptr,
+            &amp;depthStencil
+    );
+
+    CD3D11_DEPTH_STENCIL_VIEW_DESC depthStencilViewDesc(D3D11_DSV_DIMENSION_TEXTURE2D);
+
+    m_d3dDevice-&gt;CreateDepthStencilView(
+            depthStencil.Get(),
+            &amp;depthStencilViewDesc,
+            &amp;m_d3dDepthStencilView
+    );
+</code></pre>
+<p>The last step is to create a viewport, which defines the visible rectangle of the back buffer displayed on the screen. You can change the part of the buffer that is displayed on the screen by changing the parameters. By default, the template targets the whole window size. For fun, change the supplied coordinate values and observe the results.</p>
+<pre><code class="lang-cpp"> // Set the 3D rendering viewport to target the entire window.
+m_screenViewport = CD3D11_VIEWPORT(
+        0.0f,
+        0.0f,
+        m_d3dRenderTargetSize.Width,
+        m_d3dRenderTargetSize.Height
+);
+
+m_d3dContext-&gt;RSSetViewports(1, &amp;m_screenViewport);
+
+    
+</code></pre>
+<p>And that's how you go from nothing to drawing pixels in a window! The template code handles debugging and DirectX-specific errors, plus changes to screen orientation and resolution. As you start out, you don't need to modify <strong>DeviceResources</strong> much, but it's a good idea to become familiar with how DirectX, through DXGI, manages the core resources you need to start drawing pixels.</p>
+<p>Next you'll look at the structure of the graphics pipeline in the DirectX app template; see <a href="dn481534(v=win.10).html" data-linktype="relative-path">Understand the DirectX app template's rendering pipeline</a>.</p>
+<h2 id="microsoft-visual-studio2013-directx-app-template-notes">Microsoft Visual Studio&nbsp;2013 DirectX app template notes</h2>
+<p>The code for creating the swap chain can be found in the <strong>CreateWindowSizeDependentResources</strong> method on the <strong>DeviceResources</strong> class implementation, in DeviceResources.cpp. When you modify this code, note the following:</p>
+<ul>
+<li>The code has two notable branches: one that creates a swap chain for a <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a>, and one that creates a swap chain for the XAML framework's composition engine. The branch you get depends on whether you chose the XAML version of the template.</li>
+<li>For the XAML template, the swap chain is bound to a <a href="https://msdn.microsoft.com/en-us/library/Dn252834" data-linktype="external"><strong>SwapChainPanel</strong></a> XAML element. In the template, that element exists at the bottom of the XAML control tree, with other controls drawn on top of it. Theoretically, the XAML framework can support any number of swap-chain panels, but performance will suffer significantly if you have more than two. For situations where you want to use the GPU and DirectX to draw into several controls, look at the <a href="https://msdn.microsoft.com/en-us/library/Hh702041" data-linktype="external"><strong>SurfaceImageSource</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh702050" data-linktype="external"><strong>VirtualSurfaceImageSource</strong></a> controls.</li>
+<li>If you aren't making a game and have more experience with XAML, the <strong>DirectX app (XAML)</strong> template might be a better place to start.</li>
+</ul>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="dn481536(v=win.10).html" data-linktype="relative-path">Use the Microsoft Visual Studio 2013 DirectX templates</a></p>
+<p><a href="dn481534(v=win.10).html" data-linktype="relative-path">Understand the DirectX app template's rendering pipeline</a></p>
+<p><a href="dn481541(v=win.10).html" data-linktype="relative-path">Work with shaders and shader resources</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn481540(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn481540(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn481540(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

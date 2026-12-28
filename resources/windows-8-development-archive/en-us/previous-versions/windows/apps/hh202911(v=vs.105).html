@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation, orientation, and gestures for Windows Phone - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="hh202915(v=vs.105).html">Design library for Windows Phone</a><span class="oa-sep">&rsaquo;</span><a href="hh202869(v=vs.105).html">Motion and interactions for Windows Phone</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="hh202915(v=vs.105).html">Design library for Windows Phone</a><ul class="oa-lvl"><li><a class="oa-a" href="hh202914(v=vs.105).html">Platform and ecosystem for Windows Phone</a></li><li><a class="oa-a" href="hh202873(v=vs.105).html">App design process for Windows Phone</a></li><li><a class="oa-a" href="hh202903(v=vs.105).html">App structure and navigation models for Windows Phone</a></li><li><a class="oa-a oa-ancestor" href="hh202869(v=vs.105).html">Motion and interactions for Windows Phone</a><ul class="oa-lvl"><li><a class="oa-a" href="hh202878(v=vs.105).html">Theme design decisions for Windows Phone</a></li><li><a class="oa-a" href="hh202871(v=vs.105).html">Animations, motion, and output for Windows Phone</a></li><li><a class="oa-a oa-current" href="hh202911(v=vs.105).html" aria-current="page">Navigation, orientation, and gestures for Windows Phone</a></li><li><a class="oa-a" href="hh202889(v=vs.105).html">Interactions and usability with Windows Phone</a></li><li><a class="oa-a" href="hh202884(v=vs.105).html">Essential graphics, visual indicators, and notifications for Windows Phone</a></li><li><a class="oa-a" href="jj662929(v=vs.105).html">Tile design guidelines for Windows Phone</a></li><li><a class="oa-a" href="jj662922(v=vs.105).html">Lens design guidelines for Windows Phone</a></li><li><a class="oa-a" href="jj662927(v=vs.105).html">Lock screen design guidelines for Windows Phone</a></li><li><a class="oa-a" href="jj720572(v=vs.105).html">Speech design guidelines for Windows Phone</a></li></ul></li><li><a class="oa-a" href="hh202879(v=vs.105).html">Controls design guidelines for Windows Phone</a></li><li><a class="oa-a" href="ff637515(v=vs.105).html">Design resources for Windows Phone</a></li></ul></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Navigation, orientation, and gestures for Windows Phone</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>Windows Phone apps are based on a model where users can navigate forward through different views of content using links, and move backward using the hardware Back button. The goal of this model is to make it easier to create view-based apps that fit naturally into the Windows Phone page navigation model.</p>
+<p>This topic contains the following sections.</p>
+<ul>
+<li><a href="">Pages and frames</a></li>
+<li><a href="">Navigating through pages</a></li>
+<li><a href="">Touch gestures</a></li>
+<li>Related Topics</li>
+</ul>
+<h2 id="pages-and-frames">Pages and frames</h2>
+<p>The page navigation model is a hub and spoke system. This means that unless you explicitly add links to other pages within your app, users must use the Back button to navigate back to a page that they viewed. This is similar to how a web browser displays and navigates webpage history.</p>
+<p>The system tracks each page that a user has visited and places it in what is called the back stack so that when a user pushes the Back button, the last saved page in the back stack is served. There’s no limit to the number of pages that can be placed in the back stack.</p>
+<p>For example, this means that a user navigating from page 1 (p1) to page 2 (p2) to p1 to p2 to page 3 (p3) to p1 creates a back stack of p1, p2, p1, p2, p3, p1. If the user modified content in the second instance of p2 in the back stack, but navigates back using the Back button to the first instance of p2 in the back stack, previous changes don’t appear on that page unless the page refreshes the data; the view is a snapshot of how the user saw that page at that point in navigation.</p>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><img src="images/jj206940.alert_caution(en-us,vs.105).gif" title="Important note" class="note" data-linktype="relative-path"><strong>Important Note:</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Think carefully about implementing page-to-page links or buttons that could affect app navigation for the user and consider whether a page should be refreshed on entry.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The following are definitions in the context of the app page model for Windows Phone:</p>
+<ul>
+<li><p><strong>Page:</strong> A user-recognizable collection of persistent state. It can be viewed as a page that contains info, memorable content, or links to other pages.</p>
+</li>
+<li><p><strong>Screen:</strong> A general UI screen such as a pop-up window, dialog box, or splash screen that doesn’t contain memorable content. It isn’t a user-recognizable collection of persistent state.</p>
+</li>
+</ul>
+<p>The following figure illustrates a hypothetical app structure with an assortment of pages and screens.</p>
+<p><img src="images/hh202911.ap_corecon_pagemodel(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p><em>Sample app structure</em></p>
+<h3 id="about-pages">About pages</h3>
+<p>An app may consist of the following pages:</p>
+<ul>
+<li><p>Home page</p>
+</li>
+<li><p>Widgets page</p>
+</li>
+<li><p>Widgets details page (containing pivots)</p>
+</li>
+<li><p>Gadgets details page</p>
+</li>
+<li><p>Search page</p>
+</li>
+<li><p>Settings page</p>
+</li>
+</ul>
+<p>The splash screen and login screen aren’t pages, because the definition requires a page to have a user-recognizable collection of persistent state; splash screens are simply used as a placeholder before your app is started. For more info about splash screens, see <a href="hh202884(v=vs.105).html" data-linktype="relative-path">Essential graphics, visual indicators, and notifications for Windows Phone</a>.</p>
+<p>The login screen also contains no state data because it asks only for credentials to be entered.</p>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><img src="images/jj206940.alert_caution(en-us,vs.105).gif" title="Important note" class="note" data-linktype="relative-path"><strong>Important Note:</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Not every view in Windows Phone requires a page.</p></td>
+</tr>
+</tbody>
+</table>
+<p>To help decide whether your UI should be a page, consider the following questions:</p>
+<ul>
+<li><p>Would the user explicitly want to visit the page?</p>
+</li>
+<li><p>Would the user remember being on this page and want to return to it?</p>
+</li>
+</ul>
+<p>Pages hold discrete sections of content in apps and appear as separate screens to the user. You can create as many different pages as needed and construct their UIs to present content within an app and then provide navigation to those pages from the frame or page if you like. Simple apps may require only one page, while more complex apps may require many pages.</p>
+<h3 id="full-screen-view">Full-screen view</h3>
+<p>You can also implement a full-screen view where the Status bar or App bar can optionally be displayed, but this must be explicitly defined using the visibility property, because the default is to not display them. The best practice for a full-screen view is to not display either so that users can focus on the content experience. Notifications and incoming calls are still displayed in full-screen mode, even if the Status bar or the App bar (or both) is hidden. For more info about the Status bar and App bar, see <a href="hh202884(v=vs.105).html" data-linktype="relative-path">Essential graphics, visual indicators, and notifications for Windows Phone</a>.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Using the full-screen view setting will result in the user not having access to the clock. We recommend that you avoid using the full-screen view unless the content requires it.</p>
+</div>
+<h2 id="navigating-through-pages">Navigating through pages</h2>
+<p>Navigation in Windows Phone can be defined as a transition between pages.</p>
+<p>However, not every transition step is considered to be true navigation—for example, when you move from the splash screen to the home page. Movements from non-pages can be referred to as transitions.</p>
+<p>The following section provides the best practices for using an effective page model.</p>
+<h3 id="screens-and-non-navigational-transitions">Screens and non-navigational transitions</h3>
+<p>For transient UI, such as the login screen, you can use the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.primitives.popup(v=VS.105)" data-linktype="external">Popup</a> control to display content that partially covers the screen without implementing separate screens that would require full navigation. You can add the&nbsp;<a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.controls.phoneapplicationpage.backkeypress(v=VS.105)" data-linktype="external">BackKeyPress</a>&nbsp;event to your code and set&nbsp;e.Cancel&nbsp;to true while the pop-up window is visible to enable users to use the Back button to close the dialog box.</p>
+<h3 id="multiple-content-views">Multiple content views</h3>
+<p>For pages that display multiple sections of content, you can transition between different pieces of content without using navigation by simply rebinding the controls on your page to a new&nbsp;<a href="https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement.datacontext(v=VS.105)" data-linktype="external">DataContext</a>. Also, you can rebind by loading multiple instances of a&nbsp;<a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.usercontrol(v=VS.105)" data-linktype="external">UserControl</a> inside the page, or using any other mechanism to display new content. You can choose how the user transitions forward and backward through the items. For instance, you can consider using the <strong>Previous</strong> and <strong>Next</strong> App bar buttons. However, we recommend that you avoid overusing the Back button for local transitions.</p>
+<h3 id="saving-state-and-tombstoning">Saving state and tombstoning</h3>
+<p>You can save a local history of transitions that occur in a given page, so if an app is tombstoned, users can retrace their steps. For simple scenarios like previous or next browsing, all you need to do is save the page&nbsp;state&nbsp;in the current index. Doing this along with the use of&nbsp;the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationcontext(v=VS.105)" data-linktype="external">NavigationContext</a> API should provide all the info you need to traverse the dataset when returning from a tombstoned state. For apps that have a more complex local transition history, such as free-form browsing of linked items, you may choose to store some of that history in page state, but you should put a reasonable limit on the items that you store. A key point is for the user to use the hardware Back button and return to the previous page instead of the previously viewed item.</p>
+<p>The following table provides info about the common parts of an app that are considered to be pages.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Type of screen</p></th>
+<th><p>Page</p></th>
+<th><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Splash screen</p></td>
+<td><p>No</p></td>
+<td><p>This is a transient part of the startup experience and the user can’t navigate to it.</p></td>
+</tr>
+<tr class="even">
+<td><p>Panorama experience</p></td>
+<td><p>Yes</p></td>
+<td><p>A common home screen approach for Windows Phone apps.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Details page</p></td>
+<td><p>Yes</p></td>
+<td><p>This page is common for data-centric apps parameterized through the query string.</p></td>
+</tr>
+<tr class="even">
+<td><p>Pivot item</p></td>
+<td><p>No</p></td>
+<td><p>A pivot item is a smaller component of the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.controls.pivot(v=VS.105)" data-linktype="external">Pivot</a> control that is the place of interest for content.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Login or error dialog</p></td>
+<td><p>No</p></td>
+<td><p>This is transient UI triggered by the app state, and the user doesn’t navigate to it directly.</p></td>
+</tr>
+<tr class="even">
+<td><p>Item enumeration</p></td>
+<td><p>No</p></td>
+<td><p>This is used for browsing similar content as an in-place activity and not as a means of navigation.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The following table summarizes approaches that you can use to deal with various types of UI implementation.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>UI type</p></th>
+<th><p>Implementation</p></th>
+<th><p>Back button behavior</p></th>
+<th><p>Tombstone behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Page</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.controls.phoneapplicationpage(v=VS.105)" data-linktype="external">PhoneApplicationPage</a> control</p></td>
+<td><p>The Back button automatically goes back or exits the app. You shouldn’t override except in the case of data loss.</p></td>
+<td><p>Automatically remains on the back stack.</p></td>
+</tr>
+<tr class="even">
+<td><p>Screen-transient UI</p></td>
+<td><p>Pop-up or a child window</p></td>
+<td><p>The app should override to cancel the pop-up window. The on-screen keyboard and&nbsp;MessageBox control automatically cancel themselves when the Back button is pressed.</p></td>
+<td><p>The app should dismiss or cancel the pop-up window during navigation.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Item enumeration</p></td>
+<td><p><strong>UserControl</strong></p></td>
+<td><p>N/A: hosted inside a parent page.</p></td>
+<td><p>The app should save the active item as appropriate.</p></td>
+</tr>
+</tbody>
+</table>
+<h3 id="thinking-across-orientations-and-axes">Thinking across orientations and axes</h3>
+<p>Users on the Windows Phone platform will expect some apps, especially those that feature video, maps, or game elements, to function in both portrait and landscape orientation.</p>
+<p>They also expect navigation to operate across both the X and Y axes, and enjoy the sensation of being able to find new content by swiping across the phone’s screen, as well as from top to bottom. Plan ways in which your app can use both orientation and axes.</p>
+<p>When designing an app that can run in landscape orientation:</p>
+<ul>
+<li><p>Determine if your app will also run in portrait mode, and whether your app will be have one static orientation.</p>
+</li>
+<li><p>Landscape orientation is useful when users want to maximize screen space. You can rearrange controls or layout when the user turns the phone, to enhance the impression that the screen can now fit more content.</p>
+</li>
+<li><p>Landscape orientation is often used to present video content. If content consumption is the primary purpose of your app’s landscape mode, fade out controls and navigation to enrich the viewing experience.</p>
+</li>
+</ul>
+<h3 id="screen-orientation">Screen orientation</h3>
+<p>Windows Phone supports three views of screen orientation: portrait, landscape left, and landscape right.</p>
+<p><strong>In Portrait View:</strong> The page is vertically oriented with the steering buttons appearing at the bottom of the phone, and the height of the page is greater than the width. Portrait view is the default view for apps. Start is always presented in portrait view.</p>
+<p><img src="images/hh202905.ux_platform_firstlook_04(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p><em>Screen orientations</em></p>
+<p><strong>In Landscape Views:</strong> The Status bar and App bar remain on the sides of the screen in landscape view. If the screen is in portrait view and the user a user slides out a horizontal hardware keyboard, the screen orientation will change to landscape if the app supports it.</p>
+<p>The Status bar grows from 32 pixels in portrait view to 72 pixels in both landscape views, as measured from the side of the phone that has the power button toward the center of the screen.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Apps cannot specify only left or only right landscape views if they support orientation changes.</p>
+</div>
+<p>The screen orientation will change based on the actions described in the following table.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Beginning screen orientation</p></th>
+<th><p>Rotating</p></th>
+<th><p>Ending screen orientation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Portrait</p></td>
+<td><p>60 degrees left</p></td>
+<td><p>Landscape left</p></td>
+</tr>
+<tr class="even">
+<td><p>Portrait</p></td>
+<td><p>60 degrees right</p></td>
+<td><p>Landscape right</p></td>
+</tr>
+<tr class="odd">
+<td><p>Landscape left</p></td>
+<td><p>60 degrees right</p></td>
+<td><p>Portrait</p></td>
+</tr>
+<tr class="even">
+<td><p>Landscape right</p></td>
+<td><p>60 degrees left</p></td>
+<td><p>Portrait</p></td>
+</tr>
+<tr class="odd">
+<td><p>Landscape left or right, flat on a table</p></td>
+<td><p>30 degrees up</p></td>
+<td><p>Portrait</p></td>
+</tr>
+</tbody>
+</table>
+<p>There is no programmatic way to switch orientations because the orientation property is set to read-only, but it’s possible to set a fixed orientation. Screen transition animation effects are played when screen rotation occurs.</p>
+<p>Apps can define a static orientation view using the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.controls.phoneapplicationpage.supportedorientations(v=VS.105)" data-linktype="external">SupportedOrientations</a> property. Apps that support text input should assume a horizontal hardware keyboard is present and support landscape views.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>We recommend that you avoid creating text input–heavy landscape experiences.</p>
+</div>
+<p>In-app landscape view-aware system components are the Status bar, App bar, App bar menu, Volume/Ring/Vibrate display, Push notifications, and Dialogs.</p>
+<h2 id="touch-gestures">Touch gestures</h2>
+<p>Touch gestures are the primary method for a user to interact with the Windows Phone UI. In Windows Phone OS, a touch gesture involves tapping or swiping one or more fingers on a touch screen.</p>
+<p>The controls provided in the Windows&nbsp;Phone&nbsp;SDK are used as touch interaction elements. All touch interaction elements should always be properly sized for touch interaction. For more about touch targets, see <a href="hh202889(v=vs.105).html" data-linktype="relative-path">Interactions and usability with Windows Phone</a>.</p>
+<p>The following single-touch and multi-touch gestures are supported in Windows Phone:</p>
+<p><strong>Single-touch</strong></p>
+<ul>
+<li><p>Tap</p>
+</li>
+<li><p>Double tap</p>
+</li>
+<li><p>Pan</p>
+</li>
+<li><p>Flick</p>
+</li>
+<li><p>Touch and hold</p>
+</li>
+</ul>
+<p><strong>Multi-touch</strong></p>
+<ul>
+<li>Pinch and stretch</li>
+</ul>
+<h3 id="tap">Tap</h3>
+<p>A tap is a single, brief touch on the screen within a bounded area and back up off the screen again.</p>
+<p><img src="images/hh202911.ux_interactions_tap(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p><em>Tap</em></p>
+<p>There are two behaviors associated with a tap gesture:</p>
+<ul>
+<li><p>Finger down provides touch indication</p>
+</li>
+<li><p>Finger up executes the action</p>
+</li>
+</ul>
+<p>A tap also stops any type of content from moving on the screen.</p>
+<h3 id="double-tap">Double tap</h3>
+<p>A double tap is two quick taps within a bounded area.</p>
+<p><img src="images/hh202911.ux_interactions_doubletap(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p><em>Double Tap</em></p>
+<p>A double tap toggles between in and out zoom states of a control or an app. The app determines its current zoomed state and zooms in or zooms out accordingly. The app defines the zoomed-in and zoomed-out states.</p>
+<h3 id="pan">Pan</h3>
+<p>A pan is a single finger placed down and moved across the screen in any direction. The pan gesture ends when the finger is lifted from the screen.</p>
+<p><img src="images/hh202911.ux_interactions_pan(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p><em>Pan</em></p>
+<p>There are two behaviors associated with a pan gesture:</p>
+<ul>
+<li><p>Content can be moved through direct manipulation. It will stick to and follow the movement of the finger. Controls or the app can decide what panning direction to support. This movement can be horizontal, vertical, or any other direction specified. If content is moved to an in-between state, the content should snap back to the closest state.</p>
+</li>
+<li><p>A pan can move or reorder a specific item. An item follows the finger and drops in the new location when the finger is lifted from the screen.</p>
+</li>
+</ul>
+<h3 id="flick">Flick</h3>
+<p>A flick is a single finger down moved rapidly in any direction and ends with the finger lifted up off the screen. A flick can follow a pan gesture.</p>
+<p><img src="images/hh202911.ux_interactions_flick(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p>A flick gesture moves content from one area to another area. The controls or the app can be configured to support specific flicking directional behavior. This can be horizontal, vertical, or another specified direction. If horizontal or vertical paths are specified, movements in other directions will be converted into vertical or horizontal movement.</p>
+<p>Flick moves the whole canvas, but you can specify individual objects to be moved instead.</p>
+<h3 id="pinch-and-stretch">Pinch and stretch</h3>
+<p>A pinch and stretch is two fingers down within separate bounded areas followed by the fingers moving closer together (pinch) or further apart (stretch).</p>
+<p><img src="images/hh202911.ux_interactions_pinchandstretch(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p><em>Pinch and Stretch</em></p>
+<p>Pinch and stretch provides continuous zoom on content with the center of the zoom located at the center of the two fingers.</p>
+<h3 id="touch-and-hold">Touch and hold</h3>
+<p>Touch and hold is a single finger down within a bounded area for a defined period of time. The touch and hold gesture should generally be used to display a context menu or options page for an item.</p>
+<p><img src="images/hh202911.ux_interactions_touchandhold(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p><em>Touch and Hold</em></p>
+<h3 id="four-touch-points">Four touch points</h3>
+<p>Windows Phone supports four simultaneous user touch input points to enable unique app interactions. Simple examples would be games or musical instrument apps.</p>
+<p>Screen touches 7 mm or larger in diameter are treated as unique touches when the edges of the touch are separated by 3.5 mm or more, and all gestures are supported.</p>
+<p>Every touch point also adds additional processor load, so if you’re implementing more than two simultaneous touch input points, be aware of potential performance impacts. While Windows Phone supports up to 10 touch points, not all hardware screens will support more than four touch points.</p>
+<h2 id="see-also">See Also</h2>
+<h4 id="other-resources">Other Resources</h4>
+<p><a href="ff402536(v=vs.105).html" data-linktype="relative-path">In-app navigation for Windows Phone 8</a></p>
+<p><a href="ff626521(v=vs.105).html" data-linktype="relative-path">How to perform page navigation on Windows Phone 8</a></p>
+<p><a href="jj207076(v=vs.105).html" data-linktype="relative-path">Quickstart: Touch input for Windows Phone 8</a></p>
+<p><a href="ff967546(v=vs.105).html" data-linktype="relative-path">Gesture support for Windows Phone 8</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh202911(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh202911(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh202911(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

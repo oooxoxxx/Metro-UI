@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walkthrough: Using Microsoft Media Foundation for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a><span class="oa-sep">&rsaquo;</span><a href="jj206992(v=vs.105).html">Games for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a oa-ancestor" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="ff402523(v=vs.105).html">Windows Phone 8 SDK tools</a></li><li><a class="oa-a" href="ff967556(v=vs.105).html">User interface for Windows Phone 8</a></li><li><a class="oa-a" href="ff402536(v=vs.105).html">In-app navigation for Windows Phone 8</a></li><li><a class="oa-a" href="ff607287(v=vs.105).html">Input for Windows Phone 8</a></li><li><a class="oa-a" href="ff402541(v=vs.105).html">Data for Windows Phone 8</a></li><li><a class="oa-a" href="ff637518(v=vs.105).html">Communications for Windows Phone 8</a></li><li><a class="oa-a" href="jj207014(v=vs.105).html">Launching, resuming, and multitasking for Windows Phone 8</a></li><li><a class="oa-a" href="hh202969(v=vs.105).html">Integrating with Windows Phone 8</a></li><li><a class="oa-a" href="ff637522(v=vs.105).html">Globalization and localization for Windows Phone 8</a></li><li><a class="oa-a" href="ff769509(v=vs.105).html">App manifest file for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="jj206992(v=vs.105).html">Games for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="jj662943(v=vs.105).html">Choosing the right project template for your game for Windows Phone 8</a></li><li><a class="oa-a" href="jj207062(v=vs.105).html">Direct3D for Windows Phone 8</a></li><li><a class="oa-a" href="jj207012(v=vs.105).html">XAML and Direct3D apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj714079(v=vs.105).html">Direct3D with XAML apps for Windows Phone 8</a></li><li><a class="oa-a oa-current" href="jj207074(v=vs.105).html" aria-current="page">Walkthrough: Using Microsoft Media Foundation for Windows Phone 8</a></li><li><a class="oa-a" href="jj206944(v=vs.105).html">Native audio APIs for Windows Phone 8</a></li><li><a class="oa-a" href="ff472340(v=vs.105).html">How to create your first XNA Game Studio 4.0 app for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="jj207052(v=vs.105).html">Direct3D app development for Windows Phone 8</a></li><li><a class="oa-a" href="jj714089(v=vs.105).html">Windows Phone 8 and Windows 8 app development</a></li></ul></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Walkthrough: Using Microsoft Media Foundation for Windows Phone 8</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>Microsoft Media Foundation (MF) is a framework for audio and video capture and playback for the desktop. Microsoft Media Foundation for Windows&nbsp;Phone is a reimplementation of a subset of the MF APIs. With this feature, Windows&nbsp;Phone&nbsp;8 apps can implement the following scenarios.</p>
+<ul>
+<li><p>Render video to textures in apps that use native code.</p>
+</li>
+<li><p>Display cinematics for games.</p>
+</li>
+<li><p>Play in-game background audio in apps that use native code, such as a game soundtrack.</p>
+</li>
+</ul>
+<div class="TIP">
+<p>Tip</p>
+<p>This feature is not intended for background streaming scenarios such as internet radio stations or music player apps. Audio played using MF plays only while the app is in the foreground. For info about creating apps for background streaming scenarios, see <a href="hh202978(v=vs.105).html" data-linktype="relative-path">How to play background audio for Windows Phone 8</a>.</p>
+</div>
+<h2 id="supported-apis">Supported APIs</h2>
+<p>Windows&nbsp;Phone&nbsp;8 supports a subset of APIs supported on Windows&nbsp;8. For a list of Media Foundation APIs supported on Windows&nbsp;Phone, see <a href="jj681688(v=vs.105).html" data-linktype="relative-path">Supported Microsoft Media Foundation APIs for Windows Phone 8</a>.</p>
+<h2 id="walkthrough-using-mf-to-render-video-in-a-direct3d-app">Walkthrough: Using MF to render video in a Direct3D app</h2>
+<p>In this topic we walk you through the process of creating an app that uses MF to render a video to a texture. We then map the texture onto geometry, and then render the geometry to the screen. This technique requires quite a bit of code to implement. If you are creating a XAML app, a XAML and Direct3D app, or a Direct3D with XAML app and you only want to play a video file in a 2-D rectangular area on the screen, using a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.mediaelement(v=VS.105)" data-linktype="external">MediaElement</a> control is a much quicker and easier way to do this. If you are creating a Direct3D app, XAML controls are not supported and so you must use MF to render video. You also must use MF if you want to use video as a texture on 3-D geometry.</p>
+<p>This walkthrough starts with the Direct3D app project template. Then, in two phases we create an example app. First, we’ll create a wrapper class called MediaEnginePlayer, which wraps the functionality of the MF APIs. Then, we’ll modify the CubeRenderer class, which is included in the project template, to use the MediaEnginePlayer class.</p>
+<h3 id="setting-up-the-project">Setting up the project</h3>
+<p>To get started, we need to create a new project and configure it to use the Media Foundation library.</p>
+<h3 id="to-set-up-the-project">To set up the project</h3>
+<ol>
+<li><p>In Visual Studio, on the <strong>File</strong> menu, select <strong>New Project</strong>. Under <strong>Templates</strong>, expand <strong>C++</strong>, and then select <strong>Windows Phone</strong>. In the list, select <strong>Windows Phone Direct3D App (Native Only)</strong>. Name the project whatever you like, and then click <strong>OK</strong>.</p>
+</li>
+<li><p>To add the Media Foundation static library to the linker’s input, on the <strong>Project</strong> menu, select <strong>[project name] Properties</strong>. In the left pane of the <strong>Property Pages</strong> window, expand <strong>Configuration Properties</strong>, expand <strong>Linker</strong>, and then select <strong>Input</strong>. In the center pane, on the <strong>Additional Dependencies</strong> line, add the text “mfplat.lib;” to the beginning of the line. Be careful not to change any of the existing input parameters.</p>
+</li>
+</ol>
+<h3 id="creating-the-mediaengineplayer-class">Creating the MediaEnginePlayer class</h3>
+<p>The MediaEnginePlayer class serves as a helper class that wraps the MF APIs. We’ll also define a second class, MediaEngineNotify, to receive notifications from the Media Engine. However, this class is very simple and therefore we can define it in the same .cpp implementation file as MediaEnginePlayer.</p>
+<h3 id="to-implement-the-mediaengineplayer-class">To implement the MediaEnginePlayer class</h3>
+<ol>
+<li><p>On the <strong>Project</strong> menu, select <strong>Add Class</strong>. Select <strong>Visual C++</strong>, and then select <strong>C++ class</strong>. Click <strong>Add</strong>. This displays the Generic C++ Class Wizard. In the <strong>Class name</strong> text box, type <strong>MediaEnginePlayer</strong>, and then click <strong>Finish</strong>. This adds the files MediaEnginePlayer.cpp and MediaEnginePlayer.h to your project.</p>
+</li>
+<li><p>Replace the contents of MediaEnginePlayer.h with the following code.</p>
+<pre><code class="lang-cpp">#pragma once
+
+#include "DirectXHelper.h"
+#include &lt;wrl.h&gt;
+#include &lt;mfmediaengine.h&gt;
+#include &lt;strsafe.h&gt;
+#include &lt;mfapi.h&gt;
+#include &lt;agile.h&gt;
+
+using namespace std;
+using namespace Microsoft::WRL;
+using namespace Windows::Foundation;
+using namespace Windows::UI::Core;
+using namespace Windows::Storage;
+using namespace Windows::Storage::Streams;
+
+
+// MediaEngineNotifyCallback - Defines the callback method to process media engine events.
+struct MediaEngineNotifyCallback abstract
+{
+    virtual void OnMediaEngineEvent(DWORD meEvent) = 0;
+};
+
+class MediaEnginePlayer : public MediaEngineNotifyCallback
+{
+    ComPtr&lt;IMFMediaEngine&gt;           m_spMediaEngine;
+    ComPtr&lt;IMFMediaEngineEx&gt;         m_spEngineEx;
+
+    MFARGB                           m_bkgColor;
+
+public:
+    MediaEnginePlayer();
+    ~MediaEnginePlayer();
+
+    // Media Info
+    void GetNativeVideoSize(DWORD *cx, DWORD *cy);
+    bool IsPlaying();
+
+    // Initialize/Shutdown
+    void Initialize(ComPtr&lt;ID3D11Device&gt; device, DXGI_FORMAT d3dFormat);
+    void Shutdown();    
+
+    // Media Engine related
+    void OnMediaEngineEvent(DWORD meEvent);
+
+    // Media Engine Actions
+    void Play();
+    void Pause();
+    void SetMuted(bool muted);
+
+    // Media Source
+    void SetSource(Platform::String^ sourceUri);
+    void SetBytestream(IRandomAccessStream^ streamHandle, Platform::String^ szURL);
+
+    // Transfer Video Frame
+    void TransferFrame(ComPtr&lt;ID3D11Texture2D&gt; texture, MFVideoNormalizedRect rect, RECT rcTarget);
+
+private:
+    bool m_isPlaying;
+};
+
+</code></pre>
+<p>Following the include and using directives, a struct called MediaEngineCallback is defined, which contains one method, OnMediaEngineEvent. The MediaEnginePlayer class derives from this struct. This inheritance structure allows the MediaEngineNotify class, which we’ll define in the .cpp implementation file, to pass to the MediaEnginePlayer class events that it receives from the Media Engine. Next, we declare smart pointers for the <a href="https://msdn.microsoft.com/en-us/library/a0023f18-2d28-4f0d-9b00-b8fb11567034%5c(v=VS.105)" data-linktype="external">IMFMediaEngine</a> and <a href="https://msdn.microsoft.com/en-us/library/Hh447923" data-linktype="external">IMFMediaEngineEx</a> interfaces, and declare a <a href="https://msdn.microsoft.com/en-us/library/ms703787" data-linktype="external">MFARGB</a> struct, which sets the background color used by the Media Engine. Also, the Boolean variable m_IsPlaying tracks the playback state of the Media Engine. The rest of the header file is made up of declarations for class methods that will be described as we walk through the MediaEnginePlayer.cpp file.</p>
+</li>
+<li><p>Next, we modify the MediaEnginePlayer.cpp file. Below the include directives, paste the following definition of the MediaEngineNotify class.</p>
+<pre><code class="lang-cpp">class MediaEngineNotify : public IMFMediaEngineNotify
+{
+    long m_cRef;
+    MediaEngineNotifyCallback* m_pCB;
+
+public:
+    MediaEngineNotify() : 
+        m_cRef(1), 
+        m_pCB(nullptr)
+    {
+    }
+
+    STDMETHODIMP QueryInterface(REFIID riid, void** ppv)
+    {
+        if(__uuidof(IMFMediaEngineNotify) == riid)
+        {
+            *ppv = static_cast&lt;IMFMediaEngineNotify*&gt;(this);
+        }
+        else
+        {
+            *ppv = nullptr;
+            return E_NOINTERFACE;
+        }
+
+        AddRef();
+
+        return S_OK;
+    }      
+
+    STDMETHODIMP_(ULONG) AddRef()
+    {
+        return InterlockedIncrement(&amp;m_cRef);
+    }
+
+    STDMETHODIMP_(ULONG) Release()
+    {
+        LONG cRef = InterlockedDecrement(&amp;m_cRef);
+        if (cRef == 0)
+        {
+            delete this;
+        }
+        return cRef;
+    }
+
+    void MediaEngineNotifyCallback(MediaEngineNotifyCallback* pCB)
+    {
+        m_pCB = pCB;
+    }
+
+    // EventNotify is called when the Media Engine sends an event.
+    STDMETHODIMP EventNotify(DWORD meEvent, DWORD_PTR param1, DWORD param2)
+    {
+        if (meEvent == MF_MEDIA_ENGINE_EVENT_NOTIFYSTABLESTATE)
+        {
+            SetEvent(reinterpret_cast&lt;HANDLE&gt;(param1));         
+        }
+        else
+        {
+            m_pCB-&gt;OnMediaEngineEvent(meEvent);         
+        }
+
+        return S_OK;
+    }
+
+
+};
+</code></pre>
+<p>This class implements the <a href="https://msdn.microsoft.com/en-us/library/Hh447962" data-linktype="external">IMFMediaEngineNotify</a> interface. The Media Engine uses this interface to send notifications about state changes, for example, when a supplied video stream is ready to play or if playback has been stopped. MediaEngineNotify has a member variable of type MediaEngineNotifyCallback, which is the base for our MediaEnginePlayer class. The MediaEngineNotify class keeps a reference to the MediaEnginePlayer class in this variable so it can pass it Media Engine events.</p>
+<p>After its constructor, the MediaEngineNotify class provides implementations of the standard COM interface methods, QueryInterface, AddRef, and Release. Next, the MediaEngineNotifyCallback method is provided so that the MediaEnginePlayer class can register itself to receive Media Engine events.</p>
+<p>Finally, the <a href="https://msdn.microsoft.com/en-us/library/Hh447963" data-linktype="external">IMFMediaEngineNotify::EventNotify</a> event is defined. This method is called by the Media Engine for when an event is raised. The MF_MEDIA_ENGINE_EVENT_NOTIFYSTABLESTATE event is a waitable event that’s raised before it loads the provided media. The thread on which the media is loaded waits for you to signal the event by calling SetEvent before it proceeds to load the content. All other events are passed into the MediaEnginePlayer class.</p>
+</li>
+<li><p>Next, we’ll define the constructor for the MediaEnginePlayer class, which initializes all of the member variables.</p>
+<pre><code class="lang-cpp">MediaEnginePlayer::MediaEnginePlayer() :
+    m_spMediaEngine(nullptr), 
+    m_spEngineEx(nullptr),
+    m_isPlaying(false)
+{
+    memset(&amp;m_bkgColor, 0, sizeof(MFARGB));
+}
+</code></pre>
+</li>
+<li><p>Now we’ll define the Initialize method. This method is responsible for starting up the Media Engine, configuring its properties, and hooking up the MediaEngineNotify class.</p>
+<pre><code class="lang-cpp">void MediaEnginePlayer::Initialize(
+    ComPtr&lt;ID3D11Device&gt; device,
+    DXGI_FORMAT d3dFormat)
+{
+    ComPtr&lt;IMFMediaEngineClassFactory&gt; spFactory;
+    ComPtr&lt;IMFAttributes&gt; spAttributes;
+    ComPtr&lt;MediaEngineNotify&gt; spNotify;
+
+    DX::ThrowIfFailed(MFStartup(MF_VERSION));   
+
+    UINT resetToken;
+    ComPtr&lt;IMFDXGIDeviceManager&gt; DXGIManager;
+    DX::ThrowIfFailed(MFCreateDXGIDeviceManager(&amp;resetToken, &amp;DXGIManager));
+    DX::ThrowIfFailed(DXGIManager-&gt;ResetDevice(device.Get(), resetToken));
+
+    // Create our event callback object.
+    spNotify = new MediaEngineNotify();
+    if (spNotify == nullptr)
+    {
+        DX::ThrowIfFailed(E_OUTOFMEMORY);    
+    }
+
+    spNotify-&gt;MediaEngineNotifyCallback(this);
+
+    // Set configuration attribiutes.
+    DX::ThrowIfFailed(MFCreateAttributes(&amp;spAttributes, 1));
+    DX::ThrowIfFailed(spAttributes-&gt;SetUnknown(MF_MEDIA_ENGINE_DXGI_MANAGER, (IUnknown*) DXGIManager.Get()));
+    DX::ThrowIfFailed(spAttributes-&gt;SetUnknown(MF_MEDIA_ENGINE_CALLBACK, (IUnknown*) spNotify.Get()));
+    DX::ThrowIfFailed(spAttributes-&gt;SetUINT32(MF_MEDIA_ENGINE_VIDEO_OUTPUT_FORMAT, d3dFormat));
+
+    // Create MediaEngine.
+    DX::ThrowIfFailed(CoCreateInstance(CLSID_MFMediaEngineClassFactory, nullptr, CLSCTX_ALL, IID_PPV_ARGS(&amp;spFactory)));
+    DX::ThrowIfFailed(spFactory-&gt;CreateInstance(0, spAttributes.Get(), &amp;m_spMediaEngine));
+
+    // Create MediaEngineEx
+    DX::ThrowIfFailed(m_spMediaEngine.Get()-&gt;QueryInterface(__uuidof(IMFMediaEngine), (void**) &amp;m_spEngineEx));        
+    return;
+}
+</code></pre>
+<p>The arguments to Initialize are an <a href="https://msdn.microsoft.com/en-us/library/Ff476379" data-linktype="external">ID3D11Device</a> and a DXGI_FORMAT value. The Media Engine uses the device to copy video frames into the texture supplied by our app. The DXGI_FORMAT value lets the Media Engine know the format of the texture.</p>
+<p>The first thing Initialize does, after declaring some local variables, is to call <a href="https://msdn.microsoft.com/en-us/library/ms702238" data-linktype="external">MFStartup</a>, which initializes Media Foundation. This call should be made before trying to create an instance of any of the MF interfaces. Next, a DXGI Device Manager is created with <a href="https://msdn.microsoft.com/en-us/library/Hh162750" data-linktype="external">MFCreateDeviceManager</a>, and then <a href="https://msdn.microsoft.com/en-us/library/Hh447911" data-linktype="external">MFCreateDeviceManager::ResetDevice</a> is called. The DXGI Device Manager gives the Media Engine the ability to share the app’s graphics device.</p>
+<p>Next, an instance of the MediaEngineNotify class that was defined earlier in the file is created, and you call MediaEngineNotifyCallback to register the MediaEnginePlayer to receive the event callbacks.</p>
+<p>The next several lines of code initialize the Media Engine. First, we create an <a href="https://msdn.microsoft.com/en-us/library/ms704598" data-linktype="external">IMFAttributes</a> interface and set a few attributes. The MF_MEDIA_ENGINE_DXGI_MANAGER attribute is set to the DXGI Device Manager we created earlier. This puts the Media Engine into frame server mode, which is the only supported mode on the phone. Then, the class we created to receive callbacks is registered with the MD_MEDIA_ENGINE_CALLBACK attribute and the texture format is set through using MF_MEDIA_ENGINE_VIDEO_OUTPUT_FORMAT. Next, a <a href="https://msdn.microsoft.com/en-us/library/Hh447919" data-linktype="external">MFMediaEngineClassFactory</a> is created using the attributes that we just defined, and then you call <a href="https://msdn.microsoft.com/en-us/library/Hh447921" data-linktype="external">MFMediaEngineClassFactory::CreateInstance</a> to get an instance of <a href="https://msdn.microsoft.com/en-us/library/Hh447918" data-linktype="external">IMFMediaEngine</a>. Finally, you call QueryInterface to get a pointer to the interface.</p>
+</li>
+<li><p>Next, we define two methods to use to set the video source that the Media Engine will render to a texture, so that you can specify either a file URI or a byte stream. The first method takes the URI of the video file in the form of a Platform::String. The Media Engine expects the string to be in the form of a BSTR, so this method allocates a BSTR, copies the URI string into it, and then calls <a href="https://msdn.microsoft.com/en-us/library/Hh448017" data-linktype="external">IMFMediaEngine::SetSource</a> to set the source URI for the Media Engine.</p>
+<pre><code class="lang-cpp">void MediaEnginePlayer::SetSource(Platform::String^ szURL)
+{
+    BSTR bstrURL = nullptr;
+
+    if(nullptr != bstrURL)
+    {
+        ::CoTaskMemFree(bstrURL);
+        bstrURL = nullptr;
+    }
+
+    size_t cchAllocationSize = 1 + ::wcslen(szURL-&gt;Data());
+    bstrURL = (LPWSTR)::CoTaskMemAlloc(sizeof(WCHAR)*(cchAllocationSize));  
+
+    if (bstrURL == 0)
+    {
+        DX::ThrowIfFailed(E_OUTOFMEMORY);
+    }
+
+    StringCchCopyW(bstrURL, cchAllocationSize, szURL-&gt;Data());
+
+    m_spMediaEngine-&gt;SetSource(bstrURL);
+    return;
+}
+</code></pre>
+<p>The second method for setting the source content takes an <a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.irandomaccessstream(v=VS.105)" data-linktype="external">IRandomAccessStream</a> and a URI as arguments. Here too, the URI is converted to a BSTR. Then, you call the <a href="https://msdn.microsoft.com/en-us/library/Hh162754" data-linktype="external">MFCreateMFByteStreamOnStreamEx</a> function to wrap the <a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.irandomaccessstream(v=VS.105)" data-linktype="external">IRandomAccessStream</a> in a stream that the Media Engine can use. Finally, we call <a href="https://msdn.microsoft.com/en-us/library/Hh447956" data-linktype="external">IMFMediaEngineEx::SetSourceFromByteStream</a> to set the source for the Media Engine. This is the only method of the <a href="https://msdn.microsoft.com/en-us/library/Hh447923" data-linktype="external">IMFMediaEngineEx</a> interface used in this example, and one of only three methods of this interface that are supported on the phone.</p>
+<pre><code class="lang-cpp">void MediaEnginePlayer::SetBytestream(IRandomAccessStream^ streamHandle, Platform::String^ szURL)
+{
+    ComPtr&lt;IMFByteStream&gt; spMFByteStream = nullptr;    
+    BSTR bstrURL = nullptr;
+
+    if(nullptr != bstrURL)
+    {
+        ::CoTaskMemFree(bstrURL);
+        bstrURL = nullptr;
+    }
+
+    size_t cchAllocationSize = 1 + ::wcslen(szURL-&gt;Data());
+    bstrURL = (LPWSTR)::CoTaskMemAlloc(sizeof(WCHAR)*(cchAllocationSize));  
+
+    if (bstrURL == 0)
+    {
+        DX::ThrowIfFailed(E_OUTOFMEMORY);
+    }
+
+    StringCchCopyW(bstrURL, cchAllocationSize, szURL-&gt;Data());
+
+    DX::ThrowIfFailed(MFCreateMFByteStreamOnStreamEx((IUnknown*)streamHandle, &amp;spMFByteStream));
+    DX::ThrowIfFailed(m_spEngineEx-&gt;SetSourceFromByteStream(spMFByteStream.Get(), bstrURL));  
+
+    return;
+}
+</code></pre>
+</li>
+<li><p>Next, we define the OnMediaEngineEvent method. Remember that this method is called by our MediaEngineNotify class as events arrive from the Media Engine. A DWORD indicates the event that occurred. This example shows several different events, but only two of them are handled. The MF_MEDIA_ENGINE_EVENT_CANPLAY event is raised when the Media Engine has successfully loaded the media stream and it’s ready to play. In this example, the Play method, which will be described soon, is called. The MF_MEDIA_ENGINE_EVENT_ERROR event is raised when the Media Engine has an error. In this example, the error code is retrieved, but no further action is taken.</p>
+<pre><code class="lang-cpp">void MediaEnginePlayer::OnMediaEngineEvent(DWORD meEvent)
+{
+    switch (meEvent)
+    {
+        case MF_MEDIA_ENGINE_EVENT_LOADEDMETADATA:
+            break;
+
+        case MF_MEDIA_ENGINE_EVENT_CANPLAY: 
+            Play();             
+            break;        
+
+        case MF_MEDIA_ENGINE_EVENT_PLAY:   
+            break;       
+
+        case MF_MEDIA_ENGINE_EVENT_PAUSE:     
+            break;
+
+        case MF_MEDIA_ENGINE_EVENT_ENDED:
+            break;
+
+        case MF_MEDIA_ENGINE_EVENT_TIMEUPDATE:    
+            break;
+
+        case MF_MEDIA_ENGINE_EVENT_ERROR:   
+            if(m_spMediaEngine)
+            {
+                ComPtr&lt;IMFMediaError&gt; error;
+                m_spMediaEngine-&gt;GetError(&amp;error);
+                USHORT errorCode = error-&gt;GetErrorCode();
+            }
+        break;    
+    }
+
+    return;
+}
+</code></pre>
+</li>
+<li><p>Next, we define several methods that are simply wrappers for methods exposed by <a href="https://msdn.microsoft.com/en-us/library/a0023f18-2d28-4f0d-9b00-b8fb11567034%5c(v=VS.105)" data-linktype="external">IMFMediaEngine</a>. Play, Pause, SetMuted, and GetNativeVideoSize allow the main app to call these methods easily. Note that in Play and Pause the member variable m_isPlaying is updated to track the current playback state. An accessor function also is provided so the main app can query the playback state.</p>
+<pre><code class="lang-cpp">void MediaEnginePlayer::Play()
+{    
+    if (m_spMediaEngine)
+    {
+        DX::ThrowIfFailed(m_spMediaEngine-&gt;Play());
+        m_isPlaying = true;            
+    }
+    return;
+}
+</code></pre>
+<pre><code class="lang-cpp">void MediaEnginePlayer::SetMuted(bool muted)
+{    
+    if (m_spMediaEngine)
+    {
+        DX::ThrowIfFailed(m_spMediaEngine-&gt;SetMuted(muted));
+    }
+    return;
+}
+</code></pre>
+<pre><code class="lang-cpp">void MediaEnginePlayer::GetNativeVideoSize(DWORD *cx, DWORD *cy)
+{    
+    if (m_spMediaEngine)
+    {
+        m_spMediaEngine-&gt;GetNativeVideoSize(cx, cy);
+    }
+    return;
+}
+</code></pre>
+<pre><code class="lang-cpp">bool MediaEnginePlayer::IsPlaying()
+{
+    return m_isPlaying;
+}
+</code></pre>
+</li>
+<li><p>The main app calls the TransferFrame method once per frame. This is when the Media Engine actually copies a frame of video into a supplied texture. The arguments to the method are the texture into which the video frame should be copied, the source rectangle from the video frame that should be copied from, and the destination rectangle in the texture that the video frame should be copied to. The method checks to make sure that the Media Engine instance is not null and that the m_isPlaying variable indicates that the video should be playing. Next we call <a href="https://msdn.microsoft.com/en-us/library/Hh448006" data-linktype="external">IMFMediaEngine::OnVideoStreamTick</a>. This method returns S_OK if the Media Engine has a new frame of video ready to be rendered. If so, <a href="https://msdn.microsoft.com/en-us/library/Hh448021" data-linktype="external">IMFMediaEngine::TransferVideoFrame</a> is called to perform the actual copying of the video frame into the texture.</p>
+</li>
+</ol>
+<div class="NOTE">
+<p>Note</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh448021" data-linktype="external">IMFMediaEngine::TransferVideoFrame</a> may occasionally return E_FAIL when you’re seeking in the video stream (using <a href="https://msdn.microsoft.com/en-us/library/Hh448010" data-linktype="external">IMFMediaEngine::SetCurrentTime</a>) or when changing video streams. Your app should simply ignore this error and call the method again when the next frame is available. In this example, an exception is thrown that can be caught by the caller.</p>
+</div>
+<pre><code>``` cpp
+void MediaEnginePlayer::TransferFrame(ComPtr&lt;ID3D11Texture2D&gt; texture, MFVideoNormalizedRect rect ,RECT rcTarget)
+{
+    if (m_spMediaEngine != nullptr &amp;&amp; m_isPlaying)
+    {
+        LONGLONG pts;
+        if (m_spMediaEngine-&gt;OnVideoStreamTick(&amp;pts) == S_OK)
+        {
+            // new frame available at the media engine so get it 
+            DX::ThrowIfFailed(
+                m_spMediaEngine-&gt;TransferVideoFrame(texture.Get(), &amp;rect, &amp;rcTarget, &amp;m_bkgColor)
+                );
+        }
+    }
+
+    return;
+}
+```
+</code></pre>
+<ol start="10">
+<li><p>The last methods in the MediaEnginePlayer class are the destructor and the Shutdown method. These methods first call <a href="https://msdn.microsoft.com/en-us/library/Hh448021" data-linktype="external">IMFMediaEngine::Shutdown</a> to shut down the Media Engine instance and release its resources. Then it calls <a href="https://msdn.microsoft.com/en-us/library/ms694273" data-linktype="external">MFShutdown</a> to shut down Media Foundation.</p>
+<pre><code class="lang-cpp">MediaEnginePlayer::~MediaEnginePlayer()
+{
+    Shutdown();
+    MFShutdown();
+}
+</code></pre>
+<pre><code class="lang-cpp">void MediaEnginePlayer::Shutdown()
+{
+    if (m_spMediaEngine)
+    {
+        m_spMediaEngine-&gt;Shutdown();
+    }
+    return;
+}
+</code></pre>
+</li>
+</ol>
+<h3 id="modifying-the-direct3d-app-template-to-use-the-mediaengineplayer-class">Modifying the Direct3D app template to use the MediaEnginePlayer class</h3>
+<p>The MediaEnginePlayer class we created in the previous section is intended to be a general-purpose wrapper for Media Engine functionality. You instantiate the class, call Initialize, set the video stream source, and call Play. Then you pass a texture in and call TransferFrame, passing in the texture you would like the video frame rendered to. How you use the player depends on the design of your app. This section walks you through the process of modifying the Direct3D app template to display the rendered video in a rectangle on the screen. This is just one way to use video that has been rendered to a texture.</p>
+<p>This section of the walkthrough modifies only the CubeRenderer class that’s included in the Direct3D app template. To help keep the walkthrough as concise as possible, only the methods of the CubeRenderer source files that need to be modified will be shown here. Methods not listed here should be left unchanged for this example. If left unchanged, the Direct3D app template displays a spinning cube that is shaded using vertex colors. The changes to CubeRenderer will modify this to display a square that is shaded with a texture.</p>
+<h3 id="to-modify-the-cuberenderer-class">To modify the CubeRenderer class</h3>
+<ol>
+<li><p>First you’ll want to modify CubeRenderer.h. At the top of the file, add an include statement to include the MediaEnginePlayer header file.</p>
+<pre><code class="lang-cpp">#include "MediaEnginePlayer.h"
+</code></pre>
+</li>
+<li><p>Add the SimpleVertex struct definition. This struct specifies the format of the vertices that we’ll pass into the render pipeline. The default app template uses vertices with position and color. This example uses vertices with position and texture coordinates so that the video can be texture-mapped onto the geometry.</p>
+</li>
+<li><p>Next, at the end of the CubeRenderer class declaration, declare the following member variables.</p>
+<pre><code class="lang-cpp">    Microsoft::WRL::ComPtr&lt;ID3D11Texture2D&gt; m_texture;
+    Microsoft::WRL::ComPtr&lt;ID3D11ShaderResourceView&gt; m_textureView;      
+    Microsoft::WRL::ComPtr&lt;ID3D11SamplerState&gt; m_sampler;  
+
+    MediaEnginePlayer* m_player;
+</code></pre>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/Ff476635" data-linktype="external">ID3D11Texture2D</a> variable stores the texture to which video will be rendered. The <a href="https://msdn.microsoft.com/en-us/library/Ff476628" data-linktype="external">ID3D11ShaderResourceView</a> binds the texture resource to the shader. The <a href="https://msdn.microsoft.com/en-us/library/id3d11samplerstate(v=VS.105)" data-linktype="external">ID3D11SamplerState</a> defines how the texture is sampled by the shader, for example, whether the texture should be wrapped, made into a Tile, or clipped. The final new member variable is a pointer to the MediaEnginePlayer class.</p>
+</li>
+<li><p>Next, we want to modify the CubeRenderer.cpp implementation file. The first method we’ll modify is the CreateDeviceResources method. In this method, resources that need the instance of a graphics device to be created are initialized. This method is quite large and though some of the code will remain the same, for this walkthrough you should delete the existing method and replace it with the code that follows. Because there are so many lines of code in this method, it will be built incrementally over the next several steps.</p>
+<p>Paste the first part of the method into the CubeRenderer class definition after the constructor.</p>
+<p>The first line calls the base implementation of CreateDeviceResources. This is where the graphics device is created. Next, you use helper methods from the DirectXHelper.h file included in the project template to read in the vertex shader and the pixel shader asynchronously. These methods return task objects which are actually executed in subsequent code.</p>
+</li>
+<li><p>Next, paste in the code for the createVSTask task.</p>
+<pre><code class="lang-cpp">    auto createVSTask = loadVSTask.then([this](Platform::Array&lt;byte&gt;^ fileData) {
+        DX::ThrowIfFailed(
+            m_d3dDevice-&gt;CreateVertexShader(
+                fileData-&gt;Data,
+                fileData-&gt;Length,
+                nullptr,
+                &amp;m_vertexShader
+                )
+            );
+
+        const D3D11_INPUT_ELEMENT_DESC vertexDesc[] = 
+        {
+            { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+            { "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0 }
+        };
+
+
+
+        DX::ThrowIfFailed(
+            m_d3dDevice-&gt;CreateInputLayout(
+                vertexDesc,
+                ARRAYSIZE(vertexDesc),
+                fileData-&gt;Data,
+                fileData-&gt;Length,
+                &amp;m_inputLayout
+                )
+            );
+    });
+</code></pre>
+<p>In this section, the graphics device is used to create a vertex shader from the shader file stream. Then the vertex description that the vertex shader will use is defined. Note that each vertex has a position and texture coordinate – the default template uses vertices with position and vertex color. Next, an <a href="https://msdn.microsoft.com/en-us/library/Ff476575" data-linktype="external">ID3D11InputLayout</a> object is created to store the defined input layout.</p>
+</li>
+<li><p>Then, paste in the code for the createPSTask task.</p>
+<pre><code class="lang-cpp">    auto createPSTask = loadPSTask.then([this](Platform::Array&lt;byte&gt;^ fileData) {
+        DX::ThrowIfFailed(
+            m_d3dDevice-&gt;CreatePixelShader(
+                fileData-&gt;Data,
+                fileData-&gt;Length,
+                nullptr,
+                &amp;m_pixelShader
+                )
+            );
+
+        CD3D11_BUFFER_DESC constantBufferDesc(sizeof(ModelViewProjectionConstantBuffer), D3D11_BIND_CONSTANT_BUFFER);
+        DX::ThrowIfFailed(
+            m_d3dDevice-&gt;CreateBuffer(
+                &amp;constantBufferDesc,
+                nullptr,
+                &amp;m_constantBuffer
+                )
+            );
+    });
+</code></pre>
+<p>In this section, the graphics device is used to create a pixel shader from the shader file stream. Next, a constant buffer is created to store the model, view, and projection matrices. We won’t use these matrices to project our rendered square, but they are part of the default template.</p>
+</li>
+<li><p>Now, paste in the code for the first part of the createCubeTask task.</p>
+<pre><code class="lang-cpp">    auto createCubeTask = (createPSTask &amp;&amp; createVSTask).then([this] () {
+        SimpleVertex cubeVertices[] = 
+        {
+            { XMFLOAT3( -1.0f, -0.45f, 0.4f ), XMFLOAT2( 0.0f, 1.0f ) },
+            { XMFLOAT3( -1.0f, 0.45f, 0.4f ), XMFLOAT2( 0.0f, 0.0f ) },
+            { XMFLOAT3( 1.0f, -0.45f, 0.4f ), XMFLOAT2( 1.0f, 1.0f ) },
+
+            { XMFLOAT3( 1.0f, -0.45f, 0.4f ), XMFLOAT2( 1.0f, 1.0f ) },
+            { XMFLOAT3( -1.0f, 0.45f, 0.4f ), XMFLOAT2( 0.0f, 0.0f ) },
+            { XMFLOAT3( 1.0f, 0.45f, 0.4f ), XMFLOAT2( 1.0f, 0.0f ) },
+        };
+
+        D3D11_SUBRESOURCE_DATA vertexBufferData = {0};
+        vertexBufferData.pSysMem = cubeVertices;
+        vertexBufferData.SysMemPitch = 0;
+        vertexBufferData.SysMemSlicePitch = 0;
+        CD3D11_BUFFER_DESC vertexBufferDesc(sizeof(cubeVertices), D3D11_BIND_VERTEX_BUFFER);
+        DX::ThrowIfFailed(
+            m_d3dDevice-&gt;CreateBuffer(
+                &amp;vertexBufferDesc,
+                &amp;vertexBufferData,
+                &amp;m_vertexBuffer
+                )
+            );
+
+        unsigned short cubeIndices[] = 
+        {
+            0, 1, 2, 3, 4, 5
+        };
+
+        m_indexCount = ARRAYSIZE(cubeIndices);
+
+        D3D11_SUBRESOURCE_DATA indexBufferData = {0};
+        indexBufferData.pSysMem = cubeIndices;
+        indexBufferData.SysMemPitch = 0;
+        indexBufferData.SysMemSlicePitch = 0;
+        CD3D11_BUFFER_DESC indexBufferDesc(sizeof(cubeIndices), D3D11_BIND_INDEX_BUFFER);
+        DX::ThrowIfFailed(
+            m_d3dDevice-&gt;CreateBuffer(
+                &amp;indexBufferDesc,
+                &amp;indexBufferData,
+                &amp;m_indexBuffer
+                )
+            );
+</code></pre>
+<p>This section of code creates a vertex buffer that defines the points that make up the geometry that will render. The vertices are of the type SimpleVertex, which we defined in CubeRenderer.h. The default template defines a cube, but this code defines six points that represent a rectangle made up of two triangles. The locations of these points were chosen to provide a square of the same aspect ratio of the video source. You can use any geometry you want. It doesn’t need to be rectangular or maintain any particular aspect ratio.</p>
+</li>
+<li><p>Next, we create an index buffer. This buffer defines the order in which the vertices should be drawn. To do this, paste in the next section of the createCubeTask task.</p>
+<pre><code class="lang-cpp">        DX::ThrowIfFailed(
+            m_d3dDevice-&gt;CreateTexture2D(
+                &amp;CD3D11_TEXTURE2D_DESC(
+                    DXGI_FORMAT_B8G8R8A8_UNORM,
+                    320,        // Width
+                    240,        // Height
+                    1,          // MipLevels
+                    1,          // ArraySize
+                    D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET
+                    ),
+                nullptr,
+                &amp;m_texture
+                )
+            );
+
+        DX::ThrowIfFailed(
+            m_d3dDevice-&gt;CreateShaderResourceView(
+                m_texture.Get(),
+                &amp;CD3D11_SHADER_RESOURCE_VIEW_DESC(
+                    m_texture.Get(),
+                    D3D11_SRV_DIMENSION_TEXTURE2D
+                    ),
+                &amp;m_textureView
+                )
+            );
+
+        D3D11_SAMPLER_DESC samplerDescription;
+        ZeroMemory(&amp;samplerDescription, sizeof(D3D11_SAMPLER_DESC));
+        samplerDescription.Filter = D3D11_FILTER_ANISOTROPIC;
+        samplerDescription.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
+        samplerDescription.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
+        samplerDescription.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
+        samplerDescription.MipLODBias = 0.0f;
+        samplerDescription.MaxAnisotropy = 4;
+        samplerDescription.ComparisonFunc = D3D11_COMPARISON_NEVER;
+        samplerDescription.BorderColor[0] = 0.0f;
+        samplerDescription.BorderColor[1] = 0.0f;
+        samplerDescription.BorderColor[2] = 0.0f;
+        samplerDescription.BorderColor[3] = 0.0f;
+        samplerDescription.MinLOD = 0;
+        samplerDescription.MaxLOD = D3D11_FLOAT32_MAX;
+
+        DX::ThrowIfFailed(
+            m_d3dDevice-&gt;CreateSamplerState(
+                &amp;samplerDescription,
+                &amp;m_sampler)
+            );
+    });
+</code></pre>
+<p>This section initializes the three member variables that are required for shading our square with a texture. First the <a href="https://msdn.microsoft.com/en-us/library/Ff476635" data-linktype="external">ID3D11Texture2D</a> is created. Note that the texture is created with the DXGI_FORMAT_B8G8R8A8_UNORM pixel format. This format will be passed into the Media Engine later to make sure the video is rendered with the same pixel format. Then the <a href="https://msdn.microsoft.com/en-us/library/Ff476628" data-linktype="external">ID3D11ShaderResourceView</a> and <a href="https://msdn.microsoft.com/en-us/library/id3d11samplerstate(v=VS.105)" data-linktype="external">ID3D11SamplerState</a> are initialized. This bit of code completes the createCubeTask task.</p>
+</li>
+<li><p>The following code is the final section of the CreateDeviceResources method.</p>
+<p>The last part of this method creates a new instance of our MediaEnginePlayer class and calls Initialize, passing in the same pixel format with which we initialized the texture. Next, a video file is opened and passed into the SetByteStream method. Also shown, but commented out, is the code to pass the URI of a video file to the SetSource method.</p>
+</li>
+<li><p>The final method we need to modify is the Render method. We’ll also build this method incrementally over several steps. The beginning of the Render method is the same as the default template.</p>
+<pre><code class="lang-cpp">void CubeRenderer::Render()
+{
+
+    const float midnightBlue[] = { 0.098f, 0.098f, 0.439f, 1.000f };
+    m_d3dContext-&gt;ClearRenderTargetView(
+        m_renderTargetView.Get(),
+        midnightBlue
+        );
+
+    m_d3dContext-&gt;ClearDepthStencilView(
+        m_depthStencilView.Get(),
+        D3D11_CLEAR_DEPTH,
+        1.0f,
+        0
+        );
+
+
+    // Only draw the cube once it is loaded (loading is asynchronous).
+    if (!m_loadingComplete)
+    {
+        return;
+    }
+
+</code></pre>
+</li>
+<li><p>Now, paste the section of this method that renders video to the texture. This section of code defines the source and destination rectangles for rendering video and then calls TransferFrame, passing in the rectangles and the target texture. Remember that TransferFrame method throws an exception if <a href="https://msdn.microsoft.com/en-us/library/Hh448021" data-linktype="external">IMFMediaEngine::TransferVideoFrame</a> returns an error. If this occurs, the app simply catches the exception and calls return to skip the current frame.</p>
+<pre><code class="lang-cpp">    RECT r;
+    r.top = 0.0f;
+    r.left = 0.0f;
+    r.bottom = 240.0f;
+    r.right = 320.0f;
+
+    MFVideoNormalizedRect rect;
+    rect.top = 0.0f;
+    rect.left = 0.0f;
+    rect.right = 1.0f;
+    rect.bottom = 1.0f;
+
+    try
+    {
+        m_player-&gt;TransferFrame(m_texture, rect, r); 
+    }
+    catch (Platform::Exception ^ ex)
+    {
+        // Occasionally TransferFrame fails     
+        // Wait for next frame to draw
+        return ;
+    }
+</code></pre>
+</li>
+<li><p>The next section of the method sets the graphics device’s render target and retrieves the buffer that contains the transform matrices. This section is unchanged from the default template.</p>
+<pre><code class="lang-cpp">    m_d3dContext-&gt;OMSetRenderTargets(
+        1,
+        m_renderTargetView.GetAddressOf(),
+        m_depthStencilView.Get()
+        );
+
+    m_d3dContext-&gt;UpdateSubresource(
+        m_constantBuffer.Get(),
+        0,
+        NULL,
+        &amp;m_constantBufferData,
+        0,
+        0
+        );
+</code></pre>
+</li>
+<li><p>Next, we set the vertex buffer as the current buffer for the graphics device. Note that the SimpleVertex struct defined in CubeRenderer.h specifies the number of bytes per vertex.</p>
+</li>
+<li><p>The next section of the Render method is the same as the default app template. It sets the active index buffer, pixel shader, and vertex shader.</p>
+<pre><code class="lang-cpp">
+    m_d3dContext-&gt;IASetIndexBuffer(
+        m_indexBuffer.Get(),
+        DXGI_FORMAT_R16_UINT,
+        0
+        );
+
+
+    m_d3dContext-&gt;IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+
+    m_d3dContext-&gt;IASetInputLayout(m_inputLayout.Get());
+
+    m_d3dContext-&gt;VSSetShader(
+        m_vertexShader.Get(),
+        nullptr,
+        0
+        );
+
+
+
+    m_d3dContext-&gt;VSSetConstantBuffers(
+        0,
+        1,
+        m_constantBuffer.GetAddressOf()
+        );
+
+    m_d3dContext-&gt;PSSetShader(
+        m_pixelShader.Get(),
+        nullptr,
+        0
+        );
+
+</code></pre>
+</li>
+<li><p>The next bit of code binds the texture to the pixel shader and sets the sampler that indicates how the texture should be sampled.</p>
+</li>
+<li><p>The final piece of the Render method is the same as the default template. It simply calls <a href="https://msdn.microsoft.com/en-us/library/Ff476409" data-linktype="external">ID3D11DeviceContext::DrawIndexed</a> to render the square to the screen.</p>
+</li>
+</ol>
+<h3 id="modifying-the-vertex-and-pixel-shaders">Modifying the vertex and pixel shaders</h3>
+<p>Before you can run the app, you need to modify the vertex shader and the pixel shader. You need to modify both shaders to use texture mapping instead of vertex colors to shade the input geometry. Also, the shaders that are included in the default template expect the vertices supplied to them to have a position and a color. Because we have modified the app to use vertices with position and texture coordinates, the shaders must be modified to use this pixel format.</p>
+<p>Replace the contents of SimpleVertexShader.hlsl with the following code.</p>
+<pre><code>Texture2D colorMap_ : register( t0 );
+SamplerState colorSampler_ : register( s0 );
+
+struct VS_Input
+{
+&nbsp;&nbsp;&nbsp; float4 pos&nbsp; : POSITION;
+&nbsp;&nbsp;&nbsp; float2 tex0 : TEXCOORD0;
+};
+
+struct PS_Input
+{
+&nbsp;&nbsp;&nbsp; float4 pos&nbsp; : SV_POSITION;
+&nbsp;&nbsp;&nbsp; float2 tex0 : TEXCOORD0;
+};
+
+PS_Input main(VS_Input vertex )
+{
+&nbsp;&nbsp;&nbsp; PS_Input vsOut = ( PS_Input )0;
+&nbsp;&nbsp;&nbsp; vsOut.pos = vertex.pos;
+&nbsp;&nbsp;&nbsp; vsOut.tex0 = vertex.tex0;
+
+&nbsp;&nbsp;&nbsp; return vsOut;
+}
+</code></pre>
+<p>Replace the contents of SimplePixelShader with the following code.</p>
+<pre><code>Texture2D colorMap_ : register( t0 );
+SamplerState colorSampler_ : register( s0 );
+
+struct PS_Input
+{
+&nbsp;&nbsp;&nbsp; float4 pos&nbsp; : SV_POSITION;
+&nbsp;&nbsp;&nbsp; float2 tex0 : TEXCOORD0;
+};
+
+float4 main( PS_Input frag ) : SV_TARGET
+{
+&nbsp;&nbsp;&nbsp; return colorMap_.Sample( colorSampler_, frag.tex0 );
+}
+</code></pre>
+<p>This completes the walkthrough of creating an app that uses Media Engine to render video to a texture.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj207074(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj207074(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj207074(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

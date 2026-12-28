@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecting with sockets - Connecting with sockets (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229573(v=win.10).html">Connecting to networks and web services</a><span class="oa-sep">&rsaquo;</span><span>Connecting with sockets</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a oa-ancestor" href="br229573(v=win.10).html">Connecting to networks and web services</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Adding support for networking</span></li><li><span class="oa-a oa-nolink">Connecting to web services</span></li><li><span class="oa-a oa-ancestor oa-nolink">Connecting with sockets</span><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh452976(v=win.10).html" aria-current="page">Connecting with sockets</a><ul class="oa-lvl"><li><a class="oa-a" href="jj150599(v=win.10).html">How to connect with a stream socket</a></li><li><a class="oa-a" href="jj635238(v=win.10).html">How to connect with a datagram socket</a></li><li><a class="oa-a" href="jj150598(v=win.10).html">How to use advanced socket controls</a></li><li><a class="oa-a" href="jj150597(v=win.10).html">How to secure socket connections with TLS/SSL</a></li><li><a class="oa-a" href="jj710176(v=win.10).html">How to set timeouts on socket operations</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Connecting with WebSockets</span></li><li><span class="oa-a oa-nolink">Using Windows Live Services to personalize apps</span></li><li><span class="oa-a oa-nolink">Connecting to mobile services</span></li><li><span class="oa-a oa-nolink">Proximity and tapping</span></li><li><span class="oa-a oa-nolink">Accessing network connection state and managing network costs</span></li><li><span class="oa-a oa-nolink">Accessing and managing syndicated content</span></li></ul></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Connecting with sockets (XAML)</h1>
+<h2 id="purpose">Purpose</h2>
+<p>Send and receive data with TCP or UDP sockets in your Windows Runtime app using features in the <a href="https://msdn.microsoft.com/library/br226960" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a> namespace.</p>
+<p>Sockets provide a low-level interface for sending and receiving network data. The primary classes for use with sockets include the following:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br241319" data-linktype="external"><strong>DatagramSocket</strong></a> - Used to support network communication using a UDP datagram socket.</li>
+<li><a href="https://msdn.microsoft.com/library/br226882" data-linktype="external"><strong>StreamSocket</strong></a> - Used to support network communication using a TCP stream socket.</li>
+<li><a href="https://msdn.microsoft.com/library/br226906" data-linktype="external"><strong>StreamSocketListener</strong></a> - Used to support listening for an incoming network connection using a TCP stream socket.</li>
+</ul>
+<p>The primary classes listed above also have a number of related support classes in the <a href="https://msdn.microsoft.com/library/br226960" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a> namespace used with these classes.</p>
+<h2 id="developer-audience">Developer audience</h2>
+<p>Designed for use by developers using VB/C#/C++ and XAML interested in enabling the use of sockets for network communications in their Windows Store app. This feature includes TCP and UDP sockets including UDP multicast to enable developers to implement other higher-layer networking protocols. TCP and UDP sockets can be used by an app to make client connections, to listen for connections and operate as a server, or for both client and server operations.</p>
+<p>Consider using the following protocols based on your app's requirements.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>If your app</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Connects to a network service that uses an existing protocol (SMTP, POP, IMAP, or MAPI for mail, for example) that is not directly supported by other networking features</p></td>
+<td><p>TCP or UDP sockets</p></td>
+</tr>
+<tr class="even">
+<td><p>Connects to another machine on the same local network</p></td>
+<td><p>TCP or UDP sockets</p></td>
+</tr>
+<tr class="odd">
+<td><p>Requires a simple request\response protocol that can communicate through HTTP proxies.</p></td>
+<td><p>Representational State Transfer (REST) APIs that are available using C#, VB.NET, and C++ .</p></td>
+</tr>
+<tr class="even">
+<td><p>Requires socket-like semantics (asynchronous, bi-directional transfers) to connect across the Web, including through HTTP proxies.</p></td>
+<td><p>WebSockets</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Sockets are supported by the classes in the <a href="https://msdn.microsoft.com/library/br226960" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a> and <a href="https://msdn.microsoft.com/library/br207124" data-linktype="external"><strong>Windows.Networking</strong></a> namespaces.</p>
+<p>Windows&nbsp;8 also introduces a new type of socket, a WebSocket. For more information, see <a href="hh761442(v=win.10).html" data-linktype="external">Connecting with WebSockets</a> and the <a href="https://msdn.microsoft.com/en-us/library/BR226842" data-linktype="external"><strong>MessageWebSocket</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR226923" data-linktype="external"><strong>StreamWebSocket</strong></a> classes.</p>
+<p>The network isolation feature in Windows&nbsp;8.1, Windows Phone 8.1, and Windows Server&nbsp;2012&nbsp;R2 enables a developer to control and limit network access by a Windows Runtime app. Not all apps may require access to the network. However for those apps that do, Windows&nbsp;8.1 and Windows Server&nbsp;2012&nbsp;R2 provide different levels of access to the network that can be enabled by selecting appropriate capabilities. Network isolation affects any class elements in the <a href="https://msdn.microsoft.com/library/br226960" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a> and related namespaces that try to access the network. Windows actively enforces network isolation. A call to a class element in the <strong>Windows.Networking.Sockets</strong> namespace that results in network access may fail because of network isolation if the appropriate network capability has not been enabled.</p>
+<p>The network capabilities for an app are configured in the app manifest when the app is built. Network capabilities are usually added using Microsoft Visual Studio&nbsp;2013 when developing the app. Network capabilities may also be set manually in the app manifest file using a text editor.</p>
+<p>For more detailed information on network isolation, see the <a href="hh770532(v=win.10).html" data-linktype="external">How to configure network capabilities</a>.</p>
+<h2 id="in-this-section">In this section</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Topic</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><a href="jj150599(v=win.10).html" data-linktype="relative-path">How to connect with a stream socket</a></p></td>
+<td><p>This topic shows how to enable a Windows Runtime app to send and receive data with a TCP stream socket using a <a href="https://msdn.microsoft.com/library/br226882" data-linktype="external"><strong>StreamSocket</strong></a>.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="jj635238(v=win.10).html" data-linktype="relative-path">How to connect with a datagram socket</a></p></td>
+<td><p>This topic shows how to enable a Windows Runtime app to send and receive data with a UDP datagram socket using a <a href="https://msdn.microsoft.com/library/br241319" data-linktype="external"><strong>DatagramSocket</strong></a>. This type of socket can be used to send and receive network packets with low overhead, but reception of the data is not guaranteed.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="jj150598(v=win.10).html" data-linktype="relative-path">How to use advanced socket controls</a></p></td>
+<td><p>This topic shows how to set advanced socket options on a <a href="https://msdn.microsoft.com/library/br241319" data-linktype="external"><strong>DatagramSocket</strong></a>, <a href="https://msdn.microsoft.com/library/br226882" data-linktype="external"><strong>StreamSocket</strong></a>, or <a href="https://msdn.microsoft.com/library/br226906" data-linktype="external"><strong>StreamSocketListener</strong></a> in a Windows Runtime app.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="jj150597(v=win.10).html" data-linktype="relative-path">How to secure socket connections with TLS/SSL</a></p></td>
+<td><p>This topic shows how to secure stream socket connections with TLS/SSL when using a <a href="https://msdn.microsoft.com/library/br226882" data-linktype="external"><strong>StreamSocket</strong></a> in a Windows Runtime app.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="jj710176(v=win.10).html" data-linktype="relative-path">How to set timeouts on socket operations</a></p></td>
+<td><p>This topic shows how to set timeouts on network socket operations in a Windows Runtime app to limit the time to wait for an operation to complete.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Other resources</strong></p>
+<p><a href="hh452752(v=win.10).html" data-linktype="external">Adding support for networking</a></p>
+<p><a href="hh994396(v=win.10).html" data-linktype="relative-path">Connecting with WebSockets</a></p>
+<p><a href="hh770532(v=win.10).html" data-linktype="external">How to configure network isolation capabilities</a></p>
+<p><a href="hh771189(v=win.10).html" data-linktype="external">Staying connected in the background</a></p>
+<p><a href="hh770534(v=win.10).html" data-linktype="external">Troubleshoot and debug network connections</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/library/br207124" data-linktype="external"><strong>Windows.Networking</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br207308" data-linktype="external"><strong>Windows.Networking.Connectivity</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br226960" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=251232" data-linktype="external">ControlChannelTrigger StreamWebSocket sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=243037" data-linktype="external">StreamSocket sample</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452976(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452976(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh452976(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

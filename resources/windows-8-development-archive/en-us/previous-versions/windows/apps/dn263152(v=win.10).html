@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walkthrough: Implement shadow volumes using depth buffers in Direct3D 11 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="hh452744(v=win.10).html">Develop games</a><span class="oa-sep">&rsaquo;</span><span>Prepare your Windows Store DirectX game programming environment</span><span class="oa-sep">&rsaquo;</span><a href="dn166872(v=win.10).html">Port from DirectX 9 to Windows Store</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a oa-ancestor" href="hh452744(v=win.10).html">Develop games</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Prepare your Windows Store DirectX game programming environment</span><ul class="oa-lvl"><li><a class="oa-a" href="dn166876(v=win.10).html">Prepare your Windows Store DirectX game programming environment</a></li><li><a class="oa-a" href="dn166862(v=win.10).html">Add Windows Store features for DirectX 11 games</a></li><li><a class="oa-a" href="hh452788(v=win.10).html">Prepare your Windows game for publishing</a></li><li><a class="oa-a oa-ancestor" href="dn166872(v=win.10).html">Port from DirectX 9 to Windows Store</a><ul class="oa-lvl"><li><a class="oa-a" href="dn166870(v=win.10).html">Moving from DirectX 9 to DirectX 11.1 and the Windows Store</a></li><li><a class="oa-a" href="dn166884(v=win.10).html">Walkthrough: Port a simple Direct3D 9 app to DirectX 11.1 and the Windows Store</a></li><li><a class="oa-a oa-current" href="dn263152(v=win.10).html" aria-current="page">Walkthrough: Implement shadow volumes using depth buffers in Direct3D 11</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263150(v=win.10).html">Create depth buffer device resources</a></li><li><a class="oa-a" href="dn263157(v=win.10).html">Render the shadow map to the depth buffer</a></li><li><a class="oa-a" href="dn263156(v=win.10).html">Render the scene with depth testing</a></li><li><a class="oa-a" href="dn263158(v=win.10).html">Support shadow maps on a range of hardware</a></li></ul></li><li><a class="oa-a" href="dn166863(v=win.10).html">DirectX 11.1 porting FAQ</a></li></ul></li><li><a class="oa-a" href="dn166874(v=win.10).html">Port from OpenGL ES 2.0 to Direct3D 11.1</a></li><li><a class="oa-a" href="hh465149(v=win.10).html">DirectX game development and sample walkthroughs</a></li><li><a class="oa-a" href="hh465158(v=win.10).html">JavaScript support for Windows Store games</a></li><li><a class="oa-a" href="jj712230(v=win.10).html">Reversi, a Windows Store game in XAML, C#, and C++</a></li><li><a class="oa-a" href="dn194515(v=win.10).html">Additional game programming resources</a></li><li><a class="oa-a" href="dn344644(v=win.10).html">Windows 8.1 x86 and x64 graphics driver availability status</a></li></ul></li></ul></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Walkthrough: Implement shadow volumes using depth buffers in Direct3D 11</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>This walkthrough demonstrates how to render shadow volumes using depth maps, using Direct3D 11 on devices of all Direct3D feature levels.</p>
+<h2 id="in-this-section">In this section</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Topic</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><a href="dn263150(v=win.10).html" data-linktype="relative-path">Create depth buffer device resources</a></p></td>
+<td><p>Learn how to create the Direct3D device resources necessary to support depth testing for shadow volumes.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="dn263157(v=win.10).html" data-linktype="relative-path">Render the shadow map to the depth buffer</a></p></td>
+<td><p>Render from the point of view of the light to create a two-dimensional depth map representing the shadow volume.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="dn263156(v=win.10).html" data-linktype="relative-path">Render the scene with depth testing</a></p></td>
+<td><p>Create a shadow effect by adding depth testing to your vertex (or geometry) shader and your pixel shader.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="dn263158(v=win.10).html" data-linktype="relative-path">Support shadow maps on a range of hardware</a></p></td>
+<td><p>Render higher-fidelity shadows on faster devices and faster shadows on less powerful devices.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="shadow-mapping-application-to-direct3d-9-desktop-porting">Shadow mapping application to Direct3D 9 desktop porting</h2>
+<p>Windows&nbsp;8 adde d depth comparison functionality to feature level 9_1 and 9_3. Now you can migrate rendering code with shadow volumes to DirectX 11, and the Direct3D 11 renderer will be downlevel compatible with feature level 9 devices. This walkthrough shows how any Direct3D 11 app or game can implement traditional shadow volumes using depth testing. The code covers the following process:</p>
+<ol>
+<li>Creating Direct3D device resources for shadow mapping.</li>
+<li>Adding a rendering pass to create the depth map.</li>
+<li>Adding depth testing to the main rendering pass.</li>
+<li>Implementing the necessary shader code.</li>
+<li>Options for fast rendering on downlevel hardware.</li>
+</ol>
+<p>Upon completing this walkthrough, you should be familiar with how to implement a basic compatible shadow volume technique in Direct3D 11 that's compatible with feature level 9_1 and above.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>You should <a href="dn166876(v=win.10).html" data-linktype="relative-path">Prepare your dev environment for Windows Store DirectX game development</a>. You don't need a template yet, but you'll need Microsoft Visual Studio&nbsp;2013 to build the code sample for this walkthrough.</p>
+<p>Download the <a href="https://go.microsoft.com/fwlink/p/?linkid=306195" data-linktype="external">ShadowMapping SDK sample</a>. This sample includes all code shown in this walkthrough.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The <a href="https://go.microsoft.com/fwlink/p/?linkid=306195" data-linktype="external">ShadowMapping SDK sample</a> requires Windows&nbsp;8.1 because it uses the latest version of Direct3D and DXGI interfaces. The technique shown in this walkthrough also works on Windows&nbsp;8.</p>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Direct3D</strong></p>
+<p><a href="hh994923(v=win.10).html" data-linktype="relative-path">Developing for different Direct3D feature levels</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Bb944006" data-linktype="external">Writing HLSL Shaders in Direct3D 9</a></p>
+<p><a href="dn166882(v=win.10).html" data-linktype="relative-path">Create a new DirectX 11 project for Windows Store</a></p>
+<p><strong>Shadow mapping technical articles</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee416324" data-linktype="external">Common Techniques to Improve Shadow Depth Maps</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee416307" data-linktype="external">Cascaded Shadow Maps</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263152(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263152(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263152(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

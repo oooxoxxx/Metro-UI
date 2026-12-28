@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managed desktop apps and Windows Runtime - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>White papers</span><span class="oa-sep">&rsaquo;</span><a href="hh465413(v=win.10).html">White papers</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">White papers</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465413(v=win.10).html">White papers</a><ul class="oa-lvl"><li><a class="oa-a" href="dn785189(v=win.10).html">Create a universal Windows app to access SAP data by using SAP Gateway for Microsoft</a></li><li><a class="oa-a" href="dn640582(v=win.10).html">Using network loopback in side-loaded Windows Store apps</a></li><li><a class="oa-a" href="dn630195(v=win.10).html">Brokered Windows Runtime Components for side-loaded Windows Store apps</a></li><li><a class="oa-a" href="hh465399(v=win.10).html">Developing connected applications</a></li><li><a class="oa-a" href="hh849625(v=win.10).html">Developing secure apps</a></li><li><a class="oa-a" href="dn449150(v=win.10).html">Developing a Human Interface Device (HID) app</a></li><li><a class="oa-a" href="hh465408(v=win.10).html">Windows Store apps using JavaScript versus traditional web apps</a></li><li><a class="oa-a" href="hh465404(v=win.10).html">The touch keyboard</a></li><li><a class="oa-a oa-current" href="jj856306(v=win.10).html" aria-current="page">Managed desktop apps and Windows Runtime</a></li><li><a class="oa-a" href="dn466732(v=win.10).html">Supporting Encrypted Media Extensions with Microsoft PlayReady DRM in web browsers</a></li></ul></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Managed desktop apps and Windows Runtime</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Visual Studio has made it extremely easy to write managed Windows Store apps that consume Windows Runtime APIs. However, if you’re writing a managed desktop app, there are a few things you’ll need to do manually in order to consume the Windows Runtime APIs. This paper provides information about what you need to do so that your desktop app can consume the Windows Runtime APIs. It assumes that the reader is familiar with writing managed desktop apps. This information applies to Windows 8.</p>
+<h2 id="introduction">Introduction</h2>
+<p>Visual Studio has been enhanced to make Windows Store app development incredibly simple, including the ability to easily consume new Windows Runtime APIs. This extra simplicity gets activated when you choose to create one of the new “Windows Store” project types.</p>
+<p>However, if you create a new managed desktop app that consumes the new Windows Runtime APIs, there are some things you need to do manually. In this paper, I’ll list out some tips to help you do this.</p>
+<h2 id="targeting-windows-8">Targeting Windows 8</h2>
+<p>After you’ve created your new managed desktop app, you need to make one manual tweak in the project file to tell Visual Studio that you want to target Windows 8:</p>
+<pre><code>&lt;PropertyGroup&gt;
+  &lt;TargetPlatformVersion&gt;8.0&lt;/TargetPlatformVersion&gt;
+&lt;/PropertyGroup&gt;
+</code></pre>
+<p>This is required in order to add references to Windows Metadata files.</p>
+<p>For step-by-step directions, take a look at <a href="https://go.microsoft.com/fwlink/p/?linkid=272037" data-linktype="external">How to: Add or Remove References By Using the Reference Manager</a>, and scroll down to Windows Tab -&gt; Core Subgroup.</p>
+<h2 id="consuming-standard-windows-runtime-types">Consuming standard Windows Runtime types</h2>
+<p>As a reminder, the MSDN library documentation identifies each Windows API as being applicable to desktop apps, Windows Store apps, or both. Therefore, from your desktop apps, make sure that you only use APIs documented with this:</p>
+<ul>
+<li><strong>Applies to:</strong> desktop apps only</li>
+</ul>
+<p>or this:</p>
+<ul>
+<li><strong>Applies to:</strong> desktop apps | Windows Store apps</li>
+</ul>
+<p>Furthermore, each API might have its own set of documented caveats or dependencies (for example, some APIs only work when there is a UI framework created). So be sure to read through the documentation for each Windows Runtime class you intend to use, to make sure it will work with your desktop app.</p>
+<p>That said, your desktop app can’t consume much of anything from the Windows Runtime until you prepare your project with one essential reference. The Windows Runtime defines some standard classes and interfaces in System.Runtime, such as IEnumerable, that are used throughout the Windows Runtime libraries. By default, your managed desktop app won’t be able to find these types, and so you must manually reference System.Runtime before you can do anything meaningful with Windows Runtime classes. To create this manual reference:</p>
+<p>1. Navigate to your managed desktop app project in the Solution Explorer.</p>
+<p>2. Right-click the <strong>References</strong> node and click <strong>Add Reference</strong>.</p>
+<p>3. Click the <strong>Browse</strong> tab.</p>
+<p>4. Click <strong>Browse….</strong></p>
+<p>5. Navigate to the System.Runtime.dll façade. You can generally find this in a path similar to: %ProgramFiles(x86)%\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5\Facades\System.Runtime.dll</p>
+<p>Now you can add references to other Windows metadata files and use the applicable Windows Runtime APIs for your desktop app.</p>
+<h2 id="consuming-windows-com-apis">Consuming Windows COM APIs</h2>
+<p>Windows 8 contains some useful new APIs available via COM. This might seem out of scope here, but these new COM APIs are often used in conjunction with the Windows Runtime to work with some of the new Windows features around the Windows Store app model. For example, if you’re writing a managed desktop app that enumerates over installed Windows Store app packages, you might use the Windows Runtime PackageManager class to discover those installed Windows Store apps, in conjunction with the COM interface IAppxManifestReader to retrieve information about those Windows Store apps from their manifest.</p>
+<p>To consume these COM interfaces, you’ll need to generate a type library and then a managed assembly containing the definitions of those COM interfaces:</p>
+<p>1. Open a Developer Command Prompt for Visual Studio.</p>
+<p>2. Run a command similar to this to generate the type library: midl %ProgramFiles(x86)%\Windows Kits\8.0\Include\winrt\&lt;IDL Filename&gt; /out &lt;path&gt;\&lt;TLB Filename&gt;</p>
+<p>3. Run a command similar to this to convert the type library you just generated into a .NET assembly: tlbimp &lt;path&gt;\&lt;TLB Filename&gt; /namespace:&lt;Namespace&gt; /out:&lt;path&gt;\&lt;Assembly filename&gt;</p>
+<p>4. Now, inside Visual Studio, add a reference to the assembly you just created:</p>
+<p>a. Navigate to your managed desktop app project in the Solution Explorer.</p>
+<p>b. Right-click the <strong>References</strong> node and click <strong>Add Reference</strong>.</p>
+<p>c. Click the <strong>Browse</strong> tab.</p>
+<p>d. Click <strong>Browse….</strong></p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p>A couple of troubleshooting steps to be aware of.</p>
+<ul>
+<li><p>In some cases you might be able to skip generating the .NET Assembly in step 3, and just directly add a reference to the type library you created in step 2 in Visual Studio’s <strong>Add Reference</strong> dialog box. However, this doesn’t always work, and Visual Studio might fail when you try to reference some type libraries you create this way. In such cases, you can usually get things working by generating and referencing a .NET assembly as in steps 3 and 4.</p>
+</li>
+<li><p>When you add the reference to the .NET assembly in step 4, by default Visual Studio sets <strong>Embed Interop Types</strong> to <strong>True</strong>. You can view this by right-clicking the newly-referenced assembly under the <strong>References</strong> folder in the Solution Explorer. This setting may cause errors later when you compile your project, such as error CS1752: Interop type '&lt;type name&gt;' cannot be embedded. Use the applicable interface instead.</p>
+<p>This is a pretty common problem, often with an easy solution. See <a href="https://go.microsoft.com/fwlink/p/?linkid=272038" data-linktype="external">Interop Type Cannot Be Embedded</a> for more information.</p>
+</li>
+</ul>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=272037" data-linktype="external">How to: Add or Remove References By Using the Reference Manager</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=272038" data-linktype="external">Interop Type Cannot Be Embedded</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj856306(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj856306(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj856306(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

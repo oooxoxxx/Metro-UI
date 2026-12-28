@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple C# PlayReady App Walkthrough - Part 1 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>Developing PlayReady Windows Store and Web Apps</span><span class="oa-sep">&rsaquo;</span><a href="dn468834(v=ieb.10).html">Developing PlayReady Windows Store and Web Apps</a><span class="oa-sep">&rsaquo;</span><a href="dn468918(v=ieb.10).html">PlayReady Client SDK for Windows Store Apps</a><span class="oa-sep">&rsaquo;</span><a href="dn468984(v=ieb.10).html">PlayReady Windows Store App Examples</a><span class="oa-sep">&rsaquo;</span><a href="dn457377(v=ieb.10).html">Walkthrough: Simple C# PlayReady Protected Windows Store App</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-ancestor oa-nolink">Developing PlayReady Windows Store and Web Apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn468834(v=ieb.10).html">Developing PlayReady Windows Store and Web Apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn457475(v=ieb.10).html">Legal Notice</a></li><li><a class="oa-a oa-ancestor" href="dn468918(v=ieb.10).html">PlayReady Client SDK for Windows Store Apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn457457(v=ieb.10).html">Introduction to PlayReady Client SDK for Windows Store Apps</a></li><li><a class="oa-a" href="dn457445(v=ieb.10).html">Getting Started</a></li><li><a class="oa-a" href="dn468932(v=ieb.10).html">Programming Guide</a></li><li><a class="oa-a oa-ancestor" href="dn468984(v=ieb.10).html">PlayReady Windows Store App Examples</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn457377(v=ieb.10).html">Walkthrough: Simple C# PlayReady Protected Windows Store App</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn457374(v=ieb.10).html" aria-current="page">Simple C# PlayReady App Walkthrough - Part 1</a></li><li><a class="oa-a" href="dn457375(v=ieb.10).html">Simple C# PlayReady App Walkthrough - Part 2</a></li><li><a class="oa-a" href="dn457376(v=ieb.10).html">Simple C# PlayReady App Walkthrough - Part 3</a></li></ul></li><li><a class="oa-a" href="dn457471(v=ieb.10).html">Walkthrough: Simple JavaScript PlayReady Protected Windows Store App</a></li><li><a class="oa-a" href="dn468823(v=ieb.10).html">Walkthrough: PlayReady Protected Smooth Streaming Windows Store App</a></li></ul></li><li><a class="oa-a" href="dn468985(v=ieb.10).html">Microsoft.Media.PlayReadyClient Reference</a></li></ul></li><li><a class="oa-a" href="dn468909(v=ieb.10).html">PlayReady Encrypted Media Extension</a></li><li><a class="oa-a" href="dn457352(v=ieb.10).html">Appendices</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Simple C# PlayReady App Walkthrough - Part 1</h1>
+<p>Before you begin creating the simple PlayReady protected Windows Store app, you must first install the appropriate software as described in <a href="dn468921(v=ieb.10).html" data-linktype="relative-path">Prerequisites</a>. Once you have installed the software, you can begin to set up the simple PlayReady protected app.</p>
+<p>In this section you will create the basic PlayReady protected Windows Store app. Then you will modify the main page to contain a <strong>Play</strong> button, a <strong>MediaElement</strong> control, and a text box that displays messages, warnings, and errors. Finally, you will add playback capabilities to the app's main page.</p>
+<h3 id="to-set-up-the-simple-playready-example-in-c">To set up the simple PlayReady example in C#</h3>
+<ol>
+<li>In Visual Studio, from the <strong>FILE</strong> menu, choose <strong>New</strong>, <strong>Project</strong>.</li>
+<li>In the <strong>New Project</strong> dialog box, under <strong>Visual C#</strong>, choose <strong>Windows Store</strong>.</li>
+<li>In the <strong>Templates</strong> pane, choose <strong>Blank App (XAML)</strong>, and change the name of the project to <strong>PlayReady CS RTM Windows Store app</strong>.</li>
+<li>Enter the location for the project in the <strong>Location</strong> text box or use the default location.</li>
+<li>Choose the <strong>OK</strong> button.</li>
+</ol>
+<h1 id="referencing-playready-client-sdk-for-windows-store-apps">Referencing PlayReady Client SDK for Windows Store Apps</h1>
+<p>The next procedure describes how to set up a reference in your Windows Store app to the PlayReady Client SDK for Windows Store Apps extension.</p>
+<h3 id="to-add-playready-client-sdk-for-windows-store-apps-extension">To add PlayReady Client SDK for Windows Store Apps extension</h3>
+<ol>
+<li><p>From the <strong>PROJECT</strong> menu, choose <strong>Add Reference</strong>.</p>
+</li>
+<li><p>In the <strong>Reference Manager</strong> dialog, expand the <strong>Windows</strong> tab, and then choose <strong>Extensions</strong>.</p>
+</li>
+<li><p>Select the check box next to <strong>Microsoft PlayReady Client SDK</strong>.</p>
+</li>
+<li><p>Choose the <strong>OK</strong> button.</p>
+</li>
+<li><p>From the <strong>PROJECT</strong> menu, choose <strong>PlayReady CS RTM Windows Store app Properties</strong>.</p>
+</li>
+<li><p>Choose the <strong>Build</strong> tab.</p>
+</li>
+<li><p>Under the <strong>General</strong> section, choose the <strong>Platform target</strong>.</p>
+</li>
+</ol>
+<div class="NOTE">
+<p>Note</p>
+<p>You must choose a specific target platform (<strong>x86</strong>, <strong>x64</strong>, or <strong>ARM</strong>) - do not use <strong>Any CPU</strong>.</p>
+</div>
+<ol start="8">
+<li>Make sure the <strong>Prefer 32-bit</strong> option is not selected.</li>
+</ol>
+<h1 id="modifying-the-main-page">Modifying the Main Page</h1>
+<p>The main page of the Windows Store app consists of the following three elements:</p>
+<ul>
+<li>A <strong>Play</strong> button that launches the playback of the media.</li>
+<li>A <strong>MediaElement</strong> control that plays the video and audio.</li>
+<li>A multiline text box in which program execution trace messages are displayed.</li>
+</ul>
+<h3 id="to-add-the-elements-to-the-main-page">To add the elements to the main page</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, open the shortcut menu for <strong>MainPage.xaml</strong> and choose <strong>View Designer</strong>.</p>
+</li>
+<li><p>In the XAML page, replace the text between &lt;Grid&gt; and &lt;/Grid&gt; with the following code:</p>
+<pre><code>&lt;Button Content="Play" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Name="btnPlay" Click="btnPlay_Click_1"/&gt;
+&lt;MediaElement Name="myME" HorizontalAlignment="Left" Height="379" Margin="10,53,0,0" VerticalAlignment="Top" Width="641"/&gt;
+&lt;TextBox FontFamily="Consolas" HorizontalAlignment="Left" TextWrapping="Wrap" Name="txtMessages" VerticalAlignment="Top" ScrollViewer.HorizontalScrollBarVisibility="Auto" Margin="656,53,0,0" Height="705" Width="700"/&gt;
+
+</code></pre>
+<p>This code adds a <strong>Play</strong> button, a <strong>MediaElement</strong> control, and a text box with a vertical scroll bar on the main page of the app.</p>
+</li>
+<li><p>In <strong>Solution Explorer</strong>, open the shortcut menu for <strong>MainPage.xaml</strong> and choose <strong>View Code</strong>.</p>
+</li>
+<li><p>In MainPage.xaml.cs add the following lines after <code>using Windows.UI.Xaml.Navigation</code>:</p>
+<pre><code>using PlayReady_CS_RTM_Windows_Store_app;
+using Microsoft.Media.PlayReadyClient;
+using Windows.Media.Protection;
+using Windows.UI.Core;
+
+</code></pre>
+<p>The first line provides access to the PlayReady Windows Store app. The second line simplifies adding PlayReady API calls to the code. The next line allows you to call the media protection manager. The fourth line provides a means of interacting with any XAML that needs to be done on a separate thread.</p>
+</li>
+<li><p>Add the following global variables just below the <strong>MainPage</strong> class declaration:</p>
+<pre><code>static public string LAURL = "http://playready.directtaps.net/win/rightsmanager.asmx";
+static public string MEDIA = "http://playready.directtaps.net/win/media/TallShip_with_Credits_folk_rock_soundtrack_encrypted.wmv";
+public static CoreDispatcher _dispatcher;
+
+</code></pre>
+<p>These lines contain the URLs for the license acquisition manager and the media to be played.</p>
+</li>
+<li><p>Add the following lines at the end of the <strong>MainPage</strong> constructor:</p>
+<pre><code>_dispatcher = Window.Current.Dispatcher;
+GlobalData.g_mainPage = this;
+
+</code></pre>
+<p>These lines create the dispatcher to be used when updating the XAML text box.</p>
+</li>
+<li><p>Add the following lines after the <strong>MainPage</strong> constructor:</p>
+<pre><code>private void log(string msg) { TestLogger.LogMessage(msg); }
+
+public async void LogMessage(String msg)
+{
+  await _dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =&gt; { txtMessages.Text += msg + Environment.NewLine; });
+}
+
+public async void LogError(String msg)
+{
+  await _dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =&gt; { txtMessages.Text += msg + Environment.NewLine; });
+}
+
+</code></pre>
+<p>These methods are used to add log messages and log errors to the dispatcher to wait for asynchronous display on the main page of the app.</p>
+</li>
+<li><p>Add the following lines after the <strong>OnNavigatedTo</strong> method:</p>
+<pre><code>private Playback playMedia = null;
+
+private void btnPlay_Click_1(object sender, RoutedEventArgs e)
+{
+  playMedia = new Playback();
+  playMedia.Play(myME, MEDIA);
+}
+
+</code></pre>
+<p>This method starts playback of the media content when you click the <strong>Play</strong> button on the main page of the app.</p>
+</li>
+<li><p>Add the following lines after the <strong>MainPage</strong> class:</p>
+<pre><code>public class GlobalData
+{
+  public static MainPage g_mainPage = null;
+}
+
+public class TestLogger
+{
+  public static void LogMessage(String message)
+  {
+    if (GlobalData.g_mainPage != null)
+    {
+      GlobalData.g_mainPage.LogMessage(message);
+    }
+  }
+
+  public static void LogError(String message)
+  {
+    if (GlobalData.g_mainPage != null)
+    {
+      GlobalData.g_mainPage.LogError(message);
+    }
+  }
+}
+
+</code></pre>
+</li>
+</ol>
+<h1 id="adding-playback-capabilities">Adding Playback Capabilities</h1>
+<p>The <strong>Playback.Play</strong> method of the Windows Store app renders the video and audio to a <strong>MediaElement</strong> control when the user chooses the <strong>Play</strong> button. In addition, any message or error is displayed in the text box on the right side of the page.</p>
+<h3 id="to-add-playback-capabilities-to-the-code">To add playback capabilities to the code</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, open the shortcut menu for the project and choose <strong>Add</strong>, <strong>New Item</strong>.</p>
+</li>
+<li><p>In the <strong>Add New Item</strong> dialog box, under <strong>Visual C#</strong>, choose <strong>Code</strong>.</p>
+</li>
+<li><p>In the <strong>Templates</strong> pane, choose <strong>Code File</strong>.</p>
+</li>
+<li><p>Change the name to <strong>Playback.cs</strong>, and then choose the <strong>Add</strong> button.</p>
+</li>
+<li><p>Add the following directives to the beginning of the file:</p>
+<pre><code>using System;
+using Windows.UI;
+using Windows.UI.Core;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml;
+using Windows.Foundation;
+using Windows.Media.Protection;
+using Microsoft.Media.PlayReadyClient;
+
+</code></pre>
+</li>
+<li><p>Add the <strong>PlayReady_CS_RTM_Windows_Store_app</strong> namespace and the Playback class after the directives:</p>
+<pre><code>namespace PlayReady_CS_RTM_Windows_Store_app
+{
+  public class Playback
+  {
+  }
+}
+
+</code></pre>
+</li>
+<li><p>Add the following code to the beginning of the <strong>Playback</strong> class:</p>
+<pre><code>protected MediaElement _mediaElement = null;
+protected string _strMediaPath = null;
+protected MediaProtectionManager _protectionManager = new MediaProtectionManager();
+
+const string _prGUID = "{F4637010-03C3-42CD-B932-B48ADF3A6A54}";
+MediaProtectionServiceCompletion _serviceCompletionNotifier = null;
+
+RequestChain _requestChain = null;
+ServiceRequestConfigData _requestConfigData = null;
+
+public ServiceRequestConfigData RequestConfigData
+{
+  set { this._requestConfigData=  value; }
+  get { return this._requestConfigData; }
+}
+
+void HookEventHandlers()
+{
+  _mediaElement.CurrentStateChanged += new RoutedEventHandler( CurrentStateChanged );
+  _mediaElement.MediaEnded += new RoutedEventHandler( MediaEnded );
+  _mediaElement.MediaFailed += new ExceptionRoutedEventHandler( MediaFailed );
+  _mediaElement.MediaOpened += new RoutedEventHandler( MediaOpened );
+}
+
+void UnhookEventHandlers()
+{
+  _mediaElement.CurrentStateChanged -= new RoutedEventHandler( CurrentStateChanged );
+  _mediaElement.MediaEnded -= new RoutedEventHandler( MediaEnded );
+  _mediaElement.MediaFailed -= new ExceptionRoutedEventHandler( MediaFailed );
+  _mediaElement.MediaOpened -= new RoutedEventHandler( MediaOpened );
+}
+
+</code></pre>
+<p>These lines set the values of several variables, define the <strong>RequestConfigData</strong> property, and set up the hooks to the event handlers for the main page.</p>
+</li>
+<li><p>After the event handlers, add the following <strong>Play</strong> method:</p>
+<pre><code>public void Play(MediaElement mediaElement, string strMediaPath)
+{
+  TestLogger.LogMessage("Enter Playback.Play()" );
+
+  _mediaElement = mediaElement;
+  _strMediaPath = strMediaPath;
+
+  _protectionManager.ComponentLoadFailed += new ComponentLoadFailedEventHandler( ProtectionManager_ComponentLoadFailed );
+  _protectionManager.ServiceRequested    += new ServiceRequestedEventHandler( ProtectionManager_ServiceRequested );
+
+  TestLogger.LogMessage("Creating protection system mappings..." );
+  Windows.Foundation.Collections.PropertySet cpSystems = new Windows.Foundation.Collections.PropertySet();
+  cpSystems.Add("{F4637010-03C3-42CD-B932-B48ADF3A6A54}", "Microsoft.Media.PlayReadyClient.PlayReadyWinRTTrustedInput"); //Playready
+  _protectionManager.Properties.Add("Windows.Media.Protection.MediaProtectionSystemIdMapping", cpSystems);
+  _protectionManager.Properties.Add("Windows.Media.Protection.MediaProtectionSystemId", "{F4637010-03C3-42CD-B932-B48ADF3A6A54}");
+
+  _mediaElement.ProtectionManager = _protectionManager;
+
+  TestLogger.LogMessage("Creating media extension manager..." );
+  var extensions = new Windows.Media.MediaExtensionManager();
+  extensions.RegisterByteStreamHandler("Microsoft.Media.PlayReadyClient.PlayReadyByteStreamHandler", ".wma", "PRaudio");
+  extensions.RegisterByteStreamHandler("Microsoft.Media.PlayReadyClient.PlayReadyByteStreamHandler", ".wmv", "PRvideo");
+
+  HookEventHandlers();
+  _mediaElement.Source = new Uri( _strMediaPath );
+
+  TestLogger.LogMessage("Leave Playback.Play()" );
+}
+
+</code></pre>
+<p>The <strong>Playback.Play</strong> method:</p>
+<ul>
+<li>Establishes handlers for the <strong>Windows.Media.Protection.MediaProtectionManager</strong> object (which was instantiated in the form class initialization) for handling the <strong>ComponentLoadFailed</strong> and <strong>ServiceRequested</strong> events.</li>
+<li>Creates and adds protection system mappings to the protection manager object.</li>
+<li>Attaches the protection manager object to the <strong>MediaElement</strong> control.</li>
+<li>Registers the PlayReady client codec with the media extension manager. This allows the PlayReady client to intercept the media data stream.</li>
+<li>Establishes event handlers that are used for monitoring the state of the <strong>MediaElement</strong> playback.</li>
+<li>Starts the playback by setting the <strong>MediaElement.Source</strong> property to the URL of the example DRM-protected video clip.</li>
+</ul>
+</li>
+<li><p>Add the following event handler methods to the end of the <strong>Playback</strong> class:</p>
+<pre><code>protected void CurrentStateChanged( object sender, RoutedEventArgs e )
+{
+  TestLogger.LogMessage("CurrentState:" + ((MediaElement)sender).CurrentState);
+}
+
+virtual protected void MediaFailed(object sender, ExceptionRoutedEventArgs e)
+{
+  UnhookEventHandlers();
+  TestLogger.LogMessage("MediaFailed Source: " + ((MediaElement)sender).Source );
+  TestLogger.LogMessage("*****************************************Playback Failed************************************");
+  TestLogger.LogMessage("MediaFailed: " + e.ErrorMessage );
+}
+
+virtual protected void MediaEnded( object sender, RoutedEventArgs e )
+{
+  UnhookEventHandlers();
+  TestLogger.LogMessage("MediaEnded: " + ((MediaElement)sender).Source );
+  TestLogger.LogMessage("*****************************************Playback succeeded**********************************");
+}
+
+virtual protected void MediaOpened( object sender, RoutedEventArgs e )
+{
+  TestLogger.LogMessage("MediaOpened: " + ((MediaElement)sender).Source );
+}
+
+void ProtectionManager_ComponentLoadFailed( MediaProtectionManager sender, ComponentLoadFailedEventArgs e )
+{
+  TestLogger.LogMessage("Enter Playback.ProtectionManager_ComponentLoadFailed()" );
+  TestLogger.LogMessage( e.Information.ToString() );
+
+  //  List the failing components - RevocationAndRenewalInformation
+  for ( int i = 0; i &lt; e.Information.Items.Count; i++ )
+  {
+    TestLogger.LogMessage(e.Information.Items[i].Name + "\nReasons=0x" + e.Information.Items[i].Reasons + "\n"
+          + "Renewal Id=" + e.Information.Items[i].RenewalId );
+  }
+  e.Completion.Complete( false );
+  TestLogger.LogMessage("Leave Playback.ProtectionManager_ComponentLoadFailed()" );
+}
+
+</code></pre>
+<p>Most of the events in this section just print a log message, the <strong>MediaFailed</strong> and <strong>MediaEnded methods</strong> indicate that playback has stopped, and unhook the playback event handlers. In addition, the <strong>ProtectionManager_ComponentLoadFailed</strong> method sets the <strong>ComponentLoadFailedEventArgs.Completion</strong> property to <strong>false</strong>.</p>
+</li>
+<li><p>Add the following service request methods to the end of the <strong>Playback</strong> class:</p>
+<pre><code>void ProtectionManager_ServiceRequested( MediaProtectionManager sender, ServiceRequestedEventArgs srEvent )
+{
+  TestLogger.LogMessage("Enter Playback.ProtectionManager_ServiceRequested()" );
+
+  _serviceCompletionNotifier = srEvent.Completion;
+  IPlayReadyServiceRequest serviceRequest = ( IPlayReadyServiceRequest )srEvent.Request;
+  TestLogger.LogMessage("Service request type = " + serviceRequest.GetType());
+
+  _requestChain = new RequestChain( serviceRequest );
+  _requestChain.RequestConfigData = this.RequestConfigData;
+  _requestChain.FinishAndReportResult( new ReportResultDelegate(HandleServiceRequest_Finished));
+
+  TestLogger.LogMessage("Leave Playback.ProtectionManager_ServiceRequested()" );
+}
+
+void HandleServiceRequest_Finished(bool bResult)
+{
+  TestLogger.LogMessage("Enter Playback.HandleServiceRequest_Finished()" );
+
+  TestLogger.LogMessage("MediaProtectionServiceCompletion.Complete = " + bResult.ToString() );
+  _serviceCompletionNotifier.Complete( bResult );
+
+  TestLogger.LogMessage("Leave Playback.HandleServiceRequest_Finished()" );
+}
+
+</code></pre>
+<p>The <strong>ProtectionManager_ServiceRequest</strong> method sets up the protection manager service requests and completion notifications. The <strong>HandleServiceRequest_Finished</strong> method furnishes the results of the service request completion.</p>
+</li>
+<li><p>Add the following class after the end of the <strong>Playback</strong> class:</p>
+<pre><code>public class PlaybackAndReportResult : Playback
+{
+  ReportResultDelegate _reportResult = null;
+  string _strExpectedError = null;
+
+  public PlaybackAndReportResult( ReportResultDelegate callback, string strExpectedError = null )
+  {
+    _reportResult       = callback;
+    _strExpectedError   = strExpectedError;
+  }
+
+  override protected void MediaEnded( object sender, RoutedEventArgs e )
+  {
+    TestLogger.LogMessage("Enter PlaybackAndReportResult.MediaEnded()" );
+
+    base.MediaEnded(sender, e);
+    _reportResult( true );
+
+    TestLogger.LogMessage("Leave PlaybackAndReportResult.MediaEnded()" );
+  }
+
+  override protected void MediaFailed(object sender, ExceptionRoutedEventArgs e)
+  {
+    TestLogger.LogMessage("Enter PlaybackAndReportResult.MediaFailed()" );
+
+    base.MediaFailed(sender, e);
+
+    bool bHandled = false;
+    if( _strExpectedError != null )
+    {
+      if ( e.ErrorMessage.ToLower().Contains( _strExpectedError.ToLower() ) )
+      {
+        TestLogger.LogMessage( "'" + e.ErrorMessage + "' Contains " + _strExpectedError + "  as expected" );
+        bHandled = true;
+      }
+    }
+    _reportResult( bHandled );
+
+    TestLogger.LogMessage("Leave PlaybackAndReportResult.MediaFailed()" );
+  }
+}
+
+</code></pre>
+<p>The methods in the <strong>PlaybackAndReportResult</strong> class report the results of the media playback, that is, whether the media has finished playing back or whether the a failure occurred while the media was being played.</p>
+</li>
+<li><p>From the <strong>FILE</strong> menu, choose <strong>Save All</strong> to save your work so far.</p>
+</li>
+</ol>
+<p>This walkthrough continues in <a href="dn457375(v=ieb.10).html" data-linktype="relative-path">Simple C# PlayReady App Walkthrough - Part 2</a>.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn457374(v=ieb.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn457374(v=ieb.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn457374(v=ieb.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

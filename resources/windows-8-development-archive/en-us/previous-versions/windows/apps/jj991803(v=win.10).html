@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to format content for Direct2D printing - How to format content for Direct2D printing (DirectX) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><span>How tos (DirectX)</span><span class="oa-sep">&rsaquo;</span><a href="jj262109(v=win.10).html">How tos (DirectX)</a><span class="oa-sep">&rsaquo;</span><a href="jj852088(v=win.10).html">Direct2D printing from apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-ancestor oa-nolink">How tos (DirectX)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj262109(v=win.10).html">How tos (DirectX)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994923(v=win.10).html">Developing for feature levels</a></li><li><a class="oa-a" href="hh994935(v=win.10).html">Writing code for Windows Store apps</a></li><li><a class="oa-a" href="hh994920(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh994932(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="hh994930(v=win.10).html">Launching and resuming apps</a></li><li><a class="oa-a oa-ancestor" href="jj852088(v=win.10).html">Direct2D printing from apps</a><ul class="oa-lvl"><li><a class="oa-a" href="jj863493(v=win.10).html">Quickstart: Add printing to your app</a></li><li><a class="oa-a oa-current" href="jj991803(v=win.10).html" aria-current="page">How to format content for Direct2D printing</a></li><li><a class="oa-a" href="jj991804(v=win.10).html">How to retrieve and change Direct2D print settings</a></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to format content for Direct2D printing (DirectX)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Learn here how to format content for Direct2D printing in your Windows Store app using DirectX with C++.</p>
+<p>Formatting content for printing in your apps is like formatting it for display, because in both cases there is a limited region where you can format your content and draw. But if your users expect to format printed content differently from content that appears on the screen—For example, adjusting margins, pagination, and orientation—have your app meet these expectations when formatting its content for printing.</p>
+<h2 id="what-you-need-to-know">What you need to know</h2>
+<h3 id="technologies">Technologies</h3>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/Dd370990" data-linktype="external">Direct2D</a></li>
+<li><a href="jj262109(v=win.10).html" data-linktype="relative-path">Developing apps (C++ and DirectX)</a></li>
+<li><a href="hh465225(v=win.10).html" data-linktype="external">Printing</a></li>
+</ul>
+<h3 id="prerequisites">Prerequisites</h3>
+<p>You must:</p>
+<ul>
+<li>Be familiar with C++, Direct2D APIs, Windows events, and event handling.</li>
+<li>Have Microsoft Visual Studio installed.</li>
+<li>Have a printer installed (or use the Microsoft XPS Document Writer).</li>
+<li>Have an app in which you want to format content for printing. If you don't have your own app, you can download the <a href="https://go.microsoft.com/fwlink/p/?linkid=272437" data-linktype="external">Direct2D printing for Windows Store apps sample</a> and use that.
+<strong>Note</strong>&nbsp;&nbsp;You can find all of the code examples mentioned here in the <a href="https://go.microsoft.com/fwlink/p/?linkid=272437" data-linktype="external">Direct2D printing for Windows Store apps sample</a>.
+&nbsp;</li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-open-your-apps-source-code-for-editing">Step 1: Open your app's source code for editing</h3>
+<p>This step shows you how to open the <a href="https://go.microsoft.com/fwlink/p/?linkid=272437" data-linktype="external">Direct2D printing for Windows Store apps sample</a>. If you are using your own app, just open that in Visual Studio and skip to the next step.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The code examples shown in this tutorial refer to the <a href="https://go.microsoft.com/fwlink/p/?linkid=272437" data-linktype="external">Direct2D printing for Windows Store apps sample</a>. You might need to add more code from the sample app to use these examples in your own app.</p>
+<p>&nbsp;</p>
+<ol>
+<li>Go to the <a href="https://go.microsoft.com/fwlink/p/?linkid=272437" data-linktype="external">Direct2D printing for Windows Store apps sample</a> and download the C++ example to your computer.</li>
+<li>In Visual Studio, click <strong>File</strong> &gt; <strong>Open Project</strong> and go to the folder that contains the solution file of the sample app that you just downloaded.</li>
+<li>Select the D2DPrinting solution file and click <strong>Open</strong>.</li>
+</ol>
+<h3 id="step-2-build-and-test-the-app">Step 2: Build and test the app</h3>
+<ol>
+<li>Click <strong>Build</strong> &gt; <strong>Build Solution</strong> to build the app you're working on. Make sure that there are no error messages in the <strong>Output</strong> pane at the bottom of the screen.</li>
+<li>Click <strong>Debug</strong> &gt; <strong>Start Without Debugging</strong>.</li>
+<li>Verify that, after a few seconds, the D2DPrinting app starts.</li>
+<li>If the app runs without error, return to Visual Studio and click <strong>Debug</strong> &gt; <strong>Stop Debugging</strong>.</li>
+</ol>
+<h3 id="step-3-format-your-apps-content-for-printing">Step 3: Format your app's content for printing</h3>
+<ol>
+<li><p>In your app's implementation of <a href="https://msdn.microsoft.com/en-us/library/JJ710017" data-linktype="external"><strong>IPrintDocumentPageSource.MakeDocument</strong></a>, create a <a href="https://msdn.microsoft.com/en-us/library/BR226449" data-linktype="external"><strong>PrintTaskOptions</strong></a> object and a <a href="https://msdn.microsoft.com/en-us/library/BR226433" data-linktype="external"><strong>PrintPageDescription</strong></a> object to get the print settings.</p>
+<pre><code class="lang-cpp">
+IFACEMETHODIMP
+CDocumentSource::MakeDocument(
+    _In_ IInspectable*                docOptions,
+    _In_ IPrintDocumentPackageTarget* docPackageTarget
+    )
+{
+        // ...
+        // Get print settings from PrintTaskOptions for printing, 
+        // such as page description, which contains page size, printable area, and DPI.
+        PrintTaskOptions^ option = reinterpret_cast&lt;PrintTaskOptions^&gt;(docOptions);
+        PrintPageDescription pageDesc = option-&gt;GetPageDescription(1); // Get the description of the first page.
+
+        // ...
+
+}
+</code></pre>
+</li>
+<li><p>Calculate the printable area and page size from <a href="https://msdn.microsoft.com/en-us/library/BR226433" data-linktype="external"><strong>PrintPageDescription</strong></a>, like this.</p>
+<pre><code class="lang-cpp">
+
+D2D1_RECT_F imageableRect = D2D1::RectF(
+    pageDesc.ImageableRect.X,
+    pageDesc.ImageableRect.Y,
+    pageDesc.ImageableRect.X + pageDesc.ImageableRect.Width,
+    pageDesc.ImageableRect.Y + pageDesc.ImageableRect.Height
+    );
+
+D2D1_SIZE_F pageSize = D2D1::SizeF(
+    pageDesc.PageSize.Width, pageDesc.PageSize.Height);
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;You can also apply margins to the printable area by using <a href="https://msdn.microsoft.com/en-us/library/Dd372343" data-linktype="external"><strong>D2D1::RectF</strong></a>, like this.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-cpp">
+D2D1_RECT_F textBox = D2D1::RectF(
+    m_targetBox.left + m_margin,
+    m_targetBox.top + m_margin,
+    m_targetBox.right - m_margin,
+    m_targetBox.bottom - m_margin
+    );
+</code></pre>
+</li>
+<li><p>For each page to print, render that page's content to a command list and pass that command list to the print control using <a href="https://msdn.microsoft.com/en-us/library/Hh847998" data-linktype="external"><strong>ID2D1PrintControl::AddPage</strong></a></p>
+<p><strong>Note</strong>&nbsp;&nbsp;<code>PageRenderer::PrintPage</code> makes the call to <a href="https://msdn.microsoft.com/en-us/library/Hh847998" data-linktype="external"><strong>ID2D1PrintControl::AddPage</strong></a>.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-cpp">
+    for (uint32 pageNum = 1; pageNum &lt;= m_totalPages; ++pageNum)
+    {
+        // If a page-level print ticket is not specified here, 
+        // the package print ticket is applied for each page.
+        m_renderer-&gt;PrintPage(
+            pageNum,
+            imageableRect,
+            pageSize,
+            nullptr 
+            );
+    }
+
+</code></pre>
+<p><code>PageRenderer::PrintPage</code> is defined here.</p>
+<pre><code class="lang-cpp">// Print out one page, with the given print ticket.
+// This sample has only one page and we ignore pageNumber below.
+void PageRenderer::PrintPage(
+    _In_ uint32                 /*pageNumber*/,
+    _In_ D2D1_RECT_F            imageableArea,
+    _In_ D2D1_SIZE_F            pageSize,
+    _In_opt_ IStream*           pagePrintTicketStream
+    )
+{
+    // Create a new D2D device context for generating the print command list.
+    // D2D device contexts are stateful, and hence a unique device context must
+    // be used on each thread.
+    ComPtr&lt;ID2D1DeviceContext&gt; d2dContext;
+    DX::ThrowIfFailed(
+        m_d2dDevice-&gt;CreateDeviceContext(
+            D2D1_DEVICE_CONTEXT_OPTIONS_NONE,
+            &amp;d2dContext
+            )
+        );
+
+    ComPtr&lt;ID2D1CommandList&gt; printCommandList;
+    DX::ThrowIfFailed(
+        d2dContext-&gt;CreateCommandList(&amp;printCommandList)
+        );
+
+    d2dContext-&gt;SetTarget(printCommandList.Get());
+
+    // Create and initialize the page renderer context for print.
+    // In this case, we want to use the bitmap source that already has
+    // the color context embedded in it. Thus, we pass NULL for the
+    // color context parameter.
+    PageRendererContext^ printPageRendererContext =
+        ref new PageRendererContext(
+            imageableArea,
+            d2dContext.Get(),
+            DrawTypes::Printing,
+            this
+            );
+
+    d2dContext-&gt;BeginDraw();
+
+    // Draw page content on a command list.
+    printPageRendererContext-&gt;Draw();
+
+    // The document source handles D2DERR_RECREATETARGET, so it is okay to throw this error
+    // here.
+    DX::ThrowIfFailed(
+        d2dContext-&gt;EndDraw()
+        );
+
+    DX::ThrowIfFailed(
+        printCommandList-&gt;Close()
+        );
+
+    DX::ThrowIfFailed(
+        m_d2dPrintControl-&gt;AddPage(printCommandList.Get(), pageSize, pagePrintTicketStream)
+        );
+}
+</code></pre>
+<p>The rendering happens in the <code>PageRendererContext::Draw</code> method, like this.</p>
+<pre><code class="lang-cpp">
+// Draws the scene to a rendering device context or a printing device context.
+void PageRendererContext::Draw(_In_ float scale)
+{
+    // Clear rendering background with CornflowerBlue and clear preview
+    // background with white color. For the printing case (command list), it
+    // is recommended not to clear because the surface is clean when created.
+    if (m_type == DrawTypes::Rendering)
+    {
+        m_d2dContext-&gt;Clear(D2D1::ColorF(D2D1::ColorF::CornflowerBlue));
+    }
+    else if (m_type == DrawTypes::Preview)
+    {
+        m_d2dContext-&gt;Clear(D2D1::ColorF(D2D1::ColorF::White));
+    }
+
+    // We use scale matrix to shrink the text size and scale is only available
+    // for preview.  For on-screen rendering or printing, scale is 1.f, that
+    // is, the Identity is the transform matrix.
+    m_d2dContext-&gt;SetTransform(D2D1::Matrix3x2F(1/scale, 0, 0, 1/scale, 0, 0));
+
+    D2D1_RECT_F textBox =
+        D2D1::RectF(
+            m_targetBox.left + m_margin,
+            m_targetBox.top + m_margin,
+            m_targetBox.right - m_margin,
+            m_targetBox.bottom - m_margin
+            );
+
+    const char16 textString[] = L"\
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, \
+sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. \
+Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris \
+nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in \
+reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla\
+pariatur. Excepteur sint occaecat cupidatat non proident, sunt in \
+culpa qui officia deserunt mollit anim id est laborum.";
+
+    m_d2dContext-&gt;DrawText(
+        textString,
+        ARRAYSIZE(textString) - 1,
+        m_textFormat.Get(),
+        textBox,
+        m_blackBrush.Get()
+        );
+}
+</code></pre>
+</li>
+<li><p>Finally, close the print control even if the <code>AddPage()</code> method from within <code>PrintPage()</code> fails, like this.</p>
+<pre><code class="lang-cpp">       HRESULT hrClose = m_renderer-&gt;ClosePrintControl();
+</code></pre>
+</li>
+</ol>
+<h2 id="remarks">Remarks</h2>
+<p>You can format content for printing in your apps as if you were formatting content for display. However, there are a few differences:</p>
+<ul>
+<li>When formatting content for printing, apps retrieve the virtual canvas size (that is, the page size) from <a href="https://msdn.microsoft.com/en-us/library/BR226449" data-linktype="external"><strong>PrintTaskOptions</strong></a>. When formatting content for display, apps retrieve the virtual canvas size (that is, the display size) from <a href="https://msdn.microsoft.com/library/br226143" data-linktype="external"><strong>Windows::Graphics::Display::DisplayProperties</strong></a>.</li>
+<li>Many printers can print only on a printable area (<a href="https://msdn.microsoft.com/en-us/library/BR226433" data-linktype="external"><strong>PrintPageDescription</strong></a>) on a page, leaving margins on the page boundaries. Your app must draw only inside that printable area when formatting content for printing. When formatting content for display, however, your app does not have this constraint.</li>
+<li>Due to paper-size limits, apps must paginate content to separate and fit it nicely onto each page. Pagination is a concern only if your app can have multiple pages of content to print. If it has only a single canvas for drawing to the display, pagination is not an issue when formatting content for printing.</li>
+</ul>
+<p>To learn how to improve the performance of Direct2D printing in your app, see <a href="https://msdn.microsoft.com/en-us/library/Dd372260" data-linktype="external">Improving the performance of Direct2D apps (Windows)</a>. To learn how your app can retrieve print settings or handle errors, see <a href="jj991804(v=win.10).html" data-linktype="relative-path">How to retrieve and change Direct2D print settings</a> and the <a href="https://go.microsoft.com/fwlink/p/?linkid=272437" data-linktype="external">Direct2D app printing sample</a>, respectively.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="jj852088(v=win.10).html" data-linktype="relative-path">Direct2D printing from Windows Store apps</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh973242" data-linktype="external">Printing and Command Lists</a></p>
+<p><a href="hh465196(v=win.10).html" data-linktype="relative-path">Printing</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dd372260" data-linktype="external">Improving the performance of Direct2D apps (Windows)</a></p>
+<p><a href="jj863493(v=win.10).html" data-linktype="relative-path">Quickstart: Add Direct2D printing to your app</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj991803(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj991803(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj991803(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to create and consume an app service - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="hh770837(v=win.10).html">Launching, resuming and multitasking</a><span class="oa-sep">&rsaquo;</span><span>How to activate an app</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a oa-ancestor" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">How to activate an app</span><ul class="oa-lvl"><li><a class="oa-a" href="hh465093(v=win.10).html">How to activate an app</a></li><li><a class="oa-a" href="hh465115(v=win.10).html">How to suspend an app</a></li><li><a class="oa-a" href="hh465110(v=win.10).html">How to resume an app</a></li><li><a class="oa-a" href="dn997827(v=win.10).html">How to launch an app for results</a></li><li><a class="oa-a oa-current" href="mt203671(v=win.10).html" aria-current="page">How to create and consume an app service</a></li><li><a class="oa-a" href="dn639128(v=win.10).html">Handling the Back button in a Windows Phone app</a></li><li><a class="oa-a" href="dn743860(v=win.10).html">Detecting when your app is running in Kid's Corner mode</a></li></ul></li><li><span class="oa-a oa-nolink">Auto-launching with AutoPlay</span></li><li><span class="oa-a oa-nolink">Transferring data in the background</span></li><li><span class="oa-a oa-nolink">Supporting your app with background tasks</span></li></ul></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to create and consume an app service</h1>
+<p>Learn how to write a Universal Windows Platform (UWP) app that can provide services to other UWP apps, and how to consume those services.</p>
+<ul>
+<li>What you need to know</li>
+<li>Create a new app service provider project</li>
+<li>Add an app service extension to package.appxmanifest</li>
+<li>Create the app service</li>
+<li>Write the code for the app service</li>
+<li>Deploy the service app and get the package family name</li>
+<li>Write a client to call the app service</li>
+<li>Debug the app service</li>
+<li>Debug the client</li>
+</ul>
+<h2 id="what-you-need-to-know">What you need to know</h2>
+<h3 id="technologies">Technologies</h3>
+<ul>
+<li><a href="hh977056(v=win.10).html" data-linktype="relative-path">Supporting your app with background tasks</a></li>
+</ul>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Windows&nbsp;10</li>
+<li>Microsoft Visual Studio&nbsp;2015</li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-create-a-new-app-service-provider-project">Step 1: Create a new app service provider project</h3>
+<p>In this how-to, we'll create everything in one solution for simplicity.</p>
+<ul>
+<li>In Visual Studio&nbsp;2015, create a new UWP app project and name it AppServiceProvider. (In the <strong>New Project</strong> dialog box, select <strong>Templates &gt; Other Languages &gt; Visual C# &gt; Windows &gt; Windows Universal &gt; Blank app (Windows Universal)</strong>). This will be the app that provides the app service.</li>
+</ul>
+<h3 id="step-2-add-an-app-service-extension-to-packageappxmanifest">Step 2: Add an app service extension to package.appxmanifest</h3>
+<p>In the AppServiceProvider project's Package.appxmanifest file, add the following AppService extension to the <strong>&lt;Application&gt;</strong> element. This example advertises the <code>com.Microsoft.Inventory</code> service and is what identifies this app as an app service provider. The actual service will be implemented as a background task. The app service app exposes the service to other apps. We recommend using a reverse domain name style for the service name.</p>
+<pre><code>... 
+&lt;Applications&gt;
+    &lt;Application Id="App"
+      Executable="$targetnametoken$.exe"
+      EntryPoint="AppServiceProvider.App"&gt;
+      &lt;Extensions&gt;
+        &lt;uap:Extension Category="windows.appService" EntryPoint="MyAppService.Inventory"&gt;
+          &lt;uap:AppService Name="com.microsoft.inventory"/&gt;
+        &lt;/uap:Extension&gt;
+      &lt;/Extensions&gt;
+      ...
+    &lt;/Application&gt;
+&lt;/Applications&gt;
+</code></pre>
+<p>The <strong>Category</strong> attribute identifies this application as an app service provider.</p>
+<p>The <strong>EntryPoint</strong> attribute identifies the class that implements the service, which we'll implement next.</p>
+<h3 id="step-3-create-the-app-service">Step 3: Create the app service</h3>
+<ol>
+<li><p>An app service is implemented as a background task. This enables a foreground application to invoke an app service in another application to perform tasks behind the scenes. Add a new Windows Runtime Component project to the solution (<strong>File &gt; Add &gt; New Project</strong>) named MyAppService. (In the <strong>Add New Project</strong> dialog box, choose <strong>Installed &gt; Other Languages &gt; Visual C# &gt; Windows &gt; Windows Universal &gt; Windows Runtime Component (Windows Universal)</strong></p>
+</li>
+<li><p>In the AppServiceProvider project, add a reference to the MyAppService project.</p>
+</li>
+<li><p>In the MyappService project, add the following <strong>using</strong> statements to the top of Class1.cs:</p>
+<pre><code class="lang-csharp">using Windows.ApplicationModel.AppService;
+using Windows.ApplicationModel.Background;
+using Windows.Foundation.Collections;
+</code></pre>
+</li>
+<li><p>Replace the stub code for <strong>Class1</strong> with a new background task class named <strong>Inventory</strong>:</p>
+<pre><code class="lang-csharp">public sealed class Inventory : IBackgroundTask
+{
+    private BackgroundTaskDeferral backgroundTaskDeferral;
+    private AppServiceConnection appServiceconnection;
+    private String[] inventoryItems = new string[] { "Robot vacuum", "Chair" };
+    private double[] inventoryPrices = new double[] { 129.99, 88.99 };
+
+    public void Run(IBackgroundTaskInstance taskInstance)
+    {
+        this.backgroundTaskDeferral = taskInstance.GetDeferral(); // Get a deferral so that the service isn't terminated.
+        taskInstance.Canceled += OnTaskCanceled; // Associate a cancellation handler with the background task.
+
+        // Retrieve the app service connection and set up a listener for incoming app service requests.
+        var details = taskInstance.TriggerDetails as AppServiceTriggerDetails;
+        appServiceconnection = details.AppServiceConnection;
+        appServiceconnection.RequestReceived += OnRequestReceived;
+    }
+
+    private async void OnRequestReceived(AppServiceConnection sender, AppServiceRequestReceivedEventArgs args)
+    {
+    }
+
+    private void OnTaskCanceled(IBackgroundTaskInstance sender, BackgroundTaskCancellationReason reason)
+    {
+        if (this.backgroundTaskDeferral != null)
+        {
+            // Complete the service deferral.
+            this.backgroundTaskDeferral.Complete();
+        }
+    }
+}
+</code></pre>
+<p>This class is where the app service will do its work.</p>
+<p><strong>Run()</strong> is called when the background task is created. Because background tasks are terminated after <strong>Run</strong> completes, the code takes a deferral so that the background task will stay up to serve requests.</p>
+<p><strong>OnTaskCanceled()</strong> is called when the task is canceled. The task is cancelled when the client app disposes the <a href="https://msdn.microsoft.com/en-us/library/Dn921704" data-linktype="external"><strong>AppServiceConnection</strong></a>, the client app is suspended, the OS is shut down or sleeps, or the OS runs out of resources to run the task.</p>
+</li>
+</ol>
+<h3 id="step-4-write-the-code-for-the-app-service">Step 4: Write the code for the app service</h3>
+<p><strong>OnRequestedReceived()</strong> is where the code for the app service goes. Replace the stub <strong>OnRequestedReceived()</strong> in MyAppService's Class1.cs with the code from this example. This code gets an index for an inventory item and passes it, along with a command string, to the service to retrieve the name and the price of the specified inventory item. Error handling code has been removed for brevity.</p>
+<pre><code class="lang-csharp">private async void OnRequestReceived(AppServiceConnection sender, AppServiceRequestReceivedEventArgs args)
+{
+    // Get a deferral because we use an awaitable API below to respond to the message
+    // and we don't want this call to get cancelled while we are waiting.
+    var messageDeferral = args.GetDeferral();
+
+    ValueSet message = args.Request.Message;
+    ValueSet returnData = new ValueSet();
+
+    string command = message["Command"] as string;
+    int? inventoryIndex = message["ID"] as int?;
+
+    if ( inventoryIndex.HasValue &amp;&amp;
+         inventoryIndex.Value &gt;= 0 &amp;&amp;
+         inventoryIndex.Value &lt; inventoryItems.GetLength(0))
+    {
+        switch (command)
+        {
+            case "Price":
+            {
+                returnData.Add("Result", inventoryPrices[inventoryIndex.Value]);
+                returnData.Add("Status", "OK");
+                break;
+            }
+
+            case "Item":
+            {
+                returnData.Add("Result", inventoryItems[inventoryIndex.Value]);
+                returnData.Add("Status", "OK");
+                break;
+            }
+
+            default:
+            {
+                returnData.Add("Status", "Fail: unknown command");
+                break;
+            }
+        }
+    }
+    else
+    {
+        returnData.Add("Status", "Fail: Index out of range");
+    }
+
+    await args.Request.SendResponseAsync(returnData); // Return the data to the caller.
+    messageDeferral.Complete(); // Complete the deferral so that the platform knows that we're done responding to the app service call.
+}
+</code></pre>
+<p>Note that <strong>OnRequestedReceived()</strong> is <strong>async</strong> because we make an awaitable method call to <a href="https://msdn.microsoft.com/en-us/library/Dn921722" data-linktype="external"><strong>SendResponseAsync</strong></a> in this example.</p>
+<p>A deferral is taken so that the service can use <strong>async</strong> methods in the OnRequestReceived handler. It ensures that the call to OnRequestReceived does not complete until it is done processing the message. <a href="https://msdn.microsoft.com/en-us/library/Dn921722" data-linktype="external"><strong>SendResponseAsync</strong></a> is used to send a response alongside the completion. <strong>SendResponseAsync</strong> does not signal the completion of the call. It is the completion of the deferral that signals to <a href="https://msdn.microsoft.com/en-us/library/Dn921712" data-linktype="external"><strong>SendMessageAsync</strong></a> that OnRequestReceived has completed.</p>
+<p>App services use a <a href="https://msdn.microsoft.com/en-us/library/Dn636131" data-linktype="external"><strong>ValueSet</strong></a> to exchange information. The size of the data you may pass is only limited by system resources. There are no predefined keys for you to use in your <strong>ValueSet</strong>. You must determine which key values you will use to define the protocol for your app service. The caller must be written with that protocol in mind. In this example, we have chosen a key named "Command" that has a value that indicates whether we want the app service to provide the name of the inventory item or its price. The index of the inventory name is stored under the "ID" key. The return value is stored under the "Result" key.</p>
+<p>An <a href="https://msdn.microsoft.com/en-us/library/Dn921703" data-linktype="external"><strong>AppServiceClosedStatus</strong></a> enum is returned to the caller to indicate whether the call to the app service succeeded or failed. An example of how the call to the app service could fail is if the OS aborts the service endpoint, resources are exceeded, and so forth. You can return additional error information via the <a href="https://msdn.microsoft.com/en-us/library/Dn636131" data-linktype="external"><strong>ValueSet</strong></a>. In this example, we use a key named "Status" to return more detailed error information to the caller.</p>
+<p>The call to <a href="https://msdn.microsoft.com/en-us/library/Dn921722" data-linktype="external"><strong>SendResponseAsync</strong></a> returns the <a href="https://msdn.microsoft.com/en-us/library/Dn636131" data-linktype="external"><strong>ValueSet</strong></a> to the caller.</p>
+<h3 id="step-5-deploy-the-service-app-and-get-the-package-family-name">Step 5: Deploy the service app and get the package family name</h3>
+<p>The app service provider app must be deployed before you can call it from a client. You will also need the package family name of the app service app in order to call it.</p>
+<ul>
+<li>One way to get the package family name of the app service application is to call <a href="https://msdn.microsoft.com/library/br224670" data-linktype="external"><strong>Windows.ApplicationModel.Package.Current.Id.FamilyName</strong></a> from within the <strong>AppServiceProvider</strong> project (for example, from <code>public App()</code> in App.xaml.cs) and note the result. To run AppServiceProvider in Microsoft Visual Studio, set it as the startup project in the Solution Explorer window and run the project.</li>
+<li>Another way to get the package family name is to deploy the solution (<strong>Build &gt; Deploy solution</strong>) and note the full package name in the output window (<strong>View &gt; Output</strong>). You must remove the platform information from the string in the output window to derive the package name. For example, if the full package name reported in the output window was "9fe3058b-3de0-4e05-bea7-84a06f0ee4f0_1.0.0.0_x86__yd7nk54bq29ra", you would extract "1.0.0.0_x86__" leaving "9fe3058b-3de0-4e05-bea7-84a06f0ee4f0_yd7nk54bq29ra" as the package family name.</li>
+</ul>
+<h3 id="step-6-write-a-client-to-call-the-app-service">Step 6: Write a client to call the app service</h3>
+<ol>
+<li><p>Add a new blank Windows Universal app project to the solution (<strong>File &gt; Add &gt; New Project</strong>) named ClientApp. (In the <strong>Add New Project</strong> dialog box, choose <strong>Installed &gt; Other languages &gt; Visual C# &gt; Windows &gt; Windows Universal &gt; Blank App (Windows Universal)</strong>).</p>
+</li>
+<li><p>In the ClientApp project, add the following <strong>using</strong> statement to the top of MainPage.xaml.cs:</p>
+<pre><code class="lang-csharp">using Windows.ApplicationModel.AppService;
+</code></pre>
+</li>
+<li><p>Add a text box and a button to MainPage.xaml.</p>
+</li>
+<li><p>Add a button click handler for the button and add the keyword <strong>async</strong> to the button handler's signature.</p>
+</li>
+<li><p>Replace the stub of your button click handler with the following code. Be sure to include the <code>inventoryService</code> field declaration.</p>
+<pre><code class="lang-csharp">private AppServiceConnection inventoryService;
+private async void button_Click(object sender, RoutedEventArgs e)
+{
+    // Add the connection.
+    if (this.inventoryService == null)
+    {
+        this.inventoryService = new AppServiceConnection();
+
+        // Here, we use the app service name defined in the app service provider's Package.appxmanifest file in the &lt;Extension&gt; section. 
+        this.inventoryService.AppServiceName = "com.microsoft.inventory";
+
+        // Use Windows.ApplicationModel.Package.Current.Id.FamilyName within the app service provider to get this value.
+        this.inventoryService.PackageFamilyName = "replace with the package family name";
+
+        var status = await this.inventoryService.OpenAsync();
+        if (status != AppServiceConnectionStatus.Success)
+        {
+            button.Content = "Failed to connect";
+            return;
+        }
+    }
+
+    // Call the service.
+    int idx = int.Parse(textBox.Text);
+    var message = new ValueSet();
+    message.Add("Command", "Item");
+    message.Add("ID", idx);
+    AppServiceResponse response = await this.inventoryService.SendMessageAsync(message);
+    string result = "";
+
+    if (response.Status == AppServiceResponseStatus.Success)
+    {
+        // Get the data  that the service sent  to us.
+        if (response.Message["Status"] as string == "OK")
+        {
+            result = response.Message["Result"] as string;
+        }
+    }
+
+    message.Clear();
+    message.Add("Command", "Price");
+    message.Add("ID", idx);
+    response = await this.inventoryService.SendMessageAsync(message);
+
+    if (response.Status == AppServiceResponseStatus.Success)
+    {
+        // Get the data that the service sent to us.
+        if (response.Message["Status"] as string == "OK")
+        {
+            result += " : Price = " + response.Message["Result"] as string;
+        }
+    }
+
+    button.Content = result;
+}
+</code></pre>
+<p>Replace the package family name in the line <code>this.inventoryService.PackageFamilyName = "replace with the package family name";</code> with the package family name of the <strong>AppServiceProvider</strong> project that you obtained in [Step 5: Deploy the service app and get the package family name].</p>
+<p>The code first establishes a connection with the app service. The connection will remain open until you dispose <strong>this.inventoryService</strong>. The app service name must match the <strong>AppService Name</strong> attribute that you added to the AppServiceProvider project's Package.appxmanifest file. In this example, it is <code>&lt;uap:AppService Name="com.microsoft.inventory"/&gt;</code>.</p>
+<p>A <a href="https://msdn.microsoft.com/en-us/library/Dn636131" data-linktype="external"><strong>ValueSet</strong></a> named <strong>message</strong> is created to specify the command that we want to send to the app service. The example app service expects a command to indicate which of two actions to take. We get the index from the textbox in the ClientApp, and then call the service with the "Item" command to get the description of the item. Then, we make the call with the "Price" command to get the item's price. The button text is set to the result.</p>
+<p>Because <a href="https://msdn.microsoft.com/en-us/library/Dn921724" data-linktype="external"><strong>AppServiceResponseStatus</strong></a> only indicates whether the operating system was able to connect the call to the app service, we check the "Status" key in the <a href="https://msdn.microsoft.com/en-us/library/Dn636131" data-linktype="external"><strong>ValueSet</strong></a> we receive from the app service to ensure that it was able to fulfill the request.</p>
+</li>
+<li><p>In Visual Studio, set the ClientApp project to be the startup project in the Solution Explorer window and run the solution. Enter the number 1 into the text box and click the button. You should get "Chair : Price = 88.99" back from the service.</p>
+<p><img src="images/mt203671.appserviceclientapp(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<p>If the app service call fails, check the following in the ClientApp:</p>
+<ol>
+<li>Verify that the package family name assigned to the inventory service connection matches the package family name of the AppServiceProvider app. See: <strong>button_Click()</strong><code>this.inventoryService.PackageFamilyName = "...";</code>).</li>
+<li>In <strong>button_Click()</strong>, verify that the app service name that is assigned to the inventory service connection matches the app service name in the AppServiceProvider's Package.appxmanifest file. See: <code>this.inventoryService.AppServiceName = "com.microsoft.inventory";</code>.</li>
+<li>Ensure that the AppServiceProvider app has been deployed (In the Solution Explorer, right-click the solution and choose <strong>Deploy</strong>).</li>
+</ol>
+<h3 id="step-7-debug-the-app-service">Step 7: Debug the app service</h3>
+<ol>
+<li>Ensure that the entire solution is deployed before debugging because the app service provider app must be deployed before the service can be called. (In Visual Studio, <strong>Build &gt; Deploy Solution</strong>).</li>
+<li>In the Solution Explorer, right-click the AppServiceProvider project and choose <strong>Properties</strong>. From the <strong>Debug</strong> tab, change the <strong>Start action</strong> to <strong>Do not launch, but debug my code when it starts</strong>.</li>
+<li>In the MyAppService project, in the Class1.cs file, set a breakpoint in OnRequestReceived().</li>
+<li>Set the AppServiceProvider project to be the startup project and press F5.</li>
+<li>Start ClientApp from the Start menu (not from Visual Studio).</li>
+<li>Enter the number 1 into the text box and press the button. The debugger will stop in the app service call on the breakpoint in your app service.</li>
+</ol>
+<h3 id="step-8-debug-the-client">Step 8: Debug the client</h3>
+<ol>
+<li>Follow the instructions in the preceding step to debug the app service.</li>
+<li>Launch ClientApp from the Start menu.</li>
+<li>Attach the debugger to the ClientApp.exe process (not the ApplicationFrameHost.exe process). (In Visual Studio, choose <strong>Debug &gt; Attach to Process...</strong>.)</li>
+<li>In the ClientApp project, set a breakpoint in <strong>button_Click()</strong>.</li>
+<li>The breakpoints in both the client and the app service will now be hit when you enter the number 1 into the text box of the ClientApp and click the button.</li>
+</ol>
+<h2 id="remarks">Remarks</h2>
+<p>This example provides a simple introduction to creating an app service and calling it from another app. The key things to note are the creation of a background task to host the app service, the addition of the windows.appservice extension to the app service provider app's Package.appxmanifest file, obtaining the package family name of the app service provider app so that we can connect to it from the client app, and using <a href="https://msdn.microsoft.com/en-us/library/Dn921704" data-linktype="external"><strong>Windows.ApplicationModel.AppService.AppServiceConnection</strong></a> to call the service.</p>
+<h2 id="full-code-for-myappservice">Full code for MyAppService</h2>
+<pre><code class="lang-csharp">using System;
+using Windows.ApplicationModel.AppService;
+using Windows.ApplicationModel.Background;
+using Windows.Foundation.Collections;
+
+namespace MyAppService
+{
+    public sealed class Inventory : IBackgroundTask
+    {
+        private BackgroundTaskDeferral backgroundTaskDeferral;
+        private AppServiceConnection appServiceconnection;
+        private String[] inventoryItems = new string[] { "Robot vacuum", "Chair" };
+        private double[] inventoryPrices = new double[] { 129.99, 88.99 };
+
+        public void Run(IBackgroundTaskInstance taskInstance)
+        {
+            this.backgroundTaskDeferral = taskInstance.GetDeferral(); // Get a deferral so that the service isn't terminated.
+            taskInstance.Canceled += OnTaskCanceled; // Associate a cancellation handler with the background task.
+
+            // Retrieve the app service connection and set up a listener for incoming app service requests.
+            var details = taskInstance.TriggerDetails as AppServiceTriggerDetails;
+            appServiceconnection = details.AppServiceConnection;
+            appServiceconnection.RequestReceived += OnRequestReceived;
+        }
+
+        private async void OnRequestReceived(AppServiceConnection sender, AppServiceRequestReceivedEventArgs args)
+        {
+            // Get a deferral because we use an awaitable API below to respond to the message
+            // and we don't want this call to get cancelled while we are waiting.
+            var messageDeferral = args.GetDeferral();
+
+            ValueSet message = args.Request.Message;
+            ValueSet returnData = new ValueSet();
+
+            string command = message["Command"] as string;
+            int? inventoryIndex = message["ID"] as int?;
+
+            if (inventoryIndex.HasValue &amp;&amp;
+                 inventoryIndex.Value &gt;= 0 &amp;&amp;
+                 inventoryIndex.Value &lt; inventoryItems.GetLength(0))
+            {
+                switch (command)
+                {
+                    case "Price":
+                        {
+                            returnData.Add("Result", inventoryPrices[inventoryIndex.Value]);
+                            returnData.Add("Status", "OK");
+                            break;
+                        }
+
+                    case "Item":
+                        {
+                            returnData.Add("Result", inventoryItems[inventoryIndex.Value]);
+                            returnData.Add("Status", "OK");
+                            break;
+                        }
+
+                    default:
+                        {
+                            returnData.Add("Status", "Fail: unknown command");
+                            break;
+                        }
+                }
+            }
+            else
+            {
+                returnData.Add("Status", "Fail: Index out of range");
+            }
+
+            await args.Request.SendResponseAsync(returnData); // Return the data to the caller.
+            messageDeferral.Complete(); // Complete the deferral so that the platform knows that we're done responding to the app service call.
+        }
+
+
+        private void OnTaskCanceled(IBackgroundTaskInstance sender, BackgroundTaskCancellationReason reason)
+        {
+            if (this.backgroundTaskDeferral != null)
+            {
+                // Complete the service deferral.
+                this.backgroundTaskDeferral.Complete();
+            }
+        }
+    }
+}
+</code></pre>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/mt203671(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/mt203671(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/mt203671(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

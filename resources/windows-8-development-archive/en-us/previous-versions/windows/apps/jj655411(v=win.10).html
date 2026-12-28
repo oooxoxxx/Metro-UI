@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 4: File access and pickers - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a><span class="oa-sep">&rsaquo;</span><a href="dn631757(v=win.10).html">Create your first Windows Store app using C# or Visual Basic</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn631757(v=win.10).html">Create your first Windows Store app using C# or Visual Basic</a><ul class="oa-lvl"><li><a class="oa-a" href="hh986965(v=win.10).html">Part 1: Create a &quot;Hello, world&quot; app (Windows Store apps using C#/VB and XAML)</a></li><li><a class="oa-a" href="hh986968(v=win.10).html">Part 2: Manage app lifecycle and state (Windows Store apps using C#/VB and XAML)</a></li><li><a class="oa-a" href="jj215600(v=win.10).html">Part 3: Navigation, layout, and views</a></li><li><a class="oa-a oa-current" href="jj655411(v=win.10).html" aria-current="page">Part 4: File access and pickers</a><ul class="oa-lvl"><li><a class="oa-a" href="jj676796(v=win.10).html">Part 4 Complete code (Windows Store apps using C#/VB and XAML)</a></li></ul></li><li><a class="oa-a" href="br211380(v=win.10).html">Part 5: Create a blog reader (Windows Store apps using C#/VB and XAML)</a></li></ul></li><li><a class="oa-a" href="dn631760(v=win.10).html">Create your first Windows Phone Store app using C# or Visual Basic</a></li><li><a class="oa-a" href="br229583(v=win.10).html">Roadmap for Windows Runtime apps using C# or Visual Basic</a></li></ul></li><li><a class="oa-a" href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a></li><li><a class="oa-a" href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a></li><li><a class="oa-a" href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a></li><li><a class="oa-a" href="br211384(v=win.10).html">Build a Universal Windows 8 app</a></li><li><a class="oa-a" href="hh465051(v=win.10).html">Download, build, and run the Windows SDK samples</a></li></ul></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Part 4: File access and pickers</h1>
+
+					<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p><strong>Important</strong>&nbsp;&nbsp;This tutorial is intended for use with Microsoft Visual Studio&nbsp;2013 and Windows&nbsp;8.1. Parts of it will not work correctly with Microsoft Visual Studio&nbsp;2012 and Windows&nbsp;8.</p>
+<p>&nbsp;</p>
+<p>In Part 2 of this tutorial series, <a href="hh986968(v=win.10).html" data-linktype="relative-path">Manage app lifecycle and state</a>, you learned about <em>app data</em> and <em>session data</em>, and how to save this data in <a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>ApplicationData</strong></a> storage. Your app can access certain file system locations, like app data locations, the app install directory, and items it creates in the Downloads folder, by default.</p>
+<p>In contrast, <em>user data</em>, such as pictures, videos, and document files, is independent of your app and is typically stored in other locations in the file system, such as the user’s library folders. To access these locations, your app needs to declare capabilities to access the data programmatically, or use a file picker to let the user open the file manually. Here, you use a file picker to access the user’s Pictures, so you don't need to declare any app capabilities. For more info about capabilities, see <a href="hh464936(v=win.10).html" data-linktype="relative-path">App capability declarations</a>.</p>
+<p>In this tutorial, you add functionality to the photo page layout you created in <a href="jj215600(v=win.10).html" data-linktype="relative-path">Part 3: Navigation, layout, and views</a>. First, you handle the "Get photo" button click event to open a file picker and let the user select an image from their Pictures. Then you bind UI controls to file properties to show the picture info. Finally, we revisit what you learned in Part 2 about how to save app state. Here, you use a <a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a> to keep access to the image selected by the user.</p>
+<p>In this tutorial, you learn how to:</p>
+<ul>
+<li>Use a <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> to let a user get a file</li>
+<li>Bind UI controls to data</li>
+<li>Use a <a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a> to access a previously opened file</li>
+</ul>
+<h2 id="before-you-start">Before you start...</h2>
+<ul>
+<li>This is the fourth tutorial in a series. Before you start, read <a href="hh986965(v=win.10).html" data-linktype="relative-path">Part 1: Create a "Hello, world!" app</a>, <a href="hh986968(v=win.10).html" data-linktype="relative-path">Part 2: Manage app lifecycle and state</a>, and <a href="jj215600(v=win.10).html" data-linktype="relative-path">Part 3: Navigation, layout, and views</a>.</li>
+<li>You can see the complete code for this tutorial in <a href="jj676796(v=win.10).html" data-linktype="relative-path">Part 4 complete code</a>.</li>
+</ul>
+<h2 id="step-1-use-a-file-picker-to-get-an-image-file">Step 1: Use a file picker to get an image file</h2>
+<p>Through the file picker, your app can access files and folders all over the user's system. When you call the file picker, the user can browse their system and select files (or folders) to access and save. After the user picks files or folders, your app receives those picks as <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> and <a href="https://msdn.microsoft.com/library/br227230" data-linktype="external"><strong>StorageFolder</strong></a> objects. Your app can then operate on picked files and folders by using those objects.</p>
+<p>The first thing you need to do is handle the <code>GetPhotoButton_Click</code> event to get a picture to show.</p>
+<p>We start here with the code from <a href="jj215600(v=win.10).html" data-linktype="relative-path">Part 3: Navigation, layout, and views</a>.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To add a file picker</strong></p>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, double-click PhotoPage.xaml to open it.</p>
+</li>
+<li><p>Select the "Get photo" <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a>.</p>
+</li>
+<li><p>In the <strong>Properties Window</strong>, click the Events button (<img src="images/jj215600.eventsbutton(en-us,win.10).png" alt="" data-linktype="relative-path">).</p>
+</li>
+<li><p>Find the <a href="https://msdn.microsoft.com/en-us/library/BR227737" data-linktype="external"><strong>Click</strong></a> event at the top of the event list. In the text box for the event, type "GetPhotoButton_Click" as the name of the method that handles the <strong>Click</strong> event.</p>
+</li>
+<li><p>Press Enter. The event handler method is created and opened in the code editor so you can add code that's executed when the event occurs.</p>
+</li>
+<li><p>Add the <strong>async</strong> keyword to the method signature of the event handler.</p>
+<pre><code class="lang-csharp">private async void GetPhotoButton_Click(object sender, RoutedEventArgs e)
+{
+}
+</code></pre>
+<pre><code>Private Async Sub GetPhotoButton_Click(sender As Object, e As RoutedEventArgs)
+
+End Sub
+</code></pre>
+</li>
+<li><p>Add this code to the event handler method. It opens a file picker to let the user select a picture from their Pictures. When they pick a file, it's set as the source of the image and the data context of the page.</p>
+<pre><code class="lang-csharp">            Windows.Storage.Pickers.FileOpenPicker openPicker = new Windows.Storage.Pickers.FileOpenPicker();
+            openPicker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.PicturesLibrary;
+            openPicker.ViewMode = Windows.Storage.Pickers.PickerViewMode.Thumbnail;
+
+            // Filter to include a sample subset of file types.
+            openPicker.FileTypeFilter.Clear();
+            openPicker.FileTypeFilter.Add(".bmp");
+            openPicker.FileTypeFilter.Add(".png");
+            openPicker.FileTypeFilter.Add(".jpeg");
+            openPicker.FileTypeFilter.Add(".jpg");
+
+            // Open the file picker.
+            Windows.Storage.StorageFile file = await openPicker.PickSingleFileAsync();
+
+            // file is null if user cancels the file picker.
+            if (file != null)
+            {
+                // Open a stream for the selected file.
+                Windows.Storage.Streams.IRandomAccessStream fileStream =
+                    await file.OpenAsync(Windows.Storage.FileAccessMode.Read);
+
+                // Set the image source to the selected bitmap.
+                Windows.UI.Xaml.Media.Imaging.BitmapImage bitmapImage =
+                    new Windows.UI.Xaml.Media.Imaging.BitmapImage();
+
+                bitmapImage.SetSource(fileStream);
+                displayImage.Source = bitmapImage;
+                this.DataContext = file;
+            }
+</code></pre>
+<pre><code>        Dim openPicker = New Windows.Storage.Pickers.FileOpenPicker()
+        openPicker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.PicturesLibrary
+        openPicker.ViewMode = Windows.Storage.Pickers.PickerViewMode.Thumbnail
+
+        ' Filter to include a sample subset of file types.
+        openPicker.FileTypeFilter.Clear()
+        openPicker.FileTypeFilter.Add(".bmp")
+        openPicker.FileTypeFilter.Add(".png")
+        openPicker.FileTypeFilter.Add(".jpeg")
+        openPicker.FileTypeFilter.Add(".jpg")
+
+        ' Open the file picker.
+        Dim file = Await openPicker.PickSingleFileAsync()
+
+        ' file is null if user cancels the file picker.
+        If file IsNot Nothing Then
+
+            ' Open a stream for the selected file.
+            Dim fileStream = Await file.OpenAsync(Windows.Storage.FileAccessMode.Read)
+
+            ' Set the image source to the selected bitmap.
+            Dim BitmapImage = New Windows.UI.Xaml.Media.Imaging.BitmapImage()
+
+            BitmapImage.SetSource(fileStream)
+            displayImage.Source = BitmapImage
+            Me.DataContext = file
+
+        End If
+</code></pre>
+</li>
+<li><p>Press F5 to build and run the app. Navigate to the photo page, and click the "Get photo" button to launch the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a>. The photo appears, but the photo info text is not updated. You'll fix that in the next step.</p>
+<p>Here's what the app looks like with a picture selected.</p>
+<p><img src="images/jj655411.xaml_hw4_app1(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<p>Let’s take a closer look at the code to use the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a>. To use a file picker you need to create and customize a file picker object, and show the file picker so the user can pick an item.</p>
+<p>First, create a <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> object.</p>
+<pre><code class="lang-csharp">Windows.Storage.Pickers.FileOpenPicker openPicker = new Windows.Storage.Pickers.FileOpenPicker();
+</code></pre>
+<pre><code>Dim openPicker = New Windows.Storage.Pickers.FileOpenPicker()
+</code></pre>
+<p>Set the properties on the file picker object that are relevant to your users and your app. For guidelines to help you decide how to customize the file picker, see <a href="https://msdn.microsoft.com/en-us/library/Hh465182" data-linktype="external">Guidelines for file pickers</a>.</p>
+<p>Because the user is picking a picture, you set the <a href="https://msdn.microsoft.com/library/br207854" data-linktype="external"><strong>SuggestedStartLocation</strong></a> to Pictures and the <a href="https://msdn.microsoft.com/library/br207855" data-linktype="external"><strong>ViewMode</strong></a> to <a href="https://msdn.microsoft.com/library/br207891" data-linktype="external"><strong>Thumbnail</strong></a>. You also add file type filters so the picker shows only the file types you specify for image files.</p>
+<pre><code class="lang-csharp">openPicker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.PicturesLibrary;
+openPicker.ViewMode = Windows.Storage.Pickers.PickerViewMode.Thumbnail;
+                 
+// Filter to include a sample subset of file types.
+openPicker.FileTypeFilter.Clear();
+openPicker.FileTypeFilter.Add(".bmp");
+openPicker.FileTypeFilter.Add(".png");
+openPicker.FileTypeFilter.Add(".jpeg");
+openPicker.FileTypeFilter.Add(".jpg");
+</code></pre>
+<pre><code>openPicker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.PicturesLibrary
+openPicker.ViewMode = Windows.Storage.Pickers.PickerViewMode.Thumbnail
+
+' Filter to include a sample subset of file types.
+openPicker.FileTypeFilter.Clear()
+openPicker.FileTypeFilter.Add(".bmp")
+openPicker.FileTypeFilter.Add(".png")
+openPicker.FileTypeFilter.Add(".jpeg")
+openPicker.FileTypeFilter.Add(".jpg")
+</code></pre>
+<p>After you create and customize a file picker, call <a href="https://msdn.microsoft.com/library/br207852" data-linktype="external"><strong>FileOpenPicker.PickSingleFileAsync</strong></a> to show it and let the user pick one file.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;To let a user pick multiple files, call <a href="https://msdn.microsoft.com/library/br207851" data-linktype="external"><strong>PickMultipleFilesAsync</strong></a>.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-csharp">// Open the file picker.
+Windows.Storage.StorageFile file = await openPicker.PickSingleFileAsync();
+</code></pre>
+<pre><code>' Open the file picker.
+Dim file = Await openPicker.PickSingleFileAsync()
+</code></pre>
+<p>When the user picks a file, <a href="https://msdn.microsoft.com/library/br207852" data-linktype="external"><strong>PickSingleFileAsync</strong></a> returns a <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> object that represents the picked file. You process the image stream to create a <a href="https://msdn.microsoft.com/en-us/library/BR243235" data-linktype="external"><strong>BitmapImage</strong></a> and set the <strong>BitmapImage</strong> as the <a href="https://msdn.microsoft.com/en-us/library/BR242760" data-linktype="external"><strong>Source</strong></a> of the <a href="https://msdn.microsoft.com/en-us/library/BR242752" data-linktype="external"><strong>Image</strong></a> control in the UI. You also set the file as the <a href="https://msdn.microsoft.com/en-us/library/BR208713" data-linktype="external"><strong>DataContext</strong></a> of the page so that you can bind UI elements to its properties.</p>
+<pre><code class="lang-csharp">// file is null if user cancels the file picker.
+if (file != null)
+{
+    // Open a stream for the selected file
+    Windows.Storage.Streams.IRandomAccessStream fileStream =
+        await file.OpenAsync(Windows.Storage.FileAccessMode.Read);
+
+    // Set the image source to the selected bitmap.
+    Windows.UI.Xaml.Media.Imaging.BitmapImage bitmapImage =
+        new Windows.UI.Xaml.Media.Imaging.BitmapImage();
+
+    bitmapImage.SetSource(fileStream);
+    displayImage.Source = bitmapImage;
+    this.DataContext = file;
+}
+</code></pre>
+<pre><code>' file is null if user cancels the file picker.
+If file IsNot Nothing Then
+
+    ' Open a stream for the selected file.
+    Dim fileStream = Await file.OpenAsync(Windows.Storage.FileAccessMode.Read)
+
+    ' Set the image source to the selected bitmap.
+    Dim BitmapImage = New Windows.UI.Xaml.Media.Imaging.BitmapImage()
+
+    BitmapImage.SetSource(fileStream)
+    displayImage.Source = BitmapImage
+    Me.DataContext = file
+End If
+</code></pre>
+<h2 id="step-2-bind-ui-controls-to-file-data">Step 2: Bind UI controls to file data</h2>
+<p>At this point, the image is shown in the UI, but the image file properties are not shown in the text blocks you added. You could set the <a href="https://msdn.microsoft.com/en-us/library/BR209676" data-linktype="external"><strong>Text</strong></a> property of each <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> in code, just as you set the <a href="https://msdn.microsoft.com/en-us/library/BR242760" data-linktype="external"><strong>Image.Source</strong></a> property.</p>
+<p>But to display data, you typically use <em>data binding</em> to connect a data source to the UI, either by setting the <a href="https://msdn.microsoft.com/en-us/library/BR209832" data-linktype="external"><strong>Binding.Source</strong></a> property or by setting the <a href="https://msdn.microsoft.com/en-us/library/BR208713" data-linktype="external"><strong>DataContext</strong></a> on the UI element. When you establish a binding and the data source changes, the UI elements that are bound to the data source reflect the changes automatically.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Bindings are <a href="https://msdn.microsoft.com/en-us/library/BR209822" data-linktype="external"><strong>one-way</strong></a> by default, which means updates to the data source are reflected in the UI. You can specify a <strong>two-way</strong> binding so that changes the user makes in a UI element can be reflected in the data source. For example, if the user edits the value in a <a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a>, the binding engine automatically updates the underlying data source to reflect that change.</p>
+<p>&nbsp;</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/BR208713" data-linktype="external"><strong>DataContext</strong></a> property lets you set the default binding for an entire UI element, including all of its child elements. You set the <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> selected in the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> as the <strong>DataContext</strong> of the photo page. Remember that after picking the image, you set the <strong>DataContext</strong> with this line of code.</p>
+<pre><code class="lang-csharp">this.DataContext = file;
+</code></pre>
+<pre><code>Me.DataContext = file
+</code></pre>
+<p>Here, you show the file name by binding the <a href="https://msdn.microsoft.com/en-us/library/BR209676" data-linktype="external"><strong>Text</strong></a> property of the title <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> to the <a href="https://msdn.microsoft.com/library/hh701736" data-linktype="external"><strong>StorageFile.DisplayName</strong></a> property of the selected file.</p>
+<p>Because you don’t specify a binding <a href="https://msdn.microsoft.com/en-us/library/BR209832" data-linktype="external"><strong>Source</strong></a>, the data binding engine looks for the <a href="https://msdn.microsoft.com/library/hh701736" data-linktype="external"><strong>DisplayName</strong></a> property on the <a href="https://msdn.microsoft.com/en-us/library/BR208713" data-linktype="external"><strong>DataContext</strong></a>. If the <strong>DataContext</strong> is <strong>null</strong> or doesn't have a <strong>DisplayName</strong> property, the binding fails silently and no text is shown in the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a>.</p>
+<p>Here, you bind the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> controls to <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> properties .</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To bind controls to data</strong></p>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, double-click PhotoPage.xaml to open it.</p>
+</li>
+<li><p>Select the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> for the photo name that's under the "Get photo" button.</p>
+</li>
+<li><p>In the <strong>Properties</strong> panel, click the <strong>Properties</strong> button (<img src="images/jj215600.propertiesbutton(en-us,win.10).png" alt="" data-linktype="relative-path">) to show the <strong>Properties</strong> view.</p>
+</li>
+<li><p>Under <strong>Common</strong> in the <strong>Properties</strong> panel, click the <em>property marker</em> for the <a href="https://msdn.microsoft.com/en-us/library/BR209676" data-linktype="external"><strong>Text</strong></a> property. The property menu opens.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The <em>property marker</em> is the small box symbol to the right of each property value. The <a href="https://msdn.microsoft.com/en-us/library/BR209676" data-linktype="external"><strong>Text</strong></a> property marker is black to indicate that it's set to a string value.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>In the property menu, select <strong>Create Data Binding...</strong>. The <strong>Create Data Binding</strong> dialog opens.</p>
+</li>
+<li><p>In the <strong>Create Data Binding</strong> dialog, select <strong>Data context</strong> in the <strong>Binding type</strong> drop-down list.</p>
+</li>
+<li><p>Enter "DisplayName" in the <strong>Path</strong> text box as shown here.</p>
+<p><img src="images/jj655411.xaml_hw4_databinding(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p><strong>Note</strong>&nbsp;&nbsp;The message in the <strong>Create Data Binding</strong> dialog says the data context is not set. That's okay because you set the data context in code when the you run the app and get a picture.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>Click <strong>OK</strong>.</p>
+<p>Here's the Extensible Application Markup Language (XAML) for the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> after you add the binding.</p>
+<pre><code class="lang-xaml">&lt;TextBlock Grid.Row="1" TextWrapping="Wrap" Text="{Binding DisplayName}" 
+           Style="{ThemeResource SubheaderTextBlockStyle}"/&gt;
+</code></pre>
+</li>
+<li><p>Select the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> after the "File name:" <strong>TextBlock</strong>.</p>
+<ol>
+<li>Repeat steps 3-5 to create a data binding for this <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a>.</li>
+<li>Enter "Name" in the <strong>Path</strong> text box and click <strong>OK</strong>.</li>
+</ol>
+</li>
+<li><p>Select the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> after the "Path:" <strong>TextBlock</strong>.</p>
+<ol>
+<li>Repeat steps 3-5 to create a data binding for this <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a>.</li>
+<li>Enter "Path" in the <strong>Path</strong> text box and click <strong>OK</strong>.</li>
+</ol>
+</li>
+<li><p>Select the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> after the "Date created:" <strong>TextBlock</strong>.</p>
+<ol>
+<li>Repeat steps 3-5 to create a data binding for this <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a>.</li>
+<li>Enter "DateCreated.Date" in the <strong>Path</strong> text box and click <strong>OK</strong>.</li>
+</ol>
+<p>Here's the XAML for the photo info <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> after you add the bindings.</p>
+<pre><code class="lang-xaml">                &lt;StackPanel Margin="20,0,0,0"&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="File name:" 
+                               Style="{ThemeResource CaptionTextBlockStyle}"/&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="{Binding Name}" 
+                               Style="{ThemeResource BodyTextBlockStyle}" Margin="10,0,0,30"/&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="Path:" 
+                               Style="{ThemeResource CaptionTextBlockStyle}"/&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="{Binding Path}" 
+                               Style="{ThemeResource BodyTextBlockStyle}" Margin="10,0,0,30"/&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="Date created:" 
+                               Style="{ThemeResource CaptionTextBlockStyle}"/&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="{Binding DateCreated.Date}" 
+                               Style="{ThemeResource BodyTextBlockStyle}" Margin="10,0,0,30"/&gt;
+                &lt;/StackPanel&gt;
+</code></pre>
+</li>
+<li><p>Press F5 to build and run the app. Navigate to the photo page. Click the "Get photo" button to launch the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a>. With bindings in place, file properties are now shown when you pick a file.</p>
+<p>Here's what the app looks like with a picture selected and the text blocks bound to data.</p>
+<p><img src="images/jj655411.xaml_hw4_app2(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<h2 id="step-3-save-and-load-state">Step 3: Save and load state</h2>
+<p>In Part 2 of this tutorial series, <a href="hh986968(v=win.10).html" data-linktype="relative-path">Manage app lifecycle and state</a>, you learned how to save and restore the app state. Now that you’ve added a new page to the app, you need to save and load the state of the new page, too. For the photo page, you only need to save and restore the currently displayed image file.</p>
+<p>But you can’t just save the path to the file and then re-open it using that path. When a user picks a file with a <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a>, they implicitly give your app permission to that file. If you try to later retrieve the file using just the path, permission is denied.</p>
+<p>Instead, to preserve access to the file for later use, the <a href="https://msdn.microsoft.com/en-us/library/BR207456" data-linktype="external"><strong>StorageApplicationPermissions</strong></a> class provides 2 lists where you can store the file and its permissions that were granted when the user opened it with the file picker.</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a> - use to store the last 25 files accessed.</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR207457" data-linktype="external"><strong>FutureAccessList</strong></a> - use for general storage of up to 1000 files for future access.</li>
+</ul>
+<p>You only need access to the last file the user picked so you can use it to restore the page state. For this, the <a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a> fits your needs.</p>
+<p>When a user picks a file, you add it to the <a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a>. When you add a file to this list, the <strong>MostRecentlyUsedList</strong> returns a token that you use to retrieve the file later. You save this token in the <code>pageState</code> dictionary and use it to retrieve the current image file when you restore the page state.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To save state</strong></p>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, double-click PhotoPage.xaml.cs/vb to open it.</p>
+</li>
+<li><p>At the top of the <code>PhotoPage</code> class, add this code. It declares a variable to hold the token returned by the <a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a>.</p>
+<pre><code class="lang-csharp">private string mruToken = null;
+</code></pre>
+<pre><code>Private mruToken As String = Nothing
+</code></pre>
+<p>Here's the code with its surrounding code.</p>
+<pre><code class="lang-csharp">public sealed partial class PhotoPage : Page
+{
+    private string mruToken = null;
+    private NavigationHelper navigationHelper;
+
+    ...
+</code></pre>
+<pre><code>Public NotInheritable Class PhotoPage
+    Inherits Page
+
+    Private mruToken As String = Nothing
+
+    ''' &lt;summary&gt;
+...
+</code></pre>
+</li>
+<li><p>In the <code>GetPhotoButton_Click</code> event handler, add this code. It adds the picked file to the <a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a> and gets the token.</p>
+<pre><code class="lang-csharp">// Add picked file to MostRecentlyUsedList.
+mruToken = Windows.Storage.AccessCache.StorageApplicationPermissions.MostRecentlyUsedList.Add(file);
+</code></pre>
+<pre><code>' Add picked file to MostRecentlyUsedList.
+mruToken = Windows.Storage.AccessCache.StorageApplicationPermissions.MostRecentlyUsedList.Add(file)
+</code></pre>
+<p>Here's the code with its surrounding code.</p>
+<pre><code class="lang-csharp">// file is null if user cancels the file picker.
+if (file != null)
+{
+    // Open a stream for the selected file.
+    Windows.Storage.Streams.IRandomAccessStream fileStream =
+        await file.OpenAsync(Windows.Storage.FileAccessMode.Read);
+
+    // Set the image source to the selected bitmap.
+    Windows.UI.Xaml.Media.Imaging.BitmapImage bitmapImage =
+        new Windows.UI.Xaml.Media.Imaging.BitmapImage();
+
+    bitmapImage.SetSource(fileStream);
+    displayImage.Source = bitmapImage;
+    this.DataContext = file;
+
+    // Add picked file to MostRecentlyUsedList.
+    mruToken = Windows.Storage.AccessCache.StorageApplicationPermissions.MostRecentlyUsedList.Add(file);
+}
+</code></pre>
+<pre><code>' file is null if user cancels the file picker.
+If file IsNot Nothing Then
+
+    ' Open a stream for the selected file.
+    Dim fileStream = Await file.OpenAsync(Windows.Storage.FileAccessMode.Read)
+
+    ' Set the image source to the selected bitmap.
+    Dim BitmapImage = New Windows.UI.Xaml.Media.Imaging.BitmapImage()
+
+    BitmapImage.SetSource(fileStream)
+    displayImage.Source = BitmapImage
+    Me.DataContext = file
+
+    ' Add picked file to MostRecentlyUsedList.
+    mruToken = Windows.Storage.AccessCache.StorageApplicationPermissions.MostRecentlyUsedList.Add(file)
+End If
+</code></pre>
+</li>
+<li><p>In the <code>navigationHelper_SaveState</code> method, add this code. It checks if the token exists, and saves it in the <code>PageState</code> dictionary if it does.</p>
+<pre><code class="lang-csharp">            if (!string.IsNullOrEmpty(mruToken))
+            {
+                e.PageState["mruToken"] = mruToken;
+            }
+</code></pre>
+<pre><code>        If Not String.IsNullOrEmpty(mruToken) Then
+            e.PageState("mruToken") = mruToken
+        End If
+</code></pre>
+<p>Here's the complete code for the <code>navigationHelper_SaveState</code> method.</p>
+<pre><code class="lang-csharp">private void navigationHelper_SaveState(object sender, SaveStateEventArgs e)
+{
+    if (!string.IsNullOrEmpty(mruToken))
+    {
+         e.PageState["mruToken"] = mruToken;
+    }
+}
+</code></pre>
+<pre><code>Private Sub NavigationHelper_SaveState(sender As Object, e As Common.SaveStateEventArgs)
+    If Not String.IsNullOrEmpty(mruToken) Then
+        e.PageState("mruToken") = mruToken
+    End If
+End Sub
+</code></pre>
+</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To load state</strong></p>
+<ol>
+<li><p>In PhotoPage.xaml.cs/vb, add the <strong>async</strong> keyword to the <code>navigationHelper_LoadState</code> method signature.</p>
+<pre><code class="lang-csharp">private async void navigationHelper_LoadState(object sender, LoadStateEventArgs e)
+{
+}
+</code></pre>
+<pre><code>Private Async Sub NavigationHelper_LoadState(sender As Object, e As Common.LoadStateEventArgs)
+
+End Sub
+</code></pre>
+</li>
+<li><p>Add this code in the <code>navigationHelper_LoadState</code> method.</p>
+<p>Here, you get the token from the <code>PageState</code> dictionary. You use the token to retrieve the file from the <a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a> and restore the UI state.</p>
+<pre><code class="lang-csharp">            if (e.PageState != null &amp;&amp; e.PageState.ContainsKey("mruToken"))
+            {
+                object value = null;
+                if (e.PageState.TryGetValue("mruToken", out value))
+                {
+                    if (value != null)
+                    {
+                        mruToken = value.ToString();
+
+                        // Open the file via the token that you stored when adding this file into the MRU list.
+                        Windows.Storage.StorageFile file =
+                            await Windows.Storage.AccessCache.StorageApplicationPermissions.MostRecentlyUsedList.GetFileAsync(mruToken);
+
+                        if (file != null)
+                        {
+                            // Open a stream for the selected file.
+                            Windows.Storage.Streams.IRandomAccessStream fileStream =
+                                await file.OpenAsync(Windows.Storage.FileAccessMode.Read);
+
+                            // Set the image source to a bitmap.
+                            Windows.UI.Xaml.Media.Imaging.BitmapImage bitmapImage =
+                                new Windows.UI.Xaml.Media.Imaging.BitmapImage();
+
+                            bitmapImage.SetSource(fileStream);
+                            displayImage.Source = bitmapImage;
+
+                            // Set the data context for the page.
+                            this.DataContext = file;
+                        }
+                    }
+                }
+            }
+</code></pre>
+<pre><code>        If e.PageState IsNot Nothing AndAlso e.PageState.ContainsKey("mruToken") Then
+            Dim value As Object = Nothing
+            If e.PageState.TryGetValue("mruToken", value) Then
+
+                If (value IsNot Nothing) Then
+                    mruToken = value.ToString()
+
+                    ' Open the file via the token that you stored when adding this file into the MRU list.
+                    Dim file =
+                        Await Windows.Storage.AccessCache.StorageApplicationPermissions.MostRecentlyUsedList.GetFileAsync(mruToken)
+
+                    If (file IsNot Nothing) Then
+                        ' Open a stream for the selected file.
+                        Dim fileStream = Await file.OpenAsync(Windows.Storage.FileAccessMode.Read)
+
+                        ' Set the image source to a bitmap.
+                        Dim BitmapImage = New Windows.UI.Xaml.Media.Imaging.BitmapImage()
+
+                        BitmapImage.SetSource(fileStream)
+                        displayImage.Source = BitmapImage
+
+                        ' Set the data context for the page.
+                        Me.DataContext = file
+                    End If
+                End If
+            End If
+        End If
+</code></pre>
+</li>
+<li><p>Press F5 to build and run the app. Navigate to the photo page, and click the "Get photo" button to launch the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> and pick a file. Now, when the app is suspended, terminated, and restored, the image is re-loaded.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Review <a href="hh986968(v=win.10).html" data-linktype="relative-path">Part 2: Manage app lifecycle and state</a> for instructions on how to suspend, terminate, and restore an app.</p>
+<p>&nbsp;</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Congratulations, you're done with the fourth tutorial! You learned how to use file pickers and data binding in a Windows Store app.</p>
+<h2 id="see-the-code">See the code</h2>
+<p>Did you get stuck, or do you want to check your work? If so, see <a href="jj676796(v=win.10).html" data-linktype="relative-path">Part 4 complete code</a>.</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj655411(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj655411(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj655411(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

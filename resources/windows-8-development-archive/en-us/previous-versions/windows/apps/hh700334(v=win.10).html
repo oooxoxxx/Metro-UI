@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaining promises - Chaining promises (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Asynchronous programming (Windows Runtime apps)</span><span class="oa-sep">&rsaquo;</span><a href="hh464924(v=win.10).html">Asynchronous programming (Windows Runtime apps)</a><span class="oa-sep">&rsaquo;</span><a href="hh700330(v=win.10).html">Asynchronous programming in JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Asynchronous programming (Windows Runtime apps)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh464924(v=win.10).html">Asynchronous programming (Windows Runtime apps)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh770843(v=win.10).html">Asynchronous programming in .NET</a></li><li><a class="oa-a oa-ancestor" href="hh700330(v=win.10).html">Asynchronous programming in JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="hh700339(v=win.10).html">Quickstart: Using promises</a></li><li><a class="oa-a" href="hh700337(v=win.10).html">How to handle errors with promises</a></li><li><a class="oa-a" href="jj150586(v=win.10).html">How to cancel a promise</a></li><li><a class="oa-a" href="hh974350(v=win.10).html">Troubleshooting Windows Runtime errors</a></li><li><a class="oa-a oa-current" href="hh700334(v=win.10).html" aria-current="page">Chaining promises</a></li><li><a class="oa-a" href="jj128292(v=win.10).html">Using a timeout with a promise</a></li><li><a class="oa-a" href="jj676790(v=win.10).html">Handling multiple promises</a></li></ul></li><li><a class="oa-a" href="hh780559(v=win.10).html">Asynchronous programming in C++</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Chaining promises (HTML)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>You can use promises in a number of different ways. You can chain promise operations by calling <a href="br229728(v=win.10).html" data-linktype="relative-path"><strong>then</strong></a> or <a href="hh701079(v=win.10).html" data-linktype="relative-path"><strong>done</strong></a> on the promise that is returned by the previous <strong>then</strong> function. You can also track the progress of an operation and do error handling in the different functions you pass as parameters to <strong>then</strong> or <strong>done</strong>.</p>
+<p>Use <a href="br229728(v=win.10).html" data-linktype="relative-path"><strong>then</strong></a> for an intermediate stage of the operation (for example <strong>.then().then()</strong>), and <a href="hh701079(v=win.10).html" data-linktype="relative-path"><strong>done</strong></a> for the final stage of the operation (for example <strong>.then().then().done()</strong>). The differences between <strong>then</strong> and <strong>done</strong> are the following:</p>
+<ul>
+<li><p>You can chain multiple <a href="br229728(v=win.10).html" data-linktype="relative-path"><strong>then</strong></a> functions, because <strong>then</strong> returns a promise. You cannot chain more than one <a href="hh701079(v=win.10).html" data-linktype="relative-path"><strong>done</strong></a> method, because it returns <strong>undefined</strong>.</p>
+</li>
+<li><p>If you do not provide an error handler to <a href="hh701079(v=win.10).html" data-linktype="relative-path"><strong>done</strong></a> and the operation has an error, an exception is thrown to the event loop. This means that you cannot catch the exception inside a <strong>try/catch</strong> block, but you can catch it in <strong>window.onerror</strong>. If you do not provide an error handler to <a href="br229728(v=win.10).html" data-linktype="relative-path"><strong>then</strong></a> and the operation has an error, it does not throw an exception but rather returns a promise in the error state.</p>
+</li>
+<li><p>You should prefer flat promise chains to nested ones. The formatting of promise chains makes them easier to read, and it's much easier to deal with errors in promise chains.</p>
+<p>Do this:</p>
+<pre><code class="lang-javascript">aAsync()
+    .then(function () { return bAsync(); })
+    .then(function () { return cAsync(); })
+    .done(function () { finish(); });
+</code></pre>
+<p>Don't do this:</p>
+<pre><code class="lang-javascript">// Bad code!
+aAsync().then(function () {
+    bAsync().then(function () {
+            cAsync().done(function () { finish(); });
+    })
+});
+</code></pre>
+</li>
+</ul>
+<p>The examples below chain Windows Runtime methods that return promises, but you can also chain Windows Library for JavaScript promises.</p>
+<h3 id="chaining-asynchronous-functions">Chaining asynchronous functions</h3>
+<p>The following example shows how to download a web page to a file by using two asynchronous methods, <a href="https://msdn.microsoft.com/library/br227249" data-linktype="external"><strong>createFileAsync</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh701207" data-linktype="external"><strong>startAsync</strong></a>, using chained <a href="br229728(v=win.10).html" data-linktype="relative-path"><strong>then</strong></a> functions.</p>
+<p>In this example the first <a href="br229728(v=win.10).html" data-linktype="relative-path"><strong>then</strong></a> function gets the result and passes it to the completion handler function. A <a href="https://msdn.microsoft.com/en-us/library/BR207126" data-linktype="external"><strong>BackgroundDownloader</strong></a> creates the download operation, and the <a href="https://msdn.microsoft.com/en-us/library/Hh701207" data-linktype="external"><strong>startAsync</strong></a> method starts the download.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/Hh701207" data-linktype="external"><strong>startAsync</strong></a> method returns a promise, so you can chain a second <a href="br229728(v=win.10).html" data-linktype="relative-path"><strong>then</strong></a> function by returning the value of the <strong>startAsync</strong> method in the first completion handler. In the second <strong>then</strong> function you add a completion handler whose parameter contains the download operation.</p>
+<pre><code class="lang-javascript">WinJS.Utilities.startLog();
+
+// Assign the URI to download from.
+var uriExample = new Windows.Foundation.Uri("https://www.microsoft.com");
+
+// Get the folder for temporary files.
+var tempFolder = Windows.Storage.ApplicationData.current.temporaryFolder;
+
+// Create the temp file asynchronously.
+tempFolder.createFileAsync("tempfile.txt", Windows.Storage.CreationCollisionOption.replaceExisting)
+    .then(function (tempFile) {
+        // The createFileAsync call succeeded, so start the download operation.
+        var downloader = new Windows.Networking.BackgroundTransfer.BackgroundDownloader();
+        var transfer = downloader.createDownload(uriExample, tempFile);
+        return transfer.startAsync(); 
+    })
+    .then(
+        //Define the function to use when the download completes successfully
+        function (result) {
+            WinJS.log &amp;&amp; WinJS.log("File download complete");
+        });
+</code></pre>
+<h3 id="progress-tracking-and-error-handling">Progress tracking and error handling</h3>
+<p>You can track the progress of an asynchronous operation by providing a progress function, and you can get detailed information about error conditions by providing an error function. Use <a href="br229728(v=win.10).html" data-linktype="relative-path"><strong>then</strong></a> or <a href="hh701079(v=win.10).html" data-linktype="relative-path"><strong>done</strong></a> to assign the handler functions for progress notifications and error handling.</p>
+<p>The following example shows how to download a web page asynchronously to a file by using the <a href="https://msdn.microsoft.com/en-us/library/Hh701207" data-linktype="external"><strong>startAsync</strong></a> function with progress and error handlers.</p>
+<pre><code class="lang-javascript"> // Assign the URI to download from.
+var uriExample = new Windows.Foundation.Uri("https://www.microsoft.com");
+
+// Get the folder for temporary files.
+var tempFolder = Windows.Storage.ApplicationData.current.temporaryFolder;
+
+// Create the temp file asynchronously.
+tempFolder.createFileAsync("tempfile.txt", Windows.Storage.CreationCollisionOption.replaceExisting)
+   .then(function (tempFile) {
+       // The createFileAsync call succeeded, so start the download operation.
+       var downloader = new Windows.Networking.BackgroundTransfer.BackgroundDownloader();
+       var transfer = downloader.createDownload(uriExample, tempFile);
+        return transfer.startAsync(); 
+   })
+   .then(
+       //Define the function to use when the download completes successfully
+       function (result) {
+           WinJS.log &amp;&amp; WinJS.log("File download complete");
+       },
+       // Define the error handling function.
+       function (err) {
+           WinJS.log &amp;&amp; WinJS.log("File download failed.");
+       },
+       // Define the progress handling function.
+       function (progress) {
+           WinJS.log &amp;&amp; WinJS.log("Bytes retrieved:&nbsp;" + progress.progress.bytesReceived);
+       });
+</code></pre>
+<p>When the <a href="https://msdn.microsoft.com/en-us/library/Hh701207" data-linktype="external"><strong>startAsync</strong></a> function has updates to report, it calls the progress handler with the progress and intermediate result objects. If an error occurs during the asynchronous operation, the error handler is called instead of the completion handler.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh700330(v=win.10).html" data-linktype="relative-path">Asynchronous programming in JavaScript</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh700334(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh700334(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh700334(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

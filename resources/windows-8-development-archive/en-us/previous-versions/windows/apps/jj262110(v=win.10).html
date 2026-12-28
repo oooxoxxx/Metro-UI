@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementing shadow buffers - Implementing shadow buffers for Direct3D feature level 9 (DirectX and C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><span>How tos (DirectX)</span><span class="oa-sep">&rsaquo;</span><a href="jj262109(v=win.10).html">How tos (DirectX)</a><span class="oa-sep">&rsaquo;</span><a href="hh994923(v=win.10).html">Developing for feature levels</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-ancestor oa-nolink">How tos (DirectX)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj262109(v=win.10).html">How tos (DirectX)</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh994923(v=win.10).html">Developing for feature levels</a><ul class="oa-lvl"><li><a class="oa-a" href="jj552948(v=win.10).html">Publishing to the Windows Store</a></li><li><a class="oa-a oa-current" href="jj262110(v=win.10).html" aria-current="page">Implementing shadow buffers</a></li></ul></li><li><a class="oa-a" href="hh994935(v=win.10).html">Writing code for Windows Store apps</a></li><li><a class="oa-a" href="hh994920(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh994932(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="hh994930(v=win.10).html">Launching and resuming apps</a></li><li><a class="oa-a" href="jj852088(v=win.10).html">Direct2D printing from apps</a></li></ul></li></ul></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Implementing shadow buffers for Direct3D feature level 9 (DirectX and C++)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>To develop a Windows Runtime app using DirectX with C++ that renders shadows effects and that uses a Direct3D feature level of 9_1, 9_2, or 9_3, you must use a specific subset of Direct3D 10_0+ shadow buffer features to correctly implement shadow effects. Here we talk about implementing shadow buffers for Direct3D feature level 9.</p>
+<h2 id="whats-a-shadow-buffer">What's a shadow buffer?</h2>
+<p>Shadows are an important element in creating a realistic 3-D scene and for portraying a convincing illusion of depth. The shadow buffer technique is a common approach for rendering shadows using graphics hardware; however, it's also relatively computationally expensive. Shadow buffers are implemented by using a depth buffer to store the scene depth information from the perspective of the light source, and then comparing each point rendered in the scene with the depth buffer to determine if the point is in shadow.</p>
+<h2 id="implementing-shadows-on-direct3d-feature-level-9_1-9_2-or-9_3">Implementing shadows on Direct3D feature level 9_1, 9_2, or 9_3</h2>
+<p>When your app starts, call <a href="https://msdn.microsoft.com/en-us/library/Ff476497" data-linktype="external"><strong>ID3D11Device::CheckFeatureSupport</strong></a> by using the <a href="https://msdn.microsoft.com/en-us/library/Ff476124" data-linktype="external"><strong>D3D11_FEATURE_D3D9_SHADOW_SUPPORT</strong></a> Direct3D feature enumeration value to determine if the installed graphics driver supports shadow buffers. If the data (the corresponding D3D11_FEATURE_DATA_D3D9_SHADOW_SUPPORT structure) received by the <em>pFeatureSupportData</em> parameter of <strong>CheckFeatureSupport</strong> has the <strong>SupportsDepthAsTextureWithLessEqualComparisonFilter</strong> field set to false, shadow buffers won't work in your Windows Runtime app using DirectX when running on the user's computer. To fix this, users must upgrade their driver.</p>
+<pre><code class="lang-cpp">D3D11_FEATURE_DATA_D3D9_SHADOW_SUPPORT d3d9ShadowSupportResults;
+ZeroMemory(&amp;d3d9ShadowSupportResults, sizeof(D3D11_FEATURE_DATA_D3D9_SHADOW_SUPPORT)); 
+
+m_device-&gt;CheckFeatureSupport(
+        D3D11_FEATURE_D3D9_SHADOW_SUPPORT, 
+        &amp;d3d9ShadowSupportResults,
+        sizeof(D3D11_FEATURE_DATA_D3D9_SHADOW_SUPPORT)
+        );
+    
+</code></pre>
+<p>This technique works with either 16-bit or 24-bit depth buffers, so both are discussed in the remarks section. Be aware that some driver implementations might only support 16-bit depth buffers.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;For more info, read <a href="https://msdn.microsoft.com/en-us/library/Ee416324" data-linktype="external">Common techniques to improve shadow depth maps</a>.</p>
+<p>&nbsp;</p>
+<ol>
+<li><p>Create a <a href="https://msdn.microsoft.com/en-us/library/Bb173867" data-linktype="external"><strong>Texture2D</strong></a> surface resource (using <a href="https://msdn.microsoft.com/en-us/library/Ff476521" data-linktype="external"><strong>ID3D11Device::CreateTexture2D</strong></a>) with the <strong>Format</strong> field of <a href="https://msdn.microsoft.com/en-us/library/Ff476253" data-linktype="external"><strong>D3D11_TEXTURE2D_DESC</strong></a> set to <strong>DXGI_FORMAT_R24G8_TYPELESS</strong> if 24-bit depth buffers are supported, or <strong>DXGI_FORMAT_R16_TYPELESS</strong> if they aren't. Specify the <strong>BIND_SHADER_RESOURCE</strong> flag and the <strong>BIND_DEPTH_STENCIL</strong> flag values in the <strong>BindFlags</strong> field as well. Doing so allows the surface to be used either as a depth buffer or as a texture on separate rendering passes.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Don't rely on <a href="https://msdn.microsoft.com/en-us/library/Ff476498" data-linktype="external"><strong>CheckFormatSupport</strong></a> for discovering if the graphics driver supports these specific formats. If you use the Direct3D 11 <a href="https://msdn.microsoft.com/en-us/library/Ff476497" data-linktype="external"><strong>CheckFeatureSupport</strong></a> and <strong>CheckFormatSupport</strong> APIs to query <a href="https://msdn.microsoft.com/en-us/library/Bb173059" data-linktype="external"><strong>DXGI_FORMAT</strong></a> support for feature level 9_* , the DirectX runtime won't report support for any shadow buffer features.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>Using a depth format such as <a href="https://msdn.microsoft.com/en-us/library/Bb173059" data-linktype="external"><strong>DXGI_FORMAT_D24_UNORM_S8_UINT</strong></a> for 24-bit shadow buffer depth, or <strong>DXGI_FORMAT_D16_UNORM</strong> for 16-bit shadow buffer depth, create a <a href="https://msdn.microsoft.com/en-us/library/Ff476377" data-linktype="external"><strong>ID3D11DepthStencilView</strong></a> (<a href="https://msdn.microsoft.com/en-us/library/Ff476507" data-linktype="external"><strong>using ID3D11Device::CreateDepthStencilView</strong></a>) onto the <a href="https://msdn.microsoft.com/en-us/library/Bb173867" data-linktype="external"><strong>Texture2D</strong></a> resource allocated in step 1.</p>
+</li>
+<li><p>Load the shadow buffer with shadow information. First, set up a temporary camera at the position of the light source and aimed in the light source direction. Then, render all the objects in the scene that can cast shadows onto themselves or onto other objects. For this pass, don't set a pixel shader, and only bind the <a href="https://msdn.microsoft.com/en-us/library/Ff476377" data-linktype="external"><strong>ID3D11DepthStencilView</strong></a> for output.</p>
+</li>
+<li><p>To render objects into the scene with shadows, create sampler state objects that have comparison filtering set. The comparison mode must be set to <strong>LessEqual</strong> for feature level 9_* devices. <strong>BorderColor</strong> addressing is also allowed on this depth sampler, even though <strong>BorderColor</strong> isn't normally supported on Direct3D feature level 9_1 and 9_2 by most graphics drivers. Using the border color, it's possible to control whether the regions outside shadow map appear to be always in shadow or never in shadow by setting the <strong>BorderColor</strong> value to 0.0 or 1.0, respectively.</p>
+<p>Shadow filter quality is controlled by the <strong>Mag</strong> and <strong>Min</strong> filter options in the comparison sampler. Point sampling produces shadows that have aliased edges. Linear filter sampler settings result in higher quality shadow edges, but might affect performance on some power-optimized devices.</p>
+<p><strong>Note</strong>&nbsp;&nbsp; A few points to be aware of. First, using a separate setting for <strong>Mag</strong> and <strong>Min</strong> filter options produce an undefined result. Also, anisotropic filtering is not supported. Lastly, Direct3D feature level 9_* doesn't support MIP-mapped depth buffers.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>Create a <a href="https://msdn.microsoft.com/en-us/library/Ff476628" data-linktype="external"><strong>ID3D11ShaderResourceView</strong></a> (using <a href="https://msdn.microsoft.com/en-us/library/Ff476519" data-linktype="external"><strong>ID3D11Device::CreateShaderResourceView</strong></a>) for the <a href="https://msdn.microsoft.com/en-us/library/Bb173867" data-linktype="external"><strong>Texture2D</strong></a> resource allocated in step 1, and bind it with the comparison sampler described previously. As in step 1, you must set the pixel format for this view to <a href="https://msdn.microsoft.com/en-us/library/Bb173059" data-linktype="external"><strong>DXGI_FORMAT_R24_UNORM_G8_TYPELESS</strong></a> for 24-bit depth, or <strong>DXGI_FORMAT_R16_UNORM</strong> for 16-bit depth.</p>
+</li>
+<li><p>Create and set a <strong>ps_4_0_level_9_*</strong> pixel shader for the shadow application pass. It should compute the position of each pixel relative to the light source position, and then compare the z value of the pixel with the value in the shadow buffer to determine whether that pixel is in shadow. You accomplish this by writing the shader code for the following (with the hardware doing the comparison step):</p>
+<ul>
+<li>First, the texture coordinates and z value are obtained by projecting current position into the same world, view, and projection space used to render the shadow, and then remapping the x-y coordinates from [-1..1] space to [0..1] space for sampling the shadow map.</li>
+<li>Next, the texture coordinates and z value are obtained by projecting current position into the same world, view, and projection space used to render the shadow, and then remapping the x-y coordinates from [-1..1] space to [0..1] space for sampling the shadow map.</li>
+<li>And then, to find out the amount of shadow for the current pixel, use the <a href="https://msdn.microsoft.com/en-us/library/Bb509696" data-linktype="external">SampleCmp</a> and <a href="https://msdn.microsoft.com/en-us/library/Bb509697" data-linktype="external">SampleCmpLevelZero</a>&nbsp;<a href="https://msdn.microsoft.com/en-us/library/Bb173867" data-linktype="external"><strong>Texture2D</strong></a> methods to sample from the <a href="https://msdn.microsoft.com/en-us/library/Ff476628" data-linktype="external"><strong>ID3D11ShaderResourceView</strong></a> created in step 5, just as you would with Direct3D feature level 10_0 and higher. The result is the fraction of the samples not in shadow for linear filtering, specified as values in the range [0..1]. For point sampling, a value of either 0.0 or 1.0 is returned.</li>
+</ul>
+<p><strong>Note</strong>&nbsp;&nbsp;On Direct3D feature levels 9_1, 9_2, and 9_3, attempts to compile a shader with these <a href="https://msdn.microsoft.com/en-us/library/Bb509696" data-linktype="external">SampleCmp</a>* intrinsics using an older HLSL compiler (such as the Windows&nbsp;7 version of the <a href="https://msdn.microsoft.com/en-us/library/Ff476513" data-linktype="external"><strong>ID3D11Device::CreatePixelShader</strong></a> method) will fail. The SampleCmp* intrinsics are only supported in the fxc compiler and the associated DLL that ships starting with Windows&nbsp;8. These HLSL intrinsics are also present in shader models for Direct3D feature levels higher than 9.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>Render the objects in the scene that will have shadows cast onto them.</p>
+</li>
+</ol>
+<p>Remember to clean up API state after rendering with shadows. On a device that has a configured feature level of 9_1, mismatched API state results in the <a href="https://msdn.microsoft.com/en-us/library/Ff476407" data-linktype="external"><strong>ID3D11DeviceContext::Draw</strong></a> call being skipped. For example, if your renderer binds a texture (depth or otherwise) while the corresponding sampler remains configured for comparison sampling, the <strong>ID3D11DeviceContext::Draw</strong> is skipped. If this happens, you have set the API state incorrectly.</p>
+<h2 id="implementing-shadows-on-direct3d-feature-level-10_0-or-higher">Implementing shadows on Direct3D feature level 10_0 or higher</h2>
+<p>The previous steps for shadow mapping on feature level 9 devices works just as well on feature level 10 or higher devices, and with no code change required. However, higher feature levels support a broader range of options, including advanced comparison modes beyond, and additional depth surface formats.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee416324" data-linktype="external">Common techniques to improve shadow depth maps</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ff476876" data-linktype="external">Direct3D 11 Feature Levels</a></p>
+<p><a href="hh994923(v=win.10).html" data-linktype="relative-path">Developing for different Direct3D feature levels</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj262110(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj262110(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj262110(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

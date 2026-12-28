@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to suspend an app - How to suspend an app (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229565(v=win.10).html">How tos (HTML)</a><span class="oa-sep">&rsaquo;</span><a href="hh770838(v=win.10).html">Launching, resuming and multitasking</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a oa-ancestor" href="br229565(v=win.10).html">How tos (HTML)</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263202(v=win.10).html">App features, start to finish</a></li><li><a class="oa-a" href="br211362(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh465228(v=win.10).html">Defining app resources</a></li><li><a class="oa-a" href="hh700412(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="br229561(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br211370(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br211367(v=win.10).html">Managing user info</a></li><li><a class="oa-a oa-ancestor" href="hh770838(v=win.10).html">Launching, resuming and multitasking</a><ul class="oa-lvl"><li><a class="oa-a" href="hh465102(v=win.10).html">How to handle app activation</a></li><li><a class="oa-a oa-current" href="hh465138(v=win.10).html" aria-current="page">How to suspend an app</a></li><li><a class="oa-a" href="hh465114(v=win.10).html">How to resume an app</a></li><li><a class="oa-a" href="dn743859(v=win.10).html">Detecting when your app is running in Kid's Corner mode</a></li><li><a class="oa-a" href="hh452691(v=win.10).html">Auto-launching with file and URI associations</a></li><li><a class="oa-a" href="hh452731(v=win.10).html">Auto-launching with AutoPlay</a></li><li><a class="oa-a" href="hh452979(v=win.10).html">Transferring data in the background</a></li><li><a class="oa-a" href="hh977046(v=win.10).html">Supporting your app with background tasks</a></li></ul></li><li><a class="oa-a" href="hh465132(v=win.10).html">Adding multimedia</a></li><li><a class="oa-a" href="br211360(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><a class="oa-a" href="jj193599(v=win.10).html">Adding trials, in-app products, and ads</a></li><li><a class="oa-a" href="hh465006(v=win.10).html">Globalizing your app</a></li></ul></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to suspend an app (HTML)</h1>
+<p>Learn how to save important application data when the system suspends your Windows Runtime app. When your app is suspended by the system it can later be terminated without warning. It is important to save the user’s current state in the app so that when the app is relaunched you can restore that state. The user should never know that the app was suspended and terminated in the background.</p>
+<p>The following steps will show you how to register for the <a href="br229839(v=win.10).html" data-linktype="external"><strong>checkpoint</strong></a> event and use it to save some basic app state.</p>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-register-for-the-checkpoint-event">Step 1: Register for the checkpoint event</h3>
+<p>Register for the <a href="br229839(v=win.10).html" data-linktype="external"><strong>checkpoint</strong></a> event in the global scope. This event indicates that your app is being suspended by the system. After your app is suspended it could be terminated by the system to free system resources. Because of this, it’s important to save your app’s data during the checkpoint event.</p>
+<pre><code class="lang-javascript">
+var app = WinJS.Application;
+
+app.addEventListener("checkpoint", checkpointHandler);
+</code></pre>
+<h3 id="step-2-save-application-data-before-suspension">Step 2: Save application data before suspension</h3>
+<p>When your app handles the <a href="br229839(v=win.10).html" data-linktype="external"><strong>checkpoint</strong></a> event, it has the opportunity to save its important application data in the handler function for the <strong>checkpoint</strong> event. The app can use the <a href="hh440965(v=win.10).html" data-linktype="external"><strong>sessionState</strong></a> object to save simple application data synchronously. The <strong>sessionState</strong> object persists data so that the app can access it during activation after termination.</p>
+<pre><code class="lang-javascript">function checkpointHandler(eventArgs) 
+{
+    var stateObject = new Object();
+
+    // TODO: Populate the state object with app data
+
+    // Save the state object to the session object
+    app.sessionState.stateObject = stateObject;
+}
+</code></pre>
+<h3 id="step-3-release-exclusive-resources-and-file-handles">Step 3: Release exclusive resources and file handles</h3>
+<p>When your app handles the <a href="br229839(v=win.10).html" data-linktype="external"><strong>checkpoint</strong></a> event, it also has the opportunity to release exclusive resources and file handles. Examples of exclusive resources are cameras, I/O devices, external devices, and network resources. Explicitly releasing exclusive resources and file handles helps to ensure that other apps can access them while your app isn't using them. When the app is activated after termination, it should open its exclusive resources and file handles.</p>
+<h2 id="remarks">Remarks</h2>
+<p>The system suspends your app whenever the user switches to another app or to the desktop. The system resumes your app whenever the user switches back to it. When the system resumes your app, the content of your variables and data structures is the same as it was before the system suspended the app. The system restores the app exactly where it left off, so that it appears to the user as if it's been running in the background.</p>
+<p>The system attempts to keep your app and its data in memory while it's suspended. However, the OS can terminate your app for a number of reasons after it has been suspended. Some examples of when this may happen are: the user manually closes your app, the user logs out, or the system is running low on resources. When the user switches back to an app that has been terminated, the app receives an <a href="br212679(v=win.10).html" data-linktype="external"><strong>activated</strong></a> event and should check whether its <a href="hh440965(v=win.10).html" data-linktype="external"><strong>sessionState</strong></a> objects are defined. If the objects are defined, the app should load that data.</p>
+<p>The system doesn't notify an app when it's terminated, so your app must save its application data and release exclusive resources and file handles when it's suspended, and restore them when the app is resumed from suspend or activated after termination.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;If you need to do asynchronous work when your app is being suspended you will need to defer completion of suspend until after your work completes. You can use the <strong>setPromise</strong> method on the <a href="br229839(v=win.10).html" data-linktype="external"><strong>checkpoint</strong></a> event arg’s detail property to delay completion of suspend until after you complete the promise.</p>
+<p>&nbsp;</p>
+<p><strong>Note</strong>&nbsp;&nbsp;To improve system responsiveness in Windows&nbsp;8.1 and Windows Phone, apps are given low priority access to resources after they are suspended. To support this new priority, the suspend operation timeout is extended so that the app has the equivalent of the 5-second timeout for normal priority on Windows and between 1 and 10 seconds on Windows Phone. You cannot extend or alter this timeout window.</p>
+<p>&nbsp;</p>
+<p><strong>A note about debugging using Visual Studio:</strong> Visual Studio prevents Windows from suspending an app that is attached to the debugger. This is to allow the user to view the Visual Studio debug UI while the app is running. When you're debugging an app, you can send it a suspend event using Visual Studio. Make sure the <strong>Debug Location</strong> toolbar is being shown, then click the <strong>Suspend</strong> icon.</p>
+<h2 id="complete-example">Complete example</h2>
+<p>See the <a href="https://go.microsoft.com/fwlink/p/?linkid=231617" data-linktype="external">App activate and suspend using WinJS sample</a> and the <a href="https://go.microsoft.com/fwlink/p/?linkid=241720" data-linktype="external">App activated, resume, and suspend using the WRL sample</a> for complete code examples showing how to handle app lifecycle events.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Tasks</strong></p>
+<p><a href="hh465102(v=win.10).html" data-linktype="relative-path">How to activate an app</a></p>
+<p><a href="hh465114(v=win.10).html" data-linktype="relative-path">How to resume an app</a></p>
+<p><strong>Conceptual</strong></p>
+<p><a href="hh464925(v=win.10).html" data-linktype="external">Application lifecycle</a></p>
+<p><strong>Guidelines</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/hh465088(v=win.10)" data-linktype="external">Guidelines for app suspend and resume</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="br229839(v=win.10).html" data-linktype="external"><strong>WinJS.Application.checkpoint</strong></a></p>
+<p><a href="hh440965(v=win.10).html" data-linktype="external"><strong>WinJS.Application.sessionState</strong></a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465138(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465138(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh465138(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

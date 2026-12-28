@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to manage network connection events and changes in availability - How to manage network connection events and changes in availability (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229573(v=win.10).html">Connecting to networks and web services</a><span class="oa-sep">&rsaquo;</span><span>Accessing network connection state and managing network costs</span><span class="oa-sep">&rsaquo;</span><a href="hh452985(v=win.10).html">Accessing network connection state and managing network costs</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a oa-ancestor" href="br229573(v=win.10).html">Connecting to networks and web services</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Adding support for networking</span></li><li><span class="oa-a oa-nolink">Connecting to web services</span></li><li><span class="oa-a oa-nolink">Connecting with sockets</span></li><li><span class="oa-a oa-nolink">Connecting with WebSockets</span></li><li><span class="oa-a oa-nolink">Using Windows Live Services to personalize apps</span></li><li><span class="oa-a oa-nolink">Connecting to mobile services</span></li><li><span class="oa-a oa-nolink">Proximity and tapping</span></li><li><span class="oa-a oa-ancestor oa-nolink">Accessing network connection state and managing network costs</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh452985(v=win.10).html">Accessing network connection state and managing network costs</a><ul class="oa-lvl"><li><a class="oa-a" href="hh452991(v=win.10).html">How to retrieve network connection information</a></li><li><a class="oa-a oa-current" href="jj835820(v=win.10).html" aria-current="page">How to manage network connection events and changes in availability</a></li><li><a class="oa-a" href="jj835821(v=win.10).html">How to manage metered network cost constraints</a></li><li><a class="oa-a" href="hh465163(v=win.10).html">How to retrieve network connection usage data</a></li><li><a class="oa-a" href="hh465168(v=win.10).html">How to retrieve network adapter and locality information</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Accessing and managing syndicated content</span></li></ul></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to manage network connection events and changes in availability (XAML)</h1>
+<p>This topic shows how to register to receive notifications for network connection state changes and retrieve the current state information using classes in the <a href="https://msdn.microsoft.com/library/br207308" data-linktype="external"><strong>Windows.Networking.Connectivity</strong></a> namespace.</p>
+<p>We also provide recommendations for app behavior that will support a consistent user experience in network scenarios.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>The following examples use C# or C++ and are based on the <a href="https://go.microsoft.com/fwlink/p/?linkid=227013" data-linktype="external">Network information sample</a>. For general help creating a Windows Runtime app using C# or Visual Basic, see <a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C# or Visual Basic</a>. For general help creating a Windows Runtime app using C++, see <a href="hh974580(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C++</a>.</p>
+<p>Knowing what a <a href="https://msdn.microsoft.com/library/br207249" data-linktype="external"><strong>ConnectionProfile</strong></a> is and how to access the information that it represents is important; for more information see <a href="hh452991(v=win.10).html" data-linktype="relative-path">How to retrieve network connection information</a>. For additional code examples, download the <a href="https://go.microsoft.com/fwlink/p/?linkid=227013" data-linktype="external">Network Information sample</a>.</p>
+<h3 id="what-qualifies-as-a-connection-state-change-event">What qualifies as a connection state change event?</h3>
+<p>State change events indicate changes in the availability, type, or cost of connectivity offered by an individual connection. The latest connected apps frequently encounter network traversal scenarios typical of mobile device usage and when Windows&nbsp;8 detects a new network, it will automatically provide it as a new connectivity option. For instance, if a user is using a device on a 3G/4G network to stream data, and later comes into range of a Wi-Fi network, the new connectivity option will be available for the application to leverage. Of course, this also means that a user can move out the range of a network, one that may even be in use.</p>
+<p>Taking all of these possibilities into consideration, there is more than enough reason to equip your app with the logic that allows for smart choices when encountering changes to with network availability. Still, connections will not automatically switch over to other connections seamlessly; your app needs to register for <a href="https://msdn.microsoft.com/library/br207299" data-linktype="external"><strong>NetworkStatusChanged</strong></a> events and adapt accordingly.</p>
+<h3 id="registering-for-notifications-of-connection-state-change-events">Registering for notifications of connection state change events</h3>
+<p>Your app can only adapt to changing network states if it knows when they have occurred. The following example registers for notification of <a href="https://msdn.microsoft.com/library/br207299" data-linktype="external"><strong>NetworkStatusChanged</strong></a> events for a specific connection.</p>
+<pre><code class="lang-csharp">void NetworkStatusChange()
+{
+    // register for network status change notifications
+    try
+    {
+        networkStatusCallback = new NetworkStatusChangedEventHandler(OnNetworkStatusChange);
+        if (!registeredNetworkStatusNotif)
+        {
+            NetworkInformation.NetworkStatusChanged += networkStatusCallback;
+            registeredNetworkStatusNotif = true;
+        }
+    }
+    catch (Exception ex)
+    {
+        rootPage.NotifyUser("Unexpected exception occured: " + ex.ToString(), NotifyType.ErrorMessage);
+    }
+}
+</code></pre>
+<h3 id="retrieving-the-connection-state-change-information">Retrieving the connection state change information</h3>
+<p>When a status change occurs for the Internet connection profile, the following event handler example retrieves the <a href="https://msdn.microsoft.com/library/br207249" data-linktype="external"><strong>ConnectionProfile</strong></a> associated with the event and displays the connection status information, which includes the current scope, type, and cost of connectivity as defined by <a href="https://msdn.microsoft.com/library/hh701048" data-linktype="external"><strong>NetworkConnectivityLevel</strong></a>, <a href="https://msdn.microsoft.com/library/br207304" data-linktype="external"><strong>NetworkTypes</strong></a>, and <a href="https://msdn.microsoft.com/library/br207292" data-linktype="external"><strong>NetworkCostType</strong></a>.</p>
+<pre><code class="lang-csharp">async void OnNetworkStatusChange(object sender)
+{
+    try
+    {
+        // get the ConnectionProfile that is currently used to connect to the Internet                
+        ConnectionProfile InternetConnectionProfile = NetworkInformation.GetInternetConnectionProfile();
+
+        if (InternetConnectionProfile == null)
+        {
+            await _cd.RunAsync(CoreDispatcherPriority.Normal, () =&gt;
+            {
+                rootPage.NotifyUser("Not connected to Internet\n", NotifyType.StatusMessage);
+            });
+        }
+        else
+        {
+            connectionProfileInfo = GetConnectionProfile(InternetConnectionProfile);
+            await _cd.RunAsync(CoreDispatcherPriority.Normal, () =&gt;
+            {
+                rootPage.NotifyUser(connectionProfileInfo, NotifyType.StatusMessage);
+            });
+        }
+        internetProfileInfo = "";
+    }
+    catch (Exception ex)
+    {
+        rootPage.NotifyUser("Unexpected exception occured: " + ex.ToString(), NotifyType.ErrorMessage);
+    }
+}
+</code></pre>
+<h3 id="recommended-app-behavior-when-handling-connection-state-changes">Recommended app behavior when handling connection state changes</h3>
+<p>The following table outlines the primary connection state change scenarios and provides app behavior recommendations:</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Recommended Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Connection loss due to error</td>
+<td><p>Connections can be re-established by simply retrying the network operation. If this fails, then wait for a <a href="https://msdn.microsoft.com/library/br207299" data-linktype="external"><strong>NetworkStatusChanged</strong></a> event to retrieve current connection state information. We recommend that apps use an exponentially increasing backoff interval between retries, starting with a value of 50 milliseconds.</p></td>
+</tr>
+<tr class="even">
+<td>Loss of network</td>
+<td><p>Inform the user that the connection has been lost, then register and wait for a <a href="https://msdn.microsoft.com/library/br207299" data-linktype="external"><strong>NetworkStatusChanged</strong></a> event.</p></td>
+</tr>
+<tr class="odd">
+<td>New network availability</td>
+<td><p>With mobile devices, scenarios involving a single device traversing multiple public and private networks are common. For example, a user may be connected to mobile broadband and chatting with friends using the Messaging app before going home and connecting to an unrestricted home network. The default policy in Windows&nbsp;8 is to prefer an unrestricted network over the metered network, and a faster network over the slower network. However, existing connections established by an app do not automatically switch over to a new network. The app must get involved because only the app can make the best decision whether or not to switch to the new network.</p>
+<p>For example, if a video stream download is close to completion it may not make sense to switch to a new network and restart the download. However, if the current network is dropping packets, is too slow, or the stream will take additional time to complete, switching to the new network may be best.</p>
+<p>If you determine that switching networks is plausible for your app scenario, follow these guidelines when you detect a new network:</p>
+<p>1. Check network cost and retry the network operation if a better connection is available. Windows automatically selects the unrestricted over the metered network and the faster network over the slower one if available.</p>
+<p>2. On retrying, if the network operation succeeds, cancel the original network operation on the previous network if it exists.</p></td>
+</tr>
+<tr class="even">
+<td>Network cost change</td>
+<td><p>Mobile networks, in particular, often have very specific restrictions placed on usage. If your app encounters a change in network cost due to more than 80% of the mobile broadband data cap consumed, variable cost or roaming, then adapt app behavior as detailed in <a href="jj835821(v=win.10).html" data-linktype="relative-path">How to manage metered network cost constraints</a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Advanced developers may also choose to optimize app behavior when retrying network operations. For example, you may want to replace an existing connection with a new connection over a higher speed network. In this scenario, a developer can use the Sockets APIs, like <a href="https://msdn.microsoft.com/library/br226899" data-linktype="external"><strong>StreamSocketInformation.BandwidthStatistics</strong></a>, to determine if switching to another connection is appropriate.</p>
+<p>&nbsp;</p>
+<h2 id="summary">Summary</h2>
+<p>In this topic, we reviewed how to register for connection state change notifications and use these notifications to retrieve the current state information from the <a href="https://msdn.microsoft.com/library/br207249" data-linktype="external"><strong>ConnectionProfile</strong></a> for which the event occurred. We also reviewed recommended app behavior when dealing with the most common state change scenarios.</p>
+<p>While this topic covers network availability, in scenarios involving connections to metered networks, a <a href="https://msdn.microsoft.com/library/br207299" data-linktype="external"><strong>NetworkStatusChanged</strong></a> event can also represent a change to the cost and data plan properties. For more information and guidance on how best to change app behavior in these scenarios, see <a href="jj835821(v=win.10).html" data-linktype="relative-path">How to manage metered network cost constraints</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Other</strong></p>
+<p><a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C# or Visual Basic</a></p>
+<p><a href="hh974580(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C++</a></p>
+<p><a href="dn263211(v=win.10).html" data-linktype="external">How to handle exceptions in network apps</a></p>
+<p><a href="jj835821(v=win.10).html" data-linktype="relative-path">How to manage metered network cost constraints</a></p>
+<p><a href="hh465168(v=win.10).html" data-linktype="relative-path">How to retrieve network adapter and locality information</a></p>
+<p><a href="hh465163(v=win.10).html" data-linktype="relative-path">How to retrieve network connection usage data</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/library/br207249" data-linktype="external"><strong>ConnectionProfile</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br207299" data-linktype="external"><strong>NetworkStatusChanged</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br207308" data-linktype="external"><strong>Windows.Networking.Connectivity</strong></a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=227013" data-linktype="external">Network information sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=393191" data-linktype="external">Network status background sample</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj835820(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj835820(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj835820(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

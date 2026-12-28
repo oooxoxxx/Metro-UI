@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting USB, Bluetooth, and HID device access - Troubleshooting USB, Bluetooth, and HID device access (Windows Store apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750300(v=win.10).html">Device and sensors overviews</a><span class="oa-sep">&rsaquo;</span><span>Device protocol APIs (USB, Bluetooth, HID)</span><span class="oa-sep">&rsaquo;</span><a href="dn468255(v=win.10).html">Device protocol APIs (USB, Bluetooth, HID)</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a oa-ancestor" href="hh750300(v=win.10).html">Device and sensors overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Motion and device orientation</span></li><li><span class="oa-a oa-ancestor oa-nolink">Device protocol APIs (USB, Bluetooth, HID)</span><ul class="oa-lvl"><li><a class="oa-a" href="dn630194(v=win.10).html">Accessing sensors and devices from a background task</a></li><li><a class="oa-a oa-ancestor" href="dn468255(v=win.10).html">Device protocol APIs (USB, Bluetooth, HID)</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263108(v=win.10).html">FAQs for USB, Bluetooth, and HID APIs</a></li><li><a class="oa-a oa-current" href="dn468256(v=win.10).html" aria-current="page">Troubleshooting USB, Bluetooth, and HID device access</a></li></ul></li><li><a class="oa-a" href="hh464909(v=win.10).html">Windows Store device apps</a></li></ul></li><li><span class="oa-a oa-nolink">Guidance on using the App Specific Hardware ID (ASHWID) to implement per-device app logic</span></li></ul></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Troubleshooting USB, Bluetooth, and HID device access (Windows Store apps)</h1>
+<p>In Windows&nbsp;8.1, all developers can use the device protocol APIs to write Windows Store apps that communicate with <a href="https://msdn.microsoft.com/en-us/library/Dn278466" data-linktype="external"><strong>USB</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Dn264174" data-linktype="external"><strong>Human Interface Devices (HID)</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Dn297685" data-linktype="external"><strong>Bluetooth GATT</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/Dn263529" data-linktype="external"><strong>Bluetooth RFCOMM</strong></a> peripheral devices. The ways in which your app can communicate with these devices varies per API, so you may experience issues if you attempt to use an API in a way that's not supported. This topic provides an overview of the device protocol APIs, introduces the DeviceAccessInformation class, and lists some possible causes of device access issues. For more info about the USB, HID, and Bluetooth APIs, see <a href="dn263141(v=win.10).html" data-linktype="relative-path">Communicating with peripheral devices</a>.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;OEMs can also use the device protocol APIs to access devices that are internal to the PC enclosure. To access internal devices, OEMs must specify their app in device metadata as a privileged app for the system container. For more info, see <a href="https://go.microsoft.com/fwlink/p/?linkid=303944" data-linktype="external">Windows Store device apps for internal devices</a>.</p>
+<p>&nbsp;</p>
+<h2 id="api-overview">API overview</h2>
+<p>Device access varies; it depends on the API you're using:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Device protocol API</th>
+<th>Namespace</th>
+<th>Access type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>USB</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn278466" data-linktype="external"><strong>Windows.Devices.Usb</strong></a></td>
+<td>exclusive read &amp; exclusive write</td>
+</tr>
+<tr class="even">
+<td>Bluetooth GATT</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn297685" data-linktype="external"><strong>Windows.Devices.Bluetooth.GenericAttributeProfile</strong></a></td>
+<td>exclusive read &amp; exclusive write</td>
+</tr>
+<tr class="odd">
+<td>Bluetooth RFCOMM</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn263529" data-linktype="external"><strong>Windows.Devices.Bluetooth.Rfcomm</strong></a></td>
+<td>shared read &amp; shared write</td>
+</tr>
+<tr class="even">
+<td>HID</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn264174" data-linktype="external"><strong>Windows.Devices.HumanInterfaceDevice</strong></a></td>
+<td>shared read &amp; exclusive write</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="checking-device-access">Checking device access</h2>
+<p>In Windows&nbsp;8.1, the user can grant or deny access to the device. To check if your app has access, you can use the <a href="https://msdn.microsoft.com/en-us/library/Dn263593" data-linktype="external"><strong>DeviceAccessInformation</strong></a> class and the <a href="https://msdn.microsoft.com/en-us/library/Dn263634" data-linktype="external"><strong>DeviceAccessStatus</strong></a> enumeration. If it's been denied access to the device, DeviceAccessStatus can indicate if the access was denied by the user or the system.</p>
+<h2 id="device-access-issues">Device access issues</h2>
+<h3 id="issue-my-app-cant-access-a-usb-device">Issue: my app can't access a USB device</h3>
+<ul>
+<li><p>Possible cause: The device driver is not Winusb.sys or Winusb.sys is not installed. If the device driver is not installed automatically, you must do so manually. For more info, see <a href="https://go.microsoft.com/fwlink/p/?linkid=324880" data-linktype="external">Writing apps for USB devices</a>.</p>
+</li>
+<li><p>Possible cause: Your app's manifest file is missing the <code>DeviceCapability</code> element or it's not properly configured. For more info, see <a href="https://go.microsoft.com/fwlink/p/?linkid=302259" data-linktype="external">How to specify device capabilities for USB</a>.</p>
+</li>
+<li><p>Possible cause: Your device does not belong to one of the device classes supported by the API. For more info about the supported device classes, see <a href="https://go.microsoft.com/fwlink/p/?linkid=324880" data-linktype="external">Writing apps for USB devices</a>.</p>
+</li>
+<li><p>Possible cause: The user has not granted the app permission to access the device. For more info, see <a href="dn263108(v=win.10).html" data-linktype="relative-path">FAQs for USB, Bluetooth, and HID APIs</a>.</p>
+</li>
+</ul>
+<h3 id="issue-my-app-cant-access-a-bluetooth-device">Issue: my app can't access a Bluetooth device</h3>
+<ul>
+<li><p>Possible cause: Your app's manifest file is missing the <code>DeviceCapability</code> element or it's not properly configured. For more info, see <a href="https://msdn.microsoft.com/en-us/library/Dn263090" data-linktype="external">How to specify device capabilities for Bluetooth</a>.</p>
+</li>
+<li><p>Possible cause: The GATT or RFCOMM service your app is trying to use is not supported by the API. For more info about supported services, see <a href="https://msdn.microsoft.com/en-us/library/Dn263090" data-linktype="external">How to specify device capabilities for Bluetooth</a>.</p>
+</li>
+<li><p>Possible cause: The user has not granted the app permission to access the GATT or RFCOMM service. For more info, see <a href="dn263108(v=win.10).html" data-linktype="relative-path">FAQs for USB, Bluetooth, and HID APIs</a>.</p>
+</li>
+<li><p>Possible cause: The user has not paired their PC to the Bluetooth device. Device pairing must be initiated by the user before an app can access a Bluetooth GATT or RFCOMM service. For more info about these APIs, see <a href="dn264581(v=win.10).html" data-linktype="external">Supporting Bluetooth devices</a>.</p>
+</li>
+</ul>
+<h3 id="issue-my-app-cant-access-a-hid-device">Issue: my app can't access a HID device</h3>
+<ul>
+<li><p>Possible cause: Your app's manifest file is missing the <code>DeviceCapability</code> element or it's not properly configured. For more info, see <a href="https://msdn.microsoft.com/en-us/library/Dn263091" data-linktype="external">How to specify device capabilities for HID</a>.</p>
+</li>
+<li><p>Possible cause: The HID device your app is trying to use is not supported by the API. For more info about supported services, see <a href="https://go.microsoft.com/fwlink/p/?linkid=324881" data-linktype="external">Supporting human interface devices (HID)</a>.</p>
+</li>
+<li><p>Possible cause: The user has not granted the app permission to access the HID device. For more info, see <a href="dn263108(v=win.10).html" data-linktype="relative-path">FAQs for USB, Bluetooth, and HID APIs</a>.</p>
+</li>
+</ul>
+<h3 id="issue-my-app-cant-access-an-internal-device">Issue: my app can't access an internal device</h3>
+<ul>
+<li><p>Unless you're an OEM (or a component supplier that's working with an OEM), this is by design.</p>
+<p>Internal device access is limited to OEMs. To access an internal device, the app must be specified in device metadata as a privileged app for the system container. For more info, see <a href="https://go.microsoft.com/fwlink/p/?linkid=303944" data-linktype="external">Windows Store device apps for internal devices</a>.</p>
+</li>
+</ul>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="br229563(v=win.10).html" data-linktype="relative-path">Integrating devices, printers, and sensors</a></p>
+<p><a href="dn263141(v=win.10).html" data-linktype="relative-path">Communicating with peripheral devices</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=324880" data-linktype="external">Writing apps for USB devices</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=324881" data-linktype="external">Supporting human interface devices (HID)</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=324882" data-linktype="external">Supporting Bluetooth devices</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=302259" data-linktype="external">How to specify device capabilities for USB</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn263090" data-linktype="external">How to specify device capabilities for Bluetooth</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn263091" data-linktype="external">How to specify device capabilities for HID</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn468256(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn468256(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn468256(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding and debugging the web authentication broker workflow - Understanding and debugging the web authentication broker workflow (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229572(v=win.10).html">Managing user info</a><span class="oa-sep">&rsaquo;</span><span>Authentication and User Identity</span><span class="oa-sep">&rsaquo;</span><a href="hh750301(v=win.10).html">Authentication and User Identity</a><span class="oa-sep">&rsaquo;</span><a href="dn448945(v=win.10).html">Quickstart: Connecting to an online identity provider (Windows)</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a oa-ancestor" href="br229572(v=win.10).html">Managing user info</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Authentication and User Identity</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750301(v=win.10).html">Authentication and User Identity</a><ul class="oa-lvl"><li><a class="oa-a" href="hh465069(v=win.10).html">How to store user credentials</a></li><li><a class="oa-a" href="dn596094(v=win.10).html">Quickstart: Connecting to an online identity provider (Phone)</a></li><li><a class="oa-a oa-ancestor" href="dn448945(v=win.10).html">Quickstart: Connecting to an online identity provider (Windows)</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh750287(v=win.10).html" aria-current="page">Understanding and debugging the web authentication broker workflow</a></li><li><a class="oa-a" href="jj856911(v=win.10).html">Web authentication broker considerations for online providers</a></li></ul></li><li><a class="oa-a" href="dn448947(v=win.10).html">Quickstart: Sharing user certificates between Windows Store apps</a></li><li><a class="oa-a" href="dn439317(v=win.10).html">Quickstart: Using the Accounts Settings flyout pane</a></li><li><a class="oa-a" href="dn448944(v=win.10).html">How to provide fingerprint (biometric) authentication</a></li><li><a class="oa-a" href="dn456355(v=win.10).html">How to authenticate with smart cards and virtual smart cards</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Managing user contacts and appointments</span></li><li><span class="oa-a oa-nolink">Wallet for Windows Phone Store apps</span></li></ul></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Understanding and debugging the web authentication broker workflow (XAML)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>You can use the web authentication broker to enable single sign-on (SSO) for your users and seamlessly authenticate to a single service across multiple Windows Store apps. The web authentication broker supports the OAuth and OpenID internet authentication protocols, so you can integrate your app with a web service that provides user authentication. This allows you to utilize user identity in your apps from services such as Facebook, Flickr, Google, and Twitter.</p>
+<p>When an app calls the web authentication broker, the user gets a dialog box in which the necessary web pages are rendered to sign in. The provider of the service must allow the user to explicitly consent to that authentication, and typically includes a "Keep me logged in" option. The provider must also make it clear to the user how their identity is being used, typically by providing a link to a privacy statement from the logon page. After the user completes those steps, the dialog box goes away and the user continues with the app.</p>
+<p>The following diagram shows an example modal dialog box.</p>
+<p><img src="images/hh750287.twitter(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h2 id="benefits-of-using-web-authentication-broker">Benefits of using web authentication broker</h2>
+<p>The web authentication broker provides the following benefits:</p>
+<ul>
+<li>An easy-to-use programming interface that frees the app developer from hosting a browser control within their own app.</li>
+<li>Integration of a provider's web page with a Windows&nbsp;8 user interface. For more information for online providers, see <a href="jj856911(v=win.10).html" data-linktype="relative-path">Web authentication broker for online providers</a>.</li>
+<li>User credentials that are isolated from your app.</li>
+<li>Native support for single sign-on with online providers.</li>
+</ul>
+<h2 id="how-web-authentication-broker-works">How web authentication broker works</h2>
+<p>The web authentication broker is the broker or facilitator between your app and your authentication service. It consists of a set of APIs, a broker, and a web host. Your app uses the APIs to communicate with the broker. The broker creates a new web host process in a separate app container. The broker communicates with the app, assembles the user interface (UI), and controls the lifecycle of the web authentication host. The web authentication host renders the pages from the online authentication provider's website.</p>
+<p>The following diagram shows the flow of information using web authentication broker.</p>
+<p><img src="images/hh750287.webauth(en-us,win.10).jpg" alt="" data-linktype="relative-path"></p>
+<p>The typical workflow of using web authentication broker is as follows:</p>
+<ol>
+<li>1. Your app invokes the web authentication broker using the <a href="https://msdn.microsoft.com/en-us/library/BR212066" data-linktype="external"><strong>WebAuthenticationBroker.AuthenticateAsync</strong></a> method. You provide a providing a starting request URI and a callback URI for when the authentication call completes. These correspond to an Authorization Endpoint URI and Redirection URI in the OAuth 2.0 protocol. The OpenID protocol and earlier versions of OAuth have similar concepts.</li>
+<li>The broker creates a system dialog box that is modal to the calling app.</li>
+<li>The broker selects a dedicated app container that is separate from the calling app or any other app on the system and clears any persisted cookies.
+<strong>Note</strong>&nbsp;&nbsp;This app container is never shared between two apps simultaneously unless the broker was started in the single sign-on (SSO) mode.
+&nbsp;</li>
+<li>The broker starts the web authentication host in the selected app container.</li>
+<li>The broker attaches the host's window to the dialog box it created earlier. The host window is responsible for rendering the web content.</li>
+<li>The web authentication host navigates to the request URI. Typically this is a logon page.</li>
+<li>As the user interacts with the online provider website by clicking links or submitting information, the host checks each URI for a match with a callback URI provided by the app before navigating to it.</li>
+<li>If a match is found, the host ends the navigation and signals the broker.</li>
+<li>The broker takes down the dialog box, clears any persisted cookies created by the host from the app container, and returns the protocol data back to the application.</li>
+</ol>
+<h2 id="how-web-authentication-broker-single-sign-on-works">How Web authentication broker single sign-on works</h2>
+<p>The Web authentication broker enables single sign-on (SSO) by allowing persisted cookies in a special purpose SSO app container. To use this container, your app can call the overload of the <a href="https://msdn.microsoft.com/en-us/library/BR212068" data-linktype="external"><strong>AuthenticateAsync</strong></a> method that does not take a callback URI. The starting redirect URL must be in the form of "ms-app://&lt;SID&gt;" where &lt;SID&gt; matches the SID of the calling package. You can then register the SID for each of your apps with the authentication service as a valid redirect URL (also referred to as a "redirection endpoint").</p>
+<p>For example, Fabrikam is a developer of a Windows Store app that uses Contoso’s services. At development time, Fabrikam registered its application with the Windows Dev Center and as a result received a unique SID. Then Fabrikam registered their app SIDs as valid redirect URLs with the Contoso.com authentication service. Fabrikam registered two of its SIDS as redirect URLs, one of which was "ms-app://S-1-5-4321".</p>
+<p>At runtime, Fabrikam's Windows Store app invokes Web authentication broker in SSO mode. As part of processing the request, Contoso.com verifies that the redirect URL is in the set of registered URLs. After Contoso authenticates the user, it then redirects to the requested redirect URL with an access token appended: "ms-app://S-1-5-4321?token=ABC". When the web authentication broker encounters a URL of this form that matches the calling app's SID, it returns the token contained in the query string or post data back to the app.</p>
+<p>If there were any cookies already created in the SSO app container, the user would not need to sign in to Contoso. If any other app were to try to impersonate Fabrikam’s app, it would have failed because Contoso verified the identity of the app by making sure it one of the already registered redirect URLs is being requested and web authentication broker made sure that only the app that shares the same SID as one that Contoso wants to redirect to gets the protocol data.</p>
+<h2 id="troubleshooting-web-authentication-broker">Troubleshooting Web authentication broker</h2>
+<p>There are several ways to troubleshoot the web authentication broker APIs for your app, including reviewing operational logs and reviewing web requests and responses using Fiddler.</p>
+<h2 id="operational-logs">Operational logs</h2>
+<p>Often you can determine what is not working by using the operational logs. There is a dedicated event log channel Microsoft-Windows-WebAuth\Operational that allows website developers to understand how their web pages are being processed by the Web authentication broker. To enable it, launch eventvwr.exe and enable Operational log under the Application and Services\Microsoft\Windows\WebAuth. Also, the Web authentication broker appends a unique string to the user agent string to identify itself on the web server. The string is "MSAuthHost/1.0". Note that the version number may change in the future, so you should not to depend on that version number in your code. An example of the full user agent string is as follows:</p>
+<p><code>User-Agent: Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 6.2; Win64; x64; Trident/6.0; MSAuthHost/1.0)</code></p>
+<p>Example of using operational logs</p>
+<ol>
+<li>Enable operational logs</li>
+<li>Run Contoso social application<img src="images/hh750287.wab-figure15(en-us,win.10).png" alt="" data-linktype="relative-path"></li>
+<li>The generated logs entries can be used to understand the behavior of Web authentication broker in greater detail. In this case, these can include:
+<ul>
+<li>Navigation Start: Logs when the AuthHost is started and contains information about the start and termination URLs.</li>
+<li><img src="images/hh750287.wab-figure16(en-us,win.10).png" alt="" data-linktype="relative-path"></li>
+<li>Navigation Complete: Logs the completion of loading a web page.</li>
+<li>Meta Tag: Logs when a meta-tag is encountered including the details.</li>
+<li>Navigation Terminate: Navigation terminated by the user.</li>
+<li>Navigation Error: AuthHost encounters a navigation error at a URL including HttpStatusCode.</li>
+<li>Navigation End: Terminating URL is encountered.</li>
+</ul>
+</li>
+</ol>
+<h2 id="using-fiddler-with-web-authentication-broker">Using Fiddler with web authentication broker</h2>
+<p>The Fiddler web debugger can be used with Windows&nbsp;8 apps.</p>
+<ol>
+<li><p>Since the AuthHost runs in its own app container to give it the private network capability, you must set a registry key: Windows Registry Editor Version 5.00</p>
+<p><strong>HKEY_LOCAL_MACHINE</strong>\<strong>SOFTWARE</strong>\<strong>Microsoft</strong>\<strong>Windows NT</strong>\<strong>CurrentVersion</strong>\<strong>Image File Execution Options</strong>\<strong>authhost.exe</strong>\<strong>EnablePrivateNetwork</strong> = 00000001</p>
+<ul>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data type<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DWORD</li>
+</ul>
+</li>
+<li><p>Add a rule for the AuthHost as this is what is generating the outbound traffic.</p>
+<pre><code>CheckNetIsolation.exe LoopbackExempt -a -n=microsoft.windows.authhost.a.p_8wekyb3d8bbwe
+CheckNetIsolation.exe LoopbackExempt -a -n=microsoft.windows.authhost.sso.p_8wekyb3d8bbwe
+CheckNetIsolation.exe LoopbackExempt -a -n=microsoft.windows.authhost.sso.c_8wekyb3d8bbwe
+D:\Windows\System32&gt;CheckNetIsolation.exe LoopbackExempt -s
+List Loopback Exempted AppContainers
+[1] -----------------------------------------------------------------
+    Name: microsoft.windows.authhost.sso.c_8wekyb3d8bbwe
+    SID:  S-1-15-2-1973105767-3975693666-32999980-3747492175-1074076486-3102532000-500629349
+[2] -----------------------------------------------------------------
+    Name: microsoft.windows.authhost.sso.p_8wekyb3d8bbwe
+    SID:  S-1-15-2-166260-4150837609-3669066492-3071230600-3743290616-3683681078-2492089544
+[3] -----------------------------------------------------------------
+    Name: microsoft.windows.authhost.a.p_8wekyb3d8bbwe
+    SID:  S-1-15-2-3506084497-1208594716-3384433646-2514033508-1838198150-1980605558-3480344935
+</code></pre>
+</li>
+<li><p>Add a firewall rule for incoming traffic to Fiddler.</p>
+</li>
+</ol>
+<p>For more information, see <a href="https://blogs.msdn.com/b/fiddler/archive/2011/12/10/fiddler-windows-8-apps-enable-loopback-network-isolation-exemption.aspx" data-linktype="external">Blog on using Fiddler web debugger with Windows Store apps</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="jj856911(v=win.10).html" data-linktype="relative-path">Web authentication broker for online providers</a></p>
+<p><a href="https://code.msdn.microsoft.com/windowsapps/web-authentication-d0485122" data-linktype="external">Web authentication broker sample</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR227044" data-linktype="external"><strong>Windows.Security.Authentication.Web</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465281" data-linktype="external">Connecting to online identity providers</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh750287(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh750287(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh750287(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

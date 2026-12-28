@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reducing your app's loading time - Reducing your app's loading time (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Performance</span><span class="oa-sep">&rsaquo;</span><a href="hh750312(v=win.10).html">Performance</a><span class="oa-sep">&rsaquo;</span><a href="hh465194(v=win.10).html">Best practices using JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">Performance</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750312(v=win.10).html">Performance</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994633(v=win.10).html">General best practices for performance</a></li><li><a class="oa-a" href="dn391697(v=win.10).html">Plan for performance</a></li><li><a class="oa-a oa-ancestor" href="hh465194(v=win.10).html">Best practices using JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="hh781223(v=win.10).html">The platform</a></li><li><a class="oa-a oa-current" href="hh849088(v=win.10).html" aria-current="page">Reducing your app's loading time</a></li><li><a class="oa-a" href="hh781217(v=win.10).html">Executing code</a></li><li><a class="oa-a" href="hh781221(v=win.10).html">Optimizing your app's lifecycle</a></li><li><a class="oa-a" href="hh781219(v=win.10).html">Writing efficient JavaScript</a></li><li><a class="oa-a" href="hh781225(v=win.10).html">Working with state efficiently</a></li><li><a class="oa-a" href="hh781216(v=win.10).html">Accessing the file system efficiently</a></li><li><a class="oa-a" href="hh781220(v=win.10).html">Managing layout efficiently</a></li><li><a class="oa-a" href="hh848311(v=win.10).html">Audio and video performance</a></li><li><a class="oa-a" href="hh849087(v=win.10).html">Animating</a></li><li><a class="oa-a" href="hh781218(v=win.10).html">Handling user input</a></li><li><a class="oa-a" href="hh781224(v=win.10).html">Using ListView</a></li><li><a class="oa-a" href="jj553524(v=win.10).html">Performance Analyzer for Windows Runtime apps using JavaScript</a></li><li><a class="oa-a" href="dn391693(v=win.10).html">Tool: Visual Studio</a></li><li><a class="oa-a" href="dn391695(v=win.10).html">Tool: Windows Performance Toolkit</a></li></ul></li><li><a class="oa-a" href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Reducing your app's loading time (HTML)</h1>
+
+					<p>The user's first experience with an app begins by tapping the app tile to launch it. First impressions matter, so it's to important to limit how much time the user spends waiting while the app launches. How you package your app and reference your code files can improve your app launch time.</p>
+<h2 id="keep-content-within-the-app-package">Keep content within the app package</h2>
+<p>You can dramatically improve the loading time of an app by packaging its contents locally, such as JavaScript, CSS, images, and any other files important to the app. Disk operations are faster than network operations, such as a retrieving the file from a remote server. In addition, packaging your files locally provides other performance benefits, such as bytecode caching.</p>
+<h2 id="take-advantage-of-bytecode-caching">Take advantage of bytecode caching</h2>
+<p>To help reduce the amount of time it takes to load an app's JavaScript files, Windows&nbsp;8 uses a feature called <em>bytecode caching</em>. Bytecode caching is a technique in which the system creates bytecode for each JavaScript file once, rather than recreating the bytecode each time it launches the app.</p>
+<p>To understand how bytecode caching works, you must first understand how the system installs apps. An app begins as a package. This package contains all the files that make up the app, including its HTML, JavaScript, CSS, and media. When the app is deployed on a system, the system extracts the package into separate files.</p>
+<p><img src="images/hh849088.bytecodecaching(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>When a typical browser loads a JavaScript files, one of the first steps is to process the JavaScript into bytecode, a format of JavaScript that the browser can run. The browser does this for every JavaScript file, and this process increases the loading time for the files.</p>
+<p>In contrast, when you install a Windows Store app using JavaScript on the system, the system locates the JavaScript files in the package and converts them into bytecode. From that point on, the app uses the bytecode version of the JavaScript. Bytecode caching speeds up the app's launch because the JavaScript files have already been converted to bytecode and don't have to be reprocessed. Bytecode caching improves load time by approximately 30% in larger applications.</p>
+<p>The platform can perform bytecode caching only for JavaScript that's included in your app's package, providing another reason to keep your app's content within its local package.</p>
+<p>To ensure that your app benefits from bytecode caching:</p>
+<ul>
+<li>Ensure all JavaScript files are UTF8 encoded with a byte-order mark (BOM).</li>
+<li>Ensure all JavaScript files are statically referenced in the root of your HTML start page.</li>
+</ul>
+<h2 id="load-javascript-files-faster">Load JavaScript files faster</h2>
+<p>When an app begins loading, the first thing Windows loads is the HTML <a href="https://msdn.microsoft.com/en-us/library/BR211415" data-linktype="external"><strong>Start Page</strong></a> specified by the package manifest. The <strong>Start Page</strong> is the starting point for your app and determines which content and code gets loaded and executed first. How you include your code can have a big impact on performance. Code can be included through static markup, dynamically loaded, or declared inline in the start page's HTML. Here are the different ways to include code:</p>
+<ul>
+<li><p><strong>Use static markup in the Start Page</strong></p>
+<p>he fastest way to load your app's JavaScript is to use a <a href="https://msdn.microsoft.com/en-us/library/Hh453476" data-linktype="external"><strong>script</strong></a> element and set its <strong>src</strong> attribute to a local JavaScript file. In this case, Windows begins loading the file as soon as it parses the <a href="https://msdn.microsoft.com/en-us/library/BR211415" data-linktype="external"><strong>Start Page</strong></a>. Here's an example of such a script element:</p>
+<pre><code class="lang-html">&lt;script type="text/javascript" src='code.js'&gt;&lt;/script&gt;
+</code></pre>
+<p>For faster load times, use static markup to load all the JavaScript needed to initialize your app.</p>
+</li>
+<li><p><strong>Dynamically load JavaScript through code execution</strong></p>
+<p>Another way to load a JavaScript file is through JavaScript code execution. This example uses JavaScript to dynamically create a <a href="https://msdn.microsoft.com/en-us/library/Hh453476" data-linktype="external"><strong>script</strong></a> element that loads additional JavaScript:</p>
+<pre><code class="lang-javascript">var s = document.createElement(‘script');
+s.src = ‘code.js';
+document.head.appendChild(s);
+</code></pre>
+<p>The problem with loading JavaScript files dynamically is the system can't load the dynamic code until after the it loads and executes other code first—the code that performs the dynamic load.</p>
+<p>We recommend dynamic loading only when:</p>
+<ul>
+<li>The app doesn't need the JavaScript file when it launches. It can load the file later.</li>
+<li>The app doesn't know the URI of the JavaScript file until after it launches, so the file can't be included statically.</li>
+</ul>
+</li>
+<li><p><strong>Declare inline JavaScript (not recommended)</strong></p>
+<p>A third way to include JavaScript is to declare the JavaScript code inline in your HTML file. This example declares a simple JavaScript statement inline:</p>
+<pre><code class="lang-html">&lt;script type="text/javascript"&gt;
+  // JavaScript code here
+  var a = 2 + 2; 
+&lt;/script&gt;
+</code></pre>
+<p>We recommend against declaring inline JavaScript because it can't receive the same performance optimizations (such as bytecode caching) as JavaScript declared in its own file. Always put your JavaScript code in an external file and use the <a href="https://msdn.microsoft.com/en-us/library/Hh453476" data-linktype="external"><strong>src</strong></a> attribute of a <strong>script</strong> element to load it.</p>
+</li>
+</ul>
+<p>If your app needs a JavaScript file when it launches, add a <a href="https://msdn.microsoft.com/en-us/library/Hh453476" data-linktype="external"><strong>script</strong></a> element to your <a href="https://msdn.microsoft.com/en-us/library/BR211415" data-linktype="external"><strong>Start Page</strong></a> that references the JavaScript file, rather than loading it dynamically. This optimization can dramatically decrease your app's loading time. We've seen cases where an app has spent 700ms dynamically loading JavaScript.</p>
+<p><strong>Tip</strong>&nbsp;&nbsp;Define all files that are needed for app initialization in the HTML of the app's <a href="https://msdn.microsoft.com/en-us/library/BR211415" data-linktype="external"><strong>Start Page</strong></a>. Don't use a script loader to dynamically load JavaScript files that the app needs for initialization.</p>
+<p>&nbsp;</p>
+<h2 id="load-only-what-you-need">Load only what you need</h2>
+<p>Another way to improve your app's loading time, which people often forget to do, is to load only what you need for the first page, and load the rest later. This recommendation applies to images, JavaScript, CSS files, and other related files.</p>
+<p>The next sections describe a few ways to avoid loading files that your app doesn't need immediately:</p>
+<ul>
+<li><p><strong>Defer load JavaScript</strong></p>
+<p>There are two ways you can use the <a href="https://msdn.microsoft.com/en-us/library/Hh453476" data-linktype="external"><strong>script</strong></a> element to load JavaScript for your app. The first way is to use the <strong>script</strong> element and only specify the type and src values. When the host processes the <strong>script</strong> element, it performs a non-deferred load. The host process must load and execute this file before the app can be considered loaded, so it increases the amount of time it takes to initialize your app.</p>
+<p>This example doesn't use deferred loading:</p>
+<pre><code class="lang-html">&lt;script type="text/javascript" src='file1.js'&gt;&lt;/script&gt;
+</code></pre>
+<p>The second way to use the <a href="https://msdn.microsoft.com/en-us/library/Hh453476" data-linktype="external"><strong>script</strong></a> element is to specify the <a href="https://msdn.microsoft.com/en-us/library/Hh779939" data-linktype="external"><strong>defer</strong></a> attribute. The <strong>script</strong> attribute informs the host process that the code located within this script is not vital to the app's initialization and can be loaded and executed at a later point. The next example uses deferred loading:</p>
+<pre><code class="lang-html">&lt;script type="text/javascript" src='file1.js' defer='defer'&gt;&lt;/script&gt;
+</code></pre>
+</li>
+<li><p><strong>Reference JavaScript within the associated fragment</strong></p>
+<p><a href="br229781(v=win.10).html" data-linktype="relative-path">Fragments</a>, a feature provided by the Windows Library for JavaScript, enable an app to break different pages and views into components. One of the big advantages of using fragments is that app can reference JavaScript within the fragment, and the system loads the fragment JavaScript file only when that page is needed. Some apps can have many lines of JavaScript code that are relevant only later in the app, and not on the initial loading screen. If this code is separated into a different JavaScript file, the app can speed up its loading time by waiting to load the fragment's JavaScript file until it's needed.</p>
+<p>Most games are loaded this way. When a game is first launched, usually it gets to the main menu screen fast, because only the items needed for the menu screen are loaded. When a user gets further along in the game (creates or loads a game), then the game loads the remaining data.</p>
+</li>
+<li><p><strong>Cache the app's fragments</strong></p>
+<p>You can use the <a href="hh701424(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.Fragments.cache</strong></a> function to cache a fragment. After a fragment is cached, your app can display it quickly by using the <a href="hh701595(v=win.10).html" data-linktype="relative-path"><strong>renderCopy</strong></a> function. If the user interacts with the fragment right when your app is loaded or soon after, cache the fragment during activation or immediately after. If you don't explicitly cache a fragment, the app will cache it for you the first time it uses the fragment.</p>
+<p>There's no need to track which fragments you cached or when you should clear the fragment cache. The WinJS maintains the cache for you.</p>
+<p>Because caching a fragment is about performing the task ahead of time and the cached content consumes memory, and also it takes CPU time and IO to build the cache, we recommend that you:</p>
+<ul>
+<li>For a small app that activates quickly, cache all fragments before completing activation.</li>
+<li>On the other hand, if there is a lot of fragment content and the activation time for the app is already long, cache the fragments after activation is done. Cache the fragments one by one instead of caching all of them at once to avoid tying up too many resources when user might be interacting with the app.</li>
+<li>If you're not sure whether you should cache your fragments during activation or after, try both approaches and measure how much time it takes for the app to launch.</li>
+</ul>
+</li>
+<li><p><strong>Don't duplicate references to Cascading Style Sheets (CSS) and JavaScript files in page fragments—reference common files in your start page.</strong></p>
+<p>Every time you reference a CSS or JavaScript file, it costs the system time to load and parse it. A common mistake is to reference a CSS or JavaScript file in a fragment that the start page or another fragment loaded already. Our testing shows that eliminating duplicating references can improve loading times by an average of 40ms.</p>
+</li>
+</ul>
+<p><strong>Tip</strong>&nbsp;&nbsp;Defer load JavaScript files when possible and use <a href="br229781(v=win.10).html" data-linktype="relative-path">Fragments</a> to divide your JavaScript into separate files that don't all have to be loaded right when your app launches.</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh849088(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh849088(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh849088(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

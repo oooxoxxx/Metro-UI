@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows Store app UX test cases - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="bg161304(v=win.10).html">Debugging and testing apps</a><span class="oa-sep">&rsaquo;</span><span>Debugging DLL load failures with the Event Viewer</span><span class="oa-sep">&rsaquo;</span><a href="dn275879(v=win.10).html">Windows Store app test cases</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a oa-ancestor" href="bg161304(v=win.10).html">Debugging and testing apps</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Debugging DLL load failures with the Event Viewer</span><ul class="oa-lvl"><li><a class="oa-a" href="dn363373(v=win.10).html">Debugging DLL load failures with the Event Viewer</a></li><li><a class="oa-a" href="bg126235(v=win.10).html">Debugging and testing on Windows RT PCs</a></li><li><a class="oa-a oa-ancestor" href="dn275879(v=win.10).html">Windows Store app test cases</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn275878(v=win.10).html" aria-current="page">Windows Store app UX test cases</a></li></ul></li><li><a class="oa-a" href="dn629256(v=win.10).html">Testing Windows Phone apps</a></li><li><a class="oa-a" href="dn832612(v=win.10).html">Beta test your app</a></li><li><a class="oa-a" href="hh694081(v=win.10).html">Using the Windows App Certification Kit</a></li></ul></li></ul></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Windows Store app UX test cases</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Use this collection of UX focused test cases to make sure you've achieved the goals you set when you <a href="https://go.microsoft.com/fwlink/p/?linkid=260945" data-linktype="external">designed your app</a>.</p>
+<p>Your app may offer a unique user experience that can't be verified by the test cases provided here. You can use the <a href="https://msdn.microsoft.com/en-us/library/Bg126259" data-linktype="external">UX design checklist</a> and the <a href="https://msdn.microsoft.com/en-us/library/Dn764944" data-linktype="external">Windows and Windows Phone Store Policies</a> to identify more experience requirements to verify before submitting the app to the Windows Store.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test case</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Avoid using Web browser controls.</p></td>
+<td><p>Don't use browser controls for the core scenarios of your app. Content received from the Web should be displayed within native controls. Make sure links that navigate users away from the app open in a separate browser window.</p>
+<p>If any web content is included on the page, it should look and feel like it's part of the app page, for example, zoom is disabled and the web content doesn't pan independently of the hosting page.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test example</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Determine if the app is using web browser controls on an app page.</li>
+<li>If content must be embedded, user interactions with the content feel like it's part of the app. For example, the embedded content doesn't enable its own scrolling mechanism.</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>If the app takes the user to a webpage for service authentication (such as with Facebook or Twitter), and no Xauth or similar API is available for authentication using native controls, the operation can be performed in an embedded web browser control in the app.</p>
+<p>If you can't avoid using web controls, make sure that the page behaves like an app page and doesn't negatively impact the larger user experience. (e.g. Pinch and zoom is disabled).</p>
+</div>
+<div>
+&nbsp;
+</div>
+<p>For more info, see <a href="hh452768(v=win.10).html" data-linktype="external">Quickstart: Using single-page navigation</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Content lists are scrollable in either the horizontal or vertical direction; not both.</p></td>
+<td><p>Content presented in containers with scroll capabilities only scroll vertically, or horizontally.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test example</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Navigate to each app page and confirm that content in the app (lists, hubs, grids, etc) scrolls only in horizontal or vertical direction.</li>
+</ol>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh465310" data-linktype="external">Guidelines for panning</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Branding is consistent across entire app.</p></td>
+<td><p>Promote your brand with consistent branding across the whole app. Any brand should be represented using official branding assets.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test example</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Verify that high quality branding (art) is used consistently throughout the app.</li>
+</ol>
+<p>For more guidance on branding within your app, see <a href="https://msdn.microsoft.com/en-us/library/JJ150608" data-linktype="external">Branding</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Icons are appropriate for the context and clearly indicate intended purpose.</p></td>
+<td><p>Ensure all icons used in your app are contextually relevant and appropriate.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test example</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Make note of all icons within the app, including app bar buttons.</li>
+<li>Verify that all icons are contextually appropriate, follow the application theme, and are visually well-designed.</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>Users recognize certain icons to mean certain things, either because the icons are used by another app on the device, or because they are commonly associated with something else.</p>
+<p>For example, a pencil icon often means "edit", and not "new." If an icon doesn't exist for what you're trying to convey, create one. Don't re-purpose existing icons.</p>
+</div>
+<div>
+&nbsp;
+</div>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh465403" data-linktype="external">Guidelines and checklist for tiles and badges</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>App supports semantic zoom where applicable.</p></td>
+<td><p>Your app implements semantic zoom to support the presentation and navigation of large data sets.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test example</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Verify Semantic Zoom functionality where applicable.</li>
+<li>Determine if the observed behavior is similar to what is detailed in the following image:</li>
+</ol>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh465319" data-linktype="external">Guidelines for semantic zoom</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>App doesn't exceed five navigation levels.</p></td>
+<td><p>Your app doesn't exceed five navigation levels.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test example</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Starting with the app home page (the first navigation level), click an item on the page that loads another page within the app and follow the flow of the navigation.</li>
+<li>Count the number of screens the app passes through. When the maximum navigation level has been reached, click the back button until returned to the app home page.</li>
+<li>Identify app home page items with a navigation path that exceeds five levels. Consider alternative ways to organize your app to reduce the levels for these items.</li>
+</ol>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh761500" data-linktype="external">Navigation patterns</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Touch gestures don't overlap.</p></td>
+<td><p>Verify that scroll viewers don't contain other controls that use the same left/right swipe gestures.</p>
+<p>For example, don't put maps, toggle switches, or other gesture control supported content inside scroll viewers. Placing these controls within a scroll viewer is known to introduce usability issues.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test examples</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>For every scroll viewer in your app, confirm that the content it contains doesn't provide additional controls, which can include the following:
+<ul>
+<li>Scrollable map control</li>
+<li>Controls that use left/right swipe (or pan) gestures</li>
+<li>Slider</li>
+<li>Toggle switch</li>
+</ul></li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>For map controls, toggle switches can be replaced with check boxes without impacting usability. If a map has to be placed within another scrollable control, make sure to leave enough space around the map to allow the user to scroll within the map control.</p>
+</div>
+<div>
+&nbsp;
+</div>
+<p>For more info on designing for interaction, see <a href="https://msdn.microsoft.com/en-us/library/Hh465415" data-linktype="external">Touch patterns</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Touch Target size greater than 9mm (50 pixels).</p></td>
+<td><p>Avoid creating touch targets that are smaller than 9 mm (48 pixels) square and provide at least 2 mm (10 pixels) between touchable controls.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test example</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Confirm that active items on each app page respond to touch.</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>In exceptional cases, controls can be smaller but never less than 7 mm (40 pixels) square.</p>
+</div>
+<div>
+&nbsp;
+</div>
+<p>For more info on designing for interaction, see <a href="https://msdn.microsoft.com/en-us/library/Hh465326" data-linktype="external">Guidelines for targeting</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Visual feedback on user interactions is clear.</p></td>
+<td><p>Your app should provide the user with visual feedback when an interaction within the app occurs.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test example</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Verify that tilt animation implementation for all touch elements that perform an action. Examples include buttons, list items, menu items and excludes controls like toggle switches.</li>
+<li>Verify that toggle switches don't use tilt animation.</li>
+<li>Verify that your app doesn't use animations for elements that don't perform an action.</li>
+</ol>
+<p>For more guidance, see <a href="https://msdn.microsoft.com/en-us/library/Hh465342" data-linktype="external">Guidelines for visual feedback</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Your app supports flexible content layout and scaling.</p></td>
+<td><p>Windows&nbsp;8 supports variety of device screen sizes; from small tablet screens to a large desktop screens. Make sure your app takes advantage of larger screen resolutions by designing a dynamic content layout.</p>
+<p>The goal is to identify the resolution/orientation combinations that introduce scrollbars to support a content space that extends beyond the viewable area.</p>
+<p>Design your app to present more content in larger resolution and without excessive amounts of empty unused space. In some cases the content will simply scale to the larger resolution. The bottom margin can be flexible, but should be a minimum of 2.5 units (50px). \</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test example</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Verify app content layout at minimum resolution (1024x768) and large resolutions (*).</li>
+<li>Verify app content layout at minimum resolution (1024x768) and higher resolutions in both portrait and landscape orientation.</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>Optionally, you can use the Windows Simulator, which allows developers to run their apps on a variety of screen sizes, orientations, and pixel densities.</p>
+</div>
+<div>
+&nbsp;
+</div>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh780612" data-linktype="external">Guidelines for scaling to screens</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Your app supports the main app tile.</p></td>
+<td><p>Verify the visuals and functionality provided by the main app tile.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test example</strong></p>
+<ol>
+<li>Pin your app to the Start screen.</li>
+<li>Switch the app tile between small and wide mode.</li>
+<li>Verify that the app tile supports small mode (minimum) and, optionally, wide mode.</li>
+<li>Verify that the new title contains content that is valid, within the context of the app, and easily identified.</li>
+<li>If the app tile supports wide-mode, verify that the tile in wide-mode uses live content to provide meaningful and extended updates at a glance.</li>
+<li>Verify that the tile name, if provided, accurately represents your app on the Start screen.</li>
+</ol>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh465403" data-linktype="external">Guidelines and checklist for tiles and badges</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Your app supports secondary app tiles.</p></td>
+<td><p>Verify the visuals and functionality provided by secondary app tiles.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test example</strong></p>
+<ol>
+<li>Start your app</li>
+<li>Navigate through different app pages and identify functionality that enables the user to create a secondary tile.</li>
+<li>Create a secondary tile.</li>
+<li>Verify that the new title contains content that is valid, within the context of the app, and easily identified.</li>
+<li>Verify that your app doesn't use secondary tiles to represent static content.</li>
+<li>Verify that your app doesn't use secondary tiles as a method of interacting with the parent app.</li>
+</ol>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh465398" data-linktype="external">Guidelines and checklist for secondary tiles</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>App stores settings in the cloud where applicable.</p></td>
+<td><p>Make sure your app supports the roaming of app settings and data using the cloud wherever applicable. This provides users with a great experience, regardless of what device they have your app installed on.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test example</strong></p>
+<ol>
+<li>Start your app on the first device.</li>
+<li>Adjust app settings. Create the conditions that result in app data being backed up using the cloud. Some settings will be local per device and some shareable across devices.</li>
+<li>Log in on a different device and Start your app.</li>
+<li>Verify that settings are synchronized to your app on the second device.</li>
+<li>Verify that the app data is synchronized to your app on the second device.</li>
+</ol>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh465094" data-linktype="external">Guidelines for roaming app data</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>App provides an appropriate login experience.</p></td>
+<td><p>The placement of a login UI within the app depends on the login requirements defined by the app and any relevant web services.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test example</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Verify the following scenarios where applicable:
+<ul>
+<li>If login is required to use your app, verify that your app is displaying login controls on the app home page. Confirm that app content is not provided before authentication.</li>
+<li>If login is required to use your app as a method of accessing secure content on a web service, verify that your app provides a login control on the home page. Make sure this control starts a web authentication dialog.</li>
+<li>If login is optional, verify that all login controls are accessed using the Settings charm. Additionally, verify that content that doesn't require authentication is still available.</li>
+</ul></li>
+</ol>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh965453" data-linktype="external">Guidelines and checklist for login controls</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>App must use a meaningful splash screen.</p></td>
+<td><p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Test example</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Verify that your app's splash screen is not the default Visual Studio splash screen (simple clock icon on a page).</li>
+<li>Verify that the splash screen is relevant to your app.</li>
+</ol>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh465338" data-linktype="external">Guidelines and checklist for splash screens</a>.</p></td>
+</tr>
+</tbody>
+</table>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn275878(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn275878(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn275878(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

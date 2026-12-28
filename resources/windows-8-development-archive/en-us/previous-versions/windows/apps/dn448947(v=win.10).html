@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart: Sharing user certificates between Windows Store apps - Quickstart: Sharing user certificates between Windows Store apps (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229572(v=win.10).html">Managing user info</a><span class="oa-sep">&rsaquo;</span><span>Authentication and User Identity</span><span class="oa-sep">&rsaquo;</span><a href="hh750301(v=win.10).html">Authentication and User Identity</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a oa-ancestor" href="br229572(v=win.10).html">Managing user info</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Authentication and User Identity</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750301(v=win.10).html">Authentication and User Identity</a><ul class="oa-lvl"><li><a class="oa-a" href="hh465069(v=win.10).html">How to store user credentials</a></li><li><a class="oa-a" href="dn596094(v=win.10).html">Quickstart: Connecting to an online identity provider (Phone)</a></li><li><a class="oa-a" href="dn448945(v=win.10).html">Quickstart: Connecting to an online identity provider (Windows)</a></li><li><a class="oa-a oa-current" href="dn448947(v=win.10).html" aria-current="page">Quickstart: Sharing user certificates between Windows Store apps</a></li><li><a class="oa-a" href="dn439317(v=win.10).html">Quickstart: Using the Accounts Settings flyout pane</a></li><li><a class="oa-a" href="dn448944(v=win.10).html">How to provide fingerprint (biometric) authentication</a></li><li><a class="oa-a" href="dn456355(v=win.10).html">How to authenticate with smart cards and virtual smart cards</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Managing user contacts and appointments</span></li><li><span class="oa-a oa-nolink">Wallet for Windows Phone Store apps</span></li></ul></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Quickstart: Sharing user certificates between Windows Store apps (XAML)</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Certificate authentication provides a high level of trust when authenticating a user. Windows Store apps that require secure authentication beyond a userid and password combination can use certificates for authentication. In some cases, a group of services will want to authenticate a user for multiple Windows Store apps . This quickstart shows how you can authenticate multiple Windows Store apps using the same certificate, and how you can provide convenient code for a user to import a certificate that was provided to access secured web services.</p>
+<p>Windows Store apps can authenticate to a web service using a certificate, and multiple Windows Store apps can use a single certificate from the certificate store to authenticate the same user. If a certificate does not exist in the store, you can add code to your app to import a certificate from a PFX file.</p>
+<p><strong>Objective:</strong> Authenticate a user by using a certificate in a way that allows it to be used by multiple Windows Store apps for multiple secured web services.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>This quickstart is for sample purposes only and will use the Microsoft Internet Information Services (IIS) on your local machine. To run this quickstart, you will need the following:</p>
+<ul>
+<li>Windows&nbsp;8.1</li>
+<li>Microsoft Visual Studio</li>
+<li>Microsoft Internet Information Server (IIS)</li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="1-enable-iis-and-client-certificate-mapping">1. Enable IIS and client certificate mapping</h3>
+<p>IIS is not enabled by default. You can enable IIS by using the Windows Control Panel.</p>
+<ol>
+<li>Open the Windows Control Panel and select <strong>Programs</strong>.</li>
+<li>Select <strong>Turn Windows features on or off</strong>.</li>
+<li>Expand <strong>Internet Information Services</strong> and then expand <strong>World Wide Web Services</strong>. Expand <strong>Application Development Features</strong> and select <strong>ASP.NET 3.5</strong> and <strong>ASP.NET 4.5</strong>. Making these selections will automatically enable <strong>Internet Information Services</strong>.</li>
+<li>Click <strong>OK</strong> to apply the changes.</li>
+</ol>
+<h3 id="2-create-and-publish-a-secured-web-service">2. Create and publish a secured web service</h3>
+<p>In this step, you will create a secured web service and publish it to your IIS server.</p>
+<ol>
+<li><p>Run Microsoft Visual Studio as administrator and select <strong>New Project</strong> from the start page. Administrator access is required to publish a web service to an IIS server. In the New Project dialog, change the framework to <strong>.NET Framework 3.5</strong>. Select <strong>Visual C#</strong> -&gt; <strong>Web</strong> -&gt; <strong>Visual Studio</strong> -&gt; <strong>ASP.NET Web Service Application</strong>. Name the application "FirstContosoBank". Click <strong>OK</strong> to create the project.</p>
+</li>
+<li><p>In the <strong>Service1.asmx.cs</strong> file, replace the default <strong>HelloWorld</strong> web method with the following "Login" method.</p>
+<pre><code class="lang-csharp">        [WebMethod]
+        public string Login()
+        {
+            // Verify certificate with CA
+            var cert = new System.Security.Cryptography.X509Certificates.X509Certificate2(
+                this.Context.Request.ClientCertificate.Certificate);
+            bool test = cert.Verify();
+            return test.ToString();
+        }
+</code></pre>
+</li>
+<li><p>Save the <strong>Service1.asmx.cs</strong> file.</p>
+</li>
+<li><p>In the <strong>Solution Explorer</strong>, right-click the "FirstContosoBank" app and select <strong>Publish</strong>.</p>
+</li>
+<li><p>In the <strong>Publish Web</strong> dialog, create a new profile and name it "ContosoProfile". Click <strong>Next.</strong></p>
+</li>
+<li><p>On the next page, enter the server name for your IIS server, and specify a site name of "Default Web Site/FirstContosoBank". Click <strong>Publish</strong> to publish your web service.</p>
+</li>
+</ol>
+<h3 id="3-configure-your-web-service-to-use-client-certificate-authentication">3. Configure your web service to use client certificate authentication</h3>
+<p>In this step, you will use the IIS manager to configure the web service that you just published to require a client certificate.</p>
+<ol>
+<li>Run the <strong>Internet Information Services (IIS) Manager</strong>.</li>
+<li>Expand the sites for your IIS server. Under the <strong>Default Web Site</strong>, select the new "FirstContosoBank" web service. In the <strong>Actions</strong> section, select <strong>Advanced Settings...</strong>.</li>
+<li>Set the <strong>Application Pool</strong> to <strong>.NET v2.0</strong> and click <strong>OK</strong>.</li>
+<li>In the <strong>Internet Information Services (IIS) Manager</strong>, select your IIS server and then double-click <strong>Server Certificates</strong>. In the <strong>Actions</strong> section, select <strong>Create Self-Signed Certificate...</strong>. Enter "ContosoBank" as the friendly name for the certificate and click <strong>OK</strong>. This will create a new certificate for use by the IIS server in the form of "&lt;server-name&gt;.&lt;domain-name&gt;".</li>
+<li>In the <strong>Internet Information Services (IIS) Manager</strong>, select the default web site. In the <strong>Actions</strong> section, select <strong>Binding</strong> and then click <strong>Add...</strong>. Select "https" as the type, set the port to "443", and enter the full host name for your IIS server ("&lt;server-name&gt;.&lt;domain-name&gt;"). Set the SSL certificate to "ContosoBank". Click <strong>OK</strong>. Click <strong>Close</strong> in the <strong>Site Bindings</strong> window.</li>
+<li>In the <strong>Internet Information Services (IIS) Manager</strong>, select the "FirstContosoBank" web service. Double-click <strong>SSL Settings</strong>. Check <strong>Require SSL</strong>. Under <strong>Client certificates</strong>, select <strong>Require</strong>. In the <strong>Actions</strong> section, click <strong>Apply</strong>.</li>
+<li>You can verify that the web service is configured correctly by opening your web browser and entering the following web address: "https://&lt;server-name&gt;.&lt;domain-name&gt;/FirstContosoBank/Service1.asmx". For example, "https://myserver.example.com/FirstContosoBank/Service1.asmx". If your web service is configured correctly, you will be prompted to select a client certificate in order to access the web service.</li>
+</ol>
+<p>You can repeat the previous steps to create multiple web services that can be accessed using the same client certificate.</p>
+<h3 id="4-create-a-windows-store-app-that-uses-certificate-authentication">4. Create a Windows Store app that uses certificate authentication</h3>
+<p>Now that you have one or more secured web services, you can create Windows Store apps that use certificates to authenticate to those web services. When you make a request to an authenticated web service using the <a href="https://msdn.microsoft.com/en-us/library/Dn298639" data-linktype="external"><strong>HttpClient</strong></a> object, the initial request will not contain a client certificate. The authenticated web service will respond with a request for client authentication. When this occurs, the Windows client will automatically query the certificate store for available client certificates. Your user can select from these certificates to authenticate to the web service. Some certificates are password protected, so you will need to provide the user with a way to input the password for a certificate.</p>
+<p>If there are no client certificates available, then the user will need to add a certificate to the certificate store. You can include code in your Windows Store app that enables a user to select a PFX file that contains a client certificate and then import that certificate into the client certificate store.</p>
+<p><strong>Tip</strong>&nbsp;&nbsp;You can use makecert.exe to create a PFX file to use with this quickstart. For information on using makecert.exe, see <a href="https://msdn.microsoft.com/en-us/library/Aa386968" data-linktype="external">MakeCert.</a></p>
+<p>&nbsp;</p>
+<ol>
+<li><p>Open Visual Studio and select <strong>New Project</strong> from the start page. Select <strong>Visual C#</strong> -&gt; <strong>Windows Store</strong> -&gt; <strong>Blank App (XAML)</strong>. Name the new project "FirstContosoBankApp". Click <strong>OK</strong> to create the new project.</p>
+</li>
+<li><p>In the MainPage.xaml file, add the following XAML to the default <strong>Grid</strong> element. This XAML includes a button to browse for a PFX file to import, a text box to enter a password for a password-protected PFX file, a button to import a selected PFX file, a button to log in to the secured web service, and a text block to display the status of the current action.</p>
+<pre><code class="lang-xaml">&lt;Button x:Name="Import" Content="Import Certificate (PFX file)" HorizontalAlignment="Left" Margin="352,305,0,0" VerticalAlignment="Top" Height="77" Width="260" Click="Import_Click" FontSize="16"/&gt;
+&lt;Button x:Name="Login" Content="Login" HorizontalAlignment="Left" Margin="611,305,0,0" VerticalAlignment="Top" Height="75" Width="240" Click="Login_Click" FontSize="16"/&gt;
+&lt;TextBlock x:Name="Result" HorizontalAlignment="Left" Margin="355,398,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Height="153" Width="560"/&gt;
+&lt;PasswordBox x:Name="PfxPassword" HorizontalAlignment="Left" Margin="483,271,0,0" VerticalAlignment="Top" Width="229"/&gt;
+&lt;TextBlock HorizontalAlignment="Left" Margin="355,271,0,0" TextWrapping="Wrap" Text="PFX password" VerticalAlignment="Top" FontSize="18" Height="32" Width="123"/&gt;
+&lt;Button x:Name="Browse" Content="Browse for PFX file" HorizontalAlignment="Left" Margin="352,189,0,0" VerticalAlignment="Top" Click="Browse_Click" Width="499" Height="68" FontSize="16"/&gt;
+&lt;TextBlock HorizontalAlignment="Left" Margin="717,271,0,0" TextWrapping="Wrap" Text="(Optional)" VerticalAlignment="Top" Height="32" Width="83" FontSize="16"/&gt;
+</code></pre>
+</li>
+<li><p>Save the MainPage.xaml file.</p>
+</li>
+<li><p>In the MainPage.xaml.cs file, add the following using statements.</p>
+<pre><code class="lang-csharp">using Windows.Web.Http;
+using System.Text;
+using Windows.Security.Cryptography.Certificates;
+using Windows.Storage.Pickers;
+using Windows.Storage;
+using Windows.Storage.Streams;
+</code></pre>
+</li>
+<li><p>In the MainPage.xaml.cs file, add the following variables to the <strong>MainPage</strong> class. They specify the address for the secured "Login" method of your "FirstContosoBank" web service, and a global variable that holds a PFX certificate to import into the certificate store. Update the &lt;server-name&gt; to the fully-qualified server name for your IIS server.</p>
+<pre><code class="lang-csharp">private Uri requestUri = new Uri("https://&lt;server-name&gt;/FirstContosoBank/Service1.asmx?op=Login");
+private string pfxCert = null;
+</code></pre>
+</li>
+<li><p>In the MainPage.xaml.cs file, add the following click handler for the login button and method to access the secured web service.</p>
+<pre><code class="lang-csharp">private void Login_Click(object sender, RoutedEventArgs e)
+{
+    MakeHttpsCall();
+}
+
+private async void MakeHttpsCall()
+{
+
+    StringBuilder result = new StringBuilder("Login ");
+    HttpResponseMessage response;
+    try
+    {
+        Windows.Web.Http.HttpClient httpClient = new Windows.Web.Http.HttpClient();
+        response = await httpClient.GetAsync(requestUri);
+        if (response.StatusCode == HttpStatusCode.Ok)
+        {
+            result.Append("successful");
+        }
+        else
+        {
+            result = result.Append("failed with ");
+            result = result.Append(response.StatusCode);
+        }
+    }
+    catch (Exception ex)
+    {
+        result = result.Append("failed with ");
+        result = result.Append(ex.Message);
+    }
+
+    Result.Text = result.ToString();
+}
+</code></pre>
+</li>
+<li><p>In the MainPage.xaml.cs file, add the following click handlers for the button to browse for a PFX file and the button to import a selected PFX file into the certificate store.</p>
+<pre><code class="lang-csharp">private async void Import_Click(object sender, RoutedEventArgs e)
+{
+    try
+    {
+        Result.Text = "Importing selected certificate into user certificate store....";
+        await CertificateEnrollmentManager.UserCertificateEnrollmentManager.ImportPfxDataAsync(
+            pfxCert,
+            PfxPassword.Password,
+            ExportOption.Exportable,
+            KeyProtectionLevel.NoConsent,
+            InstallOptions.DeleteExpired,
+            "Import Pfx");
+
+        Result.Text = "Certificate import succeded";
+    }
+    catch (Exception ex)
+    {
+        Result.Text = "Certificate import failed with " + ex.Message;
+    }
+}
+
+private async void Browse_Click(object sender, RoutedEventArgs e)
+{
+
+    StringBuilder result = new StringBuilder("Pfx file selection ");
+    FileOpenPicker pfxFilePicker = new FileOpenPicker();
+    pfxFilePicker.FileTypeFilter.Add(".pfx");
+    pfxFilePicker.CommitButtonText = "Open";
+    try
+    {
+        StorageFile pfxFile = await pfxFilePicker.PickSingleFileAsync();
+        if (pfxFile != null)
+        {
+            IBuffer buffer = await FileIO.ReadBufferAsync(pfxFile);
+            using (DataReader dataReader = DataReader.FromBuffer(buffer))
+            {
+                byte[] bytes = new byte[buffer.Length];
+                dataReader.ReadBytes(bytes);
+                pfxCert = System.Convert.ToBase64String(bytes);
+                PfxPassword.Password = string.Empty;
+                result.Append("succeeded");
+            }
+        }
+        else
+        {
+            result.Append("failed");
+        }
+    }
+    catch (Exception ex)
+    {
+        result.Append("failed with ");
+        result.Append(ex.Message); ;
+    }
+
+    Result.Text = result.ToString();
+}
+</code></pre>
+</li>
+<li><p>Save the MainPage.xaml.cs file.</p>
+</li>
+<li><p>You can now press F5 to run your Windows Store app and log in to your secured web service as well as import a PFX file into the local certificate store.</p>
+</li>
+</ol>
+<p>You can use these steps to create multiple Windows Store apps apps that use the same user certificate to access the same or different secured web services.</p>
+<h2 id="summary">Summary</h2>
+<p>In this quickstart, you learned how to create a web service that is secured using client certificates, and how to create a Windows Store app that can access that secured web service.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh750301(v=win.10).html" data-linktype="relative-path">Authentication and User Identity</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn448947(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn448947(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn448947(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

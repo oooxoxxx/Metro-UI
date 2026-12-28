@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>.NET for Store apps overview - .NET for Windows Store apps overview - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a oa-current" href="br230302(v=vs.140).html" aria-current="page">.NET for Store apps overview</a><ul class="oa-lvl"><li><a class="oa-a" href="hh694557(v=vs.140).html">Creating and retrieving resources in Windows Runtime apps</a></li></ul></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>.NET for Windows Store apps overview</h1>
+<p>&nbsp;</p>
+<p>The .NET Framework provides a subset of managed types that you can use to create Windows 8.x Store apps using C# or Visual Basic. This subset of managed types is called the .NET for Windows 8.x Store apps and enables .NET Framework developers to create Windows 8.x Store apps within a familiar programming framework. Any types that are not related to developing Windows 8.x Store apps are not included in the subset.</p>
+<p>You use these managed types with types from the Windows Runtime API to create Windows 8.x Store apps. Typically, you won't notice any differences between using the managed types and the Windows Runtime types except that the managed types reside in namespaces that start with <strong>System</strong>, and the Windows Runtime types reside in namespaces that start with <strong>Windows</strong>. Together, the .NET for Windows 8.x Store apps and the Windows Runtime provide the complete set of types and members available for developing Windows 8.x Store apps with C# or Visual Basic.</p>
+<p>The subset of managed types and members was designed with a clear focus on Windows 8.x Store app development. As a result, it omits the following:</p>
+<ul>
+<li><p>Types and members that are not applicable to developing Windows 8.x Store apps (such as console and ASP.NET types).</p>
+</li>
+<li><p>Obsolete and legacy types.</p>
+</li>
+<li><p>Types that overlap with Windows Runtime types.</p>
+</li>
+<li><p>Types and members that wrap operating system functionality (such as <a href="https://msdn.microsoft.com/en-us/library/system.diagnostics.eventlog(v=VS.140)" data-linktype="external">System.Diagnostics.EventLog</a> and performance counters).</p>
+</li>
+<li><p>Members that cause confusion (such as the <code>Close</code> method on I/O types).</p>
+</li>
+</ul>
+<p>In some cases, a type that you used in a .NET Framework desktop app doesn't exist within the .NET for Windows 8.x Store apps. Instead, you can use a type from the Windows Runtime. For example, the <code>System.IO.IsolatedStorage.IsolatedStorageSettings</code> class isn't included in the .NET for Windows 8.x Store apps, but the <a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.applicationdatacontainer.aspx" data-linktype="external">Windows.Storage.ApplicationDataContainer</a> class provides similar behavior for storing app settings. Examples of common changes you might have to make are included in the section <a href="">Converting your existing .NET Framework code</a>.</p>
+<p>The entire set of assemblies for the .NET for Windows 8.x Store apps is automatically referenced in your project when you create a Windows 8.x Store app using C# or Visual Basic. Therefore, you can use any of the types supported by the .NET for Windows 8.x Store apps in your project without any additional actions. For a list of the combined namespaces provided by the .NET for Windows 8.x Store apps and the Windows Runtime (grouped by functional area), see the <a href="">.NET Framework and Windows Runtime namespaces</a> section.</p>
+<p>For a list of namespaces and types included in the .NET Framework subset, see <a href="https://msdn.microsoft.com/en-us/library/BR230232" data-linktype="external">.NET for Windows apps</a>.</p>
+<p>You can also create a Portable Class Library project to develop a .NET Framework library that can be used from a Windows 8.x Store app. The project must include <strong>.NET for Windows Store apps</strong> as one of the target platforms. The Portable Class Library is particularly useful when you want to develop classes that can be used from apps for different types of platforms, such as a Windows Phone app, desktop app, and Windows 8.x Store app. See <a href="https://msdn.microsoft.com/en-us/library/Gg597391" data-linktype="external">Portable Class Library</a>.</p>
+<p>This topic includes the following sections on .NET for Windows Runtime:</p>
+<ul>
+<li><p><a href="">Converting your existing .NET Framework code</a></p>
+</li>
+<li><p><a href="">Extension methods for converting types</a></p>
+</li>
+<li><p><a href="">.NET Framework and Windows Runtime namespaces</a></p>
+</li>
+</ul>
+<p>These topics provide information on converting other parts of your app to the Windows Runtime:</p>
+<ul>
+<li><p><a href="dn751495(v=win.10).html" data-linktype="relative-path">Port your app to the Windows Runtime</a></p>
+</li>
+<li><p><a href="hh452743(v=win.10).html" data-linktype="relative-path">Move from Windows Phone Silverlight to WinRT</a></p>
+</li>
+<li><p><a href="dn263237(v=win.10).html" data-linktype="relative-path">Move from WPF and Microsoft Silverlight to WinRT</a></p>
+</li>
+<li><p><a href="dn465799(v=win.10).html" data-linktype="relative-path">Languages, tools and frameworks</a></p>
+</li>
+</ul>
+<h2 id="converting-your-existing-net-framework-code">Converting your existing .NET Framework code</h2>
+<p>Typically, you do not simply convert an existing .NET Framework app to a Windows 8.x Store app; you redesign the .NET Framework app for the new user experience. However, you may want to convert parts of an existing .NET Framework app for use in a new Windows 8.x Store app. When you convert existing .NET Framework code, you should be aware of the following changes you may need to make in your Windows 8.x Store app:</p>
+<ul>
+<li><p><a href="">UI changes</a></p>
+</li>
+<li><p><a href="">I/O changes</a></p>
+</li>
+<li><p><a href="">Storage changes</a></p>
+</li>
+<li><p><a href="">Networking changes</a></p>
+</li>
+<li><p><a href="">Threading changes</a></p>
+</li>
+<li><p><a href="">Reflection changes</a></p>
+</li>
+<li><p><a href="">Security changes</a></p>
+</li>
+<li><p><a href="">Resource changes</a></p>
+</li>
+<li><p><a href="">Exception changes</a></p>
+</li>
+<li><p><a href="">WCF changes</a></p>
+</li>
+<li><p><a href="">Changes in general .NET Framework types</a></p>
+</li>
+</ul>
+<h3 id="ui-changes">UI changes</h3>
+<p>When you convert UI code from a Silverlight-based app or Windows Phone app, you can use many of the same UI types, but the types are now located in the <code>Windows.UI.Xaml</code> namespaces instead of the <code>System.Windows</code> namespaces. These new UI types are similar to the previous .NET Framework UI types but contain some different members.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Replace</th>
+<th>With</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UI types in System.Windows.* namespaces</td>
+<td>UI types in Windows.UI.Xaml.* namespaces<br>
+<br>
+(for example, the <a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.controls.border.aspx" data-linktype="external">Border</a> class is located in the <a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.controls.aspx" data-linktype="external">Windows.UI.Xaml.Controls</a> namespace)</td>
+</tr>
+</tbody>
+</table>
+<p>For more information about porting UI code, see <a href="https://go.microsoft.com/fwlink/?linkid=239947" data-linktype="external">Migrating a Windows Phone 7 app to XAML</a>.</p>
+<h3 id="io-changes">I/O changes</h3>
+<p>The I/O types include new members to support the new <code>await</code> keyword in the asynchronous programming model.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Replace</th>
+<th>With</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>System.IO.Stream.BeginRead and EndRead methods</td>
+<td>System.IO.Stream.ReadAsync method<br>
+<br>
+For an example, see <a href="https://msdn.microsoft.com/en-us/library/system.io.stream.readasync(system.byte%5b%5d%2csystem.int32%2csystem.int32)(v=VS.140)" data-linktype="external">ReadAsync(Byte[], Int32, Int32)</a>.</td>
+</tr>
+<tr class="even">
+<td>System.IO.Stream.BeginWrite and EndWrite methods</td>
+<td>System.IO.Stream.WriteAsync method<br>
+<br>
+For an example, see <a href="https://msdn.microsoft.com/en-us/library/system.io.stream.writeasync(system.byte%5b%5d%2csystem.int32%2csystem.int32)(v=VS.140)" data-linktype="external">WriteAsync(Byte[], Int32, Int32)</a>.</td>
+</tr>
+<tr class="odd">
+<td>Close() method on I/O classes</td>
+<td>Dispose() method on I/O classes.<br>
+<br>
+-or-<br>
+<br>
+Declare and instantiate the I/O object within a <code>using</code> (C#) or <code>Using</code> (Visual Basic) statement to ensure that it is properly disposed; for example:<br>
+<br>
+&nbsp;<code>using (StreamReader sr = new StreamReader(await passedFile.OpenStreamForReadAsync())) { while ((nextLine = await sr.ReadLineAsync()) != null) { contents.Append(nextLine); } }</code><br>
+<br>
+&nbsp;<code>Using sr As StreamReader = New StreamReader(Await passedFile.OpenStreamForReadAsync()) While (nextLine = Await sr.ReadLineAsync()) &lt;&gt; Nothing contents.Append(nextLine) End While End Using</code></td>
+</tr>
+<tr class="even">
+<td>System.IO.File.ReadAllText method</td>
+<td>The <a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.pathio.readtextasync.aspx" data-linktype="external">ReadTextAsync</a> method in the <a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.pathio.aspx" data-linktype="external">Windows.Storage.PathIO</a> class</td>
+</tr>
+<tr class="odd">
+<td>Code to retrieve and open a file</td>
+<td><code>public static async void ReadFileSamples() { // Read a file from package StorageFolder packageFolder = ApplicationModel.Package.Current.InstalledLocation; StorageFile packagedFile = await packageFolder.GetFileAsync("FileInPackage"); // Read a file from AppData StorageFolder localFolder = ApplicationData.Current.LocalFolder; StorageFile localFile = await localFolder.GetFileAsync("FileInAppData"); }</code><br>
+<br>
+&nbsp;<code>Public Async Shared Sub ReadFileSamples() ' Read a file from package Dim packageFolder As StorageFolder = ApplicationModel.Package.Current.InstalledLocation Dim packagedFile As StorageFile = Await packageFolder.GetFileAsync("FileInPackage") ' Read a file from AppData Dim localFolder As StorageFolder = ApplicationData.Current.LocalFolder Dim localFile As StorageFile = Await localFolder.GetFileAsync("FileInAppData ") End Sub</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="storage-changes">Storage changes</h3>
+<p>Instead of using the <code>System.IO.IsolatedStorage</code> class, use the types in the <code>Windows.Storage</code> namespaces to store local data and files.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Replace</th>
+<th>With</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>System.IO.IsolatedStorage.IsolatedStorageFile class</td>
+<td>The <a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.applicationdata.localfolder.aspx" data-linktype="external">LocalFolder</a> property on the Windows.Storage.ApplicationData class<br>
+<br>
+&nbsp;<code>ApplicationData.Current.LocalFolder</code></td>
+</tr>
+<tr class="even">
+<td>System.IO.IsolatedStorage.IsolatedStorageSettings class</td>
+<td>The <a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.applicationdata.localsettings.aspx" data-linktype="external">LocalSettings</a> property on the Windows.Storage.ApplicationData class<br>
+<br>
+&nbsp;<code>&gt;ApplicationData.Current.LocalSettings</code></td>
+</tr>
+</tbody>
+</table>
+<p>For more information, see <a href="https://go.microsoft.com/fwlink/?linkid=239974" data-linktype="external">Application data</a>.</p>
+<h3 id="networking-changes">Networking changes</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Replace</th>
+<th>With</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>System.Net.WebClient class</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/system.net.http.httpclient(v=VS.140)" data-linktype="external">System.Net.Http.HttpClient</a> class for sending HTTP requests and receiving HTTP responses<br>
+<br>
+-or-<br>
+<br>
+Types in the <a href="https://msdn.microsoft.com/library/windows/apps/windows.networking.backgroundtransfer.aspx" data-linktype="external">Windows.Networking.BackgroundTransfer</a> namespace to upload or download large amounts of data</td>
+</tr>
+<tr class="even">
+<td>Types in the System.Net.Sockets namespace</td>
+<td>Types in the <a href="https://msdn.microsoft.com/library/windows/apps/windows.networking.sockets.aspx" data-linktype="external">Windows.Networking.Sockets</a> namespace</td>
+</tr>
+<tr class="odd">
+<td>Relative URIs, when passed to Windows Runtime types</td>
+<td>Absolute URIs<br>
+<br>
+For more information, see <a href="https://msdn.microsoft.com/en-us/library/Hh763341" data-linktype="external">Passing a URI to the Windows Runtime</a>.</td>
+</tr>
+<tr class="even">
+<td>Exception handling code that catches the <a href="https://msdn.microsoft.com/en-us/library/system.uriformatexception(v=VS.140)" data-linktype="external">UriFormatException</a> exception</td>
+<td>Code that catches the <a href="https://msdn.microsoft.com/en-us/library/system.formatexception(v=VS.140)" data-linktype="external">FormatException</a> exception, which is the parent class of <a href="https://msdn.microsoft.com/en-us/library/system.uriformatexception(v=VS.140)" data-linktype="external">UriFormatException</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="threading-changes">Threading changes</h3>
+<p>Some of the .NET Framework threading members have changed, and some types are now available in the Windows Runtime API.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Replace</th>
+<th>With</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>System.Threading.Thread.MemoryBarrier method</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/system.threading.interlocked.memorybarrier(v=VS.140)" data-linktype="external">Interlocked.MemoryBarrier</a> method in the System.Threading namespace</td>
+</tr>
+<tr class="even">
+<td>System.Threading.Thread.ManagedThreadId property</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/system.environment.currentmanagedthreadid(v=VS.140)" data-linktype="external">Environment.CurrentManagedThreadId</a> property in the System namespace</td>
+</tr>
+<tr class="odd">
+<td>System.Threading.Thread.CurrentCulture property</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/system.globalization.cultureinfo.currentculture(v=VS.140)" data-linktype="external">CultureInfo.CurrentCulture</a> property in the System.Globalization namespace</td>
+</tr>
+<tr class="even">
+<td>System.Threading.Thread.CurrentUICulture property</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/system.globalization.cultureinfo.currentuiculture(v=VS.140)" data-linktype="external">CultureInfo.CurrentUICulture</a> property in the System.Globalization namespace</td>
+</tr>
+<tr class="odd">
+<td>System.Threading.Timer class</td>
+<td><a href="https://msdn.microsoft.com/library/windows/apps/windows.system.threading.threadpooltimer.aspx" data-linktype="external">Windows.System.Threading.ThreadPoolTimer</a> class</td>
+</tr>
+<tr class="even">
+<td>System.Threading.ThreadPool class</td>
+<td><a href="https://msdn.microsoft.com/library/windows/apps/windows.system.threading.threadpool.aspx" data-linktype="external">Windows.System.Threading.ThreadPool</a> class</td>
+</tr>
+<tr class="odd">
+<td>Code that queues work to the pool</td>
+<td><code>Task.Run(() =&gt; { // work goes here });</code><br>
+<br>
+&nbsp;<code>Task.Run( Sub() ' work goes here End Sub)</code></td>
+</tr>
+<tr class="even">
+<td>Code that queues work to the pool and waits for completion</td>
+<td><code>await Task.Run(() =&gt; { // work goes here });</code><br>
+<br>
+&nbsp;<code>Await Task.Run( Sub() ' work goes here End Sub)</code></td>
+</tr>
+<tr class="odd">
+<td>Code that creates a long-running work item</td>
+<td><code>Task.Factory.StartNew(() =&gt; { // work goes here }, TaskCreationOptions.LongRunning);</code><br>
+<br>
+&nbsp;<code>Task.Factory.StartNew( Sub() ' work goes here End Sub, TaskCreationOptions.LongRunning)</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="reflection-changes">Reflection changes</h3>
+<p>Most members from the <code>System.Type</code> class have been moved to the <code>System.Reflection.TypeInfo</code> class. You can retrieve the <code>TypeInfo</code> object by calling the <code>System.Reflection.IntrospectionExtensions.GetTypeInfo(System.Type)</code> method, which is an extension method for <code>Type</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Replace</th>
+<th>With</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>type.Assembly</code></td>
+<td><code>type.GetTypeInfo().Assembly</code></td>
+</tr>
+<tr class="even">
+<td><code>type.GetMethods(BindingFlags.DeclaredOnly)</code></td>
+<td><code>type.GetTypeInfo().DeclaredMethods</code></td>
+</tr>
+<tr class="odd">
+<td><code>type.GetMethod("MethodName", BindingFlags.DeclaredOnly)</code></td>
+<td><code>type.GetTypeInfo().GetDeclaredMethod("MethodName")</code></td>
+</tr>
+<tr class="even">
+<td><code>type.GetNestedTypes()</code></td>
+<td><code>type.GetTypeInfo().DeclaredNestedTypes</code></td>
+</tr>
+<tr class="odd">
+<td>System.Delegate.CreateDelegate method</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/system.reflection.methodinfo.createdelegate(system.type)(v=VS.140)" data-linktype="external">MethodInfo.CreateDelegate</a> method</td>
+</tr>
+</tbody>
+</table>
+<p>For more information, see <a href="https://msdn.microsoft.com/en-us/library/Hh535795" data-linktype="external">Reflection in the .NET Framework for Windows Store Apps</a> in the MSDN Library.</p>
+<h3 id="security-changes">Security changes</h3>
+<p>Many of the types for security, authentication, and cryptography operations are available through Windows Runtime types. For a complete list of the security namespaces that are available for Windows 8.x Store apps, see the <a href="">security namespaces</a> list later in this topic.</p>
+<h3 id="resource-changes">Resource changes</h3>
+<p>For Windows 8.x Store apps, you create a single resource file instead of the hub-and-spoke model that is used in desktop apps. In addition, use the resource types in the <a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.resources.aspx" data-linktype="external">Windows.ApplicationModel.Resources</a> and <a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.resources.core.aspx" data-linktype="external">Windows.ApplicationModel.Resources.Core</a> namespaces instead of the System.Resources namespace.</p>
+<p>For more information, see <a href="hh694557(v=vs.140).html" data-linktype="relative-path">Creating and retrieving resources in Windows Runtime apps</a>.</p>
+<h3 id="exception-changes">Exception changes</h3>
+<p>In some cases, a managed type throws an exception that is not included in the .NET for Windows 8.x Store apps. In these cases, you can catch the parent class of the exception that is not included. For example, in a desktop app, you catch the <a href="https://msdn.microsoft.com/en-us/library/system.uriformatexception(v=VS.140)" data-linktype="external">UriFormatException</a> exception to handle an invalid URI; but in a Windows 8.x Store app, you catch the <a href="https://msdn.microsoft.com/en-us/library/system.formatexception(v=VS.140)" data-linktype="external">FormatException</a> exception because <a href="https://msdn.microsoft.com/en-us/library/system.uriformatexception(v=VS.140)" data-linktype="external">UriFormatException</a> is not included in the .NET for Windows 8.x Store apps. <a href="https://msdn.microsoft.com/en-us/library/system.formatexception(v=VS.140)" data-linktype="external">FormatException</a> is the parent class of <a href="https://msdn.microsoft.com/en-us/library/system.uriformatexception(v=VS.140)" data-linktype="external">UriFormatException</a>.</p>
+<h3 id="wcf-changes">WCF changes</h3>
+<p>In Windows 8.x Store apps, you can utilize Windows Communication Foundation (WCF) client functionality to retrieve data from a WCF service, but you cannot create a WCF service to serve data.</p>
+<h3 id="changes-in-general-net-framework-types">Changes in general .NET Framework types</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Replace</th>
+<th>With</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>System.Xml.XmlConvert.ToDateTime method</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/system.xml.xmlconvert.todatetimeoffset(system.string)(v=VS.140)" data-linktype="external">XmlConvert.ToDateTimeOffset</a> method</td>
+</tr>
+<tr class="even">
+<td>System.ICloneable interface</td>
+<td>A custom method that returns the appropriate type</td>
+</tr>
+<tr class="odd">
+<td>System.Array.AsReadOnly and System.Collections.Generic.List&lt;T&gt;.AsReadOnly methods</td>
+<td>A new instance of the <a href="https://msdn.microsoft.com/en-us/library/system.collections.objectmodel.readonlycollection%601(v=VS.140)" data-linktype="external">System.Collections.ObjectModel.ReadOnlyCollection&lt;T&gt;</a> class, created as follows:<br>
+<br>
+&nbsp;<code>new ReadOnlyCollection&lt;string&gt;(selectedList)</code><br>
+<br>
+&nbsp;<code>New ReadOnlyCollection(Of String)(selectedList)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="extension-methods-for-converting-types">Extension methods for converting types</h2>
+<p>In most cases, you develop Windows 8.x Store apps by using .NET Framework types and Windows Runtime types together without any special consideration or conversion. However, in a few cases, the .NET Framework provides extension methods to simplify the interaction between .NET Framework types and Windows Runtime types. These extension methods are in the following classes:</p>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/system.io.windowsruntimestreamextensions(v=VS.140)" data-linktype="external">System.IO.WindowsRuntimeStreamExtensions</a> – for converting between managed streams and streams in the Windows Runtime.</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/system.io.windowsruntimestorageextensions(v=VS.140)" data-linktype="external">System.IO.WindowsRuntimeStorageExtensions</a> – for opening Windows Runtime files and folders as managed streams.</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.windowsruntimebufferextensions(v=VS.140)" data-linktype="external">System.Runtime.InteropServices.WindowsRuntime.WindowsRuntimeBufferExtensions</a> – for converting to and from <code>IBuffer</code>.</p>
+</li>
+</ul>
+<h2 id="net-framework-and-windows-runtime-namespaces">.NET Framework and Windows Runtime namespaces</h2>
+<p>The following sections list the namespaces provided in the .NET for Windows 8.x Store apps and Windows Runtime, organized by functionality.</p>
+<h3 id="collections">Collections</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454064" data-linktype="external">System.Collections</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454064" data-linktype="external">System.Collections.Concurrent</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454064" data-linktype="external">System.Collections.Generic</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454064" data-linktype="external">System.Collections.ObjectModel</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454064" data-linktype="external">System.Collections.Specialized</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.collections.aspx" data-linktype="external">Windows.Foundation.Collections</a></p>
+</li>
+</ul>
+<h3 id="core">Core</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454070" data-linktype="external">System</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454035" data-linktype="external">System.ComponentModel</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454068" data-linktype="external">System.Dynamic</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454049" data-linktype="external">System.Numerics</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454059" data-linktype="external">System.Runtime</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454059" data-linktype="external">System.Runtime.ExceptionServices</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454059" data-linktype="external">System.Runtime.InteropServices</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454059" data-linktype="external">System.Runtime.InteropServices.ComTypes</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454059" data-linktype="external">System.Runtime.InteropServices.WindowsRuntime</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454048" data-linktype="external">System.Text</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454048" data-linktype="external">System.Text.RegularExpressions</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.aspx" data-linktype="external">Windows.ApplicationModel</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.activation.aspx" data-linktype="external">Windows.ApplicationModel.Activation</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.background.aspx" data-linktype="external">Windows.ApplicationModel.Background</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.core.aspx" data-linktype="external">Windows.ApplicationModel.Core</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.search.aspx" data-linktype="external">Windows.ApplicationModel.Search</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.store.aspx" data-linktype="external">Windows.ApplicationModel.Store</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.aspx" data-linktype="external">Windows.Foundation</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.metadata.aspx" data-linktype="external">Windows.Foundation.Metadata</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.management.core.aspx" data-linktype="external">Windows.Management.Core</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.management.deployment.aspx" data-linktype="external">Windows.Management.Deployment</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.system.aspx" data-linktype="external">Windows.System</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.system.display.aspx" data-linktype="external">Windows.System.Display</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.system.remotedesktop.aspx" data-linktype="external">Windows.System.RemoteDesktop</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.system.userprofile.aspx" data-linktype="external">Windows.System.UserProfile</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.webui.aspx" data-linktype="external">Windows.UI.WebUI</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.aspx" data-linktype="external">Windows.UI.Xaml</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.hosting.aspx" data-linktype="external">Windows.UI.Xaml.Hosting</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.interop.aspx" data-linktype="external">Windows.UI.Xaml.Interop</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.markup.aspx" data-linktype="external">Windows.UI.Xaml.Markup</a></p>
+</li>
+</ul>
+<h3 id="data-and-content">Data and content</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454035" data-linktype="external">System.ComponentModel.DataAnnotations</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454035" data-linktype="external">System.ComponentModel.DataAnnotations.Schema</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454066" data-linktype="external">System.Linq</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454066" data-linktype="external">System.Linq.Expressions</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454059" data-linktype="external">System.Runtime.Serialization</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454059" data-linktype="external">System.Runtime.Serialization.Json</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454055" data-linktype="external">System.Xml</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454055" data-linktype="external">System.Xml.Linq</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454055" data-linktype="external">System.Xml.Schema</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454055" data-linktype="external">System.Xml.Serialization</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.datatransfer.aspx" data-linktype="external">Windows.ApplicationModel.DataTransfer</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.datatransfer.sharetarget.aspx" data-linktype="external">Windows.ApplicationModel.DataTransfer.ShareTarget</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.data.html.aspx" data-linktype="external">Windows.Data.Html</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.data.json.aspx" data-linktype="external">Windows.Data.Json</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.data.xml.dom.aspx" data-linktype="external">Windows.Data.Xml.Dom</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.data.xml.xsl.aspx" data-linktype="external">Windows.Data.Xml.Xsl</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.web.aspx" data-linktype="external">Windows.Web</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.web.atompub.aspx" data-linktype="external">Windows.Web.AtomPub</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.web.syndication.aspx" data-linktype="external">Windows.Web.Syndication</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.data.aspx" data-linktype="external">Windows.UI.Xaml.Data</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.documents.aspx" data-linktype="external">Windows.UI.Xaml.Documents</a></p>
+</li>
+</ul>
+<h3 id="devices">Devices</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.devices.enumeration.aspx" data-linktype="external">Windows.Devices.Enumeration</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.devices.enumeration.pnp.aspx" data-linktype="external">Windows.Devices.Enumeration.Pnp</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.devices.geolocation.aspx" data-linktype="external">Windows.Devices.Geolocation</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.devices.input.aspx" data-linktype="external">Windows.Devices.Input</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.devices.portable.aspx" data-linktype="external">Windows.Devices.Portable</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.devices.printers.extensions.aspx" data-linktype="external">Windows.Devices.Printers.Extensions</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.devices.sensors.aspx" data-linktype="external">Windows.Devices.Sensors</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.devices.sms.aspx" data-linktype="external">Windows.Devices.Sms</a></p>
+</li>
+</ul>
+<h3 id="diagnostics">Diagnostics</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh441592" data-linktype="external">System.Diagnostics</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh441592" data-linktype="external">System.Diagnostics.CodeAnalysis</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh441592" data-linktype="external">System.Diagnostics.Contracts</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh441592" data-linktype="external">System.Dianostics.Tracing</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.foundation.diagnostics.aspx" data-linktype="external">Windows.Foundation.Diagnostics</a></p>
+</li>
+</ul>
+<h3 id="files-and-folders">Files and folders</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454050" data-linktype="external">System.IO</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454050" data-linktype="external">System.IO.Compression</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.aspx" data-linktype="external">Windows.Storage</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.accesscache.aspx" data-linktype="external">Windows.Storage.AccessCache</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.bulkaccess.aspx" data-linktype="external">Windows.Storage.BulkAccess</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.compression.aspx" data-linktype="external">Windows.Storage.Compression</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.fileproperties.aspx" data-linktype="external">Windows.Storage.FileProperties</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.pickers.aspx" data-linktype="external">Windows.Storage.Pickers</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.pickers.provider.aspx" data-linktype="external">Windows.Storage.Pickers.Provider</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.provider.aspx" data-linktype="external">Windows.Storage.Provider</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.search.aspx" data-linktype="external">Windows.Storage.Search</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.storage.streams.aspx" data-linktype="external">Windows.Storage.Streams</a></p>
+</li>
+</ul>
+<h3 id="globalization">Globalization</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454053" data-linktype="external">System.Globalization</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.globalization.aspx" data-linktype="external">Windows.Globalization</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.globalization.collation.aspx" data-linktype="external">Windows.Globalization.Collation</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.globalization.datetimeformatting.aspx" data-linktype="external">Windows.Globalization.DateTimeFormatting</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.globalization.fonts.aspx" data-linktype="external">Windows.Globalization.Fonts</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.globalization.numberformatting.aspx" data-linktype="external">Windows.Globalization.NumberFormatting</a></p>
+</li>
+</ul>
+<h3 id="graphics">Graphics</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.graphics.display.aspx" data-linktype="external">Windows.Graphics.Display</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.graphics.imaging.aspx" data-linktype="external">Windows.Graphics.Imaging</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.media.aspx" data-linktype="external">Windows.UI.Xaml.Media</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.media.animation.aspx" data-linktype="external">Windows.UI.Xaml.Media.Animation</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.media.imaging.aspx" data-linktype="external">Windows.UI.Xaml.Media.Imaging</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.shapes.aspx" data-linktype="external">Windows.UI.Xaml.Shapes</a></p>
+</li>
+</ul>
+<h3 id="managed-extensibility-framework-mef">Managed Extensibility Framework (MEF)</h3>
+<p>To install the following namespaces, open your project in Visual Studio 2012 or later, choose <strong>Manage NuGet Packages</strong> from the <strong>Project</strong> menu, and search online for the Microsoft.Composition package.</p>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/JJ126278" data-linktype="external">System.Composition</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/JJ126278" data-linktype="external">System.Composition.Convention</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/JJ126278" data-linktype="external">System.Composition.Hosting</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/JJ126278" data-linktype="external">System.Composition.Hosting.Core</a></p>
+</li>
+</ul>
+<h3 id="media">Media</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.media.aspx" data-linktype="external">Windows.Media</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.media.capture.aspx" data-linktype="external">Windows.Media.Capture</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.media.devices.aspx" data-linktype="external">Windows.Media.Devices</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.media.mediaproperties.aspx" data-linktype="external">Windows.Media.MediaProperties</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.media.playlists.aspx" data-linktype="external">Windows.Media.Playlists</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.media.playto.aspx" data-linktype="external">Windows.Media.PlayTo</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.media.protection.aspx" data-linktype="external">Windows.Media.Protection</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.media.transcoding.aspx" data-linktype="external">Windows.Media.Transcoding</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.media.aspx" data-linktype="external">Windows.UI.Xaml.Media</a></p>
+</li>
+</ul>
+<h3 id="networking">Networking</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454046" data-linktype="external">System.Net</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454046" data-linktype="external">System.Net.Http</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454046" data-linktype="external">System.Net.Http.Headers</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454046" data-linktype="external">System.Net.NetInformation</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454057" data-linktype="external">System.ServiceModel</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454057" data-linktype="external">System.ServiceModel.Channels</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454057" data-linktype="external">System.ServiceModel.Description</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454057" data-linktype="external">System.ServiceModel.Dispatcher</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454057" data-linktype="external">System.ServiceModel.Security</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454057" data-linktype="external">System.ServiceModel.Security.Tokens</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.networking.aspx" data-linktype="external">Windows.Networking</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.networking.backgroundtransfer.aspx" data-linktype="external">Windows.Networking.BackgroundTransfer</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.networking.connectivity.aspx" data-linktype="external">Windows.Networking.Connectivity</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.networking.networkoperators.aspx" data-linktype="external">Windows.Networking.NetworkOperators</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.networking.proximity.aspx" data-linktype="external">Windows.Networking.Proximity</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.networking.pushnotifications.aspx" data-linktype="external">Windows.Networking.PushNotifications</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.networking.sockets.aspx" data-linktype="external">Windows.Networking.Sockets</a></p>
+</li>
+</ul>
+<h3 id="presentation">Presentation</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.aspx" data-linktype="external">Windows.UI</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.applicationsettings.aspx" data-linktype="external">Windows.UI.ApplicationSettings</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.core.aspx" data-linktype="external">Windows.UI.Core</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.core.animationmetrics.aspx" data-linktype="external">Windows.UI.Core.AnimationMetrics</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.notifications.aspx" data-linktype="external">Windows.UI.Notifications</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.popups.aspx" data-linktype="external">Windows.UI.Popups</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.startscreen.aspx" data-linktype="external">Windows.UI.StartScreen</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.text.aspx" data-linktype="external">Windows.UI.Text</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.viewmanagement.aspx" data-linktype="external">Windows.UI.ViewManagement</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.aspx" data-linktype="external">Windows.UI.Xaml</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.controls.aspx" data-linktype="external">Windows.UI.Xaml.Controls</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.controls.primitives.aspx" data-linktype="external">Windows.UI.Xaml.Controls.Primitives</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.documents.aspx" data-linktype="external">Windows.UI.Xaml.Documents</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.media.animation.aspx" data-linktype="external">Windows.UI.Xaml.Media.Animation</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.media.media3d.aspx" data-linktype="external">Windows.UI.Xaml.Media.Media3D</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.navigation.aspx" data-linktype="external">Windows.UI.Xaml.Navigation</a></p>
+</li>
+</ul>
+<h3 id="printing">Printing</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.graphics.printing.aspx" data-linktype="external">Windows.Graphics.Printing</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.graphics.printing.optiondetails.aspx" data-linktype="external">Windows.Graphics.Printing.OptionDetails</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.printing.aspx" data-linktype="external">Windows.UI.Xaml.Printing</a></p>
+</li>
+</ul>
+<h3 id="reflection">Reflection</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh441595" data-linktype="external">System.Reflection</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh441595" data-linktype="external">System.Reflection.Context</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh441595" data-linktype="external">System.Reflection.Emit</a></p>
+</li>
+</ul>
+<h3 id="resources">Resources</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454051" data-linktype="external">System.Resources</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.resources.aspx" data-linktype="external">Windows.ApplicationModel.Resources</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.resources.core.aspx" data-linktype="external">Windows.ApplicationModel.Resources.Core</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.resources.management.aspx" data-linktype="external">Windows.ApplicationModel.Resources.Management</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.resources.aspx" data-linktype="external">Windows.UI.Xaml.Resources</a></p>
+</li>
+</ul>
+<h3 id="security">Security</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454038" data-linktype="external">System.Security</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454038" data-linktype="external">System.Security.Principal</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.security.authentication.onlineid.aspx" data-linktype="external">Windows.Security.Authentication.OnlineId</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.security.authentication.web.aspx" data-linktype="external">Windows.Security.Authentication.Web</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.security.credentials.aspx" data-linktype="external">Windows.Security.Credentials</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.security.credentials.ui.aspx" data-linktype="external">Windows.Security.Credentials.UI</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.security.cryptography.aspx" data-linktype="external">Windows.Security.Cryptography</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.security.cryptography.certificates.aspx" data-linktype="external">Windows.Security.Cryptography.Certificates</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.security.cryptography.core.aspx" data-linktype="external">Windows.Security.Cryptography.Core</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.security.cryptography.dataprotection.aspx" data-linktype="external">Windows.Security.Cryptography.DataProtection</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.security.exchangeactivesyncprovisioning.aspx" data-linktype="external">Windows.Security.ExchangeActiveSyncProvisioning</a></p>
+</li>
+</ul>
+<h3 id="social">Social</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.contacts.aspx" data-linktype="external">Windows.ApplicationModel.Contacts</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.applicationmodel.contacts.provider.aspx" data-linktype="external">Windows.ApplicationModel.Contacts.Provider</a></p>
+</li>
+</ul>
+<h3 id="threading">Threading</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454043" data-linktype="external">System.Threading</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454043" data-linktype="external">System.Threading.Tasks</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454043" data-linktype="external">System.Threading.Tasks.DataFlow</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.system.threading.aspx" data-linktype="external">Windows.System.Threading</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.system.threading.core.aspx" data-linktype="external">Windows.System.Threading.Core</a></p>
+</li>
+</ul>
+<h3 id="ui-automation">UI Automation</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.automation.aspx" data-linktype="external">Windows.UI.Xaml.Automation</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.automation.peers.aspx" data-linktype="external">Windows.UI.Xaml.Automation.Peers</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.automation.provider.aspx" data-linktype="external">Windows.UI.Xaml.Automation.Provider</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.automation.text.aspx" data-linktype="external">Windows.UI.Xaml.Automation.Text</a></p>
+</li>
+</ul>
+<h3 id="user-interaction">User interaction</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh783545" data-linktype="external">System.Windows.Input</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.aspx" data-linktype="external">Windows.UI</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.input.aspx" data-linktype="external">Windows.UI.Input</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.input.inking.aspx" data-linktype="external">Windows.UI.Input.Inking</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.controls.primitives.aspx" data-linktype="external">Windows.UI.Xaml.Controls.Primitives</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.input.aspx" data-linktype="external">Windows.UI.Xaml.Input</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.media.aspx" data-linktype="external">Windows.UI.Xaml.Media</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.media.animation.aspx" data-linktype="external">Windows.UI.Xaml.Media.Animation</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.xaml.media.media3d.aspx" data-linktype="external">Windows.UI.Xaml.Media.Media3D</a></p>
+</li>
+</ul>
+<h3 id="languages-and-compilers">Languages and compilers</h3>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454060" data-linktype="external">Microsoft.CSharp.RuntimeBinder</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454060" data-linktype="external">Microsoft.VisualBasic</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454060" data-linktype="external">Microsoft.VisualBasic.CompilerServices</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454060" data-linktype="external">System.CodeDom.Compiler</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454059" data-linktype="external">System.Runtime.CompilerServices</a></p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh454059" data-linktype="external">System.Runtime.Versioning</a></p>
+</li>
+</ul>
+<h2 id="see-also">See Also</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR230232" data-linktype="external">.NET for Windows apps</a><br>
+<a href="br230301(v=vs.140).html" data-linktype="relative-path">Creating Windows Runtime Components in C# and Visual Basic</a><br>
+<a href="https://msdn.microsoft.com/en-us/library/Hh694558" data-linktype="external">.NET Framework Support for Windows Store Apps and Windows Runtime</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/br230302(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/br230302(v=vs.140)</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

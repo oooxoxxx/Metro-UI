@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart: Connecting to an online identity provider (Phone) - Quickstart: Connecting to an online identity provider (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229572(v=win.10).html">Managing user info</a><span class="oa-sep">&rsaquo;</span><span>Authentication and User Identity</span><span class="oa-sep">&rsaquo;</span><a href="hh750301(v=win.10).html">Authentication and User Identity</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a oa-ancestor" href="br229572(v=win.10).html">Managing user info</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Authentication and User Identity</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750301(v=win.10).html">Authentication and User Identity</a><ul class="oa-lvl"><li><a class="oa-a" href="hh465069(v=win.10).html">How to store user credentials</a></li><li><a class="oa-a oa-current" href="dn596094(v=win.10).html" aria-current="page">Quickstart: Connecting to an online identity provider (Phone)</a></li><li><a class="oa-a" href="dn448945(v=win.10).html">Quickstart: Connecting to an online identity provider (Windows)</a></li><li><a class="oa-a" href="dn448947(v=win.10).html">Quickstart: Sharing user certificates between Windows Store apps</a></li><li><a class="oa-a" href="dn439317(v=win.10).html">Quickstart: Using the Accounts Settings flyout pane</a></li><li><a class="oa-a" href="dn448944(v=win.10).html">How to provide fingerprint (biometric) authentication</a></li><li><a class="oa-a" href="dn456355(v=win.10).html">How to authenticate with smart cards and virtual smart cards</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Managing user contacts and appointments</span></li><li><span class="oa-a oa-nolink">Wallet for Windows Phone Store apps</span></li></ul></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Quickstart: Connecting to an online identity provider (XAML)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>This topic will show you how to connect your app to an online identity provider (such as Facebook or Twitter) that uses internet authentication and authorization protocols like OpenID or OAuth.</p>
+<p>Apps use Web authentication broker to connect to online identity providers. An app calls the <a href="https://msdn.microsoft.com/en-us/library/Dn608113" data-linktype="external"><strong>AuthenticateAndContinue</strong></a> method, which sends a request to the online identity provider, and gets back an access token that describes the provider resources to which the app has access. For reference documentation, see <a href="https://msdn.microsoft.com/en-us/library/BR227044" data-linktype="external"><strong>Windows.Security.Authentication.Web</strong></a>.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>You should be familiar with developing apps with C#, Visual Basic, or C++.</li>
+<li>You should be familiar with the authentication requirements of your online identity provider.</li>
+</ul>
+<h3 id="register-your-app-with-your-online-provider">Register your app with your online provider</h3>
+<p>You must register your app with the online identity provider to which you want to connect. You can find out how to register your app from the identity provider. After registering, the online provider typically gives you an ID and/or secret key for your app.</p>
+<h3 id="create-an-authentication-class-that-implements-iwebauthenticationcontinuable">Create an authentication class that implements IWebAuthenticationContinuable</h3>
+<p>You can give this class any name you like and place it anywhere in your project. However, it must implement the <strong>IWebAuthenticationContinuable</strong> interface. This interface contains a single method, <strong>ContinueWebAuthentication</strong>, that is critical to the authentication process. You'll learn more about how to use <strong>ContinueWebAuthentication</strong> later in this topic.</p>
+<pre><code class="lang-csharp">public class MyAuthenticationClass : IWebAuthenticationContinuable
+{
+
+}
+</code></pre>
+<h3 id="build-the-authentication-request-uri">Build the authentication request URI</h3>
+<p>The request URI consists of the address where you send the authentication request to your online provider appended with other required information, such as an app ID or secret key, a redirect URI where the user is sent after completing authentication, and the expected response type. You can find out from your provider what parameters are required.</p>
+<pre><code class="lang-csharp">public class MyAuthenticationClass : IWebAuthenticationContinuable
+{
+    public async void StartWebAuthentication()
+    {
+        string startUrl = "https://&lt;providerendpoint&gt;?client_id=&lt;clientid&gt;&amp;" + 
+            "scope=&lt;scopes&gt;&amp;response_type=token";
+        string endUrl = "http://&lt;appendpoint&gt;";
+
+        System.Uri startUri = new System.Uri(startUrl);
+        System.Uri endUri = new System.Uri(endUrl);
+    }
+}
+</code></pre>
+<h3 id="send-the-request-to-the-provider">Send the request to the provider</h3>
+<p>Call the <a href="https://msdn.microsoft.com/en-us/library/Dn608113" data-linktype="external"><strong>AuthenticateAndContinue</strong></a> method to connect to the online identity provider and get an access token. The method takes the URI constructed in the previous step as the requestUri parameter, and a URI to which you want the user to be redirected as the callbackUri parameter.</p>
+<p>The following example shows how to connect to an online identity provider.</p>
+<pre><code class="lang-csharp">public class MyAuthenticationClass : IWebAuthenticationContinuable
+{
+    public async void StartWebAuthentication()
+    {
+        string startUrl = "https://&lt;providerendpoint&gt;?client_id=&lt;clientid&gt;&amp;" + 
+            "scope=&lt;scopes&gt;&amp;response_type=token";
+        string endUrl = "http://&lt;appendpoint&gt;";
+
+        System.Uri startUri = new System.Uri(startUrl);
+        System.Uri endUri = new System.Uri(endUrl);
+        
+        WebAuthenticationBroker.AuthenticateAndContinue(startUri, endUri);
+    }
+}
+</code></pre>
+<p>By default, Web authentication broker does not allow cookies to persist. Because of this, even if the app user indicates that they want to stay logged in (for example, by selecting a check box in the provider's login dialog), they will have to login each time they want to access resources for that provider. To login with single sign-on (SSO), your online identity provider must have enabled SSO for Web authentication broker, and your app must call the overload of <a href="https://msdn.microsoft.com/en-us/library/Dn608113" data-linktype="external"><strong>AuthenticateAndContinue</strong></a> that does not take a callbackUri parameter.</p>
+<p>To support SSO, the online provider must allow you to register a redirect URI in the form ms-app://appSID, where appSID is the SID for your app. You can find your app's SID from the Windows Phone developer page for your app, or by calling the <a href="https://msdn.microsoft.com/en-us/library/BR212069" data-linktype="external"><strong>WebAuthenticationBroker.GetCurrentApplicationCallbackUri</strong></a> method.</p>
+<p>The following example shows how to connect to an online identity provider with SSO.</p>
+<pre><code class="lang-csharp">public class MyAuthenticationClass : IWebAuthenticationContinuable
+{
+    public async void StartWebAuthentication()
+    {
+        string startUrl = "https://&lt;providerendpoint&gt;?client_id=&lt;clientid&gt;&amp;" + 
+            "scope=&lt;scopes&gt;&amp;response_type=token";
+
+        System.Uri startUri = new System.Uri(startUrl);
+        
+        WebAuthenticationBroker.AuthenticateAndContinue(startUri);
+    }
+}
+</code></pre>
+<h3 id="continue-your-app">Continue your app</h3>
+<p>Authentication on Windows Phone 8.1 is handled differently than it is on Windows&nbsp;8.1. Because connecting to an online identity provider can be a memory-intensive process, the system suspends your app for the duration of the authentication operation. On lower-memory devices, your app might even be terminated. When the operation completes, your app is automatically reactivated and the authentication results returned as part of your app's <a href="https://msdn.microsoft.com/en-us/library/BR242330" data-linktype="external"><strong>Application.OnActivated</strong></a> event args.</p>
+<p>In order to effectively suspend, reactivate, and continue your app after calling <a href="https://msdn.microsoft.com/en-us/library/Dn608113" data-linktype="external"><strong>AuthenticateAndContinue</strong></a>, the use of two special helper classes —<strong>SuspensionManager</strong> and <strong>ContinuationManager</strong>— is required. To learn how to use these classes, see <a href="dn631755(v=win.10).html" data-linktype="relative-path">How to continue your Windows Phone Store app after calling an <strong>AndContinue</strong> method</a>. Then proceed to the next step.</p>
+<h3 id="create-the-continuewebauthentication-method-to-process-the-authentication-results">Create the <strong>ContinueWebAuthentication</strong> method to process the authentication results</h3>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>The following step assumes you have continued your app using the <strong>SuspensionManager</strong> and <strong>ContinuationManager</strong> helper classes described in the previous step. Be sure to read <a href="dn631755(v=win.10).html" data-linktype="relative-path">How to continue your Windows Phone Store app after calling an <strong>AndContinue</strong> method</a> before proceeding.</p>
+<p>After your app is continued by the <strong>ContinuationManager</strong>, call the <strong>ContinueWebAuthentication</strong> method required by the <strong>IWebAuthenticationContinuable</strong> interface to process the results of the authentication process. This method should be placed in the same class you called <a href="https://msdn.microsoft.com/en-us/library/Dn608113" data-linktype="external"><strong>AuthenticateAndContinue</strong></a> from.</p>
+<p>The following example shows how to use <strong>ContinueWebAuthentication</strong> to process results from the web authentication broker.</p>
+<pre><code class="lang-csharp">public class MyAuthenticationClass : IWebAuthenticationContinuable
+{
+    public async void StartWebAuthentication()
+    {
+        string startUrl = "https://&lt;providerendpoint&gt;?client_id=&lt;clientid&gt;&amp;" + 
+            "scope=&lt;scopes&gt;&amp;response_type=token";
+
+        System.Uri startUri = new System.Uri(startUrl);
+        
+        WebAuthenticationBroker.AuthenticateAndContinue(startUri);
+    }
+    
+    public async void ContinueWebAuthentication(
+        WebAuthenticationBrokerContinuationEventArgs args)
+    {
+        WebAuthenticationResult result = args.WebAuthenticationResult;
+        string output; 
+        
+        // Process the authentication result    
+        switch (result.ResponseStatus) 
+        {
+            case WebAuthenticationStatus.Success:           
+                // Parse the token out of the authentication response
+                output = result.ResponseData; 
+                // Do something with the results token
+                break;
+            case WebAuthenticationStatus.UserCancel:
+                // Handle user cancel
+                break;
+            case WebAuthenticationStatus.ErrorHttp:
+                // Http error
+                output = WebAuthenticationStatus.ResponseErrorDetail.ToString(); 
+                break;
+            default:
+                break;
+        }
+    }
+}
+</code></pre>
+<h2 id="summary">Summary</h2>
+<p>In this topic, we showed how to connect to an online identity provider.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn596094(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn596094(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn596094(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard interactions - Responding to keyboard interactions (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><span>Responding to user interaction</span><span class="oa-sep">&rsaquo;</span><a href="hh465397(v=win.10).html">Responding to user interaction</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-ancestor oa-nolink">Responding to user interaction</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465397(v=win.10).html">Responding to user interaction</a><ul class="oa-lvl"><li><a class="oa-a" href="jj883700(v=win.10).html">Gestures, manipulations, and interactions</a></li><li><a class="oa-a" href="dn297197(v=win.10).html">How users interact with input devices</a></li><li><a class="oa-a oa-current" href="hh868246(v=win.10).html" aria-current="page">Keyboard interactions</a></li><li><a class="oa-a" href="hh994936(v=win.10).html">Mouse interactions</a></li><li><a class="oa-a" href="jj883711(v=win.10).html">Pen and stylus interactions</a></li><li><a class="oa-a" href="dn297198(v=win.10).html">Touchpad interactions</a></li><li><a class="oa-a" href="dn630426(v=win.10).html">Speech interactions</a></li><li><a class="oa-a" href="dn974230(v=win.10).html">Cortana interactions</a></li><li><a class="oa-a" href="jj150606(v=win.10).html">Quickstart: Pointers</a></li><li><a class="oa-a" href="hh465387(v=win.10).html">Quickstart: Touch input</a></li><li><a class="oa-a" href="hh868250(v=win.10).html">Quickstart: Identifying pointer devices</a></li></ul></li></ul></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Responding to keyboard interactions (XAML)</h1>
+
+					<p>Respond to keystroke actions from a hardware or touch keyboard in your apps using both keyboard and class event handlers.</p>
+<p><strong>Important</strong>&nbsp;&nbsp;</p>
+<p>Some Windows Runtime controls handle input events internally. In these cases, it might appear that an input event doesn't occur because your event listener doesn't invoke the associated handler. Typically, this subset of keys is processed by the class handler to provide built in support of basic keyboard accessibility. For example, the <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a> class overrides the <a href="https://msdn.microsoft.com/en-us/library/BR209431" data-linktype="external"><strong>OnKeyDown</strong></a> events for both the Space key and the Enter key (as well as <a href="https://msdn.microsoft.com/en-us/library/BR209454" data-linktype="external"><strong>OnPointerPressed</strong></a>) and routes them to the <a href="https://msdn.microsoft.com/en-us/library/BR227737" data-linktype="external"><strong>Click</strong></a> event of the control. When a key press is handled by the control class, the <a href="https://msdn.microsoft.com/en-us/library/BR208941" data-linktype="external"><strong>KeyDown</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> events are not raised.</p>
+<p>This provides a built-in keyboard equivalent for invoking the button, similar to tapping it with a finger or clicking it with a mouse. Keys other than Space or Enter still fire <a href="https://msdn.microsoft.com/en-us/library/BR208941" data-linktype="external"><strong>KeyDown</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> events. See <a href="hh758286(v=win.10).html" data-linktype="relative-path">Events and routed events overview</a> for more info on how class-based handling of events works (specifically, Input event handlers in controls).</p>
+<p>&nbsp;</p>
+<p><strong>Tip</strong>&nbsp;&nbsp;The info in this topic is specific to developing apps using C++, C#, or Visual Basic.</p>
+<p>See <a href="hh700405(v=win.10).html" data-linktype="external">Responding to keyboard interactions (HTML)</a> for apps using JavaScript.</p>
+<p>&nbsp;</p>
+<p><strong>Prerequisites:</strong> Have a look through these topics to get familiar with the technologies discussed here.</p>
+<p><a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Store app using C# or Visual Basic</a></p>
+<p><a href="hh974580(v=win.10).html" data-linktype="relative-path">Create your first Windows Store app using C++</a></p>
+<p><a href="br229583(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Store apps using C# or Visual Basic</a></p>
+<p><a href="hh700360(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Store apps using C++</a></p>
+<p>Learn about events with <a href="hh758286(v=win.10).html" data-linktype="relative-path">Events and routed events overview</a></p>
+<p><strong>App features, start to finish:</strong> Explore this functionality in more depth as part of our <a href="dn263202(v=win.10).html" data-linktype="external">App features, start to finish</a> series</p>
+<p><a href="dn263193(v=win.10).html" data-linktype="relative-path">User interaction, start to finish (XAML)</a></p>
+<p><a href="dn535959(v=win.10).html" data-linktype="relative-path">User interaction customization, start to finish (XAML)</a></p>
+<p><strong>User experience guidelines:</strong></p>
+<p>The platform control libraries (<a href="hh465453(v=win.10).html" data-linktype="external">HTML</a> and <a href="hh465351(v=win.10).html" data-linktype="relative-path">XAML</a>) provide the full user interaction experience, including standard interactions, animated physics effects, and visual feedback. If you don't need customized interaction support, use these built-in controls.</p>
+<p>If the platform controls are not sufficient, these user interaction guidelines can help you provide a compelling and immersive interaction experience that is consistent across input modes. These guidelines are primarily focused on touch input, but they are still relevant for touchpad, mouse, keyboard, and stylus input.</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh465370" data-linktype="external">Guidelines for common user interactions</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh465307" data-linktype="external">Guidelines for optical zoom and resizing</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh465310" data-linktype="external">Guidelines for panning</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh465315" data-linktype="external">Guidelines for rotation</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh465319" data-linktype="external">Guidelines for Semantic Zoom</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh465342" data-linktype="external">Guidelines for visual feedback</a></li>
+</ul>
+<p><strong>Samples:</strong> See this functionality in action in our <a href="https://go.microsoft.com/fwlink/p/?linkid=264996" data-linktype="external">app samples</a>.</p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=226855" data-linktype="external">Input sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=231530" data-linktype="external">Input: Device capabilities sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=246019" data-linktype="external">Input: Touch keyboard sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=231633" data-linktype="external">Responding to the appearance of the on-screen keyboard sample</a></p>
+<h2 id="overview">Overview</h2>
+<p>Keyboard input is an important part of the overall user interaction experience for apps. The keyboard is indispensable to people with certain disabilities or users who just consider it a more efficient way to interact with an app. For example, users should be able to navigate your app by using Tab and arrow keys, activate UI elements by using Spacebar and Enter, and access commands by using keyboard shortcuts.</p>
+<p>A well-designed keyboard UI is an important aspect of software accessibility. It enables users with vision impairments or who have certain motor disabilities to navigate an app and interact with its features. Such users might be unable to operate a mouse and instead rely on various assistive technologies such as keyboard enhancement tools, on-screen keyboards, screen enlargers, screen readers, and voice input utilities.</p>
+<p>The most common type of keyboard is the external, hardware keyboard that is physically connected to a device. In addition to a hardware keyboard, Windows&nbsp;8 provides two software keyboards:</p>
+<ul>
+<li><p><strong>Note</strong>&nbsp;&nbsp;Windows:</p>
+<p>The On-Screen Keyboard is a visual, software keyboard that you can use instead of the physical keyboard to type and enter data using touch, mouse, pen/stylus or other pointing device (a touch screen is not required). The On-Screen Keyboard is provided for systems that don't have a physical keyboard, or for users whose mobility impairments prevent them from using traditional physical input devices. The On-Screen Keyboard emulates most, if not all, the functionality of a hardware keyboard.</p>
+<p><img src="images/hh868246.on-screen_keyboard(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p><strong>Note</strong>&nbsp;&nbsp;Windows:</p>
+<p>The touch keyboard is a visual, software keyboard used for text entry with touch input. The touch keyboard is not a replacement for the On-Screen Keyboard as it is used for text input only (it doesn't emulate the hardware keyboard) and appears only when a text field or other editable text control gets focus.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;the On-Screen Keyboard has priority over the touch keyboard, which won't be shown if the On-Screen Keyboard is present.</p>
+<p>&nbsp;</p>
+<p>Here are examples of the touch keyboard. The first image is the default layout, the second is the thumb layout (which might not be available in all languages).</p>
+<p><img src="images/hh868246.touch_keyboard_standard(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p><img src="images/hh868246.touch_keyboard_thumb(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ul>
+<h2 id="keyboard-events">Keyboard events</h2>
+<p>The following keyboard events can occur for both hardware and touch keyboards.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Event</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR208941" data-linktype="external"><strong>KeyDown</strong></a></td>
+<td>Occurs when a key is pressed.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a></td>
+<td>Occurs when a key is released.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="keyboard-events-and-focus">Keyboard events and focus</h3>
+<p>Controls in your UI generate keyboard events only when they have input focus. An individual control gains focus when the user clicks or taps directly on that control in the layout, or uses the Tab key to step into a tab sequence within the content area.</p>
+<p>You can also call a control's <a href="https://msdn.microsoft.com/en-us/library/Hh702161" data-linktype="external"><strong>Focus</strong></a> method to force focus. This is necessary when you implement shortcut keys, because keyboard focus is not set by default when your UI loads. For more info, see the Shortcut keys example later in this topic.</p>
+<p>For a control to receive input focus, it must be enabled, visible, and have <a href="https://msdn.microsoft.com/en-us/library/BR209422" data-linktype="external"><strong>IsTabStop</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR208933" data-linktype="external"><strong>HitTestVisible</strong></a> property values of <strong>true</strong>. This is the default state for most controls. When a control has input focus, it can raise and respond to keyboard input events as described later in this topic. You can also respond to a control that is receiving or losing focus by handling the <a href="https://msdn.microsoft.com/en-us/library/BR208927" data-linktype="external"><strong>GotFocus</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR208943" data-linktype="external"><strong>LostFocus</strong></a> events.</p>
+<p>By default, the tab sequence of controls is the order in which they appear in the XAML. However, you can modify this order by using the <a href="https://msdn.microsoft.com/en-us/library/BR209461" data-linktype="external"><strong>TabIndex</strong></a> property. For more info, see <a href="hh868161(v=win.10).html" data-linktype="relative-path">Implementing keyboard accessibility</a>.</p>
+<h2 id="keyboard-event-handlers">Keyboard event handlers</h2>
+<p>An input event handler implements a delegate that provides the following information:</p>
+<ul>
+<li>The sender of the event. The sender reports the object where the event handler is attached.</li>
+<li>Event data. For keyboard events, that data will be an instance of <a href="https://msdn.microsoft.com/en-us/library/Hh943072" data-linktype="external"><strong>KeyRoutedEventArgs</strong></a>. The delegate for handlers is <a href="https://msdn.microsoft.com/en-us/library/BR227904" data-linktype="external"><strong>KeyEventHandler</strong></a>. The most relevant properties of <strong>KeyRoutedEventArgs</strong> for most handler scenarios are <a href="https://msdn.microsoft.com/en-us/library/Hh943074" data-linktype="external"><strong>Key</strong></a> and possibly <a href="https://msdn.microsoft.com/en-us/library/Hh943075" data-linktype="external"><strong>KeyStatus</strong></a>.</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR208810" data-linktype="external"><strong>OriginalSource</strong></a>. Because the keyboard events are routed events, the event data provides <strong>OriginalSource</strong>. If you deliberately allow events to bubble up through an object tree, <strong>OriginalSource</strong> is sometimes the object of concern rather than sender. However, that depends on your design. For more information on how you might use <strong>OriginalSource</strong> rather than sender, see the "Keyboard Routed Events" section of this topic, or <a href="hh758286(v=win.10).html" data-linktype="relative-path">Events and routed events overview</a>.</li>
+</ul>
+<h3 id="attaching-a-keyboard-event-handler">Attaching a keyboard event handler</h3>
+<p>You can attach keyboard event-handler functions for any object that includes the event as a member. This includes any <a href="https://msdn.microsoft.com/en-us/library/BR208911" data-linktype="external"><strong>UIElement</strong></a> derived class. The following XAML example shows how to attach handlers for the <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> event for a <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a>.</p>
+<pre><code class="lang-xaml">&lt;Grid KeyUp="Grid_KeyUp"&gt;
+  ...
+&lt;/Grid&gt;
+</code></pre>
+<p>You can also attach an event handler in code. For more info, see <a href="hh758286(v=win.10).html" data-linktype="relative-path">Events and routed events overview</a>.</p>
+<h3 id="defining-a-keyboard-event-handler">Defining a keyboard event handler</h3>
+<p>The following example shows the incomplete event handler definition for the <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> event handler that was attached in the preceding example.</p>
+<pre><code class="lang-csharp">void Grid_KeyUp(object sender, KeyRoutedEventArgs e)
+{
+    //handling code here
+}
+</code></pre>
+<pre><code>Private Sub Grid_KeyUp(ByVal sender As Object, ByVal e As KeyRoutedEventArgs)
+    'handling code here
+End Sub
+</code></pre>
+<pre><code class="lang-cpp">void MyProject::MainPage::Grid_KeyUp(
+  Platform::Object^ sender,
+  Windows::UI::Xaml::Input::KeyRoutedEventArgs^ e)
+{//handling code here}
+</code></pre>
+<h3 id="using-keyroutedeventargs">Using KeyRoutedEventArgs</h3>
+<p>All keyboard events use <a href="https://msdn.microsoft.com/en-us/library/Hh943072" data-linktype="external"><strong>KeyRoutedEventArgs</strong></a> for event data, and <strong>KeyRoutedEventArgs</strong> contains the following properties:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh943074" data-linktype="external"><strong>Key</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh943075" data-linktype="external"><strong>KeyStatus</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh943073" data-linktype="external"><strong>Handled</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR208810" data-linktype="external"><strong>OriginalSource</strong></a> (inherited from <a href="https://msdn.microsoft.com/en-us/library/BR208809" data-linktype="external"><strong>RoutedEventArgs</strong></a>)</li>
+</ul>
+<h3 id="key">Key</h3>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/BR208941" data-linktype="external"><strong>KeyDown</strong></a> event is raised if a key is pressed. Likewise, <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> is raised if a key is released. Usually you listen to the events to process a specific key value. To determine which key is pressed or released, check the <a href="https://msdn.microsoft.com/en-us/library/Hh943074" data-linktype="external"><strong>Key</strong></a> value in the event data. <strong>Key</strong> returns a <a href="https://msdn.microsoft.com/library/br241812" data-linktype="external"><strong>VirtualKey</strong></a> value. The <strong>VirtualKey</strong> enumeration includes all the supported keys.</p>
+<h3 id="modifier-keys">Modifier keys</h3>
+<p><strong>Note</strong>&nbsp;&nbsp;Windows:</p>
+<p>Modifier keys are keys such as Ctrl or Shift that users typically press in combination with other keys. Your app can use these combinations as keyboard shortcuts to invoke app commands.</p>
+<p>You detect shortcut key combinations by using code in your <a href="https://msdn.microsoft.com/en-us/library/BR208941" data-linktype="external"><strong>KeyDown</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> event handlers. You can then track the pressed state of the modifier keys you are interested in. When a keyboard event occurs for a non-modifier key, you can check whether a modifier key is in the pressed state at the same time.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The Alt key is represented by the <strong>VirtualKey.Menu</strong> value.</p>
+<p>&nbsp;</p>
+<h2 id="shortcut-keys-example">Shortcut keys example</h2>
+<p><strong>Note</strong>&nbsp;&nbsp;Windows:</p>
+<p>The following example demonstrates how to implement shortcut keys. In this example, users can control media playback using Play, Pause, and Stop buttons or Ctrl+P, Ctrl+A, and Ctrl+S keyboard shortcuts. The button XAML shows the shortcuts by using tooltips and <a href="https://msdn.microsoft.com/en-us/library/BR209081" data-linktype="external"><strong>AutomationProperties</strong></a> properties in the button labels. This self-documentation is important to increase the usability and accessibility of your app. For more info, see <a href="hh868161(v=win.10).html" data-linktype="relative-path">Implementing keyboard accessibility</a>.</p>
+<p>Note also that the page sets input focus to itself when it is loaded. Without this step, no control has initial input focus, and the app does not raise input events until the user sets the input focus manually (for example, by tabbing to or clicking a control).</p>
+<pre><code class="lang-xaml">&lt;Grid KeyDown="Grid_KeyDown"&gt;
+
+  &lt;Grid.RowDefinitions&gt;
+    &lt;RowDefinition Height="Auto" /&gt;
+    &lt;RowDefinition Height="Auto" /&gt;
+  &lt;/Grid.RowDefinitions&gt;
+
+  &lt;MediaElement x:Name="DemoMovie" Source="xbox.wmv" 
+    Width="500" Height="500" Margin="20" HorizontalAlignment="Center" /&gt;
+
+  &lt;StackPanel Grid.Row="1" Margin="10"
+    Orientation="Horizontal" HorizontalAlignment="Center"&gt;
+
+    &lt;Button x:Name="PlayButton" Click="MediaButton_Click"
+      ToolTipService.ToolTip="Shortcut key: Ctrl+P"
+      AutomationProperties.AcceleratorKey="Control P"&gt;
+      &lt;TextBlock&gt;Play&lt;/TextBlock&gt;
+    &lt;/Button&gt;
+
+    &lt;Button x:Name="PauseButton" Click="MediaButton_Click"
+      ToolTipService.ToolTip="Shortcut key: Ctrl+A" 
+      AutomationProperties.AcceleratorKey="Control A"&gt;
+      &lt;TextBlock&gt;Pause&lt;/TextBlock&gt;
+    &lt;/Button&gt;
+
+    &lt;Button x:Name="StopButton" Click="MediaButton_Click"
+      ToolTipService.ToolTip="Shortcut key: Ctrl+S" 
+      AutomationProperties.AcceleratorKey="Control S"&gt;
+      &lt;TextBlock&gt;Stop&lt;/TextBlock&gt;
+    &lt;/Button&gt;
+
+  &lt;/StackPanel&gt;
+
+&lt;/Grid&gt;
+</code></pre>
+<pre><code class="lang-cpp">//showing implementations but not header definitions
+void MainPage::OnNavigatedTo(NavigationEventArgs^ e)
+{
+    (void) e;    // Unused parameter
+    this-&gt;Loaded+=ref new RoutedEventHandler(this,&amp;MainPage::ProgrammaticFocus);
+}
+void MainPage::ProgrammaticFocus(Object^ sender, RoutedEventArgs^ e) {
+    this-&gt;Focus(Windows::UI::Xaml::FocusState::Programmatic);
+}
+
+void KeyboardSupport::MainPage::MediaButton_Click(Platform::Object^ sender, Windows::UI::Xaml::RoutedEventArgs^ e)
+{
+    FrameworkElement^ fe = safe_cast&lt;FrameworkElement^&gt;(sender);
+    if (fe-&gt;Name == "PlayButton") {DemoMovie-&gt;Play();}
+    if (fe-&gt;Name == "PauseButton") {DemoMovie-&gt;Pause();}
+    if (fe-&gt;Name == "StopButton") {DemoMovie-&gt;Stop();}
+}
+
+
+void KeyboardSupport::MainPage::Grid_KeyDown(Platform::Object^ sender, Windows::UI::Xaml::Input::KeyRoutedEventArgs^ e)
+{
+    if (e-&gt;Key == VirtualKey::Control) isCtrlKeyPressed = true;
+}
+
+
+void KeyboardSupport::MainPage::Grid_KeyUp(Platform::Object^ sender, Windows::UI::Xaml::Input::KeyRoutedEventArgs^ e)
+{
+    if (e-&gt;Key == VirtualKey::Control) isCtrlKeyPressed = true;
+    else if (isCtrlKeyPressed) {
+        if (e-&gt;Key==VirtualKey::P) {
+            DemoMovie-&gt;Play();
+        }
+        if (e-&gt;Key==VirtualKey::A) {DemoMovie-&gt;Pause();}
+        if (e-&gt;Key==VirtualKey::S) {DemoMovie-&gt;Stop();}
+    }
+}
+</code></pre>
+<pre><code class="lang-csharp">protected override void OnNavigatedTo(NavigationEventArgs e)
+{
+    // Set the input focus to ensure that keyboard events are raised.
+    this.Loaded += delegate { this.Focus(FocusState.Programmatic); };
+}
+
+private void Grid_KeyUp(object sender, KeyRoutedEventArgs e)
+{
+    if (e.Key == VirtualKey.Control) isCtrlKeyPressed = false;
+}
+
+private void Grid_KeyDown(object sender, KeyRoutedEventArgs e)
+{
+    if (e.Key == VirtualKey.Control) isCtrlKeyPressed = true;
+    else if (isCtrlKeyPressed)
+    {
+        switch (e.Key)
+        {
+            case VirtualKey.P: DemoMovie.Play(); break;
+            case VirtualKey.A: DemoMovie.Pause(); break;
+            case VirtualKey.S: DemoMovie.Stop(); break;
+        }
+    }
+}
+
+private void MediaButton_Click(object sender, RoutedEventArgs e)
+{
+    switch ((sender as Button).Name)
+    {
+        case "PlayButton": DemoMovie.Play(); break;
+        case "PauseButton": DemoMovie.Pause(); break;
+        case "StopButton": DemoMovie.Stop(); break;
+    }
+}
+</code></pre>
+<pre><code>Private isCtrlKeyPressed As Boolean
+Protected Overrides Sub OnNavigatedTo(e As Navigation.NavigationEventArgs)
+
+End Sub
+
+Private Sub Grid_KeyUp(sender As Object, e As KeyRoutedEventArgs)
+    If e.Key = Windows.System.VirtualKey.Control Then
+        isCtrlKeyPressed = False
+    End If
+End Sub
+
+Private Sub Grid_KeyDown(sender As Object, e As KeyRoutedEventArgs)
+    If e.Key = Windows.System.VirtualKey.Control Then isCtrlKeyPressed = True
+    If isCtrlKeyPressed Then
+        Select Case e.Key
+            Case Windows.System.VirtualKey.P
+                DemoMovie.Play()
+            Case Windows.System.VirtualKey.A
+                DemoMovie.Pause()
+            Case Windows.System.VirtualKey.S
+                DemoMovie.Stop()
+        End Select
+    End If
+End Sub
+
+Private Sub MediaButton_Click(sender As Object, e As RoutedEventArgs)
+    Dim fe As FrameworkElement = CType(sender, FrameworkElement)
+    Select Case fe.Name
+        Case "PlayButton"
+            DemoMovie.Play()
+        Case "PauseButton"
+            DemoMovie.Pause()
+        Case "StopButton"
+            DemoMovie.Stop()
+    End Select
+End Sub
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;Setting <a href="https://msdn.microsoft.com/en-us/library/Hh759762" data-linktype="external"><strong>AutomationProperties.AcceleratorKey</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/Hh759763" data-linktype="external"><strong>AutomationProperties.AccessKey</strong></a> in XAML provides string information, which documents the shortcut key for invoking that particular action. The information is captured by Microsoft UI Automation clients such as Narrator, and is typically provided directly to the user. Setting <strong>AutomationProperties.AcceleratorKey</strong> or <strong>AutomationProperties.AccessKey</strong> does not have any action on its own. You will still need to attach handlers for <a href="https://msdn.microsoft.com/en-us/library/BR208941" data-linktype="external"><strong>KeyDown</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> events in order to actually implement the keyboard shortcut behavior in your app. Also, the underline text decoration for an access key is not provided automatically. You must explicitly underline the text for the specific key in your mnemonic as inline <a href="https://msdn.microsoft.com/en-us/library/BR209982" data-linktype="external"><strong>Underline</strong></a> formatting if you wish to show underlined text in the UI.</p>
+<p>&nbsp;</p>
+<h2 id="keyboard-routed-events">Keyboard routed events</h2>
+<p>Certain events are routed events, including <a href="https://msdn.microsoft.com/en-us/library/BR208941" data-linktype="external"><strong>KeyDown</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a>. Routed events use the bubbling routing strategy. The bubbling routing strategy means that an event originates from a child object and is then routed up to successive parent objects in the object tree. This presents another opportunity to handle the same event and interact with the same event data.</p>
+<p>Consider the following XAML example, which handles <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> events for a <a href="https://msdn.microsoft.com/en-us/library/BR209267" data-linktype="external"><strong>Canvas</strong></a> and two <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a> objects. In this case, if you release a key while focus is held by either <strong>Button</strong> object, it raises the <strong>KeyUp</strong> event. The event is then bubbled up to the parent <strong>Canvas</strong>.</p>
+<pre><code class="lang-xaml">&lt;StackPanel KeyUp="StackPanel_KeyUp"&gt;
+  &lt;Button Name="ButtonA" Content="Button A"/&gt;
+  &lt;Button Name="ButtonB" Content="Button B"/&gt;
+  &lt;TextBlock Name="statusTextBlock"/&gt;
+&lt;/StackPanel&gt;
+</code></pre>
+<p>The following example shows how to implement the <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> event handler for the corresponding XAML content in the preceding example.</p>
+<pre><code class="lang-csharp">void StackPanel_KeyUp(object sender, KeyRoutedEventArgs e)
+{
+    statusTextBlock.Text = String.Format(
+        "The key {0} was pressed while focus was on {1}",
+        e.Key.ToString(), (e.OriginalSource as FrameworkElement).Name);
+}
+</code></pre>
+<p>Notice the use of the <a href="https://msdn.microsoft.com/en-us/library/BR208810" data-linktype="external"><strong>OriginalSource</strong></a> property in the preceding handler. Here, <strong>OriginalSource</strong> reports the object that raised the event. The object could not be the <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> because the <strong>StackPanel</strong> is not a control and cannot have focus. Only one of the two buttons within the <strong>StackPanel</strong> could possibly have raised the event, but which one? You use <strong>OriginalSource</strong> to distinguish the actual event source object, if you are handling the event on a parent object.</p>
+<h3 id="the-handled-property-in-event-data">The Handled property in event data</h3>
+<p>Depending on your event handling strategy, you might want only one event handler to react to a bubbling event. For instance, if you have a specific <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> handler attached to one of the <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a> controls, it would have the first opportunity to handle that event. In this case, you might not want the parent panel to also handle the event. For this scenario, you can use the <a href="https://msdn.microsoft.com/en-us/library/Hh943073" data-linktype="external"><strong>Handled</strong></a> property in the event data.</p>
+<p>The purpose of the <a href="https://msdn.microsoft.com/en-us/library/Hh943073" data-linktype="external"><strong>Handled</strong></a> property in a routed event data class is to report that another handler you registered earlier on the event route has already acted. This influences the behavior of the routed event system. When you set <strong>Handled</strong> to <strong>true</strong> in an event handler, that event stops routing and is not sent to successive parent elements.</p>
+<h3 id="addhandler-and-already-handled-keyboard-events">AddHandler and already-handled keyboard events</h3>
+<p>You can use a special technique for attaching handlers that can act on events that you already marked as handled. This technique uses the <a href="https://msdn.microsoft.com/en-us/library/Hh702399" data-linktype="external"><strong>AddHandler</strong></a> method to register a handler, rather than using XAML attributes or language-specific syntax for adding handlers, such as += in C#. A limitation of this technique in general is that the <strong>AddHandler</strong> API takes a parameter of type <a href="https://msdn.microsoft.com/en-us/library/BR208808" data-linktype="external"><strong>RoutedEvent</strong></a> that identifies the routed event in question. Not all routed events provide a <strong>RoutedEvent</strong> identifier, and this consideration thus affects which routed events can still be handled in the <a href="https://msdn.microsoft.com/en-us/library/Hh943073" data-linktype="external"><strong>Handled</strong></a> case. The <a href="https://msdn.microsoft.com/en-us/library/BR208941" data-linktype="external"><strong>KeyDown</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> events have routed event identifiers (<a href="https://msdn.microsoft.com/en-us/library/Hh702416" data-linktype="external"><strong>KeyDownEvent</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh702418" data-linktype="external"><strong>KeyUpEvent</strong></a>) on <a href="https://msdn.microsoft.com/en-us/library/BR208911" data-linktype="external"><strong>UIElement</strong></a>. However, other events such as <a href="https://msdn.microsoft.com/en-us/library/BR209706" data-linktype="external"><strong>TextBox.TextChanged</strong></a> do not have routed event identifiers and thus cannot be used with the <strong>AddHandler</strong> technique.</p>
+<h2 id="commanding">Commanding</h2>
+<p>A small number of UI elements provide built-in support for commanding. Commanding uses input-related routed events in its underlying implementation. It enables processing of related UI input, such as a certain pointer action or a specific accelerator key, by invoking a single command handler.</p>
+<p>If commanding is available for a UI element, consider using its commanding APIs instead of any discrete input events. For more info, see <a href="https://msdn.microsoft.com/en-us/library/BR227740" data-linktype="external"><strong>ButtonBase.Command</strong></a>.</p>
+<p>You can also implement <a href="https://msdn.microsoft.com/en-us/library/BR227885" data-linktype="external"><strong>ICommand</strong></a> to encapsulate command functionality that you invoke from ordinary event handlers. This enables you to use commanding even when there is no <strong>Command</strong> property available.</p>
+<h2 id="text-input-and-controls">Text input and controls</h2>
+<p>Certain controls react to keyboard events with their own handling. For instance, <a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a> is a control that is designed to capture and then visually represent text that was entered by using the keyboard. It uses <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR208941" data-linktype="external"><strong>KeyDown</strong></a> in its own logic to capture keystrokes, then also raises its own <a href="https://msdn.microsoft.com/en-us/library/BR209706" data-linktype="external"><strong>TextChanged</strong></a> event if the text actually changed.</p>
+<p>You can still generally add handlers for <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR208941" data-linktype="external"><strong>KeyDown</strong></a> to a <a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a>, or any related control that is intended to process text input. However, as part of its intended design, a control might not respond to all key values that are directed to it through key events. Behavior is specific to each control.</p>
+<p>As an example, <a href="https://msdn.microsoft.com/en-us/library/BR227736" data-linktype="external"><strong>ButtonBase</strong></a> (the base class for <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a>) processes <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> so that it can check for the Spacebar or Enter key. <strong>ButtonBase</strong> considers <strong>KeyUp</strong> equivalent to a mouse left button down for purposes of raising a <a href="https://msdn.microsoft.com/en-us/library/BR227737" data-linktype="external"><strong>Click</strong></a> event. This processing of the event is accomplished when <strong>ButtonBase</strong> overrides the virtual method <a href="https://msdn.microsoft.com/en-us/library/BR209432" data-linktype="external"><strong>OnKeyUp</strong></a>. In its implementation, it sets <a href="https://msdn.microsoft.com/en-us/library/Hh943073" data-linktype="external"><strong>Handled</strong></a> to <strong>true</strong>. The result is that any parent of a button that is listening for a key event, in the case of a Spacebar, would not receive the already-handled event for its own handlers.</p>
+<p>Another example is <a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a>. Some keys, such as the ARROW keys, are not considered text by <strong>TextBox</strong> and are instead considered specific to the control UI behavior. The <strong>TextBox</strong> marks these event cases as handled.</p>
+<p>Custom controls can implement their own similar override behavior for key events by overriding <a href="https://msdn.microsoft.com/en-us/library/BR209431" data-linktype="external"><strong>OnKeyDown</strong></a> / <a href="https://msdn.microsoft.com/en-us/library/BR209432" data-linktype="external"><strong>OnKeyUp</strong></a>. If your custom control processes specific accelerator keys, or has control or focus behavior that is similar to the scenario described for <a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a>, you should place this logic in your own <strong>OnKeyDown</strong> / <strong>OnKeyUp</strong> overrides.</p>
+<h2 id="the-touch-keyboard">The touch keyboard</h2>
+<p>Text input controls provide automatic support for the touch keyboard. When the user sets the input focus to a text control by using touch input, the touch keyboard appears automatically. When the input focus is not on a text control, the touch keyboard is hidden.</p>
+<p>When the touch keyboard appears, it automatically repositions your UI to ensure that the focused element remains visible. This can cause other important areas of your UI to move off screen. However, you can disable the default behavior and make your own UI adjustments when the touch keyboard appears. For more info, see <a href="https://go.microsoft.com/fwlink/p/?linkid=231633" data-linktype="external">Responding to the appearance of the on-screen keyboard sample</a>.</p>
+<p>If you create a custom control that requires text input, but does not derive from a standard text input control, you can add touch keyboard support by implementing the correct UI Automation control patterns. For more info, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=246019" data-linktype="external">Touch keyboard sample</a>.</p>
+<p>Key presses on the touch keyboard raise <a href="https://msdn.microsoft.com/en-us/library/BR208941" data-linktype="external"><strong>KeyDown</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR208942" data-linktype="external"><strong>KeyUp</strong></a> events just like key presses on hardware keyboards. However, the touch keyboard will not raise input events for Ctrl+A, Ctrl+Z, Ctrl+X, Ctrl+C, and Ctrl+V, which are reserved for text manipulation in the input control.</p>
+<h2 id="user-experience-guidelines-for-supporting-keyboard-interactions">User experience guidelines for supporting keyboard interactions</h2>
+<p>Here are some guidelines for supporting keyboard interactions.</p>
+<h3 id="general">General</h3>
+<ul>
+<li><p><strong>Note</strong>&nbsp;&nbsp;Windows:</p>
+<p>Users should be able to accomplish all tasks supported by your app using only the hardware keyboard or the On-Screen Keyboard.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The touch keyboard is used for text input only, not for app or system commands.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>When your app starts, set initial keyboard focus on the element that users will intuitively (or most likely) interact with first. Typically, the most appropriate location is the main content view of the app so that a user can immediately scroll the content using the arrow keys. For more info on setting focus to specific controls, see <a href="https://msdn.microsoft.com/en-us/library/Hh702161" data-linktype="external"><strong>Focus</strong></a>.</p>
+</li>
+<li><p><strong>Note</strong>&nbsp;&nbsp;Windows:</p>
+<p>Make sure the Tab and arrows keys move through content in a logical order.</p>
+</li>
+<li><p>Set the <a href="https://msdn.microsoft.com/en-us/library/BR209461" data-linktype="external"><strong>TabIndex</strong></a> property to a value that is greater than or equal to 0 for all interactive UI elements that are not in the tab order by default. Setting the <strong>TabIndex</strong> property is important because screen reader users navigate among interactive UI elements by using the Tab key.</p>
+</li>
+<li><p><strong>Note</strong>&nbsp;&nbsp;Windows:</p>
+<p>Use the arrow keys as keyboard shortcuts for proper inner navigation among child elements of composite elements. If tree view nodes have separate child elements for handling expand–collapse and node activation, use the left and right arrow keys to provide keyboard expand–collapse functionality.</p>
+</li>
+<li><p>Ensure that each UI element that can be clicked can also be invoked with the keyboard.</p>
+</li>
+<li><p><strong>Note</strong>&nbsp;&nbsp;Windows:</p>
+<p>Implement keyboard shortcuts for key app functionality. (A shortcut is a key combination that enhances productivity by providing an efficient way for the user to access app functionality.)</p>
+<p>An access key is a shortcut to a UI element in your app. It consists of the Alt key and a letter key.</p>
+<p>An accelerator key is a shortcut to an app command. Your app can have UI that corresponds exactly to the command. Accelerator keys consist of the Ctrl key and a letter key.</p>
+<p>You must provide an easy way for users who rely on screen readers and other assistive technology to discover your app's shortcut keys. Declare your shortcut keys in your app's HTML markup by using the <a href="https://msdn.microsoft.com/en-us/library/Hh759763" data-linktype="external"><strong>AccessKey</strong></a> property, and communicate shortcut keys by using tooltips, accessible names, accessible descriptions, or some other form of on-screen communication. Remember to document shortcut keys well in your app's help content.</p>
+<p>For more guidance about implementing shortcut keys, see <a href="https://go.microsoft.com/fwlink/p/?linkid=221825" data-linktype="external">Shortcut keys</a> in the Windows User Experience Guidelines.</p>
+<p>Do not redefine the default keyboard shortcuts users expect from within every Windows Store app. See <a href="https://go.microsoft.com/fwlink/p/?linkid=511115" data-linktype="external">Keyboard shortcuts</a> for a comprehensive list.</p>
+</li>
+</ul>
+<h3 id="hardware">Hardware</h3>
+<p>Query the keyboard device capabilities (<a href="https://msdn.microsoft.com/library/br225623" data-linktype="external"><strong>KeyboardCapabilities</strong></a>) to determine if a keyboard is attached and to identify what aspects of your app UI the keyboard hardware can access directly. For more info on querying device capabilities, see <a href="hh868250(v=win.10).html" data-linktype="relative-path">Quickstart: Identifying pointer devices</a>.</p>
+<p>Associate keyboard buttons with appropriate UI (back and forward buttons) in your app.</p>
+<h3 id="visual-feedback">Visual feedback</h3>
+<ul>
+<li>Use focus rectangles only with keyboard interactions. If the user initiates a touch interaction, make the keyboard UI gradually fade away. This keeps the UI clean and uncluttered.</li>
+<li>Don't display visual feedback if an element doesn't support interaction (such as static text).</li>
+<li>Display visual feedback concurrently for all elements that represent the same input target.</li>
+<li>Provide on-screen buttons (such as + and -) as hints for emulating touch-based manipulations such as panning, rotating, zooming, and so on.</li>
+</ul>
+<p>For more general guidance on visual feedback, see <a href="https://msdn.microsoft.com/en-us/library/Hh465342" data-linktype="external">Guidelines for visual feedback</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Conceptual</strong></p>
+<p><a href="hh700412(v=win.10).html" data-linktype="external">Responding to user interaction</a></p>
+<p><a href="hh465402(v=win.10).html" data-linktype="external">Quickstart: adding HTML controls and handling events</a></p>
+<p><a href="hh700327(v=win.10).html" data-linktype="relative-path">Implementing keyboard accessibility</a></p>
+<p><a href="hh452680(v=win.10).html" data-linktype="relative-path">Accessibility in Windows Store apps using C++, C#, or Visual Basic</a></p>
+<p><a href="hh465442(v=win.10).html" data-linktype="external">Displaying and editing text</a></p>
+<p><a href="hh465404(v=win.10).html" data-linktype="relative-path">Input hosting manager and the touch keyboard</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh868246(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh868246(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh868246(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

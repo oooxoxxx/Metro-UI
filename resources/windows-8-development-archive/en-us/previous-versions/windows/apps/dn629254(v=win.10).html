@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test files and data with the Isolated Storage Explorer tool - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="bg161304(v=win.10).html">Debugging and testing apps</a><span class="oa-sep">&rsaquo;</span><span>Debugging DLL load failures with the Event Viewer</span><span class="oa-sep">&rsaquo;</span><a href="dn629256(v=win.10).html">Testing Windows Phone apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a oa-ancestor" href="bg161304(v=win.10).html">Debugging and testing apps</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Debugging DLL load failures with the Event Viewer</span><ul class="oa-lvl"><li><a class="oa-a" href="dn363373(v=win.10).html">Debugging DLL load failures with the Event Viewer</a></li><li><a class="oa-a" href="bg126235(v=win.10).html">Debugging and testing on Windows RT PCs</a></li><li><a class="oa-a" href="dn275879(v=win.10).html">Windows Store app test cases</a></li><li><a class="oa-a oa-ancestor" href="dn629256(v=win.10).html">Testing Windows Phone apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn629629(v=win.10).html">Test app features in Windows Phone Emulator</a></li><li><a class="oa-a" href="dn629255(v=win.10).html">Test and troubleshoot apps with the Windows Phone Developer Power Tools</a></li><li><a class="oa-a oa-current" href="dn629254(v=win.10).html" aria-current="page">Test files and data with the Isolated Storage Explorer tool</a></li></ul></li><li><a class="oa-a" href="dn832612(v=win.10).html">Beta test your app</a></li><li><a class="oa-a" href="hh694081(v=win.10).html">Using the Windows App Certification Kit</a></li></ul></li></ul></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Test files and data with the Isolated Storage Explorer tool</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Use Isolated Storage Explorer to list, copy, and replace files and directories in your Windows Phone app’s local folder. With this tool you can verify that the correct files are being saved in the correct location, or you can test your app with files that you copy from your computer. Isolated Storage Explorer is a command-line app that's installed when you install the Windows Phone development tools.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>You can use Isolated Storage Explorer with Windows Phone Emulator or with a developer-registered device for apps that target Windows Phone 8.1, Windows Phone OS 8.0, or Windows Phone OS 7.1.</p>
+<p>Isolated Storage Explorer (isetool.exe) is installed in the following location:</p>
+<p><code>Program Files (x86)\Microsoft SDKs\Windows Phone\v8.1\Tools\IsolatedStorageExplorerTool</code></p>
+<p>To use Isolated Storage Explorer, the following conditions must be true:</p>
+<ul>
+<li>The app that you want to test must be installed on the emulator or device.</li>
+<li>The emulator or device must be running, but the app doesn’t have to be running.</li>
+</ul>
+<p>You cannot do the following things with Isolated Storage Explorer:</p>
+<ul>
+<li>You can’t view isolated storage for apps that you’ve installed from the Windows Phone Store.</li>
+<li>You can’t view app settings that are stored in the local folder. These are settings that the app saved by using the <strong>IsolatedStorageSettings</strong> class.</li>
+</ul>
+<h2 id="isolated-storage-explorer-syntax">Isolated Storage Explorer syntax</h2>
+<p>Isolated Storage Explorer has the following syntax:</p>
+<p><code>ISETool.exe &lt;cmd[:param]&gt; [&lt;appxfolder:[root]&gt;] &lt;target-device[:param]&gt; &lt;product-id&gt; [&lt;desktop-path&gt;] </code></p>
+<p>The following table lists the command-line options for Isolated Storage Explorer.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>&lt;cmd[:param]&gt;</em></td>
+<td><p>Specifies the command to run. This option has one of the following values.</p>
+<div class="mtps-table">
+<div class="mtps-row">
+cmd optionDescription
+</div>
+<div class="mtps-row">
+ts(Take snapshot)Copies the files and directories in the local folder from the device or emulator to your computer. The ts option copies the folders and files to an IsolatedStore folder that it creates on your computer under the target folder that you specify. The ts option also creates the following subdirectories in the IsolatedStore folder that it creates in the target directory.
+<ul>
+<li>Shared\Transfers. The Transfers directory contains background transfer data.</li>
+<li>Shared\ShellContent. The ShellContent directory contains Tile data.</li>
+<li>Shared\Media.</li>
+</ul>
+</div>
+<div class="mtps-row">
+rs(Restore snapshot)Replaces the files and directories in the local folder on the device or emulator with files and directories from your computer. <strong>Note</strong>&nbsp;&nbsp;If you download files from the device to your computer with the <code>ts</code> option, and then you want to restore the same files from your computer to the device with the <code>rs</code> option, keep in mind that the <code>ts</code> option created the IsolatedStore subfolder on your computer. If you downloaded files to <code>c:\data\myfiles</code>, then to upload the same files, you have to specify <code>c:\data\myfiles\IsolatedStore</code> as the <em>desktop-path</em> for upload.
+</div>
+<div class="mtps-row">
+dir[:device-path]Lists the files and directories in the specified directory of the local folder. Don’t include a leading or trailing slash in the directory entry. If a directory is not specified, the files and directories in the root of the app’s local folder are listed. If no files or directories are found, an error is raised.
+</div>
+<div class="mtps-row">
+EnumerateDevicesLists the valid device targets and the device index for each device.
+</div>
+</div>
+<p>&nbsp;</p></td>
+</tr>
+<tr class="even">
+<td><em>[&lt;appxfolder:[root]&gt;]</em></td>
+<td><p>Specifies the root folder in the local folder, or a subfolder under the root folder, as the target location. If you don't specify root, the default target is the Local subfolder. This option has the following values in addition to root:</p>
+<div class="mtps-table">
+<div class="mtps-row">
+appxfolder optionDescription
+</div>
+<div class="mtps-row">
+LocalTargets the Local subfolder in the local folder.
+</div>
+<div class="mtps-row">
+RoamingTargets the Roaming subfolder in the local folder.
+</div>
+<div class="mtps-row">
+TempTargets the Temp subfolder in the local folder.
+</div>
+</div>
+<p>&nbsp;</p></td>
+</tr>
+<tr class="odd">
+<td><em>&lt;target-device[:param]&gt;</em></td>
+<td><p>Specifies the target device. This option has one of the following values:</p>
+<div class="mtps-table">
+<div class="mtps-row">
+target-device OptionDescription
+</div>
+<div class="mtps-row">
+xdTargets the default emulator.
+</div>
+<div class="mtps-row">
+deTargets the Windows Phone device connected to the development computer.
+</div>
+<div class="mtps-row">
+deviceindex:n
+<div class="mtps-cell">
+Targets the device at index <em>n</em> in the list of devices. To get the list of devices, run <code>IseTool.exe EnumerateDevices</code>.
+</div>
+</div>
+</div>
+<p>&nbsp;</p></td>
+</tr>
+<tr class="even">
+<td><em>&lt;product-id&gt;</em></td>
+<td><p>Specifies the GUID of the app. This value is found in the app manifest file for the project.</p>
+<ul>
+<li>For an APPX package, the GUID is the value of the Id attribute of the Application element.</li>
+<li>For a XAP package, the GUID is the value of the ProductID attribute of the App element.</li>
+</ul></td>
+</tr>
+<tr class="odd">
+<td><em>&lt;desktop-path&gt;</em></td>
+<td><p>Specifies the directory on your computer to which the files from the app's local folder are written or from which files are copied.</p>
+<p>If the specified directory already exists, then the ts option overwrites the contents of the directory with no warning.</p>
+<p>When you use the ts option to copy files from the emulator or device to the computer, the tool copies them to an IsolatedStore folder under the target directory that you specify.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="isolated-storage-explorer-examples">Isolated Storage Explorer examples</h2>
+<p>Here are some examples of command-line deployment. The following examples assume that the app's <em>Product ID</em> is f8ce6878-0aeb-497f-bcf4-65be961d4bba</p>
+<ul>
+<li><p>Downloads the contents of the app's local folder from the default emulator to the <code>C:\data\myfiles\IsolatedStore</code> folder on the computer. The tool creates the IsolatedStore folder under the directory that you specify.</p>
+<p><code>ISETool.exe ts xd f8ce6878-0aeb-497f-bcf4-65be961d4bba c:\data\myfiles</code></p>
+</li>
+<li><p>Downloads the contents of the Roaming subfolder of the app's local folder from the default emulator to the <code>C:\data\myfiles\IsolatedStore</code> folder on the computer. The tool creates the IsolatedStore folder under the directory that you specify.</p>
+<p><code>ISETool.exe ts appxfolder:Roaming xd e9df6878-0aeb-497f-bcf4-65be961d5ccb c:\data\myfiles</code></p>
+</li>
+<li><p>Downloads the contents of the Local subfolder (by default) of the app's local folder from the default emulator to the <code>C:\data\myfiles\IsolatedStore</code> folder on the computer. The tool creates the IsolatedStore folder under the directory that you specify.</p>
+<p><code>ISETool.exe ts xd e9df6878-0aeb-497f-bcf4-65be961d5ccb c:\data\myfiles</code></p>
+</li>
+<li><p>Uploads all of the files from the C:\data\myfiles folder on the computer to the app’s local folder on the attached device.</p>
+<p><code>ISETool.exe rs de f8ce6878-0aeb-497f-bcf4-65be961d4bba c:\data\myfiles</code></p>
+<p><strong>Note</strong>&nbsp;&nbsp;If you download files from the device to your computer with the <code>ts</code> option, and then you want to restore the same files from your computer to the device with the <code>rs</code> option, keep in mind that the <code>ts</code> option created the IsolatedStore subfolder on your computer. If you downloaded files to <code>c:\data\myfiles</code>, then to upload the same files, you have to specify <code>c:\data\myfiles\IsolatedStore</code> as the <em>desktop-path</em> for upload.</p>
+</li>
+<li><p>Uploads all of the files from the <code>C:\data\myfiles</code> folder on the computer to the device specified by device index 2. To get the list of available devices, run the command <code>ISETool EnumerateDevices</code>.</p>
+<p><code>ISETool.exe rs deviceindex:2 f8ce6878-0aeb-497f-bcf4-65be961d4bba c:\data\myfiles</code></p>
+</li>
+<li><p>Lists the valid device targets and the device index for each device.</p>
+<p><code>ISETool.exe EnumerateDevices</code></p>
+</li>
+<li><p>Lists the contents of the \MyPictures\Images subfolder in the app’s local folder on the device at index 2. To get the list of available devices, run the command <code>ISETool EnumerateDevices</code>.</p>
+<p><code>ISETool.exe dir:"MyPictures\Images" deviceindex:2 f8ce6878-0aeb-497f-bcf4-65be961d4bba</code></p>
+</li>
+</ul>
+<h2 id="listing-files-in-the-local-folder">Listing files in the local folder</h2>
+<p>You can use the Isolated Storage Explorer tool with the <code>dir</code> option to list the files and directories in the local folder for an app.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To list files in the local folder with the dir option</strong></p>
+<ol>
+<li><p>Deploy the app that you want to test to the emulator or a device.</p>
+</li>
+<li><p>Run the app to create files in the local folder.</p>
+</li>
+<li><p>Get the <em>product id</em> for the app (this is a GUID value) specified in the ID attribute of the Application element of the app manifest file.</p>
+</li>
+<li><p>Open a Command Prompt window and navigate to the location of ISETool.exe.</p>
+</li>
+<li><p>To list the files and directories at the root of the app’s local folder, use the following syntax with the Product GUID obtained in a previous step.</p>
+<p><code>ISETool.exe dir &lt;xd|de&gt; &lt;product-id&gt; </code></p>
+<p>The following example shows a command that lists the files and directories at the root of the app’s local folder on the emulator.</p>
+<p><code>ISETool.exe dir xd 11111111-2222-3333-4444-555555555555   </code></p>
+<p>If no files or directories are found, you see the following message: <code>Directory Listing Error. The system cannot find the file specified.</code></p>
+<p><strong>Note</strong>&nbsp;&nbsp;Don’t include a leading or trailing slash in the directory entry.</p>
+</li>
+</ol>
+<h2 id="copying-files-from-the-local-folder-to-the-computer">Copying files from the local folder to the computer</h2>
+<p>You can use the Isolated Storage Explorer tool with the <code>ts</code> option to copy the files and directories in an app’s local folder on the emulator or device to your computer. You can then view the files to make sure that the app is saving them in the correct location with the correct data.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To copy files from the local folder to the computer with the ts option</strong></p>
+<ol>
+<li><p>Deploy the app that you want to test to the emulator or a device.</p>
+</li>
+<li><p>Run the app to create files in the local folder.</p>
+</li>
+<li><p>Get the <em>product id</em> for the app (this is a GUID value) specified in the ID attribute of the Application element of the app manifest file.</p>
+</li>
+<li><p>Open a Command Prompt window and navigate to the location of ISETool.exe.</p>
+</li>
+<li><p>To copy all of the files from the app’s local folder to your computer, use the following syntax with the Product GUID obtained in a previous step, and specify a target directory on your computer.</p>
+<p><code>ISETool.exe ts &lt;xd|de&gt; &lt;product-id&gt; &lt;desktop-path&gt; </code></p>
+<p>The following example shows a command that copies the contents of the app's local folder to the directory <code>C:\Data\My Files\IsolatedStore</code> on your computer.</p>
+<p><code>ISETool.exe ts xd 11111111-2222-3333-4444-555555555555 "C:\Data\My Files" </code></p>
+<p>This command creates the target directory on your computer, creates the IsolatedStore directory in the target directory, and then copies the files and directories from the app’s local folder into the IsolatedStore directory.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;If the target directory already exists and you copy the files again, the entire contents of the target directory are overwritten without any warning.</p>
+</li>
+</ol>
+<h2 id="copying-files-from-the-computer-to-the-local-folder">Copying files from the computer to the local folder</h2>
+<p>You can use the Isolated Storage Explorer tool to replace the files and directories in an app’s local folder on an emulator or a device with files and directories from your computer. Replacing the files can be useful while you're testing an app.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To copy files from the computer to the local folder with the rs option</strong></p>
+<ol>
+<li><p>Deploy the app that you want to test to the emulator or a device.</p>
+</li>
+<li><p>Get the <em>product id</em> for the app (this is a GUID value) specified in the ID attribute of the Application element of the app manifest file.</p>
+</li>
+<li><p>Open a Command Prompt window and navigate to the location of ISETool.exe.</p>
+</li>
+<li><p>To replace all the files in the app’s local folder with files from your computer, use the following syntax with the Product GUID obtained in a previous step, and specify the source directory on your computer.</p>
+<p><code>ISETool.exe rs &lt;xd|de&gt; &lt;product-id&gt; &lt;desktop-path&gt;</code></p>
+<p>The following example shows a command that replaces the files and directories in an app’s local folder with the files from the directory "C:\Data\My Files" on your computer.</p>
+<p><code>ISETool.exe rs xd 11111111-2222-3333-4444-555555555555 "C:\Data\My Files"</code></p>
+<p><strong>Note</strong>&nbsp;&nbsp;If you download files from the device to your computer with the <code>ts</code> option, and then you want to restore the same files from your computer to the device with the <code>rs</code> option, keep in mind that the <code>ts</code> option created the IsolatedStore subfolder on your computer. If you downloaded files to <code>c:\data\myfiles</code>, then to upload the same files, you have to specify <code>c:\data\myfiles\IsolatedStore</code> as the <em>desktop-path</em> for upload.</p>
+</li>
+</ol>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn629254(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn629254(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn629254(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

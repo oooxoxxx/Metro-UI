@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto-launching apps using file and URI associations for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a><span class="oa-sep">&rsaquo;</span><a href="jj207014(v=vs.105).html">Launching, resuming, and multitasking for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a oa-ancestor" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="ff402523(v=vs.105).html">Windows Phone 8 SDK tools</a></li><li><a class="oa-a" href="ff967556(v=vs.105).html">User interface for Windows Phone 8</a></li><li><a class="oa-a" href="ff402536(v=vs.105).html">In-app navigation for Windows Phone 8</a></li><li><a class="oa-a" href="ff607287(v=vs.105).html">Input for Windows Phone 8</a></li><li><a class="oa-a" href="ff402541(v=vs.105).html">Data for Windows Phone 8</a></li><li><a class="oa-a" href="ff637518(v=vs.105).html">Communications for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="jj207014(v=vs.105).html">Launching, resuming, and multitasking for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="ff817008(v=vs.105).html">App activation and deactivation for Windows Phone 8</a></li><li><a class="oa-a" href="hh202866(v=vs.105).html">Multitasking for Windows Phone 8</a></li><li><a class="oa-a oa-current" href="jj206987(v=vs.105).html" aria-current="page">Auto-launching apps using file and URI associations for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="jj207065(v=vs.105).html">Reserved file and URI associations for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="jj662937(v=vs.105).html">URI schemes for launching built-in apps for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="hh202969(v=vs.105).html">Integrating with Windows Phone 8</a></li><li><a class="oa-a" href="ff637522(v=vs.105).html">Globalization and localization for Windows Phone 8</a></li><li><a class="oa-a" href="ff769509(v=vs.105).html">App manifest file for Windows Phone 8</a></li><li><a class="oa-a" href="jj206992(v=vs.105).html">Games for Windows Phone 8</a></li><li><a class="oa-a" href="jj207052(v=vs.105).html">Direct3D app development for Windows Phone 8</a></li><li><a class="oa-a" href="jj714089(v=vs.105).html">Windows Phone 8 and Windows 8 app development</a></li></ul></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Auto-launching apps using file and URI associations for Windows Phone 8</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>You can use file and URI associations in Windows&nbsp;Phone&nbsp;8 to automatically launch your app when another app launches a specific file type or URI scheme. When launched, a deep link URI is used to send the file (a reference to the file) or URI to your app. You can also use the association launching API to launch another app in the same way. This topic describes file and URI associations, and how you can use them in your app.</p>
+<div class="TIP">
+<p>Tip</p>
+<p>Like Windows 8, Windows Phone 8 uses <a href="https://msdn.microsoft.com/en-us/library/windows.system.launcher.launchfileasync(windows.storage.istoragefile)(v=VS.105)" data-linktype="external">LaunchFileAsync</a> to launch a file and <a href="https://msdn.microsoft.com/en-us/library/windows.system.launcher.launchuriasync(windows.foundation.uri)(v=VS.105)" data-linktype="external">LaunchUriAsync</a> to launch a URI. However, the way Windows Phone XAML apps receive a file or URI is different. Also, Windows Phone does not have a “default” Store app. If there are multiple Store apps installed that can handle a particular file or URI association, the user chooses the receiving app from a menu.</p>
+</div>
+<p>This topic contains the following sections.</p>
+<ul>
+<li><a href="">File associations</a></li>
+<li><a href="">URI associations</a></li>
+<li><a href="">How association works for the user</a></li>
+<li>Related Topics</li>
+</ul>
+<h2 id="file-associations">File associations</h2>
+<p>File associations allow your app to automatically launch when the user wants to open a particular file. That file could come from a variety of sources including, but not limited to:</p>
+<ul>
+<li><p>an email attachment</p>
+</li>
+<li><p>a website via Internet Explorer</p>
+</li>
+<li><p>a Near Field Communications (NFC) tag</p>
+</li>
+<li><p>another app from the Store</p>
+</li>
+</ul>
+<p>File associations are also used to determine which file types apps can read from an SD card using the external storage APIs. For more info about these APIs, see <a href="ff402541(v=vs.105).html" data-linktype="relative-path">Data for Windows Phone 8</a>.</p>
+<h3 id="registering-for-a-file-association">Registering for a file association</h3>
+<p>To handle a particular file type, register for a file association in the app manifest file. Your app can specify any file association that it is able to handle. However, any file associations that are reserved by built-in apps will be ignored. For more information, see <a href="jj207065(v=vs.105).html" data-linktype="relative-path">Reserved file and URI associations for Windows Phone 8</a>.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Sometimes Internet Explorer overrides file associations: it launches the built-in media player to handle all music and video file types. Specifically, any file that has an audio/ or video/ content type. For example, your app can handle a (non-reserved) music and video file when it is launched from an email attachment. But if the same file is launched from Internet Explorer, the built-in media player will handle the file.</p>
+</div>
+<p>To provide an “integrated” look to custom file types appearing in built-in apps, you have the option of supplying logos (image files) to appear beside the files. For example, if a file (of your custom type) were attached to an email message, a small logo would appear beside the attachment after it was downloaded.</p>
+<p>File type logos appear over a white background; be sure to review how your logo appears on the phone when you test your app. Also note that you won’t see your logo if more than one app has registered for the same file type. In that case, a generic logo is used. The following table lists the three image sizes that you can provide for each file association.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Logo Size</p></th>
+<th><p>Use</p></th>
+<th><p>Dimensions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Small</p></td>
+<td><p>Email attachments</p></td>
+<td><p>33x33 pixels</p></td>
+</tr>
+<tr class="even">
+<td><p>Medium</p></td>
+<td><p>Office hub list view</p></td>
+<td><p>69x69 pixels</p></td>
+</tr>
+<tr class="odd">
+<td><p>Large</p></td>
+<td><p>Browser download</p></td>
+<td><p>176x176 pixels</p></td>
+</tr>
+</tbody>
+</table>
+<div class="TIP">
+<p>Tip</p>
+<p>As a best practice, we recommend that you store logos in the <strong>Assets</strong> folder of your app package.</p>
+</div>
+<p>To register for a file association, you must edit WMAppManifest.xml using the <strong>XML (Text) Editor</strong>. In <strong>Solution Explorer</strong>, right-click the WMAppManifest.xml file, and then click <strong>Open With</strong>. In the <strong>Open With</strong> window, select <strong>XML(Text) Editor</strong>, and then click <strong>OK</strong>.</p>
+<p>In the Extensions element of the app manifest file, a file association is specified with the FileTypeAssociation element. Note that the Extensions element must immediately follow the Tokens element. The following example shows a file association for a fictitious file type called a “Windows Phone SDK test file type” that can handle two different file extensions: “.sdkTest1” and “.sdkTest2”.</p>
+<pre><code>&lt;Extensions&gt;
+   &lt;FileTypeAssociation Name="Windows Phone SDK test file type" TaskID="_default" NavUriFragment="fileToken=%s"&gt;
+       &lt;Logos&gt;
+           &lt;Logo Size="small" IsRelative="true"&gt;Assets/sdk-small-33x33.png&lt;/Logo&gt;
+           &lt;Logo Size="medium" IsRelative="true"&gt;Assets/sdk-medium-69x69.png&lt;/Logo&gt;
+           &lt;Logo Size="large" IsRelative="true"&gt;Assets/sdk-large-176x176.png&lt;/Logo&gt;
+       &lt;/Logos&gt;
+       &lt;SupportedFileTypes&gt;
+         &lt;FileType ContentType="application/sdk"&gt;.sdkTest1&lt;/FileType&gt;
+         &lt;FileType ContentType="application/sdk"&gt;.sdkTest2&lt;/FileType&gt;
+
+       &lt;/SupportedFileTypes&gt;
+   &lt;/FileTypeAssociation&gt;
+&lt;/Extensions&gt;
+</code></pre>
+<p>Each of these elements is described in the following table.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Element</p></th>
+<th><p>Parent element</p></th>
+<th><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Extensions</p></td>
+<td><p>App</p></td>
+<td><p>Must follow the Tokens element.</p></td>
+</tr>
+<tr class="even">
+<td><p>FileTypeAssociation</p></td>
+<td><p>Extensions</p></td>
+<td><p>Describes a file association. You can register a maximum of 20 file associations, but each file association can only be listed once. The Name attribute is required, but you choose your own friendly name. Specify the TaskID and NavUriFragment elements as shown.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Logos</p></td>
+<td><p>FileTypeAssociation</p></td>
+<td><p>Lists all logos for a file association. This is optional when no logos are specified.</p></td>
+</tr>
+<tr class="even">
+<td><p>Logo</p></td>
+<td><p>Logos</p></td>
+<td><p>Optional. Lists an image file to appear beside a file. You must provide all sizes (Small, Medium, Large) if you provide any. The IsRelative attribute must be present and equal to true.</p></td>
+</tr>
+<tr class="odd">
+<td><p>SupportedFileTypes</p></td>
+<td><p>FileTypeAssociation</p></td>
+<td><p>Lists all file extensions that are associated with the file type.</p></td>
+</tr>
+<tr class="even">
+<td><p>FileType</p></td>
+<td><p>SupportedFileTypes</p></td>
+<td><p>Lists the file extension that is associated with the file type, including the period (‘.’). You can associate a maximum of 20 file extensions with each file association, but each extension can only be used once. If your app reads files from the SD card, you must also specify the ContentType attribute to describe the type of file.</p></td>
+</tr>
+</tbody>
+</table>
+<h3 id="listening-for-a-file-launch">Listening for a file launch</h3>
+<p>When your app is launched to handle a particular file type, a deep link URI is used to take the user to your app. Within the URI, the FileTypeAssociation string designates that the source of the URI is a file association and the fileToken parameter contains the file token. For example, the following code shows a deep link URI from a file association.</p>
+<pre><code>/FileTypeAssociation?fileToken=89819279-4fe0-4531-9f57-d633f0949a19
+</code></pre>
+<p>Upon launch, map the incoming deep link URI to an app page that can handle the file. If you have multiple pages to handle multiple file types, use a custom URI mapper and the GetSharedFileName method to check the file type before mapping the URI. For example, the following code shows a URI mapper that parses the deep link URI and maps a different page depending on the type of file. If the launch is not from a file association, it sends the full URI string back to the App object in an unaltered state.</p>
+<pre><code class="lang-csharp">using System;
+using System.IO;
+using System.Windows.Navigation;
+using Windows.Phone.Storage.SharedAccess;
+
+namespace sdkAutoLaunch
+{
+    class AssociationUriMapper : UriMapperBase
+    {
+        private string tempUri;
+
+        public override Uri MapUri(Uri uri)
+        {
+            tempUri = uri.ToString();
+
+            // File association launch
+            if (tempUri.Contains("/FileTypeAssociation"))
+            {
+                // Get the file ID (after "fileToken=").
+                int fileIDIndex = tempUri.IndexOf("fileToken=") + 10;
+                string fileID = tempUri.Substring(fileIDIndex);
+
+                // Get the file name.
+                string incomingFileName =
+                    SharedStorageAccessManager.GetSharedFileName(fileID);
+
+                // Get the file extension.
+                string incomingFileType = Path.GetExtension(incomingFileName);
+
+                // Map the .sdkTest1 and .sdkTest2 files to different pages.
+                switch (incomingFileType)
+                {
+                    case ".sdkTest1":
+                        return new Uri("/sdkTest1Page.xaml?fileToken=" + fileID, UriKind.Relative);
+                    case ".sdkTest2":
+                        return new Uri("/sdkTest2Page.xaml?fileToken=" + fileID, UriKind.Relative);
+                    default:
+                        return new Uri("/MainPage.xaml", UriKind.Relative);
+                }
+            }
+            // Otherwise perform normal launch.
+            return uri;
+        }
+    }
+}
+</code></pre>
+<p>To use a URI mapper class like this in your app, assign it to the frame of the app in the App.xaml.cs file. In the InitializePhoneApplication method, just after RootFrame.Navigated is assigned, set the RootFrame.UriMapper property equal to your URI mapper class. In the following example, the AssociationUriMapper class is assigned to the frame’s UriMapper property.</p>
+<pre><code class="lang-csharp">private void InitializePhoneApplication()
+{
+    if (phoneApplicationInitialized)
+        return;
+
+    // Create the frame but don't set it as RootVisual yet; this allows the splash
+    // screen to remain active until the application is ready to render.
+    RootFrame = new PhoneApplicationFrame();
+    RootFrame.Navigated += CompleteInitializePhoneApplication;
+
+    // Assign the URI-mapper class to the application frame.
+    RootFrame.UriMapper = new AssociationUriMapper();
+
+    // Handle navigation failures
+    RootFrame.NavigationFailed += RootFrame_NavigationFailed;
+
+    // Ensure we don't initialize again
+    phoneApplicationInitialized = true;
+}
+</code></pre>
+<p>When the app is launched, it assigns the URI mapper during initialization. Before launching any pages, the app calls the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.urimapper.mapuri(system.uri)(v=VS.105)" data-linktype="external">MapUri</a> method of the URI mapper to determine which page to launch. The URI that the URI mapper returns is the page that the app launches.</p>
+<p>When the page is launched, the page can access all of the parameters in the URI (that launched the page) using the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationcontext.querystring(v=VS.105)" data-linktype="external">QueryString</a> property of the page’s <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.page.navigationcontext(v=VS.105)" data-linktype="external">NavigationContext</a> object. For example, the following code puts all of the URI parameters and values into an IDictionary object.</p>
+<pre><code class="lang-csharp">// Get a dictionary of URI parameters and values.
+IDictionary&lt;string, string&gt; queryStrings = this.NavigationContext.QueryString;
+</code></pre>
+<h3 id="retrieving-a-file">Retrieving a file</h3>
+<p>After you have the file token from the deep link URI, access the file by using the <a href="https://msdn.microsoft.com/en-us/library/windows.phone.storage.sharedaccess.sharedstorageaccessmanager.htm(v=VS.105)" data-linktype="external">SharedStorageAccessManager</a> static class from the <a href="https://msdn.microsoft.com/en-us/library/windows.phone.storage.sharedaccess.htm(v=VS.105)" data-linktype="external">Windows.Phone.Storage.SharedAccess</a> namespace. <a href="https://msdn.microsoft.com/en-us/library/windows.phone.storage.sharedaccess.sharedstorageaccessmanager.htm(v=VS.105)" data-linktype="external">SharedStorageAccessManager</a> provides the following methods.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Method</p></th>
+<th><p>Return Type</p></th>
+<th><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.storage.sharedaccess.sharedstorageaccessmanager.getsharedfilename(system.string).htm(v=VS.105)" data-linktype="external">GetSharedFileName</a></p></td>
+<td><p>System.String</p></td>
+<td><p>Returns the name of the file (including the file extension).</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.storage.sharedaccess.sharedstorageaccessmanager.copysharedfileasync(windows.storage.storagefolder%2csystem.string%2cwindows.storage.namecollisionoption%2csystem.string).htm(v=VS.105)" data-linktype="external">CopySharedFileAsync</a></p></td>
+<td><p>Windows.Storage.StorageFile</p></td>
+<td><p>Copies the file to the specified location and returns the copy.</p></td>
+</tr>
+</tbody>
+</table>
+<h3 id="launching-a-file">Launching a file</h3>
+<p>As mentioned earlier, your app also can launch a file, so another app can open it. To do this, use the <a href="https://msdn.microsoft.com/en-us/library/windows.system.launcher.launchfileasync(windows.storage.istoragefile)(v=VS.105)" data-linktype="external">LaunchFileAsync</a> method from the Launcher object of the Windows.System namespace. For example, the following code launches a fictitious Contoso bug query file from local storage.</p>
+<pre><code class="lang-csharp">private async void LaunchFileButton_Click(object sender, RoutedEventArgs rea)
+{
+
+    // Access isolated storage.
+    StorageFolder local = Windows.Storage.ApplicationData.Current.LocalFolder;
+
+    // Access the bug query file.
+    StorageFile bqfile = await local.GetFileAsync("file1.bqy");
+
+    // Launch the bug query file.
+    Windows.System.Launcher.LaunchFileAsync(bqfile);
+
+}
+</code></pre>
+<h2 id="uri-associations">URI associations</h2>
+<p>A URI association allows your app to automatically launch when another app launches a special URI. What makes that URI special is that it begins with a URI scheme name that your app has registered for. The URI scheme name is the portion of the URI that comes just before the colon (‘:’). The URI scheme includes the URI scheme name and all of the URI that follows the colon. For example, in the following URI scheme, contoso is the URI scheme name.</p>
+<pre><code>contoso:ShowProducts?CategoryID=aea6ae1f-9894-404e-8bca-ec47ec5b9c6c
+</code></pre>
+<p>After the colon, the rest of the URI is open to however you want to use the URI association. When your app is launched, it has the opportunity to inspect the URI and behave differently based on what is in the URI. In this example, the receiving app has been designed to show all products within a particular category.</p>
+<div class="TIP">
+<p>Tip</p>
+<p>If you are interested only in launching your own apps, consider using APIs from the <a href="https://msdn.microsoft.com/en-us/library/windows.phone.management.deployment.htm(v=VS.105)" data-linktype="external">Windows.Phone.Management.Deployment</a> namespace. You can use this API to check for other apps that you’ve published, and then launch them if they’re installed. For more info, see <a href="jj207014(v=vs.105).html" data-linktype="relative-path">Launching, resuming, and multitasking for Windows Phone 8</a>.</p>
+</div>
+<h3 id="registering-for-a-uri-association">Registering for a URI association</h3>
+<p>To handle a URI association, specify the corresponding URI scheme name in the app manifest file, WMAppManifest.xml. Your URI scheme name can be any combination of letters and numbers; however, any URI scheme names that are reserved by built-in apps will be ignored. For more information, see <a href="jj207065(v=vs.105).html" data-linktype="relative-path">Reserved file and URI associations for Windows Phone 8</a>.</p>
+<p>To register for a URI association, you must edit WMAppManifest.xml using the <strong>XML (Text) Editor</strong>. In <strong>Solution Explorer</strong>, right-click the WMAppManifest.xml file, and then click <strong>Open With</strong>. In the <strong>Open With</strong> window, select <strong>XML(Text) Editor</strong>, and then click <strong>OK</strong>.</p>
+<p>In the Extensions element of the app manifest file, a URI association is specified with a Protocol element. Note that the Extensions element must immediately follow the Tokens element. You can register a maximum of 10 URI associations in each app. The following example shows a URI association for a fictitious app that handles the contoso URI scheme name.</p>
+<pre><code>&lt;Extensions&gt;
+  &lt;Protocol Name="contoso" NavUriFragment="encodedLaunchUri=%s" TaskID="_default" /&gt;
+&lt;/Extensions&gt;
+</code></pre>
+<p>The Protocol element is made up of following attributes.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Attribute</p></th>
+<th><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Name</p></td>
+<td><p>The prefix in your custom URI scheme. A string between 2 and 39 characters in length that contains numbers, lowercased letters, periods ('.'), or hyphens ('-'). It does not include the colon (':') or anything else that will follow it in the URI.</p></td>
+</tr>
+<tr class="even">
+<td><p>NavUriFragment</p></td>
+<td><p>Must always equal encodedLaunchUri=%s</p></td>
+</tr>
+<tr class="odd">
+<td><p>TaskID</p></td>
+<td><p>Must always equal _default</p></td>
+</tr>
+</tbody>
+</table>
+<h3 id="listening-for-a-uri">Listening for a URI</h3>
+<p>When your app is automatically launched to handle a URI association, a deep link URI is used to take the user to your app. Within the URI, the Protocol string designates that the source of the URI is a URI association. The URI parameter named encodedLaunchuri equals a URI-encoded version of the whole URI scheme sent from the originating app. For example, the following code shows the launch URI that this fictitious app sees when it is launched as a result of a contoso URI association.</p>
+<pre><code>/Protocol?encodedLaunchUri=contoso%3AShowProducts%3FCategoryID%3Daea6ae1f-9894-404e-8bca-ec47ec5b9c6c
+</code></pre>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><img src="images/jj206940.alert_caution(en-us,vs.105).gif" title="Important note" class="note" data-linktype="relative-path"><strong>Important Note:</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>All reserved characters in the URI scheme from the launching app are automatically percent-encoded. For example, one app launching the URI “contoso:NewProducts” will result in another app receiving the deep link URI “/Protocol?encodedLaunchUri=contoso%3ANewProducts”.</p></td>
+</tr>
+</tbody>
+</table>
+<p>When it launches, map the incoming deep link URI to an app page that can handle the URI association. The following example shows a custom URI mapper that maps a Contoso “show products” request with the ShowProducts.xaml page. When the contoso URI scheme name is not used, the full URI is sent to the MainPage.xaml page.</p>
+<pre><code class="lang-csharp">using System;
+using System.Windows.Navigation;
+
+namespace sdkAutoLaunch
+{
+&nbsp;&nbsp;&nbsp; class AssociationUriMapper : UriMapperBase
+&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; private string tempUri;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; public override Uri MapUri(Uri uri)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; tempUri = System.Net.HttpUtility.UrlDecode(uri.ToString());
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // URI association launch for contoso.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (tempUri.Contains("contoso:ShowProducts?CategoryID="))
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Get the category ID (after "CategoryID=").
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int categoryIdIndex = tempUri.IndexOf("CategoryID=") + 11;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; string categoryId = tempUri.Substring(categoryIdIndex);
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Map the show products request to ShowProducts.xaml
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return new Uri("/ShowProducts.xaml?CategoryID=" + categoryId, UriKind.Relative);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+
+            // Otherwise perform normal launch.
+            return uri;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+}
+</code></pre>
+<p>To use a URI mapper class like this one in your app, assign it to the frame of the app in the App.xaml.cs file. In the InitializePhoneApplication method, just after RootFrame.Navigated is assigned, assign the RootFrame.UriMapper property to your URI mapper class. In the following example, the AssociationUriMapper class is assigned to the frame’s UriMapper property.</p>
+<pre><code class="lang-csharp">private void InitializePhoneApplication()
+{
+    if (phoneApplicationInitialized)
+        return;
+
+    // Create the frame but don't set it as RootVisual yet; this allows the splash
+    // screen to remain active until the application is ready to render.
+    RootFrame = new PhoneApplicationFrame();
+    RootFrame.Navigated += CompleteInitializePhoneApplication;
+
+    // Assign the URI-mapper class to the application frame.
+    RootFrame.UriMapper = new AssociationUriMapper();
+
+    // Handle navigation failures
+    RootFrame.NavigationFailed += RootFrame_NavigationFailed;
+
+    // Ensure we don't initialize again
+    phoneApplicationInitialized = true;
+}
+</code></pre>
+<p>When the app is launched, it assigns the URI mapper during initialization. Before launching any pages, the app calls the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.urimapper.mapuri(system.uri)(v=VS.105)" data-linktype="external">MapUri</a> method of the URI mapper to determine which page to launch. The URI that the URI mapper returns is the page that the app launches.</p>
+<p>When the page is launched, the page can access all of the parameters in the URI (that launched the page) using the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.navigationcontext.querystring(v=VS.105)" data-linktype="external">QueryString</a> property of the page’s <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.page.navigationcontext(v=VS.105)" data-linktype="external">NavigationContext</a> object. For example, the following code puts all of the URI parameters and values in an IDictionary object.</p>
+<pre><code class="lang-csharp">// Get a dictionary of URI parameters and values.
+IDictionary&lt;string, string&gt; queryStrings = this.NavigationContext.QueryString;
+</code></pre>
+<h3 id="launching-a-uri">Launching a URI</h3>
+<p>By using the association launching API, your app can automatically launch another app by launching a custom URI. To do this, use the <a href="https://msdn.microsoft.com/en-us/library/windows.system.launcher.launchuriasync(windows.foundation.uri)(v=VS.105)" data-linktype="external">Launcher..::.LaunchUriAsync(Uri)</a> method from the Launcher object of the Windows.System namespace. For example, the following code launches a fictitious Contoso app to display new products.</p>
+<pre><code class="lang-csharp">private async void LaunchContosoNewProductsButton_Click(object sender, RoutedEventArgs rea)
+{
+    // Launch URI.
+    Windows.System.Launcher.LaunchUriAsync(new System.Uri("contoso:NewProducts"));
+}
+</code></pre>
+<p>When your URI is passed to the receiving app with a URI association, all reserved characters in the launched URI are automatically percent-encoded. For example, one app launching the URI “contoso:NewProducts” will result in another app receiving the deep link URI “/Protocol?encodedLaunchUri=contoso%3ANewProducts”.</p>
+<h3 id="launching-a-uri-using-proximity">Launching a URI using Proximity</h3>
+<p>Windows&nbsp;Phone&nbsp;8 supports Proximity communication using Near Field Communication (NFC). By using the Proximity API, your app can launch another app on another phone. If the other phone is a Windows&nbsp;Phone&nbsp;8 device and supports NFC, the other phone will handle the URI association in the same way as it would a locally launched URI. For more info about using Proximity in your app, see <a href="jj207060(v=vs.105).html" data-linktype="relative-path">Proximity for Windows Phone 8</a>.</p>
+<pre><code class="lang-csharp">ProximityDevice device = ProximityDevice.GetDefault();
+
+// Make sure NFC is supported
+if (device != null)
+{
+    long Id = device.PublishUriMessage(new System.Uri("contoso:NewProducts"));
+    Debug.WriteLine("Published Message. ID is {0}", Id);
+
+    // Store the unique message Id so that it 
+    // can be used to stop publishing this message
+}
+</code></pre>
+<h2 id="how-association-works-for-the-user">How association works for the user</h2>
+<p>When the user launches a file or URI from an app, what happens next depends on which apps are installed on the phone. If no apps on the phone can handle that particular file or URI association, the user will be given the option to get one that does.</p>
+<p>When there is only one app on the phone registered for a particular file or URI association, that app will be automatically launched when the user wants to open it. If a user has more than one app on their phone registered for a file or URI association, each time the user opens the file, they will be as asked which app they want to use.</p>
+<div class="TIP">
+<p>Tip</p>
+<p>Don’t register for a file or URI association unless you can perform a useful action with it. If your app causes the app menu to be shown frequently, the user may choose to uninstall it altogether to avoid having to always make a choice.</p>
+</div>
+<h2 id="see-also">See Also</h2>
+<h4 id="other-resources">Other Resources</h4>
+<p><a href="jj662937(v=vs.105).html" data-linktype="relative-path">URI schemes for launching built-in apps for Windows Phone 8</a></p>
+<p><a href="jj207065(v=vs.105).html" data-linktype="relative-path">Reserved file and URI associations for Windows Phone 8</a></p>
+<p><a href="jj207014(v=vs.105).html" data-linktype="relative-path">Launching, resuming, and multitasking for Windows Phone 8</a></p>
+<p><a href="ff769542(v=vs.105).html" data-linktype="relative-path">Launchers and Choosers for Windows Phone 8</a></p>
+<p><a href="jj207022(v=vs.105).html" data-linktype="relative-path">Launchers and choosers for Direct3D apps for Windows Phone 8</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj206987(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj206987(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj206987(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

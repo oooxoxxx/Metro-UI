@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to handle errors with promises - How to handle errors with promises (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Asynchronous programming (Windows Runtime apps)</span><span class="oa-sep">&rsaquo;</span><a href="hh464924(v=win.10).html">Asynchronous programming (Windows Runtime apps)</a><span class="oa-sep">&rsaquo;</span><a href="hh700330(v=win.10).html">Asynchronous programming in JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Asynchronous programming (Windows Runtime apps)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh464924(v=win.10).html">Asynchronous programming (Windows Runtime apps)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh770843(v=win.10).html">Asynchronous programming in .NET</a></li><li><a class="oa-a oa-ancestor" href="hh700330(v=win.10).html">Asynchronous programming in JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="hh700339(v=win.10).html">Quickstart: Using promises</a></li><li><a class="oa-a oa-current" href="hh700337(v=win.10).html" aria-current="page">How to handle errors with promises</a></li><li><a class="oa-a" href="jj150586(v=win.10).html">How to cancel a promise</a></li><li><a class="oa-a" href="hh974350(v=win.10).html">Troubleshooting Windows Runtime errors</a></li><li><a class="oa-a" href="hh700334(v=win.10).html">Chaining promises</a></li><li><a class="oa-a" href="jj128292(v=win.10).html">Using a timeout with a promise</a></li><li><a class="oa-a" href="jj676790(v=win.10).html">Handling multiple promises</a></li></ul></li><li><a class="oa-a" href="hh780559(v=win.10).html">Asynchronous programming in C++</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to handle errors with promises (HTML)</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>It can sometimes be difficult to know how to handle exceptions in the different stages of a promise. In <a href="hh700339(v=win.10).html" data-linktype="relative-path">Quickstart: Using promises in JavaScript</a> we showed how to use a basic Windows Library for JavaScript promise and handle errors in the <a href="br229728(v=win.10).html" data-linktype="relative-path"><strong>then</strong></a> function.</p>
+<p>In this topic we show several ways to catch and handle errors when you use promises. You don't need to implement all of these kinds of error handling, but you should pick the type of error handling that best suits your app.</p>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>The code in this topic is based on the app created in <a href="hh700339(v=win.10).html" data-linktype="relative-path">Quickstart: Using promises in JavaScript</a>, so if you want to follow along you should create the app first. Note that the colors mentioned below appear as described only if you use the "ui-dark.css" stylesheet.</li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-turn-on-javascript-first-chance-exceptions">Step 1: Turn on JavaScript first-chance exceptions</h3>
+<p>If you turn on first-chance exceptions, you'll be able to see exceptions without doing anything else to handle them. In Visual Studio, on the <strong>Debug</strong> menu, select <strong>Exceptions</strong>, and in the <strong>Exceptions</strong> dialog box, make sure that <strong>JavaScript Runtime Exceptions</strong> are selected to be <strong>Thrown</strong>. After doing this, run the app in debug mode. When an exception is thrown, you see a message box that displays an error. You see this kind of dialog box only when the app is running in the debugger, so users won't see these exceptions.</p>
+<h3 id="step-2-add-an-error-handler-in-a-then-or-done-function">Step 2: Add an error handler in a then or done function</h3>
+<p>When you use a promise, you should add a <a href="br229728(v=win.10).html" data-linktype="relative-path"><strong>then</strong></a> or <a href="hh701079(v=win.10).html" data-linktype="relative-path"><strong>done</strong></a> function to explicitly handle the completed value of the promise (that is, the value that's returned by the promise if there is no error) and the error value. Both <strong>then</strong> and <strong>done</strong> take three functions (<em>completed</em>, <em>error</em>, and <em>progress</em>) as optional parameters. You use the <em>completed</em> function to perform updates after the promise has been fulfilled, the <em>error</em> function to handle errors, and the <em>progress</em> function to display or log the progress that the promise is making.</p>
+<p>There are a couple of differences between <strong>then</strong> and <strong>done</strong>:</p>
+<ul>
+<li><p>The <strong>then</strong> function returns a promise, but <strong>done</strong> doesn't return a value. You can use <strong>then</strong> functions as intermediate functions in a chain (<code>myPromise().then().then().then()</code>), but <strong>done</strong> must be the last function.</p>
+</li>
+<li><p>Unhandled exceptions in a <strong>then</strong> function are silently captured as part of the state of the promise, but unhandled exceptions in a <strong>done</strong> function are thrown. Both functions can handle exceptions that have been passed to them as part of the state of a promise.</p>
+</li>
+</ul>
+<p>Let's look at a couple of ways to handle errors in <strong>then</strong> and <strong>done</strong> functions. In this example, we'll set up a chain of two <strong>then</strong> functions where the first <strong>then</strong> passes an error to the second one.</p>
+<ol>
+<li><p>In the TestPromise project, add a second DIV element and give it an ID of "div2":</p>
+<pre><code class="lang-html">&lt;div id="div2"&gt;Second&lt;/div&gt;
+</code></pre>
+</li>
+<li><p>In the change handler, remove the error handler from the <strong>then</strong> function, and get the second DIV element:</p>
+<pre><code class="lang-javascript">function changeHandler(e) {
+    var input = e.target;
+    var resDiv = document.getElementById("divResult");
+    var twoDiv = document.getElementById("div2");
+
+    WinJS.xhr({url: e.target.value}).then(function fulfilled (result) {
+            if (result.status === 200) {
+                resDiv.style.backgroundColor = "lightGreen";
+                resDiv.innerText = "Success";
+        });
+}
+</code></pre>
+</li>
+<li><p>Add a second <strong>then</strong> function and add to it a <em>fulfilled</em> function that changes the color of the second DIV if the result is successful. Add the original error handler to that function.</p>
+<pre><code class="lang-javascript">function changeHandler(e) {
+    var input = e.target;
+    var resDiv = document.getElementById("divResult");
+    var twoDiv = document.getElementById("div2");
+
+    WinJS.xhr({ url: e.target.value })
+        .then(function (result) {
+            if (result.status === 200) {
+                resDiv.style.backgroundColor = "lightGreen";
+                resDiv.innerText = "Success";
+            }
+            return result;
+        })
+        .then(function (result) {
+            if (result.status === 200) {
+                twoDiv.style.backgroundColor = "yellow";
+            }
+        },
+        function (e) {
+            resDiv.style.backgroundColor = "red";
+
+            if (e.message != undefined) {  // If the URL is really malformed or blank.
+                resDiv.innerText = e.message;
+            }
+            else if (e.statusText != undefined) { // If an XmlHttpRequest is made.
+                resDiv.innerText = e.statusText;
+            }
+            else {
+                resDiv.innerText = "Error";
+            }
+        });
+    }
+</code></pre>
+</li>
+<li><p>When you run this code in the debugger, try inputting a URL that isn't valid. You can see that the execution enters the error function in the second <strong>then</strong> function. As a result, the first DIV should be red, and the second DIV should be black.</p>
+</li>
+</ol>
+<p>In the following example we'll remove the <em>error</em> function from the second <strong>then</strong> function and add a <strong>done</strong> function that doesn't have an error handler.</p>
+<ol>
+<li><p>In the TestPromise project, if you have not already added a second DIV element with an element of "div2", you should do so now.</p>
+</li>
+<li><p>Modify the change handler to remove the error function from the second <strong>then</strong> and add a <strong>done</strong> function that turns the second DIV blue. The change handler code should look like this:</p>
+<pre><code class="lang-javascript">function changeHandler(e) {
+    var input = e.target;
+    var resDiv = document.getElementById("divResult");
+    var twoDiv = document.getElementById("div2");
+
+    WinJS.xhr({ url: e.target.value })
+        .then(function (result) {
+            if (result.status === 200) {
+                resDiv.style.backgroundColor = "lightGreen";
+                resDiv.innerText = "Success";
+            }
+            return result;
+        })
+        .then(function (result) {
+            if (result.status === 200) {
+                twoDiv.style.backgroundColor = "yellow";
+            }
+        })
+        .done(function (result) {
+            if (result.status === 200) {
+                twoDiv.style.backgroundColor = "lightBlue";
+        }
+    });
+}
+</code></pre>
+</li>
+<li><p>When you run this code in the debugger, try inputting a URL that isn't valid. You should see a message box displaying an error. Both the first and second DIVs should be black, because none of the code in the <strong>then</strong> functions or the <strong>done</strong> function was executed.</p>
+</li>
+</ol>
+<h3 id="step-3-add-a-winjspromiseonerror-handler">Step 3: Add a WinJS.promise.onerror handler</h3>
+<p>The <a href="br211868(v=win.10).html" data-linktype="relative-path"><strong>onerror</strong></a> event occurs whenever a runtime error is caught in a promise. You can use the error handler to set breakpoints while you're debugging or to provide general error handling such as error logging. But because this is a general error handling mechanism, you might not get much detail about the exact code or user input that caused the error.</p>
+<p>Here's how to add a general error handler:</p>
+<ol>
+<li><p>In the TestPromise project, remove the <strong>then</strong> function from the <code>changeHandler</code> code. The resulting <code>changeHandler</code> function should look like this:</p>
+<pre><code class="lang-javascript">function changeHandler(e) {
+    var input = e.target;
+    var resDiv = document.getElementById("divResult");
+
+    WinJS.xhr({url: e.target.value});
+}
+</code></pre>
+</li>
+<li><p>Create a general error handling function and subscribe to the <strong>onerror</strong> event in the <strong>app.activated</strong> event handler:</p>
+<pre><code class="lang-javascript">app.activatedHandler = function (args) {
+    var input = document.getElementById("inUrl");
+    input.addEventListener("change", changeHandler);
+    WinJS.Promise.onerror = errorHandler
+}
+function errorhandler(event) {
+        var ex = event.detail.exception;
+        var promise = event.detail.promise;
+    }
+</code></pre>
+<p>The error event provides general error information, such as the exception, the promise in which it occurred, and the current state of the promise (which is always <strong>error</strong>). But it probably doesn't provide all the information you need to handle the error gracefully. Still, it can provide useful information about errors that you don't explicitly handle elsewhere in your code.</p>
+</li>
+</ol>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh700330(v=win.10).html" data-linktype="relative-path">Asynchronous programming in JavaScript</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh700337(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh700337(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh700337(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

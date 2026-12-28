@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working with event messaging and CoreWindow - Working with event messaging and CoreWindow (DirectX and C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><span>How tos (DirectX)</span><span class="oa-sep">&rsaquo;</span><a href="jj262109(v=win.10).html">How tos (DirectX)</a><span class="oa-sep">&rsaquo;</span><a href="hh994935(v=win.10).html">Writing code for Windows Store apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-ancestor oa-nolink">How tos (DirectX)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj262109(v=win.10).html">How tos (DirectX)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994923(v=win.10).html">Developing for feature levels</a></li><li><a class="oa-a oa-ancestor" href="hh994935(v=win.10).html">Writing code for Windows Store apps</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994919(v=win.10).html">Asynchronous programming</a></li><li><a class="oa-a oa-current" href="hh994934(v=win.10).html" aria-current="page">Working with event messaging and CoreWindow</a></li><li><a class="oa-a" href="jj863300(v=win.10).html">Supporting Windows RT and ARM processors</a></li></ul></li><li><a class="oa-a" href="hh994920(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh994932(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="hh994930(v=win.10).html">Launching and resuming apps</a></li><li><a class="oa-a" href="jj852088(v=win.10).html">Direct2D printing from apps</a></li></ul></li></ul></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Working with event messaging and CoreWindow (DirectX and C++)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>This topic covers input and draw event messaging using the CoreWindow type in your Windows Runtime app using DirectX with C++.</p>
+<h2 id="event-driven-and-timer-driven-windows-runtime-apps-using-directx">Event-driven and timer-driven Windows Runtime apps using DirectX</h2>
+<p>In most games and real-time graphics apps, a sense of control and fluidity is incredibly important. To achieve that, there must be an immediate and obvious coupling between the user's input and the feedback provided as output (usually graphics). As a developer of high-performance Windows Runtime apps using DirectX, you have a decision to make: do you tie the display of the updated graphics directly to input events as they occur, or do you display the updated graphics on a separate timer-driven interval?</p>
+<p>Both approaches have their benefits, and some games are better suited to one model than the other. By and large, you can reduce code complexity by presenting the swap chain every time an event comes in. (The swap chain contains the current transformed and projected graphics as determined by the game state and render objects.) It's one less timer to track, after all! If your game or app has simple controls with largely discrete behaviors, where a few touch events are generated (for example, with a turn-based strategy game, or a chess game, or a model viewer), this approach is fine.</p>
+<p>In this case, you call <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher::ProcessEvents</strong></a> with <strong>CoreProcessEventsOption.ProcessUntilQuit</strong>, which continues to queue up and dispatch input event messages until the corresponding CoreWindow exits. The HTML and Windows Store app using XAML models handle input events in this fashion.</p>
+<p>Code-wise, it follows this pattern:</p>
+<pre><code class="lang-cpp">void MyApp::Run()
+{
+    // ...
+    m_coreWindow-&gt;Dispatcher-&gt;ProcessEvents(CoreProcessEventsOption.ProcessUntilQuit);
+    // ...
+}
+
+void MyApp::OnInputEvent()
+{
+    // Process input and update scene accordingly ...
+    Render(); // perform the transformation and projection of the scene into a 2D buffer
+    Present(); // draw the 2D buffer to the screen by presenting the swap chain that holds it
+}
+</code></pre>
+<p>This model also automatically puts the UI thread to sleep when there are no input events in the message queue.</p>
+<p>For most DirectX games, however, it's best to use a timer and <strong>CoreProcessEventsOption.ProcessAllIfPresent</strong>. With this approach, your app handles the input events that arrive on the timer's interval and presents the swap chain on that interval as well. More on this later.</p>
+<p>For more info about CoreWindow event dispatch, see <a href="hh750289(v=win.10).html" data-linktype="relative-path">The app object and DirectX</a>.</p>
+<h2 id="handling-high-frequency-input-events">Handling high frequency input events</h2>
+<p>Every input event, be it a touch pointer, mouse pointer, or keyboard event, generates a message to be processed by the corresponding event handler. Modern touch digitizers and gaming peripherals can report input for these events at a minimum of 100 Hz per pointer, which means that your app can receive a maximum of 100 events per second, per pointer (or keystroke). This rate of updates can be effectively multiplied if multiple pointers (or keystrokes) are happening concurrently. Potentially, the event message queue, as processed by the <a href="https://msdn.microsoft.com/en-us/library/BR208211" data-linktype="external"><strong>CoreDispatcher</strong></a> instance for your app's <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a>, could fill up VERY quickly.</p>
+<p>More importantly, if the presentation of your current swap chain is tied to the input event handlers, you can potentially "overdraw" the content, because the input events are coming with much greater frequency than the output device's refresh signal. The result is that some actions don't receive a frame that updates with the results of that action, and the screen updates appear to lag behind the input.</p>
+<p>So what do you do?</p>
+<p>The most straightforward approach is to align the input event with the output interval by using a separate loop or timer. In optimized cases, this timer will be synchronized approximately to the refresh signal for the output device (every 1/60th or 1/120th of a second, typically). However, for our purposes, we'll use a simple <strong>while</strong> loop.</p>
+<p>In the simplest case, you can add this loop to your implementation of the <a href="https://msdn.microsoft.com/library/hh700505" data-linktype="external"><strong>IFrameworkView::Run</strong></a> method. In it, you test for the status of the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a>: is it activated, and is it snapped or not? If it's not activated, or if it's snapped, the app should not render and present the scene. It can also use this opportunity to call <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>ProcessEvents</strong></a> with <strong>CoreProcessEventsOption::ProcessOneAndAllPending</strong> and quietly dispatch the pending events, and then fall back into a wait state.</p>
+<p>If, however, your app's <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> instance is activated, call <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>ProcessEvents</strong></a> with <strong>CoreProcessEventsOption::ProcessAllIfPresent</strong>, which in turn calls the handlers for each input event currently in the message queue since the last time <strong>ProcessEvents</strong> was called.</p>
+<p>This pseudocode illustrates this approach:</p>
+<p>[In the following pseudocode, m_coreWindowClosed is a Boolean value that contains the status of the current CoreWindow object, m_renderNeeded is a Boolean value that indicates whether rendering should occur, and m_updateState is the status of the game app process with respect to the app object itself.]</p>
+<pre><code class="lang-cpp">void MyApp::Run()
+{
+    while (!m_coreWindowClosed)
+    {
+        switch (m_updateState)
+        {
+            case UpdateEngineState::Deactivated: // the app's process is not active (it is suspended)
+            case UpdateEngineState::Snapped: // the app's window is snapped
+                if (!m_renderNeeded)
+                {
+                    CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;
+                        ProcessEvents(CoreProcessEventsOption::ProcessOneAndAllPending);
+                    break;
+                }
+            default: // the app is active and not snapped
+                    CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;
+                        ProcessEvents(CoreProcessEventsOption::ProcessAllIfPresent);
+                    m_myGameObject-&gt;Render();
+                    m_myGameObject-&gt;PresentSwapChain(); // calls IDXGISwapChain::Present()
+                    m_renderNeeded = false;
+                }
+        }
+    }
+}
+</code></pre>
+<p>As noted previously, you can also do this with a timer object that you have synchronized to the display device's refresh signal. In the <strong>Run</strong> method, create a timer object and register a callback for it on the specified interval. In the callback, you can test the status of the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> instance, query the game object and see if rendering has been requested, and call <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>ProcessEvents</strong></a> with <strong>CoreProcessEventsOption::ProcessAllIfPresent</strong>.</p>
+<p>Of course, this approach is not without its disadvantages:</p>
+<p>First, a certain percentage of input event messages won't be processed. (This can be lessened by having a very tight coupling between the timer and the maximum input event frequency.) In most cases, this is allowable; however, if you have game physics on a separate high-fidelity timer, and if they require a faster rate of update than the display, this might introduce issues that you'll need to calibrate your physics model for. (For example, the driving model in a racing simulation game.)</p>
+<p>This approach can also introduce a minor form of input lag. In this case, input event messages are dropped while the current output frame is rendered and presented.</p>
+<p>Lastly, for power-conscious apps, this model keeps the CPU active with input event processing even while the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> instance is inactive and can drain the device battery quicker.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994934(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994934(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh994934(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

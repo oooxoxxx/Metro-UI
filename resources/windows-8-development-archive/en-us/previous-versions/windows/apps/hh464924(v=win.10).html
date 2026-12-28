@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asynchronous programming (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Asynchronous programming (Windows Runtime apps)</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Asynchronous programming (Windows Runtime apps)</span><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh464924(v=win.10).html" aria-current="page">Asynchronous programming (Windows Runtime apps)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh770843(v=win.10).html">Asynchronous programming in .NET</a></li><li><a class="oa-a" href="hh700330(v=win.10).html">Asynchronous programming in JavaScript</a></li><li><a class="oa-a" href="hh780559(v=win.10).html">Asynchronous programming in C++</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Asynchronous programming (Windows Runtime apps)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Using asynchronous programming helps your app stay responsive when it does work that might take an extended amount of time. For example, an app that downloads content from the Internet might spend several seconds waiting for the content to arrive. If you use a synchronous method on the UI thread to retrieve the content, the app is blocked until the method returns. The app won't respond to user interaction, and because it seems non-responsive, the user might become frustrated. A much better way is to use asynchronous programming, where the app continues to run and respond to the UI while it waits for an operation to complete.</p>
+<p>For methods that might take a long time to complete, asynchronous programming is the norm and not the exception in the Windows Runtime. JavaScript, C#, Visual Basic, and C++/CX each provide language support for asynchronous methods.</p>
+<h2 id="asynchronous-programming-in-the-windows-runtime">Asynchronous programming in the Windows Runtime</h2>
+<p>Many Windows Runtime features like the <a href="https://msdn.microsoft.com/en-us/library/BR241124" data-linktype="external"><strong>MediaCapture</strong></a> APIs and <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> APIs are exposed as asynchronous APIs. By convention, the names of asynchronous APIs end with "Async" to indicate that part of their execution may take place after the API has been invoked.</p>
+<p>When you use asynchronous APIs in your Windows Runtime app, your code makes non-blocking calls in a consistent way. When you implement these asynchronous patterns in your own API definitions, callers can understand and use your code in a predictable way.</p>
+<p>Here are some common tasks that require calling asynchronous Windows Runtime APIs.</p>
+<ul>
+<li><p>Displaying a message dialog</p>
+</li>
+<li><p>Working with the file system, displaying a file picker</p>
+</li>
+<li><p>Sending and receiving data to and from the Internet</p>
+</li>
+<li><p>Using sockets, streams, connectivity</p>
+</li>
+<li><p>Working with appointments, contacts, calendar</p>
+</li>
+<li><p>Working with file types, such as opening Portable Document Format (PDF) files or decoding image or media formats</p>
+</li>
+<li><p>Interacting with a device or a service</p>
+</li>
+</ul>
+<p>With Windows Runtime asynchronous APIs, you don't need to manage threads explicitly or interact directly with the underlying implementation.</p>
+<p>Each programming language supports the asynchronous pattern for the Windows Runtime in its own way:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Programming language</th>
+<th>Asynchronous representation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>JavaScript</td>
+<td>promise object, <strong>then</strong> function</td>
+</tr>
+<tr class="even">
+<td>C#</td>
+<td><strong>async</strong> keyword, <strong>await</strong> operator</td>
+</tr>
+<tr class="odd">
+<td>Visual Basic</td>
+<td><strong>Async</strong> keyword, <strong>Await</strong> operator</td>
+</tr>
+<tr class="even">
+<td>C++/CX</td>
+<td><strong>task</strong> class, <strong>.then</strong> method</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="asynchronous-patterns-in-windows-runtime-apps-using-javascript">Asynchronous patterns in Windows Runtime apps using JavaScript</h2>
+<p>In JavaScript, asynchronous programming follows the <a href="http://wiki.commonjs.org/wiki/promises/a" data-linktype="external">Common JS Promises/A</a> proposed standard by having asynchronous methods return promise objects. Promises are used in both the Windows Runtime and Windows Library for JavaScript.</p>
+<p>A promise object represents a value that will be fulfilled in the future. In the Windows Runtime you get a promise object from a factory function, which by convention has a name that ends with "Async".</p>
+<p>In many cases, calling an asynchronous function is almost as simple as calling a conventional function. The difference is that you use the <a href="br229728(v=win.10).html" data-linktype="relative-path"><strong>then</strong></a> or the <a href="hh701079(v=win.10).html" data-linktype="relative-path"><strong>done</strong></a> method to assign the handlers for results or errors and to start the operation.</p>
+<h2 id="asynchronous-patterns-in-windows-runtime-apps-using-c-and-visual-basic">Asynchronous patterns in Windows Runtime apps using C# and Visual Basic</h2>
+<p>A typical segment of code written in C# or Visual Basic executes synchronously, meaning that when a line executes, it finishes before the next line executes. There have been previous Microsoft .NET programming models for asynchronous execution, but the resulting code tends to emphasize the mechanics of executing asynchronous code instead of focusing on the task that the code is trying to accomplish. The Windows Runtime, .NET framework, and C# and Visual Basic compilers have added features that abstract the asynchronous mechanics out of your code. For .NET and the Windows Runtime you can write asynchronous code that focuses on what your code does instead of how and when to do it. Your asynchronous code will look reasonably similar to synchronous code. For more info, see <a href="hh452713(v=win.10).html" data-linktype="relative-path">Quickstart: Calling asynchronous APIs in C# or Visual Basic</a>.</p>
+<h2 id="asynchronous-patterns-in-windows-runtime-apps-with-c">Asynchronous patterns in Windows Runtime apps with C++</h2>
+<p>In C++/CX, asynchronous programming is based on the <a href="https://msdn.microsoft.com/en-us/library/Hh750113" data-linktype="external"><strong>task class</strong></a>, and its <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>then method</strong></a>. The syntax is similar to that of JavaScript promises. The <strong>task class</strong> class and its related types also provide the capability for cancellation and management of the thread context. For more info, see <a href="hh780559(v=win.10).html" data-linktype="relative-path">Asynchronous programming in C++</a>.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/Hh750102" data-linktype="external"><strong>create_async function</strong></a> provides support for producing asynchronous APIs that can be consumed from JavaScript or any other language that supports the Windows Runtime. For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh750082" data-linktype="external">Creating Asynchronous Operations in C++</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh700330(v=win.10).html" data-linktype="relative-path">Asynchronous programming in JavaScript</a></p>
+<p><a href="hh452713(v=win.10).html" data-linktype="relative-path">Quickstart: Calling asynchronous APIs in C# or Visual Basic</a></p>
+<p><a href="https://msdn.microsoft.com/library/hh191443(vs.110).aspx" data-linktype="external">Asynchronous Programming with Async and Await (C# and Visual Basic)</a></p>
+<p><a href="jj712233(v=win.10).html" data-linktype="relative-path">Reversi sample feature scenarios: asynchronous code</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464924(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464924(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh464924(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

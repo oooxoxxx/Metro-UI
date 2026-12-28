@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making canvas content accessible - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Testing your app for accessibility (Windows Phone)</span><span class="oa-sep">&rsaquo;</span><a href="dn263101(v=win.10).html">Accessibility for Windows Runtime apps</a><span class="oa-sep">&rsaquo;</span><a href="hh700326(v=win.10).html">Implementing accessibility for particular content types</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Tiles, badges, and notifications</span></li><li><span class="oa-a oa-ancestor oa-nolink">Testing your app for accessibility (Windows Phone)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn263101(v=win.10).html">Accessibility for Windows Runtime apps</a><ul class="oa-lvl"><li><a class="oa-a" href="hh452681(v=win.10).html">Accessibility using JavaScript and HTML</a></li><li><a class="oa-a" href="hh452680(v=win.10).html">Accessibility using C#/VB/C++ and XAML</a></li><li><a class="oa-a oa-ancestor" href="hh700326(v=win.10).html">Implementing accessibility for particular content types</a><ul class="oa-lvl"><li><a class="oa-a" href="jj156027(v=win.10).html">Making the app bar accessible</a></li><li><a class="oa-a" href="jj155763(v=win.10).html">Making tiles accessible</a></li><li><a class="oa-a" href="jj159579(v=win.10).html">Making list views accessible</a></li><li><a class="oa-a" href="hh700335(v=win.10).html">Making tooltips accessible</a></li><li><a class="oa-a" href="hh700331(v=win.10).html">Making media content accessible (HTML)</a></li><li><a class="oa-a" href="hh868162(v=win.10).html">Making media content accessible (XAML)</a></li><li><a class="oa-a oa-current" href="hh700328(v=win.10).html" aria-current="page">Making canvas content accessible</a></li><li><a class="oa-a" href="jj155764(v=win.10).html">Making touch events accessible</a></li><li><a class="oa-a" href="hh700324(v=win.10).html">Exposing the logical structure of your app</a></li><li><a class="oa-a" href="jj150584(v=win.10).html">Exposing Semantic Zoom behavior</a></li></ul></li></ul></li><li><a class="oa-a" href="dn596092(v=win.10).html">Testing your app for accessibility (Windows Phone)</a></li></ul></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Making canvas content accessible</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Because HTML5 doesn't include a way to expose canvas content to accessibility, you should use the <a href="https://msdn.microsoft.com/en-us/library/Hh465734" data-linktype="external"><strong>CANVAS</strong></a> element sparingly in an accessible app. If you must use <strong>CANVAS</strong>, we recommend that you use Accessible Rich Internet Applications (ARIA) attributes to describe the nature, behavior, and properties of the canvas. The most straightforward case is when the <strong>CANVAS</strong> element directly corresponds to a single ARIA role.</p>
+<pre><code class="lang-html">&lt;!-- Canvas exposed as an image element. --&gt;
+&lt;canvas id="example" width="260" height="200" role="img" &gt;Circles&lt;/canvas&gt;
+
+&lt;!-- Canvas exposed as a button element --&gt;
+&lt;canvas id="roundButton" width="50" height="50"
+    tabindex="0" role="button" aria-label="Round"
+    onmousedown="..." onmouseup="..." onclick="..." onkeydown="..." onkeyup="..."&gt;
+&lt;/canvas&gt;
+</code></pre>
+<p>Typically, the <a href="https://msdn.microsoft.com/en-us/library/Hh465734" data-linktype="external"><strong>CANVAS</strong></a> element is dynamic and you need to do more work to make app scenarios accessible. In particular, you need to implement a parallel Document Object Model (DOM) representation that is dynamically tied to the canvas content and stays in sync with it.</p>
+<p>In this example, the ARIA <strong>grid</strong> role provides an alternate representation of a canvas that draws a chess board. The elements in the grid must be maintained from JavaScript as the canvas content changes.</p>
+<pre><code class="lang-html">&lt;!-- A canvas that draws a chessboard has an alternate grid representation. --&gt;
+&lt;canvas id="chessBoardCanvas" width="300" height="300" role="grid" 
+      tabindex="0" aria-label="Chess board" aria-activedescendant="a8"&gt;
+    &lt;div id="r8" role="row" aria-label="Row 8"&gt;
+        &lt;div id="a8" role="gridcell" aria-label="a8"&gt;
+            &lt;div role="img"&gt;black rook&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div id="b8" role="gridcell" aria-label="b8"&gt;
+            &lt;div role="img"&gt;black knight&lt;/div&gt;
+        &lt;/div&gt;
+        ...
+    &lt;/div&gt;
+    &lt;div id="r7" role="row" aria-label="Row 7"&gt;
+        &lt;div id="a7" role="gridcell" aria-label="a7"&gt;
+            &lt;div role="img"&gt;black pawn&lt;/div&gt;
+        &lt;/div&gt;
+        ...
+    &lt;/div&gt;
+    &lt;div id="r6" role="row" aria-label="Row 6"&gt;
+        &lt;div id="a6" role="gridcell" aria-label="a6"&gt;&lt;/div&gt;
+        &lt;div id="b6" role="gridcell" aria-label="b6"&gt;&lt;/div&gt;
+        ...
+    &lt;/div&gt;
+&lt;/canvas&gt;
+</code></pre>
+<p>As you design your app, keep in mind that the accessibility solution described here has some limitations. While it ensures the correct UI tree structure, the parallel Document Object Model (DOM) representation is not accessible in all scenarios. For example, hovering over the canvas with the mouse or touch returns only the container <a href="https://msdn.microsoft.com/en-us/library/Hh453133" data-linktype="external"><strong>DIV</strong></a> element and not the subelements that represent canvas content.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The XAML <a href="https://msdn.microsoft.com/en-us/library/BR209267" data-linktype="external"><strong>Canvas</strong></a> element is just a <a href="https://msdn.microsoft.com/en-us/library/BR227511" data-linktype="external"><strong>Panel</strong></a> with absolute positioning. It doesn't have the issues described here with HTML <strong>Canvas</strong>. Its children can be read as items and will appear in a Microsoft UI Automation view if they're relevant to app logical structure (<strong>Canvas</strong> itself is a visual element for layout only and doesn't convey app structure info, so you don't typically see it in a UI Automation view).</p>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh700326(v=win.10).html" data-linktype="relative-path">Implementing accessibility for particular content types</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh700328(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh700328(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh700328(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

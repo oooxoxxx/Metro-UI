@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application threading and DirectX - App threading and DirectX - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Windows Runtime core application and window objects</span><span class="oa-sep">&rsaquo;</span><a href="hh750291(v=win.10).html">Windows Runtime core application and window objects</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Tiles, badges, and notifications</span></li><li><span class="oa-a oa-nolink">Testing your app for accessibility (Windows Phone)</span></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-ancestor oa-nolink">Windows Runtime core application and window objects</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750291(v=win.10).html">Windows Runtime core application and window objects</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750289(v=win.10).html">The app object and DirectX</a></li><li><a class="oa-a" href="hh831182(v=win.10).html">The app object and out-of-process servers</a></li><li><a class="oa-a" href="hh825871(v=win.10).html">DirectX and XAML interop</a></li><li><a class="oa-a oa-current" href="hh750290(v=win.10).html" aria-current="page">Application threading and DirectX</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>App threading and DirectX</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>The app object that defines the run-time representation of your Windows Store app uses a threading model called Application Single-Threaded Apartment (ASTA) to host your app’s UI views. In this topic, we discuss how the threading model for UI views works and how to develop your Windows Store app using DirectX with C++ to use this threading model effectively.</p>
+<h2 id="the-app-object-and-asta">The app object and ASTA</h2>
+<p>If you've worked with COM, you're probably familiar with the single-threaded apartment (STA) model for thread behavior. ASTA, introduced with Windows&nbsp;8, also uses a single thread in an apartment, and any calls to objects instanced in that apartment will run on that thread. When your app initially activates, the <a href="https://msdn.microsoft.com/library/br225016" data-linktype="external"><strong>CoreApplication</strong></a> object for your app creates an ASTA to host the view for the activation. Your app’s UI object will run in this apartment, and work not related to UI should be delegated to other threads. The Parallel Patterns Library (PPL) async pattern is used to perform work requested by the UI thread so that the work can be offloaded to background threads while keeping the UI responsive. (Be aware that the call object is typically marked as <strong>agile</strong>, and that no marshaling across apartments is necessary.)</p>
+<p>So what makes an ASTA different from an STA? Here are a few differences:</p>
+<ul>
+<li>You cannot create an ASTA yourself. ASTAs are created by the app object to host UI views. An ASTA is only used for UI, and you cannot create UI threads yourself—you must rely on the app object to create them for you.</li>
+<li>You cannot create STAs from the app singleton yourself. However, you can create Multi-threaded Apartments (MTAs) using the Windows Runtime <a href="https://msdn.microsoft.com/library/br229642" data-linktype="external"><strong>Windows::System::Threading</strong></a> APIs.</li>
+<li>The ASTA does not allow reentrancy into the ASTA. This rule improves your efficiency and safety in writing UI code as it guarantees that the UI thread will not receive calls for work unrelated to the work the UI is currently performing. In order to accept arbitrary calls, the UI must call <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher::ProcessEvents</strong></a>, which checks for event messages and invokes any callbacks you've created for those events.</li>
+</ul>
+<p>An ASTA is designed to handle the UI for Windows Store apps. This list highlights some features of an ASTA:</p>
+<ul>
+<li>There may be multiple UI threads per process.</li>
+<li>It executes all calls on a single thread.</li>
+<li>Reentrancy is disallowed.</li>
+<li>It's used specifically for UI operations.</li>
+</ul>
+<p>Contrast this with an MTA, where there is one apartment per process, where there are one or more threads per apartment, and where calls are dispatched concurrently on any thread.</p>
+<h2 id="asta-and-thread-reentrancy">ASTA and thread reentrancy</h2>
+<p>When you develop a Windows Store app using DirectX, you can create new UI threads from the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> for your app, but you also expose your app to thread reentrancy issues. Here we talk about how this threading model works and how to develop your Windows Store app using DirectX in a way that prevents UI thread deadlocks.</p>
+<p>In COM, your thread performs "reentrancy" when it interrupts the execution of one method's code to begin running another method's code. For example, reentrancy can occur when your thread is processing a change to a context menu, and, while waiting for the call to complete, you make a call to, say, process a specific plug-in for that context menu before the change has been fully processed. The call creates attempts to <em>re-enter</em> your main app thread despite the fact that the result of the prior call, which the call has a dependency on, isn't complete . As a result of this reentrancy, your main app thread stalls or becomes corrupted, and the app crashes, or data associated with the app also becomes corrupted. This is a problem because most Windows Store apps are written using async patterns, where the code for other calls can be processed while your app thread waits for a prior call to finish processing and return.</p>
+<p>The ASTA addresses this issue by expressly blocking thread reentrancy. In order to allow the UI to remain responsive, async calls should be used to move work off the UI thread. Because reentrancy is disallowed, cases of reentrancy can be surfaced as deadlocks in your application. . This also allows you to quickly detect the reentrancy behavior in your code and fix your logic during debugging. (In the example above, you would address the issue by making sure that the context menu change call had completed before processing a plug-in for the menu.)</p>
+<p>Specifically, here are a few things to avoid doing from the main app thread to eliminate reentrancy deadlock:</p>
+<ul>
+<li>Do not code design your app to require calls from COM or Windows Runtime methods while you are waiting for another call to complete. This would require reentrancy which is explicitly disallowed.</li>
+<li>Do not make outgoing calls that can potentially take a long time to complete. This will block your app's UI thread, making it unresponsive. Use async calls instead.</li>
+<li>If code must be executed on the UI thread (for example, if you need to call an object on the UI thread), use the <a href="https://msdn.microsoft.com/en-us/library/BR208211" data-linktype="external"><strong>CoreDispatcher</strong></a> to dispatch the call to the UI thread.</li>
+</ul>
+<p>Here are some general solutions to common reentrancy deadlock problems that you might encounter in your Windows Store app:</p>
+<ul>
+<li>Use the Windows Runtime<a href="https://msdn.microsoft.com/library/br229642" data-linktype="external"><strong>Windows::System::Threading</strong></a> APIs, like <a href="https://msdn.microsoft.com/library/br229621" data-linktype="external"><strong>ThreadPool</strong></a>, to create new threads. Threads created using the APIs in this namespace are always initialized as MTA.</li>
+<li>Keep your outbound calls short to minimize the risk of another outbound call deadlocking with the previous call before the previous call returns.</li>
+<li>Be careful when using wait primitives like <a href="https://msdn.microsoft.com/en-us/library/Hh404144" data-linktype="external"><strong>CoWaitForMultipleObjects</strong></a>. Waiting with one of the primitives can cause your UI to block and thus prevent calls from returning to the ASTA. Consider removing these wait primitives from your code.</li>
+<li>Don't wait for a Windows Runtime or COM call to complete. The call will not complete while you are waiting. The call will only complete when you call <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher::ProcessEvents</strong></a> from inside your main app loop (defined in the <a href="https://msdn.microsoft.com/library/hh700505" data-linktype="external"><strong>IFrameworkView::Run</strong></a> method of your view provider implementation).</li>
+<li>Get your main thread back to calling <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher::ProcessEvents</strong></a> as soon as possible.</li>
+<li>Always use the <a href="https://msdn.microsoft.com/en-us/library/BR208211" data-linktype="external"><strong>CoreDispatcher</strong></a> to execute code on the ASTA.</li>
+</ul>
+<h2 id="asta-and-the-coredispatcher-object">ASTA and the CoreDispatcher object</h2>
+<p>As mentioned previously, the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> for your app has an instance of the event message dispatcher, CoreDispatcher. To create threads using it, you must call <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher::ProcessEvents</strong></a> on the <strong>CoreWindow</strong> instance, like so:</p>
+<p><code>CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(CoreProcessEventsOption::ProcessAllIfPresent);</code></p>
+<p>Make the call to <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher::ProcessEvents</strong></a> on each iteration of the loop you defined in the <a href="https://msdn.microsoft.com/library/hh700505" data-linktype="external"><strong>IFrameworkView::Run</strong></a> method of your view provider implementation, like this:</p>
+<pre><code class="lang-cpp">void MyDirectXApp::Run()
+{
+    while ()
+    {
+        CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(CoreProcessEventsOption::ProcessAllIfPresent);
+        // update the render target(s) and present the swap chain
+    }
+}
+</code></pre>
+<p>Every time <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher::ProcessEvents</strong></a> is called, the callbacks for the specific event message types in the queue are invoked, and the work done in these callbacks are handled on a separate threads.</p>
+<h2 id="asta-considerations-for-directx-devs">ASTA considerations for DirectX devs</h2>
+<p>If you are developing a Windows Store app using DirectX, you're familiar with the properties of an ASTA, because any thread you dispatch from your Windows Store app using DirectX must use the <a href="https://msdn.microsoft.com/library/br229642" data-linktype="external"><strong>Windows::System::Threading</strong></a> APIs, or use <a href="https://msdn.microsoft.com/en-us/library/BR208211" data-linktype="external"><strong>CoreWindow::CoreDispatcher</strong></a>. (You can get the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> object for the ASTA by calling <a href="https://msdn.microsoft.com/library/hh701589" data-linktype="external"><strong>CoreWindow::GetForCurrentThread</strong></a> from your app.)</p>
+<p>The most important thing for a you to be aware of, as a developer of a Windows Store app using DirectX, is that you must enable your app thread to dispatch MTA threads by setting <strong>Platform::MTAThread</strong> on <strong>main()</strong>.</p>
+<pre><code class="lang-cpp">[Platform::MTAThread]
+int main(Platform::Array&lt;Platform::String^&gt;^)
+{
+    auto myDXAppSource = ref new MyDXAppSource(); // your view provider factory 
+    CoreApplication::Run(myDXAppSource);
+    return 0;
+}
+</code></pre>
+<p>When the app object for your Windows Store app using DirectX activates, it creates the ASTA that will be used for the UI view. The new ASTA thread calls into your view provider factory, to create the view provider for your app object, and as a result your view provider code will run on that ASTA thread.</p>
+<p>Also, any thread that you spin off from the ASTA must be in an MTA. Be aware that any MTA threads that you spin off can still create reentrancy issues and result in a deadlock.</p>
+<p>If you're porting existing code to run on the ASTA thread, keep these considerations in mind:</p>
+<ul>
+<li>Wait primitives, such as <a href="https://msdn.microsoft.com/en-us/library/Hh404144" data-linktype="external"><strong>CoWaitForMultipleObjects</strong></a>, behave differently in an ASTA than in a STA.</li>
+<li>The COM call modal loop operates differently in an ASTA. You can no longer receive unrelated calls while an outgoing call is in progress. For example, the following behavior will create a deadlock from an ASTA (and immediately crash the app):
+<ol>
+<li>The ASTA calls an MTA object and passes an interface pointer P1.</li>
+<li>Later, the ASTA calls the same MTA object. The MTA object calls P1 before it returns to the ASTA.</li>
+<li>P1 cannot enter the ASTA as it's blocked making an unrelated call. However, the MTA thread is blocked as it tries to make the call to P1.
+You can resolve this by :</li>
+</ol>
+<ul>
+<li>using the <strong>async</strong> pattern defined in the Parallel Patterns Library (PPLTasks.h), and</li>
+<li>calling <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher::ProcessEvents</strong></a> from your app's ASTA (the main thread of your app) as soon as possible to allow arbitrary calls.
+That said, you cannot rely on immediate delivery of unrelated calls to your app's ASTA. For more info about async calls, read <a href="hh780559(v=win.10).html" data-linktype="relative-path">Asynchronous programming with C++</a>.</li>
+</ul>
+</li>
+</ul>
+<p>Overall, when designing your Windows Store app using DirectX, use the <a href="https://msdn.microsoft.com/en-us/library/BR208211" data-linktype="external"><strong>CoreDispatcher</strong></a> for your app's <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher::ProcessEvents</strong></a> to handle all UI threads rather than trying to create and manage your MTA threads yourself. When you need a separate thread that you cannot handle with the <strong>CoreDispatcher</strong>, use async patterns and follow the guidance mentioned earlier to avoid reentrancy issues.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh780559(v=win.10).html" data-linktype="relative-path">Asynchronous programming with C++</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms693344" data-linktype="external">Processes, Threads, and Apartments</a></p>
+<p><a href="hh750291(v=win.10).html" data-linktype="relative-path">Windows Runtime core application and window objects</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh750290(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh750290(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh750290(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

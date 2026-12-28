@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using Microsoft PlayReady with Per-stream Keys - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>Developing PlayReady Windows Store and Web Apps</span><span class="oa-sep">&rsaquo;</span><a href="dn468834(v=ieb.10).html">Developing PlayReady Windows Store and Web Apps</a><span class="oa-sep">&rsaquo;</span><a href="dn457352(v=ieb.10).html">Appendices</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-ancestor oa-nolink">Developing PlayReady Windows Store and Web Apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn468834(v=ieb.10).html">Developing PlayReady Windows Store and Web Apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn457475(v=ieb.10).html">Legal Notice</a></li><li><a class="oa-a" href="dn468918(v=ieb.10).html">PlayReady Client SDK for Windows Store Apps</a></li><li><a class="oa-a" href="dn468909(v=ieb.10).html">PlayReady Encrypted Media Extension</a></li><li><a class="oa-a oa-ancestor" href="dn457352(v=ieb.10).html">Appendices</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn468833(v=ieb.10).html" aria-current="page">Using Microsoft PlayReady with Per-stream Keys</a></li><li><a class="oa-a" href="dn468966(v=ieb.10).html">Common Encryption, UltraViolet, and PlayReady Key IDs</a></li></ul></li></ul></li></ul></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Using Microsoft PlayReady with Per-stream Keys</h1>
+<h1 id="overview">Overview</h1>
+<h2 id="problem-statement">Problem Statement</h2>
+<p>In some circumstances it is desirable to play protected content whose streams do not all use the same decryption key. One example is High Definition (HD) UltraViolet content, because the UltraViolet Common File Format (CFF) specification states that for HD content, the audio and video tracks SHOULD be encrypted with separate keys.</p>
+<h2 id="provided-solutions">Provided Solutions</h2>
+<p>Approaches to handling per-key streams are provided for applications running on the following platforms. In the case of platforms supporting Media Foundation, two slightly different approaches that achieve the same purpose are documented.</p>
+<ul>
+<li>Silverlight 5—On Demand Header approach</li>
+<li>Media Foundation—On Demand Header approach</li>
+<li>Media Foundation—Per Stream Header approach</li>
+</ul>
+<h1 id="silverlight-5on-demand-header-approach">Silverlight 5—On-demand Header Approach</h1>
+<p>On Silverlight 5 and Silverlight based platforms, such as Windows Phone 8, and the Xbox Application Development Kit, the media pipeline assumes either that each stream in a piece of content is encrypted to the same key or that keys rotate throughout playback. This presents an issue for content that has streams encrypted with different keys.</p>
+<p>This limitation may be worked around through the use of a custom MediaStreamSource implementation that provides the needed protection system information to the media pipeline. This is accomplished by using the OnDemand decryption paradigm, commonly used for content that rotates keys during playback.</p>
+<p>The ability of the source to request decryptors after the media topology is created is used to specify decryptors for each stream, with persistent licenses acquired prior to decryptor creation.</p>
+<h2 id="constraints">Constraints</h2>
+<p>Licenses MUST be pre-acquired by the application before they are needed. Reactive license acquisition triggered by the pipeline is not possible.</p>
+<p>Following from #1, licenses MUST be persistent licenses. Non-persistent InMemory licenses are not supported in this approach.</p>
+<p>The application MUST know the KeyIDs that will be needed in advance of needing them. This can be accomplished by:</p>
+<ol>
+<li>Storing the KeyID in the content in an accessible manner to your application. In the case of CFF, parsing the ‘tenc’ box for each track and retrieving the KeyIDs is a viable option. In this situation the application would make a unique request for each KeyID.</li>
+<li>Using some extra bit of information in the content to tell the License Server to issue multiple licenses in the response. For example, with UltraViolet CFF content, the asset physical identifier (APID) SHOULD be used in the ChallengeCustomData. The PlayReady license server business logic would be programmed such that it understands this APID to map to the multiple Keys needed by the content.</li>
+</ol>
+<h2 id="licenses">Licenses</h2>
+<p>Acquiring non-persistent licenses during reactive license acquisition is not an option. Instead, you MUST acquire licenses with <strong>Windows.Media.LicenseAcquirer.AcquireLicenseAsync</strong>. It is not necessary to acquire licenses before beginning topology creation, but it is necessary to have completed it before calling <strong>BeginDrmSetupDecryptor</strong> for the key needed.</p>
+<h4 id="example-1-acquiring-licenses-with-custom-data-based-business-logic">Example 1: Acquiring licenses with Custom Data based Business logic</h4>
+<p>In this case, use the <strong>Windows.Media.LicenseAcquirer.AcquireLicenseAsync(GUID)</strong> variant. To domain bind your licenses, pass the domain ID for the <a href="dn457406(v=ieb.10).html" data-linktype="relative-path">domain</a> into the <strong>AcquireLicenseAsync</strong>'s <strong>GUID</strong> parameter. Otherwise (if you do not use domains) use <strong>Guid.Empty</strong> for this parameter as shown in the following snippet.</p>
+<pre><code>LicenseAcquirer la = new LicenseAcquirer();
+la.LicenseServerUriOverride = new Uri(@"https://www.contoso.com/rightsmanager.asmx");
+la.ChallengeCustomData = "MyContentIdentifier";
+la.AcquireLicenseCompleted += la_AcquireLicenseCompleted;
+la.AcquireLicenseAsync(Guid.Empty);
+        
+</code></pre>
+<h4 id="example-2-acquiring-licenses-by-keyid">Example 2: Acquiring licenses by KeyID</h4>
+<p>In this example, each Key is acquired using a KeyID that the application retrieves from the content in some way.</p>
+<pre><code>Guid keyId1 = new Guid("18CA7C31-4D60-4FF6-955D-CB22085CDAD2");
+Guid keyId2 = new Guid("94305D3E-6AF3-40CD-BFA4-C99D8170F9CE");
+Uri  laUri  = new Uri( @"https://www.contoso.com/rightsmanager.asmx");
+
+LicenseAcquirer laKey1 = new LicenseAcquirer();
+LicenseAcquirer laKey2 = new LicenseAcquirer();
+
+laKey1.LicenseServerUriOverride = laUri;
+laKey1.AcquireLicenseCompleted += la_AcquireLicenseCompleted_1;
+laKey1.AcquireLicenseAsync(keyId1, ContentKeyType.Aes128Bit, Guid.Empty);
+laKey2.LicenseServerUriOverride = laUri;
+laKey2.AcquireLicenseCompleted += la_AcquireLicenseCompleted_2;
+laKey2.AcquireLicenseAsync(keyId2, ContentKeyType.Aes128Bit, Guid.Empty);
+        
+</code></pre>
+<h2 id="mediastreamsource">MediaStreamSource</h2>
+<p>This document assumes general familiarity with implementing a MediaStreamSource for Silverlight. See <a href="https://msdn.microsoft.com/en-us/library/hh180779(vs.95).aspx" data-linktype="external">Implementing MediaStream Sources</a> for more information on implementing a MediaStreamSource for Silverlight.</p>
+<h4 id="opening-the-source">Opening the Source</h4>
+<p>When handling OpenMediaAsync to setup the topology, inform the topology that some (or all) of the media will be protected. To do so, set the DRMHeader attribute on the <strong>mediaStreamAttributes</strong> member of <strong>ReportOpenMediaCompleted</strong>. For the purposes of this exercise, the header should have the following attributes:</p>
+<ol>
+<li>Version Number = “4.1.0.0”.</li>
+<li>No KID nodes should be included.</li>
+<li>No Checksum should be included.</li>
+<li>The DECRYPTORSETUP node should be “ONDEMAND”.</li>
+<li>It is acceptable to include other nodes, such as the LA_URL node, but the PlayReady code will not do anything with them.</li>
+</ol>
+<p>Here is an example header:</p>
+<pre><code>&lt;WRMHEADER xmlns="https://schemas.microsoft.com/DRM/2007/03/PlayReadyHeader" version="4.1.0.0"&gt;
+  &lt;DATA&gt;
+    &lt;DECRYPTORSETUP&gt;ONDEMAND&lt;/DECRYPTORSETUP&gt;
+  &lt;/DATA&gt;
+&lt;/WRMHEADER&gt;
+        
+</code></pre>
+<p>This value may be included in a complete PlayReady Object (PRO) or it may be set as-is (XML). In either case, the value that is set is to be little-endian base-16 encoded. The base-16 encoded form of the above header is included below.</p>
+<pre><code>3C00570052004D00480045004100440045005200200078006D006C006E0073003D00220068007400740070003A002F002F0073006300680065006D00610073002E006D006900630072006F0073006F00660074002E0063006F006D002F00440052004D002F0032003000300037002F00300033002F0050006C00610079005200650061006400790048006500610064006500720022002000760065007200730069006F006E003D00220034002E0031002E0030002E00300022003E003C0044004100540041003E003C0044004500430052005900500054004F005200530045005400550050003E004F004E00440045004D0041004E0044003C002F0044004500430052005900500054004F005200530045005400550050003E003C002F0044004100540041003E003C002F00570052004D004800450041004400450052003E00
+</code></pre>
+<p>More detailed information about the PlayReady Object format and the PlayReady header can be obtained by going to the <a href="https://www.microsoft.com/playready/documents" data-linktype="external">PlayReady Documents</a> Web site.</p>
+<p>After setting the DRM header and invoking <strong>ReportOpenMediaCompleted</strong>, the pipeline is ready to expect DRM content, but it does not yet know how to handle encountered encrypted content.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>It is highly recommended that license acquisition be completed before beginning the pipeline.</p>
+</div>
+<h4 id="create-decryptors">Create Decryptors</h4>
+<p>Before passing protected samples to the topology, you must create decryptor objects. The objects themselves are managed by the topology, but the <strong>MediaStreamSource</strong> must create them. To do this, invoke <strong>BeginDrmSetupDecryptor</strong> for each key that is needed. The <strong>DrmKeyRotationData</strong> parameter should most likely be left <strong>null</strong>. The exception to this is if you are using leaf licenses embedded with the content.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>For Xbox it is important that the binary representation of the Guid KeyID matches the binary representation in the DRM License issued. When KeyIDs are inserted into <strong>Guid</strong> objects, care must be taken around the endianness of the object. On Xbox, The <strong>System.Guid</strong> class has some interesting behavior. When setting the <strong>Guid</strong> object for the KeyId on <strong>BeginDrmSetupDecryptor</strong>, the endianness of the <strong>Guid</strong> should be flipped from the endianness used for <strong>LicenseAcquisition.AcquireLicenseAsync</strong> and <strong>ReportGetSampleCompleted</strong>. See the FlipGuid method in the Appendix for an example of how to do this.</p>
+</div>
+<h4 id="example-3-creating-a-decryptor">Example 3: Creating a Decryptor</h4>
+<pre><code>bool fDataReady = false;
+int  decryptorSetupCount = 0;
+private void PrepareStreamDRM()
+{
+  DrmSetupDecryptorCompleted += new EventHandler&lt;DrmSetupDecryptorCompletedEventArgs&gt;(DrmSetupDecryptorCompletedHandler);
+    decryptorSetupCount = 0;
+ 
+#if XBOX
+  keyId1 = FlipGuid( ref KeyId1 );
+  keyId2 = FlipGuid( ref KeyId2 );
+#endif
+  BeginDrmSetupDecryptor(null, keyId1);
+  BeginDrmSetupDecryptor(null, keyId2);
+}
+ 
+private void DrmSetupDecryptorCompletedHandler(object sender, DrmSetupDecryptorCompletedEventArgs eventArgs)
+{
+  if (eventArgs.Error != null)
+  {
+    Debug.WriteLine("DrmSetupDecryptor FAILED " + eventArgs.KeyID.ToString() + " Error " + eventArgs.Error.ToString());
+//handle errors correctly here. Proper error flow not shown
+  }
+  else
+  {
+    Debug.WriteLine("DrmSetupDecryptor Succeeded " + eventArgs.KeyID.ToString());
+  }
+  decryptorSetupCount++;
+  if (decryptorSetupCount == 2 )
+  {
+    fDataReady = true;
+  }
+}
+</code></pre>
+<h4 id="passing-samples">Passing Samples</h4>
+<p>After receiving successful <strong>DrmSetupDecryptorCompleted</strong> events for each stream in use, the pipeline is ready to receive samples. It is very important that encrypted samples are not sent until the decryptor is successfully created.</p>
+<p>After creating the decryptor for the key, you need to pass the sample to the topology with the data needed to use the decryptor. To do this, set three properties on the <strong>MediaStreamSample</strong> attributes collection:</p>
+<ul>
+<li><strong>MediaSampleAttributeKeys.DRMInitializationVector</strong></li>
+<li><strong>MediaSampleAttributeKeys.DRMAlgorithmID</strong></li>
+<li><strong>MediaSampleAttributeKeys.DRMKeyIdentifier</strong></li>
+</ul>
+<p>The <strong>DRMInitializationVector</strong> data is a Base64-encoded string representation of the AES Counter Mode initialization vector needed for the sample. The <strong>DRMAlgorithmID</strong> value is the string representation of a member of the <strong>ContentKeyType.Aes128Ctr</strong> enumeration. The <strong>DRMKeyIdentifier</strong> is the string representation of the <strong>Guid</strong> KeyId for the sample. It should be formatted as "xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx". See <a href="https://msdn.microsoft.com/en-us/library/system.windows.media.mediasampleattributekeys(vs.95).aspx" data-linktype="external">MediaSampleAttributeKeys Enumeration</a> for more on these properties.</p>
+<h4 id="clear-samples">Clear Samples</h4>
+<p>Once the pipeline is setup for DRM content, all samples need to have these attributes set. If clear samples are needed, the attributes should be set as follows:</p>
+<ol>
+<li><strong>MediaSampleAttributeKeys.DRMAlgorithmID MUST</strong> be set to <strong>ContentKeyType.Unprotected.ToString()</strong>.</li>
+<li><strong>MediaSampleAttributeKeys.DRMKeyIdentifier</strong> MAY be set to <strong>Guid.Empty.ToString()</strong> OR MAY be omitted.</li>
+<li><strong>MediaSampleAttributeKeys.DRMInitializationVector</strong> MUST be left unset.</li>
+</ol>
+<h4 id="example-4-setting-sample-attributes">Example 4: Setting Sample Attributes</h4>
+<pre><code>Guid guidKeyId = new Guid(sampleKeyIdBytes);
+Debug.WriteLine("Passing sample with KeyID: " + guidKeyId.ToString());
+if (guidKeyId == Guid.Empty)
+{
+  sampleAttributes[MediaSampleAttributeKeys.DRMAlgorithmID] = ContentKeyType.Unprotected.ToString();
+}
+else
+{
+  sampleAttributes[MediaSampleAttributeKeys.DRMAlgorithmID] = ContentKeyType.Aes128Ctr.ToString();
+  sampleAttributes[MediaSampleAttributeKeys.DRMInitializationVector] = System.Convert.ToBase64String(sampleIdBytes);
+  sampleAttributes[MediaSampleAttributeKeys.DRMKeyIdentifier] = guidKeyId.ToString();
+}
+        
+</code></pre>
+<h1 id="media-foundationon-demand-header-approach">Media Foundation—On-demand Header Approach</h1>
+<p>On platforms that directly expose Media Foundation sources and Trust Authorities (such as Windows 8) there is a close connection between the implemented source and the PlayReady Input Trust Authority (ITA). Because of the inherent connection between the two additional options beyond the recommend Silverlight 5 approach are available.</p>
+<p>As in the Silverlight work-around, a source can provide an OnDemand PlayReady content header to the ITA, most commonly used for content that rotates keys during playback. In this case, you will make use of the ability of the source to request decryptors after the media topology is created to specify decryptors for each stream. Additionally, you will need to use persistent licenses acquired prior to decryptor creation.</p>
+<h2 id="constraints-1">Constraints</h2>
+<p>All the constraints from the previous section on Silverlight 5 apply. Additionally, the following constraint may apply, if the content is the only place that contains the KeyIDs for the licenses necessary (that is, the application has no other proprietary way of finding out the KeyID values):</p>
+<ul>
+<li>A private channel would need to exist between the source and the application in which the source tells the application the KeyIds such that license acquisition can happen before playback.</li>
+</ul>
+<h2 id="licenses-1">Licenses</h2>
+<p>In this case, acquiring non-persistent licenses during reactive license acquisition is not an option. Instead, acquire licenses with <strong>Microsoft.Media.PlayReadyClient.PlayReadyLicenseAcquisitionServiceRequest</strong>. It is not necessary to acquire licenses before beginning topology creation, but it is necessary before the source queues an encrypted sample. Note that all samples assume that the <strong>Microsoft.Media.PlayReadyClient</strong> namespace is being used.</p>
+<h4 id="example-1-acquiring-licenses-with-custom-data-based-business-logic-1">Example 1: Acquiring licenses with Custom Data based Business logic</h4>
+<p>If you are intending to domain bind your licenses, you should pass the <strong>GUID</strong> for the domain here, otherwise don’t set the domain ID in the following snippet.</p>
+<pre><code>PlayReadyLicenseAcquisitionServiceRequest laSR = new PlayReadyLicenseAcquisitionServiceRequest();
+laSR.Uri = new Uri(@"https://www.contoso.com/rightsmanager.asmx");
+laSR.ChallengeCustomData = "MyContentIdentifier";
+laSR.BeginServiceRequest().Completed = new AsyncActionCompletedHandler(onBeginServiceRequestCompleted);
+        
+</code></pre>
+<h4 id="example-2-acquiring-licenses-by-keyid-1">Example 2: Acquiring licenses by KeyID</h4>
+<p>In this example, each Key is acquired using a KeyID that the application retrieves from the content in some way.</p>
+<pre><code>Uri  laUri  = new Uri( @"https://www.contoso.com/rightsmanager.asmx");
+PlayReadyContentHeader headerKeyId1 = new PlayReadyContentHeader(new Guid("18CA7C31-4D60-4FF6-955D-CB22085CDAD2"), PlayReadyEncryptionAlgorithm.aes128Ctr, laUri, laUri, null, Guid.Empty);
+PlayReadyContentHeader headerKeyId2 = new PlayReadyContentHeader(new Guid("94305D3E-6AF3-40CD-BFA4-C99D8170F9CE "), PlayReadyEncryptionAlgorithm.aes128Ctr, laUri, laUri, null, Guid.Empty);
+
+PlayReadyLicenseAcquisitionServiceRequest laKey1 = new PlayReadyLicenseAcquisitionServiceRequest();
+PlayReadyLicenseAcquisitionServiceRequest laKey2 = new PlayReadyLicenseAcquisitionServiceRequest();
+
+laKey1.ContentHeader = headerKeyId1;
+laKey2.ContentHeader = headerKeyId2;
+laKey1.BeginServiceRequest().Completed = new AsyncActionCompletedHandler(onBeginServiceRequestCompleted_1);
+laKey2.BeginServiceRequest().Completed = new AsyncActionCompletedHandler(onBeginServiceRequestCompleted_2);
+        
+</code></pre>
+<h2 id="imfmediasource">IMFMediaSource</h2>
+<p>This document assumes general familiarity with implementing an MF Media Source that works with PlayReady on Windows 8. This includes working with a single key content solutions. See <a href="https://msdn.microsoft.com/en-us/library/windows/desktop/ms700134(v=vs.85).aspx" data-linktype="external">Writing a Custom Media Source</a> for more information on this topic.</p>
+<h4 id="populating-the-playready-ita-with-header-data">Populating the PlayReady ITA with header data</h4>
+<p>The source is responsible for instantiating the PlayReady ITA and during that operation it is responsible for providing per stream initialization data. In this case it should provide the noted OnDemand header documented in the Silverlight 5 section above.</p>
+<h4 id="passing-samples-1">Passing Samples</h4>
+<p>The media source is responsible for tagging samples with attributes appropriate for the scenario it is supporting. In this case it should tag protected samples with the KID of the sample as well as the IV (<strong>MFSampleExtension_Content_KeyID</strong> and <strong>MFASFSampleExtension_Encryption_SampleID</strong>). Setting these properties will instruct the PlayReady ITA to automatically fetch the necessary decryptors for the content.</p>
+<h4 id="clear-samples-1">Clear Samples</h4>
+<p>Once the pipeline is setup for DRM content, all samples need to have these attributes set. If clear samples are needed, NONE of the DRM related attributes can be set.</p>
+<h4 id="example-4-setting-sample-attributes-1">Example 4: Setting Sample Attributes</h4>
+<pre><code>if (guidKeyId != GUID_NULL)
+{
+  QWORD qwIV = 0x000001;
+  pInputSample-&gt;SetBlob( MFASFSampleExtension_Encryption_SampleID, (BYTE*)&amp;qwIV, sizeof(qwIV) );
+  pInputSample-&gt;SetGUID( MFSampleExtension_Content_KeyID, &amp;guidKeyId );
+        
+</code></pre>
+<h1 id="media-foundationper-stream-header-approach">Media Foundation—Per-stream Header Approach</h1>
+<p>There is an alternative to using OnDemand headers. The PlayReady Windows 8 ITA fully supports being initialized with a unique header per stream. This allows the full range of features such as reactive license acquisition, in memory licenses, etc. This approach would require that the source have (or generate at runtime) necessary content headers with which to initialize the ITA.</p>
+<h2 id="constraints-2">Constraints</h2>
+<p>The constrains identified in the Silverlight 5 or Media Foundation On-demand Header approaches do not apply in this case.</p>
+<p>Please note that even if it is a goal that the content be playable in both Silverlight 5 and Windows 8, the “per stream header” approach can still work. In this case, the content would contain the ONDEMAND header as described in previous sections, but the source, when creating the ITA, will dynamically generate two (or more, if necessary) PlayReady Objects (one for each stream that is encrypted to a different key, containing the KeyID for it) and serialize them.</p>
+<h2 id="details">Details</h2>
+<p>When the source creates the PlayReady ITA (which may happen inside <strong>IMFTrustedInput::CreateInputTrustAuthority()</strong>), it typically calls <strong>IPMPHost::CreateRemoteObject()</strong> passing in the <strong>CLSID</strong> of the ITA, as well as an <strong>IStream</strong>. In this case, the <strong>IStream</strong> would be initialized with the following serialized data structure:</p>
+<pre><code>// Package the protection system data blob in the format mentioned below
+// Format: (All DWORD values are serialized in little-endian order)
+// [GUID (F4637010-03C3-42CD-B932-B48ADF3A6A54})]
+// [DWORD (stream count, use the actual stream count even if all streams are encrypted using the same data, note that zero is invalid)]
+// [DWORD (next stream ID, use -1 if all remaining streams encrypted using the same data)]
+// [DWORD (next stream's binary data size)]
+// [BYTE* (next stream's binary data)]
+// {Repeat from "next stream ID" above for each stream}
+      
+</code></pre>
+<p>While in the “single key” case the source would put in -1 in the “next stream ID” element, in this case, the source would serialize the PRO for each stream.</p>
+<h1 id="appendix">Appendix</h1>
+<h2 id="common-license-acquisition-completed-method">Common License Acquisition completed method</h2>
+<p>The method below demonstrates error handling and completion for either method of acquiring licenses.</p>
+<pre><code>void la_AcquireLicenseCompleted(object sender, AcquireLicenseCompletedEventArgs e)
+{
+  if (e.Error != null)
+  {
+    Debug.WriteLine("LicenseAcquisition FAILED! ");
+    Debug.WriteLine("Error:\n" + e.Error.ToString());
+  }
+  else if (e.Cancelled)
+  {
+    Debug.WriteLine("LicenseAcquisition CANCELLED");
+  }
+  else
+  {
+    Debug.WriteLine("LicenseAcquisition SUCCEEDED");
+
+    // CONTINUE Pipeline Creation and set up. In the case of
+    // multiple license acquisition calls (Example 2), record
+    // which call succeeded to be able to configure the correct
+    // stream and to know when license acquisition is truly
+    // completed.
+  }
+}
+      
+</code></pre>
+<h2 id="flipguid">FlipGuid</h2>
+<p>This method demonstrates flipping the endian-ness of a Guid object. The flipping of a Guid needs to handle the constituent parts of the Guid and not simply the entire Byte array.</p>
+<pre><code>public static Guid FlipGuid(ref Guid guidIn)
+{
+  byte[] rawBytes = guidIn.ToByteArray();
+
+  // Handle the DWORD at the beginning
+  ByteSwap(ref rawBytes[0], ref rawBytes[3]);
+  ByteSwap(ref rawBytes[1], ref rawBytes[2]);
+
+  // Handle the first WORD after the DWORD
+  ByteSwap(ref rawBytes[4], ref rawBytes[5]);
+
+  // Handle the second WORD
+  ByteSwap(ref rawBytes[6], ref rawBytes[7]);
+
+  Guid guidOut = new Guid(rawBytes);
+
+  return guidOut;
+}
+      
+</code></pre>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn468833(v=ieb.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn468833(v=ieb.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn468833(v=ieb.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

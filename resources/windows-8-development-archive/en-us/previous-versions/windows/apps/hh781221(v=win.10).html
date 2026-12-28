@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimizing your app's lifecycle - Optimizing your app's lifecycle (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Performance</span><span class="oa-sep">&rsaquo;</span><a href="hh750312(v=win.10).html">Performance</a><span class="oa-sep">&rsaquo;</span><a href="hh465194(v=win.10).html">Best practices using JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">Performance</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750312(v=win.10).html">Performance</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994633(v=win.10).html">General best practices for performance</a></li><li><a class="oa-a" href="dn391697(v=win.10).html">Plan for performance</a></li><li><a class="oa-a oa-ancestor" href="hh465194(v=win.10).html">Best practices using JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="hh781223(v=win.10).html">The platform</a></li><li><a class="oa-a" href="hh849088(v=win.10).html">Reducing your app's loading time</a></li><li><a class="oa-a" href="hh781217(v=win.10).html">Executing code</a></li><li><a class="oa-a oa-current" href="hh781221(v=win.10).html" aria-current="page">Optimizing your app's lifecycle</a></li><li><a class="oa-a" href="hh781219(v=win.10).html">Writing efficient JavaScript</a></li><li><a class="oa-a" href="hh781225(v=win.10).html">Working with state efficiently</a></li><li><a class="oa-a" href="hh781216(v=win.10).html">Accessing the file system efficiently</a></li><li><a class="oa-a" href="hh781220(v=win.10).html">Managing layout efficiently</a></li><li><a class="oa-a" href="hh848311(v=win.10).html">Audio and video performance</a></li><li><a class="oa-a" href="hh849087(v=win.10).html">Animating</a></li><li><a class="oa-a" href="hh781218(v=win.10).html">Handling user input</a></li><li><a class="oa-a" href="hh781224(v=win.10).html">Using ListView</a></li><li><a class="oa-a" href="jj553524(v=win.10).html">Performance Analyzer for Windows Runtime apps using JavaScript</a></li><li><a class="oa-a" href="dn391693(v=win.10).html">Tool: Visual Studio</a></li><li><a class="oa-a" href="dn391695(v=win.10).html">Tool: Windows Performance Toolkit</a></li></ul></li><li><a class="oa-a" href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Optimizing your app's lifecycle (HTML)</h1>
+<p>When developing an app, consider these important app lifecycle events: activation, suspend, and resume. Learn about these events and important performance considerations to keep in mind when handling them.</p>
+<h2 id="activate-quickly">Activate quickly</h2>
+<p>App activation refers to the first time an app is launched and initialized. The code your app executes during activation has a big impact on how quickly your app launches, so be careful about what code you execute. Let's take a look at a few ways to improve your app's activation performance.</p>
+<h3 id="use-the-correct-initialization-event">Use the correct initialization event</h3>
+<p>When your app loads an HTML file (as described in <a href="hh849088(v=win.10).html" data-linktype="relative-path">Application loading section</a>), two important events fire to allow the app to do some initialization: DOMContentLoaded and onLoad. For your app to complete its initialization as quickly as possible, you must know when to use these events.</p>
+<ul>
+<li><p><strong>DOMContentLoaded event</strong></p>
+<p>The DOMContentLoaded event is raised after the app loads all its JavaScript and CSS files. All the referenced files are ready to be accessed (including images, although they are not guaranteed to be loaded). At this point, you can begin initializing your app (app initialization doesn't usually require loaded images).</p>
+<p><strong>Tip</strong>&nbsp;&nbsp;Use the DOMContentLoaded event to begin general app initialization.</p>
+<p>&nbsp;</p>
+</li>
+<li><p><strong>activated event</strong></p>
+<p>The <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>activated</strong></a> event is raised when the app is activated. It tells the app whether it was activated because the user launched it or it was launched by some other means. Use the activated event handler to check the type of activation and respond appropriately to it, and to load any state needed for the activation.</p>
+</li>
+<li><p><strong>onload event</strong></p>
+<p>After the DOMContentLoaded event is raised and after all the images referenced by the page are loaded, the onload event is raised. If you need to process your images, this is where you do it.</p>
+</li>
+</ul>
+<h3 id="use-the-domcontentloaded-event-to-perform-global-initialization-of-the-activated-event-handler">Use the DOMContentLoaded event to perform global initialization of the activated event handler</h3>
+<p>After your app is launched, the platform may suspend and resume it many times before the app exits. Don't use the <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>activated</strong></a> event handler to perform global initialization work, because the activated handler may be called multiple times over the lifetime of the app. Use the DOMContentLoaded event to perform global initialization.</p>
+<p>The <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>activated</strong></a> event handler does two primary things:</p>
+<ol>
+<li>Determine the type of activation by checking the activated event arguments and respond accordingly. Perform only the work needed to handle that type of activation.</li>
+<li>Restore the app's state. If the activation type is <a href="https://msdn.microsoft.com/library/br224693" data-linktype="external"><strong>ActivationKind.launch</strong></a>, restore the app's previous state if it exists by checking the <a href="hh440965(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.sessionState</strong></a> object. If it contains data, use the data to restore your app's state. Then call the <a href="hh440975(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.processAll</strong></a> method to initialize the app's Windows Library for JavaScript controls.</li>
+</ol>
+<p>This example shows how to handle the <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>activated</strong></a> and DOMContentLoaded events:</p>
+<pre><code class="lang-javascript">(function () {
+    "use strict";
+
+    var app = WinJS.Application;
+
+    function initialize() {
+        // Set up global event handlers
+        // Initialize custom loading UI if necessary
+    }
+
+    function activatedHandler(e) {
+
+        if (e.detail.kind == Windows.ApplicationModel.Activation.ActivationKind.launch) {
+
+            // Check whether session state variables are valid.
+            // If so, retrieve the application data saved in the checkpoint handler
+
+            if (app.sessionState) {
+                // restore previous state from sessionState
+            }
+
+            // Check tile arguments and do any specific activation work 
+            // related to those arguments. 
+
+            // Then initialize all WinJS controls
+            WinJS.UI.processAll();
+        }
+
+        if (e.detail.kind === 
+              Windows.ApplicationModel.Activation.ActivationKind.filePicker) {
+            // Process the file picker request.
+        }       
+    }
+
+    document.addEventListener("DOMContentLoaded", initialize, false);
+    app.addEventListener("activated", activatedHandler, false);
+    app.start();
+})();
+</code></pre>
+<h3 id="use-an-extended-splash-screen-for-long-startups">Use an extended splash screen for long startups</h3>
+<p>The app should be ready for the user to interact with it the moment the splash screen disappears. If your app needs more time to load or if you want to show real-time loading info to users, you can create a secondary, extended splash screen by creating a vew that imitates the splash screen that Windows displays. For instructions on how to do this, see <a href="hh700390(v=win.10).html" data-linktype="external">How to display a splash screen for longer</a>.</p>
+<h3 id="perform-only-essential-work-during-activation">Perform only essential work during activation</h3>
+<p>Don't do more work than you have to during activation. Some apps execute code during activation that's not needed until later. Removing unnecessary code from you activated handler can sometimes cut several seconds from your app's launch time.</p>
+<p>A common example of executing unnecessary code is loading more state info than the app needs for activation. Instead of loading all the state needed for the entire app, load only the subset needed for the app to display its initial page.</p>
+<h2 id="suspend-quickly-and-save-memory">Suspend quickly and save memory</h2>
+<p>Another important event in an app's lifecycle is suspending it. An app can be suspended when the user moves it to the background or when the system enters a low power state. When the app is being suspended, it raises the <a href="https://msdn.microsoft.com/en-us/library/BR242316" data-linktype="external"><strong>suspending</strong></a> event and has up to 5 seconds to save its data. If the app's <strong>suspending</strong> event handler doesn't complete within 5 seconds, the system assumes the app has stopped responding and terminates it.</p>
+<p>The system tries to keep as many suspended apps in memory as possible so that users can quickly and reliably switch between them. But if there aren't enough resources to keep an app in memory, the app is terminated. Apps don't receive notification that they are being terminated, so your only opportunity to save your app's data is during suspension.</p>
+<h3 id="save-only-objects-that-changed">Save only objects that changed</h3>
+<p>Many apps re-serialize all the data used for the app, even if the data hasn't changed. This costs the app extra time to serialize and save the data, plus extra time to read and deserialize the data when the app is resumed.</p>
+<p>Instead, we recommend that the app determine when its state has actually changed, and if so, serialize and deserialize only the data that changed.</p>
+<h3 id="release-expensive-objects-on-suspend-and-recreate-them-on-resume">Release expensive objects on suspend and recreate them on resume</h3>
+<p>Because the system tries to keep as many suspended apps in memory as possible, it is important to minimize the amount of memory your app uses. When an app is suspended and stays in the system's memory, it can quickly be brought to the foreground for the user to interact with, without having to display a splash screen or perform a lengthy load operation.</p>
+<p>Certain objects, such as files and devices, occupy a large amount of memory. During suspension, an app should release handles to these objects and recreate the handle when needed. This change can reduce the amount of memory your app uses by anywhere from a few hundred kilobytes to a few megabytes, and make it less likely that the app will be terminated by the system.</p>
+<h3 id="save-state-at-times-other-than-the-suspend-event">Save state at times other than the suspend event</h3>
+<p>We recommend that the app save state incrementally at times other than the <a href="https://msdn.microsoft.com/en-us/library/BR242316" data-linktype="external"><strong>suspending</strong></a> event. That is, when a bit of state changes that the app would typically want to save when it suspends, it can just save that bit of state right away and not wait for the <strong>suspending</strong> event. This minimizes the amount of work necessary within the <strong>suspending</strong> handler.</p>
+<h2 id="resume-quickly">Resume quickly</h2>
+<p>A suspended app can be resumed when the user moves it to the foreground or when the system comes out of a low power state. When an app is resumed from the suspended state, it continues from where it was when it was suspended. No app data is lost, because it was stored in memory. But the app could have been suspended for a long period of time, perhaps a number of hours.</p>
+<p>When your app is resumed, variables and objects have the exact same state they had when the app was suspended. We recommend that you register a <a href="https://msdn.microsoft.com/en-us/library/BR242315" data-linktype="external"><strong>resuming</strong></a> event handler if you need to update data or objects that might have changed between the time your app was suspended and when it was resumed. You can use a <strong>resuming</strong> event handler for these purposes:</p>
+<ul>
+<li>Check if you need to refresh data from an online source that might have changed while the app was suspended.</li>
+<li>If you were offline when suspended, check whether connectivity exists on resuming, and switch into online mode. The opposite is also true, especially if the user got on an airplane while you were suspended.</li>
+<li>Refresh any sensor input that you're tracking, such as the compass, orientation, or geolocation.</li>
+<li>Refresh the app's layout, because the app might resume directly into a different view state than when it was suspended, even to a different resolution and scaling if the device has been connected to an external monitor, docking station, and so on, or disconnected from such. The user might also have gone to PC Settings &gt; Ease of Access and toggled Make Everything On the Screen Bigger. You'll also get focus, visibility, and sizing related events where you might do this work already, but in any case it's a good case to test.</li>
+<li>Enable or disable app bar commands and other on-canvas controls that are dependent on clipboard contents.</li>
+<li>Call <a href="https://msdn.microsoft.com/library/br241818" data-linktype="external"><strong>Windows.System.Display.displayRequest.requestActive</strong></a> on resuming if necessary. For example, if you make a request to keep the screen on through <strong>requestActive</strong>, you need to call <a href="https://msdn.microsoft.com/library/br241819" data-linktype="external"><strong>requestRelease</strong></a> on suspending and then <strong>requestActive</strong> again on resuming.</li>
+<li>Check license status for trial apps and in-app purchases if you're using expiration dates. If you're suspended, you won't get the licencechanged event, but it might fire sometime after you resume. In any case, resuming is a good time to check licenses.</li>
+<li>If you're using background tasks of any kind to update app data, use <a href="https://msdn.microsoft.com/en-us/library/BR242315" data-linktype="external"><strong>resuming</strong></a> to refresh the app with that new state.</li>
+<li>Check if there's new roaming app data that appeared while the app was suspended. Windows might queue the <a href="https://msdn.microsoft.com/library/br241620" data-linktype="external"><strong>Windows.Storage.ApplicationData.dataChanged</strong></a> event if this happens so you might be able to handle it that way too.</li>
+<li>If you issue tile updates or toasts while the app is running (and aren't using periodic or push notifications), think about whether to refresh those updates on resuming, including scheduled notifications.</li>
+<li>If you perform data transfers that might be affected by cost-awareness on metered networks, use <a href="https://msdn.microsoft.com/en-us/library/BR242315" data-linktype="external"><strong>resuming</strong></a> to check the network type and respond accordingly. Note that transfers you set up using the <a href="https://msdn.microsoft.com/en-us/library/BR207242" data-linktype="external"><strong>Background Transfer API</strong></a> will work with this automatically while you're suspended.</li>
+</ul>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781221(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781221(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh781221(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

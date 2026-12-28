@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessing sensors and devices from a background task - Accessing sensors and devices from a background task (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750300(v=win.10).html">Device and sensors overviews</a><span class="oa-sep">&rsaquo;</span><span>Device protocol APIs (USB, Bluetooth, HID)</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a oa-ancestor" href="hh750300(v=win.10).html">Device and sensors overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Motion and device orientation</span></li><li><span class="oa-a oa-ancestor oa-nolink">Device protocol APIs (USB, Bluetooth, HID)</span><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn630194(v=win.10).html" aria-current="page">Accessing sensors and devices from a background task</a></li><li><a class="oa-a" href="dn468255(v=win.10).html">Device protocol APIs (USB, Bluetooth, HID)</a></li><li><a class="oa-a" href="hh464909(v=win.10).html">Windows Store device apps</a></li></ul></li><li><span class="oa-a oa-nolink">Guidance on using the App Specific Hardware ID (ASHWID) to implement per-device app logic</span></li></ul></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Accessing sensors and devices from a background task (Windows Runtime apps)</h1>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> lets your Windows Runtime app access sensors and peripheral devices in the background, even when your foreground app is suspended. For example, depending on where your app is running, it could use a background task to synchronize data with devices or monitor sensors. To help preserve battery life and ensure the appropriate user consent, the use of <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> is subject to policies that are described in this topic.</p>
+<p>To access sensors or peripheral devices in the background, create a background task that uses the <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a>. For an example that shows how this is done on a PC, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=301975" data-linktype="external">Custom USB device sample</a>. For an example on a phone, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=393307" data-linktype="external">Background Sensors sample</a>.</p>
+<h2 id="device-background-task-overview">Device background task overview</h2>
+<p>When users move your app off-screen, Windows will suspend or terminate your app to reclaim memory and CPU resources. This allows other apps to run in the foreground and reduces battery consumption. When this happens, without the help of a background task, any ongoing data events will be lost. Windows provides the background task trigger, <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a>, to let your app perform long running sync and monitoring operations on devices and sensors safely in the background, even if your app is suspended. For more info about app lifecycle, see <a href="hh770837(v=win.10).html" data-linktype="relative-path">Launching, resuming, and multitasking</a>. For more about background tasks, see <a href="hh977056(v=win.10).html" data-linktype="relative-path">Supporting your app with background tasks</a>.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;In a Windows Store app, syncing a device in the background requires that your user has approved background syncing by your app. The device must also be connected to or paired with the PC, with active I/O, and is allowed a maximum of 10 minutes of background activity. More detail on policy enforcement is described later in this topic.</p>
+<h3 id="limitation-critical-device-operations">Limitation: critical device operations</h3>
+<p>Some critical device operations, such as long running firmware updates, cannot be performed with the <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a>. Such operations can be performed only on the PC, and only by a privileged app that uses the <a href="https://msdn.microsoft.com/en-us/library/Dn297315" data-linktype="external"><strong>DeviceServicingTrigger</strong></a>. A <em>privileged app</em> is an app that the device's manufacturer has authorized to perform those operations. Device metadata is used to specify which app, if any, has been designated as the privileged app for a device. For more info, see <a href="https://go.microsoft.com/fwlink/p/?linkid=306619" data-linktype="external">Device sync and update for Windows Store device apps</a>.</p>
+<h2 id="protocolsapis-supported-in-a-deviceusetrigger-background-task">Protocols/APIs supported in a DeviceUseTrigger background task</h2>
+<p>Background tasks that use <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> let your app communicate over many protocols/APIs, most of which aren't supported by system-triggered background tasks. What's supported depends on where your app is running: on a PC in a Windows Store app, or on a phone in a Windows Phone Store app.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Windows Phone Store apps include both Windows Runtime apps and Windows&nbsp;Phone Silverlight apps, unless otherwise noted.</p>
+<p>&nbsp;</p>
+<table>
+<thead>
+<tr class="header">
+<th>Protocol</th>
+<th>DeviceUseTrigger in a Windows Store app</th>
+<th>DeviceUseTrigger in a Windows Phone Store app</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>USB</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools_doesnotapply(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="even">
+<td>HID</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="odd">
+<td>Bluetooth RFCOMM</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="even">
+<td>Bluetooth GATT</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="odd">
+<td>MTP</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools_doesnotapply(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="even">
+<td>Network wired</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools_doesnotapply(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="odd">
+<td>Network Wi-Fi</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools_doesnotapply(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="even">
+<td>IDeviceIOControl</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools_doesnotapply(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="odd">
+<td>Sensors API</td>
+<td><img src="images/hh464906.ap_tools_doesnotapply(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"> (Windows Runtime apps only)</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="sensors-support-in-windows-phone-store-apps">Sensors support in Windows Phone Store apps</h3>
+<p>When running on a phone, a <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task can access the <strong>sensors API</strong> only from within a Windows Runtime app. Using a <strong>DeviceUseTrigger</strong> background task to access the <strong>sensors API</strong> from within a Windows&nbsp;Phone Silverlight app is not supported.</p>
+<p>The <strong>sensors API</strong> that's listed in the previous table includes all APIs in the <a href="https://msdn.microsoft.com/library/br206408" data-linktype="external"><strong>Windows.Devices.Sensors</strong></a> namespace, with the exception of the members that begin with "SimpleOrientation." The SimpleOrientation sensor is not supported from a <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task.</p>
+<h3 id="hid-support-for-windows-phone-store-apps">HID support for Windows Phone Store apps</h3>
+<p>Windows Phone Store apps can access the <strong>Windows.Devices.HumanInterfaceDevice</strong> API from within a <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task if the manufacturer supported the HID protocol for specific devices and provided corresponding device-data to app developers. Refer to your manufacturer’s documentation for a list of supported HID devices as well as the data that you’ll need to implement device discovery. For more info about HID, see <a href="dn263140(v=win.10).html" data-linktype="relative-path">Human Interface Devices (HID)</a>.</p>
+<h2 id="registering-background-tasks-in-the-app-package-manifest">Registering background tasks in the app package manifest</h2>
+<p>Your app will perform sync and update operations in code that runs as part of a background task. This code is embedded in a Windows Runtime class that implements <a href="https://msdn.microsoft.com/en-us/library/BR224794" data-linktype="external"><strong>IBackgroundTask</strong></a> (or in a dedicated JavaScript page for JavaScript apps). To use a <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task, your app must declare it in the app manifest file of a foreground app, like it does for system-triggered background tasks.</p>
+<p>In this example of an app package manifest file, <strong>DeviceLibrary.SyncContent</strong> is the entry point for a background task that uses the <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a>.</p>
+<pre><code class="lang-xml">&lt;Extensions&gt;
+  &lt;Extension Category="windows.backgroundTasks" EntryPoint="DeviceLibrary.SyncContent"&gt;
+    &lt;BackgroundTasks&gt;
+      &lt;m2:Task Type="deviceUse" /&gt; 
+    &lt;/BackgroundTasks&gt;
+  &lt;/Extension&gt;
+&lt;/Extensions&gt;
+</code></pre>
+<h2 id="introduction-to-using-deviceusetrigger">Introduction to using DeviceUseTrigger</h2>
+<p>To use the <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a>, follow these basic steps. For more info about background tasks, see <a href="hh977056(v=win.10).html" data-linktype="relative-path">Supporting your app with background tasks</a>.</p>
+<ol>
+<li>Your app registers its background task in the app manifest and embeds the background task code in a Windows Runtime class that implements IBackgroundTask or in a dedicated JavaScript page for JavaScript apps.</li>
+<li>When your app starts, it will create and configure a trigger object of type <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a>, and store the trigger instance for future use.</li>
+<li>Your app checks whether the background task has been previously registered and, if not, registers it against the trigger. Note that your app isn't allowed to set conditions on the task associated with this trigger.</li>
+<li>(Phone only) When your app needs to trigger the background task on a phone, it must first call <a href="https://msdn.microsoft.com/en-us/library/Hh700485" data-linktype="external"><strong>RequestAccessAsync</strong></a> to check if the app is able to request a background task. This check is not required when your app is running on a PC.</li>
+<li>If the app can request the background task, it calls the <a href="https://msdn.microsoft.com/en-us/library/Dn297341" data-linktype="external"><strong>RequestAsync</strong></a> activation method on the device trigger object.</li>
+<li>Your background task isn’t throttled like other system background tasks (there's no CPU time quota) but will run with reduced priority to keep foreground apps responsive.</li>
+<li>Windows will then validate, based on the trigger type, that the necessary policies have been met, including requesting user consent for the operation before starting the background task.</li>
+<li>Windows monitors system conditions and task runtime and, if necessary, cancels the task if the required conditions are no longer met.</li>
+<li>When the background tasks reports progress or completion, your app will receive these events through progress and completed events on the registered task.</li>
+</ol>
+<p><strong>Important</strong>&nbsp;&nbsp;</p>
+<p>Consider these important points when using the <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a>:</p>
+<ul>
+<li><p>The ability to programmatically trigger background tasks that use the <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> was first introduced in Windows&nbsp;8.1 and Windows Phone 8.1.</p>
+</li>
+<li><p>Certain policies are enforced by Windows to ensure user consent when updating peripheral devices on the PC.</p>
+</li>
+<li><p>Additional polices are enforced to preserve user battery life when syncing and updating peripheral devices.</p>
+</li>
+<li><p>Background tasks that use <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> might be canceled by Windows when certain policy requirements are no longer met, including a maximum amount of background time (wall clock time). It's important to consider these policy requirements when using these background tasks to interact with your peripheral device.</p>
+</li>
+</ul>
+<p>&nbsp;</p>
+<p><strong>Tip</strong>&nbsp;&nbsp;To see how these background tasks work, download a sample. For an example that shows how this is done on a PC, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=301975" data-linktype="external">Custom USB device sample</a>. For an example on a phone, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=393307" data-linktype="external">Background Sensors sample</a>.</p>
+<p>&nbsp;</p>
+<h2 id="user-consent-pc-only">User consent (PC only)</h2>
+<p>When your app uses a <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task on a PC, the user is prompted with a one-time user consent that allows your app to sync/monitor in the background. This consent is stored per-app and per-device model. The user consents to let the app access the device in the background just like they consent to let the app access the device when the app is in the foreground.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;In a Windows Phone Store app, <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> does not require user consent. The user can manage all background tasks with the Battery Saver app.</p>
+<p>In the following example, an app named Tailspin Toys is getting user permission to sync in the background.</p>
+<p><img src="images/dn630194.devicesyncuserconsent(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>If users change their minds later, on a PC, they can revoke permissions in Settings. (On a phone, background tasks are managed with the Battery Saver app.)</p>
+<p><img src="images/dn630194.devicesyncapppermissions(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h2 id="frequency-and-foreground-restrictions">Frequency and foreground restrictions</h2>
+<p>There is no restriction on the frequency with which your app can initiate operations, but your app can run only one <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task operation at a time (this does not affect other types of background tasks), and can initiate a background task only while your app is in the foreground. When your app isn't in the foreground, it is unable to initiate a background task with <strong>DeviceUseTrigger</strong>. Your app can't initiate a second <strong>DeviceUseTrigger</strong> background task before the first background task has completed.</p>
+<h2 id="device-restrictions">Device restrictions</h2>
+<p>While each app is limited to registering and running only one <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task, the device (on which your app is running) may allow multiple apps to register and run <strong>DeviceUseTrigger</strong> background tasks. Depending on the device, there may be a limit on the total number of <strong>DeviceUseTrigger</strong> background tasks from all apps. This helps preserve battery on resource-constrained devices. See the following table for more details.</p>
+<p>From a single <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task, your app can access an unlimited number of peripheral devices or sensors - limited only by the supported APIs and protocols that were listed in the previous table. For example, a phone app could use a <strong>DeviceUseTrigger</strong> background task to collect data from an accelerometer, compass, and inclinometer (when available on the phone).</p>
+<h2 id="background-task-policies">Background task policies</h2>
+<p>Windows enforces policies when your app uses a <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task. If these policies aren't met, the background task might be canceled. It's important to consider these policy requirements when using this type of background task to interact with devices or sensors.</p>
+<h3 id="task-initiation-policies">Task initiation policies</h3>
+<p>This table indicates which task initiation policies apply, depending on where your app is running.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Windows Phone Store apps include both Windows Runtime apps and Windows&nbsp;Phone Silverlight apps.</p>
+<p>&nbsp;</p>
+<table>
+<thead>
+<tr class="header">
+<th>Policy</th>
+<th>DeviceUseTrigger in a Windows Store app</th>
+<th>DeviceUseTrigger in a Windows Phone Store app</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Your app is in the foreground when triggering the background task.</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="even">
+<td>The device is attached to the system (or in range for a wireless device).</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="odd">
+<td>The device is accessible to the app using the supported device peripheral APIs (the Windows Runtime APIs for USB, HID, Bluetooth, Sensors, and so on). If your app can't access the device or sensor, access to the background task is denied.</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="even">
+<td>Background task entry point provided by the app is registered in the app package manifest.</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="odd">
+<td>Only one <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task is running per app.</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="even">
+<td>The maximum number of <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background tasks has not yet been reached on the device (on which your app is running).</td>
+<td>An unlimited number of tasks can be registered and run in parallel.</td>
+<td>Phones with 512MB RAM are limited to 1. Phones with larger memory are limited to 2.</td>
+</tr>
+<tr class="odd">
+<td>The maximum number of peripheral devices or sensors that your app can access from a single <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task, when using the supported APIs/protocols.</td>
+<td>unlimited</td>
+<td>unlimited</td>
+</tr>
+<tr class="even">
+<td>Your background task consumes 400ms of CPU time (assuming a 1GHz CPU) every minute when the screen is locked, or every 5 minutes when the screen is not locked. Failure to meet this policy can result in cancellation of your task.</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools_doesnotapply(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="odd">
+<td>The user has given the task permission to continue.</td>
+<td>The user is prompted the first time, then permissions are managed in the Settings charm by tapping <strong>Permissions</strong>.</td>
+<td>All background tasks on a phone are managed with the Battery Saver app.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="runtime-policy-checks">Runtime policy checks</h3>
+<p>Windows enforces the following runtime policy requirements while your task is running in the background. If any of the runtime requirements stops being true, Windows will cancel your device background task.</p>
+<p>This table indicates which runtime policies apply, depending on where your app is running.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Windows Phone Store apps include both Windows Runtime apps and Windows&nbsp;Phone Silverlight apps.</p>
+<p>&nbsp;</p>
+<table>
+<thead>
+<tr class="header">
+<th>Policy check</th>
+<th>DeviceUseTrigger in a Windows Store app</th>
+<th>DeviceUseTrigger in a Windows Phone Store app</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The device is attached to the system (or in range for a wireless device).</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="even">
+<td>Task is performing regular I/O to the device (1 I/O every 5 seconds).</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="odd">
+<td>App has not canceled the task.</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="even">
+<td>Wall-clock time limit – the total amount of time your app’s task can run in the background.</td>
+<td>10 minutes</td>
+<td><img src="images/hh464906.ap_tools_doesnotapply(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+<tr class="odd">
+<td>App has not exited.</td>
+<td><img src="images/hh464906.ap_tools(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><img src="images/hh464906.ap_tools_doesnotapply(en-us,win.10).png" data-linktype="relative-path"></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="best-practices">Best practices</h2>
+<p>The following are best practices for apps that use the <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background tasks.</p>
+<h3 id="programming-a-background-task">Programming a background task</h3>
+<p>Using the <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task from your app ensures that any sync or monitoring operations started from your foreground app continue to run in the background if your users switch apps and your foreground app is suspended by Windows. We recommend that you follow this overall model for registering, triggering, and unregistering your background tasks:</p>
+<ol>
+<li><p>(Phone only) Call <a href="https://msdn.microsoft.com/en-us/library/Hh700485" data-linktype="external"><strong>RequestAccessAsync</strong></a> to check if the app is able to request a background task. This must be done before registering a background task on a phone. This step is not required on a PC.</p>
+</li>
+<li><p>Register the background task before requesting the trigger.</p>
+</li>
+<li><p>Connect progress and completion event handlers to your trigger. When your app returns from suspension, Windows will provide your app with any queued progress or completion events that can be used to determine the status of your background tasks.</p>
+</li>
+<li><p>Close any open device or sensor objects when you trigger your <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task so that those devices or sensors are free to be opened and used by your background task.</p>
+</li>
+<li><p>Register the trigger.</p>
+</li>
+<li><p>Carefully consider the battery impact of accessing a device or senor from a background task. For example, having the report interval of a sensor run too frequently could cause the task to run so often that it quickly drains a phone's battery.</p>
+</li>
+<li><p>When your background task completes, unregister it.</p>
+</li>
+<li><p>Register for cancellation events from your background task class. Registering for cancellation events will allow your background task code to cleanly stop your running background task when canceled by Windows or your foreground app.</p>
+</li>
+<li><p>On app exit (not suspension), unregister and cancel any running tasks if your app no longer needs them. On resource-constrained systems, such as low-memory phones, this will allow other apps to use a <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task.</p>
+<ul>
+<li><p>When your app exits, unregister and cancel any running tasks.</p>
+</li>
+<li><p>When your app exits, your background tasks will be canceled and any existing event handlers will be disconnected from your existing background tasks. This prevents you from determining the state of your background tasks. Unregistering and canceling the background task will allow your cancellation code to cleanly stop your background tasks.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h3 id="cancelling-a-background-task">Cancelling a background task</h3>
+<p>To cancel a task running in the background from your foreground app, use the Unregister method on the <a href="https://msdn.microsoft.com/en-us/library/BR224786" data-linktype="external"><strong>BackgroundTaskRegistration</strong></a> object you use in your app to register the <a href="https://msdn.microsoft.com/en-us/library/Dn297337" data-linktype="external"><strong>DeviceUseTrigger</strong></a> background task. Unregistering your background task by using the <a href="https://msdn.microsoft.com/en-us/library/BR229869" data-linktype="external"><strong>Unregister</strong></a> method on <strong>BackgroundTaskRegistration</strong> will cause the background task infrastructure to cancel your background task.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/BR229869" data-linktype="external"><strong>Unregister</strong></a> method additionally takes a Boolean true or false value to indicate if currently running instances of your background task should be canceled without allowing them to finish. For more info, see the API reference for <strong>Unregister</strong>.</p>
+<p>In addition to <a href="https://msdn.microsoft.com/en-us/library/BR229869" data-linktype="external"><strong>Unregister</strong></a>, your app will also need to call <a href="https://msdn.microsoft.com/en-us/library/Hh700504" data-linktype="external"><strong>BackgroundTaskDeferral.Complete</strong></a>. This informs the system that the asynchronous operation associated with a background task has finished.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=393307" data-linktype="external">Background Sensors sample (phone only)</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=301975" data-linktype="external">Custom USB device sample (PC only)</a></p>
+<p><a href="hh770837(v=win.10).html" data-linktype="relative-path">Launching, resuming, and multitasking</a></p>
+<p><a href="hh977056(v=win.10).html" data-linktype="relative-path">Supporting your app with background tasks</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn630194(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn630194(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn630194(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using the notification queue - Using the notification queue (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Tiles, badges, and notifications</span><span class="oa-sep">&rsaquo;</span><a href="hh779725(v=win.10).html">Tiles, badges, and notifications</a><span class="oa-sep">&rsaquo;</span><a href="hh779724(v=win.10).html">Tile and tile notification overview</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Tiles, badges, and notifications</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh779725(v=win.10).html">Tiles, badges, and notifications</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh779724(v=win.10).html">Tile and tile notification overview</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh781199(v=win.10).html" aria-current="page">Using the notification queue</a></li><li><a class="oa-a" href="hh761491(v=win.10).html">The tile template catalog</a></li><li><a class="oa-a" href="dn632423(v=win.10).html">Using live tiles with different app types</a></li></ul></li><li><a class="oa-a" href="hh779719(v=win.10).html">Badge overview</a></li><li><a class="oa-a" href="hh465372(v=win.10).html">Secondary tiles overview</a></li><li><a class="oa-a" href="hh779727(v=win.10).html">Toast notification overview</a></li><li><a class="oa-a" href="hh781198(v=win.10).html">Tile and toast visual assets</a></li><li><a class="oa-a" href="hh831183(v=win.10).html">Globalization and accessibility for tile and toast notifications</a></li><li><a class="oa-a" href="hh779720(v=win.10).html">Lock screen overview</a></li><li><a class="oa-a" href="hh779722(v=win.10).html">Sending notifications</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Testing your app for accessibility (Windows Phone)</span></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Using the notification queue (Windows Runtime apps)</h1>
+<p>Use of the notification queue allows a tile to display a rotation of up to five notifications. By default, a tile on the Start screen displays the content of a single notification until a new notification replaces the current notification. With notification queuing enabled, up to five notifications are maintained in the queue and the tile cycles through them. The notification queue can be used with all notification delivery types: local, scheduled, periodic, or push.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The amount of time each notification in the queue is displayed and the order in which they appear on the tile is based on several internal factors and cannot be controlled by apps.</p>
+<p>&nbsp;</p>
+<h2 id="replacing-queued-notifications">Replacing queued notifications</h2>
+<p>By default, if the queue has reached its capacity of five notifications, the next new notification replaces the oldest notification in the queue. However, by setting tags on your notifications, you can affect this replacement policy.</p>
+<p>Tags are app-specified strings. Windows examines the tag on an incoming notification, looks for a notification in the queue with a matching tag, and, if one is found, replaces that notification in the queue. If no notification with a matching tag is found, the default first in, first out (FIFO) rule is applied.</p>
+<p>Notification queuing and tagging can be used to implement a variety of rich notification scenarios. For example, a stock app could send five notifications, each concerning a different stock and tagged with the stock name. This prevents the queue from ever containing two notifications for the same stock, the older of which is out of date.</p>
+<h2 id="enabling-the-notification-queue">Enabling the notification queue</h2>
+<p>Enable the notification queue by calling <a href="https://msdn.microsoft.com/en-us/library/BR208630" data-linktype="external"><strong>EnableNotificationQueue</strong></a>. This call should be made before you send any notifications to your tile; that is, before you request your first push notification channel, start periodic updates, or send any local notifications to that tile. Do not switch between an enabled and disabled notification queue; choose whether to support the queue as part of your app design to avoid potentially confusing tile behavior.</p>
+<h2 id="using-the-notification-queue-with-local-and-scheduled-notifications">Using the notification queue with local and scheduled notifications</h2>
+<p>The procedure to send notifications locally to your tile (including scheduled notifications) does not change when you use the notification queue. By default, the notifications you update through the local notification APIs are placed in the queue in FIFO order if the queue is enabled. To use tags with your local or scheduled tile notification, supply the optional tag property on the notification object before you send it to the tile or add it to the schedule. For more information, see <a href="https://msdn.microsoft.com/en-us/library/BR208616" data-linktype="external"><strong>TileNotification</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/Hh701637" data-linktype="external"><strong>ScheduledTileNotification</strong></a>.</p>
+<p>An example of the use of local notifications with the notification queue can be found in <a href="hh465429(v=win.10).html" data-linktype="external">How to use the notification queue</a>.</p>
+<h2 id="using-the-notification-queue-with-push-notifications">Using the notification queue with push notifications</h2>
+<p>The procedure to send push notifications to your tile also does not change when the notification queue is enabled. By default, the notifications you update through the push notification APIs are placed in the queue in FIFO order if the queue is enabled.</p>
+<p>To set tags on push notifications, your cloud service must use the <a href="hh465435(v=win.10).html" data-linktype="external"><strong>X-WNS-Tag</strong></a> HTTP header when sending the notification. For more information, see <a href="hh465435(v=win.10).html" data-linktype="external">Push notification service request and response headers</a>.</p>
+<p>If you have enabled the notification queue, but the user is offline, up to five notifications will be stored by Windows Push Notification Services (WNS) and delivered when the user comes online. These undelivered notifications conform to the standard FIFO queue and replacement tagging logic.</p>
+<h2 id="using-the-notification-queue-with-periodic-updates">Using the notification queue with periodic updates</h2>
+<p>In the case of periodic notifications, a unique Uniform Resource Identifier (URI) is provided for each notification. The URI is polled on a periodic basis by Windows for updated notification content. You can provide an array of up to five URIs, one for each notification, through the <a href="https://msdn.microsoft.com/en-us/library/Hh967945" data-linktype="external"><strong>StartPeriodicUpdateBatch</strong></a> method. Each polled URI also can optionally return its own unique expiration time and tag value.</p>
+<h3 id="tagging-notifications-for-periodic-updates">Tagging notifications for periodic updates</h3>
+<p>With periodic notifications, tags are provided in the <a href="hh465435(v=win.10).html" data-linktype="external"><strong>X-WNS-Tag</strong></a> header of the notification's HTTP response message, which also includes the notification's content. This message is sent in response to the system's periodic call to the notification's URI. The header name and the tag value are case-insensitive.</p>
+<p>For an example of a full implementation of periodic notifications used in conjunction with the notification queue, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=231476" data-linktype="external">Push and periodic notifications sample</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh465429(v=win.10).html" data-linktype="external">How to use the notification queue with local notifications</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR208630" data-linktype="external"><strong>Windows.UI.Notifications.TileUpdater.EnableNotificationQueue</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh967945" data-linktype="external"><strong>Windows.UI.Notifications.TileUpdater.StartPeriodicUpdateBatch</strong></a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781199(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781199(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh781199(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MACs, hashes, and signatures - MACs, hashes, and signatures (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Cryptography and PKI</span><span class="oa-sep">&rsaquo;</span><a href="hh464964(v=win.10).html">Cryptography and PKI</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-ancestor oa-nolink">Cryptography and PKI</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh464964(v=win.10).html">Cryptography and PKI</a><ul class="oa-lvl"><li><a class="oa-a" href="hh464989(v=win.10).html">Introduction to app security</a></li><li><a class="oa-a" href="hh464946(v=win.10).html">Common security scenarios</a></li><li><a class="oa-a" href="hh464976(v=win.10).html">Encryption</a></li><li><a class="oa-a oa-current" href="hh464996(v=win.10).html" aria-current="page">MACs, hashes, and signatures</a></li><li><a class="oa-a" href="hh464941(v=win.10).html">Certificates</a></li><li><a class="oa-a" href="hh465003(v=win.10).html">Manifest capabilities and extensions</a></li><li><a class="oa-a" href="hh465017(v=win.10).html">Samples</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>MACs, hashes, and signatures (Windows Runtime apps)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>This topic discusses how message authentication codes (MACs), hashes, and signatures can be used to detect message tampering.</p>
+<h2 id="message-authentication-codes">Message authentication codes</h2>
+<p>Encryption helps prevent an unauthorized individual from reading a message, but it does not prevent that individual from tampering with the message. An altered message, even if the alteration results in nothing but nonsense, can have real costs. A message authentication code (MAC) helps prevent message tampering. For example, consider the following scenario:</p>
+<ul>
+<li>Bob and Alice share a secret key and agree on a MAC function to use.</li>
+<li>Bob creates a message and inputs the message and the secret key into a MAC function to retrieve a MAC value.</li>
+<li>Bob sends the [unencrypted] message and the MAC value to Alice over a network.</li>
+<li>Alice uses the secret key and the message as input to the MAC function. She compares the generated MAC value to the MAC value sent by Bob. If they are the same, the message was not changed in transit.</li>
+</ul>
+<p>Note that Eve, a third party eavesdropping on the conversation between Bob and Alice, cannot effectively manipulate the message. Eve does not have access to the private key and cannot, therefore, create a MAC value which would make the tampered message appear legitimate to Alice.</p>
+<p>Creating a message authentication code ensures only that the original message was not altered and, by using a shared secret key, that the message hash was signed by someone with access to that private key.</p>
+<p>You can use the <a href="https://msdn.microsoft.com/en-us/library/BR241530" data-linktype="external"><strong>MacAlgorithmProvider</strong></a> to enumerate the available MAC algorithms and generate a symmetric key. You can use static methods on the <a href="https://msdn.microsoft.com/en-us/library/BR241490" data-linktype="external"><strong>CryptographicEngine</strong></a> class to perform the necessary encryption that creates the MAC value.</p>
+<p>Digital signatures are the public key equivalent of private key message authentication codes (MACs). Although MACs use private keys to enable a message recipient to verify that a message has not been altered during transmission, signatures use a private/public key pair.</p>
+<h2 id="hashes">Hashes</h2>
+<p>A cryptographic hash function takes an arbitrarily long block of data and returns a fixed-size bit string. Hash functions are typically used when signing data. Because most public key signature operations are computationally intensive, it is typically more efficient to sign (encrypt) a message hash than it is to sign the original message. The following procedure represents a common, albeit simplified, scenario:</p>
+<ul>
+<li>Alice creates a key pair, keeps her private key secret and publishes her public key by using a trusted certification authority.</li>
+<li>Alice creates a message, hashes it, signs the hash by using her private key, and sends the (unencrypted) message and the signature to Bob.</li>
+<li>Bob retrieves Alice's public key and decrypts the signature to retrieve Alice's hash.</li>
+<li>Bob hashes the message he received from Alice and compares the hash he computed to the decrypted hash. If the hashes are the same, Bob is fairly certain that the message from Alice has not been altered.</li>
+</ul>
+<p>Note that Alice sent an unencrypted message. Only the hash was encrypted. The procedure ensures only that the original message was not altered and, by using Alice's public key, that the message hash was signed by someone with access to Alice's private key, presumably Alice.</p>
+<p>You can use the <a href="https://msdn.microsoft.com/en-us/library/BR241511" data-linktype="external"><strong>HashAlgorithmProvider</strong></a> class to enumerate the available hash algorithms and create a <a href="https://msdn.microsoft.com/en-us/library/BR241498" data-linktype="external"><strong>CryptographicHash</strong></a> value.</p>
+<p>Digital signatures are the public key equivalent of private key message authentication codes (MACs). Whereas MACs use private keys to enable a message recipient to verify that a message has not been altered during transmission, signatures use a private/public key pair.</p>
+<h2 id="digital-signatures">Digital signatures</h2>
+<p>Digital signatures are the public key equivalent of private key message authentication codes (MACs). Whereas MACs use private keys to enable a message recipient to verify that a message has not been altered during transmission, signatures use a private/public key pair.</p>
+<p>Because most public key signature operations are computationally intensive, however, it is typically more efficient to sign (encrypt) a message hash than it is to sign the original message. The sender creates a message hash, signs it, and sends both the signature and the (unencrypted) message. The recipient calculates a hash over the message, decrypts the signature, and compares the decrypted signature to the hash value. If they match, the recipient can be fairly certain that the message did, in fact, come from the sender and was not altered during transmission.</p>
+<p>Signing ensures only that the original message was not altered and, by using the sender's public key, that the message hash was signed by someone with access to the private key.</p>
+<p>You can use an <a href="https://msdn.microsoft.com/en-us/library/BR241478" data-linktype="external"><strong>AsymmetricKeyAlgorithmProvider</strong></a> object to enumerate the available signature algorithms and generate or import a key pair. You can use static methods on the <a href="https://msdn.microsoft.com/en-us/library/BR241498" data-linktype="external"><strong>CryptographicHash</strong></a> class to sign a message or verify a signature.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh464957" data-linktype="external">Cryptography</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464996(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464996(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh464996(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

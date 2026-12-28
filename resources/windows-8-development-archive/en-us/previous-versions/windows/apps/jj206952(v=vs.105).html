@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to simulate a low-bandwidth connection or poor signal for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a><span class="oa-sep">&rsaquo;</span><a href="jj206953(v=vs.105).html">Simulation Dashboard for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="hh202933(v=vs.105).html">How to test apps that use location data for Windows Phone 8</a></li><li><a class="oa-a" href="hh202936(v=vs.105).html">How to test apps that use the accelerometer for Windows Phone 8</a></li><li><a class="oa-a" href="hh394014(v=vs.105).html">How to test region settings in the emulator for Windows Phone 8</a></li><li><a class="oa-a" href="gg180729(v=vs.105).html">How to test apps that use the photo chooser or camera capture task for Windows Phone 8</a></li><li><a class="oa-a" href="gg588379(v=vs.105).html">How to test copy-and-paste in the emulator for Windows Phone 8</a></li><li><a class="oa-a" href="gg588380(v=vs.105).html">Frame rate counters in the emulator for Windows Phone 8</a></li><li><a class="oa-a" href="dn168930(v=vs.105).html">Unit testing apps for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="jj206953(v=vs.105).html">Simulation Dashboard for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="jj206952(v=vs.105).html" aria-current="page">How to simulate a low-bandwidth connection or poor signal for Windows Phone 8</a></li><li><a class="oa-a" href="jj206951(v=vs.105).html">How to simulate the lock screen for Windows Phone 8</a></li><li><a class="oa-a" href="jj206954(v=vs.105).html">How to simulate a reminder for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="gg442300(v=vs.105).html">How to create screenshots for the Store for Windows Phone 8</a></li><li><a class="oa-a" href="ff806372(v=vs.105).html">How to test app state changes for Windows Phone 8</a></li><li><a class="oa-a" href="hh487168(v=vs.105).html">How to test a localized app for Windows Phone 8</a></li><li><a class="oa-a" href="jj585401(v=vs.105).html">How to test the retail version of your app for Windows Phone 8</a></li><li><a class="oa-a" href="hh202934(v=vs.105).html">Windows Phone Application Analysis for Windows Phone 8</a></li><li><a class="oa-a" href="hh394032(v=vs.105).html">Windows Phone Store Test Kit for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to simulate a low-bandwidth connection or poor signal for Windows Phone 8</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>This topic describes how you can simulate a slow network speed, a weak signal, or the absence of a network connection while you’re running your app on the emulator or a connected device to test how your app handles these conditions.</p>
+<p>You can use the Simulation Dashboard in Visual Studio to test your app for these connection problems, and to help prevent users from encountering scenarios like the following:</p>
+<ul>
+<li><p>High-resolution music or videos stutter or freeze while streaming, or take a long time to download over a low-bandwidth connection.</p>
+</li>
+<li><p>Calls to a web service fail with a timeout.</p>
+</li>
+<li><p>The app crashes when no network is available.</p>
+</li>
+<li><p>Data transfer does not resume when the network connection is lost and then restored.</p>
+</li>
+<li><p>The user’s battery is drained by a streaming app that uses the network inefficiently.</p>
+</li>
+<li><p>Mapping the user’s route is interrupted in a navigation app.</p>
+</li>
+</ul>
+<p>This topic contains the following sections.</p>
+<ul>
+<li><a href="">Network simulation options</a></li>
+<li><a href="">Simulating a low-bandwidth connection or poor signal</a></li>
+</ul>
+<h2 id="network-simulation-options">Network simulation options</h2>
+<p>The following illustration shows the options that are available in the Simulation Dashboard in Visual Studio for network simulation.</p>
+<p><img src="images/jj206952.simdash_screen_network(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<h3 id="network-speed-options">Network speed options</h3>
+<p>You can choose any of the following values for <strong>Network Speed</strong> on the Simulation Dashboard. However, you can’t simulate a higher-bandwidth connection than the actual connection of the emulator or the connected device. Also, you can’t simulate a high-bandwidth Wi-Fi connection when you run your app on a device that has a cellular connection.</p>
+<ul>
+<li><p>2G</p>
+</li>
+<li><p>3G</p>
+</li>
+<li><p>4G</p>
+</li>
+<li><p>Wi-Fi</p>
+</li>
+<li><p>No Network</p>
+</li>
+</ul>
+<div class="NOTE">
+<p>Note</p>
+<p>You can’t use the Simulation Dashboard to test Data Sense code by changing the network type between cellular and Wi-Fi, or by turning off the network. The Simulation Dashboard does not change the values of the properties on which the Data Sense API depends. For more information about using the Data Sense API to adjust data usage, see <a href="jj207005(v=vs.105).html" data-linktype="relative-path">How to adjust data usage using the Data Sense API for Windows Phone 8</a>.</p>
+</div>
+<h3 id="signal-strength-options">Signal strength options</h3>
+<p>You can choose one of the following values for <strong>Signal Strength</strong> on the Simulation Dashboard. However, you can’t simulate a stronger signal than the actual signal of the emulator or the device.</p>
+<ul>
+<li><p>Good</p>
+</li>
+<li><p>Average</p>
+</li>
+<li><p>Poor</p>
+</li>
+</ul>
+<p>When you select <strong>No Network</strong> under <strong>Network Speed</strong>, then signal strength does not apply and the <strong>Signal Strength</strong> slider is disabled.</p>
+<p>The <strong>Signal Strength</strong> option that you select affects the following characteristics of network communications:</p>
+<ul>
+<li><p>Upload and download bandwidth.</p>
+</li>
+<li><p>Packet loss rate.</p>
+</li>
+<li><p>Network latency.</p>
+</li>
+</ul>
+<h2 id="simulating-a-low-bandwidth-connection-or-poor-signal">Simulating a low-bandwidth connection or poor signal</h2>
+<p>The network simulation feature in the Simulation Dashboard isn’t synchronized with the actual networking connection of the target device. For example, if you are testing your app on a phone and you manually switch from a cellular to a Wi-Fi connection on the phone itself, the new connection does not use the simulation settings from the dashboard. To apply the network simulations to the new connection, you have to clear and then reselect the settings you want to use in the Simulation Dashboard.</p>
+<h3 id="to-simulate-a-low-bandwidth-connection-or-poor-signal">To simulate a low-bandwidth connection or poor signal</h3>
+<ol>
+<li><p>Run your app on the emulator or a connected device, with or without debugging.</p>
+<p>Or, run your app with app monitoring and profiling to measure its quality and performance. For more information, see <a href="hh202934(v=vs.105).html" data-linktype="relative-path">Windows Phone Application Analysis for Windows Phone 8</a>.</p>
+</li>
+<li><p>In Visual Studio, on the <strong>Tools</strong> menu, open <strong>Simulation Dashboard</strong>. Find the network simulation section of the dashboard and check the <strong>Enable Network Simulation</strong> check box.</p>
+</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th><img src="images/jj206940.alert_caution(en-us,vs.105).gif" title="Important note" class="note" data-linktype="relative-path"><strong>Important Note:</strong></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>When you enable network simulation on a device for the first time, you will be prompted to restart the device.</p></td>
+    </tr>
+    </tbody>
+</table>
+<ol start="3">
+<li><p>Move the sliders to change values for <strong>Network Speed</strong> or <strong>Signal Strength</strong>.</p>
+</li>
+<li><p>Click <strong>Apply</strong>.</p>
+</li>
+<li><p>Test how your app handles the simulated low-bandwidth connection or poor signal.</p>
+</li>
+<li><p>Later, to restore the network settings to their default values, do one of the following:</p>
+<ul>
+<li><p>Clear the <strong>Enable Network Simulation</strong> check box.</p>
+</li>
+<li><p>Close the Simulation Dashboard.</p>
+</li>
+<li><p>Disconnect the device.</p>
+</li>
+<li><p>Shut down or restart the emulator or the device.</p>
+</li>
+<li><p>Close Visual Studio.</p>
+</li>
+</ul>
+</li>
+</ol>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj206952(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj206952(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj206952(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The app object and out-of-process servers - The app object and out-of-process servers (Windows Runtime apps using DirectX with C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Windows Runtime core application and window objects</span><span class="oa-sep">&rsaquo;</span><a href="hh750291(v=win.10).html">Windows Runtime core application and window objects</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Tiles, badges, and notifications</span></li><li><span class="oa-a oa-nolink">Testing your app for accessibility (Windows Phone)</span></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-ancestor oa-nolink">Windows Runtime core application and window objects</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750291(v=win.10).html">Windows Runtime core application and window objects</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750289(v=win.10).html">The app object and DirectX</a></li><li><a class="oa-a oa-current" href="hh831182(v=win.10).html" aria-current="page">The app object and out-of-process servers</a></li><li><a class="oa-a" href="hh825871(v=win.10).html">DirectX and XAML interop</a></li><li><a class="oa-a" href="hh750290(v=win.10).html">Application threading and DirectX</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>The app object and out-of-process servers (Windows Runtime apps using DirectX with C++)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>You activate out-of-process server types from your Windows Store app by implementing the <a href="https://msdn.microsoft.com/library/hh700640" data-linktype="external"><strong>IGetActivationFactory</strong></a> interface, which is accessed by the app object. Here we explain how out-of-process servers work with the Windows Runtime and the app object.</p>
+<h2 id="creating-out-of-process-servers">Creating out-of-process servers</h2>
+<p>You can define your own Windows Runtime classes that can be used from your Windows Store app. Normally, your WRT class objects are loaded and run in-process with your app. Under some circumstances, you may want your classes to run in a different process from your Windows Store app. Here are examples of the scenarios where an out-of-process class is useful:</p>
+<ul>
+<li>Your app has background work that is performed in a separate process. Thus, your app may need to communicate with that background work process, and require an out-of-process class to perform this communication. This is a common scenario when you have NCB background tasks in a separate process to communicate the network traffic back to your application.</li>
+<li>Your app may require specific process isolation between your classes and your app's process.</li>
+<li>Your app may want to share the same class instance between multiple processes. This scenario is very uncommon.</li>
+</ul>
+<p>For the cases where you use an out-of-process class, you choose the use the <a href="https://msdn.microsoft.com/en-us/library/Hh440859" data-linktype="external"><strong>CoreApplication.Run</strong></a> overload that takes <a href="https://msdn.microsoft.com/library/hh700640" data-linktype="external"><strong>IGetActivationFactory</strong></a>. The <strong>IGetActivationFactory</strong> interface has a single method which is used to retrieve an activation factory. Use this overload if you have a Windows Runtime DLL that is not loaded or activated as part of your app's process and you want your app to be able to access specific activatable types in it.</p>
+<p>Now, an activation factory is a type that takes a specific Activatable Class ID (ACID) as a parameter, and returns a interface pointer to a class that is attributed with that ACID. The activatable classes must be registered in your app’s manifest. The same <a href="https://msdn.microsoft.com/library/hh700640" data-linktype="external"><strong>IGetActivationFactory</strong></a> interface is used in both out-of-process classes and in-process classes. In the out-of-process case, the Windows Runtime takes the class instance returned from the activation factory and passes it back to the process that activated the class.</p>
+<p>Just like in-process classes, out-of-process classes are registered as part of the package manifest. Out-of-process classes use the <strong>windows.activatableClass.outOfProcessServer</strong> extension.</p>
+<p>At run-time, the Windows Runtime will start your server process (if it is not already running) when an activation request comes in for a class that is registered as an out-of-process class. Once your process starts, you are responsible for providing you app object with an implementation of <a href="https://msdn.microsoft.com/library/hh700640" data-linktype="external"><strong>IGetActivationFactory</strong></a> when you call <a href="https://msdn.microsoft.com/en-us/library/Hh440859" data-linktype="external"><strong>CoreApplication.Run</strong></a>. Your app must return an activation factory that can respond to activation requests for all activatable class names registered under the <strong>windows.activatableClass.outOfProcessServer</strong> extension in the package manifest. Your <strong>IGetActivationFactory</strong> implementation is called by the Windows Runtime to retrieve your activation factory. Once your activation factory is obtained, your activation factory implementation is called by the Windows Runtime to get an instance of the class that was activated, which returns this instance to the process that activated the class.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The overload for <a href="https://msdn.microsoft.com/en-us/library/Hh440859" data-linktype="external"><strong>CoreApplication.Run</strong></a> that takes an <a href="https://msdn.microsoft.com/library/hh700640" data-linktype="external"><strong>IGetActivationFactory</strong></a> type is for activating out-of-process servers. For more information on working with out-of-process servers, see The app object and out-of-process servers.</p>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://msdn.microsoft.com/library/br205865" data-linktype="external"><strong>Windows.ApplicationModel.Core</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br226021" data-linktype="external"><strong>Windows.Foundation</strong></a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh831182(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh831182(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh831182(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API changes for Windows 8.1 (Windows Store apps using JavaScript and HTML) - API changes for Windows 8.1(HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>Porting Windows Runtime apps to Windows Phone 8.1</span><span class="oa-sep">&rsaquo;</span><a href="dn263113(v=win.10).html">Porting Windows Store apps to Windows 8.1</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span><ul class="oa-lvl"><li><a class="oa-a" href="dn596093(v=win.10).html">Porting Windows Runtime apps to Windows Phone 8.1</a></li><li><a class="oa-a oa-ancestor" href="dn263113(v=win.10).html">Porting Windows Store apps to Windows 8.1</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263114(v=win.10).html">Retarget your Windows Store app to Windows 8.1</a></li><li><a class="oa-a" href="dn263110(v=win.10).html">API changes for Windows 8.1 (Windows Store apps using C#/VB/C++ and XAML)</a></li><li><a class="oa-a oa-current" href="dn263112(v=win.10).html" aria-current="page">API changes for Windows 8.1 (Windows Store apps using JavaScript and HTML)</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>API changes for Windows 8.1(HTML)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>This document lists API deprecations, functional changes, and optimizations introduced for Windows&nbsp;8.1. For other porting resources, see:</p>
+<ul>
+<li><a href="dn263114(v=win.10).html" data-linktype="relative-path">Retarget your Windows 8 Store app to Windows 8.1</a>–Step-by-step guidance on how to port your app from Windows&nbsp;8 to Windows&nbsp;8.1.</li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=309384" data-linktype="external">Updated samples</a>–Samples for Windows&nbsp;8.1 that demonstrate how to use new APIs and features, and how to mitigate deprecations.</li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=303849" data-linktype="external">DirectX programming</a>–New features and improvements for games and graphic apps.</li>
+</ul>
+<p><strong>Important</strong>&nbsp;&nbsp;For more information on API changes in Windows&nbsp;8.1 related to programming with C#/VB/C++ and XAML, see <a href="dn263110(v=win.10).html" data-linktype="relative-path">API changes for Windows 8.1 (Windows Store apps using C#/VB/C++ and XAML)</a>.</p>
+<p>&nbsp;</p>
+<h2 id="noteworthy-items">Noteworthy items</h2>
+<p>These API changes have the highest impact in app porting:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Window size model</td>
+<td>New feature</td>
+</tr>
+<tr class="even">
+<td>ListLayout Grouping</td>
+<td>Change</td>
+</tr>
+<tr class="odd">
+<td>Porting from IFRAME to WebView</td>
+<td>Change</td>
+</tr>
+<tr class="even">
+<td>Deprecated DOM APIs</td>
+<td>Change</td>
+</tr>
+<tr class="odd">
+<td>Deprecated WinJS APIs</td>
+<td>Change</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="winjs-improvements-and-new-features">WinJS improvements and new features</h2>
+<p>We’ve made significant investments in WinJS 2.0 to reduce Windows Store app start up time, improve list panning performance, and reduce memory consumption. New features such as the system scheduler, the dispose pattern, and improved support for <strong>ListView</strong> cell spanning layouts make existing scenarios faster. Compiled binding templates substantially reduce the cost of rendering multiple data bound templates into controls. Developers will notice many of these benefits without changing their WinJS 1.0 code, but some improvements require changes to the WinJS API. We encourage developers to move away from deprecated APIs, to get the best performance from their app.</p>
+<p>In addition, new features in WinJS 2.0 further improve performance, enable enhanced platform integration, and light up new user scenarios. New controls such as the <strong>NavBar</strong> and <strong>ItemContainer</strong> enable developers to build more compelling user interfaces. For simple lists, the <strong>Repeater</strong> offers faster performance. <strong>AppBar</strong> improvements allow your app bar to scale to more device and window sizes. As you port your app from WinJS 1.0 to WinJS 2.0, consider where you can leverage new platform features to enhance and improve your Windows&nbsp;8.1 app.</p>
+<h3 id="application-lifetime">Application lifetime</h3>
+<p><strong>Quick restart after closing</strong></p>
+<p>In Windows&nbsp;8.1, if the user closes an app and then immediately restarts it, the closed app is given up to five seconds to complete its termination before it restarts. In Windows&nbsp;8, the app terminates immediately upon restart.</p>
+<p><strong>Suspension occurs at low priority</strong></p>
+<p>To improve system responsiveness in Windows&nbsp;8.1, apps are given lower-priority access to resources on suspension. The suspension timeout is extended by a corresponding amount so that the app has the equivalent of 5 seconds at normal priority.</p>
+<h3 id="winjs-scheduler">WinJS Scheduler</h3>
+<p>Windows&nbsp;8.1 and WinJS 2.0 introduce <a href="dn301978(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Utilities.Scheduler</strong></a>, an object/namespace that consolidates all work queues into a single, universal queue. The new queue has a priority-based scheduling policy that lets you to prioritize your work against system work to improve responsiveness. You can schedule tasks and assign priorities so that the right thing gets done at the right time. To learn more about how the <strong>Scheduler</strong> can help you improve the performance of your code, see <a href="hh700330(v=win.10).html" data-linktype="relative-path">Asynchronous programming in JavaScript</a>.</p>
+<h3 id="the-dispose-pattern">The Dispose Pattern</h3>
+<p>The dispose model is a new pattern that allows elements and controls to release resources at the end of their lifetime to prevent memory leaks. An element or control can optionally implement it. WinJS 2.0 controls that have resources to release now implement this API. To take advantage of the dispose model, call the control's dispose method when the control is no longer needed, such as when you're navigating away from a page or when the app is shutting down. To learn how to implement the dispose pattern in a custom control, see <a href="dn439318(v=win.10).html" data-linktype="relative-path">Quickstart: Using the dispose model in WinJS</a>. The quickstart adds a memory-intensive custom control to a sample app, then implements the dispose model. It compares the app's memory usage before and after the dispose pattern is added.</p>
+<h3 id="winjsbindingtemplates">WinJS.Binding.Templates</h3>
+<p>When processing templates, data binding and control instantiation occur in different orders. If you write code in a constructor for a custom control that assumes that data-binding has already occurred, the code may not execute in the same way as before. In WinJS 1.0, templates process all control instantiation and initialization before all data binding. In WinJS 2.0, the newly optimized templates enhance fluidity in control initialization and data-binding. You can use <strong>Template.disableOptimizedProcessing</strong> to revert to WinJS 1.0 functionality. However, the new template processing is a significant performance improvement.</p>
+<h3 id="listlayout-grouping">ListLayout Grouping</h3>
+<p>In Windows&nbsp;8.1, WinJS 2.0's <a href="br211792(v=win.10).html" data-linktype="relative-path"><strong>ListLayout</strong></a> supports grouping. This means that you can display <strong>ListLayouts</strong> in groups by using the <a href="br211825(v=win.10).html" data-linktype="relative-path"><strong>ListView.groupDataSource</strong></a> property. In WinJS 1.0, the <strong>groupDataSource</strong> property was ignored. To continue to have the desired UX here are the necessary changes.</p>
+<p>WinJS 1.0:</p>
+<pre><code class="lang-javascript">listView.dataSource = list.dataSource;
+listView.groupDataSource = grouplist.dataSource;
+if(view.snapped) {
+    listView.layout = new ListLayout();
+}
+else {
+    listView.layout = new GridLayout({groupHeaderPosition: 'top'});
+}
+</code></pre>
+<p>WinJS 2.0:</p>
+<pre><code class="lang-javascript">listView.dataSource = list.dataSource;
+listView.groupDataSource = grouplist.dataSource;
+if(view.snapped) {
+    listView.groupDataSource = null;
+    listView.layout = new ListLayout();
+}
+else {
+    listView.layout = new GridLayout({groupHeaderPosition: 'top'});
+}
+</code></pre>
+<h3 id="listlayout-margin-collapsing-not-supported">ListLayout margin-collapsing not supported</h3>
+<p>In Windows 8, you use:</p>
+<pre><code>.win-container {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+</code></pre>
+<p>In Windows&nbsp;8.1, we remove the <strong>margin-bottom</strong> attribute:</p>
+<pre><code>.win-container {
+    margin-top 10px;
+}
+</code></pre>
+<h3 id="listlayout-win-container">ListLayout .win-container</h3>
+<p>The <strong>ListLayout</strong> padding should move from <strong>.win-container</strong> to <strong>.win-item</strong> container. This was not originally supported in Windows&nbsp;8, but didn't have any negative consequence because of the display type of the layout. In Windows&nbsp;8.1, it will create a gap between the item and the selection border. Move the padding to the .win-item container and adjust the margins to the correct size to mitigate this change. This pattern is present in the Visual Studio template. Split Template, the <strong>ListView</strong> in <strong>ListLayout</strong>, Visual Studio item template, and MSDN item templates are not impacted.</p>
+<h3 id="listview-child-combinator-selectors">ListView child combinator selectors</h3>
+<p><a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> child selectors may not work correctly due to the new Document Object Model (DOM) shape.</p>
+<h3 id="listviewcurrentitem-property">ListView.currentItem property</h3>
+<p>The <strong>currentItem</strong> property previously returned the current item, not taking into account header items. In Windows&nbsp;8.1, it returns the current item, taking into account header items as well.</p>
+<h3 id="listviewgroupheaderinvoked">ListView.groupHeaderInvoked</h3>
+<p>In Windows&nbsp;8.1, the <strong>ListView</strong> supports keyboarding to the group headers in both the <strong>GridLayout</strong>, <strong>ListLayout</strong>, and <strong>CellspanningLayout</strong>.</p>
+<p>The <strong>ListView</strong> raises the <strong>groupHeaderInvoked</strong> event to indicate that a header has been invoked. We recommend that you move the <strong>onClick</strong> handling code to the <strong>groupHeaderInvodked</strong> event so that all inputs (touch, mouse, keyboard) are handled on group headers.</p>
+<h3 id="listview-win-groupheader">ListView .win-groupheader</h3>
+<p>Move the <strong>win-groupheader</strong> margins to the <strong>win-groupleader</strong> class. Use the new <strong>.win-groupleader</strong> class to control margins. The app's margin will be noticeably different.</p>
+<h3 id="porting-from-iframe-to-webview">Porting from IFRAME to WebView</h3>
+<p>In Windows&nbsp;8.1, XAML <a href="https://msdn.microsoft.com/en-us/library/BR227702" data-linktype="external"><strong>WebView</strong></a> control can only receive <strong>Windows.External.Notify</strong> messages from web sites that are on the <strong>ApplicationContentURI</strong> rules and are using HTTPS. These messages are received by the app if it handles the <a href="https://msdn.microsoft.com/en-us/library/BR227713" data-linktype="external"><strong>ScriptNotify</strong></a> event.</p>
+<p>IFRAME elements within Windows Store apps using JavaScript and not within <strong>WebView</strong> controls can’t navigate to HTTP web sites. An IFRAME can navigate only to packaged content or HTTPS URIs listed in the <strong>ApplicationContentURI</strong> rules. <strong>WebView</strong> can support HTTP, but not the following:</p>
+<ul>
+<li>Geoloc</li>
+<li>Programmatic Clipboard</li>
+<li>AppCache</li>
+<li>IndexedDB</li>
+</ul>
+<h3 id="move-from-windowed-webview-control-to-windowless">Move from windowed WebView control to windowless</h3>
+<p>In Windows&nbsp;8.1, the <a href="https://msdn.microsoft.com/en-us/library/BR227702" data-linktype="external"><strong>WebView</strong></a> control in Windows Store apps using XAML and Windows Store apps using JavaScript are windowless and participate in the z-order for apps. The app bar and pop-ups can appear over the top of the <strong>WebView</strong> control. Apps that used <a href="https://msdn.microsoft.com/en-us/library/BR227703" data-linktype="external"><strong>WebViewBrush</strong></a> to work around this limitation should remove that workaround.</p>
+<p>This change affects Windows Store apps using XAML in Windows&nbsp;8.1, and Windows Store apps using JavaScript that use the new <strong>WebView</strong> control. Windows&nbsp;8 apps are unaffected, and the existing windowed mode is used.</p>
+<h3 id="deprecated-winjs-apis">Deprecated WinJS APIs</h3>
+<p>The following WinJS.UI elements are deprecated.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>API element</th>
+<th>Replace with</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="hh701280(v=win.10).html" data-linktype="relative-path"><strong>SettingsFlyout.width</strong></a> property <code>{win-wide}</code></td>
+<td>Replaced by the new window size model.</td>
+</tr>
+<tr class="even">
+<td><a href="jj569306(v=win.10).html" data-linktype="relative-path"><strong>ListLayout.backdropColor</strong></a> property</td>
+<td><code>.win-backdrop {background-color:&lt;value&gt;;}</code></td>
+</tr>
+<tr class="odd">
+<td><a href="jj569307(v=win.10).html" data-linktype="relative-path"><strong>ListLayout.disableBackdrop</strong></a> property</td>
+<td><code>.win-backdrop {background-color:transparent;}</code></td>
+</tr>
+<tr class="even">
+<td><a href="jj569304(v=win.10).html" data-linktype="relative-path"><strong>GridLayout.backdropColor</strong></a> property</td>
+<td><code>.win-backdrop {background-color: &lt;color&gt;;}</code></td>
+</tr>
+<tr class="odd">
+<td><a href="jj569305(v=win.10).html" data-linktype="relative-path"><strong>GridLayout.disableBackdrop</strong></a> property</td>
+<td><code>.win-backdrop {background-color:transparent;}</code></td>
+</tr>
+<tr class="even">
+<td><a href="br211750(v=win.10).html" data-linktype="relative-path"><strong>GridLayout.maxRows</strong></a> property</td>
+<td><p>You can control the height to get the maximum number of rows for your layout in CSS, like this:<code>.win-surface {height: 200px;}</code></p></td>
+</tr>
+<tr class="odd">
+<td><a href="br211744(v=win.10).html" data-linktype="relative-path"><strong>GridLayout.groupInfo</strong></a> property</td>
+<td><strong>CellspanningLayout.groupInfo</strong> property</td>
+</tr>
+<tr class="even">
+<td><a href="hh758348(v=win.10).html" data-linktype="relative-path"><strong>GridLayout.itemInfo</strong></a> property</td>
+<td><strong>CellspanningLayout.itemInfo</strong> property</td>
+</tr>
+<tr class="odd">
+<td><a href="br211835(v=win.10).html" data-linktype="relative-path"><strong>ListView.loadingBehavior</strong></a> property</td>
+<td>Use a design pattern.</td>
+</tr>
+<tr class="even">
+<td><a href="hh700671(v=win.10).html" data-linktype="relative-path"><strong>ListView.automaticallyLoadPages</strong></a> property</td>
+<td>Use a design pattern.</td>
+</tr>
+<tr class="odd">
+<td><a href="hh700717(v=win.10).html" data-linktype="relative-path"><strong>ListView.loadMorePages</strong></a> method</td>
+<td>Use a design pattern.</td>
+</tr>
+<tr class="even">
+<td><a href="br211839(v=win.10).html" data-linktype="relative-path"><strong>ListView.pagesToLoad</strong></a> property</td>
+<td>Use a design pattern.</td>
+</tr>
+<tr class="odd">
+<td><a href="hh700720(v=win.10).html" data-linktype="relative-path"><strong>ListView.pagesToLoadThreshold</strong></a> property</td>
+<td>Use a design pattern.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="webviewscriptnotify-event">WebView.ScriptNotify event</h3>
+<p>In Windows&nbsp;8, the <strong>WebView.AllowedScriptNotifyUris</strong> and <strong>WebView.AnyScriptNotifyUri</strong> properties cause the <strong>WebView.AllowedScriptNotifyUris</strong> and <strong>WebView.AnyScriptNotifyUri</strong> properties cause the <a href="https://msdn.microsoft.com/en-us/library/BR227713" data-linktype="external"><strong>ScriptNotify</strong></a> event to fire. Because these properties are deprecated in Windows&nbsp;8.1, the <strong>ScriptNotify</strong> event can’t be inspected during app on-boarding and allows an app to easily put the real work of their app on the web instead of in their app package. Instead, check the package’s <strong>ApplicationContentUriRules</strong> from the manifest. During app on-boarding, the app can inspect the manifest, which can’t be modified at run time.</p>
+<h3 id="window-size-model">Window size model</h3>
+<p>We’ve added a new window size model in Windows&nbsp;8.1 to support richer multitasking scenarios. The concept of discrete view states is removed and the snapped state is no longer required. Instead, apps can be sized continuously to any size down to their minimum size. An app can either have a minimum width of 500px or 320px. By default, the minimum size of an app is 500px.</p>
+<p>The Windows&nbsp;8 <a href="https://msdn.microsoft.com/en-us/library/Hh701679" data-linktype="external"><strong>ApplicationView.Value</strong></a> property and <a href="https://msdn.microsoft.com/en-us/library/Hh701676" data-linktype="external"><strong>ApplicationView.TryUnsnap</strong></a> method are deprecated, so you will receive warnings if your app uses them. An app should register for the window resize event to know when to update the layout. However, instead of calling <strong>ApplicationView.Value</strong> to find out which view state the app is in, the app developer should apply media queries for window size directly to make layout decisions. In Windows&nbsp;8.1, it is up to the app designer to decide what window size thresholds and media queries the app makes to update the app layout.</p>
+<p>Here are some possible ways to port your code.</p>
+<p>Viewing general window size:</p>
+<p>WWA (JavaScript)</p>
+<p><strong>Windows&nbsp;8</strong></p>
+<pre><code>function onSizeChanged() {
+    // Get view state
+    var currentViewState = ApplicationView.value;
+
+    if (currentViewState === ApplicationViewState.fullScreenLandscape) {
+        // Full screen Landscape layout
+
+    } else if (currentViewState === ApplicationViewState.fullScreenPortrait) {
+        // Full screen Portrait layout
+
+    } else if (currentViewState === ApplicationViewState.filled) {
+         // Filled layout
+
+    } else if (currentViewState === ApplicationViewState.snapped) {
+        // Snapped layout
+    } 
+}
+</code></pre>
+<p><strong>Windows&nbsp;8.1</strong></p>
+<pre><code>function onSizeChanged() {
+    // Get window size
+    var windowWidth = document.documentElement.offsetWidth;
+
+    // App code to change layout based on window width* 
+
+}
+</code></pre>
+<p>WWA (media queries)</p>
+<p><strong>Windows&nbsp;8</strong></p>
+<pre><code>@media (-ms-view-state: fullscreen-landscape) {
+    /* CSS styles for full screen landscape */
+}
+
+@media (-ms-view-state: fullscreen-portrait) {
+    /* CSS styles for full screen portrait */
+}
+
+@media (-ms-view-state: filled) {
+    /* CSS styles for filled*/
+}
+
+@media (-ms-view-state: snapped) {
+    /* CSS styles for snapped */
+}
+</code></pre>
+<p><strong>Windows&nbsp;8.1</strong></p>
+<pre><code>@media (min-width: 500px) and (max-width: 1023px) {
+    /* CSS styles to change layout based on window width */
+}
+
+@media (min-width: 1024px) {
+    /* CSS styles to change layout based on window width */
+}
+</code></pre>
+<p>Viewing orientation:</p>
+<p>WWA (JavaScript)</p>
+<p><strong>Windows&nbsp;8</strong></p>
+<pre><code>function onSizeChanged() {
+    // Get view state
+    var currentViewState = ApplicationView.value;
+
+    if (currentViewState == ApplicationViewState.fullScreenLandscape || currentViewState == ApplicationViewState.filled) {
+        // Landscape layouts
+
+    } else if (currentViewState == ApplicationViewState.fullScreenPortrait) {
+        // Portrait layouts
+
+    }
+}
+</code></pre>
+<p><strong>Windows&nbsp;8.1</strong></p>
+<pre><code>function onSizeChanged() {
+    // Get the window orientation
+    var winOrientation = ApplicationView.getForCurrentView().orientation;
+
+    if (winOrientation === ApplicationViewOrientation.landscape) {
+       // Landscape layouts
+
+    } else if (winOrientation === ApplicationViewOrientation.portrait) {
+       // Portrait layouts
+
+    }
+}
+</code></pre>
+<p>WWA (media quieries)</p>
+<p><strong>Windows&nbsp;8</strong></p>
+<pre><code>@media (-ms-view-state: fullscreen-landscape) or (-ms-view-state: filled)  {
+    /* CSS styles for landscape layouts */
+}
+
+@media (-ms-view-state: fullscreen-portrait) {
+    /* CSS styles for portrait layouts */
+}
+</code></pre>
+<p><strong>Windows&nbsp;8.1</strong></p>
+<pre><code>@media (orientation: landscape) {
+    /* CSS styles for landscape layouts */
+}
+
+@media (orientation: portrait) {
+    /* CSS styles for portrait layouts */
+}
+</code></pre>
+<h2 id="document-object-model-dom-improvements">Document Object Model (DOM) improvements</h2>
+<p>The Windows&nbsp;8.1 platform for JavaScript developers introduces several enhancements to improve performance and the compatibility of common frameworks of Web content. With these changes, developers will notice better performance of their existing code. They will be able to make fewer changes, to adapt their modern Web code to run in Windows&nbsp;8.1 applications.</p>
+<p>These changes also include removing several deprecated APIs in the Windows&nbsp;8.1 platform for JavaScript developers, in favor of their standards-based and modern equivalents. Together, these changes help prevent common JavaScript frameworks from misidentifying the Windows&nbsp;8.1 platform for JavaScript developers, as an earlier version of Internet Explorer.</p>
+<h3 id="deprecated-dom-apis">Deprecated DOM APIs</h3>
+<p>The following JavaScript API elements are deprecated. For <em>functional</em> changes, use a web-platform based equivalent. For <em>legacy data-binding</em> changes, use data binding from JavaScript frameworks such as the Windows Library for JavaScript (WinJS).</p>
+<table>
+<thead>
+<tr class="header">
+<th>API element</th>
+<th>Replace with</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>attachEvent</strong></td>
+<td><strong>addEventListener</strong></td>
+</tr>
+<tr class="even">
+<td><strong>createEventObject</strong></td>
+<td><strong>createEvent</strong> and <strong>initEvent</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>document.createStyleSheet</strong></td>
+<td><strong>document.createElement(“style”)</strong></td>
+</tr>
+<tr class="even">
+<td><strong>document.fileSize</strong></td>
+<td>fetch and examine the file via <strong>XMLHttpRequest</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>document.selection</strong></td>
+<td><strong>window.getSelection()</strong></td>
+</tr>
+<tr class="even">
+<td><strong>detachEvent</strong></td>
+<td><strong>removeEventListener</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>element.doScroll</strong></td>
+<td><strong>scrollLeft</strong> and <strong>scrollTop</strong></td>
+</tr>
+<tr class="even">
+<td><strong>fireEvent</strong></td>
+<td><strong>dispatchEvent</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>HTMLElement.all</strong></td>
+<td><strong>querySelector</strong> and <strong>querySelectorAll</strong></td>
+</tr>
+<tr class="even">
+<td><strong>HTMLImageElement.fileSize</strong></td>
+<td>fetch and examine the file via <strong>XMLHttpRequest</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>screen.updateInterval</strong></td>
+<td>None.</td>
+</tr>
+<tr class="even">
+<td><strong>style.styleSheet</strong></td>
+<td><strong>style.sheet</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>window.execScript</strong></td>
+<td><strong>window.eval</strong></td>
+</tr>
+<tr class="even">
+<td><strong>XDomainRequest</strong></td>
+<td><strong>XMLHttpRequest</strong></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>These <strong>navigator</strong> object members are not deprecated, but have altered return values:</p>
+<ul>
+<li><strong>userAgent</strong></li>
+<li><strong>appVersion</strong></li>
+<li><strong>appName</strong></li>
+<li><strong>product</strong></li>
+</ul>
+<h3 id="changes-to-pointer-input-events">Changes to pointer input events</h3>
+<p>A pointer is a generic input type with a unified event mechanism. It exposes basic info, such as screen position, on the active input source, which can be touch, touchpad, mouse, or pen. The vendor prefixes for the pointer events implementation have been removed for Windows&nbsp;8.1.</p>
+<h3 id="ms-vendor-prefix-removal">MS vendor prefix removal</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Deprecated API</th>
+<th>Replacement API</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MSPointerDown event</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465891" data-linktype="external"><strong>pointerdown</strong></a> event</td>
+</tr>
+<tr class="even">
+<td>MSPointerUp event</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465912" data-linktype="external"><strong>pointerup</strong></a> event</td>
+</tr>
+<tr class="odd">
+<td>MSPointerCancel event</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh846782" data-linktype="external"><strong>pointercancel</strong></a> event</td>
+</tr>
+<tr class="even">
+<td>MSPointerMove event</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465899" data-linktype="external"><strong>pointermove</strong></a> event</td>
+</tr>
+<tr class="odd">
+<td>MSPointerOver event</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465907" data-linktype="external"><strong>pointerover</strong></a> event</td>
+</tr>
+<tr class="even">
+<td>MSPointerOut event</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465904" data-linktype="external"><strong>pointerout</strong></a> event</td>
+</tr>
+<tr class="odd">
+<td>MSPointerEnter event</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn251894" data-linktype="external"><strong>pointerenter</strong></a> event</td>
+</tr>
+<tr class="even">
+<td>MSPointerLeave event</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn251896" data-linktype="external"><strong>pointerleave</strong></a> event</td>
+</tr>
+<tr class="odd">
+<td>MSGotPointerCapture event</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465875" data-linktype="external"><strong>gotpointercapture</strong></a> event</td>
+</tr>
+<tr class="even">
+<td>MSLostPointerCapture event</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465883" data-linktype="external"><strong>lostpointercapture</strong></a> event</td>
+</tr>
+<tr class="odd">
+<td>-ms-touch-action CSS property</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh767313" data-linktype="external"><strong>touch-action</strong></a> CSS property</td>
+</tr>
+<tr class="even">
+<td>element.style.msTouchAction property</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/JJ191871" data-linktype="external"><strong>element.style.touchAction</strong></a> property</td>
+</tr>
+<tr class="odd">
+<td>onmspointer* attributes</td>
+<td>onpointer* attributes</td>
+</tr>
+<tr class="even">
+<td>element.msSetPointerCapture() method</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465850" data-linktype="external"><strong>element.setPointerCapture()</strong></a> method</td>
+</tr>
+<tr class="odd">
+<td>element.msReleasePointerCapture() method</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465847" data-linktype="external"><strong>element.releasePointerCapture()</strong></a> method</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="behavioral-updates">Behavioral updates</h3>
+<p>To remain aligned with changes to the technical details of the World Wide Web Consortium (W3C) pointer events specification, the following behavioral changes have been implemented for Windows&nbsp;8.1.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pointer events area</th>
+<th>Windows&nbsp;8</th>
+<th>Windows&nbsp;8.1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn251894" data-linktype="external"><strong>pointerenter</strong></a>
+<a href="https://msdn.microsoft.com/en-us/library/Dn251896" data-linktype="external"><strong>pointerleave</strong></a></td>
+<td>Not supported</td>
+<td>Supported</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh441233" data-linktype="external"><strong>PointerEvent</strong></a>.<a href="https://msdn.microsoft.com/en-us/library/Hh466136" data-linktype="external"><strong>pressure</strong></a></td>
+<td>Always returns a value of 0 on hardware that doesn't support pressure</td>
+<td>Returns a value of 0.5 for active contact (such as mouse button push). Otherwise, returns 0 for hardware that doesn't support pressure</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh441233" data-linktype="external"><strong>PointerEvent</strong></a>.<a href="https://msdn.microsoft.com/en-us/library/Dn252033" data-linktype="external"><strong>height</strong></a>
+<a href="https://msdn.microsoft.com/en-us/library/Hh441233" data-linktype="external"><strong>PointerEvent</strong></a>.<a href="https://msdn.microsoft.com/en-us/library/Dn252035" data-linktype="external"><strong>width</strong></a></td>
+<td>Return values in screen pixels</td>
+<td>Return values in CSS document pixels</td>
+</tr>
+<tr class="even">
+<td><p>Mouse events</p>
+<a href="https://msdn.microsoft.com/en-us/library/Hh441312" data-linktype="external"><strong>click</strong></a>
+<a href="https://msdn.microsoft.com/en-us/library/Hh441317" data-linktype="external"><strong>contextmenu</strong></a>
+<a href="https://msdn.microsoft.com/en-us/library/Hh441322" data-linktype="external"><strong>dblclick</strong></a></td>
+<td>Dispatches <a href="https://msdn.microsoft.com/library/ie/ff974344(v=vs.85).aspx" data-linktype="external">MouseEvent</a></td>
+<td>Dispatches <a href="https://msdn.microsoft.com/library/ie/hh772103(v=vs.85).aspx" data-linktype="external">PointerEvent</a> (inherits from <a href="https://msdn.microsoft.com/library/ie/ff974344(v=vs.85).aspx" data-linktype="external">MouseEvent</a>)</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh441233" data-linktype="external"><strong>PointerEvent</strong></a>.<a href="https://msdn.microsoft.com/en-us/library/Hh466130" data-linktype="external"><strong>pointerType</strong></a></td>
+<td>Returns integer value</td>
+<td>Returns string value</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465847" data-linktype="external"><strong>releasePointerCapture</strong></a></td>
+<td>When called on an element, releases capture for the specified pointer from whichever element currently has capture</td>
+<td>Only releases pointer if calling element already has capture (using <a href="https://msdn.microsoft.com/library/ie/hh771882(v=vs.85).aspx" data-linktype="external">setPointerCapture</a>)</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh465895" data-linktype="external"><strong>MSPointerHover</strong></a></td>
+<td>Supported (fires when a pen moves over an element without touching the surface)</td>
+<td>Not supported (doesn't fire). Use <a href="https://msdn.microsoft.com/en-us/library/Hh465899" data-linktype="external"><strong>pointermove</strong></a> and inspect the extended <a href="https://msdn.microsoft.com/library/br242039" data-linktype="external"><strong>PointerPointProperties</strong></a> to determine if the pointer is hovering. Other hover behaviors, like CSS <a href="https://msdn.microsoft.com/en-us/library/Cc848866" data-linktype="external"><strong>:hover</strong></a>, are still applied.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh771911" data-linktype="external"><strong>pointermove</strong></a></td>
+<td>For pen, fires only when touching the surface (when not hovering)</td>
+<td>Fires for all pen movement (regardless if its hovering or not)</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="fonts-for-existing-scripts">Fonts for existing scripts</h3>
+<p>We are updating the Document Object Model (DOM) default fonts and UI fonts for Windows Store app using JavaScript for several languages. For more info, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=325351" data-linktype="external">Windows Compatibility Cookbook</a>.</p>
+<h3 id="disable-pseudo-hit-testing-in-ie-11-mode">Disable pseudo hit testing in IE 11 Mode</h3>
+<p>We are disabling legacy Internet Explorer functionality that allowed clicks and other touch or mouse interaction to conditionally pass through transparent backgrounds, known as “pseudo hit testing.” This functionality was often seen as inconsistent because it varied based on the content behind the transparent layer and was not used for direct manipulation like pan and zoom. This change helps to raise the default compatibility of Internet Explorer's latest mode for public web sites while improving cross-browser interoperability. In Windows&nbsp;8, this functionality prevented items on some sites from being activated in response to a click because the event would "pass through" a transparent layer and fire on the wrong element.</p>
+<p>Affected content will appear not to respond to user interaction and can be seen as being obscured by another layer when using the <strong>Select element by click</strong> feature in F12 tools or Microsoft Visual Studio. The back button no longer works for apps in Windows&nbsp;8.1, as a result of this change. Changing the z-index or the bounds of the transparent layer, to avoid obscuring the affected content, usually resolves the issue. To fix back button, do one of the following:</p>
+<ul>
+<li><p>In your .css file, reposition the back button in front of the other controls.</p>
+<pre><code>.fragment header[role=banner] .win-backbutton {
+    margin-left: 39px;
+    margin-top: 59px;
+    prosition: relative;
+    z-index: 1;
+}
+</code></pre>
+</li>
+<li><p>Use the new back button control for Windows&nbsp;8.1.</p>
+<ol>
+<li><p>Replace <code>&lt;button class="win-backbutton" aria-label="Back" disabled type="button"&gt;&lt;/button&gt;</code> with <code>&lt;button data-win-control="WinJS.UI.BackButton"&gt;&lt;/button&gt;</code>.</p>
+</li>
+<li><p>In the default.css file, replace <code>.win-backbutton</code> with <code>.win-navigation-backbutton</code>.</p>
+</li>
+<li><p>Reposition the back button in front of the other controls.</p>
+<pre><code>.fragment header[role=banner] .win-navigation-backbutton {
+    margin-left: 39px;
+    margin-top: 59px;
+    position: relative;
+    z-index: 1;
+}
+</code></pre>
+</li>
+</ol>
+</li>
+</ul>
+<p>The WinJS (WinJS) depended on this functionality when drawing the keyboard focus rectangle for an item in the <strong>ListView</strong> control. If you've embedded an older copy of WinJS in your app, upgrade to the current version when porting your app from Windows&nbsp;8 to Windows&nbsp;8.1.</p>
+<h3 id="load-dynamically-added-scripts-asynchronously-in-windows-store-apps-using-javascript">Load dynamically added scripts asynchronously in Windows Store apps using JavaScript</h3>
+<p>Dynamically added script elements will now load asynchronously for protocols for Windows Store apps using JavaScript (ms-appx*), to align with the functionality of web protocols (http*). Previously such scripts could load synchronously and block the UI depending on the order in which their attributes were set.</p>
+<p>Windows Store apps written for Windows&nbsp;8.1 load scripts dynamically and attempt to use functions from the script immediately. Update affected content to do one of these:</p>
+<ul>
+<li>Load scripts statically in the HTML markup of the page.</li>
+<li>Set "<code>script.async=false</code>" on dynamically loaded scripts, to ensure that they execute in the order in which they are added.</li>
+<li>Wait for the "<code>load</code>" event of a script element to fire before using functions defined in the script.</li>
+</ul>
+<p>We have updated the WinJS fragment loader to be compatible with this change. When you port your apps to Windows&nbsp;8.1, make sure that you have the latest version of WinJS to avoid issues.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="dn263114(v=win.10).html" data-linktype="relative-path">Retarget your Windows Store app to Windows&nbsp;8.1</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=309384" data-linktype="external">Updated samples</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=303849" data-linktype="external">DirectX programming</a></p>
+<p><a href="dn263110(v=win.10).html" data-linktype="relative-path">API changes for Windows&nbsp;8.1 (Windows Store apps using C#/VB/C++ and XAML)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263112(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263112(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263112(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

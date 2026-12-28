@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creating Windows Runtime Components in C++ - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><a href="hh441572(v=vs.140).html">Windows Runtime components</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a oa-ancestor" href="hh441572(v=vs.140).html">Windows Runtime components</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh441569(v=vs.140).html" aria-current="page">Creating Windows Runtime Components in C++</a></li><li><a class="oa-a" href="hh755833(v=vs.140).html">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a></li><li><a class="oa-a" href="br230301(v=vs.140).html">Creating Windows Runtime Components in C# and Visual Basic</a></li><li><a class="oa-a" href="hh779077(v=vs.140).html">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a></li><li><a class="oa-a" href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a></li><li><a class="oa-a" href="dn169426(v=vs.140).html">Raising Events in Windows Runtime Components</a></li></ul></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Creating Windows Runtime Components in C++</h1>
+
+					<p>&nbsp;</p>
+<p>This article shows how to use C++ to create a Windows Runtime component, which is a DLL that's callable from a Windows 8.x Store app that's built by using JavaScript—or C#, Visual Basic, or C++. Here are several reasons for building such a component:</p>
+<ul>
+<li><p>To get the performance advantage of C++ in complex or computationally intensive operations.</p>
+</li>
+<li><p>To reuse code that's already written and tested.</p>
+</li>
+</ul>
+<p>When you build a solution that contains a JavaScript or .NET project, and a Windows Runtime component project, the JavaScript project files and the compiled DLL are merged into one package, which you can debug locally in the simulator or remotely on a tethered device. You can also distribute just the component project as an Extension SDK. For more information, see <a href="https://msdn.microsoft.com/en-us/library/Hh768146" data-linktype="external">Creating a Software Development Kit</a>.</p>
+<p>In general, when you code your C++ component, use the regular C++ library and built-in types, except at the abstract binary interface (ABI) boundary where you are passing data to and from code in another .winmd package. There, use Windows Runtime types and the special syntax that Visual C++ supports for creating and manipulating those types. In addition, in your Visual C++ code, use types such as <strong>delegate</strong> and <strong>event</strong> to implement events that can be fired from your component and handled in JavaScript, Visual Basic, or C#. For more information about the new Visual C++ syntax, see <a href="https://msdn.microsoft.com/en-us/library/Hh699871" data-linktype="external">Visual C++ Language Reference (C++/CX)</a>.</p>
+<h2 id="casing-and-naming-rules">Casing and naming rules</h2>
+<p><strong>JavaScript</strong></p>
+<p>JavaScript is case-sensitive. Therefore, you must follow these casing conventions:</p>
+<ul>
+<li><p>When you reference C++ namespaces and classes, use the same casing that's used on the C++ side.</p>
+</li>
+<li><p>When you call methods, use camel casing even if the method name is capitalized on the C++ side. For example, a C++ method <strong>GetDate()</strong> must be called from JavaScript as <strong>getDate()</strong>.</p>
+</li>
+<li><p>An activatable class name and namespace name can't contain UNICODE characters.</p>
+</li>
+</ul>
+<p><strong>.NET</strong></p>
+<p>The .NET languages follow their normal casing rules.</p>
+<h2 id="instantiating-the-object">Instantiating the object</h2>
+<p>Only Windows Runtime types can be passed across the ABI boundary. The compiler will raise an error if the component has a type like <strong>std::wstring</strong> as a return type or parameter in a public method. The Visual C++ component extensions (C++/CX) built-in types include the usual scalars such as <strong>int</strong> and <strong>double</strong>, and also their typedef equivalents <strong>int32</strong>, <strong>float64</strong>, and so on.For more information, see <a href="https://msdn.microsoft.com/en-us/library/Hh755822" data-linktype="external">Type System (C++/CX)</a>.</p>
+<p><strong>C++</strong></p>
+<pre><code class="lang-cpp">// ref class definition in C++
+public ref class SampleRefClass sealed
+{
+    // Class members...
+
+    // #include &lt;valarray&gt;
+public:
+    double LogCalc(double input)
+    {
+        // Use C++ standard library as usual.
+        return std::log(input); 
+    }
+
+};
+</code></pre>
+<p><strong>JavaScript</strong></p>
+<pre><code class="lang-javascript">//Instantiation in JavaScript (requires "Add reference &gt; Project reference")
+var nativeObject = new CppComponent.SampleRefClass();
+</code></pre>
+<p><strong>.NET</strong></p>
+<pre><code>//Call a method and display result in a XAML TextBlock
+var num = nativeObject.LogCalc(21.5);
+ResultText.Text = num.ToString();
+</code></pre>
+<h2 id="c-built-in-types-library-types-and-windows-runtime-types">C++ built-in types, library types, and Windows Runtime types</h2>
+<p>An activatable class (also known as a ref class) is one that can be instantiated from another language such as JavaScript, C# or Visual Basic. To be consumable from another language, a component must contain at least one activatable class.</p>
+<p>A Windows Runtime component can contain multiple public activatable classes as well as additional classes that are known only internally to the component. Apply the [<strong>WebHostHidden</strong>] attribute to C++ types that are not intended to be visible to JavaScript.</p>
+<p>All public classes must reside in the same root namespace which has the same name as the component metadata file. For example, a class that's named A.B.C.MyClass can be instantiated only if it's defined in a metadata file that's named A.winmd or A.B.winmd or A.B.C.winmd. The name of the DLL is not required to match the .winmd file name.</p>
+<p>Client code creates an instance of the component by using the <strong>new</strong> (<strong>New</strong> in Visual Basic) keyword just as for any class.</p>
+<p>An activatable class must be declared as public ref class sealed. The <strong>ref</strong> class keyword tells the compiler to create the class as a Windows Runtime compatible type, and the <strong>sealed</strong> keyword specifies that the class cannot be inherited. The Windows Runtime does not currently support a generalized inheritance model; a limited inheritance model supports creation of custom XAML controls. For more information, see <a href="https://msdn.microsoft.com/en-us/library/Hh699870" data-linktype="external">Ref classes and structs (C++/CX)</a>.</p>
+<p>For C++, all the numeric primitives are defined in the default namespace. The <a href="https://msdn.microsoft.com/en-us/library/f3ce3eab-028c-4204-ba9f-9ab8af17c8c4(v=VS.140)" data-linktype="external">(NOTINBUILD) Platform Namespace</a> contains C++ classes that are specific to the Windows Runtime type system. These include <a href="https://msdn.microsoft.com/en-us/library/Hh755812" data-linktype="external">Platform::String Class</a> and <a href="https://msdn.microsoft.com/en-us/library/Hh748265" data-linktype="external">Platform::Object Class</a>. The concrete collection types such as <a href="https://msdn.microsoft.com/en-us/library/Hh441508" data-linktype="external">Platform::Collections::Map Class</a> and <a href="https://msdn.microsoft.com/en-us/library/Hh441570" data-linktype="external">Platform::Collections::Vector Class</a> are defined in the <a href="https://msdn.microsoft.com/en-us/library/Hh710418" data-linktype="external">Platform::Collections Namespace</a>. The public interfaces that these types implement are defined in <a href="https://msdn.microsoft.com/en-us/library/Hh441496" data-linktype="external">Windows::Foundation::Collections Namespace (C++/CX)</a>. It is these interface types that are consumed by JavaScript, C# and Visual Basic. For more information, see <a href="https://msdn.microsoft.com/en-us/library/Hh755822" data-linktype="external">Type System (C++/CX)</a>.</p>
+<h2 id="method-that-returns-a-value-of-built-in-type">Method that returns a value of built-in type</h2>
+<p><strong>C++</strong></p>
+<pre><code class="lang-cpp">    // #include &lt;valarray&gt;
+public:
+    double LogCalc(double input)
+    {
+        // Use C++ standard library as usual.
+        return std::log(input); 
+    }
+</code></pre>
+<p><strong>JavaScript</strong></p>
+<pre><code class="lang-javascript">//Call a method
+var nativeObject = new CppComponent.SampleRefClass;
+var num = nativeObject.logCalc(21.5);
+document.getElementById('P2').innerHTML = num;
+</code></pre>
+<h2 id="method-that-returns-a-custom-value-struct">Method that returns a custom value struct</h2>
+<p>A <strong>value struct</strong> is a plain old data object that can contain fields which are public by default. A <strong>value struct</strong> is passed by value.</p>
+<p><strong>C++</strong></p>
+<pre><code class="lang-cpp">namespace CppComponent
+{
+    // Custom struct
+    public value struct PlayerData
+    {
+        Platform::String^ Name;
+        int Number;
+        double ScoringAverage;
+    };
+
+    public ref class Player sealed
+    {
+    private:
+        PlayerData m_player;
+    public:
+        property PlayerData PlayerStats 
+        {
+            PlayerData get(){ return m_player; }
+            void set(PlayerData data) {m_player = data;}
+        }
+    };
+}
+</code></pre>
+<p><strong>JavaScript</strong></p>
+<p>To pass user-defined value structs across the ABI, define a JavaScript object that has the same members as the value struct that's defined in C++. You can then pass that object as an argument to a C++ method so that the object is implicitly converted to the C++ type.</p>
+<pre><code class="lang-javascript">// Get and set the value struct
+function GetAndSetPlayerData() {
+    // Create an object to pass to C++
+    var myData =
+        { name: "Bob Homer", number: 12, scoringAverage: .357 };
+    var nativeObject = new CppComponent.Player();
+    nativeObject.playerStats = myData;
+
+    // Retrieve C++ value struct into new JavaScript object
+    var myData2 = nativeObject.playerStats;
+    document.getElementById('P3').innerHTML = myData.name + " , " + myData.number + " , " + myData.scoringAverage.toPrecision(3);
+}
+</code></pre>
+<p>Another approach is to define a class that implements <strong>IPropertySet</strong> (not shown).</p>
+<p><strong>C#</strong></p>
+<p>In the .NET languages, you just create a variable of the type that's defined in the C++ component.</p>
+<pre><code>private void GetAndSetPlayerData()
+{
+    // Create a ref class
+    var player = new CppComponent.Player();
+
+    // Create a variable of a value struct
+    // type that is defined in C++
+    CppComponent.PlayerData myPlayer;
+    myPlayer.Name = "Babe Ruth";
+    myPlayer.Number = 12;
+    myPlayer.ScoringAverage = .398;
+
+    // Set the property
+    player.PlayerStats = myPlayer;
+
+    // Get the property and store it in a new variable
+    CppComponent.PlayerData myPlayer2 = player.PlayerStats;
+    ResultText.Text += myPlayer.Name + " , " + myPlayer.Number.ToString() +
+        " , " + myPlayer.ScoringAverage.ToString();
+}
+</code></pre>
+<h2 id="overloaded-methods">Overloaded methods</h2>
+<p>A C++ public ref class can contain overloaded methods, but JavaScript has limited ability to differentiate overloaded methods. For example, it can tell the difference between these signatures:</p>
+<pre><code class="lang-cpp">public ref class NumberClass sealed 
+{
+public:
+    int GetNumber(int i);
+    int GetNumber(int i, Platform::String^ str);
+    double GetNumber(int i, MyData^ d);
+};
+</code></pre>
+<p>But it can’t tell the difference between these:</p>
+<pre><code class="lang-cpp">int GetNumber(int i);
+double GetNumber(double d);
+</code></pre>
+<p>In ambiguous cases, you can ensure that JavaScript always calls a specific overload by applying the <strong>Windows::Foundation::Metadata::DefaultOverload</strong> attribute to the method signature in the header file.</p>
+<p>This JavaScript always calls the attributed overload:</p>
+<pre><code class="lang-javascript">var nativeObject = new CppComponent.NumberClass();
+var num = nativeObject.getNumber(9);
+document.getElementById('P4').innerHTML = num;
+</code></pre>
+<p><strong>.NET</strong></p>
+<p>The .NET languages recognize overloads in a C++ ref class just as in any .NET Framework class.</p>
+<h2 id="datetime">DateTime</h2>
+<p>In the Windows Runtime, a <strong>Windows::Foundation::DateTime</strong> object is just a 64-bit signed integer that represents the number of 100-nanosecond intervals either before or after January 1, 1601. There are no methods on a <strong>Windows:Foundation::DateTime</strong> object. Instead, each language projects the DateTime in the way that is native to that language: the <strong>Date</strong> object in JavaScript and the <strong>System.DateTime</strong> and <strong>System.DateTimeOffset</strong> types in the .NET Framework.</p>
+<p><strong>C++</strong></p>
+<pre><code class="lang-cpp">public  ref class MyDateClass sealed
+{
+public:
+    property Windows::Foundation::DateTime TimeStamp;
+    void SetTime(Windows::Foundation::DateTime dt)
+    {
+        auto cal = ref new Windows::Globalization::Calendar();
+        cal-&gt;SetDateTime(dt);
+        TimeStamp = cal-&gt;GetDateTime(); // or TimeStamp = dt;
+    }
+};
+</code></pre>
+<p><strong>JavaScript</strong></p>
+<p>When you pass a <strong>DateTime</strong> value from C++ to JavaScript, JavaScript accepts it as a <strong>Date</strong> object and displays it by default as a long-form date string.</p>
+<pre><code class="lang-javascript">function SetAndGetDate() {
+    var nativeObject = new CppComponent.MyDateClass();
+
+    var myDate = new Date(1956, 4, 21);
+    nativeObject.setTime(myDate);
+
+    var myDate2 = nativeObject.timeStamp;
+
+    //prints long form date string
+    document.getElementById('P5').innerHTML = myDate2;
+
+}
+</code></pre>
+<p><strong>.NET</strong></p>
+<p>When a .NET language passes a <strong>System.DateTime</strong> to a C++ component, the method accepts it as a <strong>Windows::Foundation::DateTime</strong>. When the component passes a <strong>Windows::Foundation::DateTime</strong> to a .NET Framework method, the Framework method accepts it as a <strong>DateTimeOffset</strong>.</p>
+<pre><code>private void DateTimeExample()
+{
+    // Pass a System.DateTime to a C++ method
+    // that takes a Windows::Foundation::DateTime
+    DateTime dt = DateTime.Now;
+    var nativeObject = new CppComponent.MyDateClass();
+    nativeObject.SetTime(dt);
+
+    // Retrieve a Windows::Foundation::DateTime as a
+    // System.DateTimeOffset
+    DateTimeOffset myDate = nativeObject.TimeStamp;
+
+    // Print the long-form date string
+    ResultText.Text += myDate.ToString();
+}
+</code></pre>
+<h2 id="collections-and-arrays">Collections and arrays</h2>
+<p>Collections are always passed across the ABI boundary as handles to Windows Runtime types such as <strong>Windows::Foundation::Collections::IVector^</strong> and <strong>Windows::Foundation::Collections::IMap^</strong>. For example, if you return a handle to a <strong>Platform::Collections::Map</strong>, it implicitly converts to a <strong>Windows::Foundation::Collections::IMap^</strong>. The collection interfaces are defined in a namespace that's separate from the C++ classes that provide the concrete implementations. JavaScript and .NET languages consume the interfaces. For more information, see <a href="https://msdn.microsoft.com/en-us/library/Hh700103" data-linktype="external">Collections (C++/CX)</a> and <a href="https://msdn.microsoft.com/en-us/library/Hh700131" data-linktype="external">Array and WriteOnlyArray (C++/CX)</a>.</p>
+<h2 id="passing-ivector">Passing IVector</h2>
+<p><strong>C++</strong></p>
+<pre><code class="lang-cpp">// Windows::Foundation::Collections::IVector across the ABI.
+//#include &lt;algorithm&gt;
+//#include &lt;collection.h&gt;
+Windows::Foundation::Collections::IVector&lt;int&gt;^ SortVector(Windows::Foundation::Collections::IVector&lt;int&gt;^ vec)
+{
+    std::sort(begin(vec), end(vec));
+    return vec;
+}
+</code></pre>
+<p><strong>JavaScript</strong></p>
+<pre><code class="lang-javascript">var nativeObject = new CppComponent.CollectionExample();
+// Call the method to sort an integer array
+var inVector = [14, 12, 45, 89, 23];
+var outVector = nativeObject.sortVector(inVector);
+var result = "Sorted vector to array:";
+for (var i = 0; i &lt; outVector.length; i++)
+{
+    outVector[i];
+    result += outVector[i].toString() + ",";
+}
+document.getElementById('P6').innerHTML = result;
+</code></pre>
+<p><strong>.NET</strong></p>
+<p>The .NET languages see <strong>IVector&lt;T&gt;</strong> as <strong>IList&lt;T&gt;</strong>.</p>
+<pre><code>private void SortListItems()
+{
+    IList&lt;int&gt; myList = new List&lt;int&gt;();
+    myList.Add(5);
+    myList.Add(9);
+    myList.Add(17);
+    myList.Add(2);
+
+    var nativeObject = new CppComponent.CollectionExample();
+    IList&lt;int&gt; mySortedList = nativeObject.SortVector(myList);
+
+    foreach (var item in mySortedList)
+    {
+        ResultText.Text += " " + item.ToString();
+    }
+}
+</code></pre>
+<h2 id="passing-imap">Passing IMap</h2>
+<p><strong>C++</strong></p>
+<pre><code class="lang-cpp">// #include &lt;map&gt;
+//#include &lt;collection.h&gt;
+Windows::Foundation::Collections::IMap&lt;int, Platform::String^&gt; ^GetMap(void)
+{    
+    Windows::Foundation::Collections::IMap&lt;int, Platform::String^&gt; ^ret = 
+        ref new Platform::Collections::Map&lt;int, Platform::String^&gt;;
+    ret-&gt;Insert(1, "One ");
+    ret-&gt;Insert(2, "Two ");
+    ret-&gt;Insert(3, "Three ");
+    ret-&gt;Insert(4, "Four ");
+    ret-&gt;Insert(5, "Five ");
+    return ret;
+}
+</code></pre>
+<p><strong>JavaScript</strong></p>
+<pre><code class="lang-javascript">// Call the method to get the map
+var outputMap = nativeObject.getMap();
+var mStr = "Map result:" + outputMap.lookup(1) + outputMap.lookup(2)
+    + outputMap.lookup(3) + outputMap.lookup(4) + outputMap.lookup(5);
+document.getElementById('P7').innerHTML = mStr;
+</code></pre>
+<p><strong>.NET</strong></p>
+<p>The .NET languages see <strong>IMap</strong> as <strong>IDictionary&lt;K,V&gt;</strong>.</p>
+<pre><code>private void GetDictionary()
+{
+    var nativeObject = new CppComponent.CollectionExample();
+    IDictionary&lt;int, string&gt; d = nativeObject.GetMap();
+    ResultText.Text += d[2].ToString();
+}
+</code></pre>
+<h2 id="properties">Properties</h2>
+<p>A public ref class in Visual C++ component extensions exposes public data members as properties, by using the <strong>property</strong> keyword. The concept is identical to .NET Framework properties. A trivial property resembles a data member because its functionality is implicit. A non-trivial property has explicit get and set accessors and a named private variable that's the "backing store" for the value. In this example, the private member <strong>variable _propertyAValue</strong> is the backing store for <strong>PropertyA</strong>. A property can fire an event when its value changes, and a client app can register to receive that event.</p>
+<p><strong>C++</strong></p>
+<pre><code class="lang-cpp">//Properties
+public delegate void PropertyChangedHandler(Platform::Object^ sender, int arg);
+public ref class PropertyExample  sealed
+{
+public:
+    PropertyExample(){}
+
+    // Event that is fired when PropertyA changes
+    event PropertyChangedHandler^ PropertyChangedEvent;
+
+    // Property that has custom setter/getter
+    property int PropertyA
+    {
+        int get() { return m_propertyAValue; }
+        void set(int propertyAValue) 
+        {
+            if (propertyAValue != m_propertyAValue)
+            {
+                m_propertyAValue = propertyAValue;
+                // Fire event. (See event example below.)
+                PropertyChangedEvent(this, propertyAValue);
+            }
+        }
+    }
+
+    // Trivial get/set property that has a compiler-generated backing store.
+    property Platform::String^ PropertyB;
+
+private:
+    // Backing store for propertyA.
+    int m_propertyAValue;
+};
+</code></pre>
+<p><strong>JavaScript</strong></p>
+<pre><code class="lang-javascript">var nativeObject = new CppComponent.PropertyExample();
+var propValue = nativeObject.propertyA;
+document.getElementById('P8').innerHTML = propValue;
+
+//Set the string property
+nativeObject.propertyB = "What is the meaning of the universe?";
+document.getElementById('P9').innerHTML += nativeObject.propertyB;
+</code></pre>
+<p><strong>.NET</strong></p>
+<p>The .NET languages access properties on a native C++ object just as they would on a .NET Framework object.</p>
+<pre><code>private void GetAProperty()
+{
+    // Get the value of the integer property
+    // Instantiate the C++ object
+    var obj = new CppComponent.PropertyExample();
+
+    // Get an integer property
+    var propValue = obj.PropertyA;
+    ResultText.Text += propValue.ToString();
+
+    // Set a string property
+    obj.PropertyB = " What is the meaning of the universe?";
+    ResultText.Text += obj.PropertyB;
+
+}
+</code></pre>
+<h2 id="delegates-and-events">Delegates and events</h2>
+<p>A <strong>delegate</strong> is a Windows Runtime type that represents a function object. You can use delegates in connection with events, callbacks, and asynchronous method calls to specify an action to be performed later. Like a function object, the delegate provides type-safety by enabling the compiler to verify the return type and parameter types of the function. The declaration of a delegate resembles a function signature, the implementation resembles a class definition, and the invocation resembles a function invocation.</p>
+<h2 id="adding-an-event-listener">Adding an event listener</h2>
+<p>You can use the <strong>event</strong> keyword to declare a public member of a specified delegate type. Client code subscribes to the event by using the standard mechanisms that are provided in the particular language.</p>
+<p><strong>C++</strong></p>
+<pre><code class="lang-cpp">public:
+    event SomeHandler^ someEvent;
+</code></pre>
+<p>This example uses the same C++ code as for the previous properties section.</p>
+<p><strong>JavaScript</strong></p>
+<pre><code class="lang-javascript">function Button_Click() {
+    var nativeObj = new CppComponent.PropertyExample();
+    // Define an event handler method
+    var singlecasthandler = function (ev) {
+        document.getElementById('P10').innerHTML = "The button was clicked and the value is " + ev;
+    };
+
+    // Subscribe to the event
+    nativeObj.onpropertychangedevent = singlecasthandler;
+
+    // Set the value of the property and fire the event
+    var propValue = 21;
+    nativeObj.propertyA = 2 * propValue;
+
+}
+</code></pre>
+<p><strong>.NET</strong></p>
+<p>In the .NET languages, subscribing to an event in a C++ component is the same as subscribing to an event in a .NET Framework class:</p>
+<pre><code>//Subscribe to event and call method that causes it to be fired.
+private void TestMethod()
+{
+    var objWithEvent = new CppComponent.PropertyExample();
+    objWithEvent.PropertyChangedEvent += objWithEvent_PropertyChangedEvent;
+
+    objWithEvent.PropertyA = 42;
+}
+
+//Event handler method
+private void objWithEvent_PropertyChangedEvent(object __param0, int __param1)
+{
+    ResultText.Text = "the event was fired and the result is " +
+         __param1.ToString();
+}
+</code></pre>
+<h2 id="adding-multiple-event-listeners-for-one-event">Adding multiple event listeners for one event</h2>
+<p>JavaScript has an <strong>addEventListener</strong> method that enables multiple handlers to subscribe to a single event.</p>
+<p><strong>C++</strong></p>
+<pre><code class="lang-cpp">public delegate void SomeHandler(Platform::String^ str);
+
+public ref class LangSample sealed
+{
+public:
+    event SomeHandler^ someEvent;
+    property Platform::String^ PropertyA;
+
+    // Method that fires an event
+    void FireEvent(Platform::String^ str)
+    {
+        someEvent(Platform::String::Concat(str, PropertyA-&gt;ToString()));
+    }
+    //...
+};
+</code></pre>
+<p><strong>JavaScript</strong></p>
+<pre><code class="lang-javascript">// Add two event handlers
+var multicast1 = function (ev) {
+    document.getElementById('P11').innerHTML = "Handler 1: " + ev.target;
+};
+var multicast2 = function (ev) {
+    document.getElementById('P12').innerHTML = "Handler 2: " + ev.target;
+};
+
+var nativeObject = new CppComponent.LangSample();
+//Subscribe to the same event
+nativeObject.addEventListener("someevent", multicast1);
+nativeObject.addEventListener("someevent", multicast2);
+
+nativeObject.propertyA = "42";
+
+// This method should fire an event
+nativeObject.fireEvent("The answer is ");
+</code></pre>
+<p><strong>.NET</strong></p>
+<p>In C#, any number of event handlers can subscribe to the event by using the += operator as shown in the previous example.</p>
+<h2 id="enums">Enums</h2>
+<p>A Windows Runtime enum in C++ is declared by using <strong>public class enum</strong>; it resembles a scoped enum in standard C++.</p>
+<p><strong>C++</strong></p>
+<pre><code class="lang-cpp">public enum class Direction {North, South, East, West};
+
+public ref class EnumExampleClass sealed
+{
+public:
+    property Direction CurrentDirection
+    {
+        Direction  get(){return m_direction; }
+    }
+
+private:
+    Direction m_direction;
+};
+</code></pre>
+<p><strong>JavaScript</strong></p>
+<p>Enum values are passed between C++ and JavaScript as integers. You can optionally declare a JavaScript object that contains the same named values as the C++ enum and use it as follows.</p>
+<pre><code class="lang-javascript">var Direction = { 0: "North", 1: "South", 2: "East", 3: "West" };
+//. . .
+
+var nativeObject = new CppComponent.EnumExampleClass();
+var curDirection = nativeObject.currentDirection;
+document.getElementById('P13').innerHTML =
+Direction[curDirection];
+</code></pre>
+<p><strong>.NET</strong></p>
+<p>Both C# and Visual Basic have language support for enums. These languages see a C++ public enum class just as they would see a .NET Framework enum.</p>
+<h2 id="asynchronous-methods">Asynchronous methods</h2>
+<p>To consume asynchronous methods that are exposed by other Windows Runtime objects, use the <a href="https://msdn.microsoft.com/en-us/library/Hh750113" data-linktype="external">task Class (Concurrency Runtime)</a> For more information, see <a href="https://msdn.microsoft.com/en-us/library/Dd492427" data-linktype="external">Task Parallelism (Concurrency Runtime)</a>.</p>
+<p>To implement asynchronous methods in C++, use the <a href="https://msdn.microsoft.com/en-us/library/Hh750102" data-linktype="external">create_async</a> function that's defined in ppltasks.h. For more information, see <a href="https://msdn.microsoft.com/en-us/library/Hh750082" data-linktype="external">Creating Asynchronous Operations in C++ for Windows Store Apps</a>. For an example, see <a href="hh755833(v=vs.140).html" data-linktype="relative-path">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a>. The .NET languages consume C++ asynchronous methods just as they would any asynchronous method that's defined in the .NET Framework.</p>
+<h2 id="exceptions">Exceptions</h2>
+<p>You can throw any exception type that's defined by the Windows Runtime. You cannot derive custom types from any Windows Runtime exception type. However, you can throw <strong>COMException</strong> and provide a custom <strong>HRESULT</strong> that can be accessed by the code that catches the exception. There's no way to specify a custom Message in a <strong>COMException</strong>.</p>
+<h2 id="debugging-tips">Debugging tips</h2>
+<p>When you debug a JavaScript solution that has a component DLL, you can set the debugger to enable either stepping through script, or stepping through native code in the component, but not both at the same time. To change the setting, select the JavaScript project node in <strong>Solution Explorer</strong> and then choose <strong>Properties</strong>, <strong>Debugging</strong>, <strong>Debugger Type</strong>.</p>
+<p>Be sure to select appropriate capabilities in the package designer. For example, if you are attempting to open an image file in the user's Pictures library by using the Windows Runtime APIs, be sure to select the <strong>Pictures Library</strong> check box in the <strong>Capabilities</strong> pane of the manifest designer.</p>
+<p>If your JavaScript code doesn't seem to be recognizing the public properties or methods in the component, make sure that in JavaScript you are using camel casing. For example, the <strong>LogCalc</strong> C++ method must be referenced as <strong>logCalc</strong> in JavaScript.</p>
+<p>If you remove a C++ Windows Runtime component project from a solution, you must also manually remove the project reference from the JavaScript project. Failure to do so prevents subsequent debug or build operations. If necessary, you can then add an assembly reference to the DLL.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="hh755833(v=vs.140).html" data-linktype="relative-path">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a><br>
+<a href="hh699893(v=vs.140).html" data-linktype="relative-path">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh441569(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh441569(v=vs.140)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh441569(v=vs.140).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping ARIA properties to UI Automation - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Testing your app for accessibility (Windows Phone)</span><span class="oa-sep">&rsaquo;</span><a href="dn263101(v=win.10).html">Accessibility for Windows Runtime apps</a><span class="oa-sep">&rsaquo;</span><a href="hh452681(v=win.10).html">Accessibility using JavaScript and HTML</a><span class="oa-sep">&rsaquo;</span><a href="hh452708(v=win.10).html">Mapping HTML and ARIA properties to UI Automation</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Tiles, badges, and notifications</span></li><li><span class="oa-a oa-ancestor oa-nolink">Testing your app for accessibility (Windows Phone)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn263101(v=win.10).html">Accessibility for Windows Runtime apps</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh452681(v=win.10).html">Accessibility using JavaScript and HTML</a><ul class="oa-lvl"><li><a class="oa-a" href="hh700338(v=win.10).html">Meeting basic accessibility requirements</a></li><li><a class="oa-a" href="hh452715(v=win.10).html">Practices to avoid</a></li><li><a class="oa-a" href="hh452726(v=win.10).html">Testing your app for accessibility</a></li><li><a class="oa-a" href="hh700322(v=win.10).html">Declaring your app as accessible in the Windows Store</a></li><li><a class="oa-a" href="hh700325(v=win.10).html">Guidelines and checklist for accessibility</a></li><li><a class="oa-a oa-ancestor" href="hh452708(v=win.10).html">Mapping HTML and ARIA properties to UI Automation</a><ul class="oa-lvl"><li><a class="oa-a" href="hh452706(v=win.10).html">Mapping HTML 4.0 to UI Automation</a></li><li><a class="oa-a" href="hh452707(v=win.10).html">Mapping HTML5 to UI Automation</a></li><li><a class="oa-a" href="hh452705(v=win.10).html">Mapping ARIA roles to UI Automation</a></li><li><a class="oa-a oa-current" href="hh452704(v=win.10).html" aria-current="page">Mapping ARIA properties to UI Automation</a></li></ul></li></ul></li><li><a class="oa-a" href="hh452680(v=win.10).html">Accessibility using C#/VB/C++ and XAML</a></li><li><a class="oa-a" href="hh700326(v=win.10).html">Implementing accessibility for particular content types</a></li></ul></li><li><a class="oa-a" href="dn596092(v=win.10).html">Testing your app for accessibility (Windows Phone)</a></li></ul></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Mapping ARIA properties to UI Automation</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>The table in this section shows how Accessible Rich Internet Applications (ARIA) properties map to Microsoft UI Automation properties. The following notes pertain to the table:</p>
+<ul>
+<li>The UI Automation <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>AriaProperties</strong></a> property specifies an ARIA property and corresponding value in this format: "property=value;". Note that UI Automation doesn't include the "aria-" prefix in the names of ARIA properties. To specify multiple ARIA properties, <strong>AriaProperties</strong> uses this format: "property1=value1; property2=value2; …".</li>
+<li>HTML elements that do not appear in the UI Automation tree do not appear even if they have an ARIA property (but no ARIA role).</li>
+</ul>
+<p>ARIA</p>
+<p>UI Automation</p>
+<p>Property</p>
+<p>Value</p>
+<p>Properties of this element</p>
+<p>Notes</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465692" data-linktype="external"><strong>aria-activedescendant</strong></a></p>
+<p>ID Reference</p>
+<p>Not applicable</p>
+<p>All descendants of the element have the <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>IsKeyboardFocusable</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>HasKeyboardFocus</strong></a> properties set to true, even if the element does not include an ARIA role.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh968001" data-linktype="external"><strong>aria-atomic</strong></a></p>
+<p>"true", "false" (default)</p>
+<p>Not applicable</p>
+<p>You can apply this property to any element. Only the <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>AriaProperties</strong></a> property is updated. The information in the <a href="https://msdn.microsoft.com/en-us/library/Hh968001" data-linktype="external"><strong>aria-atomic</strong></a> property is significant only in the context of live regions, and can be parsed and used by assistive technology applications accordingly.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh968002" data-linktype="external"><strong>aria-autocomplete</strong></a></p>
+<p>"inline", "list", "both", "none" (default)</p>
+<p>Not applicable</p>
+<p>This property is not currently supported.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465693" data-linktype="external"><strong>aria-busy</strong></a></p>
+<p>"true", "false" (default)</p>
+<p>Not applicable</p>
+<p>This property is not currently supported.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465695" data-linktype="external"><strong>aria-checked</strong></a></p>
+<p>"true", "false", "mixed", "undefined" (default)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>Toggle.ToggleState</strong></a></p>
+<p>UI Automation maps "undefined" to ToggleState=Off, and maps "mixed" to ToggleState=Indeterminate. Currently, the mapping works only if the <strong>role</strong> attribute is set to "checkbox". The role must be explicitly defined.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465696" data-linktype="external"><strong>aria-controls</strong></a></p>
+<p>ID Reference List</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>ControllerFor</strong></a></p>
+<p>You can use this property without an ARIA role, and the referenced elements don't need to define an ARIA role. The <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>ControllerFor</strong></a> property points to the referenced element. If the element doesn't appear in the UI Automation tree, such as a <a href="https://msdn.microsoft.com/en-us/library/Hh453133" data-linktype="external"><strong>DIV</strong></a> element without an ARIA role, the <strong>ControllerFor</strong> property is still supported but will be null. If the value of this property is a list of reference IDs separated by spaces, the <strong>ControllerFor</strong> property points only to IDsthe first element in the list. If the reference are separated by commas or semicolons, the <strong>ControllerFor</strong> property is supported but is empty. You can define multiple<a href="https://msdn.microsoft.com/en-us/library/Hh465696" data-linktype="external"><strong>aria-controls</strong></a> each with different values, but only the first <strong>aria-controls</strong> is taken into account.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465698" data-linktype="external"><strong>aria-describedby</strong></a></p>
+<p>ID Reference List</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>DescribedBy</strong></a></p>
+<p>You can use this property without an ARIA role, and the referenced elements don't need to define an ARIA role. The <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>DescribedBy</strong></a> property points to the referenced element. If the element doesn't appear in the UI Automation tree, such as a <a href="https://msdn.microsoft.com/en-us/library/Hh453133" data-linktype="external"><strong>DIV</strong></a> element without an ARIA role, the <strong>DescribedBy</strong> property is still supported but will be null. If the value of this property is a list of reference IDs separated by spaces, the <strong>DescribedBy</strong> property points only to the first element in the list. If the reference IDs are separated by commas or semicolons, the <strong>DescribedBy</strong> property is supported but is empty. You can define multiple <a href="https://msdn.microsoft.com/en-us/library/Hh465696" data-linktype="external"><strong>aria-controls</strong></a> each with different values, but only the first <strong>aria-controls</strong> is taken into account.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465699" data-linktype="external"><strong>aria-disabled</strong></a></p>
+<p>"true", "false" (default)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>IsEnabled</strong></a></p>
+<p>You can use this property without an ARIA role. UI Automation maps "true" to IsEnabled=false, and "false" to IsEnabled=true.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh968003" data-linktype="external"><strong>aria-dropeffect</strong></a></p>
+<p>Zero or more of: "copy", "move", "link", "execute", "popup", "none" (default)</p>
+<p>Not applicable</p>
+<p>This property is not currently supported.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465701" data-linktype="external"><strong>aria-expanded</strong></a></p>
+<p>"true", "false", "undefined" (default)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>ExpandCollapse.ExpandCollapseState</strong></a></p>
+<p>Currently, this property applies to all descendants of "input", "range", "command", and "section", with the following exceptions:</p>
+<ul>
+<li>All abstract roles.</li>
+<li>All descendants of "landmarks" (except "application"), "article", "definition", "log", "math", "note", and "timer".</li>
+</ul>
+<p>UI Automation maps "true" to ExpandCollapseState=Expanded, "false" to ExpandCollapseState=Collapsed, and "undefined" to ExpandCollapseState=LeafNode.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465702" data-linktype="external"><strong>aria-flowto</strong></a>, <strong>-ms-aria-flowfrom</strong></p>
+<p>ID Reference List</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>FlowsTo</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>FlowsFrom</strong></a></p>
+<p>You can use these properties without an ARIA role, and the referenced elements don't need to define an ARIA role. The <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>FlowsTo</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>FlowsFrom</strong></a> property points to the referenced element. If the element doesn't appear in the UI Automation tree, such as a <a href="https://msdn.microsoft.com/en-us/library/Hh453133" data-linktype="external"><strong>DIV</strong></a> element without an ARIA role, the <strong>FlowsTo</strong> or <strong>FlowsFrom</strong> property is still supported but will be <strong>null</strong>. If the value of this property is a list of reference IDs separated by spaces, the <strong>FlowsTo</strong> or <strong>FlowsFrom</strong> property points only to the first element in the list. If the reference IDs are separated by commas or semicolons, the <strong>FlowsTo</strong> or <strong>FlowsFrom</strong> property is supported but is empty. You can define multiple <a href="https://msdn.microsoft.com/en-us/library/Hh465702" data-linktype="external"><strong>aria-flowto</strong></a> or <strong>-ms-aria-flowfrom</strong> properties, each with different values, but only the first property is taken into account.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh968004" data-linktype="external"><strong>aria-grabbed</strong></a></p>
+<p>"true", "false", "undefined" (default)</p>
+<p>Not applicable</p>
+<p>This property is not currently supported.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465704" data-linktype="external"><strong>aria-haspopup</strong></a></p>
+<p>"true", "false" (default)</p>
+<p>Not applicable</p>
+<p>This property has no effect other than to update the <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>AriaProperties</strong></a> property.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465705" data-linktype="external"><strong>aria-hidden</strong></a></p>
+<p>"true", "false" (default)</p>
+<p>Not applicable</p>
+<p>An element with this property set to "true" does not appear in the UI Automation tree, and neither do the descendants.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465707" data-linktype="external"><strong>aria-invalid</strong></a></p>
+<p>"grammar", "false" (default), "spelling", "true"</p>
+<p>Not applicable</p>
+<p>This property is not currently supported.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh968005" data-linktype="external"><strong>aria-label</strong></a></p>
+<p>String</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>Name</strong></a></p>
+<p>This property has precedence over other HTML properties that also set the <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>Name</strong></a> of the element, such as the <a href="https://msdn.microsoft.com/en-us/library/Hh466203" data-linktype="external"><strong>TITLE</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Aa741804" data-linktype="external"><strong>ALT</strong></a> properties.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465708" data-linktype="external"><strong>aria-labelledby</strong></a></p>
+<p>ID Reference List</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>Name</strong></a></p>
+<p>The UI Automation <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>Name</strong></a> property for this element takes the value of the <strong>Name</strong> property of the referenced element. The UI Automation <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>LabeledBy</strong></a> property is never used. You shouldn't use the <a href="https://msdn.microsoft.com/en-us/library/Hh968005" data-linktype="external"><strong>aria-label</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh465708" data-linktype="external"><strong>aria-labelledby</strong></a> properties at the same time, but if you do, <strong>aria-labelledby</strong> takes precedence.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465710" data-linktype="external"><strong>aria-level</strong></a></p>
+<p>Integer &gt;= 1</p>
+<p>Not applicable</p>
+<p>Although you can apply this property to any element, it has no effect other than to update the <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>AriaProperties</strong></a> property. Also, you can use this property without an ARIA role.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465711" data-linktype="external"><strong>aria-live</strong></a></p>
+<p>"off" (default), "polite", "assertive"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>LiveSetting</strong></a></p>
+<p>If an element includes this property, UI Automation sets the <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>LiveSetting</strong></a> property of the element to "off" unless the element has the "alert", "log", or "status" roles. If an element that has the <a href="https://msdn.microsoft.com/en-us/library/Hh465711" data-linktype="external"><strong>aria-live</strong></a> property set to "polite" or "assertive", the element becomes a live region. Any change in a live region causes UI Automation to fire <a href="https://msdn.microsoft.com/en-us/library/Ee671223" data-linktype="external"><strong>LiveRegionChanged</strong></a>events if the <a href="https://msdn.microsoft.com/en-us/library/Hh465693" data-linktype="external"><strong>aria-busy</strong></a> property is set to "false".</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh968006" data-linktype="external"><strong>aria-multiline</strong></a></p>
+<p>"true", "false" (default)</p>
+<p>Not applicable</p>
+<p>Although you can apply this property to any element, it has no effect other than to update the <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>AriaProperties</strong></a> property. Also, you can use this property without an ARIA role.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465713" data-linktype="external"><strong>aria-multiselectable</strong></a></p>
+<p>"true", "false" (default)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>Selection.CanSelectMultiple</strong></a></p>
+<p>UI Automation maps "true" to CanSelectMultiple=true; otherwise, CanSelectMultiple=false. Although you can apply this property to any HTML element or ARIA role (which causes the <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>AriaProperties</strong></a> property to be updated accordingly), the <a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>CanSelectMultiple</strong></a> property is updated only if the element already supports the <a href="https://msdn.microsoft.com/en-us/library/Ee671285" data-linktype="external">Selection</a> control pattern.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh968007" data-linktype="external"><strong>aria-orientation</strong></a></p>
+<p>"vertical", "horizontal" (default)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>Orientation</strong></a></p>
+<p>You can apply this property to any element. UI Automation maps "horizontal" to Orientation=1, and "vertical" to Orientation=2. If the element doesn't include the <a href="https://msdn.microsoft.com/en-us/library/Hh968007" data-linktype="external"><strong>aria-orientation</strong></a> property, UI Automation sets the <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>Orientation</strong></a> property to 0 except for elements that map as Text controls that have no children.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465714" data-linktype="external"><strong>aria-owns</strong></a></p>
+<p>ID Reference List</p>
+<p>Not applicable</p>
+<p>You can apply this property to any element. UI Automation maps the elements that are referenced by this property as children of the current element. Use this property with caution because it can cause UI Automation to build the automation tree incorrectly.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465716" data-linktype="external"><strong>aria-posinset</strong></a></p>
+<p>Integer &gt;= 1</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>LegacyIAccessible.Description</strong></a></p>
+<p>You can apply this property to any element, and you can use it without an ARIA role. UI Automation updates the <a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>LegacyIAccessible.Description</strong></a> property to take the form <em>X of Y</em>, where <em>X</em> is the <a href="https://msdn.microsoft.com/en-us/library/Hh465716" data-linktype="external"><strong>aria-posinset</strong></a> value and <em>Y</em> is the <a href="https://msdn.microsoft.com/en-us/library/Hh465723" data-linktype="external"><strong>aria-setsize</strong></a> value; and if <em>X</em> is less than one, or if <em>X</em> is greater than <em>Y</em>, <strong>LegacyIAccessible.Description</strong> will be empty.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465717" data-linktype="external"><strong>aria-pressed</strong></a></p>
+<p>"true", "false", "mixed", "undefined" (default)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>Toggle.ToggleState</strong></a></p>
+<p>This property applies only to an element whose role is explicitly defined as "button". UI Automation does the following mapping:</p>
+<ul>
+<li>"true" maps to ToggleState=On</li>
+<li>"false" maps to ToggleState=Off</li>
+<li>"mixed" maps ToggleState=Indeterminate</li>
+<li>"undefined" maps to ToggleState=Off</li>
+</ul>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465718" data-linktype="external"><strong>aria-readonly</strong></a></p>
+<p>"true", "false" (default)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>Value.IsReadOnly</strong></a></p>
+<p>UI Automation maps "true" to IsReadOnly=true; otherwise, IsReadOnly=false. Although you can apply this property to any HTML element or ARIA role (which causes the <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>AriaProperties</strong></a> property to be updated accordingly), the <a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>IsReadOnly</strong></a> property is updated only if the element already supports the <a href="https://msdn.microsoft.com/en-us/library/Ee671293" data-linktype="external">Value</a> control pattern.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465718" data-linktype="external"><strong>aria-relevant</strong></a></p>
+<p>Zero or more of: "additions", "removals", "text", "all", "additions text"</p>
+<p>Not applicable</p>
+<p>You can apply this property to any element. Only the <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>AriaProperties</strong></a> property is updated. The information in the <a href="https://msdn.microsoft.com/en-us/library/Hh465718" data-linktype="external"><strong>aria-relevant</strong></a> property is significant only in the context of live regions, and can be parsed and used by assistive technology applications accordingly.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>aria-required</strong></a></p>
+<p>"true", "false" (default)</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>Selection.IsSelectionRequired</strong></a></p>
+<p>This property currently applies to the "combobox", "radiogroup", "tablist", and "listbox" roles. UI Automation maps "true" to IsSelectionRequired=true; otherwise, IsSelectionRequired=false.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465722" data-linktype="external"><strong>aria-selected</strong></a></p>
+<p>"true", "false", "undefined" (default)</p>
+<p>Not applicable</p>
+<p>This property is not currently supported.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465723" data-linktype="external"><strong>aria-setsize</strong></a></p>
+<p>Integer &gt;= 1</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>LegacyIAccessible.Description</strong></a></p>
+<p>You can apply this property to any element, and you can use it without an ARIA role. UI Automation updates the <a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>LegacyIAccessible.Description</strong></a> property to take the form <em>X of Y</em>, where <em>X</em> is the <a href="https://msdn.microsoft.com/en-us/library/Hh465716" data-linktype="external"><strong>aria-posinset</strong></a> value and <em>Y</em> is the <a href="https://msdn.microsoft.com/en-us/library/Hh465723" data-linktype="external"><strong>aria-setsize</strong></a> value; and if <em>X</em> is less than one, or if <em>X</em> is greater than <em>Y</em>, <strong>LegacyIAccessible.Description</strong> will be empty.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh968008" data-linktype="external"><strong>aria-sort</strong></a></p>
+<p>"ascending", "descending", "none" (default), "other"</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>ItemStatus</strong></a></p>
+<p>You can apply this property only to elements that map to <a href="https://msdn.microsoft.com/en-us/library/Ee671630" data-linktype="external">HeaderItem</a> controls; that is <a href="https://msdn.microsoft.com/en-us/library/Hh466201" data-linktype="external"><strong>TH</strong></a> elements, and elements that include the "columnheader" and "rowheader" roles. UI Automation maps "ascending" to ItemStatus="Ascending", and "descending" to ItemStatus="Descending". If "none", the <a href="https://msdn.microsoft.com/en-us/library/Ee684017" data-linktype="external"><strong>ItemStatus</strong></a> property is not supported.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465724" data-linktype="external"><strong>aria-valuemax</strong></a></p>
+<p>Number</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>RangeValue.Maximum</strong></a></p>
+<p>You can apply this property only to descendants of elements with a role of "range" ("progressbar", "scrollbar", "slider", and "spinbutton"). If <a href="https://msdn.microsoft.com/en-us/library/Hh465724" data-linktype="external"><strong>aria-valuemax</strong></a> is not specified, RangeValue.Maximum=0.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465726" data-linktype="external"><strong>aria-valuemin</strong></a></p>
+<p>Number</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>RangeValue.Minimum</strong></a></p>
+<p>You can apply this property only to descendants of elements with a role of "range" ("progressbar", "scrollbar", "slider", and "spinbutton"). If <a href="https://msdn.microsoft.com/en-us/library/Hh465726" data-linktype="external"><strong>aria-valuemin</strong></a> is not specified, RangeValue.Minimum=0.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465728" data-linktype="external"><strong>aria-valuenow</strong></a></p>
+<p>Number</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>RangeValue.Value</strong></a></p>
+<p>You can apply this property only to descendants of elements with a role of "range" ("progressbar", "scrollbar", "slider", and "spinbutton"). If <a href="https://msdn.microsoft.com/en-us/library/Hh465728" data-linktype="external"><strong>aria-valuenow</strong></a> is not specified, <a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>RangeValue.Value</strong></a> is not supported.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh968009" data-linktype="external"><strong>aria-valuetext</strong></a></p>
+<p>String</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee671200" data-linktype="external"><strong>Value.Value</strong></a></p>
+<p>You can apply this property only to descendants of the role "range" ("progressbar", "scrollbar", "slider", and "spinbutton"), and to the roles "combobox" and "link".</p>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh452708(v=win.10).html" data-linktype="relative-path">Mapping HTML and ARIA properties to UI Automation</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee684009" data-linktype="external">UI Automation</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452704(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452704(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh452704(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

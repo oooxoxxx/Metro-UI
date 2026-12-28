@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to determine app capabilities for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a><span class="oa-sep">&rsaquo;</span><a href="ff769509(v=vs.105).html">App manifest file for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a oa-ancestor" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="ff402523(v=vs.105).html">Windows Phone 8 SDK tools</a></li><li><a class="oa-a" href="ff967556(v=vs.105).html">User interface for Windows Phone 8</a></li><li><a class="oa-a" href="ff402536(v=vs.105).html">In-app navigation for Windows Phone 8</a></li><li><a class="oa-a" href="ff607287(v=vs.105).html">Input for Windows Phone 8</a></li><li><a class="oa-a" href="ff402541(v=vs.105).html">Data for Windows Phone 8</a></li><li><a class="oa-a" href="ff637518(v=vs.105).html">Communications for Windows Phone 8</a></li><li><a class="oa-a" href="jj207014(v=vs.105).html">Launching, resuming, and multitasking for Windows Phone 8</a></li><li><a class="oa-a" href="hh202969(v=vs.105).html">Integrating with Windows Phone 8</a></li><li><a class="oa-a" href="ff637522(v=vs.105).html">Globalization and localization for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="ff769509(v=vs.105).html">App manifest file for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="jj206936(v=vs.105).html">App capabilities and hardware requirements for Windows Phone 8</a></li><li><a class="oa-a oa-current" href="gg180730(v=vs.105).html" aria-current="page">How to determine app capabilities for Windows Phone 8</a></li><li><a class="oa-a" href="jj247542(v=vs.105).html">How to modify the app manifest file for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="jj206992(v=vs.105).html">Games for Windows Phone 8</a></li><li><a class="oa-a" href="jj207052(v=vs.105).html">Direct3D app development for Windows Phone 8</a></li><li><a class="oa-a" href="jj714089(v=vs.105).html">Windows Phone 8 and Windows 8 app development</a></li></ul></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to determine app capabilities for Windows Phone 8</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>&nbsp;</p>
+<p>This topic describes how to verify the capabilities required by an app that targets Windows&nbsp;Phone OS&nbsp;7.1. Capabilities include the use of networking, the location sensor, or the camera. You can use the Windows Phone Store Test Kit to verify the capabilities required by apps that target Windows&nbsp;Phone OS&nbsp;7.1.</p>
+<p>Windows&nbsp;Phone implements a capabilities-driven security model that requires a user to consent to certain functionality within the app. When the user installs an app, the Windows&nbsp;Phone operating system discloses the app’s functionality to the user and requests the user’s consent based on the capabilities listed in the app manifest file. In certain scenarios, the Windows&nbsp;Phone APIs that are associated with capabilities won’t run without the user’s consent.</p>
+<p>You have to specify the capabilities that your app requires in the app manifest file, WMAppManifest.xml. If you do not accurately specify the capabilities, your app might not work correctly.</p>
+<p>By default, when you create a Windows&nbsp;Phone project, the app manifest file includes a subset of the capabilities supported by Windows&nbsp;Phone. For the full list of capabilities and their descriptions, see <a href="jj206936(v=vs.105).html" data-linktype="relative-path">App capabilities and hardware requirements for Windows Phone 8</a>.</p>
+<p>This topic contains the following sections.</p>
+<ul>
+<li><a href="">Using the Store Test Kit to determine capabilities for apps that target Windows Phone OS 7.1</a></li>
+<li><a href="">Capabilities detection during submission of apps that target Windows&nbsp;Phone OS&nbsp;7.1&nbsp;</a></li>
+<li><a href="">Capabilities detection for apps that target Windows&nbsp;Phone&nbsp;8&nbsp;</a></li>
+<li>Related Topics</li>
+</ul>
+<p>&nbsp;</p>
+<h2 id="using-the-store-test-kit-to-determine-capabilities-for-apps-that-target-windows-phone-os-71">Using the Store Test Kit to determine capabilities for apps that target Windows Phone OS 7.1</h2>
+<p>You can use the Capability Validation test in the Windows Phone Store Test Kit to detect the specific capabilities required by an app that targets Windows&nbsp;Phone OS&nbsp;7.1. The Windows Phone Store Test Kit is a suite of tests with which you can evaluate your app for Windows Phone Store readiness. The Windows Phone Store Test Kit contains a Capability Validation test that runs as part of its automated test suite for apps that target Windows&nbsp;Phone OS&nbsp;7.1. For more information about the Windows Phone Store Test Kit, see <a href="hh394032(v=vs.105).html" data-linktype="relative-path">Windows Phone Store Test Kit for Windows Phone 8</a>.</p>
+<p>If you want to view the rules that are applied by the Capability Validation test for evaluating the capabilities that an app uses, they are in a file named Rules.xml that you can find at one of the following locations.</p>
+<ul>
+<li><p>Program Files\Microsoft SDKs\Windows Phone\v7.1\Tools\Marketplace</p>
+</li>
+<li><p>Program Files (x86)\Microsoft SDKs\Windows Phone\v7.1\Tools\Marketplace</p>
+</li>
+</ul>
+<h3 id="to-use-the-windows-phone-store-test-kit-to-determine-capabilities-for-an-app-that-targets-windowsphone-os71">To use the Windows Phone Store Test Kit to determine capabilities for an app that targets Windows&nbsp;Phone OS&nbsp;7.1&nbsp;</h3>
+<ol>
+<li><p>In Visual Studio, create a release build of the Windows&nbsp;Phone OS&nbsp;7.1 app that you want to test. For information about how to create a release build, see <a href="ff928362(v=vs.105).html" data-linktype="relative-path">How to build an app for Windows Phone 8</a>.</p>
+</li>
+<li><p>In Solution Explorer, select the start-up project and on the <strong>Project</strong> menu, choose the <strong>Open Marketplace Test Kit</strong> option. The Windows Phone Store Test Kit opens.</p>
+</li>
+<li><p>Click the <strong>Automated Tests</strong> tab, and then click <strong>Run Tests</strong>. This will run all the automated tests on your app, including the Capability Validation test.</p>
+</li>
+</ol>
+<div class="NOTE">
+<p>Note</p>
+<p>If you have not specified art or screenshots for your app, you should expect the related tests to fail. These test results are not relevant to the capability results.</p>
+</div>
+<ol start="4">
+<li><p>View the <strong>Result Details</strong> column of the Capability Validation test. Each capability identified in this column starts with ID_CAP. The following is an example results from running the Capability Validation test. ID_CAP_NETWORKING is the only capability listed in this example.</p>
+<pre><code>[INFORMATION]: Capabilities used by application: ID_CAP_NETWORKING
+</code></pre>
+</li>
+<li><p>In Solution Explorer, open WMAppManifest.xml. Select all the capabilities that are listed in the <strong>Result Details</strong> column of the Capability Validation test, and clear all the capabilities that are not listed. For the example result in the previous step, you would clear all of the capabilities except networking (ID_CAP_NETWORKING). For information about editing the app manifest file, see <a href="jj247542(v=vs.105).html" data-linktype="relative-path">How to modify the app manifest file for Windows Phone 8</a>.</p>
+</li>
+<li><p>Build, test, and deploy your app with the capabilities identified by the tool.</p>
+</li>
+</ol>
+<h2 id="capabilities-detection-during-submission-of-apps-that-target-windowsphone-os71">Capabilities detection during submission of apps that target Windows&nbsp;Phone OS&nbsp;7.1&nbsp;</h2>
+<p>When you submit an app that targets Windows&nbsp;Phone OS&nbsp;7.1 to the Store, the capabilities of the app are programmatically analyzed to detect the capabilities required by the app. The app submission process replaces the capabilities list, whether it is the auto-generated list or a list that you have modified, with the specific capabilities required for your app. This means that if the app manifest submitted with the app does not contain capabilities that are used by your app, these capabilities are added as part of the submission process.</p>
+<p>There are some exceptions for capabilities that are added or modified during submission. The following table describes these exceptions.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Capability</p></th>
+<th><p>Description of exception</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>ID_CAP_NETWORKING</p></td>
+<td><p>Added to manifest if capability is detected.</p>
+<p>Not removed if present in the manifest file at submission.</p></td>
+</tr>
+<tr class="even">
+<td><p>ID_HW_FRONTCAMERA</p></td>
+<td><p>Added to manifest if capability is detected.</p>
+<p>Not removed if present in the manifest file at submission.</p></td>
+</tr>
+<tr class="odd">
+<td><p>ID_CAP_IDENTITY_DEVICE</p></td>
+<td><p>Added to manifest if capability is already present in manifest and use of DeviceExtendedProperties is detected.</p>
+<p>Not added to manifest if capability is not already present in manifest, even if use of DeviceExtendedProperties is detected.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="capabilities-detection-for-apps-that-target-windowsphone8">Capabilities detection for apps that target Windows&nbsp;Phone&nbsp;8&nbsp;</h2>
+<p>For apps that target Windows&nbsp;Phone&nbsp;8, it’s important to identify the required capabilities and add them to the app manifest file. For more info about capabilities, see <a href="jj206936(v=vs.105).html" data-linktype="relative-path">App capabilities and hardware requirements for Windows Phone 8</a>. For more info about modifying the manifest file, see <a href="jj247542(v=vs.105).html" data-linktype="relative-path">How to modify the app manifest file for Windows Phone 8</a>.</p>
+<p>The Windows&nbsp;Phone&nbsp;SDK&nbsp;8.0 does not contain tools to detect the capabilities required for apps that target Windows&nbsp;Phone&nbsp;8.</p>
+<p>When you submit an app that targets Windows&nbsp;Phone&nbsp;8 to the Store, capabilities are not analyzed and the app manifest file is not regenerated or corrected.</p>
+<h2 id="see-also">See Also</h2>
+<h4 id="other-resources">Other Resources</h4>
+<p><a href="ff769509(v=vs.105).html" data-linktype="relative-path">App manifest file for Windows Phone 8</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/gg180730(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/gg180730(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/gg180730(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

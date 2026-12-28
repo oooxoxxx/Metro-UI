@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart: Use the dispose model in WinJS - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Writing code using the Windows Library for JavaScript</span><span class="oa-sep">&rsaquo;</span><a href="hh967792(v=win.10).html">Writing code using the Windows Library for JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-ancestor oa-nolink">Writing code using the Windows Library for JavaScript</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh967792(v=win.10).html">Writing code using the Windows Library for JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="dn465795(v=win.10).html">Quickstart: Schedule tasks using WinJS</a></li><li><a class="oa-a oa-current" href="dn439318(v=win.10).html" aria-current="page">Quickstart: Use the dispose model in WinJS</a></li><li><a class="oa-a" href="hh967790(v=win.10).html">Custom types and WinJS.Class</a></li><li><a class="oa-a" href="hh967793(v=win.10).html">Custom namespaces and WinJS.Namespace</a></li><li><a class="oa-a" href="hh967789(v=win.10).html">WinJS mixins</a></li><li><a class="oa-a" href="hh967791(v=win.10).html">Event capture and bubbling with DOM events</a></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Quickstart: Use the dispose model in WinJS</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p><img src="images/hh464906.windows_and_phone(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Learn how to use the dispose model in WinJS to reliably control the memory usage of controls and other objects in a Windows Store app using JavaScript. The dispose model allows you to create controls that release their memory once they've gone out of scope. The object becomes <em>marked for disposal</em>, which means that the Garbage Collector (a process that runs in the background to manage memory usage) destroys the object when it runs.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;You can use the Windows Performance Recorder and Windows Performance Analyzer to observe how your app uses memory. For more info about the Windows Performance Recorder and Windows Performance Analyzer, see <a href="https://msdn.microsoft.com/library/windows/desktop/hh162945.aspx" data-linktype="external">Windows Performance Toolkit Technical Reference</a>.</p>
+<p>&nbsp;</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li><a href="br211385(v=win.10).html" data-linktype="relative-path">Building your first Windows Runtime app using JavaScript</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh761500" data-linktype="external">Navigation design for Windows Store apps</a></li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<p><strong>Create a new project by using the Blank App template</strong></p>
+<p>This article uses a basic <strong>Blank App</strong> template in Microsoft Visual Studio&nbsp;2013. To create a new <strong>Blank App</strong>, follow these steps:</p>
+<ol>
+<li><p>Start Microsoft Visual Studio.</p>
+</li>
+<li><p>From the <strong>Start Page</strong> tab, click <strong>New Project</strong>. The <strong>New Project</strong> dialog opens.</p>
+</li>
+<li><p>In the <strong>Installed</strong> pane, expand <strong>Templates</strong>, <strong>JavaScript</strong>, and then <strong>Store Apps</strong>. Select the type of app that you want to create (<strong>Windows</strong>, <strong>Windows Phone</strong>, <strong>Universal</strong>). The available project templates for JavaScript are displayed in the center pane of the dialog.</p>
+</li>
+<li><p>In the center pane, pick the <strong>Blank App</strong> project template.</p>
+</li>
+<li><p>In the <strong>Name</strong> text box, type <strong>Dispose demo</strong>.</p>
+</li>
+<li><p>Click <strong>OK</strong> to create the project.</p>
+</li>
+</ol>
+<p><strong>Add a custom control to the project</strong></p>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, right-click the <strong>js</strong> folder and click <strong>Add</strong> &gt; <strong>New JavaScript File</strong>. In the <strong>Add New Item</strong> dialog box, name the new file RandomShapesControl.js and click <strong>Add</strong>.</p>
+</li>
+<li><p>Open default.html and insert the following <strong>&lt;script&gt;</strong> tag into the <strong>&lt;head&gt;</strong> tag.</p>
+<pre><code class="lang-html">&lt;script src="/js/RandomShapesControl.js"&gt;&lt;/script&gt;
+</code></pre>
+</li>
+<li><p>Open RandomShapesControl.js (in the js folder) and add the following code.</p>
+<pre><code class="lang-javascript">(function () {
+    "use strict";
+
+    var svgNS = "http://www.w3.org/2000/svg";
+
+    // Define a utility function for building HTML elements.
+    function buildElement(type, attributes, text, namespace) {
+        var newElement = namespace ?
+            document.createElementNS(namespace, type) : document.createElement(type);
+        for (var i in attributes) {
+            if (attributes.hasOwnProperty(i)) {
+                newElement.setAttribute(i, attributes[i]);
+            }
+        }
+        newElement.innerText = text || "";
+        return newElement;
+    }
+
+    // Draw a randomly-colored rectangle onto the 'svg' container
+    // element.
+    function drawShape() {
+        var newShape = buildElement("rect", {
+            width: "30",
+            height: "30",
+            x: (Math.floor(Math.random() * 470) + 1).toString(),
+            y: (Math.floor(Math.random() * 470) + 1).toString(),
+            fill: getRandomColor()
+        }, null, svgNS);
+
+        document.getElementById('svg').appendChild(newShape);
+    }
+
+    // Generate a random RGB value as a string.
+    function getRandomColor() {
+        var color = function () { return Math.floor(Math.random() * 256) + 1; }
+        var colorString = "rgb(" + color().toString() + "," + color().toString() 
+            + "," + color().toString() + ")";
+
+        return colorString;
+    }
+
+    WinJS.Namespace.define("Shapes", {
+        RandomShape: WinJS.Class.define(
+
+            // Define the constructor function / class definition for the
+            // custom Random Shapes control. The Random Shapes control draws
+            // a lot of randomly-colored SVG rectangles when a button is clicked. 
+            function (element) {
+
+                // Implement a standard WinJS control 'interface' so that
+                // the winControl property returns this constructor function.
+                this._element = element;
+                this._element.winControl = this;
+
+                // Create an SVG container element for the rectangles.
+                this.svg = buildElement("svg", {
+                    id: "svg",
+                    width: "500",
+                    height: "500"
+                }, null, svgNS);
+
+                // Create a button to raise the click event for the control.
+                this.drawMany = buildElement("button", {
+                    id: "drawMany"
+                }, "Draw a bunch of shapes");
+
+                element.appendChild(this.svg);
+                element.appendChild(document.createElement("br"));
+                element.appendChild(this.drawMany);
+
+                // Add the click event handler to call drawManyShapes, which
+                // adds a lot of SVG elements to the SVG container.
+                this.drawMany.addEventListener("click", this.drawManyShapes);
+
+            }, {
+
+                // Insert 1,000 randomly-colored shapes into the 'svg' container.
+                drawManyShapes: function () {
+                    for (var i = 0; i &lt; 1000; i++) {
+                        drawShape();
+                    }
+                }
+            })
+    });
+})();
+</code></pre>
+</li>
+</ol>
+<p><strong>Add the HTML and JavaScript for the sample app</strong></p>
+<p>This demo app creates a custom control that generates a large number (1,000) of SVG elements when the user clicks a button. Each element is uniquely colored and placed within the larger SVG element, which requires a lot of memory.</p>
+<p>Open default.html and insert the following HTML into the <strong>&lt;body&gt;</strong> element. The code should be a direct child of the <strong>&lt;body&gt;</strong> element. This HTML creates two <strong>&lt;div&gt;</strong> elements: one element contains the custom control and the other contains a button that disposes the custom control.</p>
+<pre><code class="lang-html">&lt;div&gt;
+    &lt;h1&gt;Custom random-shape generator control&lt;/h1&gt;&lt;br/&gt;&lt;br/&gt;
+    &lt;p&gt;Use the button below to dispose the Random Shapes control.&lt;/p&gt;
+    &lt;button id="dispose"&gt;Dispose control&lt;/button&gt;
+&lt;/div&gt;&lt;br/&gt;&lt;br/&gt;
+&lt;div id="randomShapes" data-win-control="Shapes.RandomShape"&gt;&lt;/div&gt;
+</code></pre>
+<p>Open the default.js file (in the js folder) and replace the <code>app.onactivated</code> event handler with the following code. This JavaScript creates a new <code>RandomShapes</code> control and adds an event handler to the <code>Dispose control</code> button.</p>
+<pre><code class="lang-javascript">app.onactivated = function (args) {
+    if (args.detail.kind === activation.ActivationKind.launch) {
+        if (args.detail.previousExecutionState !== activation.ApplicationExecutionState.terminated) {
+            // TODO: This appl has been newly launched. Initialize
+            // your app here.
+        } else {
+            // TODO: This app has been reactivated from suspension.
+            // Restore app state here.
+        }
+
+        args.setPromise(WinJS.UI.processAll().done(
+            function () {
+
+                // Add an event handler to the 'Dispose control' button.
+                dispose.addEventListener("click", function () {
+                    var shapesContainer = document.getElementById("randomShapes");
+                    var shapesControl = shapesContainer.winControl;
+
+                    shapesContainer.innerHTML = "";
+                    shapesContainer = null;
+                });
+            }
+       ));
+    }
+};
+</code></pre>
+<p>If you examine the memory usage for the app using the <strong>Performance and Diagnostics</strong> tool in Visual Studio&nbsp;2013, you'll see that the app retains some memory of the control even though all of the HTML is supposedly destroyed when the <strong>innerHTML</strong> property of the container object is set to an empty string. Memory is still allocated to both elements.</p>
+<p><strong>Implementing the dispose pattern</strong></p>
+<p>When you create a custom control, ensure that it doesn't cause memory leaks in your app. In WinJS, custom controls can use the dispose pattern to release memory when the control is no longer needed by the app.</p>
+<p>There are two basic requirements to implement the dispose pattern in a custom control in WinJS:</p>
+<ul>
+<li>The container for the control must be marked with the Cascading Style Sheets (CSS) class "win-disposable". The HTML element that holds the custom control must have a <strong>class</strong> attribute that contains the value "win-disposable".</li>
+<li>The class definition of the control must include a <strong>dispose</strong> member. When declaring a new class using the <a href="br229813(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Class.define</strong></a> function, the instance members of the class must include a <strong>dispose</strong> function.</li>
+</ul>
+<p>To improve the memory usage of the <code>RandomShapes</code> control in this sample app, use the following steps to change the code that implements the dispose pattern.</p>
+<ol>
+<li><p>Open RandomShapesControl.js (in the js folder). In the constructor function for the <code>RandomShapes</code> control, add this line of code.</p>
+<pre><code class="lang-javascript">WinJS.Utilities.addClass(element, "win-disposable");
+</code></pre>
+</li>
+<li><p>Also in RandomShapesControl.js, replace the call to <a href="br212667(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Namespace.define</strong></a> with this code.</p>
+<pre><code class="lang-javascript">WinJS.Namespace.define("Shapes", {
+    RandomShape: WinJS.Class.define(Control, {
+        drawManyShapes: drawManyShapes,
+        dispose: function () {
+
+            // Remove the click-event handler from the button.
+            this.drawMany.removeEventListener("click", this.drawManyShapes);
+
+            // Dispose of all the child controls of this element.
+            WinJS.Utilities.disposeSubTree(this._element);
+
+            // Release memory from all of the class fields.
+            this.svg = null;
+            this.drawMany = null;
+            this._element = null;
+        }
+    })
+});
+</code></pre>
+</li>
+<li><p>In default.js (in the js folder), replace the call to <code>args.setPromise</code> with the following code. This code makes an explicit call to <code>RandomShape.dispose</code> to dispose the control.</p>
+<pre><code class="lang-javascript">args.setPromise(WinJS.UI.processAll().done(
+    function () {
+        dispose.addEventListener("click", function () {
+            var shapesContainer = document.getElementById("randomShapes");
+            var shapesControl = shapesContainer.winControl;
+
+            // Call dispose on the control.
+            shapesControl.dispose();
+
+            shapesContainer.innerHTML = "";
+            shapesContainer = null;
+        })
+    }
+));
+</code></pre>
+</li>
+</ol>
+<p>Here's the complete, updated code for RandomShapesControl.js.</p>
+<pre><code class="lang-javascript">   (function () {
+    "use strict";
+
+    var svgNS = "http://www.w3.org/2000/svg";
+
+    // Define an internal utility function for building HTML elements.
+    function buildElement(type, attributes, text, namespace) {
+        var newElement = namespace ?
+            document.createElementNS(namespace, type) : document.createElement(type);
+        for (var i in attributes) {
+            if (attributes.hasOwnProperty(i)) {
+                newElement.setAttribute(i, attributes[i]);
+            }
+        }
+        newElement.innerText = text || "";
+        return newElement;
+    }
+
+    // Draw a randomly colored rectangle onto the 'svg' container
+    // element.
+    function drawShape() {
+        var newShape = buildElement("rect", {
+            width: "30",
+            height: "30",
+            x: (Math.floor(Math.random() * 470) + 1).toString(),
+            y: (Math.floor(Math.random() * 470) + 1).toString(),
+            fill: getRandomColor()
+        }, null, svgNS);
+
+        document.getElementById('svg').appendChild(newShape);
+    }
+
+    // Generate a random RGB value as a string.
+    function getRandomColor() {
+        var color = function () { return Math.floor(Math.random() * 256) + 1; }
+        var colorString = "rgb(" + color().toString() + "," + color().toString() 
+            + "," + color().toString() + ")";
+
+        return colorString;
+    }
+
+    WinJS.Namespace.define("Shapes", {
+        RandomShape: WinJS.Class.define(
+
+            // Define the constructor function / class definition for the
+            // custom Random Shapes control. The Random Shapes control draws
+            // a lot of randomly colored SVG rectangles when a button is clicked. 
+            function (element) {
+
+                // Implement a standard WinJS control 'interface' so that
+                // the winControl property returns this constructor function.
+                this._element = element;
+                this._element.winControl = this;
+
+                WinJS.Utilities.addClass(element, "win-disposable");
+
+                // Create an SVG container element for the rectangles.
+                this.svg = buildElement("svg", {
+                    id: "svg",
+                    width: "500",
+                    height: "500"
+                }, null, svgNS);
+
+                // Create a button to raise the click event for the control.
+                this.drawMany = buildElement("button", {
+                    id: "drawMany"
+                }, "Draw a bunch of shapes");
+
+                element.appendChild(this.svg);
+                element.appendChild(document.createElement("br"));
+                element.appendChild(this.drawMany);
+
+                // Add the click-event handler to call drawManyShapes, which
+                // adds a lot of SVG elements to the SVG container.
+                this.drawMany.addEventListener("click", this.drawManyShapes);
+
+            }, {
+
+                // Insert 1,000 randomly colored shapes into the 'svg' container.
+                drawManyShapes: function () {
+                    for (var i = 0; i &lt; 1000; i++) {
+                        drawShape();
+                    }
+                },
+
+                // Release all references to internal objects.
+                dispose: function () {
+
+                    // Remove the click-event handler from the button.
+                    this.drawMany.removeEventListener("click", this.drawManyShapes);
+
+                    // Dispose of all the child controls of this element.
+                    WinJS.Utilities.disposeSubTree(this._element);
+
+                    // Release memory from all of the class fields.
+                    this.svg = null;
+                    this.drawMany = null;
+                    this._element = null;
+                }
+            })
+    });
+})();
+</code></pre>
+<p>If you run the sample after implementing the dispose pattern, the UI behaves exactly as it did before: when you click <strong>Draw a bunch of shapes</strong>, a thousand differently colored rectangles are added to the SVG element. And when you click <strong>Dispose control</strong>, the control disappears.</p>
+<h2 id="summary">Summary</h2>
+<p>In this quickstart, you learned how to implement the dispose pattern in a custom control in a Windows Runtime app using JavaScript. This quickstart did not cover issues like how to dispose of child elements that are themselves WinJS controls or how to use <a href="dn301981(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Utilities.markDisposable</strong></a>.</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn439318(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn439318(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn439318(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

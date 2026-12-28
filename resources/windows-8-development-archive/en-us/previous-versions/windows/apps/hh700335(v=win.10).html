@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making tooltips accessible - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Testing your app for accessibility (Windows Phone)</span><span class="oa-sep">&rsaquo;</span><a href="dn263101(v=win.10).html">Accessibility for Windows Runtime apps</a><span class="oa-sep">&rsaquo;</span><a href="hh700326(v=win.10).html">Implementing accessibility for particular content types</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Tiles, badges, and notifications</span></li><li><span class="oa-a oa-ancestor oa-nolink">Testing your app for accessibility (Windows Phone)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn263101(v=win.10).html">Accessibility for Windows Runtime apps</a><ul class="oa-lvl"><li><a class="oa-a" href="hh452681(v=win.10).html">Accessibility using JavaScript and HTML</a></li><li><a class="oa-a" href="hh452680(v=win.10).html">Accessibility using C#/VB/C++ and XAML</a></li><li><a class="oa-a oa-ancestor" href="hh700326(v=win.10).html">Implementing accessibility for particular content types</a><ul class="oa-lvl"><li><a class="oa-a" href="jj156027(v=win.10).html">Making the app bar accessible</a></li><li><a class="oa-a" href="jj155763(v=win.10).html">Making tiles accessible</a></li><li><a class="oa-a" href="jj159579(v=win.10).html">Making list views accessible</a></li><li><a class="oa-a oa-current" href="hh700335(v=win.10).html" aria-current="page">Making tooltips accessible</a></li><li><a class="oa-a" href="hh700331(v=win.10).html">Making media content accessible (HTML)</a></li><li><a class="oa-a" href="hh868162(v=win.10).html">Making media content accessible (XAML)</a></li><li><a class="oa-a" href="hh700328(v=win.10).html">Making canvas content accessible</a></li><li><a class="oa-a" href="jj155764(v=win.10).html">Making touch events accessible</a></li><li><a class="oa-a" href="hh700324(v=win.10).html">Exposing the logical structure of your app</a></li><li><a class="oa-a" href="jj150584(v=win.10).html">Exposing Semantic Zoom behavior</a></li></ul></li></ul></li><li><a class="oa-a" href="dn596092(v=win.10).html">Testing your app for accessibility (Windows Phone)</a></li></ul></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Making tooltips accessible</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Here we describe the markup and code needed to ensure that tooltips are accessible in a Windows Runtime app.</p>
+<h2 id="standard-html-tooltips">Standard HTML tooltips</h2>
+<p>You create a standard HTML tooltip by setting the <a href="https://msdn.microsoft.com/en-us/library/Aa752331" data-linktype="external"><strong>title</strong></a> attribute on an element. The system uses a standard HTML tooltip as both an accessible name and an accessible description. If you want to use the <strong>title</strong> attribute to create a tooltip but not an accessible name, use the <a href="https://msdn.microsoft.com/en-us/library/Hh465708" data-linktype="external"><strong>aria-labelledby</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/Hh968005" data-linktype="external"><strong>aria-label</strong></a> attribute. These attributes take precedence over the <strong>title</strong> attribute when the system retrieves the accessible name.</p>
+<pre><code class="lang-html">&lt;!-- Narrator reads: "Inner text" --&gt;
+&lt;button&gt;Inner text&lt;/button&gt;
+&lt;!-- Narrator reads: "Title attribute" --&gt;
+&lt;button title="Title attribute"&gt;Inner text&lt;/button&gt;
+&lt;!-- Narrator reads: "ARIA label" --&gt;
+&lt;button title="Title attribute" aria-label="ARIA label" &gt;Inner text&lt;/button&gt;
+</code></pre>
+<h2 id="tooltips-for-windows-runtime-apps-using-javascript">Tooltips for Windows Runtime apps using JavaScript</h2>
+<p>A tooltip in a Windows Runtime app using JavaScript does not affect the accessible name or the accessible description. A screen reader announces a tooltip when it appears, but if you want to use the same text for a tooltip and for an accessible name or description, you need to do so explicitly.</p>
+<pre><code class="lang-html">&lt;!-- The P element holds the text to use for the tooltip and description. --&gt;
+&lt;p id="backTooltipText"&gt;Use this button to navigate back&lt;/p&gt;
+&lt;button id="back" aria-describedby="backTooltipText"&gt;Back&lt;/button&gt;
+&lt;script&gt;
+    var back = document.getElementById('back');
+    var backTooltipText = document.getElementById('backTooltipText');
+
+    var myTooltip = Win.UI.Tooltip(back);
+    myTooltip.innerHTML = backTooltipText.innerHTML;
+&lt;/script&gt;
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;If the text should not be displayed, you can use Cascading Style Sheets (CSS) to make the <a href="https://msdn.microsoft.com/en-us/library/Hh453431" data-linktype="external"><strong>p</strong></a> element invisible.</p>
+<p>&nbsp;</p>
+<h2 id="tooltips-for-xaml">Tooltips for XAML</h2>
+<p>The XAML UI system for tooltips can either use explicit <a href="https://msdn.microsoft.com/en-us/library/BR227608" data-linktype="external"><strong>ToolTip</strong></a> elements, or can set a text-only tooltip using a <a href="https://msdn.microsoft.com/en-us/library/Hh759827" data-linktype="external"><strong>ToolTipService.ToolTip</strong></a> attribute on any <a href="https://msdn.microsoft.com/en-us/library/BR208911" data-linktype="external"><strong>UIElement</strong></a>. Text content of the tooltip is promoted as the <strong>HelpText</strong> property for Microsoft UI Automation on the element where the tooltip is attached. That text is also the <strong>Name</strong> value of the <strong>ToolTip</strong> element itself, but the tooltip itself isn't usually in the content view of the UI Automation tree. The XAML tooltip service raises the required UI Automation events such that screen readers are aware that a tooltip is opened on focus. The screen reader can then get the text to read from the <strong>HelpText</strong> value. For more info on how to use tooltips in a XAML UI, see <a href="hh868199(v=win.10).html" data-linktype="relative-path">How to add a tooltip</a>. For more info on how UI Automation treats tooltips, see <a href="https://msdn.microsoft.com/en-us/library/Ee671655" data-linktype="external">ToolTip Control Type</a></p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh700326(v=win.10).html" data-linktype="relative-path">Implementing accessibility for particular content types</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh700335(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh700335(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh700335(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

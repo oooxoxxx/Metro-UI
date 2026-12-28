@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 2: Manage life cycle and state (Windows Runtime apps using C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><ul class="oa-lvl"><li><a class="oa-a" href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a></li><li><a class="oa-a" href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a></li><li><a class="oa-a oa-ancestor" href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263168(v=win.10).html">Part 1: Create a &quot;Hello, world&quot; app (Windows Runtime apps using C++)</a></li><li><a class="oa-a oa-current" href="dn263169(v=win.10).html" aria-current="page">Part 2: Manage life cycle and state (Windows Runtime apps using C++)</a></li><li><a class="oa-a" href="dn263172(v=win.10).html">Part 3: Add navigation and views (Windows Runtime apps using C++)</a></li><li><a class="oa-a" href="dn263165(v=win.10).html">Part 4: Enable file pickers (Windows Runtime apps using C++)</a></li><li><a class="oa-a" href="hh700360(v=win.10).html">Roadmap for Windows Runtime apps using C++</a></li></ul></li><li><a class="oa-a" href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a></li><li><a class="oa-a" href="br211384(v=win.10).html">Build a Universal Windows 8 app</a></li><li><a class="oa-a" href="hh465051(v=win.10).html">Download, build, and run the Windows SDK samples</a></li></ul></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Part 2: Manage life cycle and state (Windows Runtime apps using C++)</h1>
+
+					<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>In this part of the C++ tutorial series, you update your "Hello, world" app to respond to life-cycle events, and save user and session data.</p>
+<p>You can launch several Store apps and switch between them without worrying about slowing down the system or running down the battery. That's because the system automatically suspends—and sometimes closes—apps that are running in the background. A well-designed app can be suspended, closed, and restarted by the system and still seem as though it was running the entire time.</p>
+<h2 id="before-you-start">Before you start...</h2>
+<ul>
+<li>This is the second tutorial in a series. Before you start this tutorial, read <a href="dn263168(v=win.10).html" data-linktype="relative-path">Hello World in C++</a>.</li>
+<li>The complete code for this tutorial is in the <a href="https://go.microsoft.com/fwlink/p/?linkid=327685" data-linktype="external">Hello World (C++)</a> sample on Code Gallery.</li>
+</ul>
+<h2 id="about-the-apps-life-cycle">About the app's life cycle</h2>
+<p>Before you go back to the code, let's talk a bit about the app's life cycle. At any given point, an app is either not running, running, or suspended. The transition from not running to running is called <em>activation</em>; it marks the beginning of the app's life cycle.</p>
+<p><img src="images/dn629636.js_tut_state_diagram(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>When an app is running, it can be suspended when the user switches away from it or the operating system enters a low power state. While your app is suspended, it continues to reside in memory so that the user can quickly switch back to it. No extra code is required to handle the transition between suspended and resuming.</p>
+<p>But Windows can also close a suspended app at any time to free up memory or to save power. When your app is closed, it's unloaded from memory and goes into a <em>not running</em> state. When the user starts it again, the system must activate it, and that might mean that the app data and user data must be reloaded.</p>
+<p>When the user closes an app by pressing Alt+F4 or by using the close gesture, the app is suspended for 10 seconds and then is closed.</p>
+<p>Windows notifies your app before it suspends it, but not before it closes it. You handle the <strong>OnSuspended</strong> event to save state and release resources and file handles. When the app is activated, you handle the <strong>OnLaunched</strong> event to restore state and make it seem to the user that the app never stopped running.</p>
+<h2 id="step-1-using-suspensionmanager">Step 1: Using <strong>SuspensionManager</strong></h2>
+<p>In <a href="dn263168(v=win.10).html" data-linktype="relative-path">Hello World in C++</a>, the default file MainPage.xaml is used. It's based on the Blank Page template, which has no support for navigation or the app life-cycle. Now, we're going to replace <strong>MainPage</strong> with a <strong>Basic Page</strong>. When you add a <strong>Basic Page</strong> to a project for the first time, Visual Studio also adds several files to the project in the \Common\ folder. One of these files contains the <strong>NavigationHelper</strong> class, which handles the details of forward and backward navigation through your app's pages. The other class that's added is <strong>SuspensionManager</strong>, which helps serialize the page-state data in your app's local storage when the app is suspended, and restore it when the app is activated. In this tutorial, we'll focus on <strong>Suspension Manager</strong>.</p>
+<p>Perform the following steps in both the Windows Phone 8.1 project and the Windows 8.1 project:</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To add a basic page to the project</strong></p>
+<ol>
+<li><p>Right-click MainPage.xaml, click <strong>Remove</strong>, and then choose the option to permanently delete the file. (This also deletes the two code-behind pages.)</p>
+</li>
+<li><p>On the menu bar, click <strong>Project</strong> &gt; <strong>Add New Item</strong>, and then in the left pane of the dialog box, select <strong>XAML</strong>, and in the center pane, select <strong>Basic Page</strong>. Name this page MainPage and then click <strong>Add</strong>. A BasicPage has a lot more markup than a BlankPage. Its grid panel has two rows. In the Windows project, the top row contains a navigation button and a <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> that shows the app's title—by default, "My Application"—which is defined in the <code>&lt;x:String x:Key="AppName"&gt;My Application&lt;/x:String&gt;</code> element in the <code>Page.Resources</code> node in MainPage.xaml. In the Windows Phone 8.1 project, the top row contains two text blocks, one for the page title and one for the app title. There is no back button because phone apps use the hardware back button.</p>
+</li>
+<li><p>Let's change the app title to "Hello World." Although we could change it in the Resources element in MainPage.xaml, a better place to define the resource is in App.xaml in the shared project, because both the Windows&nbsp;8.1 project and the Windows Phone 8.1 project can use it. First, delete the resource in MainPage.xaml, then in App.xaml in the HelloWorld.Shared project, just before the closing tag, insert this <code>&lt;Application.Resources&gt;</code> node:</p>
+<pre><code class="lang-xaml">    &lt;Application.Resources&gt;
+        &lt;x:String x:Key="AppName"&gt;Hello World&lt;/x:String&gt;
+    &lt;/Application.Resources&gt;
+</code></pre>
+<p>The <code>pageTitle</code><a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> binds to the static resource <code>AppName</code>, like this: <code>&lt;TextBlock x:Name="pageTitle" Text="{StaticResource AppName}"</code>. It now finds that resource in the App class because we deleted the local override in the page class.</p>
+</li>
+<li><p>Next, we paste in the XAML that we added in the previous tutorial, except that here it's modified a bit—the text block that held the app title is eliminated because the title is now displayed in the title grid. And in the <strong>StackPanel</strong> we added a <strong>Grid.Row</strong> attribute to correctly place the <strong>StackPanel</strong> on the new page.</p>
+<p><strong>Windows 8.1:</strong> We put our XAML in the bottom row of the root grid so that it shows up beneath the grid that contains the navigation button and title.</p>
+<pre><code class="lang-xaml">        &lt;/Grid&gt;
+          &lt;!-- PASTE HERE --&gt;
+    &lt;/Grid&gt;
+&lt;/Page&gt;
+</code></pre>
+<pre><code class="lang-xaml">&lt;StackPanel Margin="24,20,20,20"&gt;
+    &lt;TextBlock Style="{ThemeResource BaseTextBlockStyle}" FontSize="16" Text="What's your name?"/&gt;
+    &lt;TextBox x:Name="nameInput" Width="300" HorizontalAlignment="Left"/&gt;
+    &lt;Button Content="Say &amp;quot;Hello&amp;quot;"/&gt;
+    &lt;TextBlock Style="{ThemeResource BaseTextBlockStyle}" FontSize="16" x:Name="greetingOutput"/&gt;
+&lt;/StackPanel&gt;
+</code></pre>
+<p><strong>Windows Phone 8.1:</strong> A basic page is somewhat different in the Phone project. Paste the following XAML in the <code>contentRoot</code> grid element. Because the phone screen is typically narrower than a tablet or PC screen, we stack the controls vertically. (Vertical is the default orientation.)</p>
+<pre><code class="lang-xaml">        &lt;Grid Grid.Row="1" x:Name="ContentRoot"&gt;
+            &lt;!-- PASTE HERE --&gt;
+        &lt;/Grid&gt;
+</code></pre>
+<pre><code class="lang-xaml">&lt;StackPanel Margin="24,20,20,20"&gt;
+    &lt;TextBlock Style="{ThemeResource BaseTextBlockStyle}" FontSize="16" Text="What's your name?"/&gt;
+    &lt;TextBox x:Name="nameInput" Width="300" HorizontalAlignment="Left"/&gt;
+    &lt;Button Content="Say &amp;quot;Hello&amp;quot;"/&gt;
+    &lt;TextBlock Style="{ThemeResource BaseTextBlockStyle}" FontSize="16" x:Name="greetingOutput"/&gt;
+&lt;/StackPanel&gt;
+</code></pre>
+</li>
+<li><p>In the <strong>TitlePanel</strong>, point the app title <strong>TextBlock</strong> to the global <strong>AppName</strong> that we added to App.xaml as a static resource—just like in the Windows project—and delete the second <strong>TextBlock</strong> because we don't need a page title. The title panel now looks like this:</p>
+<pre><code class="lang-xaml">&lt;!-- TitlePanel --&gt;
+&lt;StackPanel Grid.Row="0" Margin="24,17,0,28"&gt;
+    &lt;TextBlock Text="{StaticResource AppName}" Style="{ThemeResource TitleTextBlockStyle}" Typography.Capitals="SmallCaps"/&gt;
+&lt;/StackPanel&gt;
+</code></pre>
+</li>
+<li><p>Let's not forget to add the event handler! In the first tutorial, we used the <strong>Properties</strong> window (F4) to add an event handler. Here's another way: in the <strong>Button</strong> element just after the content attribute, start typing <code>Click</code>; a list should appear and "Click" should be pre-selected, depending on how much you have typed.</p>
+<p><img src="images/dn263169.vs2013_cpp_smarttag(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Press Tab to accept the suggestion. A box that says "New event handler" should appear. Press Enter to have Visual Studio create the function prototype in the .h file and an implementation stub in the .cpp file. With this approach, you have to accept the default name, which will be something like Button_Click. (To change the name, you can press Ctrl+Shift+H to replace it project-wide.) Press F12 to Go To Definition and add this code to the implementation:</p>
+<pre><code class="lang-cpp">greetingOutput-&gt;Text = "Hello, " + nameInput-&gt;Text + "!";
+</code></pre>
+</li>
+</ol>
+<p>Next, lets' register the main app <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> so that <strong>SuspensionManager</strong> can save and restore the navigation state for each page that the Frame holds. You register the Frame immediately after it's created in the <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> method in App.xaml.cpp.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To save the Frame state</strong></p>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, in the shared project at the bottom, open App.xaml.cpp.</p>
+</li>
+<li><p>Add the following #include directive.</p>
+<pre><code class="lang-cpp">#include "Common\SuspensionManager.h"
+</code></pre>
+</li>
+<li><p>In the <strong>OnLaunched</strong> method, call the <strong>SuspensionManager::RegisterFrame</strong> static method to register the root <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a>. Place this statement directly after the <code>rootFrame = ref new Frame();</code> statement.</p>
+<pre><code class="lang-cpp">HelloWorld::Common::SuspensionManager::RegisterFrame(rootFrame, "appFrame");
+</code></pre>
+</li>
+<li><p>Repeat steps 1 through 3 for the Windows Phone 8.1 project.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Use the context chooser drop-down at the top of the code editor to match the project you are currently working in. By selecting the correct context, you ensure that the code editor will gray-out code that isn't compiled for the project. When you select the Windows project in the context chooser...<img src="images/dn263169.vs2013_contextchooser(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>...this is how App.xaml.h appears:</p>
+<p><img src="images/dn263169.vs2013_contextchooser_2(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>&nbsp;</p>
+</li>
+</ol>
+<p>That's all we have to do to save the frame state. The <strong>SuspensionManager</strong> class does the rest. You can view that class definition more closely in the Common folder in your project.</p>
+<h2 id="step-2-save-the-page-state">Step 2: Save the page state</h2>
+<p>Generally, there are two kinds of data to manage in an app: <em>app data</em> and <em>session data</em>. App data persists across sessions and must always be accessible to the user. In your app, the <a href="https://msdn.microsoft.com/en-us/library/BR209702" data-linktype="external"><strong>Text</strong></a> of the <code>nameInput</code><a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a> is app data. Always save important app data incrementally whenever the app is running. Because your app has only five or fewer seconds to run code in the suspending event handler, you have to ensure that important app data is completely saved to persistent storage before the app is suspended. Don't hold megabytes worth of app data and then try to save it all at once when the app is suspended.</p>
+<p>The <a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>Windows.Storage.ApplicationData</strong></a> class helps manage app data. This class has a <a href="https://msdn.microsoft.com/library/br241624" data-linktype="external"><strong>RoamingSettings</strong></a> property that returns an <a href="https://msdn.microsoft.com/library/br241599" data-linktype="external"><strong>ApplicationDataContainer</strong></a> that can store app data that persists across sessions. Let's store the user's name in the roaming <strong>ApplicationDataContainer</strong> as the user types it in.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The <a href="https://msdn.microsoft.com/library/br241624" data-linktype="external"><strong>RoamingSettings</strong></a> app data container makes it easy to store data in a way that's accessible to the user across multiple machines. Basically, the data is uploaded to the cloud in the background. You can also use the <a href="https://msdn.microsoft.com/library/br241622" data-linktype="external"><strong>LocalSettings</strong></a> app data container, but only when you want to store machine-specific info.</p>
+<p>&nbsp;</p>
+<p>Save persistent app data as often as it makes sense in your app. Here, you handle the <a href="https://msdn.microsoft.com/en-us/library/BR209706" data-linktype="external"><strong>TextBox::TextChanged</strong></a> event on the <code>nameInput</code><strong>TextBox</strong> and save the user's name as the user enters it.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To save app data</strong></p>
+<ol>
+<li><p>In the <code>nameInput</code> XAML tag, start typing "TextChanged," then press Tab. When the event-handler box appears, press Enter. Press F12 to go to the event handler that was created—<code>nameInput_TextChanged</code> and then add this code to save the <code>nameInput</code> text in <code>roamingSettings</code>:</p>
+<pre><code class="lang-cpp"> auto roamingSettings =
+        Windows::Storage::ApplicationData::Current-&gt;RoamingSettings;
+    roamingSettings-&gt;Values-&gt;Insert("userName", nameInput-&gt;Text);
+    if (roamingSettings-&gt;Values-&gt;HasKey("userName"))
+    {
+        nameInput-&gt;Text = roamingSettings-&gt;Values-&gt;Lookup("userName")-&gt;ToString();
+    }
+</code></pre>
+</li>
+<li><p>Press F5 to build and run the app. Your name is saved as you enter it in the text box. Later, this tutorial shows how to verify that.</p>
+</li>
+<li><p>Repeat steps 1-2 for the Windows Phone 8.1 project.</p>
+</li>
+</ol>
+<p>Session data is temporary data that's relevant to the user’s current session in your app. A session ends when the user closes the app, or logs off the device or reboots it. You restore it only if the operating system suspends <em>and closes</em> the app. (Remember, just suspending an app doesn't remove it from memory, and so no state is lost in that case.) You use the <code>SuspensionManager</code> class to save session state in the <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Application::Suspending</strong></a> event handler in App.xaml.cpp. Save your state here because the operating system might decide to close the app later and there is no notification for that event. Our session data consists of:</p>
+<ul>
+<li><p>The navigation state of the app <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a>, so that the app can be restored to the same page is was on.</p>
+</li>
+<li><p>The state of each page. In our case, we have one page that has one state variable: the <code>greetingOutput</code> text.</p>
+</li>
+</ul>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To save the session state</strong></p>
+<ol>
+<li><p>In <strong>Solution Explorer</strong> in the shared project, open App.xaml.cpp.</p>
+</li>
+<li><p>Add this using directive at the top of the file:</p>
+<pre><code class="lang-cpp">using namespace concurrency;
+</code></pre>
+</li>
+<li><p>In the <code>OnSuspending</code> event handler method, add these lines:</p>
+<pre><code class="lang-cpp"> auto deferral = e -&gt; SuspendingOperation-&gt;GetDeferral();
+ create_task(HelloWorld::Common::SuspensionManager::SaveAsync())
+ .then([deferral]() {deferral-&gt;Complete(); });
+</code></pre>
+<p>Calling <code>SaveAsync</code> saves the navigation state of the <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> and then gives your <a href="https://msdn.microsoft.com/en-us/library/BR227503" data-linktype="external"><strong>Page</strong></a> the opportunity to save its content in its <code>SaveState</code> method. We'll talk more about the <code>create_async</code> and <code>then</code> methods in a later tutorial.</p>
+</li>
+<li><p>To save the page state, in <strong>Solution Explorer</strong>, open MainPage.xaml.cpp and then add this code to the <code>SaveState</code> method:</p>
+<pre><code class="lang-cpp">// Insert adds a new key or replaces value if key already exists.
+e-&gt;PageState-&gt;Insert("greetingOutputText", greetingOutput-&gt;Text);
+</code></pre>
+<p>The <code>SuspensionManager</code> class serializes and saves the <code>pageState</code> dictionary to an XML file. Data saved in <code>pageState</code> is saved only for the current session.</p>
+</li>
+<li><p>Repeat step 4 for the Windows Phone 8.1 project. (Steps 1-3 apply to both projects.)</p>
+</li>
+<li><p>Choose <strong>Build</strong> &gt; <strong>Build solution</strong> to make sure the app builds with no errors. We'll test the functionality after we add support for app state.</p>
+</li>
+</ol>
+<h2 id="step-3-restoring-the-apps-state-in-the-onlaunched-event-handler">Step 3: Restoring the app's state in the <strong>OnLaunched</strong> event handler</h2>
+<p>Earlier, you saw that the App.xaml.cpp file contains code that handles your app's activation. There are many different ways to activate an app. Here we look at the <a href="https://msdn.microsoft.com/library/br224693" data-linktype="external"><strong>Launch</strong></a> activation and the <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> method.</p>
+<p>An app is launched whenever it wasn't running and the user starts it. When an app is launched in this way, Windows displays the app's splash screen.</p>
+<p>In App.xaml.cpp, the code that handles activation defines an override of the <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> method. This code is executed only if the activation is a <a href="https://msdn.microsoft.com/library/br224693" data-linktype="external"><strong>Launch</strong></a> activation. (You can override other methods to handle other kinds of activation, but we don't do it here. For more info, see <a href="hh464925(v=win.10).html" data-linktype="relative-path">Application lifecycle</a>.)</p>
+<p>Basically, the code performs these steps:</p>
+<ul>
+<li><p>Declares a <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> and tries to assign the current window contents to it.</p>
+</li>
+<li><p>If the window already contains a <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a>, the app is already initialized in memory and so <strong>Frame</strong> initialization is skipped.</p>
+</li>
+<li><p>If the app isn't initialized, the code creates a <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> to host the app pages. You register the <strong>Frame</strong> with the <code>SuspensionManager</code>. This is the code you added in Step 1.</p>
+</li>
+<li><p>If the window already contains a <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a>, the app is already initialized in memory and so <strong>Frame</strong> initialization is skipped.</p>
+</li>
+<li><p>Next, the code checks the previous execution state to see how the app was last closed. When the previous execution state is <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external"><strong>Terminated</strong></a>, it means that the last time the app ran, Windows successfully suspended it and then closed it. In that case, you have to restore the app's state.</p>
+</li>
+<li><p>Next, the code checks whether the <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> contains any content. If the app is running, or the navigation state was restored, the <strong>Frame</strong> already has content. Otherwise, the <strong>Frame</strong> navigates to the first page in the app. In this case, it navigates to MainPage.</p>
+</li>
+<li><p>Finally, the code activates the window.</p>
+</li>
+</ul>
+<p>Now that you know what happens when the app is started, let's look at how to restore the app state.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To restore the app's state</strong></p>
+<ol>
+<li><p>If the app was closed, call the <code>SuspensionManager::RestoreAsync</code> method.</p>
+<p>Calling <code>RestoreAsync</code> restores the navigation state of the <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> and then calls <strong>LoadState</strong> on each <a href="https://msdn.microsoft.com/en-us/library/BR227503" data-linktype="external"><strong>Page</strong></a> in the Frame.</p>
+<pre><code class="lang-cpp">if (e-&gt;PreviousExecutionState == ApplicationExecutionState::Terminated)
+{
+                    HelloWorld::Common::SuspensionManager::RestoreAsync();
+}
+</code></pre>
+</li>
+<li><p>In MainPage.xaml.cpp in the Windows&nbsp;8.1 project, add code to the <code>LoadState</code> method to restore the page state.</p>
+<p>First, check to see whether the <code>pageState</code> dictionary exists and has a key named <code>greetingOutputText</code>. If the key exists, use it to restore the <code>greetingOutput</code> text.</p>
+<p>Next, load the user name. Because you want the user-name data to persist over multiple sessions, you store it in the <a href="https://msdn.microsoft.com/library/br241624" data-linktype="external"><strong>RoamingSettings</strong></a> app data container. Let's add some code to see whether the user name exists and, if it does, to display it.</p>
+<p>Here's the complete code for the <code>LoadState</code> method.</p>
+<pre><code class="lang-cpp">void MainPage::LoadState(Object^ sender, Common::LoadStateEventArgs^ e)
+{ 
+    (void) sender;  // Unused parameter
+       // Restore values stored in session state.
+       if( e-&gt;PageState != nullptr &amp;&amp; e-&gt;PageState-&gt;HasKey("greetingOutputText"))
+       {
+            greetingOutput-&gt;Text = e-&gt;PageState-&gt;Lookup("greetingOutputText")-&gt;ToString();
+       }
+
+       // Restore values stored in app data.
+       auto roamingSettings =
+              Windows::Storage::ApplicationData::Current-&gt;RoamingSettings;
+       if (roamingSettings-&gt;Values-&gt;HasKey("userName"))
+       {
+           nameInput-&gt;Text = roamingSettings-&gt;Values-&gt;Lookup("userName")-&gt;ToString();
+       }
+}
+</code></pre>
+</li>
+<li><p>Repeat steps 1 and 2 for the Windows Phone 8.1 project.</p>
+</li>
+</ol>
+<p>Now you can build and run the app, and examine how the session state is saved and restored. To test a project, right-click the node in <strong>Solution Explorer</strong> and then click <strong>Set as Startup Project</strong>. The project node is now bold in <strong>Solution Explorer</strong>. So far, you've tested your app in Visual Studio by running it in debug mode, and stopped it by selecting <strong>Debug</strong> &gt; <strong>Stop Debugging</strong>. But doing this causes the app to perform a normal shutdown, and the <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Suspending</strong></a> event doesn't occur. Fortunately, you can use other functionality in Visual Studio to simulate suspending, closing, and restoring an app.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To simulate suspending, closing, and restoring an app</strong></p>
+<ol>
+<li><p>Set the desired project as the startup project, then press F5 to run the app in debug mode.</p>
+</li>
+<li><p>Enter your name in the input box and click "Say "Hello"". The greeting is displayed.</p>
+</li>
+<li><p>In Visual Studio, open the <strong>Lifecycle Events</strong> drop-down menu on the <strong>Debug Location</strong> toolbar.</p>
+<p>By default, the <strong>Debug Location</strong> toolbar appears when the debugger is running. If it's not there, click <strong>View</strong> &gt; <strong>Toolbars</strong> &gt; <strong>Debug Location</strong> to show it.</p>
+<p><img src="images/dn263169.vs2013_lifecycleevents(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Select <strong>Suspend and shutdown</strong>.</p>
+<p>Visual Studio simulates suspending and closing your app, and so the <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Suspending</strong></a> event occurs and your state management code is executed.</p>
+</li>
+<li><p>Press F5 to run the app again. The app is restored to its previous state.</p>
+</li>
+<li><p>Type a different name in the text box, and choose "Say "Hello"".</p>
+</li>
+<li><p>In Visual Studio, close the app by selecting <strong>Debug</strong> &gt; <strong>Stop Debugging</strong>.</p>
+</li>
+<li><p>Press F5 to run the app again.</p>
+<p>Notice that the name that you last typed is restored because it was saved as you typed it in. The greeting is not restored because the <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Suspending</strong></a> event didn't occur, and so the session state wasn't saved.</p>
+</li>
+<li><p>Set the other project as the startup project and try the same thing.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Congratulations, you're done with the second tutorial! It taught how to save app data and session state in a Store app.</p>
+<h2 id="see-the-code">See the code</h2>
+<p>Did you get stuck, or do you want to check your work? If so, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=327685" data-linktype="external">Hello World (C++)</a> sample on Code Gallery.</p>
+<h2 id="next-steps">Next steps</h2>
+<p>The next part of this tutorial series teaches how to use the design tools in Visual Studio to create a more complex UI. See <a href="dn263172(v=win.10).html" data-linktype="relative-path">Navigation, layout, and views (C++)</a>.</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263169(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263169(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263169(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

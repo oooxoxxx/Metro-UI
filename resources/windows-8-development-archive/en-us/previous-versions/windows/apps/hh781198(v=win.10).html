@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile and toast visual assets - Tile and toast visual assets (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Tiles, badges, and notifications</span><span class="oa-sep">&rsaquo;</span><a href="hh779725(v=win.10).html">Tiles, badges, and notifications</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Tiles, badges, and notifications</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh779725(v=win.10).html">Tiles, badges, and notifications</a><ul class="oa-lvl"><li><a class="oa-a" href="hh779724(v=win.10).html">Tile and tile notification overview</a></li><li><a class="oa-a" href="hh779719(v=win.10).html">Badge overview</a></li><li><a class="oa-a" href="hh465372(v=win.10).html">Secondary tiles overview</a></li><li><a class="oa-a" href="hh779727(v=win.10).html">Toast notification overview</a></li><li><a class="oa-a oa-current" href="hh781198(v=win.10).html" aria-current="page">Tile and toast visual assets</a></li><li><a class="oa-a" href="hh831183(v=win.10).html">Globalization and accessibility for tile and toast notifications</a></li><li><a class="oa-a" href="hh779720(v=win.10).html">Lock screen overview</a></li><li><a class="oa-a" href="hh779722(v=win.10).html">Sending notifications</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Testing your app for accessibility (Windows Phone)</span></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Tile and toast visual assets (Windows Runtime apps)</h1>
+<p>This topic discusses the size requirements for image file assets used on tiles and toasts.</p>
+<h2 id="general-image-requirements">General image requirements</h2>
+<p>Tile and toast source images must have dimensions less than or equal to 1024x1024 pixels, have a file size of less than or equal to 200 KB, and be of type .png, .jpg, .jpeg, or .gif. There are no bit-depth or color requirements for an image as long as it meets the other requirements.</p>
+<h2 id="square-and-wide-tiles">Square and wide tiles</h2>
+<p>Tiles are shown on the Start screen and can be either wide (310x150 pixels at a 100% scale) or square. There are several sizes of tiles:</p>
+<ul>
+<li>Small (70x70) (Windows only)</li>
+<li>Small (71x71) (Windows Phone only)</li>
+<li>Medium (150x150)</li>
+<li>Wide (310x150)</li>
+<li>Large (310x310) (Windows only)</li>
+</ul>
+<p>A user can resize your tile only to sizes for which a logo image is provided in the app's manifest file (package.appxmanifest). A medium tile logo is needed, at a minimum. If you supply no others, your app's tile will always be medium (150x150) and only payloads for medium tile templates in the app's tile notifications will be shown. This might be sufficient in some scenarios.</p>
+<p>If multiple logo images are provided in the manifest, you can specify either a medium or wide tile as the default to be used when the tile is pinned to the Start screen.</p>
+<p><strong>Note</strong>&nbsp;&nbsp; For Windows Phone Store apps this option does not exist. A tile is always pinned to the Start screen as a medium tile, though the user can then resize it.</p>
+<p>The user can change your tile's size at any time, there is no programmatic way to know which size is currently being used, and only notifications that match its current size are displayed. Therefore, each tile notification sent to your app should include one template for each supported size. For instance, if you include only a wide template in a notification and the user has chosen to display the medium tile, that notification will not be shown unless the user resizes to wide before the notification expires.</p>
+<h2 id="choosing-a-tile-shape">Choosing a tile shape</h2>
+<ul>
+<li>Use the medium tile for a static tile; that is, if your app will not use notifications to send updates to the tile.</li>
+<li>Use the medium tile with a badge if your app supports only scenarios with short summary notifications. For instance, a short message service (SMS) app tile that shows only the number of new messages received.</li>
+<li>Use the wide or large tile only if your app has new and interesting content to display to the user, and the notifications that deliver that content are sent frequently (weekly at the very least). Wide and large tile content is meant to be fresh and "alive". Have a good reason to take up the extra space.</li>
+</ul>
+<h2 id="other-visual-assets">Other visual assets</h2>
+<ul>
+<li>Tiny (30x30) (Windows only)</li>
+<li>Tiny (44x44) (Windows Phone only)</li>
+</ul>
+<p>Tiny and small assets are not live tiles; they only show the tile's logo as specified in the app's manifest. The small tile is used on the Start screen, but the tiny tile is used only in search results and the <strong>Apps</strong> list.</p>
+<h2 id="how-images-are-scaled-in-a-windows-runtime-app">How images are scaled in a Windows Runtime app</h2>
+<p>The Start screen on a Windows device supports four scale values that affect image dimensions: 80%, 100%, 140%, and 180%. Windows Phone Store apps supports 100%, 140%, and 240% through the manifest, but also 120%, 160%, 180%, 200%, 220%, 300%, and 400% in practice.</p>
+<p>You can provide a separate image asset for each scale value or you can provide only a subset of those images and let the system scale the closest image to fit. Because of the variety of devices that can display your tile, it is a best practice to include scaled image versions in your app package so that the system can choose the most appropriate version for the device and its settings. While it won't give the best results, if you wish to provide only a single image asset and rely entirely on scaling then supply the 180% asset for Windows and the 240% asset for a Windows Phone Store app.</p>
+<p>Logo images supplied through the manifest must have the exact pixel dimensions that it asks for. Images supplied in a tile or toast notification do not have that requirement, as long as they meet the general image requirements above. If an image does not fit the dimensions of the notification's image area, the system will scale and crop it accordingly.</p>
+<p>For more information on naming and organizing your image assets, see <a href="hh465228(v=win.10).html" data-linktype="external">Defining app resources</a>.</p>
+<h2 id="details-on-sizing-padding-scaling-and-transparency-for-windows-phone-store-apps">Details on sizing, padding, scaling, and transparency for Windows Phone Store apps</h2>
+<p>As already mentioned, provide the scale-240 assets at a minimum for a Windows Phone Store app; preferably scale-140 and scale-100 also.</p>
+<p>The image file assets themselves should have a transparent background, as indicated by the chequerboard effect in the illustrations below (the illustrations also hint at how the color that happens to be beneath will show through). In your app manifest, set the value of the appropriate property to "Assets\&lt;assetname&gt;.png", and set a value for VisualElements@BackgroundColor. You can either use your app's brand background color, or set the background color to "transparent" to match the appearance of the built-in apps.</p>
+<p>Property name in app manifest</p>
+<p>&lt;assetname&gt;.scale-100.png</p>
+<p>&lt;assetname&gt;.scale-140.png</p>
+<p>&lt;assetname&gt;.scale-240.png</p>
+<p>Square71x71Logo</p>
+<p>(Start screen small tile)</p>
+<p>asset 71x71px</p>
+<p>padding 19,19px</p>
+<p>logo 32x32px</p>
+<p>asset 99x99px</p>
+<p>padding 27,27px</p>
+<p>logo 45x45px</p>
+<p>asset 170x170px</p>
+<p>padding 46,46px</p>
+<p>logo 77x77px</p>
+<p><img src="images/hh781198.square71x71logo.scale-100(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Square150x150Logo</p>
+<p>(Start screen medium tile)</p>
+<p>asset 150x150px</p>
+<p>padding 45,45px</p>
+<p>logo 60x60px</p>
+<p>asset 210x210px</p>
+<p>padding 63,63px</p>
+<p>logo 84x84px</p>
+<p>asset 360x360px</p>
+<p>padding 108,108px</p>
+<p>logo 144x144px</p>
+<p><img src="images/hh781198.square150x150logo.scale-100(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Wide310x150Logo</p>
+<p>(Start screen wide tile)</p>
+<p>asset 310x150px</p>
+<p>padding 125,45px</p>
+<p>logo 60x60px</p>
+<p>asset 434x210px</p>
+<p>padding 175,63px</p>
+<p>logo 84x84px</p>
+<p>asset 744x360px</p>
+<p>padding 300,108px</p>
+<p>logo 144x144px</p>
+<p><img src="images/hh781198.wide310x150logo.scale-100(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Square44x44Logo</p>
+<p>("All apps" list)</p>
+<p>asset 44x44px</p>
+<p>padding 6,6px</p>
+<p>logo 32x32px</p>
+<p>asset 62x62px</p>
+<p>padding 9,9px</p>
+<p>logo 44x44px</p>
+<p>asset 106x106px</p>
+<p>padding 15,15px</p>
+<p>logo 76x76px</p>
+<p><img src="images/hh781198.square44x44logo.scale-100(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Package/Properties/Logo</p>
+<p>asset 50x50px</p>
+<p>padding 9,9px</p>
+<p>logo 32x32px</p>
+<p>asset 70x70px</p>
+<p>padding 12,12px</p>
+<p>logo 46x46px</p>
+<p>asset 120x120px</p>
+<p>padding 20,20px</p>
+<p>logo 80x80px</p>
+<p><img src="images/hh781198.square50x50storelogo.scale-100(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=227301" data-linktype="external">Application resources and localization samples</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn611859" data-linktype="external">Design for a global market</a></p>
+<p><a href="hh761491(v=win.10).html" data-linktype="relative-path">The tile template catalog</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465403" data-linktype="external">Guidelines and checklist for tiles</a></p>
+<p><a href="hh465437(v=win.10).html" data-linktype="external">Quickstart: Creating a default tile using the Visual Studio manifest editor</a></p>
+<p><a href="hh465439(v=win.10).html" data-linktype="external">Quickstart: Sending a tile update</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR212859" data-linktype="external">Tiles XML schema</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=231469" data-linktype="external">App tiles and badges sample</a></p>
+<p><a href="hh779724(v=win.10).html" data-linktype="relative-path">Tile and tile notification overview</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh846296" data-linktype="external">Choosing your app images</a></p>
+<p><a href="hh465228(v=win.10).html" data-linktype="external">Defining app resources</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781198(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781198(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh781198(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

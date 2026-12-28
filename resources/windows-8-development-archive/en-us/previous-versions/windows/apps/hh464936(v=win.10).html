@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App capability declarations - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750302(v=win.10).html">Platform basics</a><span class="oa-sep">&rsaquo;</span><span>App capability declarations</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750302(v=win.10).html">Platform basics</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">App capability declarations</span><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh464936(v=win.10).html" aria-current="page">App capability declarations</a></li></ul></li><li><span class="oa-a oa-nolink">App contracts and extensions</span></li><li><span class="oa-a oa-nolink">App resources and localization</span></li><li><span class="oa-a oa-nolink">App data storage</span></li><li><span class="oa-a oa-nolink">File access and permissions</span></li></ul></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>App capability declarations</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>If your app needs programmatic access to user resources like Pictures, or to devices like a camera, you must declare the appropriate capability. You request access by declaring capabilities in your app's <a href="https://msdn.microsoft.com/en-us/library/BR211474" data-linktype="external">package manifest</a>. You can declare general capabilities by using the <a href="https://msdn.microsoft.com/en-us/library/BR230259" data-linktype="external">Manifest Designer</a> in Microsoft Visual Studio, or you can add them manually—see <a href="https://msdn.microsoft.com/en-us/library/BR211477" data-linktype="external">How to specify capabilities in a package manifest</a>. It is important to know that when customers get your app from the Store, they're notified of all the capabilities that the app declares. So do not use capabilities that your app doesn't need.</p>
+<p>This article has capabilities that are separated in four categories described below.</p>
+<ul>
+<li><p>General-use capabilities that apply to most common app scenarios.</p>
+</li>
+<li><p>Device capabilities that allow your app to access peripheral and internal devices.</p>
+</li>
+<li><p>Special-use capabilities that require a special company account for submission to the Store to use them. For more info about company accounts, see <a href="https://msdn.microsoft.com/en-us/library/JJ863494" data-linktype="external">Account types, locations, and fees</a>.</p>
+</li>
+</ul>
+<p><strong>Note</strong>&nbsp;&nbsp;This topic does not apply to Windows Phone. For more information about Windows Phone capabilities, see <a href="https://go.microsoft.com/fwlink/p/?linkid=393773" data-linktype="external">App capabilities and hardware requirements for Windows Phone 8</a>.</p>
+<p>&nbsp;</p>
+<h2 id="general-use-capabilities">General-use capabilities</h2>
+<p>General-use capabilities apply to the most common app scenarios.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capability scenario</th>
+<th>Capability usage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Music</strong></td>
+<td><p>The <strong>musicLibrary</strong> capability provides programmatic access to the user's Music, allowing the app to enumerate and access all files in the library without user interaction. This capability is typically used in jukebox apps that make use of the entire Music library.</p>
+<p></p>
+<p>The <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>file picker</strong></a> provides a robust UI mechanism that lets users open files for use with an app. Declare the <strong>musicLibrary</strong> capability only when the scenarios for your app require programmatic access and can't be realized by using the <strong>file picker</strong>. For an example of how to access files in a library, see <a href="jj150596(v=win.10).html" data-linktype="external">Quickstart: Accessing files programmatically</a>.</p></td>
+</tr>
+<tr class="even">
+<td><strong>Pictures</strong></td>
+<td><p>The <strong>picturesLibrary</strong> capability provides programmatic access to the user's Pictures, allowing the app to enumerate and access all files in the library without user interaction. This capability is typically used in photo apps that make use of the entire Pictures library.</p>
+<p></p>
+<p>The <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>file picker</strong></a> provides a robust UI mechanism that lets users open files for use with an app. Declare the <strong>picturesLibrary</strong> capability only when the scenarios for your app require programmatic access and can't be realized them by using the <strong>file picker</strong>. For an example of how to access files in a library, see <a href="jj150596(v=win.10).html" data-linktype="external">Quickstart: Accessing files programmatically</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><strong>Videos</strong></td>
+<td><p>The <strong>videosLibrary</strong> capability provides programmatic access to the user's Videos, allowing the app to enumerate and access all files in the library without user interaction. This capability is typically used in movie-playback apps that make use of the entire Videos library.</p>
+<p></p>
+<p>The <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>file picker</strong></a> provides a robust UI mechanism that lets users open files for use with an app. Declare the <strong>videosLibrary</strong> capability only when the scenarios for your app require programmatic access and can't be realized by using the <strong>file picker</strong>. For an example of how to access files in a library, see <a href="jj150596(v=win.10).html" data-linktype="external">Quickstart: Accessing files programmatically</a>.</p></td>
+</tr>
+<tr class="even">
+<td><strong>Removable Storage</strong></td>
+<td><p>The <strong>removableStorage</strong> capability provides programmatic access to files on removable storage, like USB keys and external hard drives, filtered to the file-type associations declared in the package manifest. For example, if a document-reader app declares a .doc file-type association, it can open .doc files on the removable storage device, but not other types of files. Be careful when declaring this capability, because users may include a variety of info in their removable storage devices, and will expect your app to provide a valid justification for programmatic access to the removable storage for all files of the declared type.</p>
+<p>Users will expect your app to handle any file associations that you declare. So don't declare file associations that your app cannot handle responsibly. The <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>file picker</strong></a> provides a robust UI mechanism that lets users open files for use with an app.</p>
+<p>Declare the <strong>removableStorage</strong> capability only when the scenarios for your app require programmatic access and can't be realized by using the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>file picker</strong></a>.</p></td>
+</tr>
+<tr class="odd">
+<td><strong>Internet and public networks</strong></td>
+<td><p>There are two capabilities that provide different levels of access to the Internet and public networks. These capabilities grant different access depending on if the app is running on Windows or Windows Phone.</p>
+<p>On Windows, the <strong>internetClient</strong> capability indicates that apps can receive incoming data from the Internet. Cannot act as a server. No local network access.</p>
+<p>On Windows, the <strong>internetClientServer</strong> capability indicates that apps can receive incoming data from the Internet. Can act as a server. No local network access.</p>
+<p>On Windows Phone, the <strong>internetClient</strong> capability indicates that apps have full local and Internet access and can act as a server. Inbound access to critical ports is always blocked.</p>
+<p>On Windows Phone, the <strong>internetClientServer</strong> capability indicates that apps have full local and Internet access and can act as a server. Inbound access to critical ports is always blocked.</p>
+<p>On Windows, most apps that have a web service component will use <strong>internetClient</strong>. Apps that enable peer-to-peer (P2P) scenarios where the app needs to listen for incoming network connections should use <strong>internetClientServer</strong>. The <strong>internetClientServer</strong> capability includes the access that the <strong>internetClient</strong> capability provides, so you don't need to specify <strong>internetClient</strong> when you specify <strong>internetClientServer</strong>.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>Windows Phone Store apps have a single network capability that enables all network access for the app. The <strong>internetClientServer</strong> capability enables complete access to the network for both client operations (outbound access) and server operations (inbound access). However, if any of the network capabilities (internetClient, internetClientServer, or privateNetworkClientServer) are specified in the Package.appxmanifest file, a Windows Phone Store app has complete access to the network at run time for both client and server operations.</p>
+<p>While you’re developing and testing your Windows Phone Store app app in Visual Studio, you get the networking capability (<strong>Internet (Client &amp; Server)</strong>) when you run the app, even if you haven’t specified this capability in the app manifest file. When you publish your app, however, your app does not automatically get the networking capability. Make sure you check the <strong>Internet (Client &amp; Server)</strong> capability on the <strong>Capabilities</strong> page of Manifest Designer if your app requires network connectivity.</p></td>
+</tr>
+<tr class="even">
+<td><strong>Home and work networks</strong></td>
+<td><p>The <strong>privateNetworkClientServer</strong> capability provides inbound and outbound access to home and work networks through the firewall. This capability is typically used for games that communicate across the local area network (LAN), and for apps that share data across a variety of local devices. If your app specifies <strong>musicLibrary</strong>, <strong>picturesLibrary</strong>, or <strong>videosLibrary</strong>, you don't need to use this capability to access the corresponding library in a Home Group. On Windows, this capability does not provide access to the Internet. On Windows Phone, this capability provides the same access as <strong>internetClient</strong> or <strong>internetClientServer</strong>.</p></td>
+</tr>
+<tr class="odd">
+<td><strong>Appointments</strong></td>
+<td><p>The <strong>appointments</strong> capability provides access to the user’s appointment store. This capability allows read access to appointments obtained from the synced network accounts and to other apps that write to the appointment store. With this capability, your app can create new calendars and write appointments to calendars that it creates.</p></td>
+</tr>
+<tr class="even">
+<td><strong>Contacts</strong></td>
+<td><p>The <strong>contacts</strong> capability provides access to the aggregated view of the contacts from various contacts stores. This capability gives the app limited access (network permitting rules apply) to contacts that were synced from various networks and the local contact store.</p></td>
+</tr>
+<tr class="odd">
+<td><strong>Code generation</strong></td>
+<td><p>The <strong>codeGeneration</strong> capability allows apps to generate code dynamically.</p></td>
+</tr>
+<tr class="even">
+<td><strong>AllJoyn</strong></td>
+<td><p>The <strong>allJoyn</strong> capability allows AllJoyn-enabled apps and devices on a network to discover and interact with each other.</p>
+<p>All apps that access APIs in the <a href="https://msdn.microsoft.com/en-us/library/Dn894971" data-linktype="external"><strong>Windows.Devices.AllJoyn</strong></a> namespace must use this capability..</p></td>
+</tr>
+<tr class="odd">
+<td><strong>Phone calls</strong></td>
+<td><p>The <strong>phoneCall</strong> capability allows apps to access all of the phone lines on the device and perform the following functions.</p>
+<ul>
+<li>Place a call on the phone line and show the system dialer without prompting the user.</li>
+<li>Access line-related metadata.</li>
+<li>Access line-related triggers.</li>
+<li>Allows the user-selected spam filter app to set and check block list and call origin information.</li>
+</ul></td>
+</tr>
+<tr class="even">
+<td><strong>Recorded Calls Folder</strong></td>
+<td><p>The <strong>recordedCallsFolder</strong> device capability allows apps to access the recorded calls folder.</p></td>
+</tr>
+<tr class="odd">
+<td><strong>User Account Information</strong></td>
+<td><p>The <strong>userAccountInformation</strong> capability gives apps the ability to access the user's name and picture.</p>
+<p>This capability is required to access some APIs in the Windows.System.User namespace.</p></td>
+</tr>
+<tr class="even">
+<td><strong>VOIP calling</strong></td>
+<td><p>The <strong>voipCall</strong> capability allows apps to access the VOIP calling APIs in the <a href="https://msdn.microsoft.com/en-us/library/Dn297266" data-linktype="external"><strong>Windows.ApplicationModel.Calls</strong></a> namespace.</p></td>
+</tr>
+<tr class="odd">
+<td><strong>3D Objects</strong></td>
+<td><p>The <strong>objects3d</strong> capability allows apps to have programmatic access to the 3D object files. This capability is typically used in 3D apps and games that need access to the entire 3D objects library.</p>
+<p>This capability is required to access the folder that contains the 3d objects using APIs in the <a href="https://msdn.microsoft.com/library/br227346" data-linktype="external"><strong>Windows.Storage</strong></a> namespace.</p></td>
+</tr>
+<tr class="even">
+<td><strong>Read Blocked Messages</strong></td>
+<td><p>The <strong>blockedChatMessages</strong> capability allows apps to read SMS and MMS messages that have been blocked by the Spam Filter app.</p>
+<p>This capability is required to access the blocked messages using APIs in the <a href="https://msdn.microsoft.com/en-us/library/Dn642321" data-linktype="external"><strong>Windows.ApplicationModel.Chat</strong></a> namespace.</p></td>
+</tr>
+<tr class="odd">
+<td><strong>Chat Message Access</strong></td>
+<td><p>The <strong>chat</strong> capability allows apps to read and delete text messages. This capability also allows apps to store chat messages in the system datastore.</p>
+<p>This capability is required to use APIs in the <a href="https://msdn.microsoft.com/en-us/library/Dn642321" data-linktype="external"><strong>Windows.ApplicationModel.Chat</strong></a> namespace.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="device-capabilities">Device capabilities</h2>
+<p>Device capabilities allow your app to access peripheral and internal devices. Device capabilities are specified with the <strong>DeviceCapability</strong> element in your app package manifest. This element may require additional child elements and some device capabilities need to be added to the package manifest manually. For more info, see <a href="https://msdn.microsoft.com/en-us/library/Dn263092" data-linktype="external">How to specify device capabilities in a package manifest</a> and <a href="https://msdn.microsoft.com/en-us/library/BR211430" data-linktype="external"><strong>Schema reference for Windows&nbsp;8 Windows Store apps</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/Dn391674" data-linktype="external"><strong>Schema reference for Windows&nbsp;8.1 and Windows Phone 8.1</strong></a>.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capability scenario</th>
+<th>Capability usage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Location</strong></td>
+<td><p>The <strong>location</strong> capability provides access to location functionality that is retrieved from dedicated hardware like a GPS sensor in the PC or is derived from available network info. Apps must handle the case where the user has disabled location services from the <strong>Settings</strong> charm. For an example of how to detect the user’s location, see <a href="hh465139(v=win.10).html" data-linktype="external">Detecting geolocation</a>.</p></td>
+</tr>
+<tr class="even">
+<td><strong>Microphone</strong></td>
+<td><p>The <strong>microphone</strong> capability provides access to the microphone’s audio feed, which allows the app to record audio from connected microphones. Apps must handle the case where the user has disabled the microphone from the <strong>Settings</strong> charm. For an example of how to record audio, see <a href="hh452798(v=win.10).html" data-linktype="external">How to record audio or video</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><strong>Proximity</strong></td>
+<td><p>The <strong>proximity</strong> capability enables multiple devices in close proximity to communicate with one another. This capability is typically used in casual multi-player games and in apps that exchange information. Devices attempt to use the communication technology that provides the best possible connection, including Bluetooth, Wi-Fi, and the Internet. This capability is used only to initiate communication between the devices. For an example of how to use proximity to connect apps, see <a href="hh465207(v=win.10).html" data-linktype="external">Quickstart: Connecting apps using tapping or browsing</a>.</p></td>
+</tr>
+<tr class="even">
+<td><strong>Webcam</strong></td>
+<td><p>The <strong>webcam</strong> capability provides access to the video feed of a built-in camera or external webcam, which allows the app to capture photos and videos. On Windows, apps must handle the case where the user has disabled the camera from the <strong>Settings</strong> charm. For an example of how to record video, see <a href="hh452798(v=win.10).html" data-linktype="external">How to record audio or video</a>.</p>
+<p>The <strong>webcam</strong> capability only grants access to the video stream. In order to grant access to the audio stream as well, the <strong>microphone</strong> capability must be added.</p></td>
+</tr>
+<tr class="odd">
+<td><strong>USB</strong></td>
+<td><p>The <strong>usb</strong> device capability enables access to APIs in the <a href="https://msdn.microsoft.com/en-us/library/Dn278466" data-linktype="external"><strong>Windows.Devices.Usb</strong></a> namespace. By using the namespace, you can write an app that talks to a custom USB device. "Custom" in this context means, a peripheral device for which Microsoft does not provide an in-box class driver. This device capability requires child elements. For more info, see <a href="https://go.microsoft.com/fwlink/p/?linkid=302259" data-linktype="external">Updating the app manifest package for a USB device</a>.</p>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;The USB APIs are not supported on Windows Phone.
+</div>
+<div>
+&nbsp;
+</div></td>
+</tr>
+<tr class="even">
+<td><strong>Human interface device (HID)</strong></td>
+<td><p>The <strong>humaninterfacedevice</strong> device capability enables access to APIs in the <a href="https://msdn.microsoft.com/en-us/library/Dn264174" data-linktype="external"><strong>Windows.Devices.HumanInterfaceDevice</strong></a> namespace. This namespace lets your app access devices that support the Human Interface Device (HID) protocol. This device capability requires child elements. For more info, see <a href="https://msdn.microsoft.com/en-us/library/Dn263091" data-linktype="external">How to specify device capabilities for HID</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><strong>Bluetooth GATT</strong></td>
+<td><p>The <strong>bluetooth.genericAttributeProfile</strong> device capability enables access to APIs in the <a href="https://msdn.microsoft.com/en-us/library/Dn297685" data-linktype="external"><strong>Windows.Devices.Bluetooth.GenericAttributeProfile</strong></a> namespace. This namespace lets your app access Bluetooth LE devices through a collection of primary services, included services, characteristics, and descriptors. For more info, see <a href="https://msdn.microsoft.com/en-us/library/Dn263090" data-linktype="external">How to specify device capabilities for Bluetooth</a>.</p></td>
+</tr>
+<tr class="even">
+<td><strong>Bluetooth RFCOMM</strong></td>
+<td><p>The <strong>bluetooth.rfcomm</strong> device capability enables access to APIs in the <a href="https://msdn.microsoft.com/en-us/library/Dn263529" data-linktype="external"><strong>Windows.Devices.Bluetooth.Rfcomm</strong></a> namespace. This namespace supports the Basic Rate/Extended Data Rate (BR/EDR) transport and also lets your app access a device that implements Serial Port Profile (SPP). This device capability requires child elements. For more info, see <a href="https://msdn.microsoft.com/en-us/library/Dn263090" data-linktype="external">How to specify device capabilities for Bluetooth</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><strong>Point of Sevice (POS)</strong></td>
+<td><p>The <strong>pointOfService</strong> device capability enables access to APIs in the <a href="https://msdn.microsoft.com/en-us/library/Dn298071" data-linktype="external"><strong>Windows.Devices.PointOfService</strong></a> namespace. This namespace lets your Windows Store app access Point of Service (POS) barcode scanners and magnetic stripe readers. The namespace provides a vendor-neutral interface for accessing POS devices from various manufacturers from a Windows Store app.</p>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;The Point of Service APIs are not supported on Windows Phone.
+</div>
+<div>
+&nbsp;
+</div></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="special-capabilities">Special capabilities</h2>
+<p>Special capabilities are intended for very specific scenarios. Use of these capabilities is highly restricted and subject to additional Store on boarding policy and review. There are cases where such capabilities are necessary and appropriate, such as banking with two-factor authentication, where users provide a smart card with a digital certificate that confirms their identity. Other apps may be designed primarily for enterprise customers and may need access to corporate resources that cannot be accessed without the user’s domain credentials.</p>
+<p>Apps that apply the special-use capabilities require a company account to submit them to the Store. For more information about company accounts for Windows, see <a href="https://msdn.microsoft.com/en-us/library/JJ863494" data-linktype="external">Account types, locations, and fees</a>.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capability scenario</th>
+<th>Capability usage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Enterprise authentication</strong></td>
+<td><p>Windows domain credentials enable a user to log into remote resources using their credentials, and act as if a user provided their user name and password. The <strong>enterpriseAuthentication</strong> special capability is typically used in line-of-business apps that connect to servers within an enterprise.</p>
+<p>You don't need this capability for generic communication across the Internet.</p>
+<p></p>
+<p>The <strong>enterpriseAuthentication</strong> special capability is intended to support common line-of-business apps. Don't declare it in apps that don't need to access corporate resources. The <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>file picker</strong></a> provides a robust UI mechanism that enables users to open files on a network share for use with an app. Declare the <strong>enterpriseAuthentication</strong> special capability only when the scenarios for your app require programmatic access, and you cannot realize them by using the <strong>file picker</strong>.</p></td>
+</tr>
+<tr class="even">
+<td><strong>Shared user certificates</strong></td>
+<td><p>The <strong>sharedUserCertificates</strong> special capability enables an app to access software and hardware certificates, such as certificates stored on a smart card. This capability is typically used for financial or enterprise apps that require a smart card for authentication.</p></td>
+</tr>
+<tr class="odd">
+<td><strong>Documents</strong></td>
+<td><p>The <strong>documentsLibrary</strong> special capability provides programmatic access to the user's Documents, filtered to the file type associations declared in the package manifest, to support offline access to OneDrive. For example, if a DOC reader app declared a .doc file type association, it can open .doc files in Documents, but not other types of files.</p>
+<p>Apps that declare the <strong>documentsLibrary</strong> special capability can't access Documents on Home Group computers. The <a href="hh465174(v=win.10).html" data-linktype="external">file picker</a> provides a robust UI mechanism that enables users to open files for use with an app. Declare the <strong>documentsLibrary</strong> special capability only when you cannot use the file picker.</p>
+<p>To use the <strong>documentsLibrary</strong> special capability, an app must:</p>
+<ul>
+<li>Facilitate cross-platform offline access to specific OneDrive content using valid OneDrive URLs or Resource IDs</li>
+<li>Save open files to the user’s OneDrive automatically while offline</li>
+</ul>
+<p>Apps that use the <strong>documentsLibrary</strong> special capability for these two purposes may also optionally use the capability to open embedded content within another document. Only the above uses of the <strong>documentsLibrary</strong> special capability are accepted.</p>
+<p>You can't use the Documents library in a Windows Phone Store app.</p>
+<ul>
+<li><p>You can't publish a Windows Phone Store app that specifies the <strong>documentsLibrary</strong> special capability to the Windows Phone Store. The Store blocks the publishing of the app.</p></li>
+<li><p>Your app can't access the Documents library in the phone's internal storage. If another app creates a Documents folder on the optional SD card, however, your app can see that folder.</p></li>
+</ul></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR230259" data-linktype="external">Manifest Designer</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR211477" data-linktype="external">How to specify capabilities in a package manifest</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn263092" data-linktype="external">How to specify device capabilities in a package manifest</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464936(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464936(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh464936(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common Encryption, UltraViolet, and PlayReady Key IDs - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>Developing PlayReady Windows Store and Web Apps</span><span class="oa-sep">&rsaquo;</span><a href="dn468834(v=ieb.10).html">Developing PlayReady Windows Store and Web Apps</a><span class="oa-sep">&rsaquo;</span><a href="dn457352(v=ieb.10).html">Appendices</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-ancestor oa-nolink">Developing PlayReady Windows Store and Web Apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn468834(v=ieb.10).html">Developing PlayReady Windows Store and Web Apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn457475(v=ieb.10).html">Legal Notice</a></li><li><a class="oa-a" href="dn468918(v=ieb.10).html">PlayReady Client SDK for Windows Store Apps</a></li><li><a class="oa-a" href="dn468909(v=ieb.10).html">PlayReady Encrypted Media Extension</a></li><li><a class="oa-a oa-ancestor" href="dn457352(v=ieb.10).html">Appendices</a><ul class="oa-lvl"><li><a class="oa-a" href="dn468833(v=ieb.10).html">Using Microsoft PlayReady with Per-stream Keys</a></li><li><a class="oa-a oa-current" href="dn468966(v=ieb.10).html" aria-current="page">Common Encryption, UltraViolet, and PlayReady Key IDs</a></li></ul></li></ul></li></ul></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Common Encryption, UltraViolet, and PlayReady Key IDs</h1>
+<h1 id="key-ids-and-playready">Key IDs and PlayReady</h1>
+<p>A key identifier (KID) is the public identifier for a secret content encryption key.</p>
+<p>The PlayReady Server managed APIs use <strong>GUID</strong>s to pass in KIDs when creating licenses. The server directly copies the memory layout of the <strong>GUID</strong> (<strong>DWORD</strong>, <strong>WORD</strong>, <strong>WORD</strong>, 8-<strong>BYTE</strong> array) into a byte array when constructing the PlayReady KID. This operation is machine architecture dependent because the endianness of the processor determines how a value, such as the first <strong>DWORD</strong>, will sit in memory and therefore how it will sit in a byte array.</p>
+<p>The PlayReady license server only runs on little-endian architectures. PlayReady clients may run on various architectures, but only use byte arrays or base64 encodings of byte arrays to store and transmit KIDs. Consequently, the KID in a PlayReady ecosystem is a little-endian representation of the originally input <strong>GUID</strong> on the license server.</p>
+<p>For example, given an initial string representation of “01020304-0506-0708-090A-AABBCCDDEEFF” when constructing a <strong>GUID</strong> on the server, the binary representation used inside PlayReady will be the byte array { 0x04, 0x03, 0x02, 0x01, 0x06, 0x05, 0x08, 0x07, 0x09, 0x0A, 0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF }.</p>
+<h1 id="common-encryption-and-ultraviolet">Common Encryption and UltraViolet</h1>
+<p>Common Encryption (CENC) provides a standardized method to encrypt media files to enable interoperability with multiple DRM systems.</p>
+<p>CENC declares KIDs as following the UUID specification. This means that given an initial string representation (for example, “01020304-0506-0708-090A-AABBCCDDEEFF”), the binary representation is simply a byte array of the hexadecimal values in the same order (0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF). This also corresponds to using the <strong>GUID</strong> structure (<strong>DWORD</strong>, <strong>WORD</strong>, <strong>WORD</strong>, 8-<strong>BYTE</strong> array), but stored in strictly big-endian form.</p>
+<p>This means that all CENC KID fields, such as in track encryption boxes (‘tenc’), sample group description boxes (‘sgpd’), and MPEG-DASH manifest files, store the big-endian binary representation of the KID.</p>
+<p>The same is true for the use of KIDs within the UltraViolet ecosystem, such as in the Key Set Delivery File.</p>
+<h1 id="problem">Problem</h1>
+<p>As a result of this discrepancy between PlayReady and CENC/UltraViolet KIDs, data must be converted when crossing the boundary between the systems.</p>
+<h1 id="solution">Solution</h1>
+<p>Client media pipelines should convert KIDs found in CENC fields from big-endian into little-endian order before passing to PlayReady APIs as a byte array or base64 string.</p>
+<p>Clients should leave PlayReady-specific KID fields, such as in WRMHeader data, in their existing little-endian form.</p>
+<p>License servers should continue passing unmodified <strong>GUID</strong> strings and structures to the PlayReady Server API, so that the PlayReady server continues using the little-endian form internally. This ensures that KIDs in licenses sent to clients match the little-endian KIDs stored locally by those clients.</p>
+<p>License servers should be careful to associate the correct key data with each KID, so that the content key sent to clients is the same as was used for content encryption.</p>
+<h1 id="platform-support">Platform Support</h1>
+<p>The Silverlight Smooth Streaming Media Element (SSME), PlayReady iOS, and PlayReady Android media players all perform this conversion automatically.</p>
+<p>The PlayReady Device Porting Kit (Device PK) does not perform this endian conversion. Media platforms built on top of the Device PK should ensure KIDs passed to PlayReady are in little-endian order.</p>
+<h1 id="converting-kid-endianness">Converting KID Endianness</h1>
+<p>For client media pipelines that need to convert from big-endian CENC KIDs to little-endian PlayReady KIDs, the following algorithm is necessary. This will reverse the endianness of the <strong>DWORD</strong>-<strong>WORD</strong>-<strong>WORD</strong> fields.</p>
+<pre><code>void ConvertUidEndianness(byte[] uid)
+{
+  Swap(ref uid, 0, 3);
+  Swap(ref uid, 1, 2);
+  Swap(ref uid, 4, 5);
+  Swap(ref uid, 6, 7);
+}
+
+void Swap(ref byte[] bytes, int pos1, int pos2)
+{
+  byte temp = bytes[pos1];
+  bytes[pos1] = bytes[pos2];
+  bytes[pos2] = temp;
+}
+    
+</code></pre>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn468966(v=ieb.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn468966(v=ieb.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn468966(v=ieb.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using receipts to verify product purchases - Using receipts to verify product purchases (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><span>Adding trials, in-app products, and ads</span><span class="oa-sep">&rsaquo;</span><a href="dn632430(v=win.10).html">Adding trials, in-app products, and ads</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-ancestor oa-nolink">Adding trials, in-app products, and ads</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn632430(v=win.10).html">Adding trials, in-app products, and ads</a><ul class="oa-lvl"><li><a class="oa-a" href="dn532253(v=win.10).html">Create a trial version of your app</a></li><li><a class="oa-a" href="dn532254(v=win.10).html">Enable in-app product purchases</a></li><li><a class="oa-a" href="dn532255(v=win.10).html">Enable consumable in-app product purchases</a></li><li><a class="oa-a" href="dn532256(v=win.10).html">How to manage a large catalog of in-app products</a></li><li><a class="oa-a oa-current" href="dn532258(v=win.10).html" aria-current="page">Using receipts to verify product purchases</a></li><li><a class="oa-a" href="dn792120(v=win.10).html">Adding ads to your apps</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Using receipts to verify product purchases (XAML)</h1>
+
+					<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Each Windows Store transaction that results in a successful product purchase can optionally return a transaction receipt. This receipts provides information about the listed product and monetary cost to the customer.</p>
+<p>Having access to this information supports scenarios where your app needs to verify that a user purchased your app, or has made in-app product purchases from the Windows Store. For example, imagine a game that offers downloaded content. If the user who purchased the game content wants to play it on a different device, you need to verify that the user already owns the content. Here's how.</p>
+<h2 id="requesting-a-receipt">Requesting a receipt</h2>
+<p>The <strong>Windows.ApplicationModel.Store</strong> namespace supports two ways of getting a receipt: by using the <a href="https://msdn.microsoft.com/en-us/library/Hh779780" data-linktype="external"><strong>CurrentApp.RequestProductPurchaseAsync | requestProductPurchaseAsync</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/Hh779779" data-linktype="external"><strong>CurrentApp.RequestAppPurchaseAsync | requestAppPurchaseAsync</strong></a> method and using the <em>includeReceipt</em> parameter, or by calling the <a href="https://msdn.microsoft.com/library/hh967811" data-linktype="external"><strong>CurrentApp.GetAppReceiptAsync | getAppReceiptAsync</strong></a> method. An app receipt looks something like this.</p>
+<pre><code class="lang-xml">&lt;Receipt Version="1.0" ReceiptDate="2012-08-30T23:10:05Z" CertificateId="b809e47cd0110a4db043b3f73e83acd917fe1336" ReceiptDeviceId="4e362949-acc3-fe3a-e71b-89893eb4f528"&gt;
+    &lt;AppReceipt Id="8ffa256d-eca8-712a-7cf8-cbf5522df24b" AppId="55428GreenlakeApps.CurrentAppSimulatorEventTest_z7q3q7z11crfr" PurchaseDate="2012-06-04T23:07:24Z" LicenseType="Full" /&gt;
+    &lt;ProductReceipt Id="6bbf4366-6fb2-8be8-7947-92fd5f683530" ProductId="Product1" PurchaseDate="2012-08-30T23:08:52Z" ExpirationDate="2012-09-02T23:08:49Z" ProductType="Durable" AppId="55428GreenlakeApps.CurrentAppSimulatorEventTest_z7q3q7z11crfr" /&gt;
+    &lt;Signature xmlns="http://www.w3.org/2000/09/xmldsig#"&gt;
+        &lt;SignedInfo&gt;
+            &lt;CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /&gt;
+            &lt;SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256" /&gt;
+            &lt;Reference URI=""&gt;
+                &lt;Transforms&gt;
+                    &lt;Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /&gt;
+                &lt;/Transforms&gt;
+                &lt;DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256" /&gt;
+                &lt;DigestValue&gt;cdiU06eD8X/w1aGCHeaGCG9w/kWZ8I099rw4mmPpvdU=&lt;/DigestValue&gt;
+            &lt;/Reference&gt;
+        &lt;/SignedInfo&gt;
+        &lt;SignatureValue&gt;SjRIxS/2r2P6ZdgaR9bwUSa6ZItYYFpKLJZrnAa3zkMylbiWjh9oZGGng2p6/gtBHC2dSTZlLbqnysJjl7mQp/A3wKaIkzjyRXv3kxoVaSV0pkqiPt04cIfFTP0JZkE5QD/vYxiWjeyGp1dThEM2RV811sRWvmEs/hHhVxb32e8xCLtpALYx3a9lW51zRJJN0eNdPAvNoiCJlnogAoTToUQLHs72I1dECnSbeNPXiG7klpy5boKKMCZfnVXXkneWvVFtAA1h2sB7ll40LEHO4oYN6VzD+uKd76QOgGmsu9iGVyRvvmMtahvtL1/pxoxsTRedhKq6zrzCfT8qfh3C1w==&lt;/SignatureValue&gt;
+    &lt;/Signature&gt;
+&lt;/Receipt&gt;
+</code></pre>
+<p>A product receipt looks like this.</p>
+<pre><code class="lang-xml">&lt;Receipt Version="1.0" ReceiptDate="2012-08-30T23:08:52Z" CertificateId="b809e47cd0110a4db043b3f73e83acd917fe1336" ReceiptDeviceId="4e362949-acc3-fe3a-e71b-89893eb4f528"&gt;
+    &lt;ProductReceipt Id="6bbf4366-6fb2-8be8-7947-92fd5f683530" ProductId="Product1" PurchaseDate="2012-08-30T23:08:52Z" ExpirationDate="2012-09-02T23:08:49Z" ProductType="Durable" AppId="55428GreenlakeApps.CurrentAppSimulatorEventTest_z7q3q7z11crfr" /&gt;
+    &lt;Signature xmlns="http://www.w3.org/2000/09/xmldsig#"&gt;
+        &lt;SignedInfo&gt;
+            &lt;CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /&gt;
+            &lt;SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256" /&gt;
+            &lt;Reference URI=""&gt;
+                &lt;Transforms&gt;
+                    &lt;Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /&gt;
+                &lt;/Transforms&gt;
+                &lt;DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256" /&gt;
+                &lt;DigestValue&gt;Uvi8jkTYd3HtpMmAMpOm94fLeqmcQ2KCrV1XmSuY1xI=&lt;/DigestValue&gt;
+            &lt;/Reference&gt;
+        &lt;/SignedInfo&gt;
+        &lt;SignatureValue&gt;TT5fDET1X9nBk9/yKEJAjVASKjall3gw8u9N5Uizx4/Le9RtJtv+E9XSMjrOXK/TDicidIPLBjTbcZylYZdGPkMvAIc3/1mdLMZYJc+EXG9IsE9L74LmJ0OqGH5WjGK/UexAXxVBWDtBbDI2JLOaBevYsyy+4hLOcTXDSUA4tXwPa2Bi+BRoUTdYE2mFW7ytOJNEs3jTiHrCK6JRvTyU9lGkNDMNx9loIr+mRks+BSf70KxPtE9XCpCvXyWa/Q1JaIyZI7llCH45Dn4SKFn6L/JBw8G8xSTrZ3sBYBKOnUDbSCfc8ucQX97EyivSPURvTyImmjpsXDm2LBaEgAMADg==&lt;/SignatureValue&gt;
+    &lt;/Signature&gt;
+&lt;/Receipt&gt;
+</code></pre>
+<p>You can use either of these receipt examples to test your validation code.</p>
+<h2 id="validating-a-receipt">Validating a receipt</h2>
+<p>After you get a receipt, you need your back-end system (a web service or something similar) to validate it. Here's a .NET Framework example of that validation process.</p>
+<pre><code class="lang-csharp">using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
+using System.Xml;
+using System.IO;
+using System.Security.Cryptography.Xml;
+using System.Net;
+
+namespace ReceiptVerificationSample
+{
+        public sealed class RSAPKCS1SHA256SignatureDescription : SignatureDescription
+        {
+            public RSAPKCS1SHA256SignatureDescription()
+            {
+                base.KeyAlgorithm = typeof(RSACryptoServiceProvider).FullName;
+                base.DigestAlgorithm = typeof(SHA256Managed).FullName;
+                base.FormatterAlgorithm = typeof(RSAPKCS1SignatureFormatter).FullName;
+                base.DeformatterAlgorithm = typeof(RSAPKCS1SignatureDeformatter).FullName;
+            }
+
+            public override AsymmetricSignatureDeformatter CreateDeformatter(AsymmetricAlgorithm key)
+            {
+                if (key == null)
+                {
+                    throw new ArgumentNullException("key");
+                }
+
+                RSAPKCS1SignatureDeformatter deformatter = new RSAPKCS1SignatureDeformatter(key);
+                deformatter.SetHashAlgorithm("SHA256");
+                return deformatter;
+            }
+
+            public override AsymmetricSignatureFormatter CreateFormatter(AsymmetricAlgorithm key)
+            {
+                if (key == null)
+                {
+                    throw new ArgumentNullException("key");
+                }
+
+                RSAPKCS1SignatureFormatter formatter = new RSAPKCS1SignatureFormatter(key);
+                formatter.SetHashAlgorithm("SHA256");
+                return formatter;
+            }
+
+        }
+
+        class Program
+        {
+
+            // Utility function to read the bytes from an HTTP response
+            private static int ReadResponseBytes(byte[] responseBuffer, Stream resStream)
+            {
+                int count = 0;
+
+                int numBytesRead = 0;
+                int numBytesToRead = responseBuffer.Length;
+
+                do
+                {
+                    count = resStream.Read(responseBuffer, numBytesRead, numBytesToRead);
+
+                    numBytesRead += count;
+                    numBytesToRead -= count;
+
+                } while (count &gt; 0);
+
+                return numBytesRead;
+            }
+
+            public static X509Certificate2 RetrieveCertificate(string certificateId)
+            {
+                const int MaxCertificateSize = 10000;
+
+                // We are attempting to retrieve the following url. The getAppReceiptAsync website at 
+                // https://msdn.microsoft.com/en-us/library/windows/apps/windows.applicationmodel.store.currentapp.getappreceiptasync.aspx
+                // lists the following format for the certificate url.
+                String certificateUrl = String.Format("https://go.microsoft.com/fwlink/?LinkId=246509&amp;cid={0}", certificateId);
+
+                // Make an HTTP GET request for the certificate
+                HttpWebRequest request = (HttpWebRequest)HttpWebRequest.Create(certificateUrl);
+                request.Method = "GET";
+
+                HttpWebResponse response = (HttpWebResponse)request.GetResponse();
+
+                // Retrieve the certificate out of the response stream
+                byte[] responseBuffer = new byte[MaxCertificateSize];
+                Stream resStream = response.GetResponseStream();
+                int bytesRead = ReadResponseBytes(responseBuffer, resStream);
+
+                if (bytesRead &lt; 1)
+                {
+                    //TODO: Handle error here
+                }
+
+                return new X509Certificate2(responseBuffer);
+            }
+
+            static bool ValidateXml(XmlDocument receipt, X509Certificate2 certificate)
+            {
+                // Create the signed XML object.
+                SignedXml sxml = new SignedXml(receipt);
+
+                // Get the XML Signature node and load it into the signed XML object.
+                XmlNode dsig = receipt.GetElementsByTagName("Signature", SignedXml.XmlDsigNamespaceUrl)[0];
+                if (dsig == null)
+                {
+                    // If signature is not found return false
+                    System.Console.WriteLine("Signature not found.");
+                    return false;
+                }
+
+                sxml.LoadXml((XmlElement)dsig);
+
+                // Check the signature
+                bool isValid = sxml.CheckSignature(certificate, true);
+
+                return isValid;
+            }
+
+            static void Main(string[] args)
+            {
+                // .NET does not support SHA256-RSA2048 signature verification by default, so register this algorithm for verification
+                CryptoConfig.AddAlgorithm(typeof(RSAPKCS1SHA256SignatureDescription), "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256");
+
+                // Load the receipt that needs to be verified as an XML document
+                XmlDocument xmlDoc = new XmlDocument();
+                xmlDoc.Load("..\\..\\receipt.xml");
+
+                // The certificateId attribute is present in the document root, retrieve it
+                XmlNode node = xmlDoc.DocumentElement;
+                string certificateId = node.Attributes["CertificateId"].Value;
+
+                // Retrieve the certificate from the official site.
+                // NOTE: For sake of performance, you would want to cache this certificate locally.
+                //       Otherwise, every single call will incur the delay of certificate retrieval.
+                X509Certificate2 verificationCertificate = RetrieveCertificate(certificateId);
+
+                try
+                {
+                    // Validate the receipt with the certificate retrieved earlier
+                    bool isValid = ValidateXml(xmlDoc, verificationCertificate);
+                    System.Console.WriteLine("Certificate valid: " + isValid);
+                }
+                catch (Exception ex)
+                {
+                    System.Console.WriteLine(ex.ToString());
+                }
+            }
+        }
+}
+</code></pre>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn532258(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn532258(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn532258(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

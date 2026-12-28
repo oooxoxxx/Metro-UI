@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to retrieve network connection information - How to retrieve network connection information (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229573(v=win.10).html">Connecting to networks and web services</a><span class="oa-sep">&rsaquo;</span><span>Accessing network connection state and managing network costs</span><span class="oa-sep">&rsaquo;</span><a href="hh452985(v=win.10).html">Accessing network connection state and managing network costs</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a oa-ancestor" href="br229573(v=win.10).html">Connecting to networks and web services</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Adding support for networking</span></li><li><span class="oa-a oa-nolink">Connecting to web services</span></li><li><span class="oa-a oa-nolink">Connecting with sockets</span></li><li><span class="oa-a oa-nolink">Connecting with WebSockets</span></li><li><span class="oa-a oa-nolink">Using Windows Live Services to personalize apps</span></li><li><span class="oa-a oa-nolink">Connecting to mobile services</span></li><li><span class="oa-a oa-nolink">Proximity and tapping</span></li><li><span class="oa-a oa-ancestor oa-nolink">Accessing network connection state and managing network costs</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh452985(v=win.10).html">Accessing network connection state and managing network costs</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh452991(v=win.10).html" aria-current="page">How to retrieve network connection information</a></li><li><a class="oa-a" href="jj835820(v=win.10).html">How to manage network connection events and changes in availability</a></li><li><a class="oa-a" href="jj835821(v=win.10).html">How to manage metered network cost constraints</a></li><li><a class="oa-a" href="hh465163(v=win.10).html">How to retrieve network connection usage data</a></li><li><a class="oa-a" href="hh465168(v=win.10).html">How to retrieve network adapter and locality information</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Accessing and managing syndicated content</span></li></ul></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to retrieve network connection information (XAML)</h1>
+<p>This topic shows how to retrieve connectivity details and usage information for network connections on a device using classes in the <a href="https://msdn.microsoft.com/library/br207308" data-linktype="external"><strong>Windows.Networking.Connectivity</strong></a> namespace.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>The following examples use C# or C++ and are based on the <a href="https://go.microsoft.com/fwlink/p/?linkid=227013" data-linktype="external">Network information sample</a>. For general help creating a Windows Runtime app using C# or Visual Basic, see <a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C# or Visual Basic</a>. For general help creating a Windows Runtime app using C++, see <a href="hh974580(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C++</a>.</p>
+<h2 id="what-is-a-connection-profile">What is a connection profile?</h2>
+<p>A <a href="https://msdn.microsoft.com/library/br207249" data-linktype="external"><strong>ConnectionProfile</strong></a> represents a single network connection established on a device. The information accessed from a <strong>ConnectionProfile</strong> can be used to determine the current connectivity level, track data usage, or identify the network adapter used to maintain the connection. By registering to be notified of changes to the properties of a <strong>ConnectionProfile</strong>, your connected Windows Runtime app can make the right choices when adapting its behavior for changes in a network environment. For more information see, <a href="jj835820(v=win.10).html" data-linktype="relative-path">How to manage network connection events and changes in availability</a>.</p>
+<p>For more specialized scenarios, like connected applications for mobile devices that frequently roam and operate on metered networks, a <a href="https://msdn.microsoft.com/library/br207249" data-linktype="external"><strong>ConnectionProfile</strong></a> provides cost and data plan information that can be used to prevent unexpected carrier service fees. For more information, see <a href="jj835821(v=win.10).html" data-linktype="relative-path">How to manage metered network cost constraints</a>.</p>
+<p>Each <a href="https://msdn.microsoft.com/library/br207249" data-linktype="external"><strong>ConnectionProfile</strong></a> provides access to the following connection information:</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data</th>
+<th>Supplied By</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Connection Cost</p></td>
+<td><a href="https://msdn.microsoft.com/library/br207244" data-linktype="external"><strong>ConnectionCost</strong></a></td>
+<td><p>Cost details, including data limit and roaming information.</p></td>
+</tr>
+<tr class="even">
+<td><p>Cost Type</p></td>
+<td><a href="https://msdn.microsoft.com/library/br207292" data-linktype="external"><strong>NetworkCostType</strong></a></td>
+<td><p>Cost type of the network currently used by the connection.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Data Plan Status &amp; Usage</p></td>
+<td><a href="https://msdn.microsoft.com/library/br207256" data-linktype="external"><strong>DataPlanStatus</strong></a>, <a href="https://msdn.microsoft.com/library/br207263" data-linktype="external"><strong>DataPlanUsage</strong></a></td>
+<td><p>Usage information specific to the data plan associated with the connection.</p></td>
+</tr>
+<tr class="even">
+<td><p>Local Usage</p></td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn303657" data-linktype="external"><strong>NetworkUsage</strong></a></td>
+<td><p>Local connection usage information.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Network Adapter</p></td>
+<td><a href="https://msdn.microsoft.com/library/br207285" data-linktype="external"><strong>NetworkAdapter</strong></a></td>
+<td><p>Network adapter that provides connectivity for the connection.</p></td>
+</tr>
+<tr class="even">
+<td><p>WLAN and WWAN connection properties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn303674" data-linktype="external"><strong>WlanConnectionProfileDetails</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn303676" data-linktype="external"><strong>WwanConnectionProfileDetails</strong></a></p></td>
+<td><p>Provides additional details that are specific to WLAN and WWAN connection profiles.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="retrieving-connection-profiles">Retrieving connection profiles</h2>
+<p>The <a href="https://msdn.microsoft.com/library/br207293" data-linktype="external"><strong>NetworkInformation</strong></a> class is a static class that defines the methods your app uses to retrieve a <a href="https://msdn.microsoft.com/library/br207249" data-linktype="external"><strong>ConnectionProfile</strong></a>. The <strong>NetworkInformation</strong> class defines two methods for retrieving a <strong>ConnectionProfile</strong>. If you only need to return the profile associated with the Internet connection, use the <a href="https://msdn.microsoft.com/library/br207296" data-linktype="external"><strong>GetInternetConnectionProfile</strong></a> method.</p>
+<p>You must write code to handle exceptions when you call most asynchronous network methods. Also the methods in the <a href="https://msdn.microsoft.com/library/br207308" data-linktype="external"><strong>Windows.Networking.Connectivity</strong></a> namespace that retrieve a <a href="https://msdn.microsoft.com/library/br207249" data-linktype="external"><strong>ConnectionProfile</strong></a> can throw exceptions. Your exception handler can retrieve more detailed information on the cause of the exception to better understand the failure and make appropriate decisions. For more information, see <a href="dn263211(v=win.10).html" data-linktype="external">How to handle exceptions in network apps</a>.</p>
+<pre><code class="lang-csharp">    //Get the Internet connection profile
+    string connectionProfileInfo = string.Empty;
+    try {
+        ConnectionProfile InternetConnectionProfile = NetworkInformation.GetInternetConnectionProfile();
+
+        if (InternetConnectionProfile == null) {
+            NotifyUser("Not connected to Internet\n");
+        }
+        else {
+            connectionProfileInfo = GetConnectionProfile(InternetConnectionProfile);
+            NotifyUser("Internet connection profile = " +connectionProfileInfo);
+        }
+    }
+    catch (Exception ex) {
+        NotifyUser("Unexpected exception occurred: " + ex.ToString());
+    }
+</code></pre>
+<p>If you want to retrieve profiles for all connections (including the Internet connection), use the <a href="https://msdn.microsoft.com/library/br207294" data-linktype="external"><strong>GetConnectionProfiles</strong></a> method.</p>
+<pre><code class="lang-csharp">    // Get all connection profiles
+    string connectionProfileList = string.Empty;
+    try {
+        var ConnectionProfiles = NetworkInformation.GetConnectionProfiles();
+        foreach (var connectionProfile in ConnectionProfiles) {
+            //Display Profile information for each of the connection profiles
+            connectionProfileList += GetConnectionProfile(connectionProfile);
+            connectionProfileList += "--------------------------------------------------------------------\n";
+        }
+            NotifyUser("Internet connection profile = " +connectionProfileList);
+    }
+    catch (Exception ex) {
+        NotifyUser("Unexpected exception occurred: " + ex.ToString());
+    }
+</code></pre>
+<h2 id="accessing-information-from-a-connection-profile">Accessing information from a connection profile</h2>
+<p>The following example code calls methods on the <a href="https://msdn.microsoft.com/library/br207249" data-linktype="external"><strong>ConnectionProfile</strong></a> to retrieve network connection state, connection cost and data plan status information. The <a href="https://msdn.microsoft.com/library/br207251" data-linktype="external"><strong>GetConnectionCost</strong></a> method on the <strong>ConnectionProfile</strong> retrieves the <a href="https://msdn.microsoft.com/library/br207244" data-linktype="external"><strong>ConnectionCost</strong></a> information for the profile. The <a href="https://msdn.microsoft.com/library/br207252" data-linktype="external"><strong>GetDataPlanStatus</strong></a> method on the <strong>ConnectionProfile</strong> retrieves the <a href="https://msdn.microsoft.com/library/br207256" data-linktype="external"><strong>DataPlanStatus</strong></a> information for the profile. Other methods on the <strong>ConnectionProfile</strong> can retrieve information on wirelsss LAN information when the connection profile uses Wi-Fi or wireless WAN information when the connection profile uses mobile broadband.</p>
+<pre><code class="lang-csharp">//Get some ConnectionProfile information
+//
+string GetConnectionProfile(ConnectionProfile connectionProfile)
+{
+    string connectionProfileInfo = string.Empty;
+    if (connectionProfile != null) {
+        connectionProfileInfo = "Profile Name : " + connectionProfile.ProfileName + "\n";
+
+        switch (connectionProfile.GetNetworkConnectivityLevel()) {
+            case NetworkConnectivityLevel.None:
+                connectionProfileInfo += "Connectivity Level : None\n";
+                break;
+            case NetworkConnectivityLevel.LocalAccess:
+                connectionProfileInfo += "Connectivity Level : Local Access\n";
+                break;
+            case NetworkConnectivityLevel.ConstrainedInternetAccess:
+                connectionProfileInfo += "Connectivity Level : Constrained Internet Access\n";
+                break;
+            case NetworkConnectivityLevel.InternetAccess:
+                connectionProfileInfo += "Connectivity Level : Internet Access\n";
+                break;
+        }
+
+        switch (connectionProfile.GetDomainConnectivityLevel()) {
+            case DomainConnectivityLevel.None:
+                connectionProfileInfo += "Domain Connectivity Level : None\n";
+                break;
+            case DomainConnectivityLevel.Unauthenticated:
+                connectionProfileInfo += "Domain Connectivity Level : Unauthenticated\n";
+                break;
+            case DomainConnectivityLevel.Authenticated:
+                connectionProfileInfo += "Domain Connectivity Level : Authenticated\n";
+                break;
+        }
+
+        //Get Connection Cost information
+        ConnectionCost connectionCost = connectionProfile.GetConnectionCost();
+        connectionProfileInfo += GetConnectionCostInfo(connectionCost);
+
+        //Get Dataplan Status information
+        DataPlanStatus dataPlanStatus = connectionProfile.GetDataPlanStatus();
+        connectionProfileInfo += GetDataPlanStatusInfo(dataPlanStatus);
+                
+    }
+    return connectionProfileInfo;
+}
+
+// Get ConnectionCost information for a profile
+string GetConnectionCostInfo(ConnectionCost connectionCost)
+{
+    string cost = string.Empty;
+    cost += "Connection Cost Information: \n";
+    cost += "====================\n";
+
+    if (connectionCost == null) {
+        cost += "Connection Cost not available\n";
+        return cost;
+    }
+
+    switch (connectionCost.NetworkCostType) {
+         case NetworkCostType.Unrestricted:
+             cost += "Cost: Unrestricted";
+             break;
+         case NetworkCostType.Fixed:
+             cost += "Cost: Fixed";
+             break;
+         case NetworkCostType.Variable:
+             cost += "Cost: Variable";
+             break;
+         case NetworkCostType.Unknown:
+             cost += "Cost: Unknown";
+             break;
+         default:
+             cost += "Cost: Error";
+             break;
+     }
+     cost += "\n";
+     cost += "Roaming: " + connectionCost.Roaming + "\n";
+     cost += "Over Data Limit: " + connectionCost.OverDataLimit + "\n";
+     cost += "Approaching Data Limit : " + connectionCost.ApproachingDataLimit + "\n";
+
+     return cost;
+}
+
+// Get DataPlanStatus information for a profile
+string GetDataPlanStatusInfo(DataPlanStatus dataPlan)
+{
+    string dataplanStatusInfo = string.Empty;
+    dataplanStatusInfo = "Dataplan Status Information:\n";
+    dataplanStatusInfo += "====================\n";
+
+    if (dataPlan == null) {
+        dataplanStatusInfo += "Dataplan Status not available\n";
+        return dataplanStatusInfo;
+    }
+            
+    if (dataPlan.DataPlanUsage != null) {
+        dataplanStatusInfo += "Usage In Megabytes : " + dataPlan.DataPlanUsage.MegabytesUsed + "\n";
+        dataplanStatusInfo += "Last Sync Time : " + dataPlan.DataPlanUsage.LastSyncTime + "\n";
+    }
+    else {
+        dataplanStatusInfo += "Usage In Megabytes : Not Defined\n";
+    }
+
+    ulong? inboundBandwidth = dataPlan.InboundBitsPerSecond;
+    if (inboundBandwidth.HasValue) {
+        dataplanStatusInfo += "InboundBitsPerSecond : " + inboundBandwidth + "\n";
+    }
+    else {
+        dataplanStatusInfo += "InboundBitsPerSecond : Not Defined\n";
+    }
+
+    ulong? outboundBandwidth = dataPlan.OutboundBitsPerSecond;
+    if (outboundBandwidth.HasValue) {
+        dataplanStatusInfo += "OutboundBitsPerSecond : " + outboundBandwidth + "\n";
+    }
+    else {
+        dataplanStatusInfo += "OutboundBitsPerSecond : Not Defined\n";
+    }
+
+    uint? dataLimit = dataPlan.DataLimitInMegabytes;
+    if (dataLimit.HasValue) {
+        dataplanStatusInfo += "DataLimitInMegabytes : " + dataLimit + "\n";
+    }
+    else {
+        dataplanStatusInfo += "DataLimitInMegabytes : Not Defined\n";
+    }
+
+    System.DateTimeOffset? nextBillingCycle = dataPlan.NextBillingCycle;
+    if (nextBillingCycle.HasValue) {
+        dataplanStatusInfo += "NextBillingCycle : " + nextBillingCycle + "\n";
+    }
+    else {
+        dataplanStatusInfo += "NextBillingCycle : Not Defined\n";
+    }
+
+    uint? maxTransferSize = dataPlan.MaxTransferSizeInMegabytes;
+    if (maxTransferSize.HasValue) {
+        dataplanStatusInfo += "MaxTransferSizeInMegabytes : " + maxTransferSize + "\n";
+    }
+    else {
+        dataplanStatusInfo += "MaxTransferSizeInMegabytes : Not Defined\n";
+    }
+    return dataplanStatusInfo;
+}
+</code></pre>
+<h2 id="summary">Summary</h2>
+<p>In this topic we reviewed how to retrieve connection profiles and the connectivity information that each profile contains. Using this information to help your app make the right choices is essential for a reliable connected experience.</p>
+<p>For additional guidelines and best practices for using connection information to guide the behavior of your networked app, see <a href="jj835820(v=win.10).html" data-linktype="relative-path">How to manage network connection events and changes in availability</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Other</strong></p>
+<p><a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C# or Visual Basic</a></p>
+<p><a href="hh974580(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C++</a></p>
+<p><a href="dn263211(v=win.10).html" data-linktype="external">How to handle exceptions in network apps</a></p>
+<p><a href="jj835821(v=win.10).html" data-linktype="relative-path">How to manage metered network cost constraints</a></p>
+<p><a href="jj835820(v=win.10).html" data-linktype="relative-path">How to manage network connection events and changes in availability</a></p>
+<p><a href="hh465168(v=win.10).html" data-linktype="relative-path">How to retrieve network adapter and locality information</a></p>
+<p><a href="hh465163(v=win.10).html" data-linktype="relative-path">How to retrieve network connection usage data</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/library/br207244" data-linktype="external"><strong>ConnectionCost</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br207249" data-linktype="external"><strong>ConnectionProfile</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br207256" data-linktype="external"><strong>DataPlanStatus</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br207293" data-linktype="external"><strong>NetworkInformation</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br207308" data-linktype="external"><strong>Windows.Networking.Connectivity</strong></a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=227013" data-linktype="external">Network information sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=393191" data-linktype="external">Network status background sample</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452991(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452991(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh452991(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimize loading XAML - Optimize loading XAML (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Performance</span><span class="oa-sep">&rsaquo;</span><a href="hh750312(v=win.10).html">Performance</a><span class="oa-sep">&rsaquo;</span><a href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">Performance</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750312(v=win.10).html">Performance</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994633(v=win.10).html">General best practices for performance</a></li><li><a class="oa-a" href="dn391697(v=win.10).html">Plan for performance</a></li><li><a class="oa-a" href="hh465194(v=win.10).html">Best practices using JavaScript</a></li><li><a class="oa-a oa-ancestor" href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994635(v=win.10).html">Keep the UI thread responsive</a></li><li><a class="oa-a oa-current" href="hh994641(v=win.10).html" aria-current="page">Optimize loading XAML</a></li><li><a class="oa-a" href="hh994638(v=win.10).html">Make animations smooth</a></li><li><a class="oa-a" href="hh994636(v=win.10).html">Keep your app fast when you use interop</a></li><li><a class="oa-a" href="hh994643(v=win.10).html">Improve garbage collection performance</a></li><li><a class="oa-a" href="hh994639(v=win.10).html">Minimize startup time</a></li><li><a class="oa-a" href="hh994640(v=win.10).html">Minimize suspend/resume time</a></li><li><a class="oa-a" href="hh994634(v=win.10).html">Access the file system efficiently</a></li><li><a class="oa-a" href="hh994637(v=win.10).html">Load, store, and display large sets of data efficiently</a></li><li><a class="oa-a" href="dn465797(v=win.10).html">Update GridView and ListView items incrementally</a></li><li><a class="oa-a" href="dn465796(v=win.10).html">Improve GridView and ListView startup</a></li><li><a class="oa-a" href="hh994642(v=win.10).html">Optimize media resources</a></li><li><a class="oa-a" href="hh750311(v=win.10).html">Best practices for interop with Windows Runtime Components</a></li><li><a class="oa-a" href="hh771190(v=win.10).html">Best practices for your app's startup performance</a></li><li><a class="oa-a" href="dn391694(v=win.10).html">Tool: Visual Studio</a></li><li><a class="oa-a" href="dn391696(v=win.10).html">Tool: Windows Performance Toolkit</a></li></ul></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Optimize loading XAML (XAML)</h1>
+<p>Parsing XAML and creating the corresponding objects in memory can be time consuming for a complex UI. Here are some things you can do to make your app load XAML quicker when you write your Windows Store app using C++, C#, or Visual Basic for Windows&nbsp;8.</p>
+<p>We recommend that you load only the XAML that you need to get past the startup process, for example, load the pages needed to display the initial UI. Carefully examine the XAML of your first page to make sure it contains everything it needs. If your first page references a control or style that you define in a different file, the framework parses that file too.</p>
+<p>Consider this example. It shows the first page that an app displays and part of AppStyles.Xaml. The page uses the resource, <code>TextColor</code>, which is defined in AppStyles.xaml. This means that AppStyles.xaml must be parsed when this page is loaded. Because AppStyles.xaml contains many app resources used throughout the app, it will take time to parse all of those resources which are not necessary to start the app.</p>
+<p>Contents of the main page.</p>
+<pre><code class="lang-xaml">&lt;Page ...&gt; 
+    &lt;Grid&gt;
+        &lt;TextBox Foreground="{StaticResource TextColor}" /&gt;
+    &lt;/Grid&gt;
+&lt;/Page&gt;
+</code></pre>
+<p>Contents of AppStyles.xaml.</p>
+<pre><code class="lang-xaml">&lt;ResourceDictionary&gt;
+    &lt;SolidColorBrush x:Key="TextColor" Color="#FF3F42CC"/&gt;
+
+    &lt;!--This ResourceDictionary contains many other resources that
+    used in the app, but they aren't used during startup.--&gt;
+&lt;/ResourceDictionary&gt;
+</code></pre>
+<p>Trim resource dictionaries. If you use a resource throughout an app, then store it in the <a href="https://msdn.microsoft.com/en-us/library/BR242324" data-linktype="external"><strong>Application</strong></a> object to avoid duplication. But if you use a resource in a single page that is not the initial page, put the resource in the resource dictionary of that page. This reduces the amount of XAML the framework parses when the app starts. The framework parses the rest of the XAML only when a user navigates to the specific page.</p>
+<p>Here is a example of a bad practice. Don’t include XAML that is specific to a page in the app’s resource dictionary. The app incurs the cost of parsing resources that are not immediately necessary at startup instead of on demand.</p>
+<pre><code class="lang-xaml">&lt;Application ...&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+     &lt;Application.Resources&gt;  &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;SolidColorBrush x:Key="DefaultAppTextColor" Color="#FF3F42CC"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;SolidColorBrush x:Key="HomePageTextColor" Color="#FF3F42CC"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;SolidColorBrush x:Key="SecondPageTextColor" Color="#FF3F42CC"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;SolidColorBrush x:Key="ThirdPageTextColor" Color="#FF3F42CC"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;/Application.Resources&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+&lt;/Application&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+</code></pre>
+<p>XAML for the first page of the app.</p>
+<pre><code class="lang-xaml">&lt;Page ...&gt;  &lt;!-- BAD CODE DO NOT USE.--&gt;   
+    &lt;StackPanel&gt;  &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;TextBox Foreground="{StaticResource HomePageTextColor}"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;/StackPanel&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+&lt;/Page&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    
+</code></pre>
+<p>XAML for the second page of the app.</p>
+<pre><code class="lang-xaml">&lt;Page ...&gt;  &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;StackPanel&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;Button Content="Submit" Foreground="{StaticResource SecondPageColor}" /&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;/StackPanel&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+&lt;/Page&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+</code></pre>
+<p>Move page-specific resources to the resource dictionary for that page. This example defines the <code>SecondPageTextColor</code> resource on the same page that uses it. It keeps the resource, HomePageTextColor, in app.xaml because it must be parsed at start up anyway. You can also move the resource to the resource dictionary of the first page.</p>
+<pre><code class="lang-xaml">&lt;Application ...&gt;
+    &lt;Application.Resources&gt;
+        &lt;SolidColorBrush x:Key="DefaultAppTextColor" Color="#FF3F42CC"/&gt;
+        &lt;SolidColorBrush x:Key="HomePageTextColor" Color="#FF3F42CC"/&gt;
+    &lt;/Application.Resources&gt;
+&lt;/Application&gt;
+</code></pre>
+<p>XAML for the second page of the app.</p>
+<pre><code class="lang-xaml">&lt;Page ...&gt;    
+    &lt;StackPanel&gt;
+        &lt;TextBox Foreground="{StaticResource HomePageTextColor}" /&gt;
+    &lt;/StackPanel&gt;
+&lt;/Page&gt;
+</code></pre>
+<p>XAML for the first page of the app.</p>
+<pre><code class="lang-xaml">&lt;Page ...&gt;
+    &lt;Page.Resources&gt;
+        &lt;SolidColorBrush x:Key="SecondPageTextColor" Color="#FF3F42CC"/&gt;
+    &lt;/Page.Resources&gt;
+    
+    &lt;StackPanel&gt;
+        &lt;Button Content="Submit" Foreground="{StaticResource SecondPageTextColor}" /&gt;
+    &lt;/StackPanel&gt;
+&lt;/Page&gt;
+</code></pre>
+<h2 id="optimize-element-count">Optimize element count</h2>
+<p>The XAML framework can display thousands of objects, and you can make your app layout and render scenes faster by reducing the number of elements on a page. Here are a few tricks that you can use to reduce a scene’s element count while maintaining the same level of visual complexity.</p>
+<ul>
+<li><p>Avoid unnecessary elements. For example, set the <a href="https://msdn.microsoft.com/en-us/library/BR227512" data-linktype="external"><strong>Background</strong></a> property on panels to provide a background color instead of placing a colored <a href="https://msdn.microsoft.com/en-us/library/BR243371" data-linktype="external"><strong>Rectangle</strong></a> behind the elements in that panel.</p>
+<p>Don't do this.</p>
+<pre><code class="lang-xaml">&lt;Grid&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;Rectangle Fill="Black"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+&lt;/Grid&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+</code></pre>
+<p>Instead, do this.</p>
+<pre><code class="lang-xaml">&lt;Grid Background="Black" /&gt;
+</code></pre>
+</li>
+<li><p>If elements aren't visible because they are transparent or hidden behind other elements, remove them or set the <a href="https://msdn.microsoft.com/en-us/library/BR208992" data-linktype="external"><strong>Visibility</strong></a> property to <strong>Collapsed</strong> if other visual states use them.</p>
+</li>
+<li><p>If you reuse the same vector based element multiple times, make it an image. Vector-based elements are potentially more expensive because the CPU must create each individual element separately, but the image needs to be decoded only once.</p>
+</li>
+</ul>
+<h2 id="reuse-identical-brushes">Reuse identical brushes</h2>
+<p>The XAML framework tries to cache commonly used objects so that they can be reused as often as possible. But XAML cannot easily tell if a brush declared in one template is the same as a brush declared in a different template. Create commonly used brushes as root <a href="https://msdn.microsoft.com/en-us/library/BR208794" data-linktype="external"><strong>ResourceDictionary</strong></a> elements and then refer to that object in templates as needed. XAML will be able to use the same object across the different templates and memory consumption will decrease. This trick is especially important for <a href="https://msdn.microsoft.com/en-us/library/BR210068" data-linktype="external"><strong>GradientBrush</strong></a> objects, which are more expensive than <a href="https://msdn.microsoft.com/en-us/library/BR242962" data-linktype="external"><strong>SolidColorBrush</strong></a> objects.</p>
+<p>Avoid defining the same brush in multiple controls like this.</p>
+<pre><code class="lang-xaml"> &lt;!-- BAD CODE DO NOT USE.--&gt;
+&lt;Page ...&gt;  &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;StackPanel&gt;  &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;TextBox&gt;  &lt;!-- BAD CODE DO NOT USE.--&gt;
+            &lt;TextBox.Foreground&gt;  &lt;!-- BAD CODE DO NOT USE.--&gt;
+                &lt;SolidColorBrush Color="#FF3F42CC"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+            &lt;/TextBox.Foreground&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;/TextBox&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;Button Content="Submit"&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+            &lt;Button.Foreground&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+                &lt;SolidColorBrush Color="#FF3F42CC"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+            &lt;/Button.Foreground&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;/Button&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;/StackPanel&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+&lt;/Page&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+</code></pre>
+<p>Instead, define the common brush once and reference it as needed, like this. If controls in other pages use the same brush, move it to app.xaml so the app doesn't duplicate it.</p>
+<pre><code class="lang-xaml">&lt;Page ...&gt;
+    &lt;Page.Resources&gt;
+        &lt;SolidColorBrush x:Key="TextColor" Color="#FF3F42CC"/&gt;
+    &lt;/Page.Resources&gt;
+    
+    &lt;StackPanel&gt;
+        &lt;TextBox Foreground="{StaticResource TextColor}" /&gt;
+        &lt;Button Content="Submit" Foreground="{StaticResource TextColor}" /&gt;
+    &lt;/StackPanel&gt;
+&lt;/Page&gt;
+</code></pre>
+<h2 id="minimize-redrawing-to-the-same-place-on-the-screen">Minimize redrawing to the same place on the screen</h2>
+<p>It’s much faster to let graphics hardware draw each shape to the screen buffer than cull occluded parts of objects. Because each object is drawn, the total amount of work the graphics hardware does can be reduced by not drawing elements that are completely obscured. Of course you are not expected to keep track of the visibility of all objects, but you can do a few easy things to prevent the same pixel from being drawn multiple times unnecessarily.</p>
+<ul>
+<li><p>Collapse elements that are entirely obscured by others in the foreground.</p>
+</li>
+<li><p>Create a composite element instead of layering objects to create an effect. This example of un-optimized XAML creates a two toned background for the <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a> element. The top half is black and the bottom half is gray. The example places a semi transparent white <a href="https://msdn.microsoft.com/en-us/library/BR243371" data-linktype="external"><strong>Rectangle</strong></a> in the bottom half of the grid and let the black background of the <strong>Grid</strong> blend with the with <strong>Rectangle</strong>. This design causes the graphics card to write all pixels on the screen black when it draws the <strong>Grid</strong> and then write all of the pixels for the white Rectangle (half the size of the screen). The total number of pixels filled is 1.5 times the screen resolution.</p>
+<pre><code class="lang-xaml">&lt;Grid Background="Black"&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;Grid.RowDefinitions&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;RowDefinition Height="*"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;RowDefinition Height="*"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;/Grid.RowDefinitions&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;Rectangle Grid.Row="1" Fill="White" Opacity=".5"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+&lt;/Grid&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+</code></pre>
+<p>This example of optimized XAML creates the same two toned background for the <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a> element, but with 33% fewer pixel fills. The only things that are drawn are the top <a href="https://msdn.microsoft.com/en-us/library/BR243371" data-linktype="external"><strong>Rectangle</strong></a> (half the screen) and the bottom <strong>Rectangle</strong> (half the screen). The total number of pixels filled is equal to the screen resolution. The background for the grid is never drawn because it’s transparent</p>
+<pre><code class="lang-xaml">&lt;Grid&gt;
+    &lt;Grid.RowDefinitions&gt;
+        &lt;RowDefinition Height="*"/&gt;
+        &lt;RowDefinition Height="*"/&gt;
+    &lt;/Grid.RowDefinitions&gt;
+    &lt;Rectangle Grid.Row="0" Fill="Black"/&gt;
+    &lt;Rectangle Grid.Row="1" Fill="#FF7F7F7F"/&gt;
+&lt;/Grid&gt;
+</code></pre>
+</li>
+<li><p>Don't use the same color for foreground and background elements. Instead don't set color of the foreground elements and let the background color bleed through.</p>
+<p>This XAML creates a <a href="https://msdn.microsoft.com/en-us/library/BR242705" data-linktype="external"><strong>GridView</strong></a> with a blue background and sets the background of the <a href="https://msdn.microsoft.com/en-us/library/BR242348" data-linktype="external"><strong>DataTemplate</strong></a> for each item to be blue too. Setting the background (to anything except Transparent) on the <strong>DataTemplate</strong> causes pixels to be filled for the background of each item. In this case it is unnecessary because the background of the <strong>GridView</strong> and the background of the items is the same color.</p>
+<p>Don't do this.</p>
+<pre><code class="lang-xaml">&lt;!-- BAD CODE DO NOT USE.--&gt;
+&lt;GridView Background="Blue"&gt;  &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;GridView.ItemTemplate&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;DataTemplate&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+            &lt;!--This background is unnecessary and can be removed--&gt;
+            &lt;Grid Background="Blue"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;/DataTemplate&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;/GridView.ItemTemplate&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+&lt;/GridView&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+</code></pre>
+<p>Instead, do this.</p>
+<pre><code class="lang-xaml">&lt;GridView Background="Blue"&gt;  
+    &lt;GridView.ItemTemplate&gt; 
+        &lt;DataTemplate&gt; 
+            &lt;Grid/&gt; 
+        &lt;/DataTemplate&gt;
+    &lt;/GridView.ItemTemplate&gt;
+&lt;/GridView&gt; 
+</code></pre>
+</li>
+<li><p>Prefer a <a href="https://msdn.microsoft.com/en-us/library/BR209253" data-linktype="external"><strong>Border</strong></a> element to draw a border around an object instead of using other objects to impersonate a border. In this example, both the <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a> and the <a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a> use many of the same pixels. Where overlap occurs, the pixels are filled twice.</p>
+<pre><code class="lang-xaml">&lt;!-- BAD CODE DO NOT USE.--&gt;
+&lt;Grid Background="Blue" Width="300" Height="45"&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;Grid.RowDefinitions&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;RowDefinition Height="5"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;RowDefinition/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;RowDefinition Height="5"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;/Grid.RowDefinitions&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;Grid.ColumnDefinitions&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;ColumnDefinition Width="5"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;ColumnDefinition/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+        &lt;ColumnDefinition Width="5"/&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;/Grid.ColumnDefinitions&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+    &lt;TextBox Grid.Row="1" Grid.Column="1"&gt;&lt;/TextBox&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+&lt;/Grid&gt; &lt;!-- BAD CODE DO NOT USE.--&gt;
+</code></pre>
+<p>But this example draws a border around the <a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a> without creating overlapping areas of pixels to fill.</p>
+<pre><code class="lang-xaml">&lt;Border BorderBrush="Blue" BorderThickness="5" Width="300" Height="45"&gt;
+    &lt;TextBox/&gt;
+&lt;/Border&gt;
+</code></pre>
+</li>
+<li><p>Be aware of your margin sizes. Two neighboring elements might overlap accidentally if their margins extend into another’s render bounds, which causes the same pixels to be filled twice.</p>
+</li>
+</ul>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/Hh701823" data-linktype="external"><strong>DebugSettings.IsOverdrawHeatMapEnabled</strong></a> property helps you determine where and when an app draws objects on top of one another. It’s not uncommon to find objects being drawn that you may not have known were even in the scene!</p>
+<h2 id="cache-static-content">Cache static content</h2>
+<p>You might create a conceptually discrete element by using many overlapping subshapes. The framework redraws each place that the elements overlap. You can eliminate this by setting <a href="https://msdn.microsoft.com/en-us/library/BR228084" data-linktype="external"><strong>CacheMode</strong></a> to <strong>BitmapCache</strong> on the <a href="https://msdn.microsoft.com/en-us/library/BR208911" data-linktype="external"><strong>UIElement</strong></a> that contains the entire conceptual element. Doing so allows the framework to render the element to a bitmap once and then use that bitmap instead of rerendering the subobjects every frame.</p>
+<p>Suppose that you create a logo that looks like a three circle Venn diagram. You can create this object quickly with some simple XAML.</p>
+<pre><code class="lang-xaml">&lt;Canvas Background="White"&gt;
+    &lt;Ellipse Height="40" Width="40" Fill="Blue"/&gt;
+    &lt;Ellipse Canvas.Left="21" Height="40" Width="40" Fill="Blue"/&gt;
+    &lt;Ellipse Canvas.Top="13" Canvas.Left="10" Height="40" Width="40" Fill="Blue"/&gt;
+&lt;/Canvas&gt;
+</code></pre>
+<p><img src="images/hh994641.solidvenn(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>It’s clear that the subelements of the logo overlap. Every time the graphics hardware draws this, it spends time filling the pixels for each circle. The next image shows the overdrawn areas. Darker red indicates higher amounts of overdraw.</p>
+<p><img src="images/hh994641.translucentvenn(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Because the logo is one complete object that always looks the same, you can eliminate the extra overdraw by setting the <a href="https://msdn.microsoft.com/en-us/library/BR208915" data-linktype="external"><strong>CacheMode</strong></a> property on the parent <a href="https://msdn.microsoft.com/en-us/library/BR208911" data-linktype="external"><strong>UIElement</strong></a>. In this example the app creates the element once, caches it, and then uses the cached version instead of drawing each circle every time it redraws the logo.</p>
+<pre><code class="lang-xaml">&lt;Canvas Background="White" CacheMode="BitmapCache"&gt;
+    &lt;Ellipse Height="40" Width="40" Fill="Blue"/&gt;
+    &lt;Ellipse Canvas.Left="21" Height="40" Width="40" Fill="Blue"/&gt;
+    &lt;Ellipse Canvas.Top="13" Canvas.Left="10" Height="40" Width="40" Fill="Blue"/&gt;
+&lt;/Canvas&gt;
+</code></pre>
+<p>Don't use this technique if any of the subshapes animate, because every time one of these elements changes, the bitmap cache needs to be regenerated.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994641(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994641(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh994641(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

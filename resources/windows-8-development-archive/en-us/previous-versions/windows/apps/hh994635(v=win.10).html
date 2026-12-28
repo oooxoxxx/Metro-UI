@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep the UI thread responsive - Keep the UI thread responsive (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Performance</span><span class="oa-sep">&rsaquo;</span><a href="hh750312(v=win.10).html">Performance</a><span class="oa-sep">&rsaquo;</span><a href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">Performance</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750312(v=win.10).html">Performance</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994633(v=win.10).html">General best practices for performance</a></li><li><a class="oa-a" href="dn391697(v=win.10).html">Plan for performance</a></li><li><a class="oa-a" href="hh465194(v=win.10).html">Best practices using JavaScript</a></li><li><a class="oa-a oa-ancestor" href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh994635(v=win.10).html" aria-current="page">Keep the UI thread responsive</a></li><li><a class="oa-a" href="hh994641(v=win.10).html">Optimize loading XAML</a></li><li><a class="oa-a" href="hh994638(v=win.10).html">Make animations smooth</a></li><li><a class="oa-a" href="hh994636(v=win.10).html">Keep your app fast when you use interop</a></li><li><a class="oa-a" href="hh994643(v=win.10).html">Improve garbage collection performance</a></li><li><a class="oa-a" href="hh994639(v=win.10).html">Minimize startup time</a></li><li><a class="oa-a" href="hh994640(v=win.10).html">Minimize suspend/resume time</a></li><li><a class="oa-a" href="hh994634(v=win.10).html">Access the file system efficiently</a></li><li><a class="oa-a" href="hh994637(v=win.10).html">Load, store, and display large sets of data efficiently</a></li><li><a class="oa-a" href="dn465797(v=win.10).html">Update GridView and ListView items incrementally</a></li><li><a class="oa-a" href="dn465796(v=win.10).html">Improve GridView and ListView startup</a></li><li><a class="oa-a" href="hh994642(v=win.10).html">Optimize media resources</a></li><li><a class="oa-a" href="hh750311(v=win.10).html">Best practices for interop with Windows Runtime Components</a></li><li><a class="oa-a" href="hh771190(v=win.10).html">Best practices for your app's startup performance</a></li><li><a class="oa-a" href="dn391694(v=win.10).html">Tool: Visual Studio</a></li><li><a class="oa-a" href="dn391696(v=win.10).html">Tool: Windows Performance Toolkit</a></li></ul></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Keep the UI thread responsive (XAML)</h1>
+<p>Users expect an app to remain responsive while it does computation, regardless of the type of machine. This means different things for different apps. For some this translates to providing more realistic physics, loading data from disk or the web faster, quickly presenting complex scenes and navigating between pages, finding directions in a snap, or rapidly processing data. Regardless of the type of computation, users want their app to act on their input and eliminate instances where it appears suspended while it “thinks.” Here we look at design choices you can make to keep your Windows Store app using C++, C#, or Visual Basic for Windows&nbsp;8 responsive to user input while it performs advanced computation.</p>
+<p>Windows Store apps using C++, C#, or Visual Basic are event-driven and all UI components share the same thread. Event-driven means that your code executes when an event occurs. After your app completes the work that is in response to an event, it sits idle, waiting for the next event to occur. The framework code for UI (running layout, processing input, firing events, and so on) and an app’s code for UI all are executed on the same thread. Only one piece of code can execute at a time, so if your app code takes too long to run, the framework can’t run layout or notify an app of other events that fired. In other words, the responsiveness of your app is directly related to the availability of the UI thread to process work. The less work you are doing on the UI thread, the more responsive your program will be to user input.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Not all changes to the UI are necessarily done on the UI thread. There's a separate render thread that can apply UI changes that won't affect how input is handled or the basic layout. For example many animations and transitions that inform users that a UI action has taken place can actually run on this render thread. But if it's your code that is changing UI elements somewhere in your pages, it's best to assume that your code could have the potential to block the UI thread, unless you're familiar with those APIs or subsystems and know for certain they don't affect the UI thread.</p>
+<p>&nbsp;</p>
+<h2 id="use-asynchronous-apis">Use asynchronous APIs</h2>
+<p>To help keep your app responsive, the platform provides asynchronous versions of many of its APIs. An asynchronous API ensures that your active execution thread never blocks for a significant amount of time. When you call an API from the UI thread, use the asynchronous version if it's available. For more info about programming with <strong>async</strong> patterns, see <a href="hh464924(v=win.10).html" data-linktype="relative-path">Asynchronous programming</a> or <a href="hh452713(v=win.10).html" data-linktype="relative-path">Quickstart: Calling asynchronous APIs</a>.</p>
+<h2 id="offload-work-to-background-threads">Offload work to background threads</h2>
+<p>In general, it is a good practice to write event handlers so that they finish quickly, but there are many legitimate cases where a non-trivial amount of work needs to be performed. If your code takes a perceivable amount of time to execute, then we recommend that you schedule the work on a background thread.</p>
+<p>You can schedule work asynchronously by using the <strong>await</strong> operator in C#, the <strong>Await</strong> operator in Visual Basic, or delegates in C++. But this doesn't guarantee that the work you schedule will run on a background thread. Many of the Windows RuntimeAPIs schedule work in the background thread for you, but if you call your app code by using only <strong>await</strong> or a delegate, you run that delegate or method on the UI thread. You have to explicitly say when you want to run your app code on a background thread. In C#C# and Visual Basic you can accomplish this by passing code to <a href="https://msdn.microsoft.com/en-us/library/system.threading.tasks.task.run(v=Win.10)" data-linktype="external"><strong>Task.Run</strong></a>. The example shows how you might schedule work on a background thread.</p>
+<p>An example of work that can be performed on a background thread is the calculating of computer AI in a game. Typically, the code that calculates the computer's next move takes a lot of time to execute. If this code is executed on the main thread, the app can't respond to additional interactions from the user until the code finishes executing. Instead, you can schedule that logic to execute on a background thread and then return to the UI thread after the computation is complete. Here's an example.</p>
+<pre><code class="lang-csharp">public class Example
+{
+    // ...
+    private async void NextMove_Click(object sender, RoutedEventArgs e)
+    {
+        await Task.Run(() =&gt; ComputeNextMove());
+        // Update the UI with results
+    }
+
+    private async Task ComputeNextMove()
+    {
+        // ...
+    }
+    // ...
+}
+</code></pre>
+<pre><code>Public Class Example
+    ' ...
+    Private Async Sub NextMove_Click(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Await Task.Run(Function() ComputeNextMove())
+        ' update the UI with results
+    End Sub
+
+    Private Async Function ComputeNextMove() As Task
+        ' ...
+    End Function
+    ' ...
+End Class
+</code></pre>
+<p>In this example, <code>ComputeNextMove</code> executes on a background thread, and the <code>NextMove_Click</code> method waits until <code>ComputeNextMove</code> completes before continuing to update the UI with the results.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;There's also a <a href="https://msdn.microsoft.com/library/br229621" data-linktype="external"><strong>ThreadPool</strong></a> and <a href="https://msdn.microsoft.com/library/br230587" data-linktype="external"><strong>ThreadPoolTimer</strong></a> API for the Windows Runtime, which can be used for similar scenarios. That's not discussed here, for more info, see <a href="hh465290(v=win.10).html" data-linktype="relative-path">Using the thread pool in Windows Store apps</a>.</p>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh464924(v=win.10).html" data-linktype="relative-path">Asynchronous programming</a></p>
+<p><a href="hh452713(v=win.10).html" data-linktype="relative-path">Quickstart: Calling asynchronous APIs</a></p>
+<p><a href="hh465397(v=win.10).html" data-linktype="relative-path">Responding to user interaction</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994635(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994635(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh994635(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

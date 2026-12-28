@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requirements for Microsoft account sign-in - Requirements for Microsoft account sign-in (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229573(v=win.10).html">Connecting to networks and web services</a><span class="oa-sep">&rsaquo;</span><span>Using Windows Live Services to personalize apps</span><span class="oa-sep">&rsaquo;</span><a href="hh770854(v=win.10).html">Using Windows Live Services to personalize apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a oa-ancestor" href="br229573(v=win.10).html">Connecting to networks and web services</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Adding support for networking</span></li><li><span class="oa-a oa-nolink">Connecting to web services</span></li><li><span class="oa-a oa-nolink">Connecting with sockets</span></li><li><span class="oa-a oa-nolink">Connecting with WebSockets</span></li><li><span class="oa-a oa-ancestor oa-nolink">Using Windows Live Services to personalize apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh770854(v=win.10).html">Using Windows Live Services to personalize apps</a><ul class="oa-lvl"><li><a class="oa-a" href="hh920270(v=win.10).html">Quickstart: Personalizing your app</a></li><li><a class="oa-a" href="dn263177(v=win.10).html">How to connect to Windows Live using the C++ REST SDK</a></li><li><a class="oa-a oa-current" href="hh968445(v=win.10).html" aria-current="page">Requirements for Microsoft account sign-in</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Connecting to mobile services</span></li><li><span class="oa-a oa-nolink">Proximity and tapping</span></li><li><span class="oa-a oa-nolink">Accessing network connection state and managing network costs</span></li><li><span class="oa-a oa-nolink">Accessing and managing syndicated content</span></li></ul></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Requirements for Microsoft account sign-in (XAML)</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Your Windows Runtime apps using C++, C#, or Visual Basic can sign users in and out with their Microsoft accounts so that your app can access their data in Microsoft cloud services like Outlook.com and Microsoft OneDrive.</p>
+<p>Apply these guidelines when you design your app's sign-in and sign-out experience so that it provides a user experience that's consistent with other Windows Runtime apps. These guidelines also help your app keep the user's data secure.</p>
+<p><strong>Important</strong>&nbsp;&nbsp;The tutorial in this topic demonstrates a Windows Store app. You can also add Microsoft services to a Windows Phone Store app. Since the Windows Phone user interface does not support flyouts, however, you have to use pages in a Windows Phone Store app to implement the features for which flyouts are used in this topic.</p>
+<p>&nbsp;</p>
+<h2 id="overview">Overview</h2>
+<p>Accessing users' data from Microsoft cloud services like Outlook.com and OneDrive requires that users sign in with their Microsoft account and give consent to access the data that the app requires. To help users keep their data secure from other users of their computer, your Windows Store app should also make it possible for the user to sign out of the app. This topic describes how to do that.</p>
+<p><strong>Important</strong>&nbsp;&nbsp;If your app does not enable users to sign out, it will be able access the users' data whenever they open the app from the user account with which they first signed in. Although this provides a great convenience to users who never share or lose their computer, it presents a possible security vulnerability if the computer is used by another person or if the computer is stolen. For these reasons, your Windows Store app should always indicate when it is signed in to a user's account and provide the option for the user to sign out.</p>
+<p>&nbsp;</p>
+<p>These steps describe at a high level how your app can access the user's profile info. To see the detailed instructions, start here.</p>
+<ol>
+<li><p><strong>Add settings commands to your app</strong></p>
+<p>Add these two entries in the app's <strong>Settings</strong> pane.</p>
+<ul>
+<li><p><strong>Account</strong></p>
+<p>The <strong>Account</strong> command in the <strong>Settings</strong> pane shows the Flyout in which users can sign in to and sign out of their Microsoft account.</p>
+</li>
+<li><p><strong>Privacy policy</strong></p>
+<p>The <strong>Privacy</strong> command in the <strong>Settings</strong> pane shows the Flyout that contains your app's privacy policy.</p>
+</li>
+</ul>
+</li>
+<li><p><strong>Provide a privacy policy</strong></p>
+<p>For more info, see the <a href="https://msdn.microsoft.com/en-us/library/Dn764944" data-linktype="external">Windows and Windows Phone Store Policies</a>.</p>
+</li>
+<li><p><strong>Sign the user in</strong></p>
+<p>Your app can do this automatically when it starts, or it can allow the user to sign in only when it needs access to data that is stored in Microsoft cloud services like Outlook.com and OneDrive. The procedure for each method is described later in Signing users in.</p>
+</li>
+<li><p><strong>Sign the user out</strong></p>
+<p>Consider how your app will be used. If it accesses data that the user might consider sensitive, your app should sign the user out automatically to prevent unauthorized access. But if the app is used in a more secure environment, you could leave it up to the user to sign out manually by using the <strong>Account</strong> settings command. The procedure for each method is described later in Signing users out.</p>
+<p><strong>Important</strong>&nbsp;&nbsp;</p>
+<p>Users should always understand when the app is connected to their Microsoft account and when it isn't.</p>
+<p>&nbsp;</p>
+</li>
+<li><p><strong>Show the sign-in state in the app's UI</strong></p>
+<p>Add some type of indication to your app's UI to show users when they are signed in and the app can access their info.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;It's important for your app to let users know when they are signed in. This could be done as simply as by displaying their name or by listing elements that come from data that is stored in their Microsoft cloud service. For example, if your app displays users' photos from their OneDrive, it could display a list of their photos when they are signed in, and a message that they need to sign in if they are not signed in.</p>
+<p>&nbsp;</p>
+</li>
+</ol>
+<h2 id="add-the-required-settings">Add the required settings</h2>
+<p>This section describes how to add the required settings commands to the <strong>Settings</strong> pane.</p>
+<ol>
+<li><p>Create the <strong>Privacy</strong> Flyout.</p>
+<ol>
+<li><p>In Microsoft Visual Studio, in Solution Explorer, right-click the app and select the <strong>Add</strong> &gt; <strong>New Item...</strong> command to add a new <a href="https://msdn.microsoft.com/en-us/library/Dn252814" data-linktype="external"><strong>SettingsFlyout</strong></a> control.</p>
+</li>
+<li><p>In the <strong>Add New Item</strong> browser, select <strong>Installed</strong> &gt; <strong>Visual C#</strong> &gt; <strong>Windows Store</strong> to list the available items.</p>
+</li>
+<li><p>Select <strong>Settings Flyout</strong> from the list, enter Privacy.xaml in the <strong>Name</strong> field, and click <strong>Add</strong>.</p>
+</li>
+<li><p>Open Privacy.xaml, replace the <strong>TextbBlock.Text</strong> element with this one, and change the specified elements to match your app.</p>
+<pre><code class="lang-xaml">&lt;!-- Replace the app class name in x:Class and xmlns:local    --&gt;
+&lt;!--   with the class name of your app                        --&gt;
+
+&lt;SettingsFlyout
+    x:Class="App.Privacy"
+    xmlns="https://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="https://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:App"
+    xmlns:d="https://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="https://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    IconSource="Assets/SmallLogo.png"
+    Title="Privacy"
+    d:DesignWidth="346"&gt;
+
+    &lt;!-- This StackPanel acts as a root panel for vertical layout of the content sections --&gt;
+    &lt;StackPanel VerticalAlignment="Stretch" HorizontalAlignment="Stretch" &gt;
+
+        &lt;!-- The StackPanel(s) below define individual content sections --&gt;
+
+        &lt;!-- Content Section 1--&gt;
+        &lt;StackPanel Style="{StaticResource SettingsFlyoutSectionStyle}"&gt;
+            &lt;!-- Section 1 header --&gt;
+            &lt;TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Privacy statement" /&gt;
+            &lt;!-- Section 1 body --&gt;
+            &lt;TextBlock Style="{StaticResource BodyTextBlockStyle}" Margin="0,0,0,25" TextWrapping="Wrap"&gt;
+                &lt;TextBlock.Text&gt;
+                    Your privacy statement here.
+                &lt;/TextBlock.Text&gt;
+            &lt;/TextBlock&gt;
+
+        &lt;/StackPanel&gt;
+        &lt;!-- Define more Content Sections below as necessary --&gt;
+    &lt;/StackPanel&gt;
+&lt;/SettingsFlyout&gt;
+</code></pre>
+</li>
+<li><p>Add the assembly reference and the Privacy Flyout to the Settings pane in the app’s App.xaml.cs file, so it’s visible to the user.</p>
+<pre><code class="lang-csharp">// add the assembly for the Settings flyout
+using Windows.UI.ApplicationSettings;
+using System.Threading.Tasks;
+</code></pre>
+<pre><code class="lang-csharp">protected override void onWindowCreated(WindowCreatedEventArgs args)
+{
+    SettingsPane.GetForCurrentView().CommandsRequested += onCommandsRequested;
+}
+
+void onCommandsRequested(SettingsPane settingsPane, SettingsPaneCommandsRequestedEventArgs e)
+{
+    SettingsCommand privacyCommand = new SettingsCommand("privacy", "Privacy", (handler) =&gt;
+    {
+        Privacy privacyFlyout = new Privacy();
+        privacyFlyout.Show();
+    });
+    e.Request.ApplicationCommands.Add(privacyCommand);
+}
+</code></pre>
+</li>
+</ol>
+<p><strong>Note</strong>&nbsp;&nbsp;You can build your app now to make sure everything is OK so far.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>Create the <strong>Account</strong> Flyout with a sign-in button.</p>
+<p>The code in this step defines the layout for the <strong>Account</strong> Flyout shown in this screen shot.</p>
+<p><img src="images/hh968445.cs_accountflyoutnotsignedin(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<ol>
+<li><p>In Solution Explorer, right-click the app and use the <strong>Add</strong> &gt; <strong>New Item</strong> command to add a new SettingsFlyout.</p>
+</li>
+<li><p>In the <strong>Add New Item</strong> browser, select <strong>Installed</strong> &gt; <strong>Visual C#</strong> &gt; <strong>Windows Store</strong> to list the available items.</p>
+</li>
+<li><p>Select <strong>Settings Flyout control</strong> from the list, enter Account.xaml in the <strong>Name</strong> field, and click <strong>Add</strong>.</p>
+</li>
+<li><p>Open Account.xaml, replace the <strong>SettingsFlyout</strong> element with this one, and change the specified elements to match your app.</p>
+<pre><code class="lang-xaml">&lt;!-- Replace the app class name in x:Class and xmlns:local    --&gt;
+&lt;!--   with the class name of your app                        --&gt;
+&lt;SettingsFlyout
+    x:Class="App.Account"
+    xmlns="https://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="https://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:App"
+    xmlns:d="https://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="https://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    IconSource="Assets/SmallLogo.png"
+    Title="Account"
+    d:DesignWidth="346"&gt;
+
+        &lt;!-- Content Section 1--&gt;
+    &lt;StackPanel x:Name="accountName"&gt;
+        &lt;TextBlock Name="userName" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap" 
+            Margin="0,0,0,25" Text="You're not signed in."/&gt;
+        &lt;!-- both buttons are defined to occupy the same place in the UI --&gt;
+        &lt;!-- however only one is visible at a time, to prevent flicker or confusion --&gt;
+        &lt;!-- they are defined as Collapsed so neither is visibly by default --&gt;
+        &lt;Button x:Name="signInBtn" Click="SignInClick" Content="Sign in" Visibility="Collapsed"/&gt;
+        &lt;Button x:Name="signOutBtn" Click="SignOutClick" Content="Sign out" Visibility="Collapsed"/&gt;
+    &lt;/StackPanel&gt;
+&lt;/SettingsFlyout&gt;
+</code></pre>
+</li>
+<li><p>Add the assembly reference and the Account Flyout to the Settings pane in the app's App.xaml.cs file, so its visible to the user.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Add this code to the <code>onCommandsRequested</code> method in App.xaml.cs.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-csharp">    SettingsCommand accountCommand = new SettingsCommand("account", "Account", (handler) =&gt;
+    {
+        Account accountFlyout = new Account();
+        accountFlyout.Show();
+    });
+    e.Request.ApplicationCommands.Add(accountCommand);
+}
+</code></pre>
+</li>
+</ol>
+<p><strong>Note</strong>&nbsp;&nbsp;You can't build your app yet because you must first add the handlers for the <strong>Sign in</strong> and <strong>Sign out</strong> buttons. This is described in the next steps.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>This step describes how to get info from the user's profile so you can use that info to fill in the text fields and show the correct button on the <strong>Account</strong> Flyout.</p>
+<p>Add the references to the Live SDK, and then create a method to get the user's name from his or her Microsoft account profile and write it to a <strong>TextBlock</strong> object in the UI. The method will sign the user in, if requested.</p>
+<p>Define this method in the app's main code file—App.xaml.cs, for example. This enables all the pages in your app to call the method to display the user's name (if the user is signed in to his or her Microsoft account), or display the message that the user isn't signed in (if her or she is not).</p>
+<p>This example signs the user in with a <strong>wl_basic</strong>&nbsp;<a href="https://msdn.microsoft.com/en-us/library/Hh243646" data-linktype="external">scope</a>, which is the smallest scope necessary to access the user's profile info. To protect the user's data from unauthorized access, your app should request the most restrictive scope that allows access to the desired data.</p>
+<p><strong>Important</strong>&nbsp;&nbsp;It's important that your app get the user's sign-in status directly from the Live SDK and that it doesn't cache the value. This practice prevents your app's view of the user's sign-in state from getting out of sync with the user's actual sign-in state, which is managed by the Live SDK.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-csharp">using Microsoft.Live;
+</code></pre>
+<pre><code class="lang-csharp">public static async Task updateUserName (TextBlock userName, Boolean signIn)
+{
+    try
+    {
+        // Open Live Connect SDK client.
+        LiveAuthClient LCAuth = new LiveAuthClient();
+        LiveLoginResult LCLoginResult = await LCAuth.InitializeAsync();
+        try
+        {
+            LiveLoginResult loginResult = null;
+            if (signIn)
+            {
+                // Sign in to the user's Microsoft account with the required scope.
+                //  
+                //  This call will display the Microsoft account sign-in screen if 
+                //   the user is not already signed in to their Microsoft account 
+                //   through Windows 8.
+                // 
+                //  This call will also display the consent dialog, if the user has 
+                //   has not already given consent to this app to access the data 
+                //   described by the scope.
+                // 
+                //  Change the parameter of LoginAsync to include the scopes 
+                //   required by your app.
+                loginResult = await LCAuth.LoginAsync(new string[] { "wl.basic" });
+            }
+            else
+            {
+                // If we don't want the user to sign in, continue with the current 
+                //  sign-in state.
+                loginResult = LCLoginResult;
+            }
+            if (loginResult.Status == LiveConnectSessionStatus.Connected)
+            {
+                // Create a client session to get the profile data.
+                LiveConnectClient connect = new LiveConnectClient(LCAuth.Session);
+
+                // Get the profile info of the user.
+                LiveOperationResult operationResult = await connect.GetAsync("me");
+                dynamic result = operationResult.Result;
+                if (result != null)
+                {
+                    // Update the text of the object passed in to the method. 
+                    userName.Text = string.Join(" ", "Hello", result.name, "!");
+                }
+                else
+                {
+                    // Handle the case where the user name was not returned. 
+                }
+            }
+            else
+            {
+                // The user hasn't signed in so display this text 
+                //  in place of his or her name.
+                userName.Text = "You're not signed in.";
+            }
+        }
+        catch (LiveAuthException exception)
+        {
+            // Handle the exception. 
+        }
+    }
+    catch (LiveAuthException exception)
+    {
+            // Handle the exception. 
+    }
+    catch (LiveConnectException exception)
+    {
+            // Handle the exception. 
+    }
+}
+</code></pre>
+<p><strong>Tip</strong>&nbsp;&nbsp;You can call this method from the code behind your display pages to show the user whether they are signed in to their Microsoft account or not.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>Add the sign-in and sign-out logic to the Account.xaml.cs code-behind file.</p>
+<ol>
+<li><p>Add the references to the Live SDK, and create a method to query the user's sign-in state and update the UI of the Account Flyout to match.</p>
+<pre><code class="lang-csharp">using Microsoft.Live;
+using System.Threading.Tasks;
+</code></pre>
+<pre><code class="lang-csharp">private async Task SetNameField(Boolean login) {
+    // If login == false, just update the name field. 
+    await App.updateUserName(this.userName, login);
+
+    // Test to see if the user can sign out.
+    Boolean userCanSignOut = true;
+
+    LiveAuthClient LCAuth = new LiveAuthClient();
+    LiveLoginResult LCLoginResult = await LCAuth.InitializeAsync();
+
+    if (LCLoginResult.Status == LiveConnectSessionStatus.Connected)
+    {
+        userCanSignOut = LCAuth.CanLogout;
+    }
+
+    if (this.userName.Text.Equals("You're not signed in."))
+    {
+        // Show sign-in button.
+        signInBtn.Visibility = Windows.UI.Xaml.Visibility.Visible;
+        signOutBtn.Visibility = Windows.UI.Xaml.Visibility.Collapsed;
+    }
+    else
+    {
+        // Show sign-out button if they can sign out.
+        signOutBtn.Visibility = (userCanSignOut ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed);
+        signInBtn.Visibility = Windows.UI.Xaml.Visibility.Collapsed;
+    }
+}
+</code></pre>
+</li>
+<li><p>Add this method call to the constructor <code>Account()</code> to initialize the Flyout when a user opens it from the <strong>Settings</strong> pane.</p>
+<pre><code class="lang-csharp">SetNameField(false);
+
+</code></pre>
+</li>
+<li><p>Add the code to handle the event that fires when the <strong>Sign in</strong> button is tapped.</p>
+<p>This method calls <code>SetNameField</code> to sign the user in and update the <strong>Account</strong> Flyout UI.</p>
+<pre><code class="lang-csharp">private async void SignInClick(object sender, RoutedEventArgs e)
+{
+  // This call will sign the user in and update the Account flyout UI.
+  await SetNameField(true);
+}
+</code></pre>
+</li>
+<li><p>Add the code to sign the user out when the <strong>Sign out</strong> button is tapped.</p>
+<pre><code class="lang-csharp">private async void SignOutClick(object sender, RoutedEventArgs e)
+{
+    try
+    {
+        // Initialize access to the Live Connect SDK.
+        LiveAuthClient LCAuth = new LiveAuthClient();
+        LiveLoginResult LCLoginResult = await LCAuth.InitializeAsync();
+        // Sign the user out, if he or she is connected;
+        //  if not connected, skip this and just update the UI
+        if (LCLoginResult.Status == LiveConnectSessionStatus.Connected)
+        {
+            LCAuth.Logout();
+        }
+
+        // At this point, the user should be disconnected and signed out, so
+        //  update the UI.
+        this.userName.Text = "You're not signed in.";
+
+        // Show sign-in button.
+        signInBtn.Visibility = Windows.UI.Xaml.Visibility.Visible;
+        signOutBtn.Visibility = Windows.UI.Xaml.Visibility.Collapsed;
+    }
+    catch (LiveConnectException x)
+    {
+        // Handle exception.
+    }
+}
+</code></pre>
+</li>
+</ol>
+</li>
+<li><p>Build your app and test the <a href="https://msdn.microsoft.com/en-us/library/Dn252814" data-linktype="external"><strong>SettingsFlyout</strong></a>s that you just added.</p>
+<p>The <strong>Account</strong> and <strong>Privacy</strong> commands to the <strong>Settings</strong> pane should appear, as shown in this screen shot.</p>
+<p><img src="images/hh968445.cs_settingstab(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>When the app runs and the user isn't signed in to his or her Microsoft account, the user will see a Flyout similar to this one when he or she taps the <strong>Account</strong> command in the <strong>Settings</strong> pane.</p>
+<p><img src="images/hh968445.cs_accountflyoutnotsignedin(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>If the user taps the <strong>Sign in</strong> button, the following screens appear.</p>
+<ol>
+<li><p>The Microsoft account sign-in UI.</p>
+<p><img src="images/hh968445.cs_microsoftaccountsigninui(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>The Live Connect consent UI, if the user hasn't already given consent to this app.</p>
+<p><img src="images/hh968445.cs_liveconnectconsent(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>After the user has signed in and given consent, he or she returns to the app.</p>
+</li>
+</ol>
+</li>
+<li><p>If the user is already signed in to a Microsoft account and is able to sign out, a Flyout similar to this one appears.</p>
+<p><img src="images/hh968445.cs_accountflyoutsignedin(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>If the user is already signed in to a Microsoft account and is not able to sign out, a Flyout similar to this one appears.</p>
+<p><img src="images/hh968445.cs_accountflyoutsignedin_cantsignout(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>After the user has signed in, update the app's UI to show the user's name.</p>
+<p><img src="images/hh968445.cs_signedinapp(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<p><strong>Note</strong>&nbsp;&nbsp;This code examples in this step just define the Flyouts for the <strong>Settings</strong> pane. You'll need to add the markup and the code to your app's display pages to show the user's name.</p>
+<p>&nbsp;</p>
+<h2 id="signing-users-in">Signing users in</h2>
+<p>There are two approaches to signing users in to your Windows Store app. The one you pick depends on when your app needs the user to sign in.</p>
+<ul>
+<li><p>If your app works when the user is not signed in, but the user must sign in to enable specific scenarios or features, have them sign in through an <strong>Account</strong>&nbsp;UI from the <strong>Settings</strong> pane described earlier.</p>
+<p>For more info about signing users in, see <a href="https://go.microsoft.com/fwlink/p/?linkid=220468" data-linktype="external">Signing users in</a> in the <a href="https://go.microsoft.com/fwlink/p/?linkid=220008" data-linktype="external">Live Connect documentation</a>.</p>
+</li>
+<li><p>If your app doesn't work or doesn't provide a complete experience until the user signs in, show the Microsoft account sign-in dialog immediately after the app starts. To show this dialog, call the <strong>Microsoft.Live.LiveAuthClient.LoginAsync</strong> method.</p>
+<p>Here's an example.</p>
+<pre><code class="lang-csharp">public LiveConnectSession Session
+{
+     get
+     {
+         return _session;
+     }
+     set
+     {
+         _session = value;
+     }
+}
+
+private async void InitAuth()
+{
+    if (!Windows.ApplicationModel.DesignMode.DesignModeEnabled)
+    {
+       authClient = new LiveAuthClient();
+       LiveLoginResult authResult = 
+           await authClient.LoginAsync(new List&lt;string&gt;() { "wl.signin", "wl.basic", "wl.skydrive" });
+       if (authResult.Status == LiveConnectSessionStatus.Connected)
+       {
+           this.Session = authResult.Session;
+       }
+    }
+}
+</code></pre>
+<p>For more info, see <a href="https://go.microsoft.com/fwlink/p/?linkid=220468" data-linktype="external">Signing users in</a> in the <a href="https://go.microsoft.com/fwlink/p/?linkid=220008" data-linktype="external">Live Connect documentation</a>.</p>
+</li>
+<li><p>If your app works without needing the user to sign in first, but provides specific commands that integrate with Microsoft cloud services like Outlook.com and OneDrive, your app can show the Microsoft account sign-in UI when such a command is given. For example, a photo-editing app might have a <strong>Save photo to OneDrive</strong> command in its app bar. To support this scenario, add the code from this example to the app bar command handler for that command to sign the user in to his or her Microsoft account just before the code to save the photo. (The photo-saving code is not shown in this example.)</p>
+<p>Here's an example that signs the user in from an app bar command.</p>
+<pre><code class="lang-csharp">private void AppBarSaveButton_Click(object sender, RoutedEventArgs e)
+{
+    InitAuth();
+}
+
+private async void InitAuth()
+{
+    if (!Windows.ApplicationModel.DesignMode.DesignModeEnabled)
+    {
+        authClient = new LiveAuthClient();
+        LiveLoginResult authResult = 
+            await authClient.LoginAsync(new List&lt;string&gt;() { "wl.signin", "wl.basic", "wl.skydrive" });
+        if (authResult.Status == LiveConnectSessionStatus.Connected)
+        {
+            // An app-level property for the session.
+            App.Session = authResult.Session;
+        }
+    }
+}
+</code></pre>
+<p>With single sign-on, users see the sign-in UI or the consent UI only if they need to sign in or grant consent. If they are already signed in to their Microsoft account and have given consent for the app to access their data, they don't see any additional UI.</p>
+<p><strong>Important</strong>&nbsp;&nbsp;</p>
+<p>Make sure it is clear to the user when they are signed in to their Microsoft account.</p>
+<p>&nbsp;</p>
+</li>
+</ul>
+<h2 id="signing-users-out">Signing users out</h2>
+<p>In Windows&nbsp;8, if an app can connect to resources by using the user's Microsoft account, it should provide the user with a way to sign out.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;If the user signs in to Windows&nbsp;8 with a Microsoft account or a local or domain account that is connected to a Microsoft account, providing a custom sign-out button has no effect.</p>
+<p>&nbsp;</p>
+<p>To sign a user out, call the <a href="https://msdn.microsoft.com/en-us/library/Hh535722" data-linktype="external"><strong>Microsoft.Live.LiveAuthClient.Logout()</strong></a> method.</p>
+<h2 id="things-to-avoid">Things to avoid</h2>
+<p>Make sure your app:</p>
+<ul>
+<li>Doesn't display text, controls, or sign-in and sign-out dialogs other than those previously described here. Using the Microsoft account sign-in experience helps reassure your users that your app can't directly access their Microsoft account credentials.</li>
+<li>Doesn't display custom sign-in or sign-out controls anywhere other than the <strong>Settings</strong> pane or as part of the app's task-command flow.</li>
+</ul>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh968445(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh968445(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh968445(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 1: Create a &quot;Hello, world&quot; app (Windows Runtime apps using C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><ul class="oa-lvl"><li><a class="oa-a" href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a></li><li><a class="oa-a" href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a></li><li><a class="oa-a oa-ancestor" href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn263168(v=win.10).html" aria-current="page">Part 1: Create a &quot;Hello, world&quot; app (Windows Runtime apps using C++)</a></li><li><a class="oa-a" href="dn263169(v=win.10).html">Part 2: Manage life cycle and state (Windows Runtime apps using C++)</a></li><li><a class="oa-a" href="dn263172(v=win.10).html">Part 3: Add navigation and views (Windows Runtime apps using C++)</a></li><li><a class="oa-a" href="dn263165(v=win.10).html">Part 4: Enable file pickers (Windows Runtime apps using C++)</a></li><li><a class="oa-a" href="hh700360(v=win.10).html">Roadmap for Windows Runtime apps using C++</a></li></ul></li><li><a class="oa-a" href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a></li><li><a class="oa-a" href="br211384(v=win.10).html">Build a Universal Windows 8 app</a></li><li><a class="oa-a" href="hh465051(v=win.10).html">Download, build, and run the Windows SDK samples</a></li></ul></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Part 1: Create a &quot;Hello, world&quot; app (Windows Runtime apps using C++)</h1>
+
+					<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>In Visual Studio 2013 with Update 2, you can use C++ to develop an app that runs on Windows&nbsp;8.1 and Windows Phone 8.1, and has a UI that's defined in Extensible Application Markup Language (XAML).</p>
+<p>This topic describes development for Windows&nbsp;8.1. For an introductory tutorial for Windows&nbsp;10 development in C++, see<a href="https://msdn.microsoft.com/en-us/library/Dn996906" data-linktype="external">Create a "hello world" app in C++ (Windows 10)</a>. You can retarget apps written for Windows&nbsp;8.1 and Windows Phone 8.1 to Windows&nbsp;10.</p>
+<p>For tutorials in other programming languages, see:</p>
+<ul>
+<li><p><a href="br211385(v=win.10).html" data-linktype="relative-path">Create your first Windows Store app using JavaScript</a></p>
+</li>
+<li><p><a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Store app using C# or Visual Basic</a></p>
+</li>
+</ul>
+<h2 id="before-you-start">Before you start...</h2>
+<ul>
+<li>To complete this tutorial, you must use Microsoft Visual Studio Express&nbsp;2013 for Windows with Update 2 or later, or one of the non-Express versions of Visual Studio&nbsp;2013 with Update 2 or later, on a computer that's running Windows&nbsp;8.1 or Windows&nbsp;10. To download, see <a href="https://go.microsoft.com/fwlink/p/?linkid=272671" data-linktype="external">Get the tools</a>. In the Visual Studio edition you're using, make sure you select the Visual C++ development settings.</li>
+<li>You also must have a developer license. For instructions, see <a href="hh974578(v=win.10).html" data-linktype="relative-path">Get a developer license</a>.</li>
+<li>We assume you have a basic understanding of standard C++, XAML, and the concepts in the <a href="hh700354(v=win.10).html" data-linktype="relative-path">XAML overview</a>.</li>
+<li>We assume you're using the default window layout in Visual Studio. To reset to the default layout, on the menu bar, choose <strong>Window</strong> &gt; <strong>Reset Window Layout</strong>.</li>
+<li>You can view the complete code for this tutorial in the <a href="https://go.microsoft.com/fwlink/p/?linkid=327685" data-linktype="external">Hello World (C++)</a> sample on Code Gallery.</li>
+</ul>
+<p>The Visual C++ compiler in Microsoft Visual Studio&nbsp;2015 does not support developing Windows Runtime apps that target Windows&nbsp;8 or Windows&nbsp;8.1. To target these platforms, make sure that Visual Studio 2013 Update 2 or later is installed on the computer, and then, in your Visual Studio 2015 project, open your Windows&nbsp;8 or Windows&nbsp;8.1 project, choose <strong>Project &gt; Properties</strong> from the main menu, and in the <strong>General</strong> section, set the <strong>Platform Toolset</strong> property to <strong>Visual Studio 2013 (v120)</strong>.</p>
+<h2 id="comparing-c-desktop-apps-to-windows-apps">Comparing C++ desktop apps to Windows apps</h2>
+<p>If you're coming from a background in Windows desktop programming in C++, you'll probably find that some aspects of Windows Store app and Windows Phone app programming are familiar, but other aspects require some learning.</p>
+<h3 id="whats-the-same">What's the same?</h3>
+<ul>
+<li><p>You can use the STL, the CRT (with some exceptions), and any other C++ library as long as the code does not attempt to call Windows functions that are not accessible from the Windows Runtime environment.</p>
+</li>
+<li><p>If you're accustomed to visual designers, you can still use the designer built into Microsoft Visual Studio, or you can use the more full-featured Blend for Microsoft Visual Studio&nbsp;2013. If you're accustomed to coding UI by hand, you can hand-code your XAML.</p>
+</li>
+<li><p>You're still creating apps that use Windows operating system types and your own custom types.</p>
+</li>
+<li><p>You're still using the Visual Studio debugger, profiler, and other development tools.</p>
+</li>
+<li><p>You're still creating apps that are compiled to native machine code by the Visual C++ compiler. Windows Store apps in C++ don't execute in a managed runtime environment.</p>
+</li>
+</ul>
+<h3 id="whats-new">What's new?</h3>
+<ul>
+<li><p>The design principles for Windows Store apps are very different from those for desktop apps. Window borders, labels, dialog boxes, and so on, are de-emphasized. Content is foremost. Great Windows Store apps incorporate these principles from the very beginning of the planning stage.</p>
+</li>
+<li><p>You're using XAML to define the entire UI. The separation between UI and core program logic is much clearer in a Windows Store app than in an MFC or Win32 app. Other people can work on the appearance of the UI in the XAML file while you're working on the behavior in the code file.</p>
+</li>
+<li><p>You're primarily programming against a new, easy-to-navigate, object-oriented API, the Windows Runtime, although on Windows devices Win32 is still available for some functionality.</p>
+</li>
+<li><p>You use C++/CX to consume and create Windows Runtime objects. C++/CX enables C++ exception handling, delegates, events, and automatic reference counting of dynamically created objects. When you use C++/CX, the details of the underlying COM and Windows architecture are hidden from your app code. For more information, see <a href="https://msdn.microsoft.com/en-us/library/Hh699871" data-linktype="external">C++/CX Language Reference</a>.</p>
+</li>
+<li><p>Your app is compiled into a package that also contains metadata about the types that your app contains, the resources that it uses, and the capabilities that it requires (file access, internet access, camera access, and so forth).</p>
+</li>
+<li><p>In the Windows Store and Windows Phone Store your app is verified as safe by a certification process and made discoverable to millions of potential customers.</p>
+</li>
+</ul>
+<h2 id="hello-world-store-app-in-c">Hello World Store app in C++</h2>
+<p>Our first app is a "Hello World" that demonstrates some basic features of interactivity, layout, and styles. We'll create both a Windows Store 8.1 app and a Windows Phone 8.1 app from one universal app solution that contains a project for each version and a third project for the code they share.</p>
+<p>We'll start with the basics:</p>
+<ul>
+<li><p>How to create a universal app solution in Visual Studio Express 2013 for Windows with Update 2 or later.</p>
+</li>
+<li><p>How to understand the projects and files that are created.</p>
+</li>
+<li><p>How to understand the extensions in Visual&nbsp;C++ component extensions (C++/CX), and when to use them.</p>
+</li>
+</ul>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>First, create a solution in Visual Studio</strong></p>
+<ol>
+<li><p>In Visual Studio, on the menu bar, choose <strong>File</strong> &gt; <strong>New</strong> &gt; <strong>Project</strong>.</p>
+</li>
+<li><p>In the <strong>New Project</strong> dialog box, in the left pane, expand <strong>Installed</strong> &gt; <strong>Visual C++</strong> &gt; <strong>Store Apps</strong> &gt; <strong>Universal Apps</strong>.</p>
+</li>
+<li><p>In the center pane, select <strong>Blank App (Universal Apps)</strong>.</p>
+</li>
+<li><p>Enter a name for the project. We'll name it HelloWorld.</p>
+<p><img src="images/dn263168.vs2013_newuniversalproject_cpp(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Choose the <strong>OK</strong> button. Your project files are created.</p>
+</li>
+</ol>
+<p>Before we go on, let’s look at what's in the solution. First, notice that there's a Windows 8.1 project, a Windows Phone 8.1 project, and a shared project. The shared project doesn't produce any binary output; it contains code that both of the other projects use. Each platform-specific project contains the code that's specific to its UI.</p>
+<p><img src="images/dn263168.vs2013_univeralproject_collapsed(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Now, expand those nodes, select the Windows 8.1 project node and click the <strong>Show All Files</strong> icon. Do the same for the Windows Phone 8.1 project. Something like this should appear, depending on what you named your project:</p>
+<p><img src="images/dn263168.vs2013_solutionexploreruniversal_1_cpp(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h3 id="about-the-project-files">About the project files</h3>
+<p>Every .xaml file in a project folder has a corresponding .xaml.h file and .xaml.cpp file in the same folder and a .g file and a .g.hpp file in the Generated Files folder. You modify the XAML files to create UI elements and connect them to data sources (DataBinding). You modify the .h and .cpp files to add custom logic for event handlers. The auto-generated files represent the transformation of the XAML markup into C++. Don't modify these files, but study them to better understand how the code-behind works. Basically, the generated file contains a partial class definition for a XAML root element; this class is the same class that you modify in the *.xaml.h and .cpp files. The generated files declare the XAML UI child elements as class members so that you can reference them in the code you write. At build time, the generated code and your code are merged into a complete class definition and then compiled.</p>
+<p>Let's look first at the project files.</p>
+<ul>
+<li><strong>App.xaml, App.xaml.h, App.xaml.cpp:</strong> Represent the Application object, which is an app's entry point. App.xaml contains no page-specific UI markup, but you can add UI styles and other elements that you want to be accessible from any page. The code-behind files contain handlers for the <strong>OnLaunched</strong> and <strong>OnSuspending</strong> events. Typically, you add custom code here to initialize your app when it starts and perform cleanup when it's suspended or terminated.</li>
+<li>**MainPage.xaml, MainPage.xaml.h, MainPage.xaml.cpp:**Contain the XAML markup and code-behind for the default "start" page in an app. It has no navigation support or built-in controls.</li>
+<li><strong>pch.h, pch.cpp:</strong> A precompiled header file and the file that includes it in your project. In pch.h, you can include any headers that do not change often and are included in other files in the solution.</li>
+<li><strong>package.appxmanifest:</strong> An XML file that describes the device capabilities that your app requires, and the app version info and other metadata. To open this file in the <strong>Manifest Designer</strong>, just double-click it.</li>
+<li>**HelloWorld.Windows_TemporaryKey.pfx:**A key that enables deployment of the app on this machine, from Visual Studio.</li>
+</ul>
+<h2 id="a-first-look-at-the-code">A first look at the code</h2>
+<p>If you examine the code in App.xaml.h, App.xaml.cpp in the shared project, and MainPage.xaml.h and .cpp in each of the platform-specific projects, you'll notice that it's mostly ISO C++ code that looks familiar. However, some syntax elements might not be familiar. Here are the most common non-standard syntax elements you'll see in C++/CX:</p>
+<ul>
+<li><p><strong>Ref classes</strong></p>
+<p>Almost all Windows Runtime classes, which includes all the types in the Windows API--XAML controls, the pages in your app, the App class itself, all device and network objects, all container types--are declared as a <strong>ref class</strong>. (A few Windows types are <strong>value class</strong> or <strong>value struct</strong>). A ref class is consumable from any language. In C++, the lifetime of these types is governed by automatic reference counting (not garbage collection) so that you never explicitly delete these objects. You can create your own ref classes as well.</p>
+<pre><code>namespace HelloWorld
+    public ref class MainPage sealed
+    {
+      public:
+          MainPage();
+        ...
+    };
+}
+</code></pre>
+<p>All Windows Runtime types must be declared within a namespace and unlike in ISO C++ the types themselves have an accessibility modifier. The <strong>public</strong> modifier makes the class visible to Windows Runtime components outside the namespace. The <strong>sealed</strong> keyword means the class cannot serve as a base class. Almost all ref classes are sealed; class inheritance is not broadly supported because Javascript does not understand it.</p>
+</li>
+<li><p><strong>ref new</strong> and <strong>^ (hats)</strong></p>
+<p>You declare a variable of a ref class by using the ^ (hat) operator, and you instantiate the object with the ref new keyword. Thereafter you access the object's instance methods with the -&gt; operator just like a C++ pointer. Static methods are accessed with the :: operator just as in ISO C++.</p>
+<p>In the following code, we use the fully qualified name to instantiate an object, and use the -&gt; operator to call an instance method.</p>
+<pre><code>Windows::UI::Xaml::Media::Imaging::BitmapImage^ bitmapImage =
+    ref new Windows::UI::Xaml::Media::Imaging::BitmapImage();
+
+bitmapImage-&gt;SetSource(fileStream);
+</code></pre>
+<p>Typically, in a .cpp file we would add a <code>using namespace  Windows::UI::Xaml::Media::Imaging</code> directive and the auto keyword, so that the same code would look like this:</p>
+<pre><code>auto bitmapImage = ref new BitmapImage();
+bitmapImage-&gt;SetSource(fileStream);
+</code></pre>
+</li>
+<li><p><strong>Properties</strong></p>
+<p>A ref class can have properties, which, just as in managed languages, are special member functions that appear as fields to consuming code.</p>
+<pre><code>public ref class SaveStateEventArgs sealed
+        {
+        public:
+
+            // Declare the property
+            property Windows::Foundation::Collections::IMap&lt;Platform::String^, Platform::Object^&gt;^ PageState
+            {
+                Windows::Foundation::Collections::IMap&lt;Platform::String^, Platform::Object^&gt;^ get();
+            }
+...
+};
+
+...
+// consume the property like a public field
+void PhotoPage::SaveState(Object^ sender, Common::SaveStateEventArgs^ e)
+{    
+    if (mruToken != nullptr &amp;&amp; !mruToken-&gt;IsEmpty())
+    {
+        e-&gt;PageState-&gt;Insert("mruToken", mruToken);
+    }
+}
+</code></pre>
+</li>
+<li><p><strong>Delegates</strong></p>
+<p>Just as in managed languages, a delegate is a reference type that encapsulates a function with a specific signature. They are most often used with events and event handlers</p>
+<pre><code>// Delegate declaration (within namespace scope)
+public delegate void LoadStateEventHandler(Platform::Object^ sender, LoadStateEventArgs^ e);
+
+// Event declaration (class scope)
+public ref class NavigationHelper sealed
+{
+  public:
+    event LoadStateEventHandler^ LoadState;
+};
+
+// Create the event handler in consuming class
+MainPage::MainPage()
+{
+    auto navigationHelper = ref new Common::NavigationHelper(this);
+    navigationHelper-&gt;LoadState += ref new Common::LoadStateEventHandler(this, &amp;MainPage::LoadState);
+}
+</code></pre>
+</li>
+</ul>
+<h2 id="winapi_family-macro">WINAPI_FAMILY macro</h2>
+<p>In a Universal Windows app, some code files are shared between the phone and Windows projects. In those files you will sometimes see or need to use the conditional compilation directive to exclude code that is only available on one or the other platform. For example, in app.xaml.cpp, the RootFrame_FirstNavigated method is only relevant for phone projects:</p>
+<p>In app.xaml.cpp:</p>
+<pre><code>#if WINAPI_FAMILY==WINAPI_FAMILY_PHONE_APP
+/// &lt;summary&gt;
+/// Restores the content transitions after the app is started.
+/// &lt;/summary&gt;
+void App::RootFrame_FirstNavigated(Object^ sender, NavigationEventArgs^ e)
+{
+    ...
+}
+#endif
+</code></pre>
+<h2 id="adding-content-to-the-app">Adding content to the app</h2>
+<p>Let's add some content to the app. We'll work in both the Windows 8.1 and the Windows Phone 8.1 projects as we go along and have two running apps at the end.</p>
+<h3 id="step-1-modify-your-start-page">Step 1: Modify your start page</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, in the Windows 8.1 project, open MainPage.xaml.</p>
+</li>
+<li><p>Create controls for the UI by adding the following XAML to the root <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a>, immediately before its closing tag. It contains a <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> that has a <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> that asks the user's name, a <a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a> element that accepts the user's name, a <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a>, and another <strong>TextBlock</strong> element.</p>
+<pre><code class="lang-xaml">&lt;StackPanel  Margin="120,30,0,0"&gt;
+    &lt;TextBlock HorizontalAlignment="Left" Text="Hello World" FontSize="36"/&gt;
+    &lt;TextBlock Text="What's your name?"/&gt;
+    &lt;StackPanel Orientation="Horizontal" Margin="0,20,0,20"&gt;
+        &lt;TextBox x:Name="nameInput" Width="300" HorizontalAlignment="Left"/&gt;
+        &lt;Button Content="Say &amp;quot;Hello&amp;quot;"/&gt;
+    &lt;/StackPanel&gt;
+    &lt;TextBlock x:Name="greetingOutput"/&gt;
+&lt;/StackPanel&gt;
+</code></pre>
+<p>We talk more about XAML layout in the <a href="dn263172(v=win.10).html" data-linktype="relative-path">Navigation, layout, and views</a> article.</p>
+</li>
+<li><p>At this point, you have created a very basic Windows Store app. (We'll work on the Windows Phone app next. The concepts are very similar.) To see what the Windows Store app looks like, right-click the Windows 8.1 project and choose <strong>Set as StartUp Project.</strong>, and then press F5 to build, deploy, and run the app in debugging mode.</p>
+<p>The default splash screen appears first. It has an image—Assets\SplashScreen.scale-100.png—and a background color that are specified in the app's manifest file. To learn how to customize the splash screen, see <a href="hh465332(v=win.10).html" data-linktype="external">Adding a splash screen</a>.</p>
+<p>When the splash screen disappears, your app appears. It displays a black screen and the title "My Application".</p>
+<p>There's no button or command to close the app. Although you could use the close gesture or Alt+F4 to close it, you typically don't close Windows Store apps. (This is discussed in <a href="dn263169(v=win.10).html" data-linktype="relative-path">Part 2: Manage app lifecycle and state</a>.) Press the Windows key to go to the Start screen and notice that deploying the app adds its tile to the Start screen. To run the app again, just tap or click its tile, or press F5 in Visual Studio to run it in debugging mode.</p>
+<p><img src="images/hh986965.xaml_hw_app2(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>It doesn't do much—yet—but congratulations, you've built your first Windows Store app!</p>
+<p>To stop debugging and close the app, return to Visual Studio and press Shift+F5.</p>
+<p>For more information, see <a href="https://go.microsoft.com/fwlink/p/?linkid=237304" data-linktype="external">Running Windows Store apps from Visual Studio</a>.</p>
+<p>In the app, you can type in the <a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a>, but clicking the <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a> doesn't do anything. In later steps, you create an event handler for the button's <a href="https://msdn.microsoft.com/en-us/library/BR227737" data-linktype="external"><strong>Click</strong></a> event, which displays a personalized greeting. You add the event handler code to your MainPage.xaml.h and MainPage.xaml.cpp files.</p>
+</li>
+<li><p>Now, in the Windows Phone 8.1 project, open MainPage.xaml and add the same XAML that you added to the Windows Store app earlier.</p>
+</li>
+<li><p>Because the phone screen is smaller, let's make two changes to the XAML: first, reduce the outer StackPanel's left margin to "20". Then change the orientation of the inner StackPanel to vertical, so that the button displays below the text box. The entire XAML now looks like this:</p>
+<pre><code class="lang-xaml">&lt;StackPanel  Margin="20,30,0,0"&gt;
+    &lt;TextBlock HorizontalAlignment="Left" Text="Hello World" FontSize="36"/&gt;
+    &lt;TextBlock Text="What's your name?"/&gt;
+    &lt;StackPanel Orientation="Vertical" Margin="0,20,0,20"&gt;
+        &lt;TextBox x:Name="nameInput" Width="300" HorizontalAlignment="Left"/&gt;
+        &lt;Button Content="Say &amp;quot;Hello&amp;quot;"/&gt;
+    &lt;/StackPanel&gt;
+    &lt;TextBlock x:Name="greetingOutput"/&gt;
+&lt;/StackPanel&gt;
+</code></pre>
+</li>
+<li><p>Right-click the Windows Phone 8.1 project choose <strong>Set as StartUp Project</strong>, and then press F5 to run the app in the Windows Phone Emulator. You should see this:</p>
+<p><img src="images/dn263168.vs2013_phone_emulator(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<h3 id="step-2-create-an-event-handler">Step 2: Create an event handler</h3>
+<ol>
+<li><p>(Complete these steps in the Windows project and in the Windows Phone project.) In MainPage.xaml, in either XAML or design view, select the "Say Hello" <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a> in the <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> you added earlier.</p>
+</li>
+<li><p>Open the <strong>Properties Window</strong> by pressing Alt+Enter, and then choose the Events button (<img src="images/jj215600.eventsbutton(en-us,win.10).png" alt="" data-linktype="relative-path">).</p>
+</li>
+<li><p>Find the <a href="https://msdn.microsoft.com/en-us/library/BR227737" data-linktype="external"><strong>Click</strong></a> event. In its text box, type the name of the function that handles the <strong>Click</strong> event. For this example, type "Button_Click".</p>
+<p><img src="images/hh986965.xaml_hw_event(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Press Enter. The event handler method is created in MainPage.xaml.cpp and opened so that you can add the code that's executed when the event occurs.</p>
+<p>At the same time, in MainPage.xaml, the XAML for the <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a> is updated to declare the <a href="https://msdn.microsoft.com/en-us/library/BR227737" data-linktype="external"><strong>Click</strong></a> event handler, like this:</p>
+<pre><code class="lang-xaml">&lt;Button Content="Say &amp;quot;Hello&amp;quot;" Click="Button_Click"/&gt;
+</code></pre>
+</li>
+<li><p>In MainPage.xaml.cpp, add the following code to the <strong>Button_Click</strong> event handler that you just created. This code retrieves the user's name from the <code>nameInput</code><a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a> control and uses it to create a greeting. The <code>greetingOutput</code><a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> displays the result.</p>
+<pre><code class="lang-cpp">void HelloWorld::MainPage::Button_Clicked(Platform::Object^ sender, Windows::UI::Xaml::RoutedEventArgs^ e)
+{
+    greetingOutput-&gt;Text = "Hello, " + nameInput-&gt;Text + "!";
+}
+</code></pre>
+</li>
+<li><p>Set the project as the startup, and then press F5 to build and run the app. When you type a name in the text box and click the button, the app displays a personalized greeting.</p>
+<p><img src="images/hh986965.xaml_hw_app3(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<h3 id="step-3-style-the-start-page">Step 3: Style the start page</h3>
+<h3 id="choosing-a-theme">Choosing a theme</h3>
+<p>It's easy to customize the look and feel of your app. By default, your app uses resources that have a dark style. The system resources also include a light theme. Let's try it out and see what it looks like.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To switch to the light theme</strong></p>
+<ol>
+<li><p>In the Shared project, open App.xaml.</p>
+</li>
+<li><p>In the opening <a href="https://msdn.microsoft.com/en-us/library/BR242324" data-linktype="external"><strong>Application</strong></a> tag, add the <a href="https://msdn.microsoft.com/en-us/library/Hh701808" data-linktype="external"><strong>RequestedTheme</strong></a> property and set its value to <strong>Light</strong>:</p>
+<pre><code class="lang-xaml">RequestedTheme="Light"
+</code></pre>
+<p>Here's the full <a href="https://msdn.microsoft.com/en-us/library/BR242324" data-linktype="external"><strong>Application</strong></a> tag with the light theme added:</p>
+<pre><code class="lang-xaml">&lt;Application
+    x:Class="HelloWorld.App"
+    xmlns="https://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="https://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:HelloWorld" 
+    RequestedTheme="Light"&gt;
+</code></pre>
+</li>
+<li><p>Make one of the platform projects the startup, and then press F5 to build and run it. Notice that it uses the light theme. Now set the other platform project as the startup, press F5, and notice that it, too, uses the light theme. That's because App.xaml is shared by both projects.</p>
+<p><img src="images/hh986965.xaml_hw_app4(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<p>Which theme should you use? Whichever one you want. Here's our take: for apps that mostly display images or video, we recommend the dark theme; for apps that contain a lot of text, we recommend the light theme. If you're using a custom color scheme, use the theme that goes best with your app's look and feel.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The theme is applied when the app is started and can't be changed while the app is running.</p>
+<p>&nbsp;</p>
+<h3 id="using-system-styles">Using system styles</h3>
+<p>Right now, in the Windows app the text is very small and difficult to read. Let's fix that by applying a system style.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To change the style of an element</strong></p>
+<ol>
+<li><p>In the Windows project, open MainPage.xaml.</p>
+</li>
+<li><p>In either XAML or design view, select the "What's your name?"<a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> that you added earlier.</p>
+</li>
+<li><p>In the <strong>Properties</strong> window (<strong>F4</strong>), choose the Properties button (<img src="images/jj215600.propertiesbutton(en-us,win.10).png" alt="" data-linktype="relative-path">) in the upper right.</p>
+</li>
+<li><p>Expand the <strong>Text</strong> group and set the font size to 18 px.</p>
+</li>
+<li><p>Expand the <strong>Miscellaneous</strong> group and find the <strong>Style</strong> property.</p>
+</li>
+<li><p>Click the property marker (the green box to the right of the <strong>Style</strong> property), and then, on the menu, choose <strong>System Resource</strong> &gt; <strong>BaseTextBlockStyle</strong>.</p>
+<p><strong>BaseTextBlockStyle</strong> is a resource that's defined in the <a href="https://msdn.microsoft.com/en-us/library/BR208794" data-linktype="external"><strong>ResourceDictionary</strong></a> in &lt;root&gt;\Program Files\Windows Kits\8.1\Include\winrt\xaml\design\generic.xaml.</p>
+<p><img src="images/dn263168.xaml_hw_style_cpp(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>On the XAML design surface, the appearance of the text changes. In the XAML editor, the XAML for the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> is updated:</p>
+<pre><code class="lang-xaml">&lt;TextBlock Text="What's your name?" Style="{StaticResource BasicTextStyle}"/&gt;
+</code></pre>
+</li>
+<li><p>Repeat the process to set the font size and assign the <strong>BaseTextBlockStyle</strong> to the <code>greetingOutput</code><a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> element.</p>
+<p><strong>Tip</strong>&nbsp;&nbsp;Although there's no text in this <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a>, when you move the pointer over the XAML design surface, a blue outline shows where it is so that you can select it.</p>
+<p>&nbsp;</p>
+<p>Your XAML now looks like this:</p>
+<pre><code class="lang-xaml">&lt;StackPanel Margin="120,30,0,0"&gt;
+    &lt;TextBlock Style="{ThemeResource BaseTextBlockStyle}" FontSize="16" Text="What's your name?"/&gt;
+    &lt;StackPanel Orientation="Horizontal" Margin="0,20,0,20"&gt;
+        &lt;TextBox x:Name="nameInput" Width="300" HorizontalAlignment="Left"/&gt;
+        &lt;Button Content="Say &amp;quot;Hello&amp;quot;" Click="Button_Click"/&gt;
+    &lt;/StackPanel&gt;
+    &lt;TextBlock Style="{ThemeResource BaseTextBlockStyle}" FontSize="16" x:Name="greetingOutput"/&gt;
+&lt;/StackPanel&gt;
+</code></pre>
+</li>
+<li><p>Press F5 to build and run the app. It now looks like this:</p>
+<p><img src="images/hh986965.xaml_hw_app5(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>You can repeat these steps for the Windows Phone project.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Congratulations, you've completed the first tutorial! It taught how to add content to Universal Windows apps, how to add interactivity to them, and how to change their appearance.</p>
+<h2 id="see-the-code">See the code</h2>
+<p>Did you get stuck, or do you want to check your work? If so, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=327685" data-linktype="external">Hello World (C++)</a> sample on Code Gallery.</p>
+<h2 id="next-steps">Next steps</h2>
+<p>In the next tutorial in this series, <a href="dn263169(v=win.10).html" data-linktype="relative-path">Manage app lifecycle and state</a>, you can learn how the app life cycle works and how to save your app's state.</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263168(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263168(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263168(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

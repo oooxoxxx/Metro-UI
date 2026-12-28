@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrieving compass data in complex apps - Retrieving compass data in complex apps (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750300(v=win.10).html">Device and sensors overviews</a><span class="oa-sep">&rsaquo;</span><span>Motion and device orientation</span><span class="oa-sep">&rsaquo;</span><a href="jj155768(v=win.10).html">Motion and device orientation</a><span class="oa-sep">&rsaquo;</span><a href="jj155766(v=win.10).html">Motion and device orientation for complex apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a oa-ancestor" href="hh750300(v=win.10).html">Device and sensors overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Motion and device orientation</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj155768(v=win.10).html">Motion and device orientation</a><ul class="oa-lvl"><li><a class="oa-a" href="jj155767(v=win.10).html">Motion and device orientation for simple apps</a></li><li><a class="oa-a oa-ancestor" href="jj155766(v=win.10).html">Motion and device orientation for complex apps</a><ul class="oa-lvl"><li><a class="oa-a" href="jj155771(v=win.10).html">Retrieving gyrometer data in complex apps</a></li><li><a class="oa-a oa-current" href="jj155769(v=win.10).html" aria-current="page">Retrieving compass data in complex apps</a></li><li><a class="oa-a" href="jj155773(v=win.10).html">Retrieving quaternion data in complex apps</a></li></ul></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Device protocol APIs (USB, Bluetooth, HID)</span></li><li><span class="oa-a oa-nolink">Guidance on using the App Specific Hardware ID (ASHWID) to implement per-device app logic</span></li></ul></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Retrieving compass data in complex apps (Windows Runtime apps)</h1>
+
+					<p>An app can track changes in device heading by registering to receive event notifications from the <a href="https://msdn.microsoft.com/library/br225705" data-linktype="external"><strong>Compass</strong></a> class that represents the compass of the device. Depending on the implementation of the sensors, an app may also be able to choose between headings relative to true north or magnetic north.</p>
+<p>The following code examples demonstrate how to retrieve the default compass for a device and then register a <a href="https://msdn.microsoft.com/library/br225716" data-linktype="external"><strong>ReadingChanged</strong></a> event handler to receive notifications when the sensor issues a new reading.</p>
+<pre><code class="lang-csharp">_compass = Compass.GetDefault();
+</code></pre>
+<pre><code class="lang-javascript">compass = Windows.Devices.Sensors.Compass.getDefault();
+</code></pre>
+<pre><code class="lang-csharp">private void ScenarioEnable(object sender, RoutedEventArgs e)
+{
+    if (_compass != null)
+    {
+        // Establish the report interval
+        _compass.ReportInterval = _desiredReportInterval;
+
+        Window.Current.VisibilityChanged += new WindowVisibilityChangedEventHandler(VisibilityChanged);
+        _compass.ReadingChanged += new TypedEventHandler&lt;Compass, CompassReadingChangedEventArgs&gt;(ReadingChanged);
+
+        ScenarioEnableButton.IsEnabled = false;
+        ScenarioDisableButton.IsEnabled = true;
+    }
+    else
+    {
+        rootPage.NotifyUser("No compass found", NotifyType.StatusMessage);
+    }
+}
+</code></pre>
+<pre><code class="lang-javascript">function enableReadingChangedScenario() {
+    if (compass) {
+        // Set the reportInterval to enable the sensor events
+        compass.reportInterval = reportInterval;
+
+        document.addEventListener("msvisibilitychange", msVisibilityChangeHandler, false);
+        compass.addEventListener("readingchanged", onDataChanged);
+        document.getElementById("scenario1Open").disabled = true;
+        document.getElementById("scenario1Revoke").disabled = false;
+    } else {
+        WinJS.log &amp;&amp; WinJS.log("No compass found", "sample", "error");
+    }
+}
+</code></pre>
+<p>The <a href="https://msdn.microsoft.com/library/br225716" data-linktype="external"><strong>ReadingChanged</strong></a> event handler then receives the new heading relative to magnetic north, and the heading relative to true north if it exists, as shown in the following code example.</p>
+<pre><code class="lang-csharp">async private void ReadingChanged(object sender, CompassReadingChangedEventArgs e)
+{
+    await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =&gt;
+    {
+        CompassReading reading = e.Reading;
+        ScenarioOutput_MagneticNorth.Text = String.Format("{0,5:0.00}", reading.HeadingMagneticNorth);
+        if (reading.HeadingTrueNorth != null)
+        {
+            ScenarioOutput_TrueNorth.Text = String.Format("{0,5:0.00}", reading.HeadingTrueNorth);
+        }
+        else
+        {
+            ScenarioOutput_TrueNorth.Text = "No data";
+        }
+    });
+}
+</code></pre>
+<pre><code class="lang-javascript">function onDataChanged(e) {
+    var reading = e.reading;
+
+    document.getElementById("eventOutputMagneticNorth").innerHTML = reading.headingMagneticNorth.toFixed(2);
+    if (reading.headingTrueNorth) {
+        document.getElementById("eventOutputTrueNorth").innerHTML = reading.headingTrueNorth.toFixed(2);
+    }
+}
+</code></pre>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj155769(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj155769(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj155769(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

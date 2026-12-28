@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart: Submitting a work item to the thread pool - Quickstart: Submitting a work item to the thread pool (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Using the thread pool in Windows Runtime apps</span><span class="oa-sep">&rsaquo;</span><a href="hh465290(v=win.10).html">Using the thread pool in Windows Runtime apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-ancestor oa-nolink">Using the thread pool in Windows Runtime apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465290(v=win.10).html">Using the thread pool in Windows Runtime apps</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="jj248677(v=win.10).html" aria-current="page">Quickstart: Submitting a work item to the thread pool</a></li><li><a class="oa-a" href="jj248675(v=win.10).html">How to submit a work item using a timer</a></li><li><a class="oa-a" href="jj248676(v=win.10).html">How to create a periodic work item</a></li><li><a class="oa-a" href="jj248673(v=win.10).html">How to create and use pre-allocated work items</a></li><li><a class="oa-a" href="jj248674(v=win.10).html">How to respond to named events and semaphores</a></li><li><a class="oa-a" href="jj710193(v=win.10).html">How to use functions as work item delegates</a></li><li><a class="oa-a" href="jj248672(v=win.10).html">Best practices for using the thread pool</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Quickstart: Submitting a work item to the thread pool (XAML)</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Learn how to do work in a separate thread by submitting a work item to the thread pool. Use this to maintain a responsive UI while still completing work that takes a noticeable amount of time, and use it to complete multiple tasks in parallel.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>None.</p>
+<h2 id="instructions">Instructions</h2>
+<h3 id="1-create-and-submit-the-work-item">1. Create and submit the work item</h3>
+<p>Create a work item by calling <a href="https://msdn.microsoft.com/library/br230593" data-linktype="external"><strong>RunAsync</strong></a>. Supply a delegate to do the work (you can use a lambda, or a delegate function). Note that <strong>RunAsync</strong> returns an <a href="https://msdn.microsoft.com/library/br206580" data-linktype="external"><strong>IAsyncAction</strong></a> object; store this object for use in the next step.</p>
+<p>Three versions of <a href="https://msdn.microsoft.com/library/br230593" data-linktype="external"><strong>RunAsync</strong></a> are available so that you can optionally specify the priority of the work item, and control whether it runs concurrently with other work items.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Use <a href="https://msdn.microsoft.com/en-us/library/Hh750317" data-linktype="external"><strong>CoreDispatcher.RunAsync</strong></a> to access the UI thread and show progress from the work item.&nbsp;</p>
+<p>The following example creates a work item and supplies a lambda to do the work:</p>
+<pre><code class="lang-cpp">// The nth prime number to find.
+const unsigned int n = 9999;
+
+// A shared pointer to the result.
+// We use a shared pointer to keep the result alive until the 
+// thread is done.
+std::shared_ptr&lt;unsigned long&gt; nthPrime = make_shared&lt;unsigned long int&gt;(0);
+
+// Simulates work by searching for the nth prime number. Uses a
+// naive algorithm and counts 2 as the first prime number.
+auto workItem = ref new WorkItemHandler(
+    [this, n, nthPrime](IAsyncAction^ workItem)
+{
+    unsigned int progress = 0; // For progress reporting.
+    unsigned int primes = 0;   // Number of primes found so far.
+    unsigned long int i = 2;   // Number iterator.
+
+    if ((n &gt;= 0) &amp;&amp; (n &lt;= 2))
+    {
+        *nthPrime = n;
+        return;
+    }
+
+    while (primes &lt; (n - 1))
+    {
+        if (workItem-&gt;Status == AsyncStatus::Canceled)
+        {
+            break;
+        }
+
+        // Go to the next number.
+        i++;
+
+        // Check for prime.
+        bool prime = true;
+        for (unsigned int j = 2; j &lt; i; ++j)
+        {
+            if ((i % j) == 0)
+            {
+                prime = false;
+                break;
+            }
+        };
+
+        if (prime)
+        {
+            // Found another prime number.
+            primes++;
+
+            // Report progress at every 10 percent.
+            unsigned int temp = progress;
+            progress = static_cast&lt;unsigned int&gt;(10.f*primes / n);
+
+            if (progress != temp)
+            {
+                String^ updateString;
+                updateString = "Progress to " + n + "th prime: "
+                    + (10 * progress).ToString() + "%\n";
+
+                // Update the UI thread with the CoreDispatcher.
+                CoreApplication::MainView-&gt;CoreWindow-&gt;Dispatcher-&gt;RunAsync(
+                    CoreDispatcherPriority::High,
+                    ref new DispatchedHandler([this, updateString]()
+                {
+                    UpdateUI(updateString);
+                }));
+            }
+        }
+    }
+
+    // Return the nth prime number.
+    *nthPrime = i;
+});
+
+auto asyncAction = ThreadPool::RunAsync(workItem);
+
+// A reference to the work item is cached so that we can trigger a 
+// cancellation when the user presses the Cancel button.
+m_workItem = asyncAction;
+</code></pre>
+<pre><code class="lang-csharp">// The nth prime number to find.
+const uint n = 9999;
+
+// A shared pointer to the result.
+// We use a shared pointer to keep the result alive until the 
+// thread is done.
+ulong nthPrime = 0;
+
+// Simulates work by searching for the nth prime number. Uses a
+// naive algorithm and counts 2 as the first prime number.
+IAsyncAction asyncAction = Windows.System.Threading.ThreadPool.RunAsync(
+    (workItem) =&gt;
+{
+    uint  progress = 0; // For progress reporting.
+    uint  primes = 0;   // Number of primes found so far.
+    ulong i = 2;        // Number iterator.
+
+    if ((n &gt;= 0) &amp;&amp; (n &lt;= 2))
+    {
+        nthPrime = n;
+        return;
+    }
+
+    while (primes &lt; (n - 1))
+    {
+        if (workItem.Status == AsyncStatus.Canceled)
+        {
+            break;
+        }
+
+        // Go to the next number.
+        i++;
+
+        // Check for prime.
+        bool prime = true;
+        for (uint j = 2; j &lt; i; ++j)
+        {
+            if ((i % j) == 0)
+            {
+                prime = false;
+                break;
+            }
+        };
+
+        if (prime)
+        {
+            // Found another prime number.
+            primes++;
+
+            // Report progress at every 10 percent.
+            uint temp = progress;
+            progress = (uint)(10.0*primes/n);
+
+            if (progress != temp)
+            {
+                String updateString;
+                updateString = "Progress to " + n + "th prime: "
+                    + (10 * progress) + "%\n";
+
+                // Update the UI thread with the CoreDispatcher.
+                CoreApplication.MainView.CoreWindow.Dispatcher.RunAsync(
+                    CoreDispatcherPriority.High,
+                    new DispatchedHandler(() =&gt;
+                {
+                    UpdateUI(updateString);
+                }));
+            }
+        }
+    }
+
+    // Return the nth prime number.
+    nthPrime = i;
+});
+
+// A reference to the work item is cached so that we can trigger a
+// cancellation when the user presses the Cancel button.
+m_workItem = asyncAction;
+</code></pre>
+<p>Following the call to <a href="https://msdn.microsoft.com/library/br230593" data-linktype="external"><strong>RunAsync</strong></a>, the work item is queued by the thread pool and runs when a thread becomes available. Thread pool work items run asynchronously and they can run in any order, so make sure your work items function independently.</p>
+<p>Note that the work item checks the <a href="https://msdn.microsoft.com/en-us/library/BR206593" data-linktype="external"><strong>IAsyncInfo.Status</strong></a> property, and exits if the work item is cancelled.</p>
+<h3 id="2-handle-work-item-completion">2. Handle work item completion</h3>
+<p>Provide a completion handler by setting the <a href="https://msdn.microsoft.com/library/br206585" data-linktype="external"><strong>IAsyncAction.Completed</strong></a> property of the work item. Supply a delegate (you can use a lambda or a delegate function) to handle work item completion. For example, use <a href="https://msdn.microsoft.com/en-us/library/Hh750317" data-linktype="external"><strong>CoreDispatcher.RunAsync</strong></a> to access the UI thread and show the result.</p>
+<p>The following example updates the UI with the result of the work item submitted in step 1:</p>
+<pre><code class="lang-cpp">asyncAction-&gt;Completed = ref new AsyncActionCompletedHandler(
+    [this, n, nthPrime](IAsyncAction^ asyncInfo, AsyncStatus asyncStatus)
+{
+    if (asyncStatus == AsyncStatus::Canceled)
+    {
+        return;
+    }
+    
+    String^ updateString;
+    updateString = "\n" + "The " + n + "th prime number is " 
+        + (*nthPrime).ToString() + ".\n";
+
+    // Update the UI thread with the CoreDispatcher.
+    CoreApplication::MainView-&gt;CoreWindow-&gt;Dispatcher-&gt;RunAsync(
+        CoreDispatcherPriority::High,
+        ref new DispatchedHandler([this, updateString]()
+    {
+        UpdateUI(updateString);
+    }));
+});
+</code></pre>
+<pre><code class="lang-csharp">asyncAction.Completed = new AsyncActionCompletedHandler(
+    (IAsyncAction asyncInfo, AsyncStatus asyncStatus) =&gt;
+{
+    if (asyncStatus == AsyncStatus.Canceled)
+    {
+        return;
+    }
+
+    String updateString;
+    updateString = "\n" + "The " + n + "th prime number is " 
+        + nthPrime + ".\n";
+
+    // Update the UI thread with the CoreDispatcher.
+    CoreApplication.MainView.CoreWindow.Dispatcher.RunAsync(
+        CoreDispatcherPriority.High,
+        new DispatchedHandler(()=&gt;
+    {
+        UpdateUI(updateString);
+    }));
+});
+</code></pre>
+<p>Note that the completion handler checks whether the work item was cancelled before dispatching a UI update.</p>
+<h2 id="summary">Summary</h2>
+<p>Download the code from this quickstart in the <a href="https://go.microsoft.com/fwlink/p/?linkid=328569" data-linktype="external">Creating a ThreadPool work item sample</a>.</p>
+<p>See the <a href="https://go.microsoft.com/fwlink/p/?linkid=255387" data-linktype="external">Thread Pool SDK sample</a> for a complete code sample that demonstrates a wider range WinRT thread pool functionality.</p>
+<p>See the following related topics to read more about the WinRT thread pool.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="jj248675(v=win.10).html" data-linktype="relative-path">How to submit a work item using a timer</a></p>
+<p><a href="jj248676(v=win.10).html" data-linktype="relative-path">How to create a periodic work item</a></p>
+<p><a href="jj248673(v=win.10).html" data-linktype="relative-path">How to create and use pre-allocated work items</a></p>
+<p><a href="jj248674(v=win.10).html" data-linktype="relative-path">How to respond to named events and semaphores</a></p>
+<p><a href="jj710193(v=win.10).html" data-linktype="relative-path">How to use functions as work item delegates</a></p>
+<p><a href="jj248672(v=win.10).html" data-linktype="relative-path">Best practices for using the thread pool</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj248677(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj248677(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj248677(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

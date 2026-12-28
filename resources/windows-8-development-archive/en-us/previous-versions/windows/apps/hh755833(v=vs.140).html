@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C# - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><a href="hh441572(v=vs.140).html">Windows Runtime components</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a oa-ancestor" href="hh441572(v=vs.140).html">Windows Runtime components</a><ul class="oa-lvl"><li><a class="oa-a" href="hh441569(v=vs.140).html">Creating Windows Runtime Components in C++</a></li><li><a class="oa-a oa-current" href="hh755833(v=vs.140).html" aria-current="page">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a></li><li><a class="oa-a" href="br230301(v=vs.140).html">Creating Windows Runtime Components in C# and Visual Basic</a></li><li><a class="oa-a" href="hh779077(v=vs.140).html">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a></li><li><a class="oa-a" href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a></li><li><a class="oa-a" href="dn169426(v=vs.140).html">Raising Events in Windows Runtime Components</a></li></ul></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</h1>
+<p>&nbsp;</p>
+<p>This walkthrough shows how to create a basic Windows Runtime Component DLL that's callable from JavaScript, C#, or Visual Basic. Before you begin this walkthrough, make sure that you understand concepts such as the Abstract Binary Interface (ABI), ref classes, and the Visual C++ Component Extensions that make working with ref classes easier. For more information, see <a href="hh441569(v=vs.140).html" data-linktype="relative-path">Creating Windows Runtime Components in C++</a> and <a href="https://msdn.microsoft.com/en-us/library/Hh699871" data-linktype="external">Visual C++ Language Reference (C++/CX)</a>.</p>
+<h2 id="creating-the-c-component-dll">Creating the C++ component DLL</h2>
+<p>In this example, we create the component project first, but you could create the JavaScript project first. The order doesn’t matter.</p>
+<p>Notice that the main class of the component contains examples of property and method definitions, and an event declaration. These are provided just to show you how it's done. They are not required, and in this example, we'll replace all of the generated code with our own code.</p>
+<h3 id="to-create-the-c-component-project">To create the C++ component project</h3>
+<ol>
+<li><p>On the Visual Studio menu bar, choose <strong>File</strong>, <strong>New</strong>, <strong>Project</strong>.</p>
+</li>
+<li><p>In the <strong>New Project</strong> dialog box, in the left pane, expand <strong>Visual C++</strong> and then select the node for Windows Store apps.</p>
+</li>
+<li><p>In the center pane, select <strong>Windows Runtime Component</strong> and then name the project <strong>WinRT_CPP</strong>.</p>
+</li>
+<li><p>Choose the <strong>OK</strong> button.</p>
+</li>
+</ol>
+<h3 id="to-add-an-activatable-class-to-the-component">To add an activatable class to the component</h3>
+<ol>
+<li>An <em>activatable class</em> is one that client code can create by using a <strong>new</strong> expression (<strong>New</strong> in Visual Basic, or <strong>ref new</strong> in C++). In your component, you declare it as public ref class sealed. In fact, the Class1.h and .cpp files already have a ref class. You can change the name, but in this example we’ll use the default name—<strong>Class1</strong>. You can define additional ref classes or regular classes in your component if they are required. For more information about <strong>ref</strong> classes, see <a href="https://msdn.microsoft.com/en-us/library/Hh755822" data-linktype="external">Type System (C++/CX)</a>.</li>
+</ol>
+<h3 id="to-add-the-required-include-directives">To add the required #include directives</h3>
+<ul>
+<li><p>Add these #include directives to Class1.h:</p>
+<pre><code></code></pre>
+<p>collection.h is the header file for C++ concrete classes such as the <a href="https://msdn.microsoft.com/en-us/library/Hh441570" data-linktype="external">Platform::Collections::Vector Class</a> and the <a href="https://msdn.microsoft.com/en-us/library/Hh441508" data-linktype="external">Platform::Collections::Map Class</a>, which implement language-neutral interfaces that are defined by the Windows Runtime. The amp headers are used to run computations on the GPU. They have no Windows Runtime equivalents, and that’s fine because they are private. In general, for performance reasons you should use ISO C++ code and standard libraries internally within the component; it’s just the Windows Runtime interface that must be expressed in Windows Runtime types.</p>
+</li>
+</ul>
+<h3 id="to-add-a-delegate-at-namespace-scope">To add a delegate at namespace scope</h3>
+<ol>
+<li><p>A delegate is a construct that defines the parameters and return type for methods. An event is an instance of a particular delegate type, and any event handler method that subscribes to the event must have the signature that's specified in the delegate. The following code defines a delegate type that takes an <strong>int</strong> and returns <strong>void</strong>. Next the code declares a public <strong>event</strong> of this type; this enables client code to provide methods that are invoked when the event is fired.</p>
+<p>Add the following delegate declaration at namespace scope in Class1.h, just before the Class1 declaration.</p>
+<pre><code></code></pre>
+</li>
+</ol>
+<div class="TIP">
+<p>Tip</p>
+<p>If the code isn’t lining up correctly when you paste it into Visual Studio, just press Ctrl+K+D to fix the indentation for the entire file.</p>
+</div>
+<h3 id="to-add-the-public-members">To add the public members</h3>
+<ol>
+<li><p>The class exposes three public methods and one public event. The first method is synchronous because it always executes very fast. Because the other two methods might take some time, they are asynchronous so that they don’t block the UI thread. These methods return <a href="https://msdn.microsoft.com/library/windows/apps/br206594.aspx" data-linktype="external">IAsyncOperationWithProgress</a> and <a href="https://msdn.microsoft.com/library/br206581" data-linktype="external">IAsyncActionWithProgress</a>. The former defines an async method that returns a result, and the latter defines an async method that returns void. These interfaces also enable client code to receive updates on the progress of the operation.</p>
+<pre><code></code></pre>
+</li>
+</ol>
+<h3 id="to-add-the-private-members">To add the private members</h3>
+<ol>
+<li><p>The class contains three private members: two helper methods for the numeric computations and a <a href="https://msdn.microsoft.com/library/windows/apps/windows.ui.core.coredispatcher.aspx" data-linktype="external">CoreDispatcher</a> object that’s used to marshal the event invocations from worker threads back to the UI thread.</p>
+<pre><code></code></pre>
+</li>
+</ol>
+<h3 id="to-add-the-header-and-namespace-directives">To add the header and namespace directives</h3>
+<ol>
+<li><p>In Class1.cpp, add these <strong>#include</strong> directives:</p>
+<pre><code></code></pre>
+</li>
+<li><p>Now add these <strong>using</strong> statements to pull in the required namespaces:</p>
+<pre><code></code></pre>
+</li>
+</ol>
+<h3 id="to-add-the-implementation-for-computeresult">To add the implementation for ComputeResult</h3>
+<ol>
+<li><p>In Class1.cpp, add the following method implementation. This method executes synchronously on the calling thread, but it is very fast because it uses C++ AMP to parallelize the computation on the GPU. For more information, see <a href="https://msdn.microsoft.com/en-us/library/Hh265136" data-linktype="external">C++ AMP Overview</a>. The results are appended to a <a href="https://msdn.microsoft.com/library/windows/apps/hh441570.aspx" data-linktype="external">Platform::Collections::Vector&lt;T&gt;</a> concrete type, which is implicitly converted to a <a href="https://msdn.microsoft.com/library/br206631" data-linktype="external">Windows::Foundation::Collections::IVector&lt;T&gt;</a> when it is returned.</p>
+<pre><code></code></pre>
+</li>
+</ol>
+<h3 id="to-add-the-implementation-for-getprimesordered-and-its-helper-method">To add the implementation for GetPrimesOrdered and its helper method</h3>
+<ol>
+<li><p>In Class1.cpp, add the implementations for GetPrimesOrdered and the is_prime helper method. GetPrimesOrdered uses a <a href="https://msdn.microsoft.com/en-us/library/Ee355343" data-linktype="external">concurrent_vector Class</a> and a <a href="https://msdn.microsoft.com/en-us/library/Dd505035" data-linktype="external">parallel_for Function</a> loop to divide up the work and use the maximum resources of the computer on which the program is running to produce results. After the results are computed, stored, and sorted, they are added to a <a href="https://msdn.microsoft.com/library/windows/apps/hh441570.aspx" data-linktype="external">Platform::Collections::Vector&lt;T&gt;</a> and returned as <a href="https://msdn.microsoft.com/library/br206631" data-linktype="external">Windows::Foundation::Collections::IVector&lt;T&gt;</a> to client code.</p>
+<p>Notice the code for the progress reporter, which enables the client to hook up a progress bar or other UI to show the user how much longer the operation is going to take. Progress reporting has a cost. An event must be fired on the component side and handled on the UI thread, and the progress value must be stored on each iteration. One way to minimize the cost is by limiting the frequency at which a progress event is fired. If the cost is still prohibitive, or if you can't estimate the length of the operation, then consider using a progress ring, which shows that an operation is in progress but doesn't show time remaining until completion.</p>
+<pre><code></code></pre>
+</li>
+</ol>
+<h3 id="to-add-the-implementation-for-getprimesunordered">To add the implementation for GetPrimesUnordered</h3>
+<ol>
+<li><p>The last step to create the C++ component is to add the implementation for the GetPrimesUnordered in Class1.cpp. This method returns each result as it is found, without waiting until all results are found. Each result is returned in the event handler and displayed on the UI in real time. Again, notice that a progress reporter is used. This method also uses the is_prime helper method.</p>
+<pre><code></code></pre>
+</li>
+<li><p>Press Ctrl+Shift+B to build the component.</p>
+</li>
+</ol>
+<h2 id="creating-a-javascript-client-app">Creating a JavaScript client app</h2>
+<h3 id="to-create-a-javascript-project">To create a JavaScript project</h3>
+<ol>
+<li></li>
+</ol>
+<div class="NOTE">
+<p>Note</p>
+<p>If you just want to create a C# client, you can skip this section.</p>
+</div>
+<pre><code>In **Solution Explorer**, open the shortcut menu for the **Solution** node and choose **Add**, **New Project**.
+</code></pre>
+<ol start="2">
+<li><p>Expand <strong>JavaScript</strong> (it might be nested under <strong>Other Languages)</strong> and choose <strong>Blank App</strong>.</p>
+</li>
+<li><p>Accept the default name—<strong>App1</strong>—by choosing the <strong>OK</strong> button.</p>
+</li>
+<li><p>Open the shortcut menu for the App1 project node and choose <strong>Set as Startup Project</strong>.</p>
+</li>
+<li><p>Add a project reference to WinRT_CPP:</p>
+<ol>
+<li><p>Open the shortcut menu for the <strong>References</strong> node and choose <strong>Add Reference</strong>.</p>
+</li>
+<li><p>In the left pane of the <strong>References Manager</strong> dialog box, select <strong>Solution</strong> and then select <strong>Projects</strong>.</p>
+</li>
+<li><p>In the center pane, select <strong>WinRT_CPP</strong> and then choose the <strong>OK</strong> button.</p>
+</li>
+</ol>
+</li>
+</ol>
+<h3 id="to-add-the-html-that-invokes-the-javascript-event-handlers">To add the HTML that invokes the JavaScript event handlers</h3>
+<ol>
+<li><p>Paste this HTML into the <strong>&lt;body&gt;</strong> node of the default.html page:</p>
+<pre><code></code></pre>
+</li>
+</ol>
+<h3 id="to-add-styles">To add styles</h3>
+<ol>
+<li><p>In default.css, remove the body style and then add these styles:</p>
+<pre><code>#LogButtonDiv {
+border: orange solid 1px;
+-ms-grid-row: 1; /* default is 1 */
+-ms-grid-column: 1; /* default is 1 */
+}
+#LogResultDiv {
+background: black;
+border: red solid 1px;
+-ms-grid-row: 1;
+-ms-grid-column: 2;
+}
+#UnorderedPrimeButtonDiv, #OrderedPrimeButtonDiv {
+border: orange solid 1px;
+-ms-grid-row: 2;   
+-ms-grid-column:1;
+}
+#UnorderedPrimeProgress, #OrderedPrimeProgress {
+border: red solid 1px;
+-ms-grid-column-span: 2;
+height: 40px;
+}
+#UnorderedPrimeResult, #OrderedPrimeResult {
+border: red solid 1px;
+font-size:smaller;
+-ms-grid-row: 2;
+-ms-grid-column: 3;
+-ms-overflow-style:scrollbar;
+}
+</code></pre>
+</li>
+</ol>
+<h3 id="to-add-the-javascript-event-handlers-that-call-into-the-component-dll">To add the JavaScript event handlers that call into the component DLL</h3>
+<ol>
+<li><p>Add the following functions at the end of the default.js file. These functions are called when the buttons on the main page are chosen. Notice how JavaScript activates the C++ class, and then calls its methods and uses the return values to populate the HTML labels.</p>
+<pre><code></code></pre>
+</li>
+<li><p>Press F5 to run the app.</p>
+</li>
+</ol>
+<h2 id="creating-a-c-client-app">Creating a C# client app</h2>
+<p>The C++ Windows Runtime Component DLL can just as easily be called from a C# client as from a JavaScript client. The following steps show how to make a C# client that is roughly equivalent to the JavaScript client in the previous section.</p>
+<h3 id="to-create-a-c-project">To create a C# project</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, open the shortcut menu for the <strong>Solution</strong> node and then choose <strong>Add</strong>, <strong>New Project</strong>.</p>
+</li>
+<li><p>Expand <strong>Visual C#</strong> (it might be nested under <strong>Other Languages)</strong>, select <strong>Windows Store</strong> in the left pane, and then select <strong>Blank App</strong> in the middle pane.</p>
+</li>
+<li><p>Name this app <strong>CS_Client</strong> and then choose the <strong>OK</strong> button.</p>
+</li>
+<li><p>Open the shortcut menu for the CS_Client project node and choose <strong>Set as Startup Project</strong>.</p>
+</li>
+<li><p>Add a project reference to WinRT_CPP:</p>
+<ol>
+<li><p>Open the shortcut menu for the <strong>References</strong> node and choose <strong>Add Reference</strong>.</p>
+</li>
+<li><p>In the left pane of the <strong>References Manager</strong> dialog box, select <strong>Solution</strong> and then select <strong>Projects</strong>.</p>
+</li>
+<li><p>In the center pane, select <strong>WinRT_CPP</strong> and then choose the <strong>OK</strong> button.</p>
+</li>
+</ol>
+</li>
+</ol>
+<h3 id="to-add-the-xaml-that-defines-the-user-interface">To add the XAML that defines the user interface</h3>
+<ol>
+<li><p>Add the following ScrollViewer and its contents to the Grid in mainpage.xaml:</p>
+<pre><code class="lang-xaml">&lt;ScrollViewer&gt;
+            &lt;StackPanel Width="1400"&gt;
+
+                &lt;Button x:Name="Button1" Width="340" Height="50"  Margin="0,20,20,20" Content="Synchronous Logarithm Calculation" FontSize="16" Click="Button1_Click_1"/&gt;
+                &lt;TextBlock x:Name="Result1" Height="100" FontSize="14"&gt;&lt;/TextBlock&gt;
+            &lt;Button x:Name="PrimesOrderedButton" Content="Prime Numbers Ordered" FontSize="16" Width="340" Height="50" Margin="0,20,20,20" Click="PrimesOrderedButton_Click_1"&gt;&lt;/Button&gt;
+            &lt;ProgressBar x:Name="PrimesOrderedProgress" IsIndeterminate="false" Height="40"&gt;&lt;/ProgressBar&gt;
+                &lt;TextBlock x:Name="PrimesOrderedResult" MinHeight="100" FontSize="10" TextWrapping="Wrap"&gt;&lt;/TextBlock&gt;
+            &lt;Button x:Name="PrimesUnOrderedButton" Width="340" Height="50" Margin="0,20,20,20" Click="PrimesUnOrderedButton_Click_1" Content="Prime Numbers Unordered" FontSize="16"&gt;&lt;/Button&gt;
+            &lt;ProgressBar x:Name="PrimesUnOrderedProgress" IsIndeterminate="false" Height="40" &gt;&lt;/ProgressBar&gt;
+            &lt;TextBlock x:Name="PrimesUnOrderedResult" MinHeight="100" FontSize="10" TextWrapping="Wrap"&gt;&lt;/TextBlock&gt;
+
+            &lt;Button x:Name="Clear_Button" Content="Clear" HorizontalAlignment="Left" Margin="0,20,20,20" VerticalAlignment="Top" Width="341" Click="Clear_Button_Click" FontSize="16"/&gt;
+        &lt;/StackPanel&gt;
+&lt;/ScrollViewer&gt;
+</code></pre>
+</li>
+</ol>
+<h3 id="to-add-the-event-handlers-for-the-buttons">To add the event handlers for the buttons</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, open mainpage.xaml.cs. (The file might be nested under mainpage.xaml.) Add a <strong>using</strong> directive for <strong>System.Text</strong>, and then add the event handler for the Logarithm calculation in the MainPage class just after OnNavigateTo.</p>
+<pre><code></code></pre>
+</li>
+<li><p>Add the event handler for the ordered result:</p>
+<pre><code></code></pre>
+</li>
+<li><p>Add the event handler for the unordered result, and for the button that clears the results so that you can run the code again.</p>
+<pre><code></code></pre>
+</li>
+</ol>
+<h2 id="running-the-app">Running the app</h2>
+<p>Select either the C# project or JavaScript project as the startup project by opening the shortcut menu for the project node in <strong>Solution Explorer</strong> and choosing <strong>Set As Startup Project</strong>. Then press F5 to run with debugging, or Ctrl+F5 to run without debugging.</p>
+<h2 id="inspecting-your-component-in-object-browser-optional">Inspecting your component in Object Browser (optional)</h2>
+<p>In <strong>Object Browser</strong>, you can inspect all Windows Runtime types that are defined in .winmd files. This includes the types in the <strong>Platform</strong> namespace and the default namespace. However, because the types in the <strong>Platform::Collections</strong> namespace are defined in the header file collections.h, not in a winmd file, they don’t appear in <strong>Object Browser</strong>.</p>
+<h3 id="to-inspect-the-component">To inspect the component</h3>
+<ol>
+<li><p>On the menu bar, choose <strong>View</strong>, <strong>Other Windows</strong>, <strong>Object Browser</strong>.</p>
+</li>
+<li><p>In the left pane of the <strong>Object Browser</strong>, expand the <strong>WinRT_CPP</strong> node to show the types and methods that are defined on your component.</p>
+</li>
+</ol>
+<h2 id="debugging-tips">Debugging tips</h2>
+<p>For a better debugging experience, download the debugging symbols from the public Microsoft symbol servers:</p>
+<ol>
+<li><p>On the menu bar, choose <strong>Tools</strong>, <strong>Options</strong>.</p>
+</li>
+<li><p>In the <strong>Options</strong> dialog box, expand <strong>Debugging</strong> and select <strong>Symbols</strong>.</p>
+</li>
+<li><p>Select <strong>Microsoft Symbol Servers</strong> and the choose the <strong>OK</strong> button.</p>
+</li>
+</ol>
+<p>It might take some time to download the symbols the first time. For faster performance the next time you press F5, specify a local directory in which to cache the symbols.</p>
+<p>When you debug a JavaScript solution that has a component DLL, you can set the debugger to enable either stepping through script or stepping through native code in the component, but not both at the same time. To change the setting, open the shortcut menu for the JavaScript project node in <strong>Solution Explorer</strong> and choose <strong>Properties</strong>, <strong>Debugging</strong>, <strong>Debugger Type</strong>.</p>
+<p>Be sure to select appropriate capabilities in the package designer. For example, if you are attempting to programmatically access files in the Pictures folder, be sure to select the <strong>Pictures Library</strong> check box in the <strong>Capabilities</strong> pane of the package designer.</p>
+<p>If your JavaScript code doesn't recognize the public properties or methods in the component, make sure that in JavaScript you are using camel casing. For example, the <strong>ComputeResult</strong> C++ method must be referenced as <strong>computeResult</strong> in JavaScript.</p>
+<p>If you remove a C++ Windows Runtime Component project from a solution, you must also manually remove the project reference from the JavaScript project. Failure to do so prevents subsequent debug or build operations. If necessary, you can then add an assembly reference to the DLL.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="hh699893(v=vs.140).html" data-linktype="relative-path">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a></p>
+<p><a href="">)B71E4A4-5D8A-4A20-B2EC-E40062675EC1</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh755833(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh755833(v=vs.140)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh755833(v=vs.140).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

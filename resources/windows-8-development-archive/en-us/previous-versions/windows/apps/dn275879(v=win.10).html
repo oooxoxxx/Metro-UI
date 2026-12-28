@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows Store app test cases - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="bg161304(v=win.10).html">Debugging and testing apps</a><span class="oa-sep">&rsaquo;</span><span>Debugging DLL load failures with the Event Viewer</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a oa-ancestor" href="bg161304(v=win.10).html">Debugging and testing apps</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Debugging DLL load failures with the Event Viewer</span><ul class="oa-lvl"><li><a class="oa-a" href="dn363373(v=win.10).html">Debugging DLL load failures with the Event Viewer</a></li><li><a class="oa-a" href="bg126235(v=win.10).html">Debugging and testing on Windows RT PCs</a></li><li><a class="oa-a oa-current" href="dn275879(v=win.10).html" aria-current="page">Windows Store app test cases</a><ul class="oa-lvl"><li><a class="oa-a" href="dn275878(v=win.10).html">Windows Store app UX test cases</a></li></ul></li><li><a class="oa-a" href="dn629256(v=win.10).html">Testing Windows Phone apps</a></li><li><a class="oa-a" href="dn832612(v=win.10).html">Beta test your app</a></li><li><a class="oa-a" href="hh694081(v=win.10).html">Using the Windows App Certification Kit</a></li></ul></li></ul></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Windows Store app test cases</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Here's a set of test cases that you can use to test your app before you submit it to the Windows Store. Use these cases along with the guidance in <a href="bg161304(v=win.10).html" data-linktype="relative-path">Debugging and testing</a> either to supplement your existing test process or to develop a new one.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;These test cases support app functionality that meets the latest <a href="https://msdn.microsoft.com/en-us/library/Dn764944" data-linktype="external">Windows and Windows Phone Store Policies</a>. Make sure to align any of your own test cases to those requirements whenever possible.</p>
+<p>&nbsp;</p>
+<p>Use the links in the panel to the right to jump to the feature area that's relevant to your app. Identify the test cases that best apply to your app based on how it uses specific features, and then use the provided examples and resources to develop your own test routines.</p>
+<h2 id="a-quick-note-on-additional-ux-design-testing">A quick note on additional UX design testing</h2>
+<p>A complete functional review to check for critical bugs is an important step in completing the development of your app; you can't close the book on all user-experience (UX) concerns during the design phase. You have to implement some elements of your app design before you can see how they contribute to the user experience.</p>
+<p>For examples of what to test for, see <a href="dn275878(v=win.10).html" data-linktype="relative-path">App UX test cases</a>, a companion to the <a href="https://go.microsoft.com/fwlink/p/?linkid=285371" data-linktype="external">UX design checklist</a>.</p>
+<h2 id="store-certification">Store certification</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test case</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Your app meets Windows Store app certification requirements.</p></td>
+<td><p>Review the <a href="https://msdn.microsoft.com/en-us/library/Dn764944" data-linktype="external">Windows and Windows Phone Store Policies</a> and see if your app meets all applicable criteria prior to its final submission to the Windows Store.</p></td>
+</tr>
+<tr class="even">
+<td><p>Your app passes self-testing using the Windows App Certification Kit .</p></td>
+<td><p>First, download the <a href="https://go.microsoft.com/fwlink/p/?linkid=263703" data-linktype="external">Windows App Certification Kit</a> for the appropriate platform version (Windows&nbsp;8 or Windows&nbsp;RT).</p>
+<p>Next, test your app using the kit as described in <a href="hh694081(v=win.10).html" data-linktype="relative-path">Using the Windows App Certification Kit</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Your app starts within five seconds.</p></td>
+<td><p>Your app can display a splash image while loading at Start, but the first app screen should still render within five seconds to support a responsive user experience.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Verify that the first screen is rendered within the five seconds after start.</li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="functionality-and-core-scenarios">Functionality and core scenarios</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test case</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Your app fully implements all advertised features and functionality.</p></td>
+<td><p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Test all primary features and functionality.</li>
+<li>Observed behavior should match expectations initially set for your users.</li>
+</ol></td>
+</tr>
+<tr class="even">
+<td><p>Your app supports primary orientation scenarios.</p></td>
+<td><p>The behavior of your app should be consistent when responding to orientation changes.</p>
+<p>Your app should not display a blank screen, blank tiles, or empty white rectangles.</p>
+<p>Your app should maintain context. For example, your app should be in same state as it was in when the screen was locked and device orientation was changed.</p>
+<p>If the user was watching a video when the orientation changed, playback should continue after the change.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app in landscape orientation.</li>
+<li>Lock the screen.</li>
+<li>Change the orientation of the device.</li>
+<li>Unlock the screen.</li>
+<li>Repeat for portrait orientation.</li>
+</ol>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh465349" data-linktype="external">Guidelines for layouts</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Your app uses the correct navigation UI element to move from any page back to the app homepage.</p></td>
+<td><p>The primary method of navigation back to the app home page should be accomplished using the provided <strong>app bar</strong> button.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app</li>
+<li>Go to any second-level page.</li>
+<li>Navigate back to the app home page using the <strong>Home</strong> button on the app bar.</li>
+</ol>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh761500" data-linktype="external">Navigation patterns</a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="user-input">User input</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test case</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Your app does not hide user input controls when the on-screen keyboard is in use, or as a result of changes to page dimensions after switching between portrait and landscape orientation.</p></td>
+<td><p>User input, such as buttons or other text boxes, should not be obscured by the on-screen keyboard or as a result of orientation changes.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Place a focus within a text box.</li>
+<li>Observe the placement of UI elements with the on-screen keyboard active.</li>
+<li>Observe the placement of UI elements when your app transitions between portrait and landscape orientation with and without the on-screen keyboard.</li>
+<li>Where applicable, repeat the previous steps for other app pages.</li>
+</ol>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh465349" data-linktype="external">Guidelines for layouts</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Your app is fully functional using all supported input types.</p></td>
+<td><p>The user experience should be consistent in quality across primary control methods supported by Windows&nbsp;8.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Test app features with touch.</li>
+<li>Test app features with mouse and keyboard.</li>
+<li>Test content containers (for example, lists and grids) to see if the mouse wheel allows content scrolling.</li>
+<li>Test for basic keystroke navigation.</li>
+</ol>
+<p>Responding to user interaction (<a href="hh700412(v=win.10).html" data-linktype="external">JavaScript and HTML</a> or <a href="hh465397(v=win.10).html" data-linktype="relative-path">C#/VB/C++ and XAML</a>)</p></td>
+</tr>
+<tr class="odd">
+<td><p>Your app disables a user-input element until the last interaction with that element has been processed.</p></td>
+<td><p>After the user interacts with a UI element (for example, a button), that element should be disabled if the operation that it initiates requires completion before another call is made (for instance, a sign-in to a remote service).</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Observe the app's response to actions like tapping or clicking a button several times in succession. Depending on the complexity of the operation that the UI element represents, these conditions can result in your app crashing.</li>
+</ol>
+<p>Responding to user interaction (<a href="hh700412(v=win.10).html" data-linktype="external">JavaScript and HTML</a> or <a href="hh465397(v=win.10).html" data-linktype="relative-path">C#/VB/C++ and XAML</a>)</p></td>
+</tr>
+<tr class="even">
+<td><p>Your app implements the provided app bars correctly.</p></td>
+<td><p>If commands on the app bar are vital to the screen or further navigation, they should appear on the canvas.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Verify that both the top and bottom app bars are transient.</li>
+<li>Observe whether swiping up or down from the bottom or top of a touch display, right-clicks on the canvas, or selects items for which there are associated actions in the app bar results in the app bar appearing.</li>
+<li>Ensure that the app bars are not blank.</li>
+<li>Verify that taps or clicks made anywhere on the canvas dismiss the app bars.</li>
+<li>Repeat these tests for each app page.</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>Your app should not display the app bar programmatically.</p>
+</div>
+<div>
+&nbsp;
+</div>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>Your app should not display app bar if there is nothing to show in it.</p>
+</div>
+<div>
+&nbsp;
+</div>
+<p>For more info, see Guidelines and checklist for app bars (<a href="https://msdn.microsoft.com/en-us/library/Hh465302" data-linktype="external">JavaScript and HTML</a> or <a href="https://msdn.microsoft.com/en-us/library/Hh781231" data-linktype="external">C#/VB/C++ and XAML</a>)</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="connectivity">Connectivity</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test case</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Your app behaves normally in environments where network connectivity isn't reliable.</p></td>
+<td><p>Your app provides a relevant connectivity error message to the user when a connection is lost or reestablished.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Confirm that the device has a working connection.</li>
+<li>Start your app.</li>
+<li>While your app is running, close the network connection.</li>
+<li>Continue using your app. Make sure to test functionality that requires connectivity.</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>One option for scenarios where connections aren't available is for your app to operate in an <em>offline mode</em> without alerting the user.</p>
+</div>
+<div>
+&nbsp;
+</div></td>
+</tr>
+<tr class="even">
+<td><p>Your app behaves normally in airplane mode.</p></td>
+<td><p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Turn airplane mode on.</li>
+<li>Start your app.</li>
+<li>Perform an action that will cause a connection attempt.</li>
+<li>Test when on-connected on first run of the app and on subsequent app sessions.</li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="content-interaction">Content interaction</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test case</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Your app uses appropriate list-box interactions.</p></td>
+<td><p>Items in a list-box element should change text color, but should not be active if there are no actions currently associated with the selection.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Find a list of objects that the user can tap to transition to a different page.</li>
+<li>Select one of the objects on a page by tapping.</li>
+<li>Select one of the objects on a page by swiping down or using right-click.</li>
+</ol></td>
+</tr>
+<tr class="even">
+<td><p>Your app does not trigger an action while a scrolling control is in use.</p></td>
+<td><p>Ensure that items within a grid or scroll viewer are not triggered accidentally by events on their container controls.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Go to a page that uses a grid layout.</li>
+<li>Pan the grid in quick swipes on the area over a child control.</li>
+<li>If the grid reacts by scrolling, the child control should not be triggered.</li>
+<li>Repeat the previous steps on any app page that displays content with a scroll bar.</li>
+</ol>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh465310" data-linktype="external">Guidelines for panning</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Your app does not trigger an action if the user moves across a scrolling control grid populated with thumbnails.</p></td>
+<td><p>When using touch to swipe left and right (to browse through thumbnails presented on a grid), the content moves left or right without activating a thumbnail.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Place a finger on one of the thumbnails on a grid and drag the content sideways to swipe.</li>
+<li>After the swipe, lift the finger.</li>
+<li>Observe to see if the thumbnail is activated.</li>
+<li>Repeat the previous steps any app page that displays a grid populated with thumbnails.</li>
+</ol>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh465310" data-linktype="external">Guidelines for panning</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Your app supports hover feedback (a mouse scenario).</p></td>
+<td><p>When the mouse cursor is placed over an item in a list or grid, the item shows a highlight.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Hover over various content items with the mouse cursor.</li>
+<li>Repeat the previous step on any app page that displays content with a scroll bar.</li>
+</ol></td>
+</tr>
+<tr class="odd">
+<td><p>Your app items are not selected automatically.</p></td>
+<td><p>Go through all pages in your app and verify that each item, especially the first item on a page, is not selected by default when the page loads or when page contents are refreshed by clicking the <strong>Refresh</strong> button on the app bar.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app</li>
+<li>Go through each page and observe app behavior.</li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="performance-and-stability">Performance and stability</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test case</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Your app successfully resumes from a suspended state.</p></td>
+<td><p>The app should resume from the suspended state successfully. Your app must not crash on resume, and user must be able to continue using your app.</p>
+<p>We recommend that your app resume at the same page it was on before the app was suspended, and with its UI in a similar state. For example, text entered by a user before app suspension is still present after the app resumes.</p>
+<p></p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Take steps to get your app into a state in which data is being presented.</li>
+<li>Suspend the app (for example, press the power button on the device).</li>
+<li>Wait a few seconds for the device to go into a low power state.</li>
+<li>Press the power button to turn the device back on.</li>
+<li>Bring up your app and confirm that its state was persisted.</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>If your run the app from Microsoft Visual Studio, app suspend and app termination can be achieved via buttons on the app bar.</p>
+<p>The <strong>suspend the application</strong> command from Visual Studio can also be used with any Windows&nbsp;8 app by attaching to the process from Visual Studio via the <strong>Debug-&gt;Attach to process</strong> menu command.</p>
+</div>
+<div>
+&nbsp;
+</div>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external">Guidelines for app suspend and resume</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Your app demonstrates smooth and fluid page transitions.</p></td>
+<td><p>Verify that animations and transitions are smooth and fluid. This includes things like page animations or object animations. The overall quality of this experience is most important in highly visible areas like the app home page and any other page where a user is most likely spend a lot of time using the app.</p>
+<p>For more info, see <a href="hh465165(v=win.10).html" data-linktype="external">Animating your UI with the Animation Library</a> and <a href="https://go.microsoft.com/fwlink/p/?linkid=302004" data-linktype="external">Stand out with styling and animation in your Windows Store app</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Your app provides clear and concise process feedback to the user.</p></td>
+<td><p>Your app must appear responsive at all times. If content is slow to load, the app should indicate to the user that the action is in progress by displaying progress notifications via</p>
+<p>UI elements.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app</li>
+<li>Carry out operations or request content that meet the conditions required to trigger any progress indicators (for example, a progress bar) that you have implemented to inform the user.</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>Some pages may rely on online content that takes time to load. The best practice is to navigate quickly to the page, then display a progress control as the content loads.</p>
+</div>
+<div>
+&nbsp;
+</div></td>
+</tr>
+<tr class="even">
+<td><p>Your app does not crash.</p></td>
+<td><p>Record in detail any crashes you encounter during app testing and resolve them before you submit the app to the Windows Store.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Carefully document steps so that a crash can be reproduced later.</li>
+<li>Track a count of distinct crashes as your testing process continues. (For example, the app crashed three times during start-up and five times while the user was buying an item.)</li>
+<li>Develop processes for debugging these crashes, using your records.</li>
+</ol></td>
+</tr>
+<tr class="odd">
+<td><p>Your app manages memory consumption effectively.</p></td>
+<td><p>If memory usage continues to increase as your app is being used, and doesn't show indications of a decrease, there is a chance that there is a memory leak.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Start Task Manager to observe app memory usage.</li>
+<li>Complete one or more usage scenarios to verify memory consumption (for example, go to and back from several app pages).</li>
+</ol></td>
+</tr>
+<tr class="even">
+<td><p>Your app uses an appropriate amount of CPU resources while idle.</p></td>
+<td><p>When idle your app shouldn't consume an inappropriate amount of CPU resources. You can use Task Manager (preferably tm.exe to taskmgr.exe) to test CPU usage.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app and allow it time to load the content.</li>
+<li>Go to a few different pages and let the app settle down.</li>
+<li>Verify that your app does not consume an unexpectedly high amount of CPU resources while idle. (For example, start Task Manager and observe your app's resource usage.)</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>Ideally, when an app is idle, it consumes 0% of CPU resources.</p>
+</div>
+<div>
+&nbsp;
+</div></td>
+</tr>
+<tr class="odd">
+<td><p>Your app uses appropriate methods of data caching.</p></td>
+<td><p>Your app should use app data caching appropriately to avoid delays in loading content or excessive use of a network connection.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="games">Games</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test case</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Your game app can save the current game state if the app is suspended.</p></td>
+<td><p>Game-state info should persist through app suspension. This includes info like the screen state, the score, level progress, and number of lives.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your game and start playing.</li>
+<li>Play the game for a while and observe the current game state (such as score, screen state, items, and level progress.)</li>
+<li>Suspend the game and return to it. (To do this, press the power button on the device and wait 10 seconds, and then press the power button again to wake the device.</li>
+<li>Start the game.</li>
+<li>Observe whether game state has been restored.</li>
+</ol>
+<p>For more info, see <a href="hh464925(v=win.10).html" data-linktype="relative-path">Application lifecycle</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Your game makes global settings available through the Settings charm.</p></td>
+<td><p>Games often have interactive controls for global settings on the canvas and this is acceptable as long as the same commands are also in the <strong>Settings</strong> charm.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your game.</li>
+<li>Use the Settings charm to display settings.</li>
+<li>Confirm that global app settings are provided.</li>
+</ol>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh770544" data-linktype="external">Guidelines for app settings</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Your game app's audio effects and music don't play while the app is in the background.</p></td>
+<td><p>The game's sound effects and media aren't playing while the game is in the background.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your game</li>
+<li>Switch to an app that doesn't use sound or music and leave the game in the background.</li>
+<li>Verify that the game's audio cannot be heard.</li>
+<li>Return to the game and verify that the sound effects and music resume.</li>
+</ol>
+<p>For more info, see <a href="hh452787(v=win.10).html" data-linktype="external">Playing and previewing audio and video</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Your game app allows music from an app in the background to play in place of the game music.</p></td>
+<td><p>You can play the game and listen to music from an app in the background. The <strong>GameEffects</strong> sounds are heard, but the <strong>GameMedia</strong> sounds are not.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start playing music in an app that's capable of playing music while in the background.</li>
+<li>Start a game with <strong>GameEffects</strong> and <strong>GameMedia</strong> sounds.</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>Reinforce this behavior by adding the correct <strong>msAudioCategory</strong> tag to your audio element.</p>
+</div>
+<div>
+&nbsp;
+</div>
+<p>For more info, see <a href="hh452787(v=win.10).html" data-linktype="external">Playing and previewing audio and video</a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="contracts-and-extensions">Contracts and extensions</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test case</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Your app uses the Share contract correctly.</p></td>
+<td><p>If your app is a Share <em>source</em>, the content that it shares should be both meaningful and relevant. If your app is a Share <em>target</em>, the content preview should be rich and accurate.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Verify that your app supports sharing as a <em>source</em>.</li>
+<li>If your app is a Share <em>source</em>, attempt to share content from your app.</li>
+<li>If app is a Share <em>target</em>, Start another app and share content to your app.</li>
+</ol>
+<p>For more info, see <a href="hh464906(v=win.10).html" data-linktype="relative-path">App contracts and extensions</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Your app uses the Search contract correctly.</p></td>
+<td><p>If your app offers search, it should provide accurate search results that closely match results expected by the user for the initial query. If necessary, your app should provide additional methods of result filtering. If no results are returned, the Search panel should display a clear and concise message.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Verify that your app supports searching content within the app.</li>
+<li>Access the <strong>Search</strong> charm. (On the keyboard, press Windows Logo key + Q)</li>
+<li>Type a search query that's context relevant to what your app provides (for example, if you're testing a news app, type in a news topic).</li>
+<li>Select your app on the search panel.</li>
+<li>Confirm that your app opens and displays search results.</li>
+<li>Verify that search results are displayed and that:
+<ul>
+<li>You can view and browse results.</li>
+<li>You can open specific results.</li>
+<li>You app indicates why a result matches the query.</li>
+<li>You can navigate back to the previous page after looking at the details for a result.</li>
+<li>Your app provides additional search behavior recommendations.</li>
+</ul></li>
+<li>Verify that white space in query strings is handled properly by entering a query string that begins with white space.</li>
+</ol>
+<p>For more info, see <a href="hh464906(v=win.10).html" data-linktype="relative-path">App contracts and extensions</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Contracts and extensions</p></td>
+<td><p>Your app should provide contract functionality such as Search and Share only where appropriate.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Review your app's AppxManifest file to determine which contracts or extensions are implemented. Do this in Visual Studio by using the <strong>Store-&gt;Edit App Manifest</strong> command.</li>
+<li>Next, refer to <a href="hh464906(v=win.10).html" data-linktype="relative-path">App contracts and extensions</a> when creating basic test scenarios for verifying the quality of each experience.</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>Avoid declaring contracts and extensions that enable functionality that your app doesn't actually implement.</p>
+</div>
+<div>
+&nbsp;
+</div>
+<p>For more info, see <a href="hh464906(v=win.10).html" data-linktype="relative-path">App contracts and extensions</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Your app uses the Settings charm correctly.</p></td>
+<td>Your app should provide the capability to adjust settings specific to the app using the Settings charm.
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Verify that Settings flyout disappears when the user touches anywhere on the screen outside of the surface.</li>
+<li>Verify that your app reflects changes to a setting immediately.</li>
+<li>Verify that a new setting value is applied as soon as the user stops interacting with a particular setting control.</li>
+<li>Verify that the Settings flyout doesn't include a button to commit changes.</li>
+<li>Verify that recommended Settings flyouts are in use. A Settings flyout should be narrow (346 pixels) or wide (646 pixels), and should have a header that includes a back button, the name of the entry point that opened the flyout, and the app icon.</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>Handle the <strong>beforeshow</strong> and <strong>afterhide</strong> events to do control initialization and state serialization.</p>
+</div>
+<div>
+&nbsp;
+</div>
+<p>For more info, see <a href="https://msdn.microsoft.com/en-us/library/Hh770544" data-linktype="external">Guidelines for app settings</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Your app provides users with control over the behavior of web-based file transfers created using the background transfer feature.</p></td>
+<td><p>Confirm that control of a background transfer operation and indication of its progress are being relayed to the user.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app</li>
+<li>Confirm that the user is provided with controls required to construct and initiate background transfers.</li>
+<li>Confirm that a transfer begins when the control to begin a transfer is used.</li>
+<li>Confirm that there is a UI element that displays transfer progress info.</li>
+<li>Confirm that there is a way to cancel a transfer that's in progress.</li>
+<li>Confirm that the a transfer is canceled when the user indicates that it should be.</li>
+<li>Confirm that canceled transfers no longer appear in any UI elements used to track in-progress transfers.</li>
+</ol></td>
+</tr>
+<tr class="even">
+<td><p>Your app uses push notifications correctly to keep the user informed.</p></td>
+<td><p>Your app should use push notifications where appropriate. A push notification demonstrates itself to user via a toast notification or a tile change (in text, a number, or a picture) in the Windows&nbsp;8 Start experience.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Begin app activities that are known to elicit push notifications.</li>
+<li>Verify that notifications can be tapped or clicked for additional info.</li>
+<li>Review notifications for meaning and usefulness.</li>
+<li>Verify that notifications dismiss themselves after a period of time, if they're not interacted with.</li>
+<li>Verify that your app supports notifications for both small and wide tiles (where a wide tile is supported).</li>
+</ol>
+<p>For more info, see <a href="hh465460(v=win.10).html" data-linktype="external">Push notifications</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Your app provides a way to manage scheduled notifications.</p></td>
+<td><p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Look for a way to check any future scheduled notifications.</li>
+<li>Look for a way to delete future scheduled notifications.</li>
+</ol>
+<p></p>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>This test applies only to apps that use Scheduled Notifications. (for example, alarms or reminders).</p>
+</div>
+<div>
+&nbsp;
+</div>
+<p>For more info, see <a href="hh779722(v=win.10).html" data-linktype="relative-path">Scheduled Notifications</a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="language-and-localization">Language and localization</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test case</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Your app displays accurate info for all regional setting requirements.</p></td>
+<td><p>Regional info displayed by your app should align to the regional formatting selected by the current user.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Change the device region and language settings to a configuration supported by the app.</li>
+<li>Restart the device.</li>
+<li>Start your app.</li>
+<li>View as many UI elements as possible.</li>
+<li>Repeat for each supported region and language configuration.</li>
+</ol></td>
+</tr>
+<tr class="even">
+<td><p>Your app provides error messages that are contextual, user friendly, and not generic.</p></td>
+<td><p>Error messages should very clearly define what the error was and what next steps are required.</p>
+<p>Make sure that your app does not display empty pages. In situations where content is not available to display on a page, provide appropriate error or help text to the user.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Conduct usage exercises that result in an error message.</li>
+<li>Review the content of each message.</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>Error messages must not contain any code details or stack traces.</p>
+</div>
+<div>
+&nbsp;
+</div></td>
+</tr>
+<tr class="odd">
+<td><p>Your app provides accurate platform and app descriptors where applicable.</p></td>
+<td><p>Any references to the platform should correctly reference Windows&nbsp;8, and the app should reference itself accurately.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Access the <strong>Settings</strong> charm.</li>
+<li>Read any disclaimers, EULAs, or About text.</li>
+<li>Check links to external websites that contain app info.</li>
+</ol></td>
+</tr>
+<tr class="even">
+<td><p>Your app is fully localized to all languages it claims to support.</p></td>
+<td><p>Verify that all strings have changed (are localized) and no hard-coded strings are present in the app. Confirm that all strings are completely visible and are not truncated.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Change the region and language settings on the test device to a supported configuration for the app (for example, countries/regions where the app will be available).</li>
+<li>Restart the device.</li>
+<li>Start your app.</li>
+<li>View as many UI elements as possible.</li>
+<li>Check links to external websites, which may contain legal info that has not been localized.</li>
+</ol></td>
+</tr>
+<tr class="odd">
+<td><p>Your app UI uses appropriate font types and sizes.</p></td>
+<td><p>To make your app readable and appear consistent with broader Windows 8 design principles, confirm the use of the following font types and sizes:</p>
+<ul>
+<li><p>Use <strong>Segoe UI</strong> (the primary Windows typeface) for UI elements such as buttons and date pickers.</p></li>
+<li><p>Use <strong>Calibri</strong> for text that the user both reads and writes, such as email and chat.</p></li>
+<li><p>Use <strong>Cambria</strong> for larger blocks of text, such as for a magazine or RSS reader.</p></li>
+</ul>
+<p>For more info, see <a href="hh465442(v=win.10).html" data-linktype="external">Guidelines for fonts</a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="audio-and-video">Audio and video</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test case</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Your app continues music playback while in the background.</p></td>
+<td><p>If you develop a music app, it should enable users to listen to music while they work in other apps on the device.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start playing music in your app.</li>
+<li>Transition your app to the background.</li>
+<li>Start an app that doesn't use sound or music, leaving the app you're testing in the background.</li>
+<li>Observe background playback capabilities.</li>
+</ol>
+<p>For more info, see <a href="hh452787(v=win.10).html" data-linktype="external">Playing and previewing audio and video</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Your app correctly adjusts music playback volume for the duration of a voice call.</p></td>
+<td><p>If your music app is capable of playback while in the background, it should decrease playback volume, or pause music playback, for the duration of a voice call started in another app.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start music playback in your app.</li>
+<li>Transition your app to the background.</li>
+<li>Start any VoIP-enabled app.</li>
+<li>Initiate or receive a voice call.</li>
+<li>Observe audio levels of the music playback.</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>Reinforce this behavior by adding the correct <em>msAudioCategory</em> tag to your audio element.</p>
+</div>
+<div>
+&nbsp;
+</div>
+<p>For more info, see <a href="hh452787(v=win.10).html" data-linktype="external">Playing and previewing audio and video</a>.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Your Voice over IP (VoIP)-enabled app maintains normal volume levels for the duration of a voice call.</p></td>
+<td><p>This test case example is specific to the playback volume of a voice call when an app in the background is playing music.</p>
+<p>While the app in the background needs to lower the music playback volume, your Voice over IP (VoIP)-enabled app keeps audio levels normal during voice calls.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start any music app and start playing music.</li>
+<li>Transition the music app to the background.</li>
+<li>Start your app.</li>
+<li>Start a voice call and observe volume levels.</li>
+</ol>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>Reinforce this behavior by adding the correct <em>msAudioCategory</em> tag to your audio element.</p>
+</div>
+<div>
+&nbsp;
+</div>
+<p>For more info, see <a href="hh452787(v=win.10).html" data-linktype="external">Playing and previewing audio and video</a>.</p></td>
+</tr>
+<tr class="even">
+<td><p>Your app enables the user to adjust audio playback volume using the volume control.</p></td>
+<td><p>Your app should provide audio controls that allow the user to affect playback progress and volume levels. However, if the app doesn't support this functionality, the buttons should be disabled.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Example test</strong></p>
+<ol>
+<li>Start your app.</li>
+<li>Begin audio playback.</li>
+<li>Adjust the volume control.</li>
+<li>Use next and previous track controls.</li>
+</ol>
+<p>For more info, see <a href="hh452787(v=win.10).html" data-linktype="external">Playing and previewing audio and video</a>.</p></td>
+</tr>
+</tbody>
+</table>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn275879(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn275879(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn275879(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

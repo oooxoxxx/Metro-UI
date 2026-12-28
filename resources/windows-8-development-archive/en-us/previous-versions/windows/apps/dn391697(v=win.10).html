@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan for performance - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Performance</span><span class="oa-sep">&rsaquo;</span><a href="hh750312(v=win.10).html">Performance</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">Performance</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750312(v=win.10).html">Performance</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994633(v=win.10).html">General best practices for performance</a></li><li><a class="oa-a oa-current" href="dn391697(v=win.10).html" aria-current="page">Plan for performance</a></li><li><a class="oa-a" href="hh465194(v=win.10).html">Best practices using JavaScript</a></li><li><a class="oa-a" href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Plan for performance</h1>
+<p>Slow, unresponsive, battery-intensive app experiences are among the biggest causes of user frustration. Apps that are fast, responsive, and battery-aware can help keep users satisfied and engaged. As you plan your Windows Store apps, be sure to keep performance in mind.</p>
+<p>Performance is a feature that should be planned for, designed, and tested, just like your apps' other features. Follow this process to help plan your apps for performance.</p>
+<ol>
+<li>Set performance goals for your apps.</li>
+<li>Design for performance.</li>
+<li>Instrument your apps for performance.</li>
+<li>Test and measure your apps against your performance goals.</li>
+<li>Iterate and improve your apps' designs based on the results of your performance tests.</li>
+</ol>
+<p>Here are the details for each of this process's steps.</p>
+<h2 id="set-app-performance-goals">Set app performance goals</h2>
+<p>Your apps' performance goals should be specific and measurable. To make these goals specific, it may be helpful to think about how fast, fluid, and efficient your apps can be: how long it takes users to complete their tasks in your apps, how responsive your apps are in responding to user interactions, and how well your apps conserve battery life.</p>
+<h3 id="fast">Fast</h3>
+<p>One starting approach is to think of the acceptable time ranges for users to complete their tasks in your apps. We call these time ranges <em>interaction classes</em>. For each of these interaction classes, you could assign for example a label, a perceived user sentiment, a target time period, and a maximum time period. Here are some suggested interaction classes with examples for each.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Interaction class label</th>
+<th>User perception</th>
+<th>Target</th>
+<th>Maximum</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fast</td>
+<td>Minimally noticeable delay</td>
+<td>100 milliseconds</td>
+<td>200 milliseconds</td>
+<td>Bring up the app bar; press a button (first response)</td>
+</tr>
+<tr class="even">
+<td>Typical</td>
+<td>Quick, but not fast</td>
+<td>300 milliseconds</td>
+<td>500 milliseconds</td>
+<td>Resize; semantic zoom</td>
+</tr>
+<tr class="odd">
+<td>Responsive</td>
+<td>Not quick, but feels responsive</td>
+<td>500 milliseconds</td>
+<td>1 second</td>
+<td>Navigate to a different page; resume the app from a suspended state</td>
+</tr>
+<tr class="even">
+<td>Launch</td>
+<td>Competitive experience</td>
+<td>1 second</td>
+<td>3 seconds</td>
+<td>Launch the app for the first time or after it has been previously terminated</td>
+</tr>
+<tr class="odd">
+<td>Continuous</td>
+<td>No longer feels responsive</td>
+<td>500 milliseconds</td>
+<td>5 seconds</td>
+<td>Download a file from the Internet</td>
+</tr>
+<tr class="even">
+<td>Captive</td>
+<td>Long; user could switch away</td>
+<td>500 milliseconds</td>
+<td>10 seconds</td>
+<td>Install multiple apps from the Windows Store</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>After you have a set of interaction classes, you could assign them to your apps' performance scenarios. For each scenario, you could assign for example the app's point-in-time reference, a portion of the user experience, and an interaction class. Here are some suggested performance scenarios for an example food and dining app.</p>
+<p>Scenario</p>
+<p>Time point</p>
+<p>User experience</p>
+<p>Interaction class</p>
+<p>Navigate to recipe page</p>
+<p>First response</p>
+<p>Page transition animation started</p>
+<p>Fast (100-200 milliseconds)</p>
+<p>Responsive</p>
+<p>Ingredients list loaded; no images</p>
+<p>Responsive (500 milliseconds - 1 second)</p>
+<p>Visible complete</p>
+<p>All content loaded; images shown</p>
+<p>Continuous (500 milliseconds - 5 seconds)</p>
+<p>Search for recipe</p>
+<p>First response</p>
+<p>Search button clicked</p>
+<p>Fast (100 - 200 milliseconds)</p>
+<p>Visible complete</p>
+<p>List of local recipe titles shown</p>
+<p>Typical (300 - 500 milliseconds)</p>
+<p>&nbsp;</p>
+<p>After you have a set of performance scenarios, you'll be better able to test, analyze, and improve how fast your app is.</p>
+<h3 id="fluid">Fluid</h3>
+<p>For smooth user responsiveness, specific measurable performance goals for your apps can include:</p>
+<ul>
+<li>No screen redraw stops and starts (glitches).</li>
+<li>Screen animations happen at 60 frames per second (FPS), 16 milliseconds of CPU and graphics processing unit (GPU) work per frame.</li>
+<li>When a user pans your app, you should target presenting up to 3 to 6 pages of content per second.</li>
+</ul>
+<h3 id="efficient">Efficient</h3>
+<p>For efficiency, specific measurable performance goals for your apps can include:</p>
+<ul>
+<li>Maximum memory usage at or below a specified CPU percentage and memory in megabytes at all times.</li>
+<li>Whenever the user isn't using the app, the CPU and disk percentages stay at zero.</li>
+</ul>
+<h3 id="reduce-battery-consumption">Reduce battery consumption</h3>
+<p>Most of the performance work you do naturally reduces the amount of power your app consumes. The CPU is a major consumer of battery power on devices, even at low utilization. Windows&nbsp;8 tries to keep the CPU in a low power state when it is idle, but activates it every time you schedule work. You can further reduce your app's consumption of battery power by ensuring that your app doesn't have timers unnecessarily schedule work on the CPU when it is idle. For example, an app might poll for data from web services and sensors (such as the Global Positioning Systems (GPS)). Consider battery consumption when deciding how often you poll for data.</p>
+<p>This is also an important consideration for animations that require constant updates to the screen and keep the CPU and graphics pipeline active. Animations can be an effective in delivering a great user experience, but make a conscious choice about when you use them. This is particularly important for data-driven apps where the user may be looking at your app but not interacting with it. For example, a user may spend a while looking at content in a news reader or photo viewer without interacting with the app. It can also be wasteful to use animations in snap mode because the user is not giving the app their full attention.</p>
+<p>Many apps connect to web services to get new info for the user. Reducing the frequency at which you poll for new info can improve your battery consumption.</p>
+<h3 id="reduce-memory-consumption">Reduce memory consumption</h3>
+<p>Reducing memory helps avoid sluggishness and is even more important for Windows Store apps because of the Process Lifetime Management (PLM) system. The PLM system determines which apps to terminate, in part, by the app's memory footprint. By keeping your app's memory footprint low, you reduce the chance of it getting terminated when it is not being used. For example, you can reduce your app’s memory footprint by releasing unnecessary resources such as images on suspend.</p>
+<p>The PLM system may also choose to swap out your app to disk, and swap it back into memory the next time it is switched to. If you lower the memory footprint of your app, it will resume faster.</p>
+<p>After you have your performance goals, you can use them to help influence your app's design.</p>
+<h2 id="design-for-performance">Design for performance</h2>
+<p>As you design your app, keep your performance goals in mind. Using our example food and dining app, after the user navigates to the recipe page, you might use <a href="hh780657(v=win.10).html" data-linktype="relative-path">virtualization</a> as a technique to more quickly load the initial ingredients list but not display any accompanying images until later. Here are some other areas to consider.</p>
+<h3 id="multiple-pages-of-content">Multiple pages of content</h3>
+<p>For displaying multiple pages of content, performance design and coding techniques include:</p>
+<ul>
+<li>Use virtualization for lists and grids, with constant-sized items, whenever possible. For details, see <a href="hh780657(v=win.10).html" data-linktype="relative-path">Using virtualization with a list or grid</a>.</li>
+<li>Develop apps for only the first page of UI to be responsive. Don't load additional UI until the user needs it.</li>
+<li>Schedule lower-priority work for later. For details, for Windows Store apps using JavaScript, see the <a href="dn301978(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Utilities.Scheduler</strong></a> namespace and the <a href="https://go.microsoft.com/fwlink/p/?linkid=317475" data-linktype="external">HTML Scheduler Sample</a>. For Windows Store apps using C++, C#, or Visual Basic, see <a href="hh464924(v=win.10).html" data-linktype="relative-path">Asynchronous programming</a>, the <a href="https://msdn.microsoft.com/en-us/library/BR209054" data-linktype="external"><strong>Dispatcher</strong></a> property, the <a href="https://msdn.microsoft.com/en-us/library/BR208211" data-linktype="external"><strong>CoreDispatcher</strong></a> class, and the <a href="https://go.microsoft.com/fwlink/p/?linkid=317476" data-linktype="external">Multiple Views Sample</a>.</li>
+<li>Collapse content until the user needs it. For details, for Windows Store apps using JavaScript, see <a href="https://msdn.microsoft.com/en-us/library/Hh996834" data-linktype="external"><strong>display</strong></a> property for <code>display:none</code>. For Windows Store apps using C++, C#, or Visual Basic, see the <a href="https://msdn.microsoft.com/en-us/library/BR208992" data-linktype="external"><strong>Visibility</strong></a> property for <strong>Collapsed</strong>.</li>
+</ul>
+<h3 id="rich-visuals-and-functionality">Rich visuals and functionality</h3>
+<p>For displaying rich visuals and functionality, performance design and coding techniques include:</p>
+<ul>
+<li>Defer loading UI and code as much as possible.</li>
+<li>Use <em>code-free</em>&nbsp;UI—large portions of hard-coded HTML or Extensible Application Markup Language (XAML) that the runtime can load in batches—whenever possible.</li>
+<li>Identify distinct functionality for your app and load minimal elements whenever possible.</li>
+<li>Display portions of the UI to users in multiple stages.</li>
+<li>Images you load should be loaded at a size that is appropriate for the view in which you are presenting it, using the <a href="https://msdn.microsoft.com/library/br227210" data-linktype="external"><strong>GetThumbnailAsync</strong></a> method.</li>
+<li>For animations in Windows Store apps using JavaScript, use <a href="https://msdn.microsoft.com/en-us/library/Hh673530" data-linktype="external">Cascading Style Sheets (CSS) Animations</a>, the <a href="br229780(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.Animation</strong></a> namespace, or both. See also the <a href="https://go.microsoft.com/fwlink/p/?linkid=317479" data-linktype="external">HTML animation library sample</a>.</li>
+<li>For Windows Store apps using JavaScript, position UI components with HTML and CSS, avoiding inline layout such as the <a href="https://msdn.microsoft.com/en-us/library/Hh780110" data-linktype="external"><strong>offsetWidth</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh780106" data-linktype="external"><strong>offsetHeight</strong></a> properties.</li>
+<li>For Windows Store apps using C++, C#, or Visual Basic, use XAML theme transitions and animations. For details, see <a href="https://go.microsoft.com/fwlink/p/?linkid=317478" data-linktype="external">Fast and fluid animations in your Windows Store app</a> and the <a href="https://go.microsoft.com/fwlink/p/?linkid=317480" data-linktype="external">XAML personality animations sample</a>.</li>
+</ul>
+<h3 id="live-content">Live content</h3>
+<p>For displaying live content, performance design and coding techniques include:</p>
+<ul>
+<li>Identify content freshness goals. For example, is the goal to refresh content every few seconds? Or is refreshing content every few minutes, every few hours, or even once a day an acceptable user experience?</li>
+<li>Cache content whenever possible. For more info, see:
+<ul>
+<li>For Windows Store apps using JavaScript, see the <a href="https://msdn.microsoft.com/en-us/library/Hh673545" data-linktype="external">Application Cache API</a>.</li>
+<li>The <code>Cache-Control</code> header. For details, see the <a href="https://msdn.microsoft.com/en-us/library/Dn305296" data-linktype="external"><strong>CacheControl</strong></a> property and the <a href="https://go.microsoft.com/fwlink/p/?linkid=317538" data-linktype="external">HttpClient sample</a>.</li>
+<li>The <a href="https://msdn.microsoft.com/library/br241621" data-linktype="external"><strong>LocalFolder</strong></a> and <a href="https://msdn.microsoft.com/library/br241622" data-linktype="external"><strong>LocalSettings</strong></a> properties.</li>
+</ul>
+</li>
+<li>When caching content isn't possible, show a responsive UI as quickly as possible—a UI that users can navigate, but shows some indication to the user that the app is still trying to load some content.</li>
+<li>Transition from cached to live content in a way that is not jarring to the user. For example, the app won't change the position of content under the user's finger as the app loads live content.</li>
+<li>Prefetch content. For details, see:
+<ul>
+<li>For automatic prefetching, see the <a href="https://msdn.microsoft.com/en-us/library/Dn279042" data-linktype="external"><strong>ContentPrefetcher</strong></a> class.</li>
+<li>For manual prefetching, see the <a href="https://msdn.microsoft.com/en-us/library/BR224847" data-linktype="external"><strong>Windows.ApplicationModel.Background</strong></a> namespace and the <a href="https://msdn.microsoft.com/en-us/library/Hh700517" data-linktype="external"><strong>MaintenanceTrigger</strong></a> class.</li>
+</ul>
+</li>
+</ul>
+<h3 id="app-launch">App launch</h3>
+<p>For launching apps, performance design and coding techniques include:</p>
+<ul>
+<li>Defer the app's splash screen, and don't extend the app's splash screen unless necessary. For details, see <a href="https://go.microsoft.com/fwlink/p/?linkid=317595" data-linktype="external">Creating a fast and fluid app launch experience</a>. See also <a href="hh700390(v=win.10).html" data-linktype="external">How to extend the splash screen (Windows Store apps using JavaScript)</a> and <a href="hh868191(v=win.10).html" data-linktype="relative-path">How to extend the splash screen (Windows Store apps using C++, C#, or Visual Basic)</a>.</li>
+<li>Disable animations that occur immediately after the splash screen is dismissed, as these will only lead to a perception of delay in app launch time. For details on Windows Store apps using JavaScript, see the <a href="hh779759(v=win.10).html" data-linktype="relative-path"><strong>disableAnimations</strong></a> function.</li>
+</ul>
+<h3 id="app-resume">App resume</h3>
+<p>For resuming apps, performance design and coding techniques include:</p>
+<ul>
+<li>Transition smoothly from cached to live content in a way that is not jarring to the user. For example, the app won't change the position of content under the user's finger as the app loads live content.</li>
+<li>Don't relaunch the app or reanimate content.</li>
+<li>Higher memory usage translates into slower app resumes. Manage your app's memory as follows:
+<ul>
+<li>Reduce your code's working set.</li>
+<li>Avoid memory leaks by unregistering event handlers and dereferencing visual elements whenever possible.</li>
+<li>For Windows Store apps using JavaScript, use the <a href="https://msdn.microsoft.com/en-us/library/Hh453196" data-linktype="external"><strong>createObjectUrl</strong></a> method and <a href="https://msdn.microsoft.com/en-us/library/Hh972612" data-linktype="external"><strong>oneTimeOnly</strong></a> property.</li>
+<li>If possible, avoid creating hybrid apps that use both HTML/JavaScript and XAML to minimize circular references.</li>
+</ul>
+</li>
+</ul>
+<h3 id="app-resizing-and-rotating">App resizing and rotating</h3>
+<p>For resizing and rotating apps, performance design and coding techniques include:</p>
+<ul>
+<li>For Windows Store apps using C++, C#, or Visual Basic use the <a href="https://msdn.microsoft.com/en-us/library/BR209021" data-linktype="external"><strong>VisualStateManager</strong></a> class.</li>
+<li>For Windows Store apps using JavaScript, use HTML/CSS instead of JavaScript as much as possible.</li>
+<li>Complete only required work immediately, deferring intensive app work until later—your app has between 200 and 800 milliseconds to complete work before the user sees your app's UI in a cropped state.</li>
+</ul>
+<h3 id="panning-content">Panning content</h3>
+<p>For panning through content, performance design and coding techniques include:</p>
+<ul>
+<li>Plan for 3 to 6 pages per second of user panning.</li>
+<li>Virtualize large sets of items. For details, see <a href="hh780657(v=win.10).html" data-linktype="relative-path">Using virtualization with a list or grid</a>.</li>
+<li>Use project templates with the lowest number of elements that you can.</li>
+<li>Render content in multiple stages.</li>
+</ul>
+<p>Note that as you go, you may discover that there are other general performance-related design considerations that don't match up to any of these performance scenarios. For example, what happens if the device has an intermittent wireless connection, has a slower dial-up connection, or has no Internet connection at all? In the case of our example food and dining app, one approach may be to cache the accompanying images after they are initially downloaded. For other techniques, see <a href="https://msdn.microsoft.com/en-us/library/Hh452974" data-linktype="external">Connection usage data</a>.</p>
+<p>With your performance-related designs in place, you can start coding your app.</p>
+<h2 id="instrument-for-performance">Instrument for performance</h2>
+<p>As you code your app, you can add code that logs messages and events at certain points while your app runs. Later, when you're testing your app, you can use tools such as Windows Performance Recorder and Windows Performance Analyzer (both are included in the <a href="https://msdn.microsoft.com/en-us/library/Hh162945" data-linktype="external">Windows Performance Toolkit</a>) to create and view a report about your app's performance. In this report, you can look for these messages and events to help you more easily analyze the report's results.</p>
+<p>The Windows Runtime provides logging APIs, backed by <a href="https://msdn.microsoft.com/en-us/library/Bb968803" data-linktype="external">Event Tracing for Windows (ETW)</a>, that together offer a rich event logging and tracing solution for Windows Store apps. The APIs, which are part of the <a href="https://msdn.microsoft.com/library/br206677" data-linktype="external"><strong>Windows.Foundation.Diagnostics</strong></a> namespace, include the <a href="https://msdn.microsoft.com/en-us/library/Dn264138" data-linktype="external"><strong>FileLoggingSession</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Dn264195" data-linktype="external"><strong>LoggingActivity</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Dn264202" data-linktype="external"><strong>LoggingChannel</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/Dn264217" data-linktype="external"><strong>LoggingSession</strong></a> classes.</p>
+<p>To log a message in the report at a specific point while the app is running, create a <strong>LoggingChannel</strong> object, and then call the object's <a href="https://msdn.microsoft.com/en-us/library/Dn264208" data-linktype="external"><strong>LogMessage</strong></a> method, like this.</p>
+<pre><code class="lang-csharp">// using Windows.Foundation.Diagnostics;
+// ...
+
+LoggingChannel myLoggingChannel = new LoggingChannel("MyLoggingChannel");
+
+myLoggingChannel.LogMessage(LoggingLevel.Information, "Here's my logged message.");
+
+// ...
+</code></pre>
+<p>To log start and stop events in the report over a period of time while the app is running, create a <strong>LoggingActivity</strong> object, and then call the object's <a href="https://msdn.microsoft.com/en-us/library/Dn264198" data-linktype="external"><strong>LoggingActivity</strong></a> constructor, like this.</p>
+<pre><code class="lang-csharp">// using Windows.Foundation.Diagnostics;
+// ...
+
+LoggingActivity myLoggingActivity;
+
+// myLoggingChannel is defined and initialized in the previous code example.
+using (myLoggingActivity = new LoggingActivity("MyLoggingActivity"), myLoggingChannel))
+{   // After this logging activity starts, a start event is logged.
+    
+    // Add code here to do something of interest.
+    
+}   // After this logging activity ends, an end event is logged.
+
+// ...
+</code></pre>
+<p>For more examples, see the <a href="https://code.msdn.microsoft.com/windowsapps/loggingsession-sample-ccd52336" data-linktype="external">LoggingSession sample</a> and <a href="https://code.msdn.microsoft.com/windowsapps/fileloggingsession-sample-2bc103d9" data-linktype="external">FileLoggingSession sample</a>.</p>
+<p>After you've instrumented your app's code, you can test and measure your app's performance.</p>
+<h2 id="test-and-measure-against-performance-goals">Test and measure against performance goals</h2>
+<p>After you've instrumented your app, use the following techniques and tools to test how your app stacks up against your original performance goals:</p>
+<ul>
+<li>Test against a wide variety of hardware configurations that you think users will have, including all-in-one and desktop PCs, laptops and ultrabooks, and tablets.</li>
+<li>Test against a wide variety of screen sizes that you think users will have. Note that while wider screen sizes can show much more content, bringing in all of that extra content can have a negative impact performance.</li>
+<li>Eliminate as many random testing variables as you can. For example:
+<ul>
+<li>Turn off background apps on the testing device. To do this, in Windows, select the <strong>Settings</strong> charm &gt; <strong>Change PC settings</strong> &gt; <strong>PC and devices</strong>. Select each active app in the <strong>Lock screen apps</strong> area, and select <strong>Don't show quick status here</strong>.</li>
+<li>Create native code images on the testing device for Windows Store apps built for Windows using C# or Visual Basic. To do this, Windows, from the <strong>Desktop</strong>, open <strong>Action Center</strong>. In the <strong>Maintenance</strong> area, under <strong>Automatic Maintenance</strong>, select <strong>Start maintenance</strong>.</li>
+<li>Run the app multiple times to help eliminate random testing variables and help ensure consistent measurements.</li>
+</ul>
+</li>
+<li>Test for reduced battery consumption. When you create an app, be aware that the type of computer that your users have might have significantly less power than your development environment. Windows&nbsp;8 was designed with low power devices, such as tablets, in mind. Also, Windows&nbsp;RT uses these same design principles to take advantage of the low power consumption characteristics of ARM-based platforms. Windows Store apps need to do their part to ensure that they perform well on these devices. Operations that seem to run fast on your development machine can have a big impact to the user-experience on a low power device. As a heuristic, expect that a low power device is about 4 times slower than a desktop computer, and set your goals accordingly.</li>
+<li>Use a combination of toolsets like Microsoft Visual Studio and Windows Performance Analyzer to measure app performance. Visual Studio is designed to provide app-focused analysis, such as source code linking. Windows Performance Analyzer is designed to provide system-focused analysis, such as providing system info, info about touch manipulation events, and info about disk input/output (I/O) and GPU cost. Both toolsets provide trace capture and export, and can reopen shared and post-mortem traces.</li>
+<li>Before you submit your app to the Windows Store for certification, be sure to incorporate into your test plans the performance-related test cases as described in the "Performance tests" section of <a href="jj657973(v=win.10).html" data-linktype="relative-path">Windows App Certification Kit tests</a> and in the "Performance and stability" section of <a href="dn275879(v=win.10).html" data-linktype="relative-path">Windows Store app test cases</a>.</li>
+</ul>
+<h2 id="iterate-and-improve-app-design-based-on-performance-test-results">Iterate and improve app design based on performance test results</h2>
+<p>After you analyze your performance test results, determine if any changes are needed, for example:</p>
+<ul>
+<li>Should you change any of your existing app performance goals?</li>
+<li>Should you change any of your current design decisions?</li>
+<li>Should you add, remove, or change any of your instrumentation in the code?</li>
+</ul>
+<p>If any changes are needed, go back through the start of this process and iterate.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465427" data-linktype="external">Plan your app</a></p>
+<p><a href="hh750312(v=win.10).html" data-linktype="relative-path">Performance (Windows Store apps)</a></p>
+<p><a href="hh994633(v=win.10).html" data-linktype="relative-path">General best practices for performance</a></p>
+<p><a href="hh465194(v=win.10).html" data-linktype="relative-path">Performance best practices for Windows Store apps using JavaScript</a></p>
+<p><a href="hh750313(v=win.10).html" data-linktype="relative-path">Performance best practices for Windows Store apps using C++, C#, or Visual Basic</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn391697(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn391697(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn391697(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

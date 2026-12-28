@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using ListView - Using ListView (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Performance</span><span class="oa-sep">&rsaquo;</span><a href="hh750312(v=win.10).html">Performance</a><span class="oa-sep">&rsaquo;</span><a href="hh465194(v=win.10).html">Best practices using JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">Performance</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750312(v=win.10).html">Performance</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994633(v=win.10).html">General best practices for performance</a></li><li><a class="oa-a" href="dn391697(v=win.10).html">Plan for performance</a></li><li><a class="oa-a oa-ancestor" href="hh465194(v=win.10).html">Best practices using JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="hh781223(v=win.10).html">The platform</a></li><li><a class="oa-a" href="hh849088(v=win.10).html">Reducing your app's loading time</a></li><li><a class="oa-a" href="hh781217(v=win.10).html">Executing code</a></li><li><a class="oa-a" href="hh781221(v=win.10).html">Optimizing your app's lifecycle</a></li><li><a class="oa-a" href="hh781219(v=win.10).html">Writing efficient JavaScript</a></li><li><a class="oa-a" href="hh781225(v=win.10).html">Working with state efficiently</a></li><li><a class="oa-a" href="hh781216(v=win.10).html">Accessing the file system efficiently</a></li><li><a class="oa-a" href="hh781220(v=win.10).html">Managing layout efficiently</a></li><li><a class="oa-a" href="hh848311(v=win.10).html">Audio and video performance</a></li><li><a class="oa-a" href="hh849087(v=win.10).html">Animating</a></li><li><a class="oa-a" href="hh781218(v=win.10).html">Handling user input</a></li><li><a class="oa-a oa-current" href="hh781224(v=win.10).html" aria-current="page">Using ListView</a></li><li><a class="oa-a" href="jj553524(v=win.10).html">Performance Analyzer for Windows Runtime apps using JavaScript</a></li><li><a class="oa-a" href="dn391693(v=win.10).html">Tool: Visual Studio</a></li><li><a class="oa-a" href="dn391695(v=win.10).html">Tool: Windows Performance Toolkit</a></li></ul></li><li><a class="oa-a" href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Using ListView (HTML)</h1>
+<p>The <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> control can present items in a vertical or horizontal list and lets users select and manipulate individual items. The control works with a data source and a template that you define to convert the data items into their visual representation. This topic describes some aspects of the <strong>ListView</strong> control tthat you can tweak to improve performance.</p>
+<h2 id="list-performance">List performance</h2>
+<p>When working with a <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> control, there are a few places you can tweak to improve performance, including:</p>
+<ul>
+<li>Initialization – the time from when the control is created to items shown on screen</li>
+<li>Touch panning – the ability to pan the control by touch and having the UI keep up with the touch gestures</li>
+<li>Scrolling – the ability to use the mouse or keyboard to scroll the control and update the view</li>
+<li>Interaction for selecting, adding &amp; deleting items</li>
+</ul>
+<p>The <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> control depends on the app to supply the data sources and templating functionality to customize the control for that app. How those work with the <strong>ListView</strong> implementation has a large impact on the overall performance.</p>
+<h2 id="optimize-your-data-source">Optimize your data source</h2>
+<p>You use an <a href="br211786(v=win.10).html" data-linktype="relative-path"><strong>IListDataSource</strong></a> to provide the <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> with data. The <strong>IListDataSource</strong> can work with a range of sources of data, and can support virtualization, editing, and change notifications. The IListDataSource can obtain data from asynchronous and synchronous data sources.</p>
+<h2 id="synchronous-data-sources-bindinglist">Synchronous data sources (Binding.List)</h2>
+<p>A synchronous data source is one that already has all the data available, ready to be returned or is interfacing with a near-instant source of data, such as a native component exposed with a Windows Runtime API. The Windows Library for JavaScript includes a built-in data source, <a href="hh700774(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Binding.List</strong></a>, which accesses an in-memory array of data. Provided that the data set isn't too large, <strong>WinJS.Binding.List</strong> is the easiest way to supply data to the <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> control. Because the data for <strong>WinJS.Binding.List</strong> is stored in a JavaScript array, it does not scale well to very large data sets, and you should consider a custom datasource if you have more than a few thousand items. A custom data source can be synchronous and return its results immediately, but this works well only when the results are truly immediately available. The <strong>ListView</strong> and data source code are mostly executed on the main UI thread, and synchronous data source operations block the UI thread, preventing the application from responding to the users and appearing to be hung. Therefore, if there is any chance that the data is not immediately available, access the data asynchronously.</p>
+<h2 id="working-with-asynchronous-data-sources">Working with asynchronous data sources</h2>
+<p>To use the <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> control to display a custom source of data, you can create an object, known as a custom data source, that provides the logic to provide the data to the <strong>ListView</strong> control. The <strong>ListView</strong> uses two interfaces to obtain data: <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> and <a href="br211786(v=win.10).html" data-linktype="relative-path"><strong>IListDataSource</strong></a>. To create a custom data source, you :</p>
+<ul>
+<li>Create an object that implements the <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> interface.</li>
+<li>Create an object that inherits from <a href="hh701413(v=win.10).html" data-linktype="relative-path"><strong>VirtualizedDataSource</strong></a> and pass it your <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> object. <strong>VirtualizedDataSource</strong> implements the <a href="br211786(v=win.10).html" data-linktype="relative-path"><strong>IListDataSource</strong></a> interface for you.</li>
+</ul>
+<p>(For complete instructions, see <a href="hh770849(v=win.10).html" data-linktype="external">How to create a custom data source</a>.)</p>
+<p>This is the easiest way to implement a custom data source for use with <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a>. The next sections describe how to improve performance when developing the data source.</p>
+<h2 id="optimize-batches">Optimize batches</h2>
+<p>The main way for the <a href="br211786(v=win.10).html" data-linktype="relative-path"><strong>IListDataSource</strong></a> to retrieve items from the <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> is to use these functions:</p>
+<ul>
+<li><a href="br211867(v=win.10).html" data-linktype="relative-path"><strong>Promise</strong></a><a href="br212572(v=win.10).html" data-linktype="relative-path"><strong>itemsFromIndex</strong></a>(<em>index</em>, <em>countBefore</em>, <em>countAfter</em>)</li>
+<li><a href="br211867(v=win.10).html" data-linktype="relative-path"><strong>Promise</strong></a><a href="br212573(v=win.10).html" data-linktype="relative-path"><strong>itemsFromKey</strong></a>(<em>key</em>, <em>countBefore</em>, <em>countAfter</em>)</li>
+</ul>
+<p>These methods retrieve a set of items. They request a specific item by index or key, and ask for a batch of records to either side of the requested item. Treat <em>countBefore</em> and <em>countAfter</em> as estimates. The <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> can supply more or fewer records than requested, if that's the more efficient way for it to fetch data. The methods return a <strong>IListDataAdapter</strong> for an <a href="br212548(v=win.10).html" data-linktype="relative-path"><strong>IFetchResult</strong></a> object that contains an array of records and additional metadata. If additional data is supplied, then it is usually cached by the <a href="br211786(v=win.10).html" data-linktype="relative-path"><strong>IListDataSource</strong></a> for later use. If less data is supplied, then it passes the data it obtained back to the control (typically to render) and then makes subsequent requests for the data that it still needs.</p>
+<p>Here are some examples of how an <a href="br211786(v=win.10).html" data-linktype="relative-path"><strong>IListDataSource</strong></a> might call <a href="br212572(v=win.10).html" data-linktype="relative-path"><strong>itemsFromIndex</strong></a>:</p>
+<ul>
+<li><p>itemsFromIndex(0,0,1) – minimum batch size</p>
+<p>This is a request for 2 items starting at index 0. If the <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> is interfacing with a web service, then it may not be efficient to fetch only two records. So the data adapter may fetch records 0 to 9 from the web service, and hand them back. The <strong>IListDataAdapter</strong> will cache the additional 8 records in case they are requested later.</p>
+</li>
+<li><p>itemsFromIndex(40,1,200) – maximum batch size</p>
+<p>This is a request for items 39 to 240. Fetching 201 items may cause a long delay while the server (or other source) calculates the data for the request. In this case, the <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> might limit the results to batches of no more than 50 records at a time.</p>
+</li>
+<li><p>itemsFromIndex(40,1,200) – paged-based sources</p>
+<p>We still reques items 39 to 240. But imagine that the data source is designed to return items based on a page-based model. Assuming the pages are 50 records each. Then the request t doesn't cleanly match the page boundaries. The <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> must return the record at the index (in this case 40) so it must access the first page (0 – 49). It can return the records from just that page, or it can include results from multiple pages.</p>
+</li>
+</ul>
+<p>As can you can see from these requests, it's common to ask the <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> for a small overlap of records compared to previous requests. The reason for the overlap is to help detect cases where items are inserted or deleted from the set of data between requests. It is better to supply the data, but if it's not supplied the overlap should not be automatically re-requested.</p>
+<h2 id="incremental-count">Incremental count</h2>
+<p><a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> requires a count of the records in the data set so that it knows where to set the bounds for scrolling. It may not always be possible for the data source to have an accurate count of items, particularly if the count takes time to calculate. The <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> can estimate and return an inaccurate count to the <a href="br211786(v=win.10).html" data-linktype="relative-path"><strong>IListDataSource</strong></a>, and can then update that count over time by using one of these techniques:</p>
+<ul>
+<li>Specifying a new count as part of the response to requests for items</li>
+<li>Sending insert or delete notifications to signal that additional items have been discovered, or that the count is less than previously supplied.</li>
+</ul>
+<p>It's better to increment the count rather than to reduce it over time. If the a request is made for records and the <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> returns fewer records, with a lower count, and has not sent delete notifications, then the <a href="br211786(v=win.10).html" data-linktype="relative-path"><strong>IListDataSource</strong></a> will question where the records went, and will confirm the cached items are still valid by re-requesting them.</p>
+<h2 id="on-demand-fields-for-records">On-demand fields for records</h2>
+<p>Depending on your app, the records for items may have very large fields that can be supplied on demand. For example:</p>
+<ul>
+<li>An app might have thumbnail images for items stored as a binary <a href="https://msdn.microsoft.com/en-us/library/Hh453178" data-linktype="external"><strong>Blob</strong></a>.</li>
+<li>A blogging app may have separate fields where one represents the summary for an entry and the other, the complete text</li>
+</ul>
+<p>You might not want to include all the fields in the initial record fetches. Instead, you might use a separate call to supply this data as its needed. To get the best performance when updating your data, have the <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> use events or <a href="br211867(v=win.10).html" data-linktype="relative-path"><strong>Promise</strong></a> objects to supply that data rather than raising a changed notification for the record.</p>
+<p>A changed notification causes the item to be re-rendered and performs calculations to see if the location should be updated for grouped views.</p>
+<h2 id="updatingchanging-records">Updating/changing records</h2>
+<p>If the app needs to change records, it can make the changes inline or by replacing the entire record.</p>
+<ul>
+<li>If the <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> calls <a href="br212582(v=win.10).html" data-linktype="relative-path"><strong>IListDataNotificationHandler.changed</strong></a> to indicate that a record has changed, then it will force the entire record be re-rendered, and <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> will show a changed animation.</li>
+<li>Alternatively if the <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> maintains object identity, it can update the field in the data directly, but will need to inform the UI tier to update the visuals for the item. If using data binding, then making a change using <a href="br229801(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Binding.as</strong></a> will cause the UI to update automatically.</li>
+</ul>
+<p>This is a good technique to use for progressively updating the fields for an item. For example if your items represent images on the file system, and you wish to show a thumbnail preview of the image. Fetching the thumbnail may take time, so you may want to return the basic file data first, and then update the record with the thumbnail later.</p>
+<h2 id="asynchronous-fetch-patterns">Asynchronous fetch patterns</h2>
+<p>The <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> infrastructure was designed to minimize its use of the UI thread, especially while waiting for data. To provide a responsive user experience, use asynchronous methods whenever possible so that the <a href="br212603(v=win.10).html" data-linktype="relative-path"><strong>IListDataAdapter</strong></a> doesn't block the UI thread. Many data-retrieval APIs, such as <a href="https://msdn.microsoft.com/en-us/library/Hh453379" data-linktype="external"><strong>XMLHttpRequest</strong></a> (and the corresponding <a href="br229787(v=win.10).html" data-linktype="relative-path"><strong>WinJS.xhr</strong></a> wrapper function), file system APis, and Windows Runtime APIs are mostly asynchronous.</p>
+<p>If the data you need is supplied by a blocking synchronous API, give it an asynchronous wrapper. For example, call it from a Web Worker.</p>
+<h2 id="working-with-grouping">Working with grouping</h2>
+<p>The <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> can present items in groups. To enable grouping, <strong>ListView</strong> needs a separate data source that contains info about the groups and their sizes. (For more info, see <a href="hh465464(v=win.10).html" data-linktype="external">How to group items in a ListView</a>.) The <strong>ListView</strong> use the <a href="hh921585(v=win.10).html" data-linktype="relative-path"><strong>groupKey</strong></a> property of items to determine which group an item belongs to. It expects the data to be pre-sorted so that the items are presented contiguously for each group, and in group order.</p>
+<p>Grouping can present performance challenges when:</p>
+<ul>
+<li><p>Calculating the group info requires iterating over the items to retrieve their group data. <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> needs the info for any items on screen or in the off-screen buffer area. Part of the group information is the index of the first item in the group. If calculating the item offset requires iterating over the groups items, then that will cause a lot of data requests for items that are not technically required for the view. If it's using an asynchronous data source, and is in the middle of a large group, it might have to fetch a large number of records that are off-screen just to determine the group boundary.</p>
+</li>
+<li><p>When you use the <a href="br229690(v=win.10).html" data-linktype="relative-path"><strong>SemanticZoom</strong></a> control.</p>
+<p>It's common to use the <a href="br229690(v=win.10).html" data-linktype="relative-path"><strong>SemanticZoom</strong></a> with a grouped collection to enable users to quickly navigate the list. This often means using the list of groups as the zoomed-out view. If the app needs to iterate over all the items to form the zoomed-out view, then it will likely have performance challenges.</p>
+</li>
+<li><p>The data being retrieved from the back-end data source is not sorted and accessed in the same order as required for the grouped view.</p>
+<p>If the client app is required to re-sort the data, then it will not be able to perform effective data virtualization as it cannot depend on the order of the items being correct.</p>
+</li>
+<li><p>Items are inserted or updated.</p>
+<p>Item insertions and edits are more time consuming for a grouped list than for a non-grouped lists because the item data must be verified to determine if the changes also modify the group membership.</p>
+</li>
+</ul>
+<p>Grouping works best when the data can be retrieved pre-grouped, and when the data about the groups can be retrieved quickly and independently of the data items.</p>
+<h2 id="displaying-items-with-a-template-or-render-function">Displaying items with a Template or render function</h2>
+<p>The <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> relies on a renderer that you supply to convert the data records into HTML for output. The way that <strong>ListView</strong>, the data source, and the renderer work together is critical to the performance experience of startup and scrolling, and to a large extent governs the interactive feeling of the application. The time taken to display a page of data will depend on the complexity of the item rendering, the number of items being displayed (a product of the screen size and item size), the performance characteristics of the data source, and the target hardware.</p>
+<p>The way the app renders items can be optimized to improve the performance, or perception of performance of the app, by using techniques such as placeholders, element recycling, and progressive rendering.</p>
+<p>There are two ways of create a renderer: declare a <a href="br229723(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Binding.Template</strong></a>, or create a custom render function.</p>
+<h3 id="winjsbindingtemplate">WinJS.Binding.Template</h3>
+<p>To create a <a href="br229723(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Binding.Template</strong></a>, you use HTML markup to define a template for how an item is rendered. Within the template, you use data binding to associate properties of the HTML elements with fields in the data record.</p>
+<p>The template is simple to use, but doesn't provide much control over how items are rendered. The template has limited support for handling placeholders. Data binding is synchronous when the data is supplied. Using the <a href="br229723(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Binding.Template</strong></a> with a synchronous data source results in completely synchronous rendering.</p>
+<p>The template uses simple logic to detect whether items can be recycled, but it errs on the side of creating new items if there is a chance that recycling an item will present the wrong UI. For apps that contain complex items, data is supplied asynchronously, or if performance is a real concern, we recommend using a custom render function for the template instead.</p>
+<p>Starting with Windows&nbsp;8.1, the Windows Library for JavaScript 2.0 uses a more efficient system for processing <a href="br229723(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Binding.Template</strong></a> objects, and it significantly improves performance. With this system, data binding and control instantiation happens in a more fluid, parallel process rather than in series, as they did in Windows Library for JavaScript 1.0. If your code depends on the previous serial processing behavior, we recommend changing your code to take advantage of faster template processing. However, you can use the <a href="dn301969(v=win.10).html" data-linktype="relative-path"><strong>disableOptimizedProcessing</strong></a> property to restore the previous behavior if you can't change your code. For more info, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=321840" data-linktype="external">HTML&nbsp;<strong>ListView</strong> item templates sample</a> and the <a href="https://go.microsoft.com/fwlink/p/?linkid=321841" data-linktype="external">HTML&nbsp;<strong>ListView</strong> optimizing performance sample</a>.</p>
+<h3 id="custom-render-function">Custom render function</h3>
+<p>You can define custom render function for converting a data record into its HTML representation. The advantages of implementing a custom renderer are:</p>
+<ul>
+<li>It can perform customized element recycling.</li>
+<li>It can supply placeholder elements.</li>
+<li>It can render items progressively.</li>
+<li>It can make incremental requests for data, if needed.</li>
+</ul>
+<p>The render function takes these parameters:</p>
+<p><code>object renderItem(itemPromise, recycledElement) </code></p>
+<ul>
+<li><em>itemPromise</em>: a <a href="br212598(v=win.10).html" data-linktype="relative-path"><strong>IItemPromise</strong></a> for the data for the item to render. With a synchronous datasource, the <strong>IItemPromise</strong> is usually complete, but with an async datasource, it will complete at some time in the future.</li>
+<li><em>recycledElement</em> : the DOM from a previous item that can be reused to display new content.</li>
+</ul>
+<p>The render function must return either:</p>
+<ul>
+<li><p>The root element of a DOM tree for the item.</p>
+</li>
+<li><p>An object that contains these properties:</p>
+<ul>
+<li><code>element</code>: the root element of a DOM tree for the item, or a promise that when completed will return the root element for the item.</li>
+<li><code>renderComplete</code>: a <a href="br211867(v=win.10).html" data-linktype="relative-path"><strong>Promise</strong></a> that completes when the item is fully rendered.</li>
+</ul>
+</li>
+</ul>
+<p>The render function executes once for each item. Here's an example of a custom render function:</p>
+<pre><code class="lang-javascript">function renderItem(itemPromise, recycledElement) {
+    // bare minimal placeholder work - create element with class to give it a color and size.
+    // and placeholder * { display: none; } or innerHTML = '' or removeChild() to hide the previous ui.
+    if (!recycledElement) {
+        recycledElement = document.createElement('div');
+    }
+    recycledElement.className = 'placeHolder';
+    var renderComplete = itemPromise.then(function (item) {
+        // Really quick paint of data.
+        // If your placeholder logic above didn't clear innerHTML you do it here.
+        // It would be good if it just did like 2 dom operations.
+        Utilities.removeClassName(recycledElement, 'placeHolder');
+        recycledElement.innerHTML = '&lt;div class="title"&gt;' + item.data.title + '&lt;div&gt;';
+        return item.ready;
+    }).then(function (item) {
+        // This is where you do the more intense stuff
+        var imgEl = new Image();
+        // in css start img as opacity: 0;
+        recycledElement.appendChild(imgEl);
+        imgEl.addEventListener('load', function () { WinJS.UI.Animations.fadeIn(imgEl); }, false);
+        item.loadImage(item.data.someUrl, imgEl);
+    });
+    return { element: recycledElement, renderComplete: renderComplete };
+}
+</code></pre>
+<p>Using a custom render function instead of a <a href="br229723(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Binding.Template</strong></a> provides several advantages:</p>
+<ul>
+<li><p>You can use placeholders when data is not available</p>
+<p>The purpose of the render function is to create the HTML for an item, but if the data isn't available, then we don't want to block user interaction while we obtain it. For example, the data might not be available if the app is still loading or if the user is scrolling quickly. When the data isn't available, the render function can provide a placeholder DOM structure while it waits for its data. The HTML provided by the custom render function doesn't need to be static for the lifetime of the item, so the render function sets up callback functions that can update the HTML as data becomes available.</p>
+<p>The placeholder must be the same size as the final content and it must share the same root node. When populating the placeholder content, make as few changes to the DOM structure as possible to reduce the time it takes to lay out the item.</p>
+</li>
+<li><p>You can decide how to process the <a href="br212598(v=win.10).html" data-linktype="relative-path"><strong>IItemPromise</strong></a></p>
+<p>Because the data might not be synchronously available, the render function is given an promise (in the form of an <a href="br212598(v=win.10).html" data-linktype="relative-path"><strong>IItemPromise</strong></a>) for the data. When the promise completes, the data is passed to the <strong>IItemPromise</strong> object's <a href="hh770566(v=win.10).html" data-linktype="relative-path"><strong>then</strong></a> handler. This gives you the ability to decide how the render function returns its results:</p>
+<ul>
+<li><p>If the render function uses a placeholder, it can register a handler for the <a href="br212598(v=win.10).html" data-linktype="relative-path"><strong>IItemPromise</strong></a> that executes when the data is available. The renderer returns a placeholder immediately, and then uses the handler to update the HTML based on the data. For example, when enumerating the a list of files, it can show a placeholder for each file, and then update the placeholder with the filename as it becomes available.</p>
+</li>
+<li><p>If you want the render function to delay sending a result, it can return a <a href="br211867(v=win.10).html" data-linktype="relative-path"><strong>Promise</strong></a> for the HTML element and complete that promise once the <a href="br212598(v=win.10).html" data-linktype="relative-path"><strong>IItemPromise</strong></a> is complete. Here's an example:</p>
+<pre><code class="lang-javascript">function renderItem(itemPromise, recycledElement) {
+    // ignore the recycledElement to make the example simpler   
+    var element = document.createElement('div');
+    var complete = itemPromise.then(function (item) {
+        // wait for the data and form the structure for the item
+        element.innerHTML = '&lt;div class="title"&gt;' + item.data.title + '&lt;div&gt;';
+        return element;
+
+    return { element: complete, renderComplete: complete };
+}
+</code></pre>
+</li>
+</ul>
+</li>
+<li><p>You can decide how to recycle elements.</p>
+<p>It's generally faster to update the properties of an existing DOM tree rather than creating a new DOM tree from scratch. For many items, only a small portion of the markup that renders the data is specific to a particular item. You can take advantage of this by making the function recycle these DOM elements. For example, suppose the <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> is scrolling through a set of items. As it scrolls away from items, it removes them from the tree, and as it scrolls toward items, it creates new markup to represent them. Rather than destroying the DOM tree for the old items and creating new items from scratch, the renderer can recycle an old item's DOM tree and update its content to display the new item's data.</p>
+<p>Your render function opts into this capability by using the element supplied by the <em>recycledElement</em> parameter as the basis for the new item.</p>
+<p>If you use element recycling:</p>
+<ul>
+<li>Clear out the old item's info before using the recycled element as a placeholder.</li>
+<li>If the HTML for an item has conditional state based on the item data, be sure to reset it when it's recycled.</li>
+<li>When recycling elements, minimize structural changes to the DOM. If the <em>recycledElement</em> is not appropriate for re-use, then ignore it and create a new element from scratch, and the <em>recycledElement</em> will be garbage collected.</li>
+</ul>
+</li>
+<li><p>You can delay expensive work.</p>
+<p>Some items cost more to display. For example, if an app enumerates a set of pictures, then retrieving the name of an image is faster than fetching the image thumbnail. When scrolling quickly, prioritize fetching the basic data for each item over fetching the image data. If the item is scrolled off screen before the image can be fetched, you can cancel the retrieval.</p>
+<p>Similarly, if the items contain complex structures, such as embedded controls, you might want to delay that work until all the basic state has been handled. For these cases, the <a href="br212598(v=win.10).html" data-linktype="relative-path"><strong>IItemPromise</strong></a> provides a nested <a href="br211867(v=win.10).html" data-linktype="relative-path"><strong>Promise</strong></a> called ready that doesn't completed until the basic rendering of other items is finished. This <strong>Promise</strong> can be chained and used to a signal that it's time to perform the more time-consuming work. The ready <strong>Promise</strong> is usually completed after all the items in the view have had their item promises complete.</p>
+</li>
+<li><p>You can cancel work if its no longer required.</p>
+<p>If the renderer returns an object as it’s result, then one of the fields of the object is the <code>renderComplete</code><a href="br211867(v=win.10).html" data-linktype="relative-path"><strong>Promise</strong></a>. This <strong>Promise</strong> tells the <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> when it has completely finished rendering the item. The render function is responsible for completing the <strong>Promise</strong> after the render function completes all its work. If you use the ready <strong>Promise</strong>, the render function completes after the work performed by the ready <strong>Promise</strong> completes. Typically this <strong>Promise</strong> is formed by chaining together a set of <strong>Promise</strong> objects that will do the work in the renderer. The advantage of using a chain of <strong>Promise</strong> objects is that the <code>renderComplete</code><strong>Promise</strong> will be cancelled if the rendering of the item is no longer required. When a chain of <strong>Promise</strong> objects is cancelled, any functions in the chain that have not been executed will not run.</p>
+</li>
+</ul>
+<h3 id="cell-spanning-view">Cell-spanning view</h3>
+<p>When you set the <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> control's <a href="br211833(v=win.10).html" data-linktype="relative-path"><strong>layout</strong></a> property to use a <a href="br211751(v=win.10).html" data-linktype="relative-path"><strong>GridLayout</strong></a>, it can use the cell-spanning feature to display items of different sizes in the same list. Cell-spanned items must be integer multiples of the base size. For example, if the base size is 100 by 100 pixels, larger items might be 200 by 200 pixels, but not 150 by 200 pixels.</p>
+<p>The <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> determines the size of an item using:</p>
+<ul>
+<li>The <a href="hh758348(v=win.10).html" data-linktype="relative-path"><strong>itemInfo</strong></a> function, if it was supplied.</li>
+<li>Otherwise, the size of the element returned by the rendering function.</li>
+</ul>
+<p>When requesting data, the <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> uses the size of the common item to calculate the potential number of items that could be displayed; it uses this info to determine the number of items to request from the data source. Therefore, if the base size is set too small, the <strong>ListView</strong> will request more items than it actually needs. The <strong>ListView</strong> also uses a packing algorithm when displaying items that span cells. If the items have a range of sizes, it can take more time to compute item positioning, which makes layout passes take longer and degrades scrolling performance.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781224(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781224(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh781224(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

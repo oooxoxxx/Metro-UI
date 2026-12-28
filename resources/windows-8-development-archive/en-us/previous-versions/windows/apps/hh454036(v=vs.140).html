@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packaging apps - Packaging Universal Windows apps for Windows 10 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a oa-current" href="hh454036(v=vs.140).html" aria-current="page">Packaging apps</a><ul class="oa-lvl"><li><a class="oa-a" href="mt203806(v=vs.140).html">Install Universal Windows Apps with the WinAppDeployCmd tool</a></li></ul></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Packaging Universal Windows apps for Windows 10</h1>
+<p>&nbsp;</p>
+<p>To sell your Universal Windows app or distribute it to other users, you need to create an appxupload package for it. When you create the appxupload, another appx package will be generated to use for testing and sideloading. You can distribute your app directly by sideloading the appx package to a device. (<a href="https://go.microsoft.com/fwlink/?linkid=231020" data-linktype="external">What is sideloading?</a>).</p>
+<p>For Windows 10, you generate one package (.appxupload) that can be uploaded to the Windows Store. Your app is then available to be installed and run on any Windows 10 device.</p>
+<p>(If you need to create an app package for a Windows 8.1 app, go <a href="https://msdn.microsoft.com/library/windows/apps/xaml/mt203664.aspx" data-linktype="external">here</a>.)</p>
+<p>Here are the steps:</p>
+<ol>
+<li><p><a href="">Before packaging your app</a>: Follow these steps to make sure your application is ready to be packaged for store submission.</p>
+</li>
+<li><p><a href="">Configure an app package</a>: Use the manifest designer to configure the package. For example, add tile images and choose the orientations that your app supports.</p>
+</li>
+<li><p><a href="">Create an app package</a>: Use the wizard in Visual Studio and then certify your package with the Windows App Certification Kit.</p>
+</li>
+<li><p><a href="">Sideload your app package</a>: After sideloading your app to a device, you can test it works correctly.</p>
+</li>
+</ol>
+<p>Once you’ve done this, you are ready to sell your app in the Store. If you have a line-of-business (LOB) app, that you don’t plan to sell because it is for internal users only, you can sideload this app to install it on any Windows 10 device.</p>
+<h2 id="before-packaging-your-app">Before packaging your app</h2>
+<ol>
+<li><p>Test your app: Before you package your app for store submission, make sure it works as expected on all device families that you plan to support. These device families may include desktop, mobile, Surface Hub, XBOX, IoT devices, or others.</p>
+</li>
+<li><p>Optimize your app: You can use Visual Studio’s profiling and debugging tools to optimize the performance of your Universal Windows app. For example, the Timeline tool for UI responsiveness, the memory Usage tool, the CPU Usage tool, and more. Learn about them <a href="https://msdn.microsoft.com/library/dn957936.aspx" data-linktype="external">here</a>.</p>
+</li>
+<li><p>Check .NET Native compatibility (for VB and C# apps): With the Universal Windows Platform, there is now a new native compiler that will improve the runtime performance of your app. With this change, it is highly recommended that you test your app in this compilation environment. By default, the <strong>Release</strong> build configuration enables the .NET native toolchain, so it is important to test your app with this <strong>Release</strong> configuration and check that your app behaves as expected. Some common debugging issues that can happen with .NET Native are explained in more detail <a href="https://blogs.msdn.com/b/visualstudioalm/archive/2015/07/29/debugging-net-native-windows-universal-apps.aspx" data-linktype="external">here</a>.</p>
+</li>
+</ol>
+<h2 id="configure-an-app-package">Configure an app package</h2>
+<p>The app manifest file (package.appxmanifest.xml) has the properties and settings that are required to create your app package. For example, properties in the manifest file describe the image to use as the tile of your app and the orientations that your app supports when a user rotates the device.</p>
+<p>Visual Studio has a manifest designer that makes it easy for you to update the manifest file without editing the raw XML of the file.</p>
+<p>Visual Studio can associate your package with the Store. When you do this, some of the fields in the <strong>Packaging</strong> tab of the manifest designer are automatically updated. <a href="">How do I associate my package with the store?</a></p>
+<h3 id="configure-a-package-with-the-manifest-designer">Configure a package with the manifest designer</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, expand the project node of your Universal Windows app.</p>
+</li>
+<li><p>Double-click the <strong>Package.appxmanifest</strong> file.</p>
+<p>If the manifest file is already open in XML code view, Visual Studio prompts you to close the file.</p>
+</li>
+<li><p>Now you can decide how to configure your app. Each tab contains information that you can configure about your app and links to more information if necessary.</p>
+<p><img src="images/hh454036.87b1c440-97ea-47aa-944e-e1b94def71b6(vs.140).jpeg" alt="" data-linktype="relative-path"></p>
+<p>Check that you have all the images that are required for a Universal Windows app on the <strong>Visual Assets</strong> tab. <a href="">How do I create images to handle all the different screen resolutions for Windows 10 devices?</a></p>
+<p>From the <strong>Packaging</strong> tab, you can enter publishing data. This is where you can choose which certificate to use to sign your app. All Universal Windows Apps must be signed with a certificate. In order to sideload an app package, you need to trust the package. The certificate must be installed on that device to trust the package. Learn more about <a href="https://msdn.microsoft.com/library/windows/apps/xaml/dn706236.aspx" data-linktype="external">sideloading onto Windows 10 devices</a>.</p>
+</li>
+<li><p>Save your file after you have made the necessary edits for your app.</p>
+</li>
+</ol>
+<h2 id="create-an-app-package">Create an app package</h2>
+<p>To distribute an app through the Store you must create an appxupload package. You can do that by using the <strong>Create App Packages</strong> wizard. Follow these steps to create a package suitable for store submission with Visual Studio 2015:</p>
+<h3 id="to-create-your-app-package">To create your app package</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, open the solution for your Universal Windows app project.</p>
+</li>
+<li><p>Right-click the project and choose <strong>Store</strong>-&gt;<strong>Create App Packages</strong>. If this option is disabled or does not appear at all, check that the project is a Universal Windows project.</p>
+<p><img src="images/hh454036.b2aca997-96cd-4785-8d2b-2bb204cfa6a7(vs.140).jpeg" alt="" data-linktype="relative-path"></p>
+<p>The <strong>Create App Packages</strong> wizard appears.</p>
+</li>
+<li><p>Select Yes in the first dialog asking if you want to build packages to upload to the Windows Store, then click Next.</p>
+<p><img src="images/hh454036.7b15b7f4-65a3-4472-b5c5-8cede2e3072f(vs.140).jpeg" alt="" data-linktype="relative-path"></p>
+<p>If you choose <strong>No</strong> here, Visual Studio will not generate the required .appxupload package you need for store submission. If you only want to sideload your app to run it on internal devices, then you can select this option. Learn how to set up your devices for <a href="https://msdn.microsoft.com/library/windows/apps/dn706236.aspx" data-linktype="external">sideloading with Windows 10</a>.</p>
+</li>
+<li><p>Sign in with your developer account to the Windows Dev Center. (If you don’t have a developer account yet, the wizard will help you create one.)</p>
+</li>
+<li><p>Select the app name for your package, or reserve a new one if you have not already reserved one with the Windows Dev Center portal.</p>
+<p><img src="images/hh454036.dcdafff5-d569-4800-9a7f-a9a8b49530b6(vs.140).jpeg" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Make sure you select all three architecture configurations (x86, x64, and ARM) in the <strong>Select and Configure Packages</strong> dialog. That way your app can be deployed to the widest range of devices. In the <strong>Generate app bundle</strong> listbox, select <strong>Always</strong>. This makes the store submission process much simpler because you will only have one file to upload (.appxupload). The single bundle will contain all the necessary packages to deploy to devices with each processor architecture.</p>
+<p><img src="images/hh454036.f8205aeb-2914-4124-90a4-30cb0b62197a(vs.140).jpeg" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>It is a good idea to include full PDB symbol files for the best <a href="https://blogs.windows.com/buildingapps/2015/07/13/crash-analysis-in-the-unified-dev-center/" data-linktype="external">crash analytics</a> experience from the Windows Dev Center. You can learn more about debugging with symbols <a href="https://msdn.microsoft.com/en-us/library/windows/desktop/ee416588.aspx" data-linktype="external">here</a>.</p>
+</li>
+<li><p>Now you can configure the details to create your package. When you’re ready to publish your app, you’ll upload the packages from the output location.</p>
+</li>
+<li><p>Click <strong>Create</strong> to generate your appxupload package.</p>
+</li>
+<li><p>Now you will see this dialog:</p>
+<p><img src="images/hh454036.7cfa3f1c-d259-4e05-ab24-c3c234101512(vs.140).jpeg" alt="" data-linktype="relative-path"></p>
+<p>Validate your app before you submit it to the Store for certification on a local or remote machine. (You can only validate release builds for your app package and not debug builds.)</p>
+</li>
+<li><p>To validate locally, leave the <strong>Local machine</strong> option selected and click <strong>Launch Windows App Certification Kit</strong>. Learn how to <a href="hh694081(v=win.10).html" data-linktype="relative-path">test your app with the Windows App Certification Kit</a>.</p>
+<p>The Windows App Certification Kit performs tests and shows you the results. See <a href="jj657973(v=win.10).html" data-linktype="relative-path">Windows App Certification Kit tests</a>.</p>
+<p>If you have a remote Windows 10 device, that you want to use for testing, you will need to install the Windows App Certification Kit manually on that device. The next section will walk you through these steps. Once you’ve done that, then you can select <strong>Remote machine</strong> and click <strong>Launch Windows App Certification Kit</strong> to connect to the remote device and run the validation tests.</p>
+</li>
+<li><p>After WACK has finished and your app has passed, you are ready to upload to the store. Make sure you upload the correct file. It can be found in the root folder of your solution \[AppName]\AppPackages and it will end with .appxupload file extension. The name will be of the form [AppName]_[AppVersion]_x86_x64_arm_bundle.appxupload.</p>
+</li>
+</ol>
+<h3 id="validate-your-app-package-on-a-remote-windows-10-device">Validate your app package on a remote Windows 10 device</h3>
+<ol>
+<li>Enable your Windows 10 device for development using <a href="https://msdn.microsoft.com/en-us/library/windows/apps/dn706236.aspx" data-linktype="external">these instructions</a>.</li>
+</ol>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>You cannot validate your app package on a remote ARM device for Windows 10.</p>
+</div>
+<ol start="2">
+<li><p><a href="https://www.microsoft.com/en-us/download/details.aspx?id=46874" data-linktype="external">Download and install the remote tools</a> for Visual Studio. These tools are used to run the Windows App Certification Kit remotely.</p>
+<p>Start the remote debug monitor as described <a href="https://msdn.microsoft.com/library/vstudio/hh441469.aspx%23bkmk_starting_the_remote_debugger_monitor" data-linktype="external">here</a>.</p>
+</li>
+<li><p><a href="hh694081(v=win.10).html" data-linktype="relative-path">Download the required version of the Windows App Certification Kit</a> and then install it on your remote Windows 10 device.</p>
+</li>
+<li><p>On the <strong>Package Creation Completed</strong> page of the wizard, choose the <strong>Remote Machine</strong> option button, and then choose the ellipsis button next to the <strong>Test Connection</strong> button.</p>
+</li>
+</ol>
+<div class="NOTE">
+<p>Note</p>
+<p>The <strong>Remote Machine</strong> option button is available only if you selected at least one solution configuration that supports validation. Learn how to <a href="https://go.microsoft.com/fwlink/?linkid=241330" data-linktype="external">test your app with the Windows App Certification Kit</a>.</p>
+</div>
+<ol start="5">
+<li><p>Specify a device from inside your subnet, or provide the Domain Name Server (DNS) name or IP address of a device that's outside of your subnet.</p>
+</li>
+<li><p>In the <strong>Authentication Mode</strong> list, choose <strong>None</strong> if your device doesn't require you to log onto it by using your Windows credentials.</p>
+</li>
+<li><p>Choose the <strong>Select</strong> button, and then choose the <strong>Launch Windows App Certification Kit</strong> button.</p>
+<p>If the remote tools are running on that device, Visual Studio connects to it and then performs the validation tests. See <a href="jj657973(v=win.10).html" data-linktype="relative-path">Windows App Certification Kit tests</a>.</p>
+</li>
+</ol>
+<h2 id="sideload-your-app-package">Sideload your app package</h2>
+<p>With Universal Windows app packages, you cannot simply install an app to your device like Desktop apps for example. Typically, you download these apps from the Store and that is how they are installed on your device. But you can sideload apps to your device without submitting them to the Store. This lets you install them and test them out using the app package (.appx) that you have created. If you have an app that you don’t want to sell in the Store, like a line-of-business (LOB) app, you can sideload that app so that other users in your company can use it.</p>
+<p>To sideload your app package to a Windows 10 device, follow these steps:</p>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/library/windows/apps/xaml/dn706236.aspx" data-linktype="external">Enable your device</a>&nbsp;</p>
+</li>
+<li><p>To install your app to a desktop, laptop, or tablet, follow the steps in the section below.</p>
+<p>To install an app to a Windows 10 Mobile device, use the <a href="mt203806(v=vs.140).html" data-linktype="relative-path">WinAppDeployCmd.exe</a>.</p>
+</li>
+</ul>
+<p>After you have sideloaded your app to test it, you can <a href="https://msdn.microsoft.com/library/windows/apps/hh694062.aspx" data-linktype="external">upload your package to sell your app in the Store</a>, or you can sideload your app to any Windows 10 device. Learn about ways to <a href="https://msdn.microsoft.com/library/windows/hardware/dn938326.aspx" data-linktype="external">sideload a line-of-business (LOB) app</a> to other users in your company.</p>
+<h3 id="install-an-app-to-a-desktop-laptop-or-tablet">Install an app to a desktop, laptop, or tablet</h3>
+<ol>
+<li><p>Copy the folders for the version that you want to install to the target device.</p>
+<p>If you’ve created an app bundle, then you will have a folder based on the version number and an _test folder. For example these two folders (where the version to install is 1.0.2):</p>
+<ul>
+<li><p><strong>C:\Projects\MyApp\MyApp\AppPackages\MyApp_1.0.2.0</strong></p>
+</li>
+<li><p><strong>C:\Projects\MyApp\MyApp\AppPackages\MyApp_1.0.2.0_Test</strong></p>
+</li>
+</ul>
+<p>If you don’t have an app bundle, then you can just copy the folder for the correct architecture and the corresponding test folder. For example these two folders:</p>
+<ul>
+<li><p><strong>C:\Projects\MyApp\MyApp\AppPackages\MyApp_1.0.2.0_x64</strong></p>
+</li>
+<li><p><strong>C:\Projects\MyApp\MyApp\AppPackages\MyApp_1.0.2.0_x64_Test</strong></p>
+</li>
+</ul>
+</li>
+<li><p>On the target device, open the test folder. For example: <strong>C:\Projects\MyApp\MyApp\AppPackages\MyApp_1.0.2.0_Test</strong>.</p>
+</li>
+<li><p>Right-click the <strong>Add-AppDevPackage.ps1</strong> file, then choose <strong>Run with PowerShell</strong> and follow the prompts.</p>
+<p><img src="images/hh454036.5cd61e89-6f92-46d3-9e8d-5d5c6d57f165(vs.140).jpeg" alt="" data-linktype="relative-path"></p>
+<p>When the app package has been installed, you will see this message in your PowerShell window: Your app was successfully installed.</p>
+</li>
+</ol>
+<div class="NOTE">
+<p>Note</p>
+<p>To open the shortcut menu on a tablet, touch the screen where you want to right-click, hold until a complete circle appears, and then lift your finger. The shortcut menu appears after you lift your finger.</p>
+</div>
+<ol start="4">
+<li>Click the Start button and then type the name of your app to launch it.</li>
+</ol>
+<h2 id="qa">Q&amp;A</h2>
+<h3 id="q-how-do-i-create-a-developer-account-from-visual-studio">Q: How do I create a developer account from Visual Studio?</h3>
+<p><strong>A:</strong> From the <strong>Project</strong> menu, choose <strong>Store</strong> -&gt; <strong>Open Developer Account</strong>. This opens the Dev Center for Store apps. From there, you can create a develop account, which you’ll need to upload apps to the Store. Learn more about the <a href="https://go.microsoft.com/fwlink/?linkid=241529" data-linktype="external">App Developer Agreement</a>.</p>
+<h3 id="q-how-do-i-reserve-a-name-for-my-app-how-long-is-it-reserved-for">Q: How do I reserve a name for my app? How long is it reserved for?</h3>
+<p><strong>A:</strong> From the <strong>Project</strong> menu, choose <strong>Store</strong> -&gt; <strong>Reserve App Name</strong>. Sign in to the Store. After your credentials are checked, you can reserve a name for your app. When the Store is open for app submissions, you can reserve an app name for one year. If you don’t submit an app within the next year, the reservation expires, and another developer could reserve the name. Learn more about <a href="https://go.microsoft.com/fwlink/?linkid=241321" data-linktype="external">naming and describing your app</a>.</p>
+<h3 id="q-can-i-associate-my-app-with-the-store">Q: Can I associate my app with the Store?</h3>
+<p><strong>A:</strong> From the <strong>Project</strong> menu, choose <strong>Store</strong> -&gt; <strong>Associate App with the Store</strong>. If you do this, you can test purchase and notification scenarios in your app. When you associate your app with the Store, these values are downloaded to the app manifest file for the current project on your local machine:</p>
+<ul>
+<li><p>Package Display Name</p>
+</li>
+<li><p>Package Name</p>
+</li>
+<li><p>Publisher ID</p>
+</li>
+<li><p>Publisher Display Name</p>
+</li>
+<li><p>Version</p>
+</li>
+</ul>
+<p>If you override the default package.appxmanifest file by creating a custom .xml file for the manifest, you can’t associate your app with the Store. If you try to associate a custom manifest file with the Store, you will see an error message.</p>
+<h3 id="q-how-do-i-take-screenshots-of-my-app-to-use-when-i-submit-it-to-the-store">Q: How do I take screenshots of my app to use when I submit it to the Store?</h3>
+<p><strong>A:</strong> From the <strong>Project</strong> menu, choose <strong>Store</strong> -&gt; <strong>Capture Screenshots</strong>. This builds the current project and launches the app in the simulator. When the simulator opens, choose the <strong>Copy screenshot</strong> button on the simulator side bar.</p>
+<h3 id="q-how-do-i-upload-my-app-package-to-the-store">Q: How do I upload my app package to the Store?</h3>
+<p><strong>A:</strong> From the <strong>Project</strong> menu, choose <strong>Store</strong> -&gt; <strong>Upload App Packages</strong>. Sign in to the Store. After your credentials are checked, the <strong>Dashboard</strong> opens. If you reserved a name for your app, you will use this tool to edit the existing release. If you didn’t reserve the name, choose <strong>Submit a new app</strong>, and then follow the instructions on the screen.</p>
+<h3 id="q-how-do-i-install-a-certificate-and-my-app-package-separately">Q: How do I install a certificate and my app package separately?</h3>
+<p><strong>A:</strong> Open the folder that contains the PowerShell script to install your app package. For example, <strong>C:\Projects\MyApp\MyApp\AppPackages\MyApp_1.0.6.0_Test</strong>.</p>
+<ol>
+<li><p>Double-click the certificate file in the folder, and then click <strong>Install Certificate</strong>. This displays the Certificate Import Wizard.</p>
+</li>
+<li><p>In the <strong>Store Location</strong> group, tap the radio button to change the selected option to <strong>Local Machine</strong>.</p>
+</li>
+<li><p>Click <strong>Next</strong>.</p>
+</li>
+<li><p>Tap <strong>OK</strong> to confirm the UAC dialog.</p>
+</li>
+<li><p>In the next screen of the Certificate Import Wizard, change the selected option to <strong>Place all certificates in the following store</strong>.</p>
+</li>
+<li><p>Tap the Browse button. In the Select Certificate Store pop-up window, scroll down and select Trusted People, and then tap OK.</p>
+</li>
+<li><p>Tap the Next button; a new screen appears. Tap the Finish button.</p>
+</li>
+<li><p>Use the add-appxpackage cmdlet for PowerShell <a href="https://technet.microsoft.com/library/hh856048.aspx" data-linktype="external">add-appxpackage cmdlet details</a>.</p>
+</li>
+</ol>
+<h3 id="q-why-use-an-app-bundle">Q: Why use an app bundle?</h3>
+<p><strong>A:</strong> Users can download faster with an app bundle because they only download the assets that they need. If your app contains language-specific resources, a variety of image scales, or resources that apply to specific versions of DirectX, you should generate an app bundle. If you don't generate one, your app will run just fine, but your users will have to download a larger app. Learn more about <a href="https://go.microsoft.com/fwlink/?linkid=306269" data-linktype="external">app bundles</a>.</p>
+<p>One app bundle can contain the packages for all architectures, so you only need one bundle per app.</p>
+<p>If you create an app bundle, you can submit your app to the Store more easily. You only have to upload one .appx file - no matter how many architectures your app supports. For example, only one upload to support x86 and x64. If you don't create an app bundle, you must upload an .appx file for all supported architectures.</p>
+<h3 id="q-how-do-i-create-images-to-handle-all-the-different-screen-resolutions-for-windows-10-devices">Q: How do I create images to handle all the different screen resolutions for Windows 10 devices?</h3>
+<p><strong>A:</strong> You can add different versions of each image that identify your app using the package manifest designer - image assets in your app, logos and splash screen images. Then, you can test them to ensure that they look good on a variety of devices that have different screen resolutions. Learn how to <a href="hh965325(v=win.10).html" data-linktype="relative-path">manage and organize file and image resources</a> for these and other images.</p>
+<p>When thinking about different screen resolutions for your Windows 10 devices, it’s also important to <a href="https://msdn.microsoft.com/library/windows/apps/xaml/dn958435.aspx" data-linktype="external">create a responsive design</a> for Universal Windows apps.</p>
+<h3 id="q-how-can-i-localize-the-description-of-my-app-for-users">Q: How can I localize the description of my app for users?</h3>
+<p><strong>A:</strong> You can make your app more attractive to international audiences by localizing its display name, description, and other identifying features, which are described in the package manifest file. Learn how to <a href="hh965323(v=win.10).html" data-linktype="relative-path">load resource files based on the language</a>. Go to the <strong>Loading strings from the app manifest</strong> section in that topic.</p>
+<p>You can also localize your app itself by <a href="hh965321(v=win.10).html" data-linktype="relative-path">using resource files</a>.</p>
+<h3 id="q-can-i-create-an-app-package-from-the-command-prompt">Q: Can I create an app package from the command prompt?</h3>
+<p><strong>A:</strong> Yes. You can run MSBuild from a Visual Studio command prompt, or use Team Foundation Build.</p>
+<p>Open a Visual Studio command prompt, and then build the app project with MSBuild. If you don’t specify any additional flags or targets, MSBuild creates the app package in the same location as the other build output of the project. By default, that output appears in a project-specific sub-folder. For example:</p>
+<p><strong>MSBuild MyApp.csproj /p:OutDir=C:\builds\droplocation\</strong></p>
+<pre><code></code></pre>
+<p>The app package and other build output would then be created in the following location:</p>
+<p><strong>C:\builds\droplocation\MyApp\</strong></p>
+<p>To select a specific configuration and platform that you build for the package, you can add this parameter:</p>
+<p><strong>/p:Platform=x86;Configuration=Release</strong></p>
+<pre><code>/p:Platform=x86;Configuration=Release
+</code></pre>
+<h3 id="q-how-can-i-setup-which-resources-are-installed-on-a-device">Q: How can I setup which resources are installed on a device?</h3>
+<p><strong>A:</strong> Use the <a href="jj552947(v=win.10).html" data-linktype="relative-path">Resource Management System</a> that has a tool to help you create Package Resource Index (PRI) files with the <a href="jj552945(v=win.10).html" data-linktype="relative-path">MakePRI tool</a>. Each PRI file contains a named collection of resources, referred to as a resource map.</p>
+<h3 id="q-the-powershell-script-for-the-app-package-doesnt-run-why">Q: The PowerShell script for the app package doesn’t run. Why?</h3>
+<p><strong>A:</strong> If the PowerShell script doesn’t run and there is no error message, the user access control (UAC) on the machine might have been changed. The default UAC setting is <strong>Notify me only when apps try to make changes to my computer (default)</strong>, but it can be changed to <strong>Never notify me</strong>. If you use a standard user account to log on to a machine whose UAC is set to <strong>Never notify me</strong>, any changes that require administrator permissions are automatically denied. Under these circumstances, the PowerShell script starts but requires administrative permissions to continue. The UAC dialog box doesn't appear, and Windows automatically prevents the script from making changes. To resolve this issue, either change the UAC setting or run the script as an administrator.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="https://go.microsoft.com/fwlink/?linkid=241328" data-linktype="external">Preparing your app for the Windows Store</a><br>
+<a href="https://go.microsoft.com/fwlink/?linkid=241330" data-linktype="external">How to test your app with the Windows App Certification Kit</a><br>
+<a href="https://go.microsoft.com/fwlink/?linkid=241337" data-linktype="external">App Packaging and Deployment</a><br>
+<a href="https://msdn.microsoft.com/library/windows/apps/br211474.aspx" data-linktype="external">App Package Manifest Details</a><br>
+<a href="https://go.microsoft.com/fwlink/?linkid=241331" data-linktype="external">Package details</a><br>
+<a href="https://go.microsoft.com/fwlink/?linkid=241336" data-linktype="external">App Packager</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh454036(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh454036(v=vs.140)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh454036(v=vs.140).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

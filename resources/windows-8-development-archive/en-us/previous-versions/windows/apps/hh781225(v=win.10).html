@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working with state efficiently - Storing and retrieving state efficiently (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Performance</span><span class="oa-sep">&rsaquo;</span><a href="hh750312(v=win.10).html">Performance</a><span class="oa-sep">&rsaquo;</span><a href="hh465194(v=win.10).html">Best practices using JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">Performance</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750312(v=win.10).html">Performance</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994633(v=win.10).html">General best practices for performance</a></li><li><a class="oa-a" href="dn391697(v=win.10).html">Plan for performance</a></li><li><a class="oa-a oa-ancestor" href="hh465194(v=win.10).html">Best practices using JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="hh781223(v=win.10).html">The platform</a></li><li><a class="oa-a" href="hh849088(v=win.10).html">Reducing your app's loading time</a></li><li><a class="oa-a" href="hh781217(v=win.10).html">Executing code</a></li><li><a class="oa-a" href="hh781221(v=win.10).html">Optimizing your app's lifecycle</a></li><li><a class="oa-a" href="hh781219(v=win.10).html">Writing efficient JavaScript</a></li><li><a class="oa-a oa-current" href="hh781225(v=win.10).html" aria-current="page">Working with state efficiently</a></li><li><a class="oa-a" href="hh781216(v=win.10).html">Accessing the file system efficiently</a></li><li><a class="oa-a" href="hh781220(v=win.10).html">Managing layout efficiently</a></li><li><a class="oa-a" href="hh848311(v=win.10).html">Audio and video performance</a></li><li><a class="oa-a" href="hh849087(v=win.10).html">Animating</a></li><li><a class="oa-a" href="hh781218(v=win.10).html">Handling user input</a></li><li><a class="oa-a" href="hh781224(v=win.10).html">Using ListView</a></li><li><a class="oa-a" href="jj553524(v=win.10).html">Performance Analyzer for Windows Runtime apps using JavaScript</a></li><li><a class="oa-a" href="dn391693(v=win.10).html">Tool: Visual Studio</a></li><li><a class="oa-a" href="dn391695(v=win.10).html">Tool: Windows Performance Toolkit</a></li></ul></li><li><a class="oa-a" href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Storing and retrieving state efficiently (HTML)</h1>
+<p>There are many different options for storing the state of a Windows Store app using JavaScript. Learn about when to use the different storage options to get the best performance.</p>
+<p>When considering the different storage options, keep in mind that each storage or state mechanism requires that the system load additional resources and components. These resources and components increase the overhead of your app, so we recommend that you minimize the number of state and storage mechanisms your app uses.</p>
+<h2 id="session-state">Session state</h2>
+<p>For session data, such as global variables core to an app's logic, use the <a href="hh440965(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.sessionState</strong></a> object. This object is an in-memory data structure that is good for storing values that change often but need to be maintained even if the system terminates the process. It's automatically serialized to the file system when the app is suspended, and automatically reloaded when the app is reactivated. By using <strong>WinJS.Application.sessionState</strong>, you can reduce the number of expensive file operations your app performs.</p>
+<h2 id="roaming-settings">Roaming settings</h2>
+<p>Use the roaming data store to store basic app settings, such as color and theme settings. We recommend that you don't use it for settings that are changed often. Use roaming settings for values that don't change often and must be preserved between app launches. For data that change frequently, use session state (the <a href="hh440965(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.sessionState</strong></a> object) instead.</p>
+<p>To access the local settings data store, use <a href="https://msdn.microsoft.com/library/br241624" data-linktype="external"><strong>Windows.Storage.ApplicationData.current.roamingSettings</strong></a>.</p>
+<h2 id="local-settings">Local settings</h2>
+<p>Use the local data store to store basic app settings, such as color and theme settings. This data store is written to disk (subject to disk caching) when a value changes, and we recommend that you don't use it for settings that are changed often. Use local settings for values that don't change often and must be preserved between app launches. For data that change frequently, use session state (the <a href="hh440965(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.sessionState</strong></a> object) instead.</p>
+<p>To access the local settings data store, use <a href="https://msdn.microsoft.com/library/br241622" data-linktype="external"><strong>Windows.Storage.ApplicationData.current.localSettings</strong></a>.</p>
+<h2 id="local-storage">Local storage</h2>
+<p>To store large amounts of app data or when you need to save data to a file immediately, use <a href="hh700820(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.local</strong></a>. Don't use local storage to perform smaller reads and writes.</p>
+<p>You can access local settings through the <a href="hh700820(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application.local</strong></a> or <a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>Windows.Storage.ApplicationData</strong></a> APIs.</p>
+<h2 id="indexeddb">IndexedDB</h2>
+<p>IndexedDB provides Windows Store apps using JavaScript with a way to easily store key-value pairs in a database. IndexedDB can handle large amounts of data. Use IndexedDB when you need key-value data management because using it is faster than an implementing your own system. Because using the indexedDB APIs initializes an entire database engine, don't use IndexedDB when you only need to store a few fields. To store smaller amounts of data, use session state or local storage</p>
+<p>To access IndexedDB, use the <a href="https://msdn.microsoft.com/en-us/library/Hh441274" data-linktype="external"><strong>msIndexedDB</strong></a> property.</p>
+<h2 id="an-example-application">An example application</h2>
+<p>To really understand when to use each storage option, let's look at an example app.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;This example shows how an app could use every storage option. The example is for illustration only. Due to the memory overhead with loading the binaries associated with each storage option, we don't recommended using every storage option when some can be combined.</p>
+<p>&nbsp;</p>
+<p>Consider a basic app that manages a user's contacts. The user can add, remove, and search contacts. For each contact, the user can specify basic info and attach one or more pictures.</p>
+<p>Here's a list of which storage options to use for different types of data:</p>
+<ul>
+<li><p><strong>Remembering the user's preferences</strong></p>
+<p>The app has preferences the user can change, such as the background color and font size. The app reads these preferences when it's launched and uses them to initialize its appearance. Because the preferences are an essential part of the app and don't change often, use local settings to store this info.</p>
+</li>
+<li><p><strong>Remembering the last contact the user viewed</strong></p>
+<p>The user navigates through different contacts and then switches away from the app. When the user returns later, the app displays the same contact. The last viewed contact changes often. Use the session state to store the last viewed contact.</p>
+</li>
+<li><p><strong>Storing contacts and basic info</strong></p>
+<p>The user wants to easily and quickly search through their contacts. Use IndexedDB to store contact info. IndexedDB is well suited for managing large amounts of data, and provides the quickest way to traverse the data.</p>
+</li>
+<li><p><strong>Storing images of a contact</strong></p>
+<p>Images of contacts can get large, so don't use session state or local settings. Instead, use either IndexedDB or local storage, which allow an app to serialize and retrieve binary data.</p>
+</li>
+</ul>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781225(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781225(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh781225(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

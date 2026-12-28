@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to load string resources - How to load string resources (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><span>Defining app resources</span><span class="oa-sep">&rsaquo;</span><a href="hh965321(v=win.10).html">Defining app resources</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-ancestor oa-nolink">Defining app resources</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh965321(v=win.10).html">Defining app resources</a><ul class="oa-lvl"><li><a class="oa-a" href="hh965325(v=win.10).html">Quickstart: Using file or image resources</a></li><li><a class="oa-a" href="hh965326(v=win.10).html">Quickstart: Using string resources</a></li><li><a class="oa-a" href="hh965324(v=win.10).html">How to name resources using qualifiers</a></li><li><a class="oa-a oa-current" href="hh965323(v=win.10).html" aria-current="page">How to load string resources</a></li><li><a class="oa-a" href="hh965322(v=win.10).html">How to load file resources</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to load string resources (XAML)</h1>
+
+					<p>You can load string resources from objects such as resource files, libraries, controls, and app packages and manifests.</p>
+<h3 id="loading-strings-from-resource-files">Loading strings from resource files</h3>
+<p>String resources are authored in resource files and referred to by using resource identifiers. For a basic introduction to loading string resources, see <a href="hh965326(v=win.10).html" data-linktype="relative-path">Quickstart: Using string resources</a>.</p>
+<p>Most apps need only a single default resource file per language (<em>&lt;language&gt;</em>/Resources.resw), and they can refer to their resources by using a relative path to keys within that file (for example <code>/String1</code>). But in some applications it is appropriate to separate resources into multiple resource files in order to provide separation of components.</p>
+<p>For example:</p>
+<p>Filename:</p>
+<p>Strings/en-US/Errors.resw</p>
+<p>A reference from markup</p>
+<pre><code class="lang-xaml">&lt;TextBlock x:Uid="/Errors/AlreadyRegistered"&gt;&lt;/TextBlock&gt;
+</code></pre>
+<p>A reference from code</p>
+<pre><code class="lang-csharp">var resourceLoader =  ResourceLoader.GetForCurrentView("Errors");
+String arstring = resourceLoader.GetString("AlreadyRegistered");
+</code></pre>
+<p>The resource identifier is of the form /<em>ResourceFileName</em>/<em>StringName</em>. Note that the resource filename does not include the extension or the folder path. Therefore all resource filenames need to be unique in a component or project.</p>
+<p><strong>Note about Property identifiers:</strong></p>
+<p>The resource Name can only be qualified with property identifiers supported by all controls that reference the resource. If a property specified in the resource file cannot be assigned to a referencing control, a runtime exception occurs.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/BR206017" data-linktype="external"><strong>GetString</strong></a> method cannot retrieve resources qualified with a property identifier.</p>
+<h3 id="loading-strings-from-libraries-or-controls">Loading strings from libraries or controls</h3>
+<p>Apps often have multiple components, or take dependencies on libraries such as .NET portable class libraries, other compatible class libraries, and control libraries.</p>
+<p>Whenever possible, controls and components should try to reduce the number of resources and rely on the app to provide them. When a library does need to provide resources, it should allow apps to replace those resources as an input. This may be necessary if the library does not have the same extent of localization as the app using it.</p>
+<p>The control should display custom strings passed into it exactly as given and, where possible, let the app handle localization.</p>
+<p>Components or library files are typically added into a subfolder of the package they are included in during the build process, similar to their string resources. Their resource identifier usually takes the following form:</p>
+<p><em>ClassLibraryOrAssemblyName</em>/<em>ResourceFileName</em>/<em>StringName</em></p>
+<p>Programmatically, libraries can also get their own <a href="https://msdn.microsoft.com/en-us/library/BR206014" data-linktype="external"><strong>ResourceLoader</strong></a> for their resources. For example, the following code illustrates how a library or component can get a <strong>ResourceLoader</strong> for its own resource file:</p>
+<pre><code class="lang-csharp">ResourceLoader RL = new Windows.ApplicationModel.Resources.ResourceLoader("ContosoControl/Resources");
+RL.GetString("loadingStr"); // which came from ContosoControl's Resources.resw
+</code></pre>
+<h3 id="loading-strings-from-other-packages">Loading strings from other packages.</h3>
+<p>Resources for each app package are separately managed and accessed through separate top level <a href="https://msdn.microsoft.com/en-us/library/BR206089" data-linktype="external"><strong>ResourceMap</strong></a>s that are accessible from the current <a href="https://msdn.microsoft.com/en-us/library/BR206078" data-linktype="external"><strong>ResourceManager</strong></a>. Within each package, various components can have their own **ResourceMap<a href="https://msdn.microsoft.com/en-us/library/BR206097" data-linktype="external"><strong>Subtree</strong></a>s.</p>
+<p>Framework packages can access their own resources with a more absolute resource identifier URI. For more details on <strong>ms-resource:</strong> and <strong>ms-appx:</strong> schemes, see <a href="jj655406(v=win.10).html" data-linktype="relative-path">URI schemes</a>.</p>
+<h3 id="loading-strings-from-the-app-manifest">Loading strings from the app manifest.</h3>
+<p>All displayable strings and logos in the manifest are localizable. Logos can also be tailored for scale and high contrast mode. String references can be added in the place of a hardcoded string, by placing an <strong>ms-resource:</strong> scheme-specified URI into the manifest (this is usually done in the Visual Studio tabbed UI for editing the appxmanifest). For example, <code>ms-resource:String1</code> refers to a string called <code>String1</code> in the Resources.resw resource file, while <code>ms-resource:/ManifestStrings/Shortname</code> refers to a string called <code>Shortname</code> in the ManifestStrings.resw resource file.</p>
+<h3 id="loading-strings-for-a-specific-language-or-context">Loading strings for a specific language or context.</h3>
+<p>The default <a href="https://msdn.microsoft.com/en-us/library/BR206064" data-linktype="external"><strong>ResourceContext</strong></a>, an object obtained from the <a href="https://msdn.microsoft.com/en-us/library/BR206078" data-linktype="external"><strong>ResourceManager</strong></a>, represents the current state to which resources are matched. The <strong>ResourceContext</strong> contains all the various qualifier values for the current user and machine. Although each qualifier can be overridden, it is not recommended that you override them. Most qualifiers have a system data provider, which in some cases is best altered through a separate API (that is, <a href="https://msdn.microsoft.com/en-us/library/Hh972398" data-linktype="external"><strong>PrimaryLanguageOverride</strong></a>), or best left unchanged.</p>
+<p>See <a href="hh965324(v=win.10).html" data-linktype="relative-path">How to name resources using qualifiers</a> for details on the various qualifiers.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/BR206078" data-linktype="external"><strong>ResourceManager</strong></a> maintains the default context object against which resource lookups are done. In some particular cases, being explicit about the language, scale or other context qualifier when the app loads resources may be helpful. For example, an app might allow a user to select an alternative language for tooltips or error messages. Lookups can specify their own explicit overridden context object, to affect which resource is chosen. To specify an explicit context, where the <a href="https://msdn.microsoft.com/en-us/library/Hh700556" data-linktype="external"><strong>Languages</strong></a> property is deliberately overridden:</p>
+<pre><code class="lang-csharp">//using Windows.ApplicationModel.Resources.Core;
+
+var context = new ResourceContext(); // deliberately not using getForCurrentView()
+context.Languages = new string() {"fr-fr"}; 
+ResourceMap resourceMap = ResourceManager.Current.MainResourceMap.GetSubtree("Resources");
+String str = resourceMap.GetValue("string1", context).ValueAsString;
+</code></pre>
+<p>Another technique you can use is to call <a href="https://msdn.microsoft.com/en-us/library/Dn297450" data-linktype="external"><strong>ResourceContext.SetGlobalQualifierContext</strong></a> before calling <a href="https://msdn.microsoft.com/en-us/library/Dn297439" data-linktype="external"><strong>ResourceContext.GetForCurrentView</strong></a>. For the language scenario you'd set the <strong>language</strong> qualifier to a new value. The difference if you do this is that the qualifier and context change now applies to all resource lookups, not just the specific <a href="https://msdn.microsoft.com/en-us/library/BR206064" data-linktype="external"><strong>ResourceContext</strong></a> you created for use for the single <a href="https://msdn.microsoft.com/en-us/library/BR206100" data-linktype="external"><strong>GetValue</strong></a> call. See also <a href="https://msdn.microsoft.com/en-us/library/Hh972398" data-linktype="external"><strong>ApplicationLanguages.PrimaryLanguageOverride</strong></a>.</p>
+<h3 id="events-and-context-changes">Events and context changes.</h3>
+<p>An app might still be running when the system changes one of the factors that influence the resource context. This results in a different set of qualifiers being used. Various system changes invoke events on the <a href="https://msdn.microsoft.com/en-us/library/BR206064" data-linktype="external"><strong>ResourceContext</strong></a> object.</p>
+<p>In apps that use XAML, the process of updating the displayed page with new resources is complicated by the fact that handlers for these events are often called on a different thread than the UI thread. The following partial sample illustrates a way to listen for the change event and to update text on the main page. Note that:</p>
+<ul>
+<li>In the <strong>MainPage</strong> constructor, the event handler <strong>qualifiers_MapChanged</strong> is set to be called when the resource qualifiers change.</li>
+<li>The event handler <strong>qualifiers_MapChanged</strong> ensures that the method <strong>UpdateTextBlocks</strong> is called using <a href="https://msdn.microsoft.com/en-us/library/Hh750317" data-linktype="external"><strong>RunAsync</strong></a> so it can update UI without violating a thread boundary.</li>
+<li>The method <strong>UpdateTextBlocks</strong> does the work of loading the newly appropriate resource strings and updating the text blocks on the main page.</li>
+</ul>
+<!-- end list -->
+<pre><code class="lang-csharp">using Windows.ApplicationModel.Resources.Core;
+using Windows.ApplicationModel.Resources;
+using Windows.Foundation.Collections;
+
+public sealed partial class MainPage : Page
+{
+    public MainPage()
+    {
+        this.InitializeComponent();
+
+        // Listen for event when the resource qualifiers change.
+        var qualifiers = ResourceContext.GetForCurrentView().QualifierValues;
+        qualifiers.MapChanged += new MapChangedEventHandler&lt;string, string&gt;(qualifiers_MapChanged);
+    }
+
+    // Event handler for change in resource qualifiers.
+    private async void qualifiers_MapChanged(IObservableMap&lt;string, string&gt; sender, IMapChangedEventArgs&lt;string&gt; @event)
+    {
+        var d = Greeting.Dispatcher;
+        if (d.HasThreadAccess)
+        {
+            UpdateTextBlocks();
+        }
+        else
+        {
+            await d.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal, () =&gt; UpdateTextBlocks());
+        }
+    }
+
+    // Update text blocks on the main page.
+    private void UpdateTextBlocks()
+    {
+        // Replace the Text properties of text blocks on the main page with the appropriate resource strings.
+        ResourceLoader resourceLoader = new ResourceLoader();
+        Greeting.Text = resourceLoader.GetString("Greeting");
+        Farewell.Text = resourceLoader.GetString("Farewell");
+    }
+    ...
+}
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR206014" data-linktype="external"><strong>Windows.ApplicationModel.Resources.ResourceLoader</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR206064" data-linktype="external"><strong>Windows.ApplicationModel.Resources.Core.ResourceContext</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR206078" data-linktype="external"><strong>Windows.ApplicationModel.Resources.Core.ResourceManager</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR206089" data-linktype="external"><strong>Windows.ApplicationModel.Resources.Core.ResourceMap</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh972398" data-linktype="external"><strong>Windows.Globalization.ApplicationPreferences.PrimaryLanguageOverride</strong></a></p>
+<p><a href="hh465373(v=win.10).html" data-linktype="relative-path">Features and restrictions by context</a></p>
+<p><a href="hh965324(v=win.10).html" data-linktype="relative-path">How to name resources using qualifiers</a></p>
+<p><a href="br229583(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C# or Visual Basic</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh965323(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh965323(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh965323(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

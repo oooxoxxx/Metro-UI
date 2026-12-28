@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodic notification overview - Periodic notification overview (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Tiles, badges, and notifications</span><span class="oa-sep">&rsaquo;</span><a href="hh779725(v=win.10).html">Tiles, badges, and notifications</a><span class="oa-sep">&rsaquo;</span><a href="hh779722(v=win.10).html">Sending notifications</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Tiles, badges, and notifications</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh779725(v=win.10).html">Tiles, badges, and notifications</a><ul class="oa-lvl"><li><a class="oa-a" href="hh779724(v=win.10).html">Tile and tile notification overview</a></li><li><a class="oa-a" href="hh779719(v=win.10).html">Badge overview</a></li><li><a class="oa-a" href="hh465372(v=win.10).html">Secondary tiles overview</a></li><li><a class="oa-a" href="hh779727(v=win.10).html">Toast notification overview</a></li><li><a class="oa-a" href="hh781198(v=win.10).html">Tile and toast visual assets</a></li><li><a class="oa-a" href="hh831183(v=win.10).html">Globalization and accessibility for tile and toast notifications</a></li><li><a class="oa-a" href="hh779720(v=win.10).html">Lock screen overview</a></li><li><a class="oa-a oa-ancestor" href="hh779722(v=win.10).html">Sending notifications</a><ul class="oa-lvl"><li><a class="oa-a" href="hh779721(v=win.10).html">Choosing a notification delivery method</a></li><li><a class="oa-a oa-current" href="jj150587(v=win.10).html" aria-current="page">Periodic notification overview</a></li><li><a class="oa-a" href="hh913756(v=win.10).html">Windows Push Notification Services (WNS) overview</a></li><li><a class="oa-a" href="jj676791(v=win.10).html">Raw notification overview</a></li></ul></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Testing your app for accessibility (Windows Phone)</span></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Periodic notification overview (Windows Runtime apps)</h1>
+<p>Periodic notifications, which are also called polled notifications, update tiles and badges at a fixed interval by downloading content from a cloud service. To use periodic notifications, your client app code needs to provide two pieces of information:</p>
+<ul>
+<li>The Uniform Resource Identifier (URI) of a web location for Windows to poll for tile or badge updates for your app</li>
+<li>How often that URI should be polled</li>
+</ul>
+<p>Periodic notifications enable your app to get live tile updates with minimal cloud service and client investment. Periodic notifications are a good delivery method for distributing the same content to a wide audience.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Periodic notifications require that your app hosts a cloud service. The service will be polled periodically by all users who have the app installed. At each polling interval, such as once an hour, Windows sends an HTTP GET request to the URI, downloads the requested tile or badge content (as XML) that is supplied in response to the request, and displays the content on the app's tile.</p>
+<p>Note that periodic updates cannot be used with toast notifications. Toast is best delivered through <a href="hh465417(v=win.10).html" data-linktype="external">scheduled</a> or <a href="hh868252(v=win.10).html" data-linktype="relative-path">push</a> notifications.</p>
+<h2 id="uri-location-and-xml-content">URI location and XML content</h2>
+<p>Any valid HTTP or HTTPS web address can be used as the URI to be polled.</p>
+<p>The cloud server's response includes the downloaded content. The content returned from the URI must conform to the <a href="https://msdn.microsoft.com/en-us/library/BR212859" data-linktype="external">Tile</a> or <a href="https://msdn.microsoft.com/en-us/library/BR212851" data-linktype="external">Badge</a> XML schema specification, and must be UTF-8 encoded. You can use defined HTTP headers to specify the expiration time or tag for the notification.</p>
+<h2 id="polling-behavior">Polling Behavior</h2>
+<p>Call one of these methods to begin polling:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh701684" data-linktype="external"><strong>StartPeriodicUpdate</strong></a> (Tile)</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh701611" data-linktype="external"><strong>StartPeriodicUpdate</strong></a> (Badge)</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh967945" data-linktype="external"><strong>StartPeriodicUpdateBatch</strong></a> (Tile)</li>
+</ul>
+<p>When you call one of these methods, the URI is immediately polled and the tile or badge is updated with the received contents. After this initial poll, Windows continues to provide updates at the requested interval. Polling continues until you explicitly <a href="https://msdn.microsoft.com/en-us/library/Hh701697" data-linktype="external"><strong>stop it</strong></a>, your app is uninstalled, or, in the case of a secondary tile, the tile is removed. Otherwise, Windows continues to poll for updates to your tile or badge even if your app is never launched again.</p>
+<h3 id="the-recurrence-interval">The recurrence interval</h3>
+<p>You specify the recurrence interval as a parameter of the methods listed above. Note that while Windows makes a best effort to poll as requested, the interval is not precise. The requested poll interval can be delayed by up to 15 minutes at the discretion of Windows.</p>
+<h3 id="the-start-time">The start time</h3>
+<p>You optionally can specify a particular time of day to begin polling. Consider an app that changes its tile content just once a day. In such a case, we recommend that you poll close to the time that you update your cloud service. For example, if a daily shopping site publishes the day's offers at 8 AM, poll for new tile content shortly after 8 AM.</p>
+<p>If you provide a start time, the first call to the method polls for content immediately. Then, regular polling starts within 15 minutes of the provided start time.</p>
+<h3 id="automatic-retry-behavior">Automatic retry behavior</h3>
+<p>The URI is polled only if the device is online. If the network is available but the URI cannot be contacted for any reason, this iteration of the polling interval is skipped, and the URI will be polled again at the next interval. If the device is in an off, sleep, or hibernated state when a polling interval is reached, the URI is polled when the device returns from its off or sleep state.</p>
+<h2 id="expiration-of-tile-and-badge-notifications">Expiration of tile and badge notifications</h2>
+<p>By default, periodic tile and badge notifications expire three days from the time they are downloaded. When a notification expires, the content is removed from the badge, tile, or queue and is no longer shown to the user. It is a best practice to set an explicit expiration time on all periodic tile and badge notifications, using a time that makes sense for your app or notification, to ensure that the content does not persist longer than it is relevant. An explicit expiration time is essential for content with a defined lifespan. It also assures the removal of stale content if your cloud service becomes unreachable, or if the user disconnects from the network for an extended period of time.</p>
+<p>Your cloud service sets an expiration date and time for a notification by including the X-WNS-Expires HTTP header in the response payload. The X-WNS-Expires HTTP header conforms to the <a href="https://go.microsoft.com/fwlink/p/?linkid=253706" data-linktype="external">HTTP-date format</a>. For more information, see <a href="https://msdn.microsoft.com/en-us/library/Hh701684" data-linktype="external"><strong>StartPeriodicUpdate</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/Hh967945" data-linktype="external"><strong>StartPeriodicUpdateBatch</strong></a>.</p>
+<p>For example, during a stock market's active trading day, you can set the expiration for a stock price update to twice that of your polling interval (such as one hour after receipt if you are polling every half-hour). As another example, a news app might determine that one day is an appropriate expiration time for a daily news tile update.</p>
+<h2 id="periodic-notifications-in-the-notification-queue">Periodic notifications in the notification queue</h2>
+<p>You can use periodic tile updates with <a href="hh781199(v=win.10).html" data-linktype="relative-path">notification cycling</a>. By default, a tile on the Start screen shows the content of a single notification until it is replaced by a new notification. When you enable cycling, up to five notifications are maintained in a queue and the tile cycles through them.</p>
+<p>If the queue has reached its capacity of five notifications, the next new notification replaces the oldest notification in the queue. However, by setting tags on your notifications, you can affect the queue's replacement policy. A tag is an app-specific, case-insensitive string of up to 16 alphanumeric characters, specified in the <a href="hh465435(v=win.10).html" data-linktype="external">X-WNS-Tag</a> HTTP header in the response payload. Windows compares the tag of an incoming notification with the tags of all notifications already in the queue. If a match is found, the new notification replaces the queued notification with the same tag. If no match is found, the default replacement rule is applied and the new notification replaces the oldest notification in the queue.</p>
+<p>You can use notification queuing and tagging to implement a variety of rich notification scenarios. For example, a stock app could send five notifications, each about a different stock and each tagged with a stock name. This prevents the queue from ever containing two notifications for the same stock, the older of which is out of date.</p>
+<p>For more information, see <a href="hh781199(v=win.10).html" data-linktype="relative-path">Using the notification queue</a>.</p>
+<h3 id="enabling-the-notification-queue">Enabling the notification queue</h3>
+<p>To implement a notification queue, first <a href="hh465429(v=win.10).html" data-linktype="external">enable the queue</a> for your tile. The call to enable the queue needs to be done only once in your app's lifetime, but there is no harm in calling it each time your app is launched.</p>
+<h3 id="polling-for-more-than-one-notification-at-a-time">Polling for more than one notification at a time</h3>
+<p>You must provide a unique URI for each notification that you'd like Windows to download for your tile. By using the <a href="https://msdn.microsoft.com/en-us/library/Hh967945" data-linktype="external"><strong>StartPeriodicUpdateBatch</strong></a> method, you can provide up to five URIs at once for use with the notification queue. Each URI is polled for a single notification payload, at or near the same time. Each polled URI can return its own expiration and tag value.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=231476" data-linktype="external">Push and periodic notifications sample</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh761461" data-linktype="external">Guidelines and checklist for periodic notifications</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh761475" data-linktype="external">How to set up periodic notifications for badges</a></p>
+<p><a href="hh761476(v=win.10).html" data-linktype="external">How to set up periodic notifications for tiles</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh701684" data-linktype="external"><strong>StartPeriodicUpdate method (Tile)</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh967945" data-linktype="external"><strong>StartPeriodicUpdateBatch method (Tile)</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh701611" data-linktype="external"><strong>StartPeriodicUpdate method (Badge)</strong></a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj150587(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj150587(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj150587(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

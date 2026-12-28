@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast notification overview - Toast notification overview (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Tiles, badges, and notifications</span><span class="oa-sep">&rsaquo;</span><a href="hh779725(v=win.10).html">Tiles, badges, and notifications</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Tiles, badges, and notifications</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh779725(v=win.10).html">Tiles, badges, and notifications</a><ul class="oa-lvl"><li><a class="oa-a" href="hh779724(v=win.10).html">Tile and tile notification overview</a></li><li><a class="oa-a" href="hh779719(v=win.10).html">Badge overview</a></li><li><a class="oa-a" href="hh465372(v=win.10).html">Secondary tiles overview</a></li><li><a class="oa-a oa-current" href="hh779727(v=win.10).html" aria-current="page">Toast notification overview</a><ul class="oa-lvl"><li><a class="oa-a" href="hh761494(v=win.10).html">The toast template catalog</a></li><li><a class="oa-a" href="hh761492(v=win.10).html">The toast audio options catalog</a></li></ul></li><li><a class="oa-a" href="hh781198(v=win.10).html">Tile and toast visual assets</a></li><li><a class="oa-a" href="hh831183(v=win.10).html">Globalization and accessibility for tile and toast notifications</a></li><li><a class="oa-a" href="hh779720(v=win.10).html">Lock screen overview</a></li><li><a class="oa-a" href="hh779722(v=win.10).html">Sending notifications</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Testing your app for accessibility (Windows Phone)</span></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Toast notification overview (Windows Runtime apps)</h1>
+<p>This topic discusses the concepts and terminology surrounding toast notifications, which are pop-up notifications used to allow the app to communicate with the user whether the user is in another app, on the Start screen, or on the desktop. A toast can originate either from a local API call or from the cloud.</p>
+<h2 id="toast-notifications">Toast notifications</h2>
+<p>A toast notification is a transient message to the user that contains relevant, time-sensitive information and provides quick access to related content in an app. It can appear whether you are in another app, the Start screen, the lock screen, or on the desktop. Toasts should be viewed as an invitation to return to your app to follow up on something of interest. Toast notifications are an optional part of the app experience and are intended to be raised only when your app is not the active foreground app.</p>
+<p>For your app to communicate through a toast notification, you must declare that it is Toast Capable in your app's manifest file. This action adds your app to the <strong>Notifications</strong> section of <strong>PC settings</strong>, from which the user can disable or enable toast notifications for your app at any time.</p>
+<p>A toast notification can contain text, and toast notifications on Windows can contain images, but secondary actions such as buttons are not supported. A toast can also play a system-defined sound when it displays. On Windows, a toast notification appears in the upper-right corner of your screen (top-left corner for right-to-left (RTL) languages). On Windows Phone 8.1, a toast notification appears at the top of the screen. Toast notifications can be activated, dismissed, or ignored by the user. When a user taps or clicks the notification, the associated app is launched and the user can expect that the resulting view is related to the content of the notification. It is the only mechanism by which one app can interrupt a user in another app.</p>
+<p>A toast notification should be used only for information of high interest to the user, typically involving some form of user opt-in. Therefore, it is a good choice for incoming IM chat requests, and information that the user has opted to receive. However, it is extremely important that when you consider using a toast notification, you must realize that, due to its transient nature, or because of the user's settings, the user might never see it. Toast is designed to be used in combination with badges, tile notifications, and in-app UI to keep the user informed of events or items of interest in your app.</p>
+<p>Raising a toast notification is essentially the same as sending a tile notification: create an XML payload for a specific template and pass that payload to a manager object to display. A toast notification is visually distinct from a tile but the markup structure is nearly identical.</p>
+<p>There are two types of toast notification:</p>
+<ul>
+<li><p><strong>Standard toast</strong>: Most developers should use the standard toast notification. This toast remains on the screen for seven seconds, playing a brief sound to alert the user when it appears. The standard toast is best for notifications such as an IM contact sign-in, or a social media update.</p>
+</li>
+<li><p><strong>Long-duration toast</strong>: This notification looks the same as a standard toast but stays on the screen for 25 seconds and optionally can play longer, looping audio. This type of toast is used in situations where you want to grab the user's attention because there is a human waiting on the other end of the connection. This is appropriate for person-to-person communication like instant messages and VOIP calls. This type of toast can also be used for calendar reminders.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Long-duration toast is not supported on Windows Phone 8.1; all toast on the phone is shown for the same amount of time.</p>
+</li>
+</ul>
+<h3 id="scheduled-and-recurring-toast-notifications">Scheduled and recurring toast notifications</h3>
+<p>A toast notification can be scheduled to appear at a specific time. Use this feature for alarms, calendar reminders, and notifications that depend on precise timing. These notifications do not depend on the app's state or the computer's network connection.</p>
+<p>A scheduled toast can also display multiple times within a short period to increase the user's chance of seeing it. For instance, you might want to show an important meeting reminder three times, five minutes apart.</p>
+<p>Scheduled toast notifications specify the date and time when Windows should raise that toast notification. In the case of a recurring scheduled toast notification, the specified time is the first time that Windows will display the notification.</p>
+<h2 id="working-with-toast-templates">Working with toast templates</h2>
+<p>Toast notifications are based on a set of Windows-provided XML templates, each with varying content and layout. They can contain an image, text, or both. Use of these templates enables an app to maintain the expected Windows look and feel in their notifications. A template supplies a framework for the necessary XML image and text elements that can be specified in the notification.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;You can send any toast template to Windows Phone 8.1, but it will be rendered as a modified version of <strong>ToastText02</strong>. See <a href="hh761494(v=win.10).html" data-linktype="relative-path">The toast template catalog</a> for details.</p>
+<p>While tile and toast notifications share many similarities in definition, a toast notification also comes with a sound that is played when the notification is shown.</p>
+<p>The elements of a toast notification are defined in the <a href="https://msdn.microsoft.com/en-us/library/BR230849" data-linktype="external">toast schema</a>.</p>
+<p>For a full list of available toast notification templates, with explanations of each, see <a href="hh761494(v=win.10).html" data-linktype="relative-path">Choosing a toast template</a>.</p>
+<h2 id="sending-toast-notifications-from-desktop-apps">Sending toast notifications from desktop apps</h2>
+<p>Generally, sending a toast notification from a desktop app is the same as sending it from a Windows Store app. However, you should be aware of these differences and requirements:</p>
+<ul>
+<li>The app must have a shortcut installed (though not necessarily pinned) to the Start screen or in the Apps view</li>
+<li>The shortcut must have an <a href="https://msdn.microsoft.com/en-us/library/Dd378459" data-linktype="external">AppUserModelID</a></li>
+<li>Desktop apps cannot schedule a toast</li>
+<li>All toasts raised by desktop apps are the same system-defined color</li>
+<li>Desktop apps cannot use web images</li>
+<li>Desktop app notifications will not appear on the lock screen</li>
+</ul>
+<p>For more information, see these topics:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh802762" data-linktype="external">How to enable desktop toast notifications through an AppUserModelID</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh802768" data-linktype="external">Quickstart: Sending a toast notification from the desktop</a></li>
+</ul>
+<h2 id="showing-toast-on-the-lock-screen">Showing toast on the lock screen</h2>
+<p>Toast associated with an app that has a tile or badge on the lock screen will also appear on the lock screen. Toast shown on the lock screen is identical to toast shown elsewhere. It differs in that all toasts on the Windows lock screen are shown for the length of a long-duration toast. For more information, see the <a href="hh779720(v=win.10).html" data-linktype="relative-path">Lock screen overview</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=231503" data-linktype="external">Toast notifications sample</a></p>
+<p><a href="hh465448(v=win.10).html" data-linktype="external">Quickstart: Sending a toast notification</a></p>
+<p><a href="hh781238(v=win.10).html" data-linktype="external">How to opt in for toast notifications</a></p>
+<p><a href="hh761468(v=win.10).html" data-linktype="external">How to handle activation from a toast notification</a></p>
+<p><a href="hh761494(v=win.10).html" data-linktype="relative-path">The toast template catalog</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465391" data-linktype="external">Guidelines and checklist for toast notifications</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR230849" data-linktype="external">Toast XML schema</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR208661" data-linktype="external"><strong>Windows.UI.Notifications API reference</strong></a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779727(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779727(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh779727(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to launch the default app for a file - How to launch the default app for a file (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="hh770837(v=win.10).html">Launching, resuming and multitasking</a><span class="oa-sep">&rsaquo;</span><span>Auto-launching with AutoPlay</span><span class="oa-sep">&rsaquo;</span><a href="hh779673(v=win.10).html">Auto-launching with file and URI associations</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a oa-ancestor" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">How to activate an app</span></li><li><span class="oa-a oa-ancestor oa-nolink">Auto-launching with AutoPlay</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh779673(v=win.10).html">Auto-launching with file and URI associations</a><ul class="oa-lvl"><li><a class="oa-a" href="hh779669(v=win.10).html">How to handle file activation</a></li><li><a class="oa-a" href="hh779670(v=win.10).html">How to handle URI activation</a></li><li><a class="oa-a oa-current" href="hh779671(v=win.10).html" aria-current="page">How to launch the default app for a file</a></li><li><a class="oa-a" href="hh779672(v=win.10).html">How to launch the default app for a URI</a></li><li><a class="oa-a" href="dn741261(v=win.10).html">How to launch the Settings app (XAML)</a></li></ul></li><li><a class="oa-a" href="hh452741(v=win.10).html">Auto-launching with AutoPlay</a></li></ul></li><li><span class="oa-a oa-nolink">Transferring data in the background</span></li><li><span class="oa-a oa-nolink">Supporting your app with background tasks</span></li></ul></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to launch the default app for a file (XAML)</h1>
+
+					<p>Learn how to launch the default app for a file. Many apps need to work with files that they can't handle themselves. For example, e-mail apps receive a variety of file types and need a way to launch these files in their default handlers. These steps show how to use the <a href="https://msdn.microsoft.com/library/br241801" data-linktype="external"><strong>Windows.System.Launcher</strong></a> API to launch the default handler for a file that your app can't handle itself.</p>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-get-the-file">Step 1: Get the file</h3>
+<p>First, get a <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>Windows.Storage.StorageFile</strong></a> object for the file.</p>
+<p>If the file is included in the package for your app, you can use the <a href="https://msdn.microsoft.com/library/br224681" data-linktype="external"><strong>Package.InstalledLocation</strong></a> property to get a <a href="https://msdn.microsoft.com/library/br227230" data-linktype="external"><strong>Windows.Storage.StorageFolder</strong></a> object and the <a href="https://msdn.microsoft.com/library/br227272" data-linktype="external"><strong>Windows.Storage.StorageFolder.GetFileAsync</strong></a> method to get the <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> object.</p>
+<p>If the file is in a known folder, you can use the properties of the <a href="https://msdn.microsoft.com/library/br227151" data-linktype="external"><strong>Windows.Storage.KnownFolders</strong></a> class to get a <a href="https://msdn.microsoft.com/library/br227230" data-linktype="external"><strong>StorageFolder</strong></a> and the <a href="https://msdn.microsoft.com/library/br227272" data-linktype="external"><strong>GetFileAsync</strong></a> method to get the <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> object.</p>
+<h3 id="step-2-launch-the-file">Step 2: Launch the file</h3>
+<p>Windows provides several different options for launching the default handler for a file. These options are described in this chart and in the sections that follow.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Default launch</td>
+<td><a href="https://msdn.microsoft.com/library/hh701471" data-linktype="external"><strong>LaunchFileAsync(IStorageFile)</strong></a></td>
+<td>Launch the specified file with the default handler.</td>
+</tr>
+<tr class="even">
+<td>Open With launch</td>
+<td><a href="https://msdn.microsoft.com/library/hh701465" data-linktype="external"><strong>LaunchFileAsync(IStorageFile, LauncherOptions)</strong></a></td>
+<td>Launch the specified file letting the user pick the handler through the Open With dialog.</td>
+</tr>
+<tr class="odd">
+<td>Launch with a recommended app fallback</td>
+<td><a href="https://msdn.microsoft.com/library/hh701465" data-linktype="external"><strong>LaunchFileAsync(IStorageFile, LauncherOptions)</strong></a></td>
+<td>Launch the specified file with the default handler. If no handler is installed on the system, recommend an app in the store to the user.</td>
+</tr>
+<tr class="even">
+<td>Launch with a desired remaining view</td>
+<td><a href="https://msdn.microsoft.com/library/hh701465" data-linktype="external"><strong>LaunchFileAsync(IStorageFile, LauncherOptions)</strong></a> (Windows-only)</td>
+<td>Launch the specified file with the default handler. Specify a preference to stay on screen after the launch and request a specific window size.
+<p><strong>Windows&nbsp;8.1:&nbsp;&nbsp;</strong><a href="https://msdn.microsoft.com/en-us/library/Dn298314" data-linktype="external"><strong>LauncherOptions.DesiredRemainingView</strong></a> isn't supported until Windows&nbsp;8.1 and Windows Server&nbsp;2012&nbsp;R2.</p>
+<p><strong>Windows Phone:&nbsp;&nbsp;</strong><a href="https://msdn.microsoft.com/en-us/library/Dn298314" data-linktype="external"><strong>LauncherOptions.DesiredRemainingView</strong></a> isn't supported for Windows Phone.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p><strong>Default launch</strong></p>
+<p>Call the <a href="https://msdn.microsoft.com/library/hh701471" data-linktype="external"><strong>Windows.System.Launcher.LaunchFileAsync(IStorageFile)</strong></a> method to launch the default app. This example uses the <a href="https://msdn.microsoft.com/library/br227272" data-linktype="external"><strong>Windows.Storage.StorageFolder.GetFileAsync</strong></a> method to launch an image file, test.png, that is included in the app package.</p>
+<pre><code class="lang-csharp">async void DefaultLaunch()
+{
+   // Path to the file in the app package to launch
+   string imageFile = @"images\test.png";
+
+   var file = wait Windows.ApplicationModel.Package.Current.InstalledLocation.GetFileAsync(imageFile);
+
+   if (file != null)
+   {
+      // Launch the retrieved file
+      var success = await Windows.System.Launcher.LaunchFileAsync(file);
+
+      if (success)
+      {
+         // File launched
+      }
+      else
+      {
+         // File launch failed
+      }
+   }
+   else
+   {
+      // Could not find file
+   }
+}
+</code></pre>
+<pre><code>async Sub DefaultLaunch()
+
+   ' Path to the file in the app package to launch
+   Dim imageFile = "images\test.png"
+
+   Dim file = await Windows.ApplicationModel.Package.Current.InstalledLocation.GetFileAsync(imageFile)
+
+   If file IsNot Nothing Then
+      ' Launch the retrieved file
+      Dim success = await Windows.System.Launcher.LaunchFileAsync(file)
+
+      If success Then
+         ' File launched
+      Else
+         ' File launch failed
+      End If
+   Else
+      ' Could not find file
+   End If
+End Sub
+</code></pre>
+<pre><code class="lang-cpp">void MainPage::DefaultLaunch()
+{
+   auto installFolder = Windows::ApplicationModel::Package::Current-&gt;InstalledLocation;
+
+   concurrency::task&lt;Windows::Storage::StorageFile^&gt; getFileOperation(installFolder-&gt;GetFileAsync("images\\test.png"));
+   getFileOperation.then([](Windows::Storage::StorageFile^ file)
+   {
+      if (file != nullptr)
+      {
+         // Launch the retrieved file
+         concurrency::task&lt;bool&gt; launchFileOperation(Windows::System::Launcher::LaunchFileAsync(file));
+         launchFileOperation.then([](bool success)
+         {
+            if (success)
+            {
+               // File launched
+            }
+            else
+            {
+               // File launch failed
+            }
+         });
+      }
+      else
+      {
+         // Could not find file
+      }
+   });
+}
+</code></pre>
+<p><strong>Open with launch</strong></p>
+<p>Call the <a href="https://msdn.microsoft.com/library/hh701465" data-linktype="external"><strong>Windows.System.Launcher.LaunchFileAsync(IStorageFile, LauncherOptions)</strong></a> method with <a href="https://msdn.microsoft.com/library/hh701438" data-linktype="external"><strong>LauncherOptions.DisplayApplicationPicker</strong></a> set to <strong>true</strong> to launch the app that the user selects from the <strong>Open With</strong> dialog box.</p>
+<p>We recommend that you use the <strong>Open With</strong> dialog box when the user may want to select an app other than the default for a particular file. For example, if your app allows the user to launch an image file, the default handler will likely be a viewer app. In some cases, the user may want to edit the image instead of viewing it. Use the <strong>Open With</strong> option along with an alternative command in the <strong>AppBar</strong> or in a context menu to let the user bring up the <strong>Open With</strong> dialog and select the editor app in these types of scenarios.</p>
+<p><img src="images/hh779671.checkboxopenwithdialog(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<pre><code class="lang-csharp">async void DefaultLaunch()
+{
+   // Path to the file in the app package to launch
+   string imageFile = @"images\test.png";
+
+   var file = await Windows.ApplicationModel.Package.Current.InstalledLocation.GetFileAsync(imageFile);
+
+   if (file != null)
+   {
+      // Set the option to show the picker
+      var options = new Windows.System.LauncherOptions();
+      options.DisplayApplicationPicker = true;
+
+      // Launch the retrieved file
+      bool success = await Windows.System.Launcher.LaunchFileAsync(file, options);
+      if (success)
+      {
+         // File launched
+      }
+      else
+      {
+         // File launch failed
+      }
+   }
+   else
+   {
+      // Could not find file
+   }
+}
+</code></pre>
+<pre><code>async Sub DefaultLaunch()
+
+   ' Path to the file in the app package to launch
+   Dim imageFile = "images\test.png"
+
+   Dim file = await Windows.ApplicationModel.Package.Current.InstalledLocation.GetFileAsync(imageFile)
+
+   If file IsNot Nothing Then
+      ' Set the option to show the picker
+      Dim options = Windows.System.LauncherOptions()
+      options.DisplayApplicationPicker = True
+
+      ' Launch the retrieved file
+      Dim success = await Windows.System.Launcher.LaunchFileAsync(file)
+
+      If success Then
+         ' File launched
+      Else
+         ' File launch failed
+      End If
+   Else
+      ' Could not find file
+   End If
+End Sub
+</code></pre>
+<pre><code class="lang-cpp">void MainPage::DefaultLaunch()
+{
+   auto installFolder = Windows::ApplicationModel::Package::Current-&gt;InstalledLocation;
+
+   concurrency::task&lt;Windows::Storage::StorageFile^&gt; getFileOperation(installFolder-&gt;GetFileAsync("images\\test.png"));
+   getFileOperation.then([](Windows::Storage::StorageFile^ file)
+   {
+      if (file != nullptr)
+      {
+         // Set the option to show the picker
+         auto launchOptions = ref new Windows::System::LauncherOptions();
+         launchOptions-&gt;DisplayApplicationPicker = true;
+
+         // Launch the retrieved file
+         concurrency::task&lt;bool&gt; launchFileOperation(Windows::System::Launcher::LaunchFileAsync(file, launchOptions));
+         launchFileOperation.then([](bool success)
+         {
+            if (success)
+            {
+               // File launched
+            }
+            else
+            {
+               // File launch failed
+            }
+         });
+      }
+      else
+      {
+         // Could not find file
+      }
+   });
+}
+</code></pre>
+<p><strong>Launch with a recommended app fallback</strong></p>
+<p>In some cases the user may not have an app installed to handle the file that you are launching. By default, Windows will handle these cases by providing the user with a link to search for an appropriate app on the store. If you would like to give the user a specific recommendation for which app to acquire in this scenario, you may do so by passing that recommendation along with the file that you are launching. To do this, call the <a href="https://msdn.microsoft.com/library/hh701465" data-linktype="external"><strong>Windows.System.Launcher.launchFileAsync(IStorageFile, LauncherOptions)</strong></a> method with <a href="https://msdn.microsoft.com/library/hh965482" data-linktype="external"><strong>LauncherOptions.PreferredApplicationPackageFamilyName</strong></a> set to the package family name of the app in the Store that you want to recommend. Then, set the <a href="https://msdn.microsoft.com/library/hh965481" data-linktype="external"><strong>LauncherOptions.PreferredApplicationDisplayName</strong></a> to the name of that app. Windows will use this information to replace the general option to search for an app in the store with a specific option to acquire the recommended app from the Store.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;You must set both of these options to recommend an app. Setting one without the other will result in a failure.</p>
+<p>&nbsp;</p>
+<p><img src="images/hh779671.howdoyouwanttoopen(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<pre><code class="lang-csharp">async void DefaultLaunch()
+{
+   // Path to the file in the app package to launch
+   string imageFile = @"images\test.contoso";
+
+   // Get the image file from the package's image directory
+   var file = await Windows.ApplicationModel.Package.Current.InstalledLocation.GetFileAsync(imageFile);
+
+   if (file != null)
+   {
+      // Set the recommended app
+      var options = new Windows.System.LauncherOptions();
+      options.PreferredApplicationPackageFamilyName = “Contoso.FileApp_8wknc82po1e”;
+      options.PreferredApplicationDisplayName = “Contoso File App”;
+
+
+      // Launch the retrieved file pass in the recommended app 
+      // in case the user has no apps installed to handle the file
+      bool success = await Windows.System.Launcher.LaunchFileAsync(file, options);
+      if (success)
+      {
+         // File launched
+      }
+      else
+      {
+         // File launch failed
+      }
+   }
+   else
+   {
+      // Could not find file
+   }
+}
+</code></pre>
+<pre><code>async Sub DefaultLaunch()
+
+   ' Path to the file in the app package to launch
+   Dim imageFile = "images\test.contoso"
+
+   ' Get the image file from the package's image directory
+   Dim file = await Windows.ApplicationModel.Package.Current.InstalledLocation.GetFileAsync(imageFile)
+
+   If file IsNot Nothing Then
+      ' Set the recommended app
+      Dim options = Windows.System.LauncherOptions()
+      options.PreferredApplicationPackageFamilyName = “Contoso.FileApp_8wknc82po1e”;
+      options.PreferredApplicationDisplayName = “Contoso File App”;
+
+      ' Launch the retrieved file pass in the recommended app 
+      ' in case the user has no apps installed to handle the file
+      Dim success = await Windows.System.Launcher.LaunchFileAsync(file)
+
+      If success Then
+         ' File launched
+      Else
+         ' File launch failed
+      End If
+   Else
+      ' Could not find file
+   End If
+End Sub
+</code></pre>
+<pre><code class="lang-cpp">void MainPage::DefaultLaunch()
+{
+   auto installFolder = Windows::ApplicationModel::Package::Current-&gt;InstalledLocation;
+
+   concurrency::task&lt;Windows::Storage::StorageFile^&gt; getFileOperation(installFolder-&gt;GetFileAsync("images\\test.contoso"));
+   getFileOperation.then([](Windows::Storage::StorageFile^ file)
+   {
+      if (file != nullptr)
+      {
+         // Set the recommended app
+         auto launchOptions = ref new Windows::System::LauncherOptions();
+         launchOptions-&gt; preferredApplicationPackageFamilyName = "Contoso.FileApp_8wknc82po1e";
+         launchOptions-&gt; preferredApplicationDisplayName = "Contoso File App";
+         
+         // Launch the retrieved file pass in the recommended app 
+         // in case the user has no apps installed to handle the file
+         concurrency::task&lt;bool&gt; launchFileOperation(Windows::System::Launcher::LaunchFileAsync(file, launchOptions));
+         launchFileOperation.then([](bool success)
+         {
+            if (success)
+            {
+               // File launched
+            }
+            else
+            {
+               // File launch failed
+            }
+         });
+      }
+      else
+      {
+         // Could not find file
+      }
+   });
+}
+</code></pre>
+<p><strong>Launch with a Desired Remaining View (Windows-only)</strong></p>
+<p>Source apps that call <a href="https://msdn.microsoft.com/library/hh701461" data-linktype="external"><strong>LaunchFileAsync</strong></a> can request that they remain on screen after a file launch. By default, Windows attempts to share all available space equally between the source app and the target app that handles the file. Source apps can use the <a href="https://msdn.microsoft.com/en-us/library/Dn298314" data-linktype="external"><strong>DesiredRemainingView</strong></a> property to indicate to the operating system that they prefer their app window to take up more or less of the available space. <strong>DesiredRemainingView</strong> can also be used to indicate that the source app does not need to remain on screen after the file launch and can be completely replaced by the target app. This property only specifies the preferred window size of the calling app. It doesn't specify the behavior of other apps that may happen to also be on screen at the same time.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Windows takes into account multiple different factors when it determines the source app's final window size, for example, the preference of the source app, the number of apps on screen, the screen orientation, and so on. By setting <a href="https://msdn.microsoft.com/en-us/library/Dn298314" data-linktype="external"><strong>DesiredRemainingView</strong></a>, you aren't guaranteed a specific windowing behavior for the source app.</p>
+<p>&nbsp;</p>
+<p><strong>Windows&nbsp;8.1:</strong> <a href="https://msdn.microsoft.com/en-us/library/Dn298314" data-linktype="external"><strong>LauncherOptions.DesiredRemainingView</strong></a> isn't supported until Windows&nbsp;8.1 and Windows Server&nbsp;2012&nbsp;R2.</p>
+<p><strong>Windows Phone:</strong> <a href="https://msdn.microsoft.com/en-us/library/Dn298314" data-linktype="external"><strong>LauncherOptions.DesiredRemainingView</strong></a> isn't supported for Windows Phone.</p>
+<pre><code class="lang-csharp">async void DefaultLaunch()
+{
+   // Path to the file in the app package to launch
+   string imageFile = @"images\test.png";
+
+   var file = await Windows.ApplicationModel.Package.Current.InstalledLocation.GetFileAsync(imageFile);
+
+   if (file != null)
+   {
+      // Set the desired remaining view
+      var options = new Windows.System.LauncherOptions();
+      options.DesiredRemainingView = Windows.UI.ViewManagement.ViewSizePreference.UseLess;
+
+      // Launch the retrieved file
+      bool success = await Windows.System.Launcher.LaunchFileAsync(file, options);
+      if (success)
+      {
+         // File launched
+      }
+      else
+      {
+         // File launch failed
+      }
+   }
+   else
+   {
+      // Could not find file
+   }
+}
+</code></pre>
+<pre><code class="lang-cpp">void MainPage::DefaultLaunch()
+{
+   auto installFolder = Windows::ApplicationModel::Package::Current-&gt;InstalledLocation;
+
+   concurrency::task&lt;Windows::Storage::StorageFile^&gt; getFileOperation(installFolder-&gt;GetFileAsync("images\\test.png"));
+   getFileOperation.then([](Windows::Storage::StorageFile^ file)
+   {
+      if (file != nullptr)
+      {
+         // Set the desired remaining view
+         auto launchOptions = ref new Windows::System::LauncherOptions();
+         launchOptions-&gt;DesiredRemainingView = Windows.UI.ViewManagement.ViewSizePreference.UseLess;
+
+         // Launch the retrieved file
+         concurrency::task&lt;bool&gt; launchFileOperation(Windows::System::Launcher::LaunchFileAsync(file, launchOptions));
+         launchFileOperation.then([](bool success)
+         {
+            if (success)
+            {
+               // File launched
+            }
+            else
+            {
+               // File launch failed
+            }
+         });
+      }
+      else
+      {
+         // Could not find file
+      }
+   });
+}
+</code></pre>
+<h2 id="remarks">Remarks</h2>
+<p>Your app can't select the app that is launched. The user determines which app is launched. The user can select either a Windows Runtime app or a desktop app.</p>
+<p>When launching a file, your app must be the foreground app, that is, it must be visible to the user. This requirement helps ensure that the user remains in control. To meet this requirement, make sure that you tie all file launches directly to the UI of your app. Most likely, the user must always take some action to initiate a file launch.</p>
+<p>You can't launch file types that contain code or script if they are executed automatically by the operating system, such as, .exe, .msi, and .js files. This restriction protects users from potentially malicious files that could modify the operating system. You can use this method to launch file types that can contain script if they are executed by an app that isolates the script, such as, .docx files. Apps like Microsoft Word keep the script in .docx files from modifying the operating system.</p>
+<p>If you try to launch a restricted file type, the launch will fail and your error callback will be invoked. If your app handles many different types of files and you expect that you will hit this error, we recommend that you provide a fallback experience to your user. For example, you could give the user an option to save the file to the desktop, and they could open it there.</p>
+<h2 id="complete-example">Complete example</h2>
+<p>See <a href="https://go.microsoft.com/fwlink/p/?linkid=231484" data-linktype="external">Association launching sample</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Tasks</strong></p>
+<p><a href="hh779669(v=win.10).html" data-linktype="relative-path">How to handle file activation</a></p>
+<p><a href="hh779672(v=win.10).html" data-linktype="relative-path">How to launch the default app for a URI</a></p>
+<p><strong>Guidelines</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh700321" data-linktype="external">Guidelines for file types and URIs</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>Windows.Storage.StorageFile</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/hh701461" data-linktype="external"><strong>Windows.System.Launcher.LaunchFileAsync</strong></a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779671(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779671(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh779671(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

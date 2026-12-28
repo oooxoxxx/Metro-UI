@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supporting Windows RT and ARM processors - Supporting Windows RT and ARM processors (DirectX and C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><span>How tos (DirectX)</span><span class="oa-sep">&rsaquo;</span><a href="jj262109(v=win.10).html">How tos (DirectX)</a><span class="oa-sep">&rsaquo;</span><a href="hh994935(v=win.10).html">Writing code for Windows Store apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-ancestor oa-nolink">How tos (DirectX)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj262109(v=win.10).html">How tos (DirectX)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994923(v=win.10).html">Developing for feature levels</a></li><li><a class="oa-a oa-ancestor" href="hh994935(v=win.10).html">Writing code for Windows Store apps</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994919(v=win.10).html">Asynchronous programming</a></li><li><a class="oa-a" href="hh994934(v=win.10).html">Working with event messaging and CoreWindow</a></li><li><a class="oa-a oa-current" href="jj863300(v=win.10).html" aria-current="page">Supporting Windows RT and ARM processors</a></li></ul></li><li><a class="oa-a" href="hh994920(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh994932(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="hh994930(v=win.10).html">Launching and resuming apps</a></li><li><a class="oa-a" href="jj852088(v=win.10).html">Direct2D printing from apps</a></li></ul></li></ul></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Supporting Windows RT and ARM processors (DirectX and C++)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>This topic helps you get your DirectX Windows Store app (or game) up and running on Windows&nbsp;RT devices. Publishing your DirectX Windows Store app for Windows&nbsp;RT means supporting Direct3D feature level 9_1 and compiling an ARM package.</p>
+<h2 id="arm-considerations-for-directx-windows-store-apps">ARM considerations for DirectX Windows Store apps</h2>
+<p>Support for Direct3D feature level 9_1 is required for DirectX Windows Store apps that publish an ARM package. Some Windows RT devices support feature level 9_3. Make sure that your app has full functionality (or that your game plays well) using Direct3D feature levels 9_1 and 9_3. Note that you can use the dxcpl.exe tool included in Microsoft Visual Studio to emulate Direct3D feature levels lower than what a system supports.</p>
+<p>For specific guidance:</p>
+<ul>
+<li><a href="jj552948(v=win.10).html" data-linktype="relative-path">Publishing Direct3D Windows Store apps to the Windows Store</a> provides guidance on meeting Windows Store policy for DirectX apps.</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Ff476876" data-linktype="external">Direct3D feature levels</a> lists the features available at each level.</li>
+<li><a href="hh994923(v=win.10).html" data-linktype="relative-path">Developing for different Direct3D feature levels</a> explains how to support a range of feature levels by detecting what's available at run-time.</li>
+</ul>
+<p>Use <a href="https://msdn.microsoft.com/en-us/library/Hh437833" data-linktype="external">DirectXMath</a> instead of creating your own math library. DirectXMath has portable types (such as <a href="https://msdn.microsoft.com/en-us/library/Ee420742" data-linktype="external"><strong>XMVECTOR</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Ee419959" data-linktype="external"><strong>XMMATRIX</strong></a>) that use ARM-NEON on ARM processors and SSE2 on x86 and x64 processors.</p>
+<ul>
+<li>Use <a href="https://msdn.microsoft.com/en-us/library/Ee421213" data-linktype="external"><strong>XMVectorSet</strong></a> to initialize <a href="https://msdn.microsoft.com/en-us/library/Ee420742" data-linktype="external"><strong>XMVECTOR</strong></a> objects instead of using initializer lists. That is, use <code>XMVector v = XMVectorSet(1.0f, 2.0f, 3.0f, 4.0f)</code> instead of <code>XMVECTOR v = { 1.0f, 2.0f, 3.0f, 4.0f }</code>. Initializer lists are not portable from x86 and x64 to ARM.</li>
+<li>Note that all DirectXMath functions are available to all Windows apps, including Windows Store app on ARM, x86, and x64.</li>
+</ul>
+<p>Windows&nbsp;RT devices support mice and keyboards, and the ARM version of your DirectX app must include the same support for mouse and keyboard controls as x86 and x64. Windows&nbsp;RT includes XInput controller drivers, so if your game supports <a href="https://msdn.microsoft.com/en-us/library/Hh405053" data-linktype="external">XInput</a> you should keep that support when compiling for ARM.</p>
+<h2 id="compiling-for-arm">Compiling for ARM</h2>
+<p>Before compiling for ARM, make sure your code compiles cleanly for x86 and x64:</p>
+<ul>
+<li><p>Use C++ casting operators (see <a href="https://msdn.microsoft.com/en-us/library/5f6c9f8h" data-linktype="external"><strong>Casting Operators</strong></a>) to reduce ambiguity and help ensure safer casts. C++ casting operators suppress fewer compiler warnings, exposing additional problems that may affect portability.</p>
+</li>
+<li><p>Enable all warnings by using the /Wall compiler switch. Then disable warnings you can safely ignore with <code>#pragma warning</code> or /wd.</p>
+</li>
+<li><p>With all warnings enabled check for portability warnings <a href="https://go.microsoft.com/fwlink/p/?linkid=272378" data-linktype="external">C4302</a> (pointer truncation) and <a href="https://go.microsoft.com/fwlink/p/?linkid=272379" data-linktype="external">C4826</a> (sign extension). Fix any issues.</p>
+</li>
+<li><p>Use code analysis (/analyze) for x86 and x64 native builds and fix any issues found.</p>
+</li>
+<li><p>Make sure to follow the same process for native DLLs and libraries included with your app.</p>
+</li>
+</ul>
+<p>Finally, try compiling an app package for the ARM platform and resolve any remaining errors and warnings.</p>
+<h2 id="testing-on-windowsrt">Testing on Windows&nbsp;RT</h2>
+<p>Once you have built an ARM package for your DirectX app, you can test it on a Windows&nbsp;RT device. The Visual Studio device simulator is not an emulator so you need a real Windows&nbsp;RT device to test the ARM package.</p>
+<p>Use remote debugging to track down and resolve specific issues.</p>
+<ul>
+<li>Enable additional debugging capabilities for DirectX as described in <a href="https://msdn.microsoft.com/en-us/library/Hh832045" data-linktype="external">Debugging DirectX apps remotely</a>.</li>
+<li>Set up remote debugging on the Windows&nbsp;RT device and Visual Studio as described in <a href="https://msdn.microsoft.com/en-us/library/Hh441469" data-linktype="external">Running apps on a remote machine</a>.</li>
+</ul>
+<p>Use sideloading to run the Windows App Certification Kit and to playtest games.</p>
+<ol>
+<li>Follow the instructions in <a href="hh974578(v=win.10).html" data-linktype="relative-path">Get a developer license</a> to install a developer license on the Windows&nbsp;RT device using the command prompt.</li>
+<li>Create an app package in release configuration as described in <a href="https://msdn.microsoft.com/en-us/library/Hh975357" data-linktype="external">Creating an app package</a>.</li>
+<li>Install the app package on the Windows&nbsp;RT device as described in <a href="https://msdn.microsoft.com/en-us/library/Hh975356" data-linktype="external">Sharing an app package locally</a>.</li>
+</ol>
+<p>See <a href="hh694081(v=win.10).html" data-linktype="relative-path">Testing your app with the Windows App Certification Kit</a> for detailed instructions.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh994935(v=win.10).html" data-linktype="relative-path">Writing code for Windows Store apps (DirectX and C++)</a></p>
+<p><a href="jj262109(v=win.10).html" data-linktype="relative-path">Developing apps (C++ and DirectX)</a></p>
+<p><a href="hh452744(v=win.10).html" data-linktype="relative-path">Developing games (Windows)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj863300(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj863300(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj863300(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

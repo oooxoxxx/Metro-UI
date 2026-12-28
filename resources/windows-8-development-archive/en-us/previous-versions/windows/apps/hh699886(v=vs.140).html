@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interoperating between JavaScript and C++ - Interoperating between JavaScript and C++ in the Bing Maps Trip Optimizer sample - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><a href="hh441572(v=vs.140).html">Windows Runtime components</a><span class="oa-sep">&rsaquo;</span><a href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a oa-ancestor" href="hh441572(v=vs.140).html">Windows Runtime components</a><ul class="oa-lvl"><li><a class="oa-a" href="hh441569(v=vs.140).html">Creating Windows Runtime Components in C++</a></li><li><a class="oa-a" href="hh755833(v=vs.140).html">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a></li><li><a class="oa-a" href="br230301(v=vs.140).html">Creating Windows Runtime Components in C# and Visual Basic</a></li><li><a class="oa-a" href="hh779077(v=vs.140).html">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a></li><li><a class="oa-a oa-ancestor" href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a><ul class="oa-lvl"><li><a class="oa-a" href="hh699889(v=vs.140).html">Overview</a></li><li><a class="oa-a" href="hh699884(v=vs.140).html">Using JavaScript</a></li><li><a class="oa-a" href="hh699891(v=vs.140).html">Using C++</a></li><li><a class="oa-a oa-current" href="hh699886(v=vs.140).html" aria-current="page">Interoperating between JavaScript and C++</a></li><li><a class="oa-a" href="hh924764(v=vs.140).html">Migrating existing code</a></li></ul></li><li><a class="oa-a" href="dn169426(v=vs.140).html">Raising Events in Windows Runtime Components</a></li></ul></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Interoperating between JavaScript and C++ in the Bing Maps Trip Optimizer sample</h1>
+<p>&nbsp;</p>
+<p>Bing Maps Trip Optimizer uses JavaScript to define the UI and C++ to perform the trip optimization. This document describes how the JavaScript and C++ parts of the Bing Maps Trip Optimizer sample interoperate. It describes how the JavaScript component initializes the C++ component and sends data to it, and how the C++ component sends data back to the JavaScript component. The individual JavaScript and C++ components are described in greater detail in the documents <a href="hh699884(v=vs.140).html" data-linktype="relative-path">Using JavaScript in the Bing Maps Trip Optimizer sample</a> and <a href="hh699891(v=vs.140).html" data-linktype="relative-path">Using C++ in the Bing Maps Trip Optimizer sample</a>.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Recall that we refer to default.html, default.css, and default.js as the <em>local context</em> because these files can reference the Windows Runtime (this includes the custom C++ Windows Runtime component), but they can't access the web. We refer to web.html, web.css, and web.js as the <em>web context</em> because these files can access the web, but they can't access the Windows Runtime. The web context also defines the user interface.</p>
+</div>
+<div class="NOTE">
+<p>Note</p>
+<p>The sample code that corresponds to this document is found in the <a href="https://go.microsoft.com/fwlink/?linkid=238189" data-linktype="external">Bing Maps trip optimizer sample</a>.</p>
+</div>
+<h2 id="in-this-article">In this article</h2>
+<ul>
+<li><p><a href="">Initializing the C++ component from JavaScript</a></p>
+</li>
+<li><p><a href="">Sending data to the C++ component</a></p>
+</li>
+<li><p><a href="">Receiving data from the C++ component</a></p>
+</li>
+<li><p><a href="">Migration from ActiveX</a></p>
+</li>
+<li><p><a href="">Next steps</a></p>
+</li>
+</ul>
+<h2 id="initializing-the-c-component-from-javascript">Initializing the C++ component from JavaScript</h2>
+<p>The local context declares variables that represent the C++ component and the current trip optimization operation.</p>
+<pre><code class="lang-javascript">// The C++ component.
+var tripOptimizer = null;
+
+// The current asynchronous trip optimization.
+var asyncOperation = null;
+</code></pre>
+<p>The <strong>optimizerLoad</strong> function, which is called during app initialization, creates the <strong>TripOptimizer</strong> object.</p>
+<pre><code class="lang-javascript">function optimizerLoad() {
+    "use strict";
+    tripOptimizer = new TripOptimizerComponent.TripOptimizer();
+}
+</code></pre>
+<p>The Windows Runtime can locate and load the <strong>TripOptimizer</strong> object because the JavaScript Visual Studio project contains a reference to the C++ project.</p>
+<p>[]<a href="">438ae5e9-28bc-4626-b354-944cee0a861a#top</a></p>
+<h2 id="sending-data-to-the-c-component">Sending data to the C++ component</h2>
+<p>The document <a href="hh699884(v=vs.140).html" data-linktype="relative-path">Using JavaScript in the Bing Maps Trip Optimizer sample</a> describes how the web and local contexts communicate. When the user selects the <strong>Get Directions</strong> or <strong>Cancel</strong> button, the web context sends a message to the local context to call the appropriate <strong>TripOptimizer</strong> method in the C++ component. For example, when the user chooses <strong>Get Directions</strong>, the web context sends the string "optimizeTrip" as part of the message to the local context. When the user chooses <strong>Cancel</strong>, the web context sends the string "cancel". The following code shows how the local context receives these messages from the web context.</p>
+<pre><code class="lang-javascript">function receiveMessage(message) {
+    "use strict";
+    // Verify event origin.
+    if (message.origin !== "ms-appx-web://microsoft.sdksamples.tripoptimizer.js") {
+        return;
+    }
+
+    var data = JSON.parse(message.data);
+    if (data.invoke === "load") {
+        optimizerLoad();
+    } else if (data.invoke === "optimizeTrip") {
+        optimizerOptimizeTrip(
+            data.locations,
+            data.travelMode,
+            data.optimize,
+            data.bingMapsKey,
+            data.alpha,
+            data.beta,
+            data.rho,
+            data.iterations,
+            data.parallel);
+    } else if (data.invoke === "cancel") {
+        optimizerCancel();
+    } else if (data.invoke === "alert") {
+            // Show message dialog.            
+            new Windows.UI.Popups.MessageDialog(data.message).showAsync().then();
+    }
+}
+</code></pre>
+<p>The <strong>optimizerOptimizeTrip</strong> function forwards the parameters from the web context to the C++ component.</p>
+<pre><code class="lang-javascript">function optimizerOptimizeTrip(locations, travelMode, optimize, bingMapsKey, alpha, beta, rho, iterations, parallel) {
+    "use strict";
+    asyncOperation = tripOptimizer.optimizeTripAsync(locations, travelMode, optimize, bingMapsKey,
+        alpha, beta, rho, iterations, parallel);
+</code></pre>
+<p>This example also sets the <strong>asyncOperation</strong> variable. We set this variable so that we can cancel the operation when the user chooses <strong>Cancel</strong>.</p>
+<pre><code class="lang-javascript">function optimizerCancel() {
+    "use strict";
+    if (asyncOperation !== null) {
+        asyncOperation.cancel();
+    }
+}
+</code></pre>
+<div class="NOTE">
+<p>Note</p>
+<p>The <strong>TripOptimizer::OptimizerTripAsync</strong> method in the C++ component is exposed to JavaScript as <strong>TripOptimizer.optimizerTripAsync</strong> (the first letter is changed to lowercase to match the standard JavaScript naming conventions).</p>
+</div>
+<p>[]<a href="">438ae5e9-28bc-4626-b354-944cee0a861a#top</a></p>
+<h2 id="receiving-data-from-the-c-component">Receiving data from the C++ component</h2>
+<p>The <strong>TripOptimizer::OptimizerTripAsync</strong> method in the C++ component behaves asynchronously. Therefore, the JavaScript part of the app must be able to process the data when it becomes available. The JavaScript part uses <em>promises</em> to react when an asynchronous operation completes, throws an error, or reports progress. The following example shows how the <strong>optimizerOptimizeTrip</strong> function defines the completion, error, and progress callbacks for the call to <strong>TripOptimizer::OptimizeTripAsync</strong>.</p>
+<pre><code class="lang-javascript">function optimizerOptimizeTrip(locations, travelMode, optimize, bingMapsKey, alpha, beta, rho, iterations, parallel) {
+    "use strict";
+    asyncOperation = tripOptimizer.optimizeTripAsync(locations, travelMode, optimize, bingMapsKey,
+        alpha, beta, rho, iterations, parallel);
+
+    asyncOperation.then(
+        function (result) {
+            if (result !== null) {
+                // If the result contains certain keys, then we know that the results contain
+                // the optimize route.
+                if (result.size === 2 &amp;&amp; result.hasKey("locations") &amp;&amp; result.hasKey("displayNames")) {
+                    routeCallback(result);
+                }
+                    // Otherwise, we know that the component is asking us to resolve ambiguous locations.
+                else {
+                    locationsCallback(result);
+                }
+            }
+            else {
+                canceledCallback();
+            }
+            asyncOperation = null;
+        },
+        function (error) {
+            if (error.description === "Canceled") {
+                canceledCallback();
+            }
+            else {
+                errorCallback("Error: " + error.message);
+            }
+            asyncOperation = null;
+        },
+        function (progress) {
+            progressCallback(progress);
+        }
+        );
+}
+</code></pre>
+<p>Note that when the user chooses <strong>Cancel</strong>, the C++ component cancels the current operation. The runtime calls the error handler for the operation. It sets the <strong>description</strong> field of the error to "Canceled" to indicate that the result is due to cancellation. For more information about how to work with asynchronous operations in JavaScript, see . <a href="">904FF97C-BB36-4AC5-9EDA-A961E3639415</a></p>
+<p>When the local context receives progress or the result of an asynchronous operation, it forwards the event data to the web context so that the web context can update the UI. For example, the <strong>progressCallback</strong> function sends the string "progressCallback" as part of the message that it sends to the web context.</p>
+<pre><code class="lang-javascript">// Event handler for progress notifications from the Windows Runtime component.
+function progressCallback(info) {
+    "use strict";
+    var message = { "invoke": "progressCallback", "message": info };
+    window.parent.frames.mapFrame.postMessage(JSON.stringify(message), "*");
+}
+</code></pre>
+<p>The following example shows the <strong>receiveMessage</strong> function for the web context. This function receives messages from the local context.</p>
+<pre><code class="lang-javascript">// Receives a message from the local context.
+function receiveMessage(message) {
+    "use strict";
+    // Verify event origin.
+    if (message.origin !== "ms-appx://microsoft.sdksamples.tripoptimizer.js") {
+        return;
+    }
+
+    var data = JSON.parse(message.data);
+    if (data.invoke === "progressCallback") {
+        progressCallback(data.message);
+    } else if (data.invoke === "locationsCallback") {
+        locationsCallback(JSON.parse(data.locationOptions));
+    } else if (data.invoke === "routeCallback") {
+        routeCallback(data.locations, data.displayNames);
+    } else if (data.invoke === "canceledCallback") {
+        canceledCallback();
+    } else if (data.invoke === "errorCallback") {
+        errorCallback(data.message);
+    }
+}
+</code></pre>
+<p>For the "progressCallback" message, the web context calls the <strong>progressCallback</strong> function, which updates the UI to show the progress message.</p>
+<pre><code class="lang-javascript">// Event handler for progress notifications from the control.
+function progressCallback(message) {
+    "use strict";
+    // Set message.
+    progressMessageText.innerHTML = message;
+}
+</code></pre>
+<p>[]<a href="">438ae5e9-28bc-4626-b354-944cee0a861a#top</a></p>
+<h2 id="migration-from-activex">Migration from ActiveX</h2>
+<p>For information about how we migrated from the ActiveX version of Bing Maps Trip Optimizer to a Windows 8.x Store app, see <a href="hh924764(v=vs.140).html" data-linktype="relative-path">Migrating existing code in the Bing Maps Trip Optimizer sample</a>.</p>
+<p>[]<a href="">438ae5e9-28bc-4626-b354-944cee0a861a#top</a></p>
+<h2 id="next-steps">Next steps</h2>
+<p>This article explained how we used JavaScript and C++ to create a complete Windows 8.x Store app. Consider using a C++ component along with your JavaScript app to leverage code that you’ve already written and tested, and to improve performance.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh699886(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh699886(v=vs.140)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh699886(v=vs.140).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

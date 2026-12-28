@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to manage a large catalog of in-app products - How to manage a large catalog of in-app products (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><span>Adding trials, in-app products, and ads</span><span class="oa-sep">&rsaquo;</span><a href="dn632430(v=win.10).html">Adding trials, in-app products, and ads</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-ancestor oa-nolink">Adding trials, in-app products, and ads</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn632430(v=win.10).html">Adding trials, in-app products, and ads</a><ul class="oa-lvl"><li><a class="oa-a" href="dn532253(v=win.10).html">Create a trial version of your app</a></li><li><a class="oa-a" href="dn532254(v=win.10).html">Enable in-app product purchases</a></li><li><a class="oa-a" href="dn532255(v=win.10).html">Enable consumable in-app product purchases</a></li><li><a class="oa-a oa-current" href="dn532256(v=win.10).html" aria-current="page">How to manage a large catalog of in-app products</a></li><li><a class="oa-a" href="dn532258(v=win.10).html">Using receipts to verify product purchases</a></li><li><a class="oa-a" href="dn792120(v=win.10).html">Adding ads to your apps</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to manage a large catalog of in-app products (XAML)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Windows&nbsp;8.1 and Windows Phone 8.1 introduce a new solution for apps that offer in-app product catalogs that extend beyond the Store limitation of 200 product listings per developer account. This solution allows you to create just a handful of product entries for specific price tiers, with each one able to represent hundreds of products within a catalog.</p>
+<p>To enable this capability a new overload of the <a href="https://msdn.microsoft.com/en-us/library/Dn263382" data-linktype="external"><strong>RequestProductPurchaseAsync</strong></a> method was introduced to purchase an app-defined offer associated with an in-app product listed in the Store. In addition to specifying an offer and product association during the call, your app should also pass a <a href="https://msdn.microsoft.com/en-us/library/Dn263384" data-linktype="external"><strong>ProductPurchaseDisplayProperties</strong></a> object that contains the large catalog offer details. If these details are not provided, the details for the listed product will be used instead.</p>
+<p>The Store will only use the <em>OfferId</em> from the purchase request in the resulting <a href="https://msdn.microsoft.com/en-us/library/Dn263392" data-linktype="external"><strong>PurchaseResults</strong></a>. This process does not directly modify the information originally provided when <a href="https://msdn.microsoft.com/windows/uwp/publish/iap-submissions" data-linktype="external">listing the in-app product in the Store</a>.</p>
+<h2 id="what-you-need-to-know">What you need to know</h2>
+<h3 id="technologies">Technologies</h3>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br225197" data-linktype="external"><strong>Windows.ApplicationModel.Store</strong></a></li>
+</ul>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li><p>This topic covers Store support for the representation of multiple in-app offers using a single in-app product listed in the Store. If you are unfamiliar with in-app purchases please review <a href="dn532254(v=win.10).html" data-linktype="relative-path">Enable in-app product purchases</a> to learn about license information, and how to properly list your in-app purchase in the Store.</p>
+</li>
+<li><p>This topic also references code examples provided in the <a href="https://go.microsoft.com/fwlink/p/?linkid=294628" data-linktype="external">Trial app and in-app purchase sample</a> available in the MSDN Code Gallery. This sample is a great way to get hands-on experience with the different monetization options provided for Windows Runtime apps.</p>
+</li>
+<li><p>When you code and test new in-app offers for the first time, you must use the <a href="https://msdn.microsoft.com/en-us/library/Hh779766" data-linktype="external"><strong>CurrentAppSimulator</strong></a> object instead of the <a href="https://msdn.microsoft.com/library/hh779765" data-linktype="external"><strong>CurrentApp</strong></a> object. This way you can verify your license logic using simulated calls to the license server instead of calling the live server. To do this, you need to customize the file named "WindowsStoreProxy.xml" in %userprofile%\AppData\local\packages\&lt;package name&gt;\LocalState\Microsoft\Windows Store\ApiData. The Microsoft Visual Studio simulator creates this file when you run your app for the first time—or you can also load a custom one at runtime. For more info, see <strong>CurrentAppSimulator</strong> docs.</p>
+</li>
+</ul>
+<h3 id="make-the-purchase-request-for-the-in-app-product">Make the purchase request for the in-app product</h3>
+<p>The purchase request for a specific product within a large catalog is handled in much the same way as any other purchase request within an app. When your app calls the new <a href="https://msdn.microsoft.com/en-us/library/Dn263382" data-linktype="external"><strong>RequestProductPurchaseAsync</strong></a> method overload, your app provides both an <em>OfferId</em>, and a <a href="https://msdn.microsoft.com/en-us/library/Dn263390" data-linktype="external"><strong>ProductPurchaseDisplayProperties</strong></a> object populated with the name of the in-app product.</p>
+<pre><code class="lang-csharp">string offerId = "1234";
+string displayPropertiesName = "MusicOffer1";
+var displayProperties = new ProductPurchaseDisplayProperties(displayPropertiesName);
+
+try
+{
+    PurchaseResults purchaseResults = await CurrentAppSimulator.RequestProductPurchaseAsync("product1", offerId, displayProperties);
+    switch (purchaseResults.Status)
+    {
+        case ProductPurchaseStatus.Succeeded:
+            // Grant the user their purchase here, and then pass the product ID and transaction ID to currentAppSimulator.reportConsumableFulfillment
+            // To indicate local fulfillment to the Windows Store.
+            break;
+        case ProductPurchaseStatus.NotFulfilled:
+            // First check for unfulfilled purchases and grant any unfulfilled purchases from an earlier transaction.
+            // Once products are fulfilled pass the product ID and transaction ID to currentAppSimulator.reportConsumableFulfillment
+            // To indicate local fulfillment to the Windows Store.
+            break;
+        case ProductPurchaseStatus.NotPurchased:
+            // Notify user that the purchase was not completed due to cancellation or error.
+            break;
+    }
+}
+catch (Exception)
+{
+    //Notify the user of the purchase error.
+}
+</code></pre>
+<h3 id="report-fulfillment-of-the-in-app-offer">Report fulfillment of the in-app offer</h3>
+<p>Your app will need to report product fulfillment to the Store as soon as the offer has been fulfilled locally. In a large catalog scenario, if your app does not report offer fulfillment, the user will be unable to purchase any in-app offers using that same Store product listing.</p>
+<p>As mentioned earlier, the Store only uses provided offer info to populate the <a href="https://msdn.microsoft.com/en-us/library/Dn263392" data-linktype="external"><strong>PurchaseResults</strong></a>, and does not create a persistent association between a large catalog offer and Store product listing. As a result you need to track user entitlement for products, and provide product-specific context (such as the name of the item being purchased or details about it) to the user outside of the <a href="https://msdn.microsoft.com/en-us/library/Dn263382" data-linktype="external"><strong>RequestProductPurchaseAsync</strong></a> operation.</p>
+<p>The following code demonstrates the fulfillment call, and a UI messaging pattern in which the specific offer info is inserted. In the absence of that specific product info, the example uses info from the product <a href="https://msdn.microsoft.com/library/br225163" data-linktype="external"><strong>ListingInformation</strong></a>.</p>
+<pre><code class="lang-csharp">string offerId = "1234";
+product1ListingName = product1.Name;
+string displayPropertiesName = "MusicOffer1";
+
+if (String.IsNullOrEmpty(displayPropertiesName))
+{
+    displayPropertiesName = product1ListingName;
+}
+var offerIdMsg = " with offer id " + offerId;
+if (String.IsNullOrEmpty(offerId))
+{
+    offerIdMsg = " with no offer id";
+}
+
+FulfillmentResult result = await CurrentAppSimulator.ReportConsumableFulfillmentAsync(productId, transactionId);
+switch (result)
+{
+    case FulfillmentResult.Succeeded:
+        Log("You bought and fulfilled " + displayPropertiesName + offerIdMsg, NotifyType.StatusMessage);
+        break;
+    case FulfillmentResult.NothingToFulfill:
+        Log("There is no purchased product 1 to fulfill.", NotifyType.StatusMessage);
+        break;
+    case FulfillmentResult.PurchasePending:
+        Log("You bought product 1. The purchase is pending so we cannot fulfill the product.", NotifyType.StatusMessage);
+        break;
+    case FulfillmentResult.PurchaseReverted:
+        Log("You bought product 1. But your purchase has been reverted.", NotifyType.StatusMessage);
+        // Since the user's purchase was revoked, they got their money back.
+        // You may want to revoke the user's access to the consumable content that was granted.
+        break;
+    case FulfillmentResult.ServerError:
+        Log("You bought product 1. There was an error when fulfilling.", NotifyType.StatusMessage);
+        break;
+}
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=294628" data-linktype="external">Trial app and in-app purchase sample</a></p>
+<p><a href="hh694067(v=win.10).html" data-linktype="external">Enable in-app product purchases</a></p>
+<p><a href="dn468257(v=win.10).html" data-linktype="external">Enable consumable in-app product purchases</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn263382" data-linktype="external"><strong>RequestProductPurchaseAsync</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn263384" data-linktype="external"><strong>ProductPurchaseDisplayProperties</strong></a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn532256(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn532256(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn532256(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

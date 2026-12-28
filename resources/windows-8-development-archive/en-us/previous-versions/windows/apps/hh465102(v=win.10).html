@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to handle app activation - How to handle app activation (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229565(v=win.10).html">How tos (HTML)</a><span class="oa-sep">&rsaquo;</span><a href="hh770838(v=win.10).html">Launching, resuming and multitasking</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a oa-ancestor" href="br229565(v=win.10).html">How tos (HTML)</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263202(v=win.10).html">App features, start to finish</a></li><li><a class="oa-a" href="br211362(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh465228(v=win.10).html">Defining app resources</a></li><li><a class="oa-a" href="hh700412(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="br229561(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br211370(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br211367(v=win.10).html">Managing user info</a></li><li><a class="oa-a oa-ancestor" href="hh770838(v=win.10).html">Launching, resuming and multitasking</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh465102(v=win.10).html" aria-current="page">How to handle app activation</a></li><li><a class="oa-a" href="hh465138(v=win.10).html">How to suspend an app</a></li><li><a class="oa-a" href="hh465114(v=win.10).html">How to resume an app</a></li><li><a class="oa-a" href="dn743859(v=win.10).html">Detecting when your app is running in Kid's Corner mode</a></li><li><a class="oa-a" href="hh452691(v=win.10).html">Auto-launching with file and URI associations</a></li><li><a class="oa-a" href="hh452731(v=win.10).html">Auto-launching with AutoPlay</a></li><li><a class="oa-a" href="hh452979(v=win.10).html">Transferring data in the background</a></li><li><a class="oa-a" href="hh977046(v=win.10).html">Supporting your app with background tasks</a></li></ul></li><li><a class="oa-a" href="hh465132(v=win.10).html">Adding multimedia</a></li><li><a class="oa-a" href="br211360(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><a class="oa-a" href="jj193599(v=win.10).html">Adding trials, in-app products, and ads</a></li><li><a class="oa-a" href="hh465006(v=win.10).html">Globalizing your app</a></li></ul></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to handle app activation (HTML)</h1>
+<p>Learn how to define the activation experience for your Windows Runtime app.</p>
+<p>Whenever your app is launched, the <a href="br212679(v=win.10).html" data-linktype="external"><strong>activated</strong></a> event is raised. This event can also be raised while your app is running if the system needs to pass the app parameters related to a new activation contract. You can use the <strong>activated</strong> event to restore the previous state of your app and to retrieve the activation parameters related to the contract that your app is being activated for. For a full list of the activation contracts and more details on their parameters see the <a href="https://msdn.microsoft.com/en-us/library/br224693(v=win.10)" data-linktype="external"><strong>ActivationKind</strong></a> enumeration.</p>
+<p>The following steps will show you how to register for the <a href="br212679(v=win.10).html" data-linktype="external"><strong>activated</strong></a> event, use it to restore some basic app state, and use it to handle a default activation from a tile.</p>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-register-for-the-activated-event">Step 1: Register for the activated event</h3>
+<p>Register for the <a href="br212679(v=win.10).html" data-linktype="external"><strong>activated</strong></a> event in the global scope. This example sets <code>activatedHandler</code> as the activation handler. The activation handler enables you to retrieve the previous <a href="https://msdn.microsoft.com/en-us/library/br224694(v=win.10)" data-linktype="external"><strong>ApplicationExecution</strong></a> state of your app and the activation arguments. For a list of activation types, see the <a href="https://msdn.microsoft.com/en-us/library/br224693(v=win.10)" data-linktype="external"><strong>ActivationKind</strong></a> enumeration.</p>
+<pre><code class="lang-javascript">
+var app = WinJS.Application;
+
+app.addEventListener("activated", activatedHandler, false);
+app.start();
+</code></pre>
+<h3 id="step-2-restore-the-application-data-if-your-app-was-suspended-and-then-terminated">Step 2: Restore the application data if your app was suspended and then terminated</h3>
+<p>The operating system can terminate your app for a number of reasons after it has been suspended. Some examples of when this may happen are: the user manually closes your app, the user logs out, or the system is running low on resources. If the user launches your app after the OS has terminated it, it receives an <a href="br212679(v=win.10).html" data-linktype="external"><strong>activated</strong></a> event. Use the <a href="hh440965(v=win.10).html" data-linktype="external"><strong>sessionState</strong></a> object to determine if you need to restore your app's data or start with its defaults. If your <strong>sessionState</strong> variables are defined, use them to restore the data of your app and to refresh its displayed content. If they are not defined, load the defaults.</p>
+<p>You can also use the <strong>PreviousExecutionState</strong> property on the event args to determine whether or not your app should restore state. If this property has an <strong>ApplicationExecutionState</strong> value of <strong>Terminated</strong> you should restore state. If it is any other value you should load your app’s defaults.</p>
+<p><strong>Note</strong>&nbsp;&nbsp; If your app is being activated while it is already running, you should be careful to not restore the saved data.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-javascript">function activatedHandler(eventArgs) {
+   if (eventArgs.detail.kind == Windows.ApplicationModel.Activation.ActivationKind.launch) 
+   {
+      // Check whether my session state variables are valid.
+      // If so, retrieve the application data saved in the checkpoint handler
+      if (app.sessionState) 
+      {
+         // TODO: Populate the UI with the previously saved application data            
+      } 
+      else
+      {
+         // TODO: Populate the UI with defaults             
+      }
+
+   }
+}
+</code></pre>
+<h3 id="step-3-if-launched-on-a-new-machine-query-for-existing-secondary-tiles">Step 3: If launched on a new machine, query for existing secondary tiles</h3>
+<pre><code class="lang-javascript">// Get secondary tile ids for the application and list them out
+
+Windows.UI.StartScreen.SecondaryTile.findAllAsync().then(function (tiles) {
+   if (tiles) {
+      tiles.forEach(function (tile) {
+         // Inspect the tile and do required work 
+      });
+   } 
+   else {
+      // there are no tiles 
+      }
+   });
+}
+</code></pre>
+<h3 id="step-4-retrieve-the-activation-arguments">Step 4: Retrieve the activation arguments</h3>
+<p>When the system activates your app, there may be additional context for the activation.</p>
+<p>Each type of activation contract has its own unique set of parameters that give you more information on why your app is being activated. The eventArgs classes for each contract are defined in the <a href="https://msdn.microsoft.com/en-us/library/br242317(v=win.10)" data-linktype="external"><strong>Windows.UI.WebUI</strong></a> namespace. This code snippet shows how to retrieve arguments from a default tile launch.</p>
+<pre><code class="lang-javascript">function activatedHandler(eventArgs) {
+    if (eventArgs.detail.kind == Windows.ApplicationModel.Activation.ActivationKind.launch) 
+    {
+        if (eventArgs.detail.arguments !== '')
+        {
+            // TODO: Parse the arguments string
+        }
+    // Initialize the WinJS controls
+    eventArgs.setPromise(WinJS.UI.processAll();)
+
+    }
+}
+</code></pre>
+<h3 id="step-5-set-up-app-ui">Step 5: Set up app UI</h3>
+<p>When you handle the activation for an initial launch, the system will display the splash screen until your app completes activation. In some cases your app may have to do asynchronous work, such as reading settings from a file, to properly initialize its UI . This work needs to be done during activation so that the splash screen is not torn down until your UI is complete. You can defer completion of activation by using the setPromise() method on the activation eventArgs. In the previous code snippet, setPromise() is used to defer the completion of activation until the asynchronous call to processAll() is complete.</p>
+<p>If you use the Microsoft Visual Studio templates, setPromise() is called for you. If you have asynchronous work that needs to be completed before the splash screen is torn down, complete this work during the “processed” event of your new page fragment. Make sure that you return a promise from this async activity to delay the completion of the “processed” event until the activity completes. The processed event is called whenever your app navigates to a particular page fragment so make sure any code specific to activation is only run on a navigation that is triggered by an activation. In normal navigation that code should be skipped.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The splash screen is only meant to cover very brief activities that are required to set up your initial UI. Long running activities like calls to the network or loading a large file from disk should not be done during activation. In these cases your app should set up a progress UI during activation or an <a href="hh700390(v=win.10).html" data-linktype="relative-path">extended splash screen</a> and then return from activation immediately, while the async operation continues to complete in the background.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-javascript">processed: function (element, options) {
+            // During an initial activation this event is called before activation completes.
+            // Do any initialization work that is required for the initial UI to be complete.
+            // Retrieve settings from a file
+            return app.local.readText(settingsFile, "default").then(function (str){
+                //use the settings to update the UI
+            }, function () {
+                //handle the error condition
+               });
+           },
+
+ready:     function (element, options) {
+            // During an initial activation this event is called after activation completes.
+            // Do any initialization work that is not related to getting the initial UI set up.
+           }
+</code></pre>
+<h2 id="remarks">Remarks</h2>
+<p>When the app is launched, the activated event is raised after the <strong>DOMContentLoaded</strong> event and before the <strong>WinJS.Application.onloaded</strong> event. While the app is running, activated events may be raised at any time.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;If your app needs to navigate the top level document for any reason you must first complete activation before attempting to do the top level navigation. If you attempt a top level navigation before activation completes your app will crash. This ensures that your app and the system are in a consistent state before the JavaScript context is torn down and recreated during the navigation.</p>
+<p>&nbsp;</p>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>For Windows Phone Store apps, the <a href="https://msdn.microsoft.com/en-us/library/br242315(v=win.10)" data-linktype="external"><strong>resuming</strong></a> event is always followed by the <a href="br212679(v=win.10).html" data-linktype="external"><strong>activated</strong></a> event, even when your app is currently suspended and the user re-launches your app from a primary tile or app list. Apps can skip initialization if there is already content set on the current window. You can check the <a href="https://msdn.microsoft.com/en-us/library/br224736(v=win.10)" data-linktype="external"><strong>LaunchActivatedEventArgs.TileId</strong></a> property to determine if the app was launched from a primary or a secondary tile and, based on that information, decide whether you should present a fresh or resume app experience.</p>
+<h2 id="complete-example">Complete example</h2>
+<p>See the <a href="https://go.microsoft.com/fwlink/p/?linkid=231617" data-linktype="external">App activate and suspend using WinJS sample</a> and the <a href="https://go.microsoft.com/fwlink/p/?linkid=241720" data-linktype="external">App activated, resume, and suspend using the WRL sample</a> for complete code examples showing how to handle app lifecycle events.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Tasks</strong></p>
+<p><a href="hh465138(v=win.10).html" data-linktype="relative-path">How to suspend an app</a></p>
+<p><a href="hh465114(v=win.10).html" data-linktype="relative-path">How to resume an app</a></p>
+<p><strong>Conceptual</strong></p>
+<p><a href="hh464925(v=win.10).html" data-linktype="external">Application lifecycle</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/br224693(v=win.10)" data-linktype="external"><strong>Windows.ApplicationModel.Activation.ActivationKind</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/hh701841(v=win.10)" data-linktype="external"><strong>Windows.UI.WebUI.WebUILaunchActivatedEventArgs</strong></a></p>
+<p><a href="br212679(v=win.10).html" data-linktype="external"><strong>WinJS.Application.activated</strong></a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465102(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465102(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh465102(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

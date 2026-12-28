@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attached properties overview - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>C#, VB, and C++ programming concepts for Windows Runtime apps</span><span class="oa-sep">&rsaquo;</span><a href="hh700352(v=win.10).html">C#, VB, and C++ programming concepts for Windows Runtime apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-ancestor oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh700352(v=win.10).html">C#, VB, and C++ programming concepts for Windows Runtime apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn631755(v=win.10).html">How to continue your Windows Phone app after calling an AndContinue method</a></li><li><a class="oa-a" href="hh700353(v=win.10).html">Dependency properties overview</a></li><li><a class="oa-a" href="hh920267(v=win.10).html">Custom dependency properties</a></li><li><a class="oa-a oa-current" href="hh758282(v=win.10).html" aria-current="page">Attached properties overview</a></li><li><a class="oa-a" href="hh965327(v=win.10).html">Custom attached properties</a></li><li><a class="oa-a" href="hh758286(v=win.10).html">Events and routed events overview</a></li><li><a class="oa-a" href="dn532194(v=win.10).html">Exception handling for Windows Runtime apps in C# or Visual Basic</a></li><li><a class="oa-a" href="dn535792(v=win.10).html">Cross-reference: Standard exceptions and error codes</a></li><li><a class="oa-a" href="hh700354(v=win.10).html">XAML overview</a></li><li><a class="oa-a" href="hh968442(v=win.10).html">ResourceDictionary and XAML resource references</a></li><li><a class="oa-a" href="dn518235(v=win.10).html">XAML theme resources reference</a></li></ul></li></ul></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Attached properties overview</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>An <em>attached property</em> is a XAML concept. It is conceptually similar to a global property that can be set on any object element in XAML. Attached properties are typically defined as a specialized form of dependency property that doesn't have a conventional property wrapper in the owner type's object model.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>We assume that you understand the basic concept of dependency properties, and have read <a href="hh700353(v=win.10).html" data-linktype="relative-path">Dependency properties overview</a>.</p>
+<h2 id="attached-properties-in-xaml">Attached properties in XAML</h2>
+<p>Attached properties exist mostly because they enabled a XAML syntax. In XAML, you set attached properties by using the syntax <em>AttachedPropertyProvider</em>**.**<em>PropertyName</em>. Here is an example of how you can set <a href="https://msdn.microsoft.com/en-us/library/Hh759771" data-linktype="external"><strong>Canvas.Left</strong></a> in XAML.</p>
+<pre><code class="lang-xaml">&lt;Canvas&gt;
+  &lt;Button Canvas.Left="50"&gt;Hello&lt;/Button&gt;
+&lt;/Canvas&gt;
+</code></pre>
+<p>Note that the usage is somewhat similar to a static property; you always reference the type <strong>Canvas</strong> that owns and registers the attached property, rather than referring to any instance by name.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;We're just using <a href="https://msdn.microsoft.com/en-us/library/Hh759771" data-linktype="external"><strong>Canvas.Left</strong></a> as an example attached property without fully explaining why you'd use it. If you want to know more about what <strong>Canvas.Left</strong> is for and how <a href="https://msdn.microsoft.com/en-us/library/BR209267" data-linktype="external"><strong>Canvas</strong></a> handles its layout children, see the <a href="https://msdn.microsoft.com/en-us/library/BR209267" data-linktype="external"><strong>Canvas</strong></a> reference topic or <a href="hh465337(v=win.10).html" data-linktype="relative-path">Quickstart: Defining layouts</a>.</p>
+<p>&nbsp;</p>
+<h2 id="why-use-attached-properties">Why use attached properties?</h2>
+<p>Attached properties are a way to escape the coding conventions that might prevent different objects in a relationship from communicating information to each other at run time. It's certainly possible to put properties on a common base class so that each object could just get and set that property. But eventually the sheer number of scenarios where you might want to do this will bloat your base classes with shareable properties. It might even introduce cases where there might just be two of hundreds of descendants trying to use a property. That's not good class design. To address this, the attached property concept enables an object to assign a value for a property that its own class structure doesn't define. The defining class can read the value from child objects at run time after the various objects are created in relationships in an object tree.</p>
+<p>For example, child elements can use attached properties to inform their parent element of how they are to be presented in the UI. This is the case with the <a href="https://msdn.microsoft.com/en-us/library/Hh759771" data-linktype="external"><strong>Canvas.Left</strong></a> attached property. <strong>Canvas.Left</strong> is created as an attached property because it is set on elements that are contained within a <a href="https://msdn.microsoft.com/en-us/library/BR209267" data-linktype="external"><strong>Canvas</strong></a> element, rather than on the <strong>Canvas</strong> itself. Any possible child element then uses <strong>Canvas.Left</strong> and <a href="https://msdn.microsoft.com/en-us/library/Hh759772" data-linktype="external"><strong>Canvas.Top</strong></a> to specify its layout offset within the <strong>Canvas</strong> layout container parent. Attached properties make it possible for this to work without cluttering the base element's object model with lots of properties that each apply to only one of the many possible layout containers. Instead, many of the layout containers implement their own attached property set.</p>
+<p>To implement the attached property, the <a href="https://msdn.microsoft.com/en-us/library/BR209267" data-linktype="external"><strong>Canvas</strong></a> class defines a static <a href="https://msdn.microsoft.com/en-us/library/BR242362" data-linktype="external"><strong>DependencyProperty</strong></a> field named <a href="https://msdn.microsoft.com/en-us/library/BR209272" data-linktype="external"><strong>Canvas.LeftProperty</strong></a>. Then, <strong>Canvas</strong> provides the <a href="https://msdn.microsoft.com/en-us/library/BR209273" data-linktype="external"><strong>SetLeft</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR209269" data-linktype="external"><strong>GetLeft</strong></a> methods as public accessors for the attached property, to enable both XAML setting and run-time value access. For XAML and for the dependency property system, this set of APIs satisfies a pattern that enables a specific XAML syntax for attached properties, and stores the value in the dependency property store.</p>
+<h2 id="how-the-owning-type-uses-attached-properties">How the owning type uses attached properties</h2>
+<p>Although attached properties can be set on any XAML element (or any underlying <a href="https://msdn.microsoft.com/en-us/library/BR242356" data-linktype="external"><strong>DependencyObject</strong></a>), that doesn't automatically mean that setting the property produces a tangible result, or that the value is ever accessed. The type that defines the attached property typically follows one of these scenarios:</p>
+<ul>
+<li>The type that defines the attached property is the parent in a relationship of other objects. The child objects will set values for the attached property. The attached property owner type has some innate behavior that iterates through its child elements, obtains the values, and acts on those values at some point in object lifetime (a layout action, <a href="https://msdn.microsoft.com/en-us/library/BR208742" data-linktype="external"><strong>SizeChanged</strong></a>, etc.)</li>
+<li>The type that defines the attached property is used as the child element for a variety of possible parent elements and content models, but the info isn't necessarily layout info.</li>
+<li>The attached property reports info to a service, not to another UI element.</li>
+</ul>
+<p>For more info on these scenarios and owning types, see the "More about Canvas.Left" section of <a href="hh965327(v=win.10).html" data-linktype="relative-path">Custom attached properties</a>.</p>
+<h2 id="attached-properties-in-code">Attached properties in code</h2>
+<p>Attached properties don't have the typical property wrappers for easy get and set access like other dependency properties do. This is because the attached property is not necessarily part of the code-centered object model for instances where the property is set. (It is permissible, though uncommon, to define a property that is both an attached property that other types can set on themselves, and that also has a conventional property usage on the owning type.)</p>
+<p>There are two ways to set an attached property in code: use the property-system APIs, or use the XAML pattern accessors. These techniques are pretty much equivalent in terms of their end result, so which one to use is mostly a matter of coding style.</p>
+<h3 id="using-the-property-system">Using the property system</h3>
+<p>Attached properties for the Windows Runtime are implemented as dependency properties, so that the values can be stored in the shared dependency-property store by the property system, just as many conventional instance properties are stored. Therefore attached properties expose a dependency property identifier on the owning class.</p>
+<p>To set an attached property in code, you call the <a href="https://msdn.microsoft.com/en-us/library/BR242361" data-linktype="external"><strong>SetValue</strong></a> method, and pass the <a href="https://msdn.microsoft.com/en-us/library/BR242362" data-linktype="external"><strong>DependencyProperty</strong></a> field that serves as the identifier for that attached property. (You also pass the value to set.)</p>
+<p>To get the value of an attached property in code, you call the <a href="https://msdn.microsoft.com/en-us/library/BR242359" data-linktype="external"><strong>GetValue</strong></a> method, again passing the <a href="https://msdn.microsoft.com/en-us/library/BR242362" data-linktype="external"><strong>DependencyProperty</strong></a> field that serves as the identifier.</p>
+<h3 id="using-the-xaml-accessor-pattern">Using the XAML accessor pattern</h3>
+<p>A XAML processor must be able to set attached property values when XAML is parsed into an object tree. The owner type of the attached property must implement dedicated accessor methods named in the form <strong>Get</strong><em>PropertyName</em> and <strong>Set</strong><em>PropertyName</em>. These dedicated accessor methods are also one way to get or set the attached property in code. From a code perspective, an attached property is similar to a backing field that has method accessors instead of property accessors, and that backing field can exist on any object rather than having to be specifically defined.</p>
+<p>The next example shows how you can set an attached property in code via the XAML accessor API. In this example, <code>myCheckBox</code> is an instance of the <a href="https://msdn.microsoft.com/en-us/library/BR209316" data-linktype="external"><strong>CheckBox</strong></a> class. The last line is the code that actually sets the value; the lines before that just establish the instances and their parent-child relationship. The uncommented last line is the syntax if you use the property system. The commented last line is the syntax if you use the XAML accessor pattern.</p>
+<pre><code class="lang-csharp">    Canvas myC = new Canvas();
+    CheckBox myCheckBox = new CheckBox();
+    myCheckBox.Content = "Hello";
+    myC.Children.Add(myCheckBox);
+    myCheckBox.SetValue(Canvas.TopProperty,75);
+    //Canvas.SetTop(myCheckBox, 75);
+</code></pre>
+<pre><code>    Dim myC As Canvas = New Canvas()
+    Dim myCheckBox As CheckBox= New CheckBox()
+    myCheckBox.Content = "Hello"
+    myC.Children.Add(myCheckBox)
+    myCheckBox.SetValue(Canvas.TopProperty,75)
+    ' Canvas.SetTop(myCheckBox, 75)
+</code></pre>
+<pre><code class="lang-cpp">    Canvas^ myC = ref new Canvas();
+    CheckBox^ myCheckBox = ref new CheckBox();
+    myCheckBox-&gt;Content="Hello";
+    myC-&gt;Children-&gt;Append(myCheckBox);
+    myCheckBox-&gt;SetValue(Canvas::TopProperty,75);
+    //Canvas::SetTop(myCheckBox, 75);
+</code></pre>
+<h2 id="custom-attached-properties">Custom attached properties</h2>
+<p>For code examples of how to define custom attached properties, and more info about the scenarios for using an attached property, see <a href="hh965327(v=win.10).html" data-linktype="relative-path">Custom attached properties</a>.</p>
+<h2 id="special-syntax-for-attached-property-references">Special syntax for attached property references</h2>
+<p>The dot in an attached property name is a key part of the identification pattern. Sometimes there are sometimes ambiguities when a syntax or situation treats the dot as having some other meaning. For example, a dot is treated as an object-model traversal for a binding path. In most cases involving such ambiguity, there is a special syntax for an attached property that enables the inner dot still to be parsed as the <em>owner</em>**.**<em>property</em> separator of an attached property.</p>
+<ul>
+<li>To specify an attached property as part of a target path for an animation, enclose the attached property name in parentheses ("()")—for example, "(Canvas.Left)". For more info, see <a href="jj569302(v=win.10).html" data-linktype="relative-path">Property-path syntax</a>.
+<strong>Caution</strong>&nbsp;&nbsp;An existing limitation of the Windows Runtime XAML implementation is that you cannot animate a custom attached property.
+&nbsp;</li>
+<li>To specify an attached property as the target property for a resource reference from a resource file to <strong>x:Uid</strong>, use a special syntax that injects a code-style, fully qualified <strong>using:</strong> declaration inside square brackets ("[]"), to create a deliberate scope break. For example, assuming there exists an element <code>&lt;TextBlock x:Uid="Title" /&gt;</code>, the resource key in the resource file that targets the <strong>Canvas.Top</strong> value on that instance is "Title.[using:Windows.UI.Xaml.Controls]Canvas.Top". For more info on resource files and XAML, see <a href="hh965329(v=win.10).html" data-linktype="relative-path">Quickstart: Translating UI resources</a>.</li>
+</ul>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh965327(v=win.10).html" data-linktype="relative-path">Custom attached properties</a></p>
+<p><a href="hh700353(v=win.10).html" data-linktype="relative-path">Dependency properties overview</a></p>
+<p><a href="hh465337(v=win.10).html" data-linktype="relative-path">Quickstart: Defining layouts</a></p>
+<p><a href="hh943060(v=win.10).html" data-linktype="external">Quickstart: Translating UI resources</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR242361" data-linktype="external"><strong>SetValue</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR242359" data-linktype="external"><strong>GetValue</strong></a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh758282(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh758282(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh758282(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

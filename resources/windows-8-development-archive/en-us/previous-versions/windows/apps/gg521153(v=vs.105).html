@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementing the Model-View-ViewModel pattern for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a><span class="oa-sep">&rsaquo;</span><a href="jj206948(v=vs.105).html">XAML concepts for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="hh202996(v=vs.105).html">Windows Phone versions</a></li><li><a class="oa-a" href="hh394031(v=vs.105).html">Porting your app to Windows Phone 8</a></li><li><a class="oa-a" href="jj681687(v=vs.105).html">Native code for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="jj206948(v=vs.105).html">XAML concepts for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="cc189036(v=vs.105).html">XAML for Windows Phone 8</a></li><li><a class="oa-a" href="cc221408(v=vs.105).html">Dependency properties for Windows Phone 8</a></li><li><a class="oa-a" href="cc189018(v=vs.105).html">Events for Windows Phone 8</a></li><li><a class="oa-a" href="cc278072(v=vs.105).html">Data binding for Windows Phone 8</a></li><li><a class="oa-a oa-current" href="gg521153(v=vs.105).html" aria-current="page">Implementing the Model-View-ViewModel pattern for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="jj206943(v=vs.105).html">Company app distribution for Windows Phone</a></li><li><a class="oa-a" href="ff402533(v=vs.105).html">Security for Windows Phone 8</a></li><li><a class="oa-a" href="ff967560(v=vs.105).html">App performance considerations for Windows Phone 8</a></li><li><a class="oa-a" href="jj662921(v=vs.105).html">Roadmap for the .NET Framework for Windows Phone 8</a></li><li><a class="oa-a" href="ff462082(v=vs.105).html">Web development for Windows Phone 8</a></li><li><a class="oa-a" href="ff431792(v=vs.105).html">Reactive extensions for .NET (Rx .NET) for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Implementing the Model-View-ViewModel pattern for Windows Phone 8</h1>
+
+					<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>&nbsp;</p>
+<p>In this walkthrough, you will build a simple app that implements the Model-View-ViewModel (MVVM) design pattern. MVVM is a way to separate your data from your user interface. MVVM allows developers to code data models, and designers to create user interfaces. In your app, the Model (data) will be a C# class, and the View (user interface) will be a XAML user control. The ViewModel, which is the link between the Model and the View, will also be a C# class. For more information about the Model-View-ViewModel design pattern, see the links at the end of this topic.</p>
+<p>The app that you create in this walkthrough is a “game tracker” in which the user can keep track of their accomplishments in a video game. The user can store the number of items that they have collected and the levels that they have completed. To download a completed version of this app, see <a href="https://go.microsoft.com/fwlink/p/?linkid=229122" data-linktype="external">Model-View-ViewModel Sample</a>.</p>
+<p>In this walkthrough, you will perform the following tasks:</p>
+<ul>
+<li><p>Create a Model, a ViewModel, and two Views.</p>
+</li>
+<li><p>Use XAML binding to connect the Views to the data.</p>
+</li>
+<li><p>Create a custom data converter.</p>
+</li>
+<li><p>Maintain page state when navigating to and from your app.</p>
+</li>
+<li><p>Save app data to isolated storage.</p>
+</li>
+<li><p>Use an app bar to expose the save functionality.</p>
+</li>
+</ul>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>The completed solution contains the following components.</p></th>
+<th><p>The completed app looks like the following.</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="images/gg521153.ap_con_mvvmsampleproject(en-us,vs.105).png" data-linktype="relative-path"></td>
+<td><img src="images/gg521153.ap_con_mvvmsampleapp(en-us,vs.105).png" data-linktype="relative-path"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>To complete this walkthrough, you must have Windows&nbsp;Phone&nbsp;SDK installed.</p>
+<h2 id="creating-the-app-project">Creating the app project</h2>
+<p>First, you create a new Windows&nbsp;Phone app project named MVVMTestApp. In later steps, you will add code to your app that assumes the app name is MVVMTestApp. If you choose a different name for your app, you must change the namespace references in the code.</p>
+<h3 id="to-create-the-app-project">To create the app project</h3>
+<ol>
+<li><p>In Visual Studio, on the <strong>File</strong> menu, point to <strong>New</strong> and then click <strong>Project</strong>.</p>
+<p>The <strong>New Project</strong> dialog appears.</p>
+</li>
+<li><p>In the left pane, click <strong>Installed Templates</strong>, expand <strong>Visual C#</strong> or <strong>Visual Basic</strong>, and then click <strong>Windows Phone</strong>.</p>
+</li>
+<li><p>In the list of project types, click **Windows&nbsp;Phone App&nbsp;**.</p>
+</li>
+<li><p>In the <strong>Name</strong> box, type MVVMTestApp.</p>
+</li>
+<li><p>Click <strong>OK</strong>.</p>
+<p>The new app project is created and opens in Visual Studio.</p>
+</li>
+<li><p>On the <strong>File</strong> menu, click <strong>Save All</strong>. (Ctrl+Shift+S)</p>
+</li>
+<li><p>On the <strong>Build</strong> menu, click <strong>Build Solution</strong>. (Ctrl+Shift+B)</p>
+</li>
+</ol>
+<h2 id="adding-the-model-view-viewmodel-folders">Adding the Model-View-ViewModel folders</h2>
+<p>For this implementation of the Model-View-ViewModel pattern, you organize the project files into folders. In this procedure, you create three new folders named Model, View, and ViewModel.</p>
+<h3 id="to-organize-the-model-view-viewmodel-files">To organize the Model-View-ViewModel files</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, right-click the project MVVMTestApp, point to <strong>Add</strong> and then click <strong>New Folder</strong>. A new folder is added to the project with the name in edit mode. Type Model as the name of the folder and then press the Enter key.</p>
+</li>
+<li><p>In <strong>Solution Explorer</strong>, right-click the project MVVMTestApp, point to <strong>Add</strong> and then click <strong>New Folder</strong>. A new folder is added to the project with the name in edit mode. Type View as the name of the folder and then press the Enter key.</p>
+</li>
+<li><p>In <strong>Solution Explorer</strong>, right-click the project MVVMTestApp, point to <strong>Add</strong> and then click <strong>New Folder</strong>. A new folder is added to the project with the name in edit mode. Type ViewModel as the name of the folder and then press the Enter key.</p>
+</li>
+</ol>
+<h2 id="creating-the-data-model">Creating the data model</h2>
+<p>In this procedure, you create the data model. The model is a single class named Accomplishment. The Accomplishment class implements the <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged(v=VS.105)" data-linktype="external">INotifyPropertyChanged</a> interface and the <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged.propertychanged(v=VS.105)" data-linktype="external">PropertyChanged</a> event. This allows the class to notify its views when a property value changes, and then the views can update the user interface based on that change. In this app, the user can only change the Count and Completed properties, so you only need to raise the <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged.propertychanged(v=VS.105)" data-linktype="external">PropertyChanged</a> event in those properties. You will test the data binding in the final procedure.</p>
+<p>The Accomplishment class contains the following properties.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Property</p></th>
+<th><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Name</p></td>
+<td><p>The name of the accomplishment.</p></td>
+</tr>
+<tr class="even">
+<td><p>Type</p></td>
+<td><p>The type of the accomplishment: “Item” or “Level”.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Count</p></td>
+<td><p>For Items: How many of the item you have collected.</p></td>
+</tr>
+<tr class="even">
+<td><p>Completed</p></td>
+<td><p>For Levels: Whether you have completed the level.</p></td>
+</tr>
+</tbody>
+</table>
+<h3 id="to-create-the-data-model">To create the data model</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, right-click the folder Model, point to <strong>Add</strong> and then click <strong>Class</strong>.</p>
+<p>The <strong>Add New Item</strong> dialog appears, with the class template selected.</p>
+</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th><img src="images/br230301.s-e6f6a65cf14f462597b64ac058dbe1d0-system-media-system-caps-note(vs.140).jpeg" title="Visual Basic note" class="note" data-linktype="relative-path"><strong>Visual Basic Note:</strong></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>For Visual Basic, you must select the <strong>Code File</strong> template manually.</p></td>
+    </tr>
+    </tbody>
+</table>
+<ol start="2">
+<li><p>In the <strong>Name</strong> box, type Accomplishment.cs or Accomplishment.vb, and then click <strong>Add</strong>.</p>
+<p>A new class is added to the project in the Model folder, and opens in the code editor.</p>
+</li>
+<li><p>Replace the code with the following code:</p>
+<pre><code class="lang-csharp">using System;
+using System.ComponentModel;
+
+
+namespace MVVMTestApp.Model
+{
+    public class Accomplishment : INotifyPropertyChanged
+    {
+        // The name of the accomplishment.
+        public string Name { get; set; }
+
+        // The type of the accomplishment, Item or Level.
+        public string Type { get; set; }
+
+        // The number of each item that has been collected.
+        private int _count;
+        public int Count
+        {
+            get
+            {
+                return _count;
+            }
+            set
+            {
+                _count = value;
+                RaisePropertyChanged("Count");
+            }
+        }
+
+        // Whether a level has been completed or not
+        private bool _completed;
+        public bool Completed
+        {
+            get
+            {
+                return _completed;
+            }
+            set
+            {
+                _completed = value;
+                RaisePropertyChanged("Completed");
+            }
+        }
+
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private void RaisePropertyChanged(string propertyName)
+        {
+            if (this.PropertyChanged != null)
+            {
+                this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }
+
+
+        // Create a copy of an accomplishment to save.
+        // If your object is databound, this copy is not databound.
+        public Accomplishment GetCopy()
+        {
+            Accomplishment copy = (Accomplishment)this.MemberwiseClone();
+            return copy;
+        }
+    }
+}
+</code></pre>
+<pre><code class="lang-vb">Imports System.ComponentModel
+
+Public Class Accomplishment
+    Implements INotifyPropertyChanged
+
+    ' The name of the accomplishment.
+    Public Property Name As String
+
+    ' The type of the accomplishment, Item, or Level.
+    Public Property Type As String
+
+    ' The number of each item that has been collected.
+    Private _count As Integer
+
+    Public Property Count As Integer
+        Get
+            Return _count
+        End Get
+        Set(ByVal value As Integer)
+            _count = value
+            RaisePropertyChanged("Count")
+        End Set
+    End Property
+
+
+    ' Whether a level has been completed or not.
+    Private _completed As Boolean
+
+    Public Property Completed As Boolean
+        Get
+            Return _completed
+        End Get
+        Set(ByVal value As Boolean)
+            _completed = value
+            RaisePropertyChanged("Completed")
+        End Set
+    End Property
+
+
+    Public Event PropertyChanged As PropertyChangedEventHandler Implements INotifyPropertyChanged.PropertyChanged
+
+    Private Sub RaisePropertyChanged(ByVal propertyName As String)
+
+        RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(propertyName))
+    End Sub
+
+
+    ' Create a copy of an accomplishment to save.
+    ' If your object is databound, this copy is not databound.
+    Public Function GetCopy() As Accomplishment
+
+        Dim copy = CType(Me.MemberwiseClone(), Accomplishment)
+        Return copy
+    End Function
+End Class
+</code></pre>
+</li>
+<li><p>On the <strong>File</strong> menu, click <strong>Save All</strong>. (Ctrl+Shift+S)</p>
+</li>
+<li><p>On the <strong>Build</strong> menu, click <strong>Build Solution</strong>. (Ctrl+Shift+B)</p>
+</li>
+</ol>
+<h2 id="creating-the-viewmodel">Creating the ViewModel</h2>
+<p>In this procedure, you create the ViewModel, which is the link between the Model and the View. The ViewModel is a collection that contains objects from the Model, in this case Accomplishment objects. The ViewModel uses an <a href="https://msdn.microsoft.com/en-us/library/system.collections.objectmodel.observablecollection%601(v=VS.105)" data-linktype="external">ObservableCollection&lt;(Of &lt;(T&gt;)&gt;)</a>. This allows it to notify its views when items in the collection change and the views can update the user interface based on that change.</p>
+<p>The ViewModel contains the code to get the collection of accomplishments. First, you check the isolated storage to see if the accomplishments are already saved. If yes, you use isolated storage to populate the collection. If not, you populate the collection with default accomplishments. In a later procedure, you will add the code to save the accomplishments to isolated storage.</p>
+<h3 id="to-create-the-viewmodel">To create the ViewModel</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, right-click the folder ViewModel, point to <strong>Add</strong> and then click <strong>Class</strong>.</p>
+<p>The <strong>Add New Item</strong> dialog appears, with the class template selected.</p>
+</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th><img src="images/br230301.s-e6f6a65cf14f462597b64ac058dbe1d0-system-media-system-caps-note(vs.140).jpeg" title="Visual Basic note" class="note" data-linktype="relative-path"><strong>Visual Basic Note:</strong></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>For Visual Basic, you must select the <strong>Code File</strong> template manually.</p></td>
+    </tr>
+    </tbody>
+</table>
+<ol start="2">
+<li><p>In the <strong>Name</strong> box, type ViewModel.cs or ViewModel.vb, and then click <strong>Add</strong>.</p>
+<p>A new class is added to the project in the ViewModel folder, and opens in the code editor.</p>
+</li>
+<li><p>Replace the code with the following code:</p>
+<pre><code class="lang-csharp">using System;
+using System.Windows;
+using System.Collections.ObjectModel;
+using System.IO.IsolatedStorage;
+using MVVMTestApp.Model;
+
+namespace MVVMTestApp.ViewModelNamespace
+{
+    public class ViewModel
+    {
+        public ObservableCollection&lt;Accomplishment&gt; Accomplishments { get; set; }
+
+
+        public void GetAccomplishments()
+        {
+            if (IsolatedStorageSettings.ApplicationSettings.Count &gt; 0)
+            {
+                GetSavedAccomplishments();
+            }
+            else
+            {
+                GetDefaultAccomplishments();
+            }
+        }
+
+
+        public void GetDefaultAccomplishments()
+        {
+            ObservableCollection&lt;Accomplishment&gt; a = new ObservableCollection&lt;Accomplishment&gt;();
+
+            // Items to collect
+            a.Add(new Accomplishment() { Name = "Potions", Type = "Item" });
+            a.Add(new Accomplishment() { Name = "Coins", Type = "Item" });
+            a.Add(new Accomplishment() { Name = "Hearts", Type = "Item" });
+            a.Add(new Accomplishment() { Name = "Swords", Type = "Item" });
+            a.Add(new Accomplishment() { Name = "Shields", Type = "Item" });
+
+            // Levels to complete
+            a.Add(new Accomplishment() { Name = "Level 1", Type = "Level" });
+            a.Add(new Accomplishment() { Name = "Level 2", Type = "Level" });
+            a.Add(new Accomplishment() { Name = "Level 3", Type = "Level" });
+
+            Accomplishments = a;
+            //MessageBox.Show("Got accomplishments from default");
+        }
+
+
+        public void GetSavedAccomplishments()
+        {
+            ObservableCollection&lt;Accomplishment&gt; a = new ObservableCollection&lt;Accomplishment&gt;();
+
+            foreach (Object o in IsolatedStorageSettings.ApplicationSettings.Values)
+            {
+                a.Add((Accomplishment)o);
+            }
+
+            Accomplishments = a;
+            //MessageBox.Show("Got accomplishments from storage");
+        }
+    }
+}
+</code></pre>
+<pre><code class="lang-vb">Imports System.Collections.ObjectModel
+Imports System.IO.IsolatedStorage
+
+Public Class ViewModel
+
+    Public Property Accomplishments As ObservableCollection(Of Accomplishment)
+
+    Public Sub GetAccomplishments()
+
+        If IsolatedStorageSettings.ApplicationSettings.Count &gt; 0 Then
+
+            GetSavedAccomplishments()
+        Else
+            GetDefaultAccomplishments()
+        End If
+    End Sub
+
+
+    Public Sub GetDefaultAccomplishments()
+
+        Dim a As New ObservableCollection(Of Accomplishment)
+
+        ' Items to collect
+        a.Add(New Accomplishment With {.Name = "Potions", .Type = "Item"})
+        a.Add(New Accomplishment With {.Name = "Coins", .Type = "Item"})
+        a.Add(New Accomplishment With {.Name = "Hearts", .Type = "Item"})
+        a.Add(New Accomplishment With {.Name = "Swords", .Type = "Item"})
+        a.Add(New Accomplishment With {.Name = "Shields", .Type = "Item"})
+
+        ' Levels to complete
+        a.Add(New Accomplishment With {.Name = "Level 1", .Type = "Level"})
+        a.Add(New Accomplishment With {.Name = "Level 2", .Type = "Level"})
+        a.Add(New Accomplishment With {.Name = "Level 3", .Type = "Level"})
+
+        Accomplishments = a
+        'MessageBox.Show("Got accomplishments from default")
+    End Sub
+
+
+    Public Sub GetSavedAccomplishments()
+
+        Dim a As New ObservableCollection(Of Accomplishment)
+
+        For Each o In IsolatedStorageSettings.ApplicationSettings.Values
+
+            a.Add(CType(o, Accomplishment))
+        Next o
+
+        Accomplishments = a
+        'MessageBox.Show("Got accomplishments from storage")
+    End Sub
+End Class
+</code></pre>
+</li>
+<li><p>On the <strong>File</strong> menu, click <strong>Save All</strong>. (Ctrl+Shift+S)</p>
+</li>
+<li><p>On the <strong>Build</strong> menu, click <strong>Build Solution</strong>. (Ctrl+Shift+B)</p>
+</li>
+</ol>
+<h2 id="creating-the-first-view">Creating the first view</h2>
+<p>In this procedure, you create a view to display the item accomplishments. In a later procedure, you will display the view on a page and connect it to the ViewModel by setting its data context. Note that there is no code behind this view.</p>
+<p>The view is a user control that contains a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.listbox(v=VS.105)" data-linktype="external">ListBox</a> bound to the data. Each item in the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.listbox(v=VS.105)" data-linktype="external">ListBox</a> has the following three columns.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Name</p></th>
+<th><p>Binding Mode</p></th>
+<th><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Name</p></td>
+<td><p>One Way</p></td>
+<td><p>The name of the item.</p></td>
+</tr>
+<tr class="even">
+<td><p>Count</p></td>
+<td><p>Two Way</p></td>
+<td><p>(Text box) How many of the item you have collected. The user enters this, and the model is updated through the data binding.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Check</p></td>
+<td><p>One Way</p></td>
+<td><p>This is the check to see that the data is updating correctly. When the user updates the Count in the previous column, the result appears in this column immediately.</p></td>
+</tr>
+</tbody>
+</table>
+<h3 id="to-create-the-first-view">To create the first view</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, right-click the folder View, point to <strong>Add</strong> and then click <strong>New Item</strong>.</p>
+<p>The <strong>Add New Item</strong> dialog appears.</p>
+</li>
+<li><p>In the list of file types, click <strong>Windows Phone User Control</strong>.</p>
+</li>
+<li><p>In the <strong>Name</strong> box, type ItemView.xaml, and then click <strong>Add</strong>.</p>
+<p>A new XAML file is added to the project in the View folder, and opens in the designer. By default, there is an empty GRID element in the XAML file.</p>
+</li>
+<li><p>In the GRID element, add the following code:</p>
+<pre><code>&lt;ListBox ItemsSource="{Binding}"&gt;
+    &lt;ListBox.ItemTemplate&gt;
+        &lt;DataTemplate&gt;
+            &lt;Grid&gt;
+                &lt;Grid.ColumnDefinitions&gt;
+                    &lt;ColumnDefinition Width="200"/&gt;
+                    &lt;ColumnDefinition Width="80"/&gt;
+                    &lt;ColumnDefinition Width="100"/&gt;
+                &lt;/Grid.ColumnDefinitions&gt;
+                &lt;TextBlock x:Name="Item" Text="{Binding Path=Name, Mode=OneWay}" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" /&gt;
+                &lt;TextBox x:Name="Count" Text="{Binding Path=Count, Mode=TwoWay}" Grid.Column="1" TextAlignment="Center" InputScope="Number"/&gt;
+                &lt;TextBlock x:Name="Check" Text="{Binding Path=Count, Mode=OneWay}" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" /&gt;
+            &lt;/Grid&gt;
+        &lt;/DataTemplate&gt;
+    &lt;/ListBox.ItemTemplate&gt;
+&lt;/ListBox&gt;
+</code></pre>
+</li>
+<li><p>On the <strong>File</strong> menu, click <strong>Save All</strong>. (Ctrl+Shift+S)</p>
+</li>
+<li><p>On the <strong>Build</strong> menu, click <strong>Build Solution</strong>. (Ctrl+Shift+B)</p>
+</li>
+</ol>
+<h2 id="creating-the-second-view">Creating the second view</h2>
+<p>In this procedure, you create a view to display the level accomplishments. In a later procedure, you will display the view on a page and connect it to the ViewModel by setting its data context.</p>
+<p>The view is a user control that contains a <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.listbox(v=VS.105)" data-linktype="external">ListBox</a> bound to the data. Each item in the <a href="https://msdn.microsoft.com/en-us/library/system.windows.controls.listbox(v=VS.105)" data-linktype="external">ListBox</a> has the following three columns.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Name</p></th>
+<th><p>Binding Mode</p></th>
+<th><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Level</p></td>
+<td><p>One Way</p></td>
+<td><p>The name of the level.</p></td>
+</tr>
+<tr class="even">
+<td><p>Completed</p></td>
+<td><p>Two Way</p></td>
+<td><p>(Check box) Whether you have completed the level or not. The user checks this, and the model is updated through the data binding.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Check</p></td>
+<td><p>One Way</p></td>
+<td><p>This is the check to see that the data is updating correctly. When the user updates the Completed data in the previous column, the result appears in this column immediately.</p></td>
+</tr>
+</tbody>
+</table>
+<p>In this View, you will do one additional thing. If a user has not completed a level yet, you want the check box to be enabled. When the user selects the check box to indicate that they have completed a level, you want the check box to become disabled. In other words, the enabled state of the check box is the opposite of the value of the check box. You can set the enabled state of the check box automatically through the data binding, but first you must create a custom data converter that returns the opposite of a Boolean value. A custom data converter is a class that implements the <a href="https://msdn.microsoft.com/en-us/library/system.windows.data.ivalueconverter(v=VS.105)" data-linktype="external">IValueConverter</a> interface, and implements the Convert and ConvertBack methods. You will test the data converter in the final procedure.</p>
+<h3 id="to-create-the-second-view">To create the second view</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, right-click the folder View, point to <strong>Add</strong> and then click <strong>New Item</strong>.</p>
+<p>The <strong>Add New Item</strong> dialog appears.</p>
+</li>
+<li><p>In the list of file types, click <strong>Windows Phone User Control</strong>.</p>
+</li>
+<li><p>In the <strong>Name</strong> box, type LevelView.xaml, and then click <strong>Add</strong>.</p>
+<p>A new XAML file is added to the project in the View folder, and opens in the designer.</p>
+</li>
+</ol>
+<h3 id="to-create-the-custom-data-binding-converter">To create the custom data binding converter</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, right-click LevelView.xaml and then click <strong>View Code</strong>.</p>
+<p>The code-behind file opens in the code editor.</p>
+</li>
+<li><p>Replace the code with the following code:</p>
+<pre><code class="lang-csharp">using System;
+using System.Windows.Controls;
+using System.Globalization;
+
+namespace MVVMTestApp.View
+{
+    public partial class LevelView : UserControl
+    {
+        public LevelView()
+        {
+            InitializeComponent();
+        }
+    }
+
+
+    public class BoolOpposite : System.Windows.Data.IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            bool b = (bool)value;
+            return !b;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            string s = value as string;
+            bool b;
+
+            if (bool.TryParse(s, out b))
+            {
+                return !b;
+            }
+            return false;
+        }
+    }
+}
+</code></pre>
+<pre><code class="lang-vb">Imports System.Globalization
+
+Partial Public Class LevelView
+    Inherits UserControl
+
+    Public Sub New()
+        InitializeComponent()
+    End Sub
+End Class
+
+
+Public Class BoolOpposite
+    Implements System.Windows.Data.IValueConverter
+
+    Public Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object _
+        Implements System.Windows.Data.IValueConverter.Convert
+
+        Dim b = CBool(value)
+        Return Not b
+    End Function
+
+
+    Public Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object _
+        Implements System.Windows.Data.IValueConverter.ConvertBack
+
+        Dim s = TryCast(value, String)
+        Dim b As Boolean
+
+        If Boolean.TryParse(s, b) Then
+
+            Return Not b
+        End If
+
+        Return False
+    End Function
+End Class
+</code></pre>
+</li>
+<li><p>On the <strong>File</strong> menu, click <strong>Save All</strong>. (Ctrl+Shift+S)</p>
+</li>
+<li><p>On the <strong>Build</strong> menu, click <strong>Build Solution</strong>. (Ctrl+Shift+B)</p>
+</li>
+</ol>
+<h3 id="to-create-the-user-interface-for-the-second-view">To create the user interface for the second view</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, double-click LevelView.xaml to open it in the designer.</p>
+</li>
+<li><p>In the XAML editor, in the &lt;UserControl&gt; tag, with the other namespace declarations, add the following code:</p>
+<p>C# version:</p>
+<pre><code>xmlns:src="clr-namespace:MVVMTestApp.View"
+</code></pre>
+<p>Visual Basic version:</p>
+<pre><code>xmlns:src="clr-namespace:MVVMTestApp"
+</code></pre>
+</li>
+<li><p>After the USERCONTROL element and before the GRID element, add the following code:</p>
+<pre><code>&lt;UserControl.Resources&gt;
+    &lt;src:BoolOpposite x:Key="BoolOpposite"/&gt;
+&lt;/UserControl.Resources&gt;
+</code></pre>
+</li>
+<li><p>In the GRID element, add the following code:</p>
+<pre><code>&lt;ListBox ItemsSource="{Binding}"&gt;
+    &lt;ListBox.ItemTemplate&gt;
+        &lt;DataTemplate&gt;
+            &lt;Grid&gt;
+                &lt;Grid.ColumnDefinitions&gt;
+                    &lt;ColumnDefinition Width="200"/&gt;
+                    &lt;ColumnDefinition Width="80"/&gt;
+                    &lt;ColumnDefinition Width="100"/&gt;
+                &lt;/Grid.ColumnDefinitions&gt;
+                &lt;TextBlock x:Name="Level" Text="{Binding Path=Name, Mode=OneWay}" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center"/&gt;
+                &lt;CheckBox x:Name="Completed" IsChecked="{Binding Path=Completed, Mode=TwoWay}" Grid.Column="1" HorizontalAlignment="Center" IsEnabled="{Binding Path=Completed, Converter={StaticResource BoolOpposite}}"/&gt;
+                &lt;TextBlock x:Name="Check" Text="{Binding Path=Completed, Mode=OneWay}" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center"/&gt;
+            &lt;/Grid&gt;
+        &lt;/DataTemplate&gt;
+    &lt;/ListBox.ItemTemplate&gt;
+&lt;/ListBox&gt;
+</code></pre>
+</li>
+<li><p>On the <strong>File</strong> menu, click <strong>Save All</strong>. (Ctrl+Shift+S)</p>
+</li>
+<li><p>On the <strong>Build</strong> menu, click <strong>Build Solution</strong>. (Ctrl+Shift+B)</p>
+</li>
+</ol>
+<h2 id="creating-the-main-app-page">Creating the main app page</h2>
+<p>In this procedure, you create the main app page. The main page contains the two views that you created previously. The first view contains the items and the second view contains the levels. In the code, first you create a new instance of the ViewModel and use it to get the data. Then you connect each View to the ViewModel, choosing the data from the ViewModel that you want to see in the View. In a later procedure, you will add the code to maintain the page state when the user navigates away from your app and back.</p>
+<h3 id="to-create-the-user-interface-for-the-main-app-page">To create the user interface for the main app page</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, double-click MainPage.xaml to open it in the designer.</p>
+</li>
+<li><p>In the design view, click the text block <strong>MY APPLICATION</strong>.</p>
+</li>
+<li><p>In the <strong>Properties</strong> window change the <strong>Text</strong> property to MVVM Test App.</p>
+</li>
+<li><p>In the design view, click the text block <strong>page name</strong>.</p>
+</li>
+<li><p>In the <strong>Properties</strong> window change the <strong>Text</strong> property to game tracker.</p>
+</li>
+<li><p>In the XAML editor, in the &lt;phone&gt; tag, with the other namespace declarations, add the following code:</p>
+<p>C# version:</p>
+<pre><code>xmlns:views="clr-namespace:MVVMTestApp.View"
+</code></pre>
+<p>Visual Basic version:</p>
+<pre><code>xmlns:src="clr-namespace:MVVMTestApp"
+</code></pre>
+</li>
+<li><p>Locate the ContentPanelGRID element, which is added to your project by default. It looks like the following:</p>
+<pre><code>&lt;!--ContentPanel - place additional content here--&gt;
+&lt;Grid x:Name="ContentPanel" Grid.Row="1" Margin="12,0,12,0"&gt;&lt;/Grid&gt;
+</code></pre>
+</li>
+<li><p>Replace the default ContentPanelGRID element with the following code:</p>
+</li>
+</ol>
+<div class="WARNING">
+<p>Warning</p>
+<p>Be careful not to delete the end tag of the LayoutRootGRID element that immediately follows the ContentPanelGRID element.</p>
+</div>
+<pre><code>    &lt;!--ContentPanel - place additional content here--&gt;
+    &lt;Grid x:Name="ContentPanel" Grid.Row="1" Margin="12,0,12,0"&gt;
+        &lt;StackPanel&gt;
+            &lt;TextBlock Text="Items Collected" Foreground="{StaticResource PhoneAccentBrush}" Style="{StaticResource PhoneTextLargeStyle}" /&gt;
+            &lt;views:ItemView x:Name="ItemViewOnPage" Height="200"/&gt;
+    
+            &lt;TextBlock Text="Levels Completed" Foreground="{StaticResource PhoneAccentBrush}" Style="{StaticResource PhoneTextLargeStyle}" /&gt;
+            &lt;views:LevelView x:Name="LevelViewOnPage" Height="200"/&gt;
+        &lt;/StackPanel&gt;
+    &lt;/Grid&gt;
+</code></pre>
+<ol start="9">
+<li><p>On the <strong>File</strong> menu, click <strong>Save All</strong>. (Ctrl+Shift+S)</p>
+</li>
+<li><p>On the <strong>Build</strong> menu, click <strong>Build Solution</strong>. (Ctrl+Shift+B)</p>
+</li>
+</ol>
+<h3 id="to-add-the-code-for-the-main-app-page">To add the code for the main app page</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, right-click MainPage.xaml and then click <strong>View Code</strong>.</p>
+<p>The code-behind file opens in the code editor.</p>
+</li>
+<li><p>Replace the code with the following code:</p>
+<pre><code class="lang-csharp">using System;
+using System.Linq;
+using System.Windows;
+using Microsoft.Phone.Controls;
+using MVVMTestApp.ViewModelNamespace;
+
+namespace MVVMTestApp
+{
+    public partial class MainPage : PhoneApplicationPage
+    {
+        private ViewModel vm;
+
+        // Constructor
+        public MainPage()
+        {
+            InitializeComponent();
+            vm = new ViewModel();
+        }
+
+
+        protected override void OnNavigatedTo(System.Windows.Navigation.NavigationEventArgs e)
+        {
+            base.OnNavigatedTo(e);
+
+            // Later, you will replace this next line with something better.
+            vm.GetAccomplishments();
+
+
+            // There are two different views, but only one view model.
+            // So, use LINQ queries to populate the views.
+
+            // Set the data context for the Item view.
+            ItemViewOnPage.DataContext = from Accomplishment in vm.Accomplishments where Accomplishment.Type == "Item" select Accomplishment;
+
+            // Set the data context for the Level view.
+            LevelViewOnPage.DataContext = from Accomplishment in vm.Accomplishments where Accomplishment.Type == "Level" select Accomplishment;
+
+            // If there is only one view, you could use the following code
+            // to populate the view.
+            //AccomplishmentViewOnPage.DataContext = vm.Accomplishments;
+        }
+    }
+}
+</code></pre>
+<pre><code class="lang-vb">Partial Public Class MainPage
+    Inherits PhoneApplicationPage
+
+    Private vm As ViewModel
+
+    ' Constructor
+    Public Sub New()
+
+        InitializeComponent()
+        vm = New ViewModel
+    End Sub
+
+
+    Protected Overrides Sub OnNavigatedTo(ByVal e As System.Windows.Navigation.NavigationEventArgs)
+
+        MyBase.OnNavigatedTo(e)
+
+        ' Later, you will replace this next line with something better.
+        vm.GetAccomplishments()
+
+        ' There are two different views, but only one view model.
+        ' So, use LINQ queries to populate the views.
+
+        ' Set the data context for the Item view.
+        ItemViewOnPage.DataContext = From Accomplishment In vm.Accomplishments Where Accomplishment.Type = "Item" Select Accomplishment
+
+        ' Set the data context for the Level view.
+        LevelViewOnPage.DataContext = From Accomplishment In vm.Accomplishments Where Accomplishment.Type = "Level" Select Accomplishment
+
+        ' If there is only one view, you could use the following code
+        ' to populate the view.
+        ' AccomplishmentViewOnPage.DataContext = vm.Accomplishments
+    End Sub
+End Class
+</code></pre>
+</li>
+<li><p>On the <strong>File</strong> menu, click <strong>Save All</strong>. (Ctrl+Shift+S)</p>
+</li>
+<li><p>On the <strong>Build</strong> menu, click <strong>Build Solution</strong>. (Ctrl+Shift+B)</p>
+</li>
+</ol>
+<h2 id="maintaining-page-state">Maintaining page state</h2>
+<p>In this procedure, you add the code to maintain the page state. If the user navigates away from your app and then back, you want to maintain the page state. If the user starts a new instance of the app from the app list, you do not want to maintain the page state.</p>
+<p>First, you create a utility class that has one property named IsLaunching. You use the property to track if the user has started a new instance of the app. The only state that you need to maintain in this app is the ViewModel. Windows&nbsp;Phone provides a page state object, and you can store the entire ViewModel in the state as one object. You do not need to store the items from the ViewModel collection individually. When the user returns to the app, you can retrieve the ViewModel from the state and bind the views to it. You will test the page state in the final procedure.</p>
+<h3 id="to-maintain-page-state">To maintain page state</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, right-click the project MVVMTestApp, point to <strong>Add</strong> and then click <strong>Class</strong>.</p>
+<p>The <strong>Add New Item</strong> dialog appears, with the class template selected.</p>
+</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th><img src="images/br230301.s-e6f6a65cf14f462597b64ac058dbe1d0-system-media-system-caps-note(vs.140).jpeg" title="Visual Basic note" class="note" data-linktype="relative-path"><strong>Visual Basic Note:</strong></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>For Visual Basic, you must select the <strong>Code File</strong> template manually.</p></td>
+    </tr>
+    </tbody>
+</table>
+<ol start="2">
+<li><p>In the <strong>Name</strong> box, type StateUtilities.cs or StateUtilities.vb, and then click <strong>Add</strong>.</p>
+<p>A new class is added to the project, and opens in the code editor.</p>
+</li>
+<li><p>Replace the code with the following code:</p>
+<pre><code class="lang-csharp">using System;
+
+namespace MVVMTestApp
+{
+    public static class StateUtilities
+    {
+        private static Boolean isLaunching;
+
+        public static Boolean IsLaunching
+        {
+            get { return isLaunching; }
+            set { isLaunching = value; }
+        }
+    }
+}
+</code></pre>
+<pre><code class="lang-vb">Public NotInheritable Class StateUtilities
+
+    Private Sub New()
+    End Sub
+
+    Private Shared _isLaunching As Boolean
+
+    Public Shared Property IsLaunching As Boolean
+        Get
+            Return _isLaunching
+        End Get
+        Set(ByVal value As Boolean)
+            _isLaunching = value
+        End Set
+    End Property
+End Class
+</code></pre>
+</li>
+<li><p>In <strong>Solution Explorer</strong>, right-click App.xaml and then click <strong>View Code</strong>.</p>
+<p>The code-behind file opens in the code editor.</p>
+</li>
+<li><p>Locate the Application_Launching method and replace it with the following code:</p>
+<pre><code class="lang-csharp">private void Application_Launching(object sender, LaunchingEventArgs e)
+{
+    StateUtilities.IsLaunching = true;
+}
+</code></pre>
+<pre><code class="lang-vb">Private Sub Application_Launching(ByVal sender As Object, ByVal e As LaunchingEventArgs)
+
+    StateUtilities.IsLaunching = True
+End Sub
+</code></pre>
+</li>
+<li><p>Locate the Application_Activated method and replace it with the following code:</p>
+<pre><code class="lang-csharp">private void Application_Activated(object sender, ActivatedEventArgs e)
+{
+    StateUtilities.IsLaunching = false;
+}
+</code></pre>
+<pre><code class="lang-vb">Private Sub Application_Activated(ByVal sender As Object, ByVal e As ActivatedEventArgs)
+
+    StateUtilities.IsLaunching = False
+End Sub
+</code></pre>
+</li>
+<li><p>In <strong>Solution Explorer</strong>, right-click MainPage.xaml and then click <strong>View Code</strong>.</p>
+<p>The code-behind file opens in the code editor.</p>
+</li>
+<li><p>In the MainPage class, in the OnNavigatedTo method, locate the call to GetAccomplishments. It looks like the following:</p>
+<pre><code class="lang-csharp">// Later, you will replace this next line with something better.
+vm.GetAccomplishments();
+</code></pre>
+<pre><code class="lang-vb">' Later, you will replace this next line with something better.
+vm.GetAccomplishments()
+</code></pre>
+<p>Replace it with the following code:</p>
+<pre><code class="lang-csharp">if (!StateUtilities.IsLaunching &amp;&amp; this.State.ContainsKey("Accomplishments"))
+{
+    // Old instance of the application
+    // The user started the application from the Back button.
+
+    vm = (ViewModel)this.State["Accomplishments"];
+    //MessageBox.Show("Got data from state");
+}
+else
+{
+    // New instance of the application
+    // The user started the application from the application list,
+    // or there is no saved state available.
+
+    vm.GetAccomplishments();
+    //MessageBox.Show("Did not get data from state");
+}
+</code></pre>
+<pre><code class="lang-vb">If (Not StateUtilities.IsLaunching) AndAlso Me.State.ContainsKey("Accomplishments") Then
+
+    ' Old instance of the application
+    ' The user started the application from the Back button.
+
+    vm = CType(Me.State("Accomplishments"), ViewModel)
+    'MessageBox.Show("Got data from state")
+
+Else
+    ' New instance of the application
+    ' The user started the application from the application list,
+    ' or there is no saved state available.
+
+    vm.GetAccomplishments()
+    'MessageBox.Show("Did not get data from state")
+End If
+</code></pre>
+</li>
+<li><p>In the MainPage class, after the OnNavigatedTo method, add the following code:</p>
+<pre><code class="lang-csharp">protected override void OnNavigatedFrom(System.Windows.Navigation.NavigationEventArgs e)
+{
+    base.OnNavigatedFrom(e);
+
+    if (this.State.ContainsKey("Accomplishments"))
+    {
+        this.State["Accomplishments"] = vm;
+    }
+    else
+    {
+        this.State.Add("Accomplishments", vm);
+    }
+
+    StateUtilities.IsLaunching = false;
+}
+</code></pre>
+<pre><code class="lang-vb">Protected Overrides Sub OnNavigatedFrom(ByVal e As System.Windows.Navigation.NavigationEventArgs)
+
+    MyBase.OnNavigatedFrom(e)
+
+    If Me.State.ContainsKey("Accomplishments") Then
+
+        Me.State("Accomplishments") = vm
+
+    Else
+        Me.State.Add("Accomplishments", vm)
+    End If
+
+    StateUtilities.IsLaunching = False
+End Sub
+</code></pre>
+</li>
+<li><p>On the <strong>File</strong> menu, click <strong>Save All</strong>. (Ctrl+Shift+S)</p>
+</li>
+<li><p>On the <strong>Build</strong> menu, click <strong>Build Solution</strong>. (Ctrl+Shift+B)</p>
+</li>
+</ol>
+<h2 id="saving-data-to-isolated-storage">Saving data to isolated storage</h2>
+<p>In this procedure, you will add the code to save the app data to isolated storage. In this app, you will save the data in the isolated storage settings dictionary, not a text file or a local database. For more information about the types of isolated storage, see <a href="ff402541(v=vs.105).html" data-linktype="relative-path">Data for Windows Phone 8</a>. For more information about the local settings dictionary, see the <a href="https://msdn.microsoft.com/en-us/library/system.io.isolatedstorage.isolatedstoragesettings(v=VS.105)" data-linktype="external">IsolatedStorageSettings</a> class. You will test the isolated storage in the final procedure.</p>
+<p>The data that you save to isolated storage are the Accomplishment objects, which are data-bound. When the user exits your app, Windows&nbsp;Phone automatically calls Save to save the isolated storage. Because you want to save the data only when the user explicitly clicks the <strong>Save</strong> button, not when the user exits the app, you must break the connection between the isolated storage and the data-bound object. To do that, you save a copy of the Accomplishment object instead of the actual object itself.</p>
+<h3 id="to-save-data-to-isolated-storage">To save data to isolated storage</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, double-click ViewModel.cs or ViewModel.vb to open the file in the code editor.</p>
+</li>
+<li><p>In the ViewModel class, after the three GetAccomplishments methods, add the following code:</p>
+<pre><code class="lang-csharp">public void SaveAccomplishments()
+{
+    IsolatedStorageSettings settings = IsolatedStorageSettings.ApplicationSettings;
+
+    foreach (Accomplishment a in Accomplishments)
+    {
+        if (settings.Contains(a.Name))
+        {
+            settings[a.Name] = a;
+        }
+        else
+        {
+            settings.Add(a.Name, a.GetCopy());
+        }
+    }
+
+    settings.Save();
+    MessageBox.Show("Finished saving accomplishments");
+}
+</code></pre>
+<pre><code class="lang-vb">Public Sub SaveAccomplishments()
+
+    Dim settings As IsolatedStorageSettings = IsolatedStorageSettings.ApplicationSettings
+
+    For Each a In Accomplishments
+
+        If settings.Contains(a.Name) Then
+
+            settings(a.Name) = a
+        Else
+            settings.Add(a.Name, a.GetCopy())
+        End If
+    Next a
+
+    settings.Save()
+    MessageBox.Show("Finished saving accomplishments")
+End Sub
+</code></pre>
+</li>
+<li><p>On the <strong>File</strong> menu, click <strong>Save All</strong>. (Ctrl+Shift+S)</p>
+</li>
+<li><p>On the <strong>Build</strong> menu, click <strong>Build Solution</strong>. (Ctrl+Shift+B)</p>
+</li>
+</ol>
+<h2 id="adding-the-app-bar">Adding the app bar</h2>
+<p>In this app, the user chooses when they want to save their data by clicking a <strong>Save</strong> button. In this procedure, you add a <strong>Save</strong> button to the app bar. For the button’s icon, you will use one of the standard Windows&nbsp;Phone icons. For more information, see <a href="ff431813(v=vs.105).html" data-linktype="relative-path">App bar for Windows Phone</a>.</p>
+<h3 id="to-add-the-icon-file">To add the icon file</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, right-click the project MVVMTestApp, point to <strong>Add</strong> and then click <strong>Existing Item</strong>.</p>
+<p>The <strong>Add Existing Item</strong> dialog appears.</p>
+</li>
+<li><p>Browse to the following location to locate the standard icons:</p>
+<p>C:\Program Files (x86)\Microsoft SDKs\Windows Phone\v8.0\Icons\dark</p>
+</li>
+<li><p>Click the file <strong>appbar.save.rest.png</strong>, and then click <strong>Add</strong>.</p>
+</li>
+<li><p>In <strong>Solution Explorer</strong>, select the new file.</p>
+</li>
+<li><p>In the <strong>Properties</strong> window, set the following properties for the new file:</p>
+</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th><p>Property</p></th>
+    <th><p>Value</p></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p>Build Action</p></td>
+    <td><p>Content</p></td>
+    </tr>
+    <tr class="even">
+    <td><p>Copy to Output Directory</p></td>
+    <td><p>Copy if newer</p></td>
+    </tr>
+    <tr class="odd">
+    <td><p>File Name</p></td>
+    <td><p>AppBarSave.png</p></td>
+    </tr>
+    </tbody>
+</table>
+<ol start="6">
+<li><p>On the <strong>File</strong> menu, click <strong>Save All</strong>. (Ctrl+Shift+S)</p>
+</li>
+<li><p>On the <strong>Build</strong> menu, click <strong>Build Solution</strong>. (Ctrl+Shift+B)</p>
+</li>
+</ol>
+<h3 id="to-add-the-app-bar">To add the app bar</h3>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, right-click MainPage.xaml and then click <strong>View Code</strong>.</p>
+<p>The code-behind file opens in the code editor.</p>
+</li>
+<li><p>In the MainPage class, after the OnNavigatedFrom method, add the following code:</p>
+<pre><code class="lang-csharp">private void AppBarSave_Click(object sender, EventArgs e)
+{
+    vm.SaveAccomplishments();
+}
+</code></pre>
+<pre><code class="lang-vb">Private Sub AppBarSave_Click(ByVal sender As Object, ByVal e As EventArgs)
+
+    vm.SaveAccomplishments()
+End Sub
+</code></pre>
+</li>
+<li><p>In <strong>Solution Explorer</strong>, double-click MainPage.xaml to open the XAML in the designer.</p>
+</li>
+<li><p>Locate the sample app bar element, which is added to your project by default. It looks like the following:</p>
+<pre><code>&lt;!--Sample code showing usage of ApplicationBar--&gt;
+&lt;!--&lt;phone:PhoneApplicationPage.ApplicationBar&gt;
+
+…
+
+&lt;/phone:PhoneApplicationPage.ApplicationBar&gt;--&gt;
+</code></pre>
+</li>
+<li><p>Replace the sample app bar element with the following code:</p>
+<pre><code>&lt;phone:PhoneApplicationPage.ApplicationBar&gt;
+    &lt;shell:ApplicationBar IsVisible="True" IsMenuEnabled="True" &gt;
+        &lt;shell:ApplicationBarIconButton IconUri="AppBarSave.png" Text="Save"  Click="AppBarSave_Click" /&gt;
+    &lt;/shell:ApplicationBar&gt;
+&lt;/phone:PhoneApplicationPage.ApplicationBar&gt;
+</code></pre>
+</li>
+<li><p>On the <strong>File</strong> menu, click <strong>Save All</strong>. (Ctrl+Shift+S)</p>
+</li>
+<li><p>On the <strong>Build</strong> menu, click <strong>Build Solution</strong>. (Ctrl+Shift+B)</p>
+</li>
+</ol>
+<h2 id="testing-the-app">Testing the app</h2>
+<p>In the following procedures, you test the app.</p>
+<h3 id="to-run-the-app-in-the-emulator">To run the app in the emulator</h3>
+<ol>
+<li><p>On the standard toolbar, set the deployment target of the app to <strong>Windows Phone Emulator</strong> (not <strong>Windows Phone Device</strong>).</p>
+<p><img src="images/ff402526.ap_con_windowsphone_toolbar(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>On the <strong>Debug</strong> menu, click <strong>Start Without Debugging</strong>.</p>
+<p>The emulator opens, and then the app starts.</p>
+</li>
+</ol>
+<h3 id="to-test-that-the-view-is-bound-to-the-model">To test that the View is bound to the Model</h3>
+<ol>
+<li><p>In the Items Collected text boxes, enter numbers.</p>
+<p>The underlying model is updated. Because the model uses the <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged(v=VS.105)" data-linktype="external">INotifyPropertyChanged</a> interface, when you change the Count property, the <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged.propertychanged(v=VS.105)" data-linktype="external">PropertyChanged</a> event is fired. The View is notified, and the check column to the right of the text box updates and displays the new value that you entered.</p>
+</li>
+<li><p>In the <strong>Levels Completed</strong> check boxes, select the first level.</p>
+<p>The underlying model is updated. Because the model uses the <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged(v=VS.105)" data-linktype="external">INotifyPropertyChanged</a> interface, when you change the Completed property, the <a href="https://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged.propertychanged(v=VS.105)" data-linktype="external">PropertyChanged</a> event is fired. The View is notified, and the check column to the right of the text box updates and displays the value True.</p>
+</li>
+</ol>
+<h3 id="to-test-the-data-converter">To test the data converter</h3>
+<ul>
+<li><p>In the <strong>Levels Completed</strong> check boxes, select one of the levels.</p>
+<p>The check box is selected, and the check column to the right of the text box updates and displays the value True. Notice that the check box becomes disabled. The enabled property of the check box is set to False, the opposite of the value of the check box, by using the custom data converter that you created.</p>
+</li>
+</ul>
+<h3 id="to-test-the-page-state">To test the page state</h3>
+<ol>
+<li><p>Enter data in the text boxes and check boxes.</p>
+</li>
+<li><p>Click the <strong>Start</strong> button, and then click the <strong>Back</strong> button.</p>
+<p>The app resumes, and the page state is maintained.</p>
+</li>
+</ol>
+<h3 id="to-test-the-data-in-isolated-storage">To test the data in isolated storage</h3>
+<ol>
+<li><p>Enter data in the text boxes and check boxes.</p>
+</li>
+<li><p>Click the <strong>Save</strong> button.</p>
+<p>The message “Finished saving accomplishments” appears.</p>
+</li>
+<li><p>Enter new data in the text boxes and check boxes.</p>
+</li>
+<li><p>Click the <strong>Start</strong> button, and then click the right arrow.</p>
+<p>The app list appears.</p>
+</li>
+<li><p>Click MVVMTestApp to launch a new instance of the app.</p>
+<p>The app loads the data that you saved to isolated storage, not the data that you entered after that.</p>
+</li>
+</ol>
+<h2 id="next-steps">Next Steps</h2>
+<p>You can expand the functionality of the app in the following ways:</p>
+<ul>
+<li><p>Allow the user to enter the names of the items to collect.</p>
+</li>
+<li><p>Change the Save functionality to an MVVM command.</p>
+</li>
+</ul>
+<h2 id="see-also">See Also</h2>
+<h4 id="other-resources">Other Resources</h4>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=206130" data-linktype="external">WPF Apps With The Model-View-ViewModel Design Pattern</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=207416" data-linktype="external">Windows Phone 7, Reactive Extensions, OData, MVVM</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=207417" data-linktype="external">MVVM Light Toolkit</a></p>
+<p><a href="jj207023(v=vs.105).html" data-linktype="relative-path">Quickstart: Data binding to controls for Windows Phone</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/gg521153(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/gg521153(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/gg521153(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom events and event accessors in Windows Runtime Components - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><a href="hh441572(v=vs.140).html">Windows Runtime components</a><span class="oa-sep">&rsaquo;</span><a href="br230301(v=vs.140).html">Creating Windows Runtime Components in C# and Visual Basic</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a oa-ancestor" href="hh441572(v=vs.140).html">Windows Runtime components</a><ul class="oa-lvl"><li><a class="oa-a" href="hh441569(v=vs.140).html">Creating Windows Runtime Components in C++</a></li><li><a class="oa-a" href="hh755833(v=vs.140).html">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a></li><li><a class="oa-a oa-ancestor" href="br230301(v=vs.140).html">Creating Windows Runtime Components in C# and Visual Basic</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh972883(v=vs.140).html" aria-current="page">Custom events and event accessors in Windows Runtime Components</a></li><li><a class="oa-a" href="hh975353(v=vs.140).html">Passing arrays to a Windows Runtime component</a></li><li><a class="oa-a" href="hh977010(v=vs.140).html">Diagnosing Windows Runtime component error conditions</a></li><li><a class="oa-a" href="jj614475(v=vs.140).html">Distributing a managed Windows Runtime component</a></li><li><a class="oa-a" href="hh995050(v=vs.140).html">.NET Framework mappings of Windows Runtime types</a></li></ul></li><li><a class="oa-a" href="hh779077(v=vs.140).html">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a></li><li><a class="oa-a" href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a></li><li><a class="oa-a" href="dn169426(v=vs.140).html">Raising Events in Windows Runtime Components</a></li></ul></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Custom events and event accessors in Windows Runtime Components</h1>
+<p>&nbsp;</p>
+<p>.NET Framework support for the Windows Runtime makes it easy to declare events in Windows Runtime Components by hiding the differences between the Windows Runtime event pattern and the .NET Framework event pattern. However, when you declare custom event accessors in a Windows Runtime component, you must follow the Windows Runtime pattern.</p>
+<p>When you register to handle an event in the Windows Runtime, the <strong>add</strong> accessor returns a token. To unregister, you pass this token to the <strong>remove</strong> accessor. This means that the <strong>add</strong> and <strong>remove</strong> accessors for Windows Runtime events have different signatures from the accessors you're used to.</p>
+<p>Fortunately, the Visual Basic and C# compilers simplify this process: When you declare an event with custom accessors in a Windows Runtime&nbsp;component, the compilers automatically use the Windows Runtime pattern. For example, you get a compiler error if your <strong>add</strong> accessor doesn't return a token. The .NET Framework provides two types to support the implementation:</p>
+<ul>
+<li><p>The <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.eventregistrationtoken(v=VS.140)" data-linktype="external">EventRegistrationToken</a> structure represents the token.</p>
+</li>
+<li><p>The <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.eventregistrationtokentable%601(v=VS.140)" data-linktype="external">EventRegistrationTokenTable&lt;T&gt;&lt;T&gt;&lt;'T&gt;(Of&nbsp;T)</a> class creates tokens and maintains a mapping between tokens and event handlers. The generic type argument is the event argument type. You create an instance of this class for each event, the first time an event handler is registered for that event.</p>
+</li>
+</ul>
+<p>The following code for the NumberChanged event shows the basic pattern for Windows Runtime events. In this example, the constructor for the event argument object, NumberChangedEventArgs, takes a single integer parameter that represents the changed numeric value.&nbsp;</p>
+<div class="NOTE">
+<p>Note</p>
+<p>This is the same pattern the compilers use for ordinary events that you declare in a Windows Runtime component.</p>
+</div>
+<pre><code>private EventRegistrationTokenTable&lt;EventHandler&lt;NumberChangedEventArgs&gt;&gt; 
+    m_NumberChangedTokenTable = null;
+
+public event EventHandler&lt;NumberChangedEventArgs&gt; NumberChanged
+{
+    add
+    {
+        return EventRegistrationTokenTable&lt;EventHandler&lt;NumberChangedEventArgs&gt;&gt;
+            .GetOrCreateEventRegistrationTokenTable(ref m_NumberChangedTokenTable)
+            .AddEventHandler(value);
+    }
+    remove
+    {
+        EventRegistrationTokenTable&lt;EventHandler&lt;NumberChangedEventArgs&gt;&gt;
+            .GetOrCreateEventRegistrationTokenTable(ref m_NumberChangedTokenTable)
+            .RemoveEventHandler(value);
+    }
+}
+
+internal void OnNumberChanged(int newValue)
+{
+    EventHandler&lt;NumberChangedEventArgs&gt; temp = 
+        EventRegistrationTokenTable&lt;EventHandler&lt;NumberChangedEventArgs&gt;&gt;
+        .GetOrCreateEventRegistrationTokenTable(ref m_NumberChangedTokenTable)
+        .InvocationList;
+    if (temp != null)
+    {
+        temp(this, new NumberChangedEventArgs(newValue));
+    }
+}
+
+Private m_NumberChangedTokenTable As  _
+    EventRegistrationTokenTable(Of EventHandler(Of NumberChangedEventArgs))
+
+Public Custom Event NumberChanged As EventHandler(Of NumberChangedEventArgs)
+
+    AddHandler(ByVal handler As EventHandler(Of NumberChangedEventArgs))
+        Return EventRegistrationTokenTable(Of EventHandler(Of NumberChangedEventArgs)).
+            GetOrCreateEventRegistrationTokenTable(m_NumberChangedTokenTable).
+            AddEventHandler(handler)
+    End AddHandler
+
+    RemoveHandler(ByVal token As EventRegistrationToken)
+        EventRegistrationTokenTable(Of EventHandler(Of NumberChangedEventArgs)).
+            GetOrCreateEventRegistrationTokenTable(m_NumberChangedTokenTable).
+            RemoveEventHandler(token)
+    End RemoveHandler
+
+    RaiseEvent(ByVal sender As Class1, ByVal args As NumberChangedEventArgs)
+        Dim temp As EventHandler(Of NumberChangedEventArgs) = _
+            EventRegistrationTokenTable(Of EventHandler(Of NumberChangedEventArgs)).
+            GetOrCreateEventRegistrationTokenTable(m_NumberChangedTokenTable).
+            InvocationList
+        If temp IsNot Nothing Then
+            temp(sender, args)
+        End If
+    End RaiseEvent
+End Event
+</code></pre>
+<p>The <strong>static</strong> (<strong>Shared</strong> in Visual Basic) <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.eventregistrationtokentable%601.getorcreateeventregistrationtokentable(system.runtime.interopservices.windowsruntime.eventregistrationtokentable%7b%600%7d%40)(v=VS.140)" data-linktype="external">GetOrCreateEventRegistrationTokenTable</a> method creates the event’s instance of the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.eventregistrationtokentable%601(v=VS.140)" data-linktype="external">EventRegistrationTokenTable&lt;T&gt;&lt;T&gt;&lt;'T&gt;(Of&nbsp;T)</a> object lazily. Pass the class-level field that will hold the token table instance to this method. If the field is empty, the method creates the table, stores a reference to the table in the field, and returns a reference to the table. If the field already contains a token table reference, the method just returns that reference.</p>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>To ensure thread safety, the field that holds the event’s instance of <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.eventregistrationtokentable%601(v=VS.140)" data-linktype="external">EventRegistrationTokenTable&lt;T&gt;&lt;T&gt;&lt;'T&gt;(Of T)</a> must be a class-level field. If it is a class-level field, the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.eventregistrationtokentable%601.getorcreateeventregistrationtokentable(system.runtime.interopservices.windowsruntime.eventregistrationtokentable%7b%600%7d%40)(v=VS.140)" data-linktype="external">GetOrCreateEventRegistrationTokenTable</a> method ensures that when multiple threads try to create the token table, all threads get the same instance of the table. For a given event, all calls to the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.eventregistrationtokentable%601.getorcreateeventregistrationtokentable(system.runtime.interopservices.windowsruntime.eventregistrationtokentable%7b%600%7d%40)(v=VS.140)" data-linktype="external">GetOrCreateEventRegistrationTokenTable</a> method must use the same class-level field.</p>
+</div>
+<p>Calling the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.eventregistrationtokentable%601.getorcreateeventregistrationtokentable(system.runtime.interopservices.windowsruntime.eventregistrationtokentable%7b%600%7d%40)(v=VS.140)" data-linktype="external">GetOrCreateEventRegistrationTokenTable</a> method in the <strong>remove</strong> accessor and in the <strong>RaiseEvent</strong> method (the OnRaiseEvent method in C#) ensures that no exceptions occur if these methods are called before any event handler delegates have been added.</p>
+<p>The other members of the <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.eventregistrationtokentable%601(v=VS.140)" data-linktype="external">EventRegistrationTokenTable&lt;T&gt;&lt;T&gt;&lt;'T&gt;(Of&nbsp;T)</a> class that are used in the Windows Runtime event pattern include the following:</p>
+<ul>
+<li><p>The <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.eventregistrationtokentable%601.addeventhandler(%600)(v=VS.140)" data-linktype="external">AddEventHandler</a> method generates a token for the event handler delegate, stores the delegate in the table, adds it to the invocation list, and returns the token.</p>
+</li>
+<li><p>The <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.eventregistrationtokentable%601.removeeventhandler(system.runtime.interopservices.windowsruntime.eventregistrationtoken)(v=VS.140)" data-linktype="external">RemoveEventHandler(EventRegistrationToken)(EventRegistrationToken)(EventRegistrationToken)(EventRegistrationToken)</a> method overload removes the delegate from the table and from the invocation list.</p>
+</li>
+</ul>
+<div class="NOTE">
+<p>Note</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.eventregistrationtokentable%601.addeventhandler(%600)(v=VS.140)" data-linktype="external">AddEventHandler</a> and <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.eventregistrationtokentable%601.removeeventhandler(system.runtime.interopservices.windowsruntime.eventregistrationtoken)(v=VS.140)" data-linktype="external">RemoveEventHandler(EventRegistrationToken)(EventRegistrationToken)(EventRegistrationToken)(EventRegistrationToken)</a> methods lock the table to help ensure thread safety.</p>
+</div>
+<ul>
+<li>The <a href="https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.windowsruntime.eventregistrationtokentable%601.invocationlist(v=VS.140)" data-linktype="external">InvocationListInvocationListInvocationListInvocationList</a> property returns a delegate that includes all the event handlers that are currently registered to handle the event. Use this delegate to raise the event, or use the methods of the <a href="https://msdn.microsoft.com/en-us/library/system.delegate(v=VS.140)" data-linktype="external">Delegate</a> class to invoke the handlers individually.</li>
+</ul>
+<div class="NOTE">
+<p>Note</p>
+<p>We recommend that you follow the pattern shown in the example provided earlier in this article, and copy the delegate to a temporary variable before invoking it. This avoids a race condition in which one thread removes the last handler, reducing the delegate to <strong>null</strong> just before another thread tries to invoke the delegate. Delegates are immutable, so the copy is still valid.</p>
+</div>
+<p>Place your own code in the accessors as appropriate. If thread safety is an issue, you must provide your own locking for your code.</p>
+<p>C# users: When you write custom event accessors in the Windows Runtime event pattern, the compiler doesn't provide the usual syntactic shortcuts. It generates errors if you use the name of the event in your code.</p>
+<p>Visual Basic users: In the .NET Framework, an event is just a multicast delegate that represents all the registered event handlers. Raising the event just means invoking the delegate. Visual Basic syntax generally hides the interactions with the delegate, and the compiler copies the delegate before invoking it, as described in the note about thread safety. When you create a custom event in a Windows Runtime component, you have to deal with the delegate directly. This also means that you can, for example, use the <a href="https://msdn.microsoft.com/en-us/library/system.multicastdelegate.getinvocationlist(v=VS.140)" data-linktype="external">MulticastDelegate.::..GetInvocationList</a> method to get an array that contains a separate delegate for each event handler, if you want to invoke the handlers separately.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms172877" data-linktype="external">Events (Visual Basic)</a><br>
+<a href="https://msdn.microsoft.com/en-us/library/awbftdfh" data-linktype="external">Events (C# Programming Guide)</a><br>
+<a href="https://msdn.microsoft.com/en-us/library/Bb882534" data-linktype="external">How to: Implement Custom Event Accessors (C# Programming Guide)</a><br>
+<a href="https://msdn.microsoft.com/en-us/library/Hh694558" data-linktype="external">.NET Framework Support for Windows Store Apps and Windows Runtime</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh972883(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh972883(v=vs.140)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh972883(v=vs.140).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

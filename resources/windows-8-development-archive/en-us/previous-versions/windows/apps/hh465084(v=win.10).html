@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 1: Create and initialize a view - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a><span class="oa-sep">&rsaquo;</span><a href="hh465077(v=win.10).html">How to set up your DirectX Windows Store app to display a view</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><ul class="oa-lvl"><li><a class="oa-a" href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a></li><li><a class="oa-a" href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a></li><li><a class="oa-a" href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a></li><li><a class="oa-a oa-ancestor" href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a><ul class="oa-lvl"><li><a class="oa-a" href="hh465061(v=win.10).html">Prerequisites for developing a Windows Store app using DirectX</a></li><li><a class="oa-a" href="dn481529(v=win.10).html">Get started developing a simple DirectX game for the Windows Store</a></li><li><a class="oa-a oa-ancestor" href="hh465077(v=win.10).html">How to set up your DirectX Windows Store app to display a view</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh465084(v=win.10).html" aria-current="page">Step 1: Create and initialize a view</a></li><li><a class="oa-a" href="hh465089(v=win.10).html">Step 2: Set up the event handlers</a></li><li><a class="oa-a" href="hh465096(v=win.10).html">Step 3: Connect the DirectX swap chain to the UI</a></li><li><a class="oa-a" href="hh465033(v=win.10).html">Complete code for a DirectX Windows Store app framework</a></li></ul></li><li><a class="oa-a" href="jj126138(v=win.10).html">Roadmap for Windows Store apps using DirectX and C++</a></li></ul></li><li><a class="oa-a" href="br211384(v=win.10).html">Build a Universal Windows 8 app</a></li><li><a class="oa-a" href="hh465051(v=win.10).html">Download, build, and run the Windows SDK samples</a></li></ul></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Step 1: Create and initialize a view</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>In this step, you create and initialize the <a href="https://msdn.microsoft.com/library/br225017" data-linktype="external"><strong>CoreApplicationView</strong></a> that configures the basic settings for a display window, and you obtain the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> object that controls the input events on that view.</p>
+<p>You can think of a view as the collection of user interface settings for an app. This includes the display area and the input behaviors, plus the thread that the app uses for processing. You create a view by instantiating a factory that returns a view for your app, with the view initialized and configured with the settings you need (including the DirectX swap chain).</p>
+<p>Here's the process:</p>
+<ul>
+<li>Define the view provider factory and the view provider object.</li>
+<li>Implement the four public methods to create a new window for a your app: <strong>Initialize</strong>, <strong>SetWindow</strong>, <strong>Load</strong>, and <strong>Run</strong>.</li>
+<li>Implement the public method that disposes of the window: <strong>Uninitialize</strong>.</li>
+<li>Set the application factory to invoke your view provider factory and generate a view provider for your app.</li>
+<li>Tell the app singleton to run the factory with <a href="https://msdn.microsoft.com/en-us/library/Hh440859" data-linktype="external"><strong>CoreApplication.Run</strong></a>.</li>
+</ul>
+<p><strong>Note</strong>&nbsp;&nbsp;The code used in this guidance is taken from the <strong>DirectX App</strong> template in Microsoft Visual Studio&nbsp;2013, and can be found in the files App.h, App.cpp, DeviceResources.h, and DeviceResources.cpp.</p>
+<p>&nbsp;</p>
+<h2 id="instructions">Instructions</h2>
+<p>First, you create a factory for the view, which creates instances of the <a href="https://msdn.microsoft.com/library/hh700478" data-linktype="external"><strong>IFrameworkView</strong></a> object that define the view.</p>
+<p>The view provider factory is <strong>Direct3DApplicationSource</strong>, and it implements <a href="https://msdn.microsoft.com/library/hh700482" data-linktype="external"><strong>IFrameworkViewSource</strong></a>. The <strong>IFrameworkViewSource</strong> interface has a single method, <a href="https://msdn.microsoft.com/library/hh700491" data-linktype="external"><strong>CreateView</strong></a>, defined on it. This method is called by the app singleton when we pass a reference to <strong>Direct3DApplicationSource</strong> to <a href="https://msdn.microsoft.com/en-us/library/Hh440859" data-linktype="external"><strong>CoreApplication.Run</strong></a>.</p>
+<p>The implementation of this factory is simple: we return a reference to a new instance of your app object that implements <a href="https://msdn.microsoft.com/library/hh700478" data-linktype="external"><strong>IFrameworkView</strong></a>. The factory is declared in your header file like this:</p>
+<pre><code class="lang-cpp">ref class Direct3DApplicationSource sealed : Windows::ApplicationModel::Core::IFrameworkViewSource
+{
+public:
+    virtual Windows::ApplicationModel::Core::IFrameworkView^ CreateView();
+};
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;One syntactical feature that might have caught your eye is the "^" operator, also called the <em>hat</em> operator. This new operator enables the automatic deletion of runtime objects by means of reference counting, without having to implement the process yourself. The <strong>ref</strong> operator indicates a reference class. Reference classes should only be used for types that will be interoperating with DirectX.</p>
+<p>&nbsp;</p>
+<p>Of course, you also need to define your app's main object and the implementation of <a href="https://msdn.microsoft.com/library/hh700478" data-linktype="external"><strong>IFrameworkView</strong></a>. This code for the definition of your app object is created for your app as part of the <strong>DirectX App</strong> template that ships with Visual Studio&nbsp;2013.</p>
+<pre><code class="lang-cpp">ref class App sealed : public Windows::ApplicationModel::Core::IFrameworkView
+    {
+    public:
+        App();
+
+        // IFrameworkView methods
+        virtual void Initialize(Windows::ApplicationModel::Core::CoreApplicationView^ applicationView);
+        virtual void SetWindow(Windows::UI::Core::CoreWindow^ window);
+        virtual void Load(Platform::String^ entryPoint);
+        virtual void Run();
+        virtual void Uninitialize();
+
+    protected:
+        // App lifecycle event handlers
+        void OnActivated(Windows::ApplicationModel::Core::CoreApplicationView^ applicationView, Windows::ApplicationModel::Activation::IActivatedEventArgs^ args);
+        void OnSuspending(Platform::Object^ sender, Windows::ApplicationModel::SuspendingEventArgs^ args);
+        void OnResuming(Platform::Object^ sender, Platform::Object^ args);
+
+        // Window event handlers
+        void OnWindowSizeChanged(Windows::UI::Core::CoreWindow^ sender, Windows::UI::Core::WindowSizeChangedEventArgs^ args);
+        void OnVisibilityChanged(Windows::UI::Core::CoreWindow^ sender, Windows::UI::Core::VisibilityChangedEventArgs^ args);
+        void OnWindowClosed(Windows::UI::Core::CoreWindow^ sender, Windows::UI::Core::CoreWindowEventArgs^ args);
+
+        // Display properties event handlers
+        void OnDpiChanged(Windows::Graphics::Display::DisplayInformation^ sender, Platform::Object^ args);
+        void OnOrientationChanged(Windows::Graphics::Display::DisplayInformation^ sender, Platform::Object^ args);
+        void OnDisplayContentsInvalidated(Windows::Graphics::Display::DisplayInformation^ sender, Platform::Object^ args);
+
+    private:
+        std::shared_ptr&lt;DeviceResources&gt; m_deviceResources;
+        std::unique_ptr&lt;MyDirectXAppMain&gt; m_main;
+        bool m_windowClosed;
+        bool m_windowVisible;
+    };
+</code></pre>
+<p>You can also create your own view provider implementation. If you choose to create your own, keep the following things in mind:</p>
+<ul>
+<li>Your goal is to provide a "view" that the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> instance for your app can use to draw its state to the display in a way that represents your app. By itself, <strong>CoreWindow</strong> has no way to draw to the screen. Rather, it's a threaded collection of events and system behaviors that represent user interaction. It's up to you to draw the results of those events and behaviors, and the view provider is the method by which you do just that.</li>
+<li>You have direct access to DirectX, just like you would in a desktop app. To accomplish your goal of providing a view for the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a>, you need to find a way to connect the <strong>CoreWindow</strong> events and behaviors you care about to DirectX, and ultimately draw those results into the swap chain for presentation.</li>
+<li>The template for connecting <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> to DirectX is your implementation of the <a href="https://msdn.microsoft.com/library/hh700478" data-linktype="external"><strong>IFrameworkView</strong></a> interface, which you pass to the app object when your app starts. Specifically, when you initialize the renderer (when the app object calls your implementation of <a href="https://msdn.microsoft.com/library/hh700509" data-linktype="external"><strong>IFrameworkView::SetWindow</strong></a>), you pass a reference to the app's <strong>CoreWindow</strong> to the renderer, and then pass that reference to <a href="https://msdn.microsoft.com/en-us/library/Hh404559" data-linktype="external"><strong>IDXGIFactory2::CreateSwapChainForCoreWindow</strong></a> after you've configured your device context.</li>
+</ul>
+<p>Short form: <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> represents the basic UI events you want, like input and screen changes. DirectX is the way you draw to the screen. Your implementation of <a href="https://msdn.microsoft.com/library/hh700478" data-linktype="external"><strong>IFrameworkView</strong></a> is the way you bring them together, by creating a view of these UI events drawn by DirectX. It's up to you to draw all the pixels in the way you want, in response to the events raised on the <strong>CoreWindow</strong>.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;As an aside: <strong>ComPtr</strong>, a type in the Windows Runtime, enables you to manage the lifetime of COM objects. Use this type whenever you are creating variables for projected legacy COM objects, like many DirectX objects.</p>
+<p>&nbsp;</p>
+<p>This implementation of a view provider uses three custom methods defined on the <strong>Direct3DBase</strong> class and provided as part of the <strong>Direct3D App</strong> Visual Studio template:</p>
+<ul>
+<li><strong>CreateDeviceResources</strong></li>
+<li><strong>CreateWindowSizeDependentResources</strong></li>
+<li><strong>Render</strong></li>
+</ul>
+<p>These methods are specific to the implementation discussed here, and show some important steps.</p>
+<p>To keep things simple, your renderer should inherit the <strong>Direct3DBase</strong> class and call the base implementations of these methods. We'll review the implementation of the <strong>Direct3DBase</strong> methods in <a href="hh465096(v=win.10).html" data-linktype="relative-path">Step 3: Connect the DirectX swap chain</a>.</p>
+<p>Now, let's look at these 5 public methods, as declared on your view provider class:</p>
+<ul>
+<li><strong>Initialize</strong></li>
+<li><strong>SetWindow</strong></li>
+<li><strong>Load</strong></li>
+<li><strong>Run</strong></li>
+<li><strong>Uninitialize</strong></li>
+</ul>
+<p>The app object expects to find these 5 methods on any view provider instance it receives. In order, it calls these methods to create the resources for the view, set the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> up to use the view, load any additional resources, run the app, and then dispose of it.</p>
+<p>Now, you implement the 5 public methods from the <a href="https://msdn.microsoft.com/library/hh700478" data-linktype="external"><strong>IFrameworkView</strong></a> interface.</p>
+<p>First, in <strong>Initialize</strong>, you initialize the renderer for your view, which is the object that performs the DirectX drawing. You also assign the handler for the view activation event, which obtains the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> for the app when <a href="https://msdn.microsoft.com/library/br225018" data-linktype="external"><strong>CoreApplicationView::Activated</strong></a> is raised. You also hook up the handlers for the app suspend and resume events.</p>
+<p>Here's how you might implement <strong>Initialize</strong>.</p>
+<pre><code class="lang-cpp">// The first method called when the IFrameworkView is being created.
+void App::Initialize(CoreApplicationView^ applicationView)
+{
+    // Register event handlers for app lifecycle. This example includes Activated, so that we
+    // can make the CoreWindow active and start rendering on the window.
+    applicationView-&gt;Activated +=
+        ref new TypedEventHandler&lt;CoreApplicationView^, IActivatedEventArgs^&gt;(this, &amp;App::OnActivated);
+
+    CoreApplication::Suspending +=
+        ref new EventHandler&lt;SuspendingEventArgs^&gt;(this, &amp;App::OnSuspending);
+
+    CoreApplication::Resuming +=
+        ref new EventHandler&lt;Platform::Object^&gt;(this, &amp;App::OnResuming);
+
+    // At this point we have access to the device. 
+    // We can create the device-dependent resources.
+    m_deviceResources = std::make_shared&lt;DeviceResources&gt;();
+}
+</code></pre>
+<p>Here, you've connected your handlers to the critical Process Lifetime Management (PLM) events for a Windows Store app:</p>
+<ul>
+<li>App activation, when the app cold starts</li>
+<li>App suspension, when the user dismisses the app</li>
+<li>App resume, when the user returns the app to the foreground</li>
+</ul>
+<p>You've also created the renderer that you'll use to draw to the screen.</p>
+<p>In the <strong>SetWindow</strong> method, you configure the window and display behaviors. This method is called any time the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> is changed in some way.</p>
+<pre><code class="lang-cpp">// Called when the CoreWindow object is created (or re-created).
+void App::SetWindow(CoreWindow^ window)
+{
+    window-&gt;SizeChanged += 
+        ref new TypedEventHandler&lt;CoreWindow^, WindowSizeChangedEventArgs^&gt;(this, &amp;App::OnWindowSizeChanged);
+
+    window-&gt;VisibilityChanged +=
+        ref new TypedEventHandler&lt;CoreWindow^, VisibilityChangedEventArgs^&gt;(this, &amp;App::OnVisibilityChanged);
+
+    window-&gt;Closed += 
+        ref new TypedEventHandler&lt;CoreWindow^, CoreWindowEventArgs^&gt;(this, &amp;App::OnWindowClosed);
+
+    DisplayInformation^ currentDisplayInformation = DisplayInformation::GetForCurrentView();
+
+    currentDisplayInformation-&gt;DpiChanged +=
+        ref new TypedEventHandler&lt;DisplayInformation^, Object^&gt;(this, &amp;App::OnDpiChanged);
+
+    currentDisplayInformation-&gt;OrientationChanged +=
+        ref new TypedEventHandler&lt;DisplayInformation^, Object^&gt;(this, &amp;App::OnOrientationChanged);
+
+    DisplayInformation::DisplayContentsInvalidated +=
+        ref new TypedEventHandler&lt;DisplayInformation^, Object^&gt;(this, &amp;App::OnDisplayContentsInvalidated);
+
+    // Disable all pointer visual feedback for better performance when touching.
+    auto pointerVisualizationSettings = PointerVisualizationSettings::GetForCurrentView();
+    pointerVisualizationSettings-&gt;IsContactFeedbackEnabled = false; 
+    pointerVisualizationSettings-&gt;IsBarrelButtonFeedbackEnabled = false;
+
+    m_deviceResources-&gt;SetWindow(window);
+}
+</code></pre>
+<p>The <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> for your app is assigned to the renderer by calling the <strong>Initialize</strong> method of your renderer object and passing it the results of <a href="https://msdn.microsoft.com/library/hh701589" data-linktype="external"><strong>CoreWindow::GetForCurrentThread</strong></a>. This is important, as it is the point where you explicitly connect the <strong>CoreWindow</strong> to your Direct3D swap chain. You can use the <a href="https://msdn.microsoft.com/en-us/library/Dn264258" data-linktype="external"><strong>Windows::Graphics::Display::DisplayInformation</strong></a> type to store and access information about the current state of the display, and set your resources accordingly.</p>
+<p>The DirectX initialization code in the renderer looks like this, if you're curious. Likewise, your own renderer must take a reference to the app's <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a>. It should also have similar steps for:</p>
+<ul>
+<li>Creating the graphics device resources, including the swap chain</li>
+<li>Reconfiguring and rebuilding those resources if the window size or orientation changes, or if the graphics device is lost (or changes)</li>
+</ul>
+<!-- end list -->
+<pre><code class="lang-cpp">void DeviceResources::SetWindow(CoreWindow^ window)
+{
+    m_window = window;
+    
+    // SetDpi() will call CreateWindowSizeDependentResources()
+    // if those resources have not been created yet.
+    SetDpi(DisplayInformation::GetForCurrentView()-&gt;LogicalDpi);
+
+    UpdateForWindowSizeChange();
+}
+</code></pre>
+<pre><code class="lang-cpp">void DeviceResources::UpdateForWindowSizeChange()
+{
+    DisplayInformation^ currentDisplayInformation = DisplayInformation::GetForCurrentView();
+
+    if (m_swapChainPanel == nullptr &amp;&amp; (
+            m_window-&gt;Bounds.Width  != m_outputSize.Width ||
+            m_window-&gt;Bounds.Height != m_outputSize.Height
+        ) || m_swapChainPanel != nullptr &amp;&amp; (
+            m_swapChainPanel-&gt;ActualWidth != m_outputSize.Width ||
+            m_swapChainPanel-&gt;ActualHeight != m_outputSize.Height
+        ) || m_orientation != currentDisplayInformation-&gt;CurrentOrientation)
+
+    {
+        CreateWindowSizeDependentResources();
+    }
+}
+</code></pre>
+<p>You'll see how to implement <strong>CreateWindowSizeDeviceResources</strong> in <a href="hh465096(v=win.10).html" data-linktype="relative-path">Step 3: Connect the DirectX swap chain</a>.</p>
+<p>Now, you initialized the renderer object with the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> for your app, created all the graphics resources you need to draw to the screen, and added event handlers for the basic set of input events for that window. Let's go to the next step.</p>
+<p>In the <strong>Load</strong> method, you can optionally load any external or secondary resources for your app, and perform any app state or cache initialization. Here, we create a pointer to the main app object and assign it to a global variable for later access.</p>
+<pre><code class="lang-cpp">// Initializes scene resources, or loads a previously saved app state.
+void App::Load(Platform::String^ entryPoint)
+{
+        m_main = std::unique_ptr&lt;MyDirectXAppMain&gt;(new MyDirectXAppMain(m_deviceResources));
+}
+</code></pre>
+<p><strong>Run</strong> creates and starts the main processing loop for your app, and invokes the event dispatcher from the current app singleton with a call to <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher::ProcessEvents</strong></a> on every iteration. When you call <strong>CoreDispatcher::ProcessEvents</strong>, you process all event messages that have arrived since the last call. Be aware that you should always use <a href="https://msdn.microsoft.com/library/br208217" data-linktype="external"><strong>CoreProcessEventsOption::ProcessAllIfPresent</strong></a> as the message queue behavior for your Windows Store apps using DirectX with C++, as the message dispatch behavior it indicates won't impact your overall graphics performance.</p>
+<p>(For more info about event dispatcher behaviors, read <a href="hh750289(v=win.10).html" data-linktype="relative-path">The app object and DirectX</a>.)</p>
+<p>Here, you also render the initial Direct3D output and present it to the window's view.</p>
+<pre><code class="lang-cpp">// This method is called after the window becomes active.
+void App::Run()
+{
+    while (!m_windowClosed)
+    {
+        if (m_windowVisible)
+        {
+            CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(CoreProcessEventsOption::ProcessAllIfPresent);
+
+            m_main-&gt;Update();
+
+            if (m_main-&gt;Render())
+            {
+                m_deviceResources-&gt;Present();
+            }
+        }
+        else
+        {
+            CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(CoreProcessEventsOption::ProcessOneAndAllPending);
+        }
+    }
+}
+</code></pre>
+<p>When you start your app, the application factory calls these four methods in order and starts your app's processing loop, which runs on the main app thread. There's still one more method you must implement, though; the one called when the view provider object is disposed while the app is in the foreground.</p>
+<p><strong>Uninitialize</strong> unloads and cleans up any display, cache, and asset resources we created or loaded in the <strong>Load</strong> method. You can leave it empty for this for the purposes of this example.</p>
+<pre><code class="lang-cpp">// Required for IFrameworkView.
+// Terminate events do not cause Uninitialize to be called. It will be called if your IFrameworkView
+// class is torn down while the app is in the foreground.
+void App::Uninitialize()
+{
+}
+</code></pre>
+<p>We cover the further implementation of the specific <strong>DeviceResources</strong> methods in <a href="hh465096(v=win.10).html" data-linktype="relative-path">Connect the DirectX swap chain</a>.</p>
+<p>Now, you configured your view provider object and specified the implementation of the five methods that define the provider. That finished, it's time for you to create the view itself from the main method of the app.</p>
+<p>To do that, you create an instance of the view provider factory when you start the application from your <strong>main</strong> method, as seen here:</p>
+<pre><code class="lang-cpp">// Start the app.
+
+[Platform::MTAThread]
+int main(Platform::Array&lt;Platform::String^&gt;^)
+{
+    auto direct3DApplicationSource = ref new Direct3DApplicationSource();
+    CoreApplication::Run(direct3DApplicationSource);
+    return 0;
+}}
+</code></pre>
+<p>When your app starts, it creates the view provider factory, which the <a href="https://msdn.microsoft.com/en-us/library/Hh440859" data-linktype="external"><strong>CoreApplication.Run</strong></a> method uses to create a new view provider object and calls the implementations of <strong>Initialize</strong>, <strong>SetWindow</strong>,<strong>Load</strong>, and <strong>Run</strong>.</p>
+<h2 id="next-step">Next step</h2>
+<p><a href="hh465089(v=win.10).html" data-linktype="relative-path">Set up the event handlers</a></p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh465077(v=win.10).html" data-linktype="relative-path">How to set up your DirectX Windows Store app to display a view</a></p>
+<p><a href="hh465033(v=win.10).html" data-linktype="relative-path">Complete code for a DirectX Windows Store app</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465084(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465084(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh465084(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

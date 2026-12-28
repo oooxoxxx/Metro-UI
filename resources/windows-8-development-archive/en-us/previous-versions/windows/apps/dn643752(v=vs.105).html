@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrade calls from cellular to VoIP in a Windows Phone Silverlight 8.1 app - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a oa-ancestor" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642080(v=vs.105).html">Supported features for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn642084(v=vs.105).html">Platform compatibility and breaking changes for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn655124(v=vs.105).html">Differences in Windows Phone 8.1 feature behavior for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn642081(v=vs.105).html">Upgrade Windows Phone 8 apps to Windows Phone Silverlight 8.1</a></li><li><a class="oa-a" href="dn655122(v=vs.105).html">Prepare your Windows Phone Silverlight 8.1 app for publishing</a></li><li><a class="oa-a" href="dn642083(v=vs.105).html">Implementing contact bindings in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn642079(v=vs.105).html">Implementing online media extensibility in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn744304(v=vs.105).html">Integrating with the Me card in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn642086(v=vs.105).html">Continue your Windows Phone Silverlight 8.1 app after calling a file picker</a></li><li><a class="oa-a" href="dn642085(v=vs.105).html">Choosing MPNS or WNS for a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn655125(v=vs.105).html">Implementing a Share target in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn655123(v=vs.105).html">Implementing appointment provider activation in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn655126(v=vs.105).html">Using MediaCapturePreviewSink to preview video in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a oa-current" href="dn643752(v=vs.105).html" aria-current="page">Upgrade calls from cellular to VoIP in a Windows Phone Silverlight 8.1 app</a></li></ul></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Upgrade calls from cellular to VoIP in a Windows Phone Silverlight 8.1 app</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<h2 id="update-your-app-manifest">Update your app manifest</h2>
+<p>All VoIP apps must include the ID_CAP_VOIP capability in their app WMAppmanifest.xml file. To implement the seamless call upgrade scenario, you also need to include the ID_CAP_CONTACTS capability.</p>
+<p>Add the following extensions elements to your WMAppManifest.xml file to enable VoIP call upgrade and contact bindings.</p>
+<pre><code>&lt;Extensions&gt;
+  &lt;Extension 
+    ExtraFile="Extensions\\Extras.xml" 
+    TaskID="_default" 
+    ConsumerID="{bedab396-3404-490c-822e-13309c687e97}"
+    ExtensionName="VoIP_DirectlyInitiateVideoCall"/&gt;
+  &lt;Extension
+    ExtensionName="People_Connect"
+    ConsumerID="{bedab396-3404-490c-822e-13309c687e97}"
+    TaskID="_default" /&gt;
+  &lt;/Extensions&gt;
+</code></pre>
+<p>VoIP apps that support call upgrade must provide an additional XML configuration file. If it does not already exist, create an XML file named Extras.xml in a folder named <strong>Extensions</strong>. The following example shows an Extras.xml file that enables VoIP call upgrades.</p>
+<pre><code>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
+&lt;ExtrasInfo&gt;
+&nbsp; &lt;AppTitle&gt;
+&nbsp;&nbsp;&nbsp; &lt;default&gt;VoipAppWithCapabilityAppOne&lt;/default&gt;
+&nbsp; &lt;/AppTitle&gt;
+&nbsp; &lt;Consumer ConsumerID="{bedab396-3404-490c-822e-13309c687e97}"&gt;
+&nbsp;&nbsp;&nbsp; &lt;ExtensionInfo&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;Extensions&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;ExtensionName&gt;VoIP_DirectlyInitiateVideoCall&lt;/ExtensionName&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;/Extensions&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;VoIPSettings&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;HasSeamlessEscalation value = "true"/&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;/VoIPSettings&gt;
+&nbsp;&nbsp;&nbsp; &lt;/ExtensionInfo&gt;
+&nbsp; &lt;/Consumer&gt;
+&lt;/ExtrasInfo&gt;
+</code></pre>
+<p>In your app’s Package.appxmanifest file, you need to add the following Extensions element inside the Applications element.</p>
+<pre><code>&lt;Extensions&gt;
+  &lt;Extension Category="windows.backgroundTasks" EntryPoint="AgHost.BackgroundVoipTask"&gt;
+    &lt;BackgroundTasks&gt;
+      &lt;Task Type="systemEvent" /&gt;
+    &lt;/BackgroundTasks&gt;
+  &lt;/Extension&gt;
+&lt;/Extensions&gt;
+</code></pre>
+<p>You also need to add the following Extensions element under the Package element.</p>
+<pre><code>&lt;Extensions&gt;
+  &lt;Extension Category="windows.activatableClass.inProcessServer"&gt;
+    &lt;InProcessServer&gt;
+      &lt;Path&gt;AgHostSvcs.dll&lt;/Path&gt;
+      &lt;ActivatableClass ActivatableClassId="AgHost.BackgroundVoipTask" ThreadingModel="both" /&gt;
+    &lt;/InProcessServer&gt;
+  &lt;/Extension&gt;
+&lt;/Extensions&gt;
+</code></pre>
+<h2 id="use-contact-bindings-to-bind-a-contact-with-your-app">Use contact bindings to bind a contact with your app</h2>
+<p>Contact binding is a feature you can use to associate a local contact on the device with a contact that is owned and maintained by your app’s own web service. For information about implementing contact bindings, see <a href="dn642083(v=vs.105).html" data-linktype="relative-path">Implementing contact bindings in a Windows Phone Silverlight 8.1 app</a>.</p>
+<p>One additional step you must take to implement contact bindings for a VoIP call upgrade is specify the value <a href="https://go.microsoft.com/fwlink/p/?linkid=394936" data-linktype="external">CallUpgradeIdentifier</a> as the value to the <a href="https://go.microsoft.com/fwlink/p/?linkid=394912" data-linktype="external">AppBindingAttributes</a> property of the bindings you create. After a contact has been bound with your app this way, the contact is then recognized by the system as video-capable.</p>
+<h2 id="create-a-uri-mapper-to-navigate-to-the-correct-page-when-the-system-launches-your-app-for-call-upgrade">Create a Uri mapper to navigate to the correct page when the system launches your app for call upgrade</h2>
+<p>With a Uri mapper you can intercept navigation to a page in your app and change the destination based on the Uri passed in. For a seamless upgrade VoIP app, the system launches your app if the user taps on the <strong>connect</strong> tile created for your contact binding or for a seamless or non-seamless VoIP call upgrade. The following code example shows a Uri mapper that parses the Uri and redirects the navigation to the relevant page.</p>
+<pre><code>class VoipURIMapper : UriMapperBase
+{
+  private string tempUri;
+
+  public override Uri MapUri(Uri uri)
+  {
+    tempUri = System.Net.HttpUtility.UrlDecode(uri.ToString());
+    if (tempUri.Contains("PeopleExtension"))
+    {
+        Debug.WriteLine("Launching from connect pivot");
+        return new Uri("/MainPage.xaml", UriKind.Relative);
+    }
+    else if (tempUri.Contains("Video"))
+    {
+      if (tempUri.Contains("CallUpgradeGuid"))
+      {
+        Debug.WriteLine("Launching seamless call upgrade from call progress");
+        return new Uri(tempUri.Replace("MainPage.xaml", "UpgradeStatus.xaml"), UriKind.Relative);
+      }
+      else
+      {
+        Debug.WriteLine("Launching non-seamless call upgrade from call progress");
+        return new Uri(tempUri.Replace("MainPage.xaml", "UpgradeStatus.xaml"), UriKind.Relative);
+      }
+    }
+    // Otherwise perform normal launch.
+    return uri;
+  }
+}
+</code></pre>
+<h2 id="add-a-scheduled-task-agent-to-your-app">Add a Scheduled Task Agent to your app</h2>
+<p>For the seamless call upgrade scenario to work, your app must include a scheduled task agent in your solution and create a reference to it from your foreground app project. The code for implementing VoIP call upgrade does not use this agent, but it is required by the system. Your app can use this agent to perform tasks on a periodic basis if you choose. For information on adding a Scheduled Task Agent to your app, see <a href="hh202941(v=vs.105).html" data-linktype="relative-path">How to implement background agents for Windows Phone 8</a>.</p>
+<h2 id="handling-seamless-upgrade-in-the-callinprogressagent">Handling seamless upgrade in the CallInProgressAgent</h2>
+<p>In your app’s CallInProgressAgent, the OnFirstCallStarting method is called by the system when a call is ready to be upgraded to VoIP. In this method, you obtain the default instance of VoipCallCoordinator and use it to call GetNextOperation to retrieve the VoIP operation provided by the system. Check to see if the VoipOperationType is QueryRemotePartySeamless. Query your web service to see if the remote caller supports seamless call upgrade. If it does, call NotifyCompletion with the values true and SeamlessCallUpgradeSupport.Supported to let the system know that seamless upgrade is supported for this call.</p>
+<p>The following code example shows a simple implementation of OnFirstCallStarting.</p>
+<pre><code>protected override void OnFirstCallStarting()
+{
+
+  Debug.WriteLine("[CallInProgressAgentImpl] The first call has started.");
+
+  VoipCallCoordinator callCoordinator = VoipCallCoordinator.GetDefault();
+  IVoipOperation voipOperation = null;
+  try
+  {
+    voipOperation = callCoordinator.GetNextOperation();
+  }
+  catch (Exception exc)
+  {
+    Debug.WriteLine(exc.Message + (exc.InnerException == null ? string.Empty : exc.InnerException.Message));
+  }
+  while (voipOperation != null)
+  {
+    switch (voipOperation.Type)
+    {
+      case VoipOperationType.QueryRemotePartySeamless:
+      {
+        QuerySeamlessUpgradeSupportOperation querySeamlessOperation = voipOperation as QuerySeamlessUpgradeSupportOperation;
+        querySeamlessOperation.NotifyCompletiInon(true, SeamlessCallUpgradeSupport.Supported);
+      }
+      break;
+
+    default:
+    {
+      QuerySeamlessUpgradeSupportOperation querySeamlessOperation = voipOperation as QuerySeamlessUpgradeSupportOperation;
+      querySeamlessOperation.NotifyCompletion(true, SeamlessCallUpgradeSupport.Supported);
+    }
+    break;
+  }
+
+  voipOperation = callCoordinator.GetNextOperation();
+}
+        }
+</code></pre>
+<h2 id="requesting-an-outgoing-seamless-upgrade-call">Requesting an outgoing seamless upgrade call</h2>
+<p>Your app calls <a href="https://go.microsoft.com/fwlink/p/?linkid=394899" data-linktype="external">RequestOutgoingUpgradeToVideoCall</a> when it makes an outgoing seamless upgrade call. This is to help signal to the call receiver that it’s an upgrade call, as opposed to a regular incoming call, so the call receiver can avoid putting the existing cellular call on hold and keep the experience seamless. The following code illustrates the sequence of events in an outgoing seamless upgrade call request.</p>
+<pre><code>VoipPhoneCall outgoingCall; 
+
+// The will be parsed from the deep link URL that the system
+// will use to launch this action"
+Guid upgradeGUID = Guid.NewGuid(); 
+String callInProgressPageUri = @"/CallStatusPage.xaml";
+String recipientName("Bob"); //This will be resolved by the app
+
+var callCoordinator = VoipCallCoordinator.GetDefault();
+callCoordinator.RequestOutgoingUpgradeToVideoCall(
+upgradeGUID,
+callInProgressPageUri,
+recipientName,
+"VoIP Chatterbox",
+out outgoingCall);
+
+//VoIP app begins setting up the VoIP call
+//....
+//Call is now set up (connection wise)
+//....
+//Now the call is ringing on the other side and user picks up
+outgoingCall.NotifyCallActive();
+//VoIP app is now setting up all the necessary streams (audio + video)
+//....
+//Streams are ready
+outgoingCall.NotifyCallReady(); //This is called to let us know the 
+// upgrade is complete and the cellular call should be terminated
+
+// At this point, the system ends the cellular call
+</code></pre>
+<h2 id="requesting-an-incoming-seamless-upgrade-call">Requesting an incoming seamless upgrade call</h2>
+<p>Your app calls <a href="https://go.microsoft.com/fwlink/p/?linkid=394919" data-linktype="external">RequestIncomingUpgradeToVideoCall</a> when it’s receiving an incoming upgrade call. This is to help signal to the system on the receiver’s end that this is an upgrade request, as opposed to a new incoming call. As described in the previous section, this occurs so the system doesn’t put the existing cellular call on hold, maintaining the seamless experience. The following code illustrates the sequence of events in an outgoing seamless upgrade call request.</p>
+<pre><code>//VoIP app is setting up the Video call in the background
+//....
+VoipPhoneCall incomingCall;
+
+String callInProgressPageUri = @"/CallStatusPage.xaml";
+String recipientName = "Bob";
+String recipientNumber("555-5555");
+
+Uri contactImageUri;
+contactImageUri = new Uri("Assets\\DefaultContactImage.png");
+Uri brandingImageUri;
+brandingImageUri = new Uri("Assets\\ApplicationIcon.png");
+Uri ringtoneUri;
+ringtoneUri = new Uri("Assets\\Ringtone.wma");
+TimeSpan timeout;
+timeout = TimeSpan.FromTicks(90 * 10 * 1000 * 1000);
+
+//VoIP app is done setting up the VoIP connection and is ready to show the incoming call UI to the user
+var callCoordinator = VoipCallCoordinator.GetDefault();
+callCoordinator.RequestIncomingUpgradeToVideoCall(       
+callInProgressPageUri,
+recipientName,
+recipientNumber,
+contactImageUri,
+"VoIP Chatterbox",
+brandingImageUri,
+"", //Extra Call details
+ringtoneUri,
+timeout,
+out incomingCall);
+
+// User accepts the incoming call
+//....
+// Streams are being set up
+incomingCall.NotifyCallActive();
+// Streams are done being set up
+incomingCall.NotifyCallReady();
+</code></pre>
+<p><em><strong>At this point, the phone team ends the cell call</strong></em></p>
+<h2 id="ui-requirements">UI Requirements</h2>
+<p>If you want to provide a custom icon that will be displayed on the VoIP call upgrade button in the built-in phone UI, it must be a monochrome white PNG file named VideoUpgradeIcon.png. Transparency is supported.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn643752(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn643752(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn643752(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

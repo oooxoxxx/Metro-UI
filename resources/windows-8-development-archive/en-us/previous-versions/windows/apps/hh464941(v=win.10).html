@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificates - Certificates (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Cryptography and PKI</span><span class="oa-sep">&rsaquo;</span><a href="hh464964(v=win.10).html">Cryptography and PKI</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-ancestor oa-nolink">Cryptography and PKI</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh464964(v=win.10).html">Cryptography and PKI</a><ul class="oa-lvl"><li><a class="oa-a" href="hh464989(v=win.10).html">Introduction to app security</a></li><li><a class="oa-a" href="hh464946(v=win.10).html">Common security scenarios</a></li><li><a class="oa-a" href="hh464976(v=win.10).html">Encryption</a></li><li><a class="oa-a" href="hh464996(v=win.10).html">MACs, hashes, and signatures</a></li><li><a class="oa-a oa-current" href="hh464941(v=win.10).html" aria-current="page">Certificates</a></li><li><a class="oa-a" href="hh465003(v=win.10).html">Manifest capabilities and extensions</a></li><li><a class="oa-a" href="hh465017(v=win.10).html">Samples</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Certificates (Windows Runtime apps)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Digital certificates are used in public key cryptography to bind a public key to a person, computer, or organization. The bound identities are most often used to authenticate one entity to another. For example, certificates are often used to authenticate a web server to a user and a user to a web server. You can create certificate requests and install or import issued certificates. You can also enroll a certificate in a certificate hierarchy.</p>
+<h2 id="x509-certificates">X.509 certificates</h2>
+<p>Public key cryptography relies on a public and private key pair to encrypt and decrypt content. The keys are mathematically related, and content encrypted by using one of the keys can only be decrypted by using the other. The private key is kept secret. The public key is typically embedded in a binary certificate, and the certificate is published to a database that can be reached by all authorized users.</p>
+<p>The X.509 public key infrastructure (PKI) standard identifies the requirements for robust public key certificates. A certificate is a signed data structure that binds a public key to a person, computer, or organization. Certificates are typically issued by certification authorities (CAs). All who are party to secure communications that make use of a public key rely on the CA to adequately verify the identities of the individuals, systems, or entities to which it issues certificates. The level of verification typically depends on the level of security required for the transaction. If the CA can suitably verify the identity of the requester, it signs (encrypts) and issues the certificate.</p>
+<p>Certificates are typically issued by CAs but they do not need to be. If, for example, you have created a web service and an app client and you want them to be able to communicate over HTTPS, the server must be able to authenticate to the client. Your app does not need to go to a CA to obtain a server certificate. Instead, you can use the manifest to specify that you want the certificate installed with the client.</p>
+<p>You can use the <a href="https://msdn.microsoft.com/en-us/library/BR241476" data-linktype="external"><strong>Windows.Security.Cryptography.Certificates</strong></a> namespace to create certificate requests and install or import an issued certificate.</p>
+<h2 id="certificate-fields">Certificate fields</h2>
+<p>The X.509 public key certificate standard has been revised over time. Each successive version of the data structure has retained the fields that existed in the previous versions and added more, as shown in the following illustration.</p>
+<p><img src="images/hh464941.x509certificateversions(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Some of these fields and extensions can be specified directly when you use the <a href="https://msdn.microsoft.com/en-us/library/BR212079" data-linktype="external"><strong>CertificateRequestProperties</strong></a> class to create a certificate request. Most cannot. These fields can be filled by the issuing authority or they can be left blank. For more information about the fields, see the following sections:</p>
+<h3 id="version-1-fields">Version 1 fields</h3>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Version</p></td>
+<td><p>Specifies the version number of the encoded certificate. Currently, the possible values of this field are 0, 1, or 2.</p></td>
+</tr>
+<tr class="even">
+<td><p>Serial Number</p></td>
+<td><p>Contains a positive, unique integer assigned by the certification authority (CA) to the certificate.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Signature Algorithm</p></td>
+<td><p>Contains an object identifier (OID) that specifies the algorithm used by the CA to sign the certificate. For example, 1.2.840.113549.1.1.5 specifies a SHA-1 hashing algorithm combined with the RSA encryption algorithm from RSA Laboratories.</p></td>
+</tr>
+<tr class="even">
+<td><p>Issuer</p></td>
+<td><p>Contains the X.500 distinguished name (DN) of the CA that created and signed the certificate.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Validity</p></td>
+<td><p>Specifies the time interval during which the certificate is valid. Dates through the end of 2049 use the Coordinated Universal Time (Greenwich Mean Time) format (yymmddhhmmssz). Dates beginning with January 1st, 2050 use the generalized time format (yyyymmddhhmmssz).</p></td>
+</tr>
+<tr class="even">
+<td><p>Subject</p></td>
+<td><p>Contains an X.500 distinguished name of the entity associated with the public key contained in the certificate.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Public Key</p></td>
+<td><p>Contains the public key and associated algorithm information.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="version-2-fields">Version 2 fields</h3>
+<p>An X.509 version 2 certificate contains the basic fields defined in version 1 and adds the following fields.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Issuer Unique Identifier</p></td>
+<td><p>Contains a unique value that can be used to make the X.500 name of the CA unambiguous when reused by different entities over time.</p></td>
+</tr>
+<tr class="even">
+<td><p>Subject Unique Identifier</p></td>
+<td><p>Contains a unique value that can be used to make the X.500 name of the certificate subject unambiguous when reused by different entities over time.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="version-3-extensions">Version 3 extensions</h3>
+<p>An X.509 version 3 certificate contains the fields defined in version 1 and version 2 and adds certificate extensions.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Authority Key Identifier</p></td>
+<td><p>Identifies the certification authority (CA) public key that corresponds to the CA private key used to sign the certificate.</p></td>
+</tr>
+<tr class="even">
+<td><p>Basic Constraints</p></td>
+<td><p>Specifies whether the entity can be used as a CA and, if so, the number of subordinate CAs that can exist beneath it in the certificate chain.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Certificate Policies</p></td>
+<td><p>Specifies the policies under which the certificate has been issued and the purposes for which it can be used.</p></td>
+</tr>
+<tr class="even">
+<td><p>CRL Distribution Points</p></td>
+<td><p>Contains the URI of the base certificate revocation list (CRL).</p></td>
+</tr>
+<tr class="odd">
+<td><p>Enhanced Key Usage</p></td>
+<td><p>Specifies the manner in which the public key contained in the certificate can be used.</p></td>
+</tr>
+<tr class="even">
+<td><p>Issuer Alternative Name</p></td>
+<td><p>Specifies one or more alternative name forms for the issuer of the certificate request.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Key Usage</p></td>
+<td><p>Specifies restrictions on the operations that can be performed by the public key contained in the certificate.</p></td>
+</tr>
+<tr class="even">
+<td><p>Name Constraints</p></td>
+<td><p>Specifies the namespace within which all subject names in a certificate hierarchy must be located. The extension is used only in a CA certificate.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Policy Constraints</p></td>
+<td><p>Constrains path validation by prohibiting policy mapping or by requiring that each certificate in the hierarchy contain an acceptable policy identifier. The extension is used only in a CA certificate.</p></td>
+</tr>
+<tr class="even">
+<td><p>Policy Mappings</p></td>
+<td><p>Specifies the policies in a subordinate CA that correspond to policies in the issuing CA.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Private Key Usage Period</p></td>
+<td><p>Specifies a different validity period for the private key than for the certificate with which the private key is associated.</p></td>
+</tr>
+<tr class="even">
+<td><p>Subject Alternative Name</p></td>
+<td><p>Specifies one or more alternative name forms for the subject of the certificate request. Example alternative forms include email addresses, DNS names, IP addresses, and URIs.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Subject Directory Attributes</p></td>
+<td><p>Conveys identification attributes such as the nationality of the certificate subject. The extension value is a sequence of OID-value pairs.</p></td>
+</tr>
+<tr class="even">
+<td><p>Subject Key Identifier</p></td>
+<td><p>Differentiates between multiple public keys held by the certificate subject. The extension value is typically a SHA-1 hash of the key.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="shared-certificate-stores">Shared certificate stores</h2>
+<p>Windows Server&nbsp;2012 and Windows&nbsp;8 include a new isolation model, a new application model, and a new development model.</p>
+<ul>
+<li>The new isolation model enables an application to run in a low-level operating system construct, called an app container, that prohibits the application from accessing resources or files outside of itself unless explicitly permitted to do so.</li>
+<li>The new application model defines a Windows Store app. Windows Store apps run inside of an app container, have declared capabilities, and are easy to install, run, and remove without affecting the overall system.</li>
+<li>The new development model includes an Windows Software Development Kit (SDK) for Windows&nbsp;8 that has been designed to provide simplified access to Windows Server&nbsp;2012 and Windows&nbsp;8 functionality. If you are creating a Windows Store app, you can use only the types made available through the Windows SDK for Windows&nbsp;8.</li>
+</ul>
+<p>These new models, particularly the isolation model, have public key infrastructure (PKI) implications that are discussed in the following sections.</p>
+<h3 id="certificate-storage-per-app-container">Certificate storage per app container</h3>
+<p>Certificates that are intended for use in a specific app container are stored in per user, per app container locations. An app running in an app container has write access to only its own certificate storage. If the application adds certificates to any of its stores, these certificates cannot be read by other apps. If an app is uninstalled, any certificates specific to it are also removed. An app also has read access to local machine certificate stores other than the MY and REQUEST store.</p>
+<h3 id="cache">Cache</h3>
+<p>Each app container has an isolated cache in which it can store issuer certificates needed for validation, certificate revocation lists (CRL), and online certificate status protocol (OCSP) responses.</p>
+<h3 id="shared-certificates-and-keys">Shared certificates and keys</h3>
+<p>When a smart card is inserted into a reader, the certificates and keys contained on the card are propagated to the user MY store where they can be shared by any full-trust application the user is running. By default, however, app containers do not have access to the per user MY store.</p>
+<p>To address this issue and enable groups of principals to access groups of resources, the app container isolation model supports the capabilities concept. A capability allows an app container process to access a specific resource. The sharedUserCertificates capability grants an app container read access to the certificates and keys contained in the user MY store and the Smart Card Trusted Roots store. The capability does not grant read access to the user REQUEST store.</p>
+<p>You specify the sharedUserCertificates capability in the manifest as shown in the following example.</p>
+<pre><code class="lang-xml">&lt;Capabilities&gt;
+    &lt;Capability Name="sharedUserCertificates" /&gt;
+&lt;/Capabilities&gt;
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh464964(v=win.10).html" data-linktype="relative-path">Cryptography and PKI</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464941(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464941(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh464941(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asynchronous programming - Asynchronous programming (DirectX and C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><span>How tos (DirectX)</span><span class="oa-sep">&rsaquo;</span><a href="jj262109(v=win.10).html">How tos (DirectX)</a><span class="oa-sep">&rsaquo;</span><a href="hh994935(v=win.10).html">Writing code for Windows Store apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-ancestor oa-nolink">How tos (DirectX)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj262109(v=win.10).html">How tos (DirectX)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994923(v=win.10).html">Developing for feature levels</a></li><li><a class="oa-a oa-ancestor" href="hh994935(v=win.10).html">Writing code for Windows Store apps</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh994919(v=win.10).html" aria-current="page">Asynchronous programming</a></li><li><a class="oa-a" href="hh994934(v=win.10).html">Working with event messaging and CoreWindow</a></li><li><a class="oa-a" href="jj863300(v=win.10).html">Supporting Windows RT and ARM processors</a></li></ul></li><li><a class="oa-a" href="hh994920(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh994932(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="hh994930(v=win.10).html">Launching and resuming apps</a></li><li><a class="oa-a" href="jj852088(v=win.10).html">Direct2D printing from apps</a></li></ul></li></ul></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Asynchronous programming (DirectX and C++)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>This topic covers various points to consider when you are using asynchronous programming and threading with DirectX. You can read about general (not specific to DirectX) asynchronous programming patterns in <a href="hh780559(v=win.10).html" data-linktype="relative-path">Asynchronous programming with C++</a>.</p>
+<p>(For info about asynchronous programming with JavaScript or a .NET language, see <a href="hh700330(v=win.10).html" data-linktype="relative-path">Asynchronous programming in JavaScript</a> and <a href="hh770843(v=win.10).html" data-linktype="relative-path">Asynchronous programming in .NET</a>, respectively.)</p>
+<h2 id="async-programming-and-directx">Async programming and DirectX</h2>
+<p>If you're just learning about DirectX, or even if you're experienced with it, consider putting all your graphics processing pipeline on one thread. In any given scene in a game, there are common resources such as bitmaps, shaders, and other assets that require exclusive access. These same resources require that you synchronize any access to these resources across the parallel threads. Rendering is a difficult process to parallelize across multiple threads.</p>
+<p>However, if your game is sufficiently complex, or if you are looking to get improved performance, you can use asynchronous programming to parallelize some of the components that are not specific to your rendering pipeline. Modern hardware features multiple core and hyperthreaded CPUs, and your app should take advantage of this! You can ensure this by using asynchronous programming for some of the components of your game that don't need direct access to the Direct3D device context, such as:</p>
+<ul>
+<li>file I/O</li>
+<li>physics</li>
+<li>AI</li>
+<li>networking</li>
+<li>audio</li>
+<li>controls</li>
+<li>XAML-based UI components</li>
+</ul>
+<p>Your app can handle these on multiple concurrent threads. File I/O, especially asset loading, benefits greatly from asynchronous loading, because your game or app can be an interactive state while several (or several hundred) megabytes of assets are being loaded or streamed. The easiest way to create and manage these threads is by using the Parallel Patterns Library and the <strong>task</strong> pattern, as contained in the <strong>concurrency</strong> namespace defined in PPLTasks.h. Using the Parallel Patterns Library takes direct advantage of multiple core and hyperthreaded CPUs, and can improve everything from perceived load times to the hitches and lags that come with intensive CPU calculations or network processing.</p>
+<p>Read <a href="hh780559(v=win.10).html" data-linktype="relative-path">Asynchronous programming with C++</a> for more info about asynchronous programming using the Parallel Patterns Library.</p>
+<p>The following code sample demonstrates the use of asynchronous loading for DDS textures:</p>
+<ul>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=251702" data-linktype="external">Direct3D resource loading sample</a></li>
+</ul>
+<p><strong>Note</strong>&nbsp;&nbsp;In a Windows Store app, the user interface runs entirely in a single-threaded apartment (STA). If you are creating a UI for your DirectX game using <a href="hh825871(v=win.10).html" data-linktype="relative-path">XAML interop</a>, you can only access the controls by using the STA.</p>
+<p>&nbsp;</p>
+<h2 id="multithreading-with-direct3d-devices">Multithreading with Direct3D devices</h2>
+<p>Multithreading for device contexts is only available on graphics devices that support a Direct3D feature level of 11_0 or higher. However, you might want to maximize the use of the powerful GPU in many platforms, such as dedicated gaming platforms. In the simplest case, you might want to separate the rendering of a heads-up display (HUD) overlay from the 3D scene rendering and projection and have both components use separate parallel pipelines. Both threads must use the same <a href="https://msdn.microsoft.com/en-us/library/Ff476385" data-linktype="external"><strong>ID3D11DeviceContext</strong></a> to create and manage the resource objects (the textures, meshes, shaders, and other assets), though, which is single-threaded, and which requires that you implement some sort of synchronization mechanism (such as critical sections) to access it safely. And while you can create separate command lists for the device context on different threads (for deferred rendering), you cannot play those command lists back simultaneously on the same <strong>ID3D11DeviceContext</strong> instance.</p>
+<p>Now, your app can also use <a href="https://msdn.microsoft.com/en-us/library/Ff476379" data-linktype="external"><strong>ID3D11Device</strong></a>, which is safe for multithreading, to create resource objects. So why not always use <strong>ID3D11Device</strong> instead of <a href="https://msdn.microsoft.com/en-us/library/Ff476385" data-linktype="external"><strong>ID3D11DeviceContext</strong></a>? Well, currently, driver support for multithreading might not be available for some graphics interfaces. You can query the device and find out if it does support multithreading, but if you are looking to reach the broadest audience, you might stick with single-threaded <strong>ID3D11DeviceContext</strong> for resource object management. That said, when the graphics device driver doesn't support multithreading or command lists, Direct3D 11 attempts to handle synchronized access to the device context internally; and if command lists are not supported, it provides a software implementation. As a result, you can write multithreaded code that will run on platforms with graphics interfaces that lack driver support for multithreaded device context access.</p>
+<p>If your app supports separate threads for processing command lists and for displaying frames, you probably want to keep the GPU active, processing the command lists while displaying frames in a timely fashion without perceptible stutter or lag. In this case, you could use a separate <a href="https://msdn.microsoft.com/en-us/library/Ff476385" data-linktype="external"><strong>ID3D11DeviceContext</strong></a> for each thread, and to share resources (like textures) by creating them with the D3D11_RESOURCE_MISC_SHARED flag. In this scenario, <a href="https://msdn.microsoft.com/en-us/library/Ff476425" data-linktype="external"><strong>ID3D11DeviceContext::Flush</strong></a> must be called on the processing thread to complete the execution of the command list prior to displaying the results of processing the resource object in the display thread.</p>
+<h2 id="deferred-rendering">Deferred rendering</h2>
+<p>Deferred rendering records graphics commands in a command list so that they can be played back at some other time, and is designed to support rendering on one thread while recording commands for rendering on additional threads. After these commands are completed, they can be executed on the thread that generates the final display object (frame buffer, texture, or other graphics output).</p>
+<p>Create a deferred context using <a href="https://msdn.microsoft.com/en-us/library/Ff476505" data-linktype="external"><strong>ID3D11Device::CreateDeferredContext</strong></a> (instead of <a href="https://msdn.microsoft.com/en-us/library/Ff476082" data-linktype="external"><strong>D3D11CreateDevice</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/Ff476083" data-linktype="external"><strong>D3D11CreateDeviceAndSwapChain</strong></a>, which create an immediate context). For more info, see <a href="https://msdn.microsoft.com/en-us/library/Ff476892" data-linktype="external">Immediate and Deferred Rendering</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh780559(v=win.10).html" data-linktype="relative-path">Asynchronous programming with C++</a></p>
+<p><a href="jj262109(v=win.10).html" data-linktype="relative-path">Developing apps (C++ and DirectX)</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ff476891" data-linktype="external">Introduction to Multithreading in Direct3D 11</a></p>
+<p><a href="hh994935(v=win.10).html" data-linktype="relative-path">Writing code for Windows Store apps (DirectX and C++)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994919(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994919(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh994919(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

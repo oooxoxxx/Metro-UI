@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profiling Direct3D apps for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a><span class="oa-sep">&rsaquo;</span><a href="hh202934(v=vs.105).html">Windows Phone Application Analysis for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="hh202933(v=vs.105).html">How to test apps that use location data for Windows Phone 8</a></li><li><a class="oa-a" href="hh202936(v=vs.105).html">How to test apps that use the accelerometer for Windows Phone 8</a></li><li><a class="oa-a" href="hh394014(v=vs.105).html">How to test region settings in the emulator for Windows Phone 8</a></li><li><a class="oa-a" href="gg180729(v=vs.105).html">How to test apps that use the photo chooser or camera capture task for Windows Phone 8</a></li><li><a class="oa-a" href="gg588379(v=vs.105).html">How to test copy-and-paste in the emulator for Windows Phone 8</a></li><li><a class="oa-a" href="gg588380(v=vs.105).html">Frame rate counters in the emulator for Windows Phone 8</a></li><li><a class="oa-a" href="dn168930(v=vs.105).html">Unit testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj206953(v=vs.105).html">Simulation Dashboard for Windows Phone 8</a></li><li><a class="oa-a" href="gg442300(v=vs.105).html">How to create screenshots for the Store for Windows Phone 8</a></li><li><a class="oa-a" href="ff806372(v=vs.105).html">How to test app state changes for Windows Phone 8</a></li><li><a class="oa-a" href="hh487168(v=vs.105).html">How to test a localized app for Windows Phone 8</a></li><li><a class="oa-a" href="jj585401(v=vs.105).html">How to test the retail version of your app for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="hh202934(v=vs.105).html">Windows Phone Application Analysis for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="jj215907(v=vs.105).html">App monitoring for Windows Phone 8</a></li><li><a class="oa-a" href="jj215908(v=vs.105).html">App profiling for Windows Phone 8</a></li><li><a class="oa-a oa-current" href="jj662995(v=vs.105).html" aria-current="page">Profiling Direct3D apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202932(v=vs.105).html">How to identify and fix common performance issues using Windows Phone Application Analysis for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="hh394032(v=vs.105).html">Windows Phone Store Test Kit for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Profiling Direct3D apps for Windows Phone 8</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>When you launch Windows Phone Application Analysis while you’re working on a Direct3D app in Visual Studio, you see different options and different reports than when you’re profiling a managed app. The native code profiler uses the profiling technology built into Visual Studio 2012 and stores its results in standard .vspx files.</p>
+<p>You can also profile a Windows&nbsp;Phone Runtime Component project that’s referenced from a C# or Visual Basic project with the native code profiler.</p>
+<p>For an introduction to profiling for Windows&nbsp;Phone based on the profiler for managed apps, see <a href="jj215908(v=vs.105).html" data-linktype="relative-path">App profiling for Windows Phone 8</a>. For more info about developing Direct3D apps, see <a href="jj207052(v=vs.105).html" data-linktype="relative-path">Direct3D app development for Windows Phone 8</a>.</p>
+<p>This topic contains the following sections.</p>
+<ul>
+<li><a href="">Start app profiling for a Direct3D app</a></li>
+<li><a href="">Stop app profiling</a></li>
+<li><a href="">Collecting and analyzing custom events</a></li>
+<li><a href="">Collecting and analyzing Qualcomm events</a></li>
+</ul>
+<h2 id="start-app-profiling-for-a-direct3d-app">Start app profiling for a Direct3D app</h2>
+<h3 id="to-start-app-profiling-for-a-direct3d-app">To start app profiling for a Direct3D app</h3>
+<ol>
+<li><p>You can run app profiling by using one of the following methods. These methods assume that you have a Direct3D project open in Visual Studio.</p>
+<ul>
+<li><p>From the <strong>DEBUG</strong> menu, select <strong>Start Windows Phone Application Analysis</strong>.</p>
+</li>
+<li><p>Press Alt-F1.</p>
+</li>
+</ul>
+</li>
+<li><p>Only the <strong>Execution</strong> option is available for Direct3D apps.</p>
+</li>
+<li><p>Click <strong>Start Session</strong>.</p>
+<p>Your app starts to run on the selected emulator or device.</p>
+</li>
+</ol>
+<p>The following illustration shows the screen to start app profiling for a Direct3D app.</p>
+<p><img src="images/jj662995.profiler_screen_start(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<h2 id="stop-app-profiling">Stop app profiling</h2>
+<p>After you’ve profiled an adequate sampling of activities, click <strong>End Session</strong>.</p>
+<p>After you stop the profiling session, the tool copies, parses, and analyzes the data that it has gathered. Then it displays the <strong>Summary</strong> view of results, as shown in the following illustration.</p>
+<p><img src="images/jj662995.profiler_screen_summary(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p>Parsing the profiling data and preparing the reports takes longer when you profile your app on a phone than when you profile your app on the emulator.</p>
+<h2 id="collecting-and-analyzing-custom-events">Collecting and analyzing custom events</h2>
+<p>You can configure the native profiler to collect custom events. Then you can review these events in Windows Performance Analyzer.</p>
+<h3 id="to-collect-and-analyze-custom-events">To collect and analyze custom events</h3>
+<ol>
+<li><p>Make sure you have the <a href="dn391696(v=win.10).html" data-linktype="relative-path">Windows Performance Toolkit</a> from the <a href="https://msdn.microsoft.com/windows/hardware/hh852363.aspx" data-linktype="external">Windows Software Development Kit (SDK) for Windows 8</a>.</p>
+</li>
+<li><p>With the <a href="https://msdn.microsoft.com/library/windows/desktop/aa385638%28v=vs.85%29.aspx" data-linktype="external">Message Compiler (MC.exe)</a> tool, consume the manifest file for the custom events and generate the header file (.h file) and resource file (.resx) to be used in your code.</p>
+</li>
+<li><p>Add the generated header file (.h file) and resource file (.resx) to your project. Use them in your code to register or unregister the custom events.</p>
+</li>
+<li><p>Use the <a href="https://technet.microsoft.com/library/cc732848%28v=ws.10%29.aspx" data-linktype="external">Wevtutil.exe</a> tool to register the manifest with the event logger. A typical command line is similar to the following:</p>
+<p>wevtutil im &lt;manifest file&gt; /rf:&lt;full path to dll/exe which includes the resources&gt; /mf:&lt;same path as rf&gt;</p>
+<p>If you are updating the manifest, first you have to uninstall it. To uninstall the manifest, run the command wevtutil rm &lt;manifest&gt;.</p>
+</li>
+<li><p>Add the custom GUID to the file ProfilerTasks.XML file located in the following folder:</p>
+<p>%ProgramFiles(x86)%\Common Files\Microsoft Shared\Phone Tools\11.0\Profiler\target</p>
+<p>A typical entry is similar to the following:</p>
+<p>&lt;EtwProvider Name="CustomEventProducer" GUID="{708BA62D-5B10-4309-AA23-ADC794E60F6C}" /&gt;</p>
+<p>Editing this file requires administrative privileges.</p>
+</li>
+<li><p>Return to Visual Studio and start profiling your app by pressing Alt+F1 or by selecting <strong>Start Windows Phone Application Analysis</strong> from the <strong>DEBUG</strong> menu.</p>
+<p>After profiling, the logs are stored inside the .vspx file for the profiling session. This file is found in the project directory.</p>
+</li>
+<li><p>Change the file extension of the .vspx file to .zip, then unzip the .vspx file and extract the .etl logs. The logs are found within the file in the following path:</p>
+<p>VSProfilingData\VSPerfLog*.etl</p>
+</li>
+<li><p>Open the extracted .etl file in your preferred ETW file viewer for Windows 8, such as Windows Performance Analyzer. For more info, see <a href="https://msdn.microsoft.com/library/hh448170" data-linktype="external">Windows Performance Analyzer (WPA)</a>.</p>
+</li>
+<li><p>Instantiate the Generic Events graph to review the custom event data.</p>
+</li>
+</ol>
+<h2 id="collecting-and-analyzing-qualcomm-events">Collecting and analyzing Qualcomm events</h2>
+<p>You can collect events raised by the Qualcomm graphics driver with the native profiler. Then you can review these events in Windows Performance Analyzer.</p>
+<p>Events raised by the Qualcomm graphics driver are enabled by default.</p>
+<h3 id="to-collect-and-analyze-qualcomm-events">To collect and analyze Qualcomm events</h3>
+<ol>
+<li><p>Make sure you have the <a href="dn391696(v=win.10).html" data-linktype="relative-path">Windows Performance Toolkit</a> from the <a href="https://msdn.microsoft.com/windows/hardware/hh852363.aspx" data-linktype="external">Windows Software Development Kit (SDK) for Windows 8</a>.</p>
+</li>
+<li><p>Open your app in Visual Studio and start profiling by pressing Alt+F1 or by selecting <strong>Start Windows Phone Application Analysis</strong> from the <strong>DEBUG</strong> menu.</p>
+<p>After profiling, the logs are stored inside the .vspx file for the profiling session. This file is found in the project directory.</p>
+</li>
+<li><p>Change the file extension of the .vspx file to .zip, then unzip the .vspx file and extract the .etl logs. The logs are found within the file in the following path:</p>
+<p>VSProfilingData\VSPerfLog*.etl</p>
+</li>
+<li><p>Open the extracted .etl file in your preferred ETW file viewer for Windows 8, such as Windows Performance Analyzer. For more info, see <a href="https://msdn.microsoft.com/library/hh448170" data-linktype="external">Windows Performance Analyzer (WPA)</a>.</p>
+</li>
+<li><p>In Graph Explorer, expand System Activity to display Generic Events. Then drag Generic Events onto the Analysis window.</p>
+</li>
+<li><p>In the Analysis window, expand the QCOM DX9 UMD provider to see Qualcomm events.</p>
+<p>The task names that are displayed represent the events that were logged. You can use Windows Performance Analyzer to change the scope of the view to specific frames and so forth.</p>
+</li>
+</ol>
+<h3 id="qualcomm-events">Qualcomm events</h3>
+<p>These events provide information about internal operations performed by the Qualcomm graphics driver. They can be used to better understand whether your code is driving the GPU efficiently, or whether it is inadvertently causing the driver to do expensive housekeeping work.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Task name</p></th>
+<th><p>Task description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>GMemStore</p></td>
+<td><p>Indicates when renderering results are written from the GPU cache back to system memory.Pushes render data to system memory.</p></td>
+</tr>
+<tr class="even">
+<td><p>GMemLoad</p></td>
+<td><p>Takes previously rendered bits from system memory &amp; loads them to the GPU cache.</p></td>
+</tr>
+<tr class="odd">
+<td><p>CmdBufferFlush</p></td>
+<td><p>Represents a command buffer flush where rendering commands generated by the CPU (in response to D3D API calls) are sent to the GPU hardware to be executed. Many flushes indicate less parallelism.</p></td>
+</tr>
+<tr class="even">
+<td><p>ResourceDiscardWarning</p></td>
+<td><p>Indicates that the renaming limit has been reached for a given allocation and that all existing renames are still in use. This event is a performance warning because under these conditions the driver performs a stalling lock. This typically indicates that too much dynamic data is being transferred from CPU to GPU.</p></td>
+</tr>
+<tr class="odd">
+<td><p>QueryNotSignaled</p></td>
+<td><p>Applies to API queries. This event warns that GetData was called before the query was done. Repeated occurrences of this event indicate that the app is not doing enough work between issuing the query and trying to get results.</p></td>
+</tr>
+<tr class="even">
+<td><p>OutOfMemory</p></td>
+<td><p>Insufficient memory was available for the graphics driver to complete an operation.Insufficient system memory or video memory was allocated.</p></td>
+</tr>
+<tr class="odd">
+<td><p>MismatchedConfig</p></td>
+<td><p>Indicates that the application specified a depth buffer and render targets with incompatible sizes or formats.The runtime doesn’t prevent this situation. It will probably result in some unexpected visual artifact.</p></td>
+</tr>
+</tbody>
+</table>
+<h3 id="qualcomm-flush-reasons">Qualcomm flush reasons</h3>
+<p>This enumeration provides additional information about the cause of a CmdBufferFlush event.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Message</p></th>
+<th><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Explicit</p></td>
+<td><p>The flush was explicitly requested (for example, by calling Present at the end of the scene).</p></td>
+</tr>
+<tr class="even">
+<td><p>OutOfSpace</p></td>
+<td><p>There is no more available space in the command buffer of the GPU hardware.</p></td>
+</tr>
+<tr class="odd">
+<td><p>OutOfHandles</p></td>
+<td><p>Refers to allocation handles that describe all the memory referenced in a command buffer. Typically this event indicates that a lot of rendering was batched. While batching is a recommended practice, this event indicates that flushes due to handle exhaustion are happening a lot batching may be excessive for a given application.</p></td>
+</tr>
+<tr class="even">
+<td><p>ExternalDependency</p></td>
+<td><p>Indicates that there is an inter-engine dependency causing the flush – for example, 3D rendering to a surface followed by a video processing (DXVA) operation. This sequence of operations requires that the 3D rendering is flushed before the video processing operation so the scheduler sees the required signals and waits. This is the flush initiated by the video UMD.</p></td>
+</tr>
+<tr class="odd">
+<td><p>AllocationReferenced</p></td>
+<td><p>This flush is triggered when a resource allocation that was written to by the GPU is referenced by some other hardware unit or by the CPU. Previous GPU rendering must be flushed before any other references to the allocation can be allowed to proceed.</p></td>
+</tr>
+<tr class="even">
+<td><p>Video</p></td>
+<td><p>Indicates that the video driver requested the GPU to perform some rendering work.</p></td>
+</tr>
+</tbody>
+</table>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj662995(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj662995(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj662995(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 4: Enable file pickers (Windows Runtime apps using C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><ul class="oa-lvl"><li><a class="oa-a" href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a></li><li><a class="oa-a" href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a></li><li><a class="oa-a oa-ancestor" href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263168(v=win.10).html">Part 1: Create a &quot;Hello, world&quot; app (Windows Runtime apps using C++)</a></li><li><a class="oa-a" href="dn263169(v=win.10).html">Part 2: Manage life cycle and state (Windows Runtime apps using C++)</a></li><li><a class="oa-a" href="dn263172(v=win.10).html">Part 3: Add navigation and views (Windows Runtime apps using C++)</a></li><li><a class="oa-a oa-current" href="dn263165(v=win.10).html" aria-current="page">Part 4: Enable file pickers (Windows Runtime apps using C++)</a></li><li><a class="oa-a" href="hh700360(v=win.10).html">Roadmap for Windows Runtime apps using C++</a></li></ul></li><li><a class="oa-a" href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a></li><li><a class="oa-a" href="br211384(v=win.10).html">Build a Universal Windows 8 app</a></li><li><a class="oa-a" href="hh465051(v=win.10).html">Download, build, and run the Windows SDK samples</a></li></ul></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Part 4: Enable file pickers (Windows Runtime apps using C++)</h1>
+
+					<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>This final part of the C++ tutorial series shows how to add a <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> so that a user can get a file, bind UI controls to data, and implement a <a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a> so that the user can access a previously opened file.</p>
+<p>In the second tutorial in this series, <a href="hh986968(v=win.10).html" data-linktype="relative-path">Manage app lifecycle and state</a>, you learned about <em>app data</em> and <em>session data</em>, and how to save this data in <a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>ApplicationData</strong></a> storage. By default, your app can access certain file locations—for example, app data locations, the app installation directory, and items it creates in the \Downloads\ folder.</p>
+<p>In contrast, <em>user data</em>—such as pictures, videos, and document files—is independent of your app and is typically stored in the user’s library folders or other locations in the file system. To access these locations, your app must declare its ability to access the data programmatically, or include a file picker so that the user can open the files manually. Here, you use a file picker to enable access to the user’s Pictures library, and so you don't have to declare any app capabilities. For more info about capabilities, see <a href="hh464936(v=win.10).html" data-linktype="relative-path">App capability declarations</a>.</p>
+<p>In this tutorial, you add functionality to the photo page layout you created in <a href="dn263172(v=win.10).html" data-linktype="relative-path">Part 3: Add navigation and views</a>. First, you handle the "Get photo" button-click event to open a file picker so that the user can select an image from his or her Pictures library. Then you bind UI controls to file properties to show the picture info. Finally, we revisit what you learned in the second tutorial about how to save app state. You use a <a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a> to maintain access to the image selected by the user.</p>
+<h2 id="before-you-start">Before you start...</h2>
+<ul>
+<li>This is the fourth tutorial in a series. Before you start, read <a href="dn263168(v=win.10).html" data-linktype="relative-path">Hello World (C++)</a>, <a href="dn263169(v=win.10).html" data-linktype="relative-path">Manage app lifecycle and state (C++)</a>, and <a href="dn263172(v=win.10).html" data-linktype="relative-path">Navigation, layout and views (C++)</a>.</li>
+<li>You can view the complete code for this tutorial in the <a href="https://go.microsoft.com/fwlink/p/?linkid=327685" data-linktype="external">Hello World (C++)</a> sample on Code Gallery.</li>
+</ul>
+<h2 id="step-1-use-a-file-picker-to-get-an-image-file-windows-81">Step 1: Use a file picker to get an image file (Windows 8.1)</h2>
+<p>Through the file picker, your app can access files and folders all over the user's system, based on user selection. When the file picker is called, the user can browse for files (or folders) to access and save. After the user picks files or folders, your app receives those selections as <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> and <a href="https://msdn.microsoft.com/library/br227230" data-linktype="external"><strong>StorageFolder</strong></a> objects. Your app can then use those objects to operate on the selected files and folders.</p>
+<p>The first thing you have to do is handle the <code>GetPhotoButton_Click</code> event to get a picture to show.</p>
+<p>We start here with the code from <a href="dn263172(v=win.10).html" data-linktype="relative-path">Navigation, layout and views (C++)</a>.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To add a file picker</strong></p>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, open PhotoPage.xaml in the Windows project.</p>
+</li>
+<li><p>Select the "Get photo" <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a>.</p>
+</li>
+<li><p>In the <strong>Properties</strong> window (F4), choose the <strong>Events</strong> button (<img src="images/jj215600.eventsbutton(en-us,win.10).png" alt="" data-linktype="relative-path">).</p>
+</li>
+<li><p>Find the <a href="https://msdn.microsoft.com/en-us/library/BR227737" data-linktype="external"><strong>Click</strong></a> event in the events list. In the text box for the event, type "GetPhotoButton_Click" as the name of the method that handles the <strong>Click</strong> event.</p>
+</li>
+<li><p>Press Enter. The event handler method is created in PhotoPage.xaml.cpp and opened in the code editor so that you can add the code that's executed when the event occurs.</p>
+</li>
+<li><p>Add the following code to the event handler method. It opens a file picker so that the user can select a picture from the Pictures library. When the user picks a file, it's set as the source of the image and the data context of the page.</p>
+<pre><code class="lang-cpp">auto openPicker = ref new Windows::Storage::Pickers::FileOpenPicker();
+openPicker-&gt;SuggestedStartLocation = Windows::Storage::Pickers::PickerLocationId::PicturesLibrary;
+openPicker-&gt;ViewMode = Windows::Storage::Pickers::PickerViewMode::Thumbnail;
+
+// Filter to include a sample subset of file types.
+openPicker-&gt;FileTypeFilter-&gt;Clear();
+openPicker-&gt;FileTypeFilter-&gt;Append(".bmp");
+openPicker-&gt;FileTypeFilter-&gt;Append(".png");
+openPicker-&gt;FileTypeFilter-&gt;Append(".jpeg");
+openPicker-&gt;FileTypeFilter-&gt;Append(".jpg");
+
+// All this work will be done asynchronously on a background thread:
+
+// Wrap the async call inside a concurrency::task object
+create_task(openPicker-&gt;PickSingleFileAsync())
+
+// Accept the unwrapped return value of previous call as input param
+.then([this](Windows::Storage::StorageFile^ file)
+{
+    // file is null if user cancels the file picker.
+    if (file == nullptr)
+    {
+        // Stop work and clean up.
+        cancel_current_task();
+    }
+
+    // For data binding text blocks to file properties
+    this-&gt;DataContext = file;
+
+    // Add picked file to MostRecentlyUsedList.
+    mruToken = Windows::Storage::AccessCache::StorageApplicationPermissions::MostRecentlyUsedList-&gt;Add(file);
+
+    // Return the IRandomAccessStream^ object
+    return file-&gt;OpenAsync(Windows::Storage::FileAccessMode::Read);
+
+}).then([this](Windows::Storage::Streams::IRandomAccessStream^ fileStream)
+{
+    // Set the stream as source of the bitmap
+    Windows::UI::Xaml::Media::Imaging::BitmapImage^ bitmapImage =
+        ref new Windows::UI::Xaml::Media::Imaging::BitmapImage();
+    bitmapImage-&gt;SetSource(fileStream);
+
+    // Set the bitmap as source of the Image control
+    displayImage-&gt;Source = bitmapImage;
+});
+</code></pre>
+</li>
+<li><p>At the top of PhotoPage.xaml.cpp, add this using statement:</p>
+<pre><code class="lang-cpp">using namespace concurrency;
+</code></pre>
+</li>
+<li><p>Press F5 to build and run the app. Navigate to the photo page and choose the "Get photo" button to run the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a>. In the photo picker, select a photo and then choose the <strong>Open</strong> button. The photo appears on the photo page, but the photo info text is not updated. You'll enable that in the next step.</p>
+<p>Here's what the app looks like with a picture selected:</p>
+<p><img src="images/jj655411.xaml_hw4_app1(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<p>Before moving on to the Windows Phone project, let’s take a closer look at the previous code. After we create and initialize a <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> object, we call its asynchronous method <a href="https://msdn.microsoft.com/library/br207852" data-linktype="external"><strong>FileOpenPicker::PickSingleFileAsync</strong></a>. The method will execute on a background thread, and we can't proceed until that asynchronous method completes. But we can't just wait for it because Store apps are not allowed to block the UI thread. To solve this problem, we use the <a href="https://msdn.microsoft.com/library/hh913025.aspx" data-linktype="external">concurrency::create_task</a> method. This method is defined in ppltasks.h, which is included in the pch.h header file in all C++ projects. The <strong>create_task</strong> method wraps Windows Runtime asynchronous methods in a <a href="https://msdn.microsoft.com/library/hh750113.aspx" data-linktype="external">concurrency::task</a> object, which enables you to call the method, and then wait for it on the background thread and use <a href="https://msdn.microsoft.com/library/hh750044.aspx" data-linktype="external">task::then</a> to specify one or more <em>continuations</em> that will invoke a user-provided function when the async call completes. Typically, as in this case, the function is provided as a lambda expression. If the original asynchronous operation returns a value—in this case a <strong>StorageFile</strong>^ object—that result is wrapped in a new task object and passed to the continuation as an input parameter. You can chain any number of continuations in this way. In a nutshell, using <strong>create_task</strong> with <strong>then</strong> is the way to consume Windows Runtime asynchronous APIs in C++.</p>
+<p>In our specific example, <strong>create_task</strong> invokes the <a href="https://msdn.microsoft.com/library/br207852" data-linktype="external"><strong>PickSingleFileAsync</strong></a> method, which opens the file-picker dialog box and waits for the user to select a file. When the user chooses the <strong>OK</strong> button, the method returns a <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> object that represents the picked file. The continuation is waiting on the background thread to receive that file as input, and when that arrives, it processes the image stream to create a <a href="https://msdn.microsoft.com/en-us/library/BR243235" data-linktype="external"><strong>BitmapImage</strong></a>, and then sets the <strong>BitmapImage</strong> as the <a href="https://msdn.microsoft.com/en-us/library/BR242760" data-linktype="external"><strong>Source</strong></a> of the <a href="https://msdn.microsoft.com/en-us/library/BR242752" data-linktype="external"><strong>Image</strong></a> control in the UI. It also sets the file as the <a href="https://msdn.microsoft.com/en-us/library/BR208713" data-linktype="external"><strong>DataContext</strong></a> of the page—later in this tutorial, we bind the file name and path text block elements to properties on the <strong>StorageFile</strong>. All this happens on a background thread.</p>
+<h2 id="step-1a-use-a-file-picker-to-get-an-image-file-windows-phone-81">Step 1A: Use a file picker to get an image file (Windows Phone 8.1)</h2>
+<p>There is a big difference between the way you use a file picker in Windows Phone 8.1 versus Windows 8.1. On Windows Phone, opening a file picker deactivates the app, and you have to handle the <strong>OnActivated</strong> event that's fired when the picker closes. That event tells the app that it's waking up from a file-picker operation, and then passes a handle to the chosen file. In this walkthrough, we'll do the minimum required to get our app working. For a more complete example, see the <a href="https://code.msdn.microsoft.com/windowsapps/file-picker-sample-9f294cba" data-linktype="external">File Picker Sample</a>.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Add the <strong>ContinuationManager</strong> class files (Windows Phone 8.1)</strong></p>
+<ol>
+<li><p>In the Windows Phone project, press Ctrl+Shift+A to add a new item. Choose .h file, name it ContinuationManager.h and paste in this code:</p>
+<pre><code class="lang-cpp">#pragma once
+
+#include &lt;windows.h&gt;
+
+
+namespace WAA = Windows::ApplicationModel::Activation;
+
+namespace HelloWorld
+{
+    /// &lt;summary&gt;
+    /// ContinuationManager is used to detect if the most recent activation was due
+    /// to a continuation such as the FileOpenPicker or WebAuthenticationBroker
+    /// &lt;/summary&gt;
+    ref class ContinuationManager sealed
+    {
+    private:
+        WAA::IContinuationActivatedEventArgs^ args;
+        bool handled;
+        Platform::Guid id;
+
+    public:
+        void Continue(WAA::IContinuationActivatedEventArgs^ args);
+        void Continue(WAA::IContinuationActivatedEventArgs^ args, Windows::UI::Xaml::Controls::Frame^ rootFrame);
+        void MarkAsStale();
+        WAA::IContinuationActivatedEventArgs^ GetContinuationArgs(bool includeStaleArgs);
+        property Platform::Guid Id
+        {
+            Platform::Guid get()
+            {
+                return id;
+            }
+        }
+        property WAA::IContinuationActivatedEventArgs^ ContinuationArgs
+        {
+            WAA::IContinuationActivatedEventArgs^ get()
+            {
+                if (handled)
+                    return nullptr;
+                MarkAsStale();
+                return args;
+            }
+        }
+    };
+
+    /// &lt;summary&gt;
+    /// Implement this interface if your page invokes the file open picker
+    /// API.
+    /// &lt;/summary&gt;
+    public interface class IFileOpenPickerContinuable
+    {
+        /// &lt;summary&gt;
+        /// This method is invoked when the file open picker returns picked
+        /// files
+        /// &lt;/summary&gt;
+        /// &lt;param name="args"&gt;Activated event args object that contains returned files from file open picker&lt;/param&gt;
+        void ContinueFileOpenPicker(WAA::FileOpenPickerContinuationEventArgs^ args);
+    };
+}
+</code></pre>
+</li>
+<li><p>Open the Add New Item dialog box again and choose .cpp file. Name it ContinuationManager.cpp, and then paste this code into it:</p>
+<pre><code class="lang-cpp">#include "pch.h"
+#include "ContinuationManager.h"
+
+using namespace HelloWorld;
+
+using namespace Platform;
+using namespace Windows::ApplicationModel::Activation;
+using namespace Windows::UI::Xaml::Controls;
+using namespace Windows::UI::Xaml;
+
+/// &lt;summary&gt;
+/// Sets the ContinuationArgs for this instance. Using default Frame of current Window
+/// Should be called by the main activation handling code in App.xaml.cs
+/// &lt;/summary&gt;
+/// &lt;param name="args"&gt;The activation args&lt;/param&gt;
+void ContinuationManager::Continue(IContinuationActivatedEventArgs^ args)
+{
+    Continue(args, dynamic_cast&lt;Frame^&gt;(Window::Current-&gt;Content));
+}
+
+/// &lt;summary&gt;
+/// Sets the ContinuationArgs for this instance. Should be called by the main activation
+/// handling code in App.xaml.cs
+/// &lt;/summary&gt;
+/// &lt;param name="args"&gt;The activation args&lt;/param&gt;
+/// &lt;param name="rootFrame"&gt;The frame control that contains the current page&lt;/param&gt;
+void ContinuationManager::Continue(IContinuationActivatedEventArgs^ args, Frame^ rootFrame)
+{
+    this-&gt;args = args;
+    this-&gt;handled = false;
+
+    GUID result;
+    if (SUCCEEDED(CoCreateGuid(&amp;result)))
+    {
+        this-&gt;id = Platform::Guid(result);
+    }
+
+
+    if (rootFrame == nullptr)
+        return;
+
+    switch (args-&gt;Kind)
+    {
+    case ActivationKind::PickFileContinuation:
+    {
+        auto fileOpenPickerPage = dynamic_cast&lt;IFileOpenPickerContinuable^&gt;(rootFrame-&gt;Content);
+        if (fileOpenPickerPage != nullptr)
+        {
+            fileOpenPickerPage-&gt;ContinueFileOpenPicker(dynamic_cast&lt;FileOpenPickerContinuationEventArgs^&gt;(args));
+        }
+    }
+        break;
+        // See FilePickerSample for these cases
+        // case ActivationKind::PickSaveFileContinuation:   
+        // case ActivationKind::PickFolderContinuation:    
+        // case ActivationKind::WebAuthenticationBrokerContinuation:
+
+    }
+}
+
+/// &lt;summary&gt;
+/// Marks the contination data as 'stale', meaning that it is probably no longer of
+/// any use. Called when the app is suspended (to ensure future activations don't appear
+/// to be for the same continuation) and whenever the continuation data is retrieved 
+/// (so that it isn't retrieved on subsequent navigations)
+/// &lt;/summary&gt;
+void ContinuationManager::MarkAsStale()
+{
+    this-&gt;handled = true;
+}
+
+/// &lt;summary&gt;
+/// Retrieves the continuation args, if they have not already been retrieved, and 
+/// prevents further retrieval via this property (to avoid accidentla double-usage)
+/// &lt;/summary&gt;
+IContinuationActivatedEventArgs^ ContinuationManager::GetContinuationArgs(bool includeStaleArgs)
+{
+    if (!includeStaleArgs &amp;&amp; handled)
+        return nullptr;
+    else
+    {
+        MarkAsStale();
+        return args;
+    }
+}
+</code></pre>
+</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Handle the OnActivated event (Windows Phone 8.1)</strong></p>
+<ol>
+<li><p>Add this #include statement to App.xaml.h:</p>
+<pre><code class="lang-cpp">#if WINAPI_FAMILY == WINAPI_FAMILY_PHONE_APP
+#include "ContinuationManager.h"
+#endif
+</code></pre>
+</li>
+<li><p>Add the following public member function to the App class in App.xaml.h:</p>
+<pre><code class="lang-cpp">#if WINAPI_FAMILY == WINAPI_FAMILY_PHONE_APP
+        virtual void OnActivated(Windows::ApplicationModel::Activation::IActivatedEventArgs^ e) override;
+#endif
+</code></pre>
+</li>
+<li><p>Add private members to the App class so that the complete private declarations now look like this:</p>
+<pre><code class="lang-cpp">private:
+#if WINAPI_FAMILY==WINAPI_FAMILY_PHONE_APP
+        Windows::UI::Xaml::Media::Animation::TransitionCollection^ _transitions;
+        Windows::Foundation::EventRegistrationToken _firstNavigatedToken;
+  ContinuationManager^ continuationManager;
+        void RootFrame_FirstNavigated(Platform::Object^ sender, Windows::UI::Xaml::Navigation::NavigationEventArgs^ e);
+#endif
+
+        void OnSuspending(Platform::Object^ sender, Windows::ApplicationModel::SuspendingEventArgs^ e);
+  void LaunchOrContinue(Windows::ApplicationModel::Activation::IActivatedEventArgs^ e);
+  void OpenMainPage(Windows::UI::Xaml::Controls::Frame^ root, Windows::ApplicationModel::Activation::IActivatedEventArgs^ e);
+</code></pre>
+<p>Notice that we added a <code>ContinuationManager</code> field, a <code>LaunchOrContinue</code> member function, and an <code>OpenMainPage</code> member function.</p>
+</li>
+<li><p>Add the implementations of the new members to App.xaml.cpp:</p>
+<pre><code class="lang-cpp">void App::LaunchOrContinue(Windows::ApplicationModel::Activation::IActivatedEventArgs^ e)
+{
+#if _DEBUG
+    // Show graphics profiling information while debugging.
+    if (IsDebuggerPresent())
+    {
+        // Display the current frame rate counters
+        DebugSettings-&gt;EnableFrameRateCounter = true;
+    }
+#endif
+
+    auto rootFrame = dynamic_cast&lt;Frame^&gt;(Window::Current-&gt;Content);
+
+    // Do not repeat app initialization when the Window already has content,
+    // just ensure that the window is active
+    if (rootFrame == nullptr)
+    {
+        // Create a Frame to act as the navigation context and associate it with
+        // a SuspensionManager key
+        rootFrame = ref new Frame();
+        HelloWorld::Common::SuspensionManager::RegisterFrame(rootFrame, "appFrame");
+
+        // Set the default language
+        rootFrame-&gt;Language = Windows::Globalization::ApplicationLanguages::Languages-&gt;GetAt(0);
+
+        if (e-&gt;PreviousExecutionState == ApplicationExecutionState::Terminated)
+        {
+            // TODO: Restore the saved session state only when appropriate, scheduling the
+            // final launch steps after the restore is complete
+            HelloWorld::Common::SuspensionManager::RestoreAsync();
+        }
+
+        if (rootFrame-&gt;Content == nullptr)
+        {
+            // If the navigation stack isn't restored, then go to the first page.
+            OpenMainPage(rootFrame, e);
+        }
+    }
+    else
+    {
+        if (rootFrame-&gt;Content == nullptr)
+        {
+            // When the navigation stack isn't restored navigate to the first page,
+            // configuring the new page by passing required information as a navigation
+            // parameter
+            OpenMainPage(rootFrame, e);
+        }
+    }
+
+#if WINAPI_FAMILY == WINAPI_FAMILY_PHONE_APP
+    if (e-&gt;Kind == ActivationKind::PickFileContinuation)
+    {
+        auto continuationEventArgs = dynamic_cast&lt;IContinuationActivatedEventArgs^&gt;(e);
+        continuationManager = ref new ContinuationManager();
+        if (continuationEventArgs != nullptr)
+        {
+            continuationManager-&gt;Continue(continuationEventArgs, rootFrame);
+        }
+    }
+#endif
+
+    // Place the frame in the current Window
+    Window::Current-&gt;Content = rootFrame;
+
+    // Ensure the current window is active
+    Window::Current-&gt;Activate();
+
+}
+
+void App::OpenMainPage(Frame^ root, Windows::ApplicationModel::Activation::IActivatedEventArgs^ e)
+{
+    // If we are launching, then configure the new page by passing required 
+    // information as a navigation parameter
+    if (e-&gt;Kind == ActivationKind::Launch)
+    {
+        auto launchArgs = dynamic_cast&lt;LaunchActivatedEventArgs^&gt;(e);
+        if (!root-&gt;Navigate(TypeName(MainPage::typeid), launchArgs-&gt;Arguments))
+        {
+            throw ref new FailureException("Failed to create initial page");
+        }
+    }
+    else
+    {
+        root-&gt;Navigate(TypeName(MainPage::typeid));
+    }
+}
+</code></pre>
+</li>
+<li><p>Replace the code in <code>OnLaunched</code> and <code>OnActivated</code> with this call to <code>LaunchOrContinue</code>:</p>
+<pre><code class="lang-cpp">LaunchOrContinue(e);
+</code></pre>
+<p>The code that handles the <strong>Activated</strong> event and the <strong>Launched</strong> event is very similar. In both cases, the app has to check whether it has a Frame and whether there are pages in that frame—if so, it has to restore the state in those pages; if not, then it just navigates to the default page. Here we have created a <strong>LaunchOrContinue</strong> member function to handle both cases. If the app is continuing after the file picker operation, and we are compiling for Windows Phone 8.1, then we create a Continuation Manager class and use it to do the work of restoring state after the file picker returns. The <strong>OpenMainPage</strong> member function is just a helper to reduce code duplication.</p>
+</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Modify the <strong>PhotoPage</strong> class (Windows Phone 8.1)</strong></p>
+<ol>
+<li><p>To handle continuation from a file-picker activation, the <strong>PhotoPage</strong> class has to implement the <strong>IFileOpenPickerContinuable</strong> interface that we defined in ContinuationManager.h:</p>
+<p>First add the #include statement and a using statement for the file picker namespace:</p>
+<pre><code class="lang-cpp">#include "ContinuationManager.h"using namespace Windows::Storage::Pickers;
+</code></pre>
+<p>Then modify the class declaration:</p>
+<pre><code class="lang-cpp">public ref class PhotoPage sealed : IFileOpenPickerContinuable
+</code></pre>
+<p>Add this public member function in Photopage.xaml.h:</p>
+<pre><code class="lang-cpp">virtual void ContinueFileOpenPicker(Windows::ApplicationModel::Activation::FileOpenPickerContinuationEventArgs^ args);
+</code></pre>
+</li>
+<li><p>Add the implementation in Photopage.xaml.cpp:</p>
+<pre><code class="lang-cpp">/// &lt;summary&gt;
+/// Handle the returned files from file picker
+/// This method is triggered by ContinuationManager based on ActivationKind
+/// &lt;/summary&gt;
+/// &lt;param name="args"&gt;File open picker continuation activation argment. It cantains the list of files user selected with file open picker &lt;/param&gt;
+void PhotoPage::ContinueFileOpenPicker(FileOpenPickerContinuationEventArgs^ args)
+{
+
+    Windows::Storage::StorageFile^ file;
+
+    if (args-&gt;Files-&gt;Size &gt; 0)
+    {
+        // Open a stream for the selected file.
+         file = args-&gt;Files-&gt;GetAt(0);
+    }
+        // asynchronously return the IRandomAccessStream^ object
+        create_task(file-&gt;OpenAsync(Windows::Storage::FileAccessMode::Read))
+    .then([this, file](Windows::Storage::Streams::IRandomAccessStream^ fileStream)
+    {
+        // Set the image source to the selected bitmap.
+        Windows::UI::Xaml::Media::Imaging::BitmapImage^ bitmapImage =
+            ref new Windows::UI::Xaml::Media::Imaging::BitmapImage();
+
+        bitmapImage-&gt;SetSource(fileStream);
+        displayImage-&gt;Source = bitmapImage;
+        this-&gt;DataContext = file;
+    });
+
+
+}
+</code></pre>
+</li>
+<li><p>Set the Windows Phone project as the startup project and press F5. You can use the emulator to take a fake photo and load it into your app.</p>
+</li>
+</ol>
+<h2 id="step-2-bind-ui-controls-to-file-data">Step 2: Bind UI controls to file data</h2>
+<p>At this point, the image is shown in the UI, but the image-file properties are not yet shown in the text blocks you added.</p>
+<p>You could set the <a href="https://msdn.microsoft.com/en-us/library/BR209676" data-linktype="external"><strong>Text</strong></a> property of each <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> in code, just as you set the <a href="https://msdn.microsoft.com/en-us/library/BR242760" data-linktype="external"><strong>Image.Source</strong></a> property. But to display data, you typically use <em>data binding</em> to connect a data source to the UI, either by setting the <a href="https://msdn.microsoft.com/en-us/library/BR209832" data-linktype="external"><strong>Binding.Source</strong></a> property or by setting the <a href="https://msdn.microsoft.com/en-us/library/BR208713" data-linktype="external"><strong>DataContext</strong></a> on the UI element. When you establish a binding and the data source changes, the UI elements that are bound to the data source reflect the changes automatically.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;By default, bindings are <a href="https://msdn.microsoft.com/en-us/library/BR209822" data-linktype="external"><strong>one-way</strong></a>; this means that updates to the data source are reflected in the UI. You can specify a <strong>two-way</strong> binding so that changes the user makes in a UI element can be reflected in the data source. For example, if the user edits the value in a <a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a>, the binding engine automatically updates the underlying data source to reflect that change.</p>
+<p>&nbsp;</p>
+<p>In this tutorial, you use the <a href="https://msdn.microsoft.com/en-us/library/BR208713" data-linktype="external"><strong>DataContext</strong></a> property to set the default binding for an entire UI element and all of its child elements. You set the <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> selected in the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> as the <strong>DataContext</strong> of the photo page. In the preceding code, remember that after the image is selected, you use this line to set the <strong>DataContext</strong>:</p>
+<pre><code class="lang-cpp">this-&gt;DataContext = file;
+</code></pre>
+<p>You show the file name by binding the <a href="https://msdn.microsoft.com/en-us/library/BR209676" data-linktype="external"><strong>Text</strong></a> property of the title <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> to the <a href="https://msdn.microsoft.com/library/hh701736" data-linktype="external"><strong>StorageFile.DisplayName</strong></a> property of the selected file.</p>
+<p>Because you don’t specify a binding <a href="https://msdn.microsoft.com/en-us/library/BR209832" data-linktype="external"><strong>Source</strong></a>, the data-binding engine looks for the <a href="https://msdn.microsoft.com/library/hh701736" data-linktype="external"><strong>DisplayName</strong></a> property on the <a href="https://msdn.microsoft.com/en-us/library/BR208713" data-linktype="external"><strong>DataContext</strong></a>. If the <strong>DataContext</strong> is <strong>null</strong> or doesn't have a <strong>DisplayName</strong> property, the binding fails silently and no text is shown in the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a>.</p>
+<p>Here, you bind the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> controls to <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> properties.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To bind controls to data</strong></p>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, open PhotoPage.xaml.</p>
+</li>
+<li><p>Select the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> for the photo name that's under the "Get photo" button.</p>
+</li>
+<li><p>In the <strong>Properties</strong> window, choose the <strong>Properties</strong> button (<img src="images/jj215600.propertiesbutton(en-us,win.10).png" alt="" data-linktype="relative-path">) to show the <strong>Properties</strong> view.</p>
+</li>
+<li><p>Under <strong>Common</strong> in the <strong>Properties</strong> window, choose the <em>property marker</em> for the <a href="https://msdn.microsoft.com/en-us/library/BR209676" data-linktype="external"><strong>Text</strong></a> property. The property menu opens.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The <em>property marker</em> is the small box symbol to the right of each property value. The <a href="https://msdn.microsoft.com/en-us/library/BR209676" data-linktype="external"><strong>Text</strong></a> property marker is black to indicate that it's set to a string value.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>In the property menu, select <strong>Create Data Binding</strong>. The <strong>Create Data Binding</strong> dialog box opens.</p>
+</li>
+<li><p>In the dialog box, in the <strong>Binding type</strong> drop-down list, select <strong>Data context</strong>.</p>
+</li>
+<li><p>Enter "DisplayName" in the <strong>Path</strong> text box as shown here:</p>
+<p><img src="images/dn263165.vs2013_create_data_binding(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p><strong>Note</strong>&nbsp;&nbsp;Notice that the message in the <strong>Create Data Binding</strong> dialog box says that the data context is not set. That's okay because you set the data context in code when you run the app and get a picture.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>Choose the <strong>OK</strong> button.</p>
+<p>Here's the Extensible Application Markup Language (XAML) for the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> after you add the binding:</p>
+<pre><code class="lang-xaml">&lt;TextBlock Grid.Row="1" TextWrapping="Wrap" Text="{Binding DisplayName}" 
+           Style="{StaticResource SubheaderTextBlockStyle}"/&gt;
+</code></pre>
+</li>
+<li><p>Select the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> after the "File name:" <strong>TextBlock</strong>.</p>
+<ol>
+<li>Repeat steps 3-5 to create a data binding for this <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a>.</li>
+<li>Enter "Name" in the <strong>Path</strong> text box and choose <strong>OK</strong>.</li>
+</ol>
+</li>
+<li><p>Select the <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> after the "Path:" <strong>TextBlock</strong>.</p>
+<ol>
+<li>Repeat steps 3-5 to create a data binding for this <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a>.</li>
+<li>Enter "Path" in the <strong>Path</strong> text box and choose <strong>OK</strong>.</li>
+</ol>
+<p>Here's the XAML for the photo info <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> after you add the bindings:</p>
+<pre><code class="lang-xaml">                &lt;StackPanel Margin="20,0,0,0"&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="File name:" 
+                               Style="{StaticResource CaptionTextBlockStyle}"/&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="{Binding Name}" 
+                               Style="{StaticResource BodyTextBlockStyle}" Margin="10,0,0,30"/&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="Path:" 
+                               Style="{StaticResource CaptionTextBlockStyle}"/&gt;
+                    &lt;TextBlock TextWrapping="Wrap" Text="{Binding Path}" 
+                               Style="{StaticResource BodyTextBlockStyle}" Margin="10,0,0,30"/&gt;
+                &lt;/StackPanel&gt;
+</code></pre>
+</li>
+<li><p>Press F5 to build and run the app. Navigate to the photo page. Choose the <strong>Get photo</strong> button to launch the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a>. With bindings in place, file properties are now shown when you select a file.</p>
+<p>Here's what the app looks like when a picture is selected and the text blocks are bound to data.</p>
+<p><img src="images/dn263165.vs2013_photo_with_metadata_cpp(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<h2 id="step-3-save-and-load-state">Step 3: Save and load state</h2>
+<p>In the second tutorial in this series, <a href="hh986968(v=win.10).html" data-linktype="relative-path">Manage app lifecycle and state</a>, you learned how to save and restore the app state. Now that you’ve added a new page to the app, you must save and load the state of the new page, too. For the photo page, you only have to save and restore the currently displayed image file.</p>
+<p>But you can’t just save the path of the file and then re-open it by using that path. When a user uses a <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> to select a file, they implicitly give your app permission to use that file. But if you later try to retrieve the file by using just the path, permission is denied.</p>
+<p>Instead, so that you can preserve access to the file for later use, the <a href="https://msdn.microsoft.com/en-us/library/BR207456" data-linktype="external"><strong>StorageApplicationPermissions</strong></a> class provides two lists where you can store the file and the permissions that were granted when the user opened it with the file picker.</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a>—To store the last 25 files accessed.</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR207457" data-linktype="external"><strong>FutureAccessList</strong></a>—For general storage of up to 1000 files for future access.</li>
+</ul>
+<p>Because you only need access to the last file the user picked, you can use it to restore the page state. For this, the <a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a> fits the requirements.</p>
+<p>When a user picks a file, you add it to the <a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a>. When you add a file to this list, the <strong>MostRecentlyUsedList</strong> returns a token that you use to retrieve the file later. You save this token in the <code>pageState</code> dictionary and use it to retrieve the current image file when you restore the page state.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To save state</strong></p>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, open PhotoPage.xaml.h. (You may have to expand the PhotoPage.xaml node to reveal the two code-behind files underneath it.)</p>
+</li>
+<li><p>In the <code>PhotoPage</code> class, add the following private variable. It declares a variable to hold the token that's returned by the <a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a>.</p>
+<pre><code class="lang-cpp">Platform::String^ mruToken;
+</code></pre>
+</li>
+<li><p>In PhotoPage.xaml.cpp, add following code to the <code>GetPhotoButton_Click</code> event handler as a continuation on the last inner <strong>then</strong> method (whose last statement is <code>this-&gt;DataContext = file</code>). It adds the selected file to the <a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a> and gets the token.</p>
+<pre><code class="lang-cpp">.then([this, file]()
+            {
+                // Add picked file to MostRecentlyUsedList.
+                mruToken = Windows::Storage::AccessCache::StorageApplicationPermissions::MostRecentlyUsedList-&gt;Add(file);
+            })
+</code></pre>
+<p>Here's the code together with the code that surrounds it:</p>
+<pre><code class="lang-cpp"> // Open the file picker.
+    create_task(openPicker-&gt;PickSingleFileAsync()).then(
+        [this](Windows::Storage::StorageFile^ file)
+    {
+        // file is null if user cancels the file picker.
+        if (file != nullptr)
+        {
+            // Open a stream for the selected file.
+            create_task([file]()
+            {
+                return file-&gt;OpenAsync(Windows::Storage::FileAccessMode::Read);
+            }).then([this, file](Windows::Storage::Streams::IRandomAccessStream^ fileStream)
+            {
+                // Set the image source to the selected bitmap.
+                Windows::UI::Xaml::Media::Imaging::BitmapImage^ bitmapImage =
+                    ref new Windows::UI::Xaml::Media::Imaging::BitmapImage();
+
+                bitmapImage-&gt;SetSource(fileStream);
+                displayImage-&gt;Source = bitmapImage;
+                this-&gt;DataContext = file;
+            }).then([this, file]()
+            {
+                // Add picked file to MostRecentlyUsedList.
+                mruToken = Windows::Storage::AccessCache::StorageApplicationPermissions::MostRecentlyUsedList-&gt;Add(file);
+            });
+        }
+    });
+</code></pre>
+</li>
+<li><p>In the <code>PhotoPage::SaveState</code> method, add the following code. It checks whether the token exists, and saves it in the <code>PageState</code> dictionary if it does.</p>
+<pre><code class="lang-cpp">    if (mruToken != nullptr &amp;&amp; !mruToken-&gt;IsEmpty())
+    {
+        e-&gt;PageState-&gt;Insert("mruToken", mruToken);
+    }     
+</code></pre>
+<p>Here's the complete code for the <code>navigationHelper_SaveState</code> method:</p>
+<pre><code class="lang-cpp">void PhotoPage::SaveState(Object^ sender, Common::SaveStateEventArgs^ e){
+    (void) sender;  // Unused parameter
+    (void) e; // Unused parameter
+
+    if (mruToken != nullptr &amp;&amp; !mruToken-&gt;IsEmpty())
+    {
+        e-&gt;PageState-&gt;Insert("mruToken", mruToken);
+    }
+}
+</code></pre>
+</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To load state</strong></p>
+<ol>
+<li><p>In PhotoPage.xaml.cpp, add the following code in the <code>PhotoPage::LoadState</code> method.</p>
+<p>You get the token from the <code>PageState</code> dictionary, and then use it to retrieve the file from the <a href="https://msdn.microsoft.com/en-us/library/BR207458" data-linktype="external"><strong>MostRecentlyUsedList</strong></a> and restore the UI state.</p>
+<pre><code class="lang-cpp">    if (e-&gt;PageState != nullptr &amp;&amp; e-&gt;PageState-&gt;HasKey("mruToken"))
+    {
+        Object^ value = e-&gt;PageState-&gt;Lookup("mruToken");
+        if (value != nullptr)
+        {
+            mruToken = value-&gt;ToString();
+
+            // Open the file via the token that you stored when adding this file into the MRU list::
+            create_task(Windows::Storage::AccessCache::StorageApplicationPermissions::MostRecentlyUsedList-&gt;GetFileAsync(mruToken))
+                .then([this](Windows::Storage::StorageFile^ file)
+            {
+                if (file != nullptr)
+                {
+                    // Open a stream for the selected file-&gt;
+                    //  Windows.Storage-&gt;Streams.IRandomAccessStream fileStream =
+                    create_task(file-&gt;OpenAsync(Windows::Storage::FileAccessMode::Read))
+                        .then([this, file](Windows::Storage::Streams::IRandomAccessStream^ fileStream)
+                    {
+                        // Set the image source to a bitmap.
+                        auto bitmapImage =
+                            ref new Windows::UI::Xaml::Media::Imaging::BitmapImage();
+
+                        bitmapImage-&gt;SetSource(fileStream);
+                        displayImage-&gt;Source = bitmapImage;
+
+                        // Set the data context for the page
+                        this-&gt;DataContext = file;
+                    });
+                }
+            });
+        }
+    }
+</code></pre>
+</li>
+<li><p>Press F5 to build and run the app. Navigate to the photo page, choose the "Get photo" button to launch the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a>, and pick a file. Now, when the app is suspended, terminated, and restored, the image is re-loaded.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Review <a href="hh986968(v=win.10).html" data-linktype="relative-path">Manage app lifecycle and state</a> for instructions about how to suspend, terminate, and restore an app.</p>
+<p>&nbsp;</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Congratulations! You're done with the fourth tutorial, which taught how to use file pickers and data binding in a Windows Store app.</p>
+<h2 id="see-the-code">See the code</h2>
+<p>Did you get stuck, or do you want to check your work? If so, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=327685" data-linktype="external">Hello World (C++)</a> sample on Code Gallery.</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263165(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263165(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263165(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

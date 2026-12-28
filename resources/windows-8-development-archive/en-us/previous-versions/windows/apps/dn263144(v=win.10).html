@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USB devices - Writing apps for USB devices (Windows Store apps using C#/VB/C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a><span class="oa-sep">&rsaquo;</span><span>Communicating with peripheral devices</span><span class="oa-sep">&rsaquo;</span><a href="dn263141(v=win.10).html">Communicating with peripheral devices</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a oa-ancestor" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Enabling and disabling device capabilities</span></li><li><span class="oa-a oa-nolink">Enumerating devices</span></li><li><span class="oa-a oa-ancestor oa-nolink">Communicating with peripheral devices</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn263141(v=win.10).html">Communicating with peripheral devices</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263137(v=win.10).html">3D printing</a></li><li><a class="oa-a" href="dn263143(v=win.10).html">Scanning</a></li><li><a class="oa-a oa-current" href="dn263144(v=win.10).html" aria-current="page">USB devices</a></li><li><a class="oa-a" href="dn264587(v=win.10).html">Bluetooth devices</a></li><li><a class="oa-a" href="dn263140(v=win.10).html">Human Interface Devices (HID)</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Printing</span></li><li><span class="oa-a oa-nolink">Responding to light sensors</span></li><li><span class="oa-a oa-nolink">Detect location</span></li><li><span class="oa-a oa-nolink">Battery and power</span></li><li><span class="oa-a oa-nolink">Maps and directions</span></li><li><span class="oa-a oa-nolink">Accessing content on removable storage</span></li></ul></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Writing apps for USB devices (Windows Store apps using C#/VB/C++)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Windows Runtime in Windows&nbsp;8.1 provides a new namespace: <a href="https://msdn.microsoft.com/en-us/library/Dn278466" data-linktype="external"><strong>Windows.Devices.Usb</strong></a>. By using the namespace, you can write a Windows Store app that talks to a custom USB device. "Custom" in this context means, a peripheral device for which Microsoft does not provide an in-box class driver.</p>
+<p>The <a href="https://go.microsoft.com/fwlink/p/?linkid=224892" data-linktype="external">official USB specification</a> is the industry standard for hardware manufacturers to make USB peripherals designed for PCs. Windows includes in-box class drivers for most of those devices. For devices that do not have an in-box class drivers, users can install the generic in-box Winusb.sys driver provided by Microsoft. If the driver is Winusb.sys, you can easily write accompanying apps that the user can use to talk to the device. In earlier versions of Windows, such apps were desktop apps that were written by using <a href="https://msdn.microsoft.com/en-us/library/Ff540046" data-linktype="external">WinUSB Functions</a>. In Windows&nbsp;8.1, Windows Store apps can be written by using the new <a href="https://msdn.microsoft.com/en-us/library/Dn278466" data-linktype="external"><strong>Windows.Devices.Usb</strong></a> namespace.</p>
+<p><strong>You can use Windows.Devices.Usb, if...</strong></p>
+<ul>
+<li><p>The device driver is the Microsoft-provided Winusb.sys driver. The namespace does not support vendor-supplied device drivers. When you plug in the device, Windows may or may not install that driver automatically, depending on the design of the device. If the driver is not installed automatically, you must do so manually in Device Manager.</p>
+<ol>
+<li>Right-click the device and select <strong>Update Driver Software...</strong>.</li>
+<li>In the wizard, select <strong>Browse my computer for driver software</strong>.</li>
+<li>On the next page, select <strong>Let me pick from a list of device drivers on my computer</strong>.</li>
+<li>On the next page, from the list, select <strong>Universal Serial Bus devices</strong>.</li>
+<li>You should see <strong>WinUsb Device</strong>. Select it and click <strong>Next</strong> to install the driver.</li>
+</ol>
+</li>
+<li><p>You provide the information about your device as device capability declarations in the App Manifest. This allows the app to get associated with the device.</p>
+<p>For more information, see <a href="https://msdn.microsoft.com/en-us/library/Dn303351" data-linktype="external">How to add USB device capabilities to the app manifest</a>.</p>
+</li>
+<li><p>The device belongs to one of device classes supported by the namespace. Note that a custom device can belong to a pre-defined USB device class or its functionality could be defined by the vendor.</p>
+<p><strong>Use the namespace for these USB device class, subclass, and protocol codes:</strong></p>
+<ul>
+<li>CDC control class (class code: 0x02, subclass code: any, protocol code: any)</li>
+<li>Physical class (class code: 0x05, subclass code: any, protocol code: any)</li>
+<li>PersonalHealthcare class (class code: 0x0f, subclass code: 0x00, protocol code: 0x00)</li>
+<li>ActiveSync class (class code: 0xef, subclass code: 0x01, protocol code: 0x01)</li>
+<li>PalmSync class (class code: 0xef, subclass code: 0x01, protocol code: 0x02)</li>
+<li>DeviceFirmwareUpdate class (class code: 0xfe, subclass code: 0x01, protocol code: 0x01)</li>
+<li>IrDA class (class code: 0, subclass code: 0x02, protocol code: 0x00)</li>
+<li>Measurement class (class code: 0xfe, subclass code: 0x03, protocol code: any)</li>
+<li>Vendor-specific class (class code: 0xff, subclass code: any, protocol code: any)</li>
+</ul>
+<p><strong>Do not use the namespace for these USB device classes:</strong></p>
+<p><strong>Note</strong>&nbsp;&nbsp;Instead, use other relevant APIs. These USB device classes are blocked by the namespace to prevent conflict with other APIs. For example, if your device conforms to HID protocol, use <a href="https://msdn.microsoft.com/en-us/library/Dn264174" data-linktype="external"><strong>Windows.Devices.HumanInterfaceDevice</strong></a>.</p>
+<p>&nbsp;</p>
+<ul>
+<li>Audio class (0x01)</li>
+<li>HID class(0x03)</li>
+<li>Image class (0x06)</li>
+<li>Printer class (0x07)</li>
+<li>Mass storage class (0x08)</li>
+<li>Smart card class (0x0B)</li>
+<li>Audio/video class (0x10)</li>
+<li>Wireless controller (such as, wireless USB host/hub) (0xE0)</li>
+</ul>
+</li>
+</ul>
+<p><strong>You should not use Windows.Devices.Usb, if...</strong></p>
+<ul>
+<li>Your app wants to access internal devices. <a href="https://msdn.microsoft.com/en-us/library/Dn278466" data-linktype="external"><strong>Windows.Devices.Usb</strong></a> is designed for accessing peripheral devices. A Windows Store app can access internal USB devices only if it is a privileged app that is explicitly declared by the OEM for that system.</li>
+<li>Your app is a Control Panel app. Apps using the namespace must be per-user apps. The app can communicate with the device but cannot save setting data outside its scope, a functionality required by many Control Panel apps.</li>
+</ul>
+<p>The code examples in this topic show common tasks that your app can perform by using the namespace. The examples are in C#.</p>
+<ul>
+<li>Connect to the USB device</li>
+<li>Send control transfers</li>
+<li>Get device information</li>
+<li>Send or receive interrupt data</li>
+<li>Send or receive bulk data</li>
+<li>Change the interface alternate setting of the device</li>
+<li>Step-by-step tutorial</li>
+<li>Windows Store app sample for accessing USB devices</li>
+</ul>
+<p>For more information about features and limitations, see these <a href="dn263108(v=win.10).html" data-linktype="relative-path">frequently asked questions</a>.</p>
+<h2 id="connect-to-the-usb-device">Connect to the USB device</h2>
+<p>In your app, the first mandatory task is to search the device in the system by providing information that identifies the device, such as the hardware Id, a device interface GUID, or if you are searching by device class information, by providing device subclass or protocol codes. The search can return more than one device. The namespace has been designed to refine your search query with extra information so that the result set is smaller. From that set, you must select the device you want, obtain a reference to it, and open the device for communication.</p>
+<p>This code example demonstrates important calls to search the device and connect to it.</p>
+<pre><code class="lang-csharp"> 
+    var deviceQueryString = UsbDevice.GetDeviceSelector(deviceVid, devicePid, deviceInterfaceClass);
+
+    var myDevices = await Windows.Devices.Enumeration.DeviceInformation.FindAllAsync(deviceQueryString, null);
+    
+    UsbDevice device = await UsbDevice.FromIdAsync(myDevices[0].Id);
+
+    // Device is in use.
+    if (device != null)
+    {
+        MainPage.Current.NotifyUser("Device " + id + " opened", NotifyType.StatusMessage);
+    }
+    else
+    {
+        MainPage.Current.NotifyUser("Unable to open device : " + id, NotifyType.ErrorMessage);
+    }
+</code></pre>
+<h2 id="send-control-transfers">Send control transfers</h2>
+<p>An app sends several control transfers requests that can read (IN transfer) or write (OUT transfer) configuration information or perform device-specific functions defined by the hardware vendor. If the transfer performs a write operation, it's an OUT transfer; a read operation, it's an IN transfer. Regardless of the direction, your app always builds and initiates the request for the transfer.</p>
+<p>This code example shows how to send control transfer that reads information from the device.</p>
+<pre><code class="lang-csharp">    async Task&lt;IBuffer&gt; SendVendorControlTransferInToDeviceRecipientAsync(Byte vendorCommand, UInt32 dataPacketLength)
+    {
+        // Data will be written to this buffer when we receive it
+
+        var buffer = new Windows.Storage.Streams.Buffer(dataPacketLength);
+        
+        UsbSetupPacket setupPacket = new UsbSetupPacket
+        {
+            RequestType = new UsbControlRequestType
+            {
+                Direction = UsbTransferDirection.In,
+                Recipient = UsbControlRecipient.Device.DefaultInterface,
+                ControlTransferType = UsbControlTransferType.Vendor,
+            },
+            Request = vendorCommand,
+            Length = dataPacketLength
+        };
+
+        return await device.SendControlInTransferAsync(initSetupPacket, buffer);
+    }
+</code></pre>
+<h2 id="get-device-information">Get device information</h2>
+<p>A USB device provides information about itself in data structures called USB descriptors. The namespace provides classes that you can use to get various USB descriptors by simply accessing property values.</p>
+<p>This code example shows how to get the USB device descriptor.</p>
+<pre><code class="lang-csharp">public String GetDeviceDescriptorAsString()
+{
+    String content = null;
+        
+    var deviceDescriptor = DeviceList.Current.CurrentDevice.DeviceDescriptor;
+
+    content = "Device Descriptor\n"
+        + "\nUsb Spec Number : 0x" + deviceDescriptor.BcdUsb.ToString("X4", NumberFormatInfo.InvariantInfo)
+        + "\nMax Packet Size (Endpoint 0) : " + deviceDescriptor.MaxPacketSize0.ToString("D", NumberFormatInfo.InvariantInfo)
+        + "\nVendor ID : 0x" + deviceDescriptor.IdVendor.ToString("X4", NumberFormatInfo.InvariantInfo)
+        + "\nProduct ID : 0x" + deviceDescriptor.IdProduct.ToString("X4", NumberFormatInfo.InvariantInfo)
+        + "\nDevice Revision : 0x" + deviceDescriptor.BcdDeviceRevision.ToString("X4", NumberFormatInfo.InvariantInfo)
+        + "\nNumber of Configurations : " + deviceDescriptor.NumberOfConfigurations.ToString("D", NumberFormatInfo.InvariantInfo);
+
+    return content;
+}
+</code></pre>
+<h2 id="send-or-receive-interrupt-data">Send or receive interrupt data</h2>
+<p>Your app can write or read data from interrupt endpoints. This involves registering an event handler. Each time the device generates an interrupt, data associated with the interrupt is read into the interrupt endpoint. At that time, the event handler is invoked and your app can access data.</p>
+<p>This code example shows how to get interrupt data.</p>
+<pre><code class="lang-csharp">    void RegisterForInterruptEvent(UsbDevice CurrentDevice, 
+                       UInt32 pipeIndex)
+    {
+        if (!registeredInterrupt)
+        {
+        // Search for the correct pipe that has the specified endpoint number
+        var interruptInPipe = CurrentDevice.DefaultInterface.InterruptInPipes[(int) pipeIndex];
+
+        registeredInterrupt = true;
+        registeredInterruptPipeIndex = pipeIndex;
+
+        TypedEventHandler&lt;UsbInterruptInPipe, UsbInterruptInEventArgs&gt; interruptEventHandler = 
+            new TypedEventHandler&lt;UsbInterruptInPipe, UsbInterruptInEventArgs&gt;(this.OnGeneralInterruptEvent);
+
+        interruptInPipe.DataReceived += interruptEventHandler;
+
+        }
+    }
+
+    void UnregisterFromInterruptEvent(UsbDevice CurrentDevice)
+    {
+        if (registeredInterrupt)
+        {
+        // Search for the correct pipe that we know we used to register events
+        var interruptInPipe =CurrentDevice.DefaultInterface.InterruptInPipes[(int)registeredInterruptPipeIndex];
+        interruptInPipe.DataReceived -= interruptEventHandler;
+
+        registeredInterrupt = false;
+        }
+    }
+
+    async void OnGeneralInterruptEvent(UsbInterruptInPipe sender, UsbInterruptInEventArgs eventArgs)
+    {
+        numInterruptsReceived++;
+
+        // The data from the interrupt
+        IBuffer buffer = eventArgs.InterruptData;
+
+        // Create a DispatchedHandler for the because we are interracting with the UI directly and the
+        // thread that this function is running on may not be the UI thread; if a non-UI thread modifies
+        // the UI, an exception is thrown
+
+        await rootPage.Dispatcher.RunAsync(
+        CoreDispatcherPriority.Normal,
+        new DispatchedHandler(() =&gt;
+        {
+            MainPage.Current.NotifyUser(
+            "Number of interrupt events received: " + numInterruptsReceived.ToString()
+            + "\nReceived " + buffer.Length.ToString() + " bytes",
+            NotifyType.StatusMessage);
+        }));
+
+    }
+
+</code></pre>
+<h2 id="send-or-receive-bulk-data">Send or receive bulk data</h2>
+<p>Your app can send or receive large amounts of data through bulk transfers. Bulk data can take long time to complete depending on the traffic on the bus. However, data delivery is guaranteed.</p>
+<p>Your app can initiate these transfers and even modify the way the data buffer is sent or received by setting various policy properties.</p>
+<p>By using the <strong>cancellationTokenSource</strong>, you can cancel pending requests. After those requests are canceled, the app receives an OperationCanceled exception. For more information, see <a href="https://msdn.microsoft.com/library/dd997364.aspx" data-linktype="external">Cancellation in managed threads</a>.</p>
+<p>This code example shows how to write data to the device by using bulk transfer.</p>
+<pre><code class="lang-csharp">    async void BulkWriteAsync(UsbDevice CurrentDevice, UInt32 bulkPipeIndex, UInt32 bytesToWrite)
+    {
+        var arrayBuffer = new Byte[bytesToWrite];
+
+        var stream = CurrentDevice.DefaultInterface.BulkOutPipes[(int) bulkPipeIndex].OutputStream;
+
+        //Initialize the buffer. Not shown.
+
+        var writer = new DataWriter(stream);
+        writer.WriteBytes(arrayBuffer);
+
+        runningWriteTask = true;
+
+        UInt32 bytesWritten = await writer.StoreAsync().AsTask(cancellationTokenSource.Token);
+
+        runningWriteTask = false;
+
+        totalBytesWritten += bytesWritten;
+    }
+</code></pre>
+<h2 id="change-the-interface-alternate-setting-of-the-device">Change the interface alternate setting of the device</h2>
+<p>USB devices are configured such that the endpoint buffers (that hold transfer data) are grouped in <em>alternate settings</em>. The device can have many settings but only one can be active at a time. Data transfers can take place to or from the endpoints of the active setting. If the app wants to use other endpoints, it can change the setting and endpoints of that setting become available for transfers.</p>
+<p>This code example shows how to get the active setting and select an alternate setting.</p>
+<pre><code class="lang-csharp">    async void SetInterfaceSetting(UsbDevice CurrentDevice, Byte settingNumber)
+    {
+
+        var interfaceSetting = CurrentDevice.DefaultInterface.InterfaceSettings[settingNumber];
+
+        await interfaceSetting.SelectSettingAsync();
+
+        MainPage.Current.NotifyUser("Interface Setting is set to " + settingNumber, NotifyType.StatusMessage);
+
+    }
+
+    void GetInterfaceSetting(UsbDevice CurrentDevice)
+    {
+        var interfaceSettings = CurrentDevice.DefaultInterface.InterfaceSettings;
+
+        foreach(UsbInterfaceSetting interfaceSetting in interfaceSettings)
+        {
+            if (interfaceSetting.Selected)
+            {
+                Byte interfaceSettingNumber = interfaceSetting.InterfaceDescriptor.AlternateSettingNumber;
+
+                MainPage.Current.NotifyUser("Interface setting:" + interfaceSettingNumber.ToString("D", NumberFormatInfo.InvariantInfo), 
+                NotifyType.StatusMessage);
+
+                break;
+            }
+        }
+    }
+</code></pre>
+<h2 id="step-by-step-tutorial">Step-by-step tutorial</h2>
+<p>For step-by-step instructions about using these APIs to perform common tasks for communicating with a USB device, see <a href="https://msdn.microsoft.com/en-us/library/Dn312121" data-linktype="external">Talking to USB devices, start to finish (Windows Store app)</a>.</p>
+<h2 id="windows-store-app-sample-for-accessing-usb-devices">Windows Store app sample for accessing USB devices</h2>
+<p>Get started on writing a Windows Store app by studying these Windows Store app samples for USB.</p>
+<ul>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=309716" data-linktype="external">Custom USB device access sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=309716" data-linktype="external">USB CDC Control sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=309716" data-linktype="external">Firmware Update USB Device sample</a></li>
+</ul>
+<p>.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263144(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263144(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263144(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

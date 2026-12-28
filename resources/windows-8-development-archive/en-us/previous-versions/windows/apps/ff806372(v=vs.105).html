@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to test app state changes for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="hh202933(v=vs.105).html">How to test apps that use location data for Windows Phone 8</a></li><li><a class="oa-a" href="hh202936(v=vs.105).html">How to test apps that use the accelerometer for Windows Phone 8</a></li><li><a class="oa-a" href="hh394014(v=vs.105).html">How to test region settings in the emulator for Windows Phone 8</a></li><li><a class="oa-a" href="gg180729(v=vs.105).html">How to test apps that use the photo chooser or camera capture task for Windows Phone 8</a></li><li><a class="oa-a" href="gg588379(v=vs.105).html">How to test copy-and-paste in the emulator for Windows Phone 8</a></li><li><a class="oa-a" href="gg588380(v=vs.105).html">Frame rate counters in the emulator for Windows Phone 8</a></li><li><a class="oa-a" href="dn168930(v=vs.105).html">Unit testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj206953(v=vs.105).html">Simulation Dashboard for Windows Phone 8</a></li><li><a class="oa-a" href="gg442300(v=vs.105).html">How to create screenshots for the Store for Windows Phone 8</a></li><li><a class="oa-a oa-current" href="ff806372(v=vs.105).html" aria-current="page">How to test app state changes for Windows Phone 8</a></li><li><a class="oa-a" href="hh487168(v=vs.105).html">How to test a localized app for Windows Phone 8</a></li><li><a class="oa-a" href="jj585401(v=vs.105).html">How to test the retail version of your app for Windows Phone 8</a></li><li><a class="oa-a" href="hh202934(v=vs.105).html">Windows Phone Application Analysis for Windows Phone 8</a></li><li><a class="oa-a" href="hh394032(v=vs.105).html">Windows Phone Store Test Kit for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to test app state changes for Windows Phone 8</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>A Windows Phone app can transition from an active state to a dormant state to a tombstoned state. We recommend that you test these state transitions in your app. For information about app states on Windows Phone, see <a href="ff817008(v=vs.105).html" data-linktype="relative-path">App activation and deactivation for Windows Phone 8</a>.</p>
+<p>This topic describes how debugging works when the app changes state. It also describes how to force an app to change states for debugging purposes.</p>
+<p>This topic contains the following sections.</p>
+<ul>
+<li><a href="">How debugging works when the app changes state</a></li>
+<li><a href="">To force an app to change state for debugging purposes</a></li>
+<li><a href="">To specify whether the app is tombstoned when deactivated</a></li>
+<li>Related Topics</li>
+</ul>
+<h2 id="how-debugging-works-when-the-app-changes-state">How debugging works when the app changes state</h2>
+<p>With Visual Studio 2012 you can debug an app across state changes in a single debugging session. This section describes the debugging behavior of the app when a deactivated app enters a dormant state or is tombstoned.</p>
+<ul>
+<li><p>If you press the Start button while the app is being debugged, the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.shell.phoneapplicationservice.deactivated(v=VS.105)" data-linktype="external">Deactivated</a> event handler is invoked. If after pressing the Start button, you press the Back button, the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.shell.phoneapplicationservice.activated(v=VS.105)" data-linktype="external">Activated</a> event handler is invoked.</p>
+<p>You can specify whether you want the app to enter a dormant state or be tombstoned when the Deactivated event occurs. For more information, see the procedure To specify whether the app is tombstoned when deactivated in this topic.</p>
+</li>
+<li><p>If you press the Back button while the app is being debugged, the app exits. The <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.shell.phoneapplicationservice.deactivated(v=VS.105)" data-linktype="external">Deactivated</a> and <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.shell.phoneapplicationservice.activated(v=VS.105)" data-linktype="external">Activated</a> event handlers are not invoked.</p>
+</li>
+<li><p>The breakpoint hit count is maintained only until the app is deactivated.</p>
+</li>
+<li><p>The first app running in the debugger will be tombstoned and then will exit if you launch a second Windows Phone app from another instance of Visual Studio.</p>
+</li>
+</ul>
+<h2 id="to-force-an-app-to-change-state-for-debugging-purposes">To force an app to change state for debugging purposes</h2>
+<ol>
+<li><p>In Visual Studio 2012, start an app by pressing F5 or selecting <strong>Start Debugging</strong>.</p>
+</li>
+<li><p>Deactivate the app by pressing the Start button or by opening a launcher or chooser.</p>
+<p>When the app is deactivated and enters either a dormant or tombstoned state, the debugging session remains alive although the process is no longer running. No debugging operations are available except <strong>End Debugging</strong> or Shift+F5.</p>
+</li>
+<li><p>Press the Back button or return from the launcher or chooser to reactivate the app.</p>
+<p>When the app is reactivated, the debugger attaches to the reactivated process and all debugging operations are available.</p>
+</li>
+</ol>
+<h2 id="to-specify-whether-the-app-is-tombstoned-when-deactivated">To specify whether the app is tombstoned when deactivated</h2>
+<ol>
+<li><p>In Visual Studio 2012, select the project, click the <strong>PROJECT</strong> menu, and then click <strong>&lt;Project name&gt; Properties</strong>.</p>
+</li>
+<li><p>For a Windows Phone project, in the <strong>Project Designer</strong>, click the <strong>Debug</strong> page.</p>
+<p>-or-</p>
+<p>For an XNA Framework Windows Phone Game project, in the <strong>Project Designer</strong>, click the <strong>XNA Game Studio</strong> page</p>
+</li>
+<li><p>Check the <strong>Tombstone upon deactivation while debugging</strong> check box if you want the app to be tombstoned when it’s deactivated. Deselect the check box if you want the app to go into a dormant state when it’s deactivated. The following image shows the check box in a Windows&nbsp;Phone project.</p>
+<p><img src="images/ff806372.ap_con_debugstatechanges(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<h2 id="see-also">See Also</h2>
+<h4 id="other-resources">Other Resources</h4>
+<p><a href="ff402572(v=vs.105).html" data-linktype="relative-path">Debugging apps for Windows Phone 8</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff806372(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff806372(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/ff806372(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

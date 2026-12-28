@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 4: Layout and orientation (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a><span class="oa-sep">&rsaquo;</span><a href="dn631758(v=win.10).html">Create your first Windows Store app using JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><ul class="oa-lvl"><li><a class="oa-a" href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a></li><li><a class="oa-a oa-ancestor" href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn631758(v=win.10).html">Create your first Windows Store app using JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="hh986964(v=win.10).html">Part 1: Create a &quot;Hello, world&quot; app (HTML)</a></li><li><a class="oa-a" href="hh986966(v=win.10).html">Part 2: Manage app lifecycle and state (HTML)</a></li><li><a class="oa-a" href="jj663505(v=win.10).html">Part 3: PageControl objects and navigation (HTML)</a></li><li><a class="oa-a oa-current" href="jj841108(v=win.10).html" aria-current="page">Part 4: Layout and orientation (HTML)</a><ul class="oa-lvl"><li><a class="oa-a" href="jj841107(v=win.10).html">Part 4 complete code (HTML)</a></li></ul></li><li><a class="oa-a" href="jj856913(v=win.10).html">Part 5: File access and pickers (HTML)</a></li></ul></li><li><a class="oa-a" href="dn631759(v=win.10).html">Create your first Windows Phone Store app using JavaScript</a></li><li><a class="oa-a" href="hh465037(v=win.10).html">Roadmap for Windows Runtime apps using JavaScript</a></li></ul></li><li><a class="oa-a" href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a></li><li><a class="oa-a" href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a></li><li><a class="oa-a" href="br211384(v=win.10).html">Build a Universal Windows 8 app</a></li><li><a class="oa-a" href="hh465051(v=win.10).html">Download, build, and run the Windows SDK samples</a></li></ul></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Part 4: Layout and orientation (HTML)</h1>
+
+					<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>The UI design for your Windows Store app is about organizing and presenting content to your users, and providing commands that enable your users to act on the content. UI design includes the organization of pages in the app, the navigation between pages, and the layout of content and commands on each page.</p>
+<p>In this tutorial, we go over the basics of creating a user interface in HTML and Cascading Style Sheets (CSS). To learn these basics, you create a simple photo viewer that lets users pick an image from their Pictures Library and then shows the image and some info about the image file. For this tutorial, we start from scratch with a new app.</p>
+<p><strong>Tip</strong>&nbsp;&nbsp;</p>
+<p>If you want to skip the tutorial and go straight to the code, see <a href="https://go.microsoft.com/fwlink/p/?linkid=259141" data-linktype="external">Getting started with JavaScript: Complete code for the tutorial series</a>.</p>
+<p>&nbsp;</p>
+<h2 id="before-you-start">Before you start...</h2>
+<ul>
+<li>This is the fourth tutorial in a series. Before you start, read <a href="hh986964(v=win.10).html" data-linktype="relative-path">Part 1: Create a "Hello, world!" app</a>, <a href="hh986966(v=win.10).html" data-linktype="relative-path">Part 2: Manage app lifecycle and state</a>, and <a href="jj663505(v=win.10).html" data-linktype="relative-path">Part 3: PageControl objects and navigation</a>.</li>
+<li>You can see the complete code for this tutorial in <a href="jj841107(v=win.10).html" data-linktype="relative-path">Part 4 complete code</a>.</li>
+</ul>
+<h2 id="step-1-create-a-new-navigation-app-in-visual-studio">Step 1: Create a new Navigation App in Visual Studio</h2>
+<p>Let's create a new app named <code>PhotoAppSample</code> that uses the <strong>Navigation App</strong> template. Here's how:</p>
+<ol>
+<li><p>Launch Microsoft Visual Studio Express&nbsp;2013 for Windows.</p>
+</li>
+<li><p>From the <strong>File</strong> menu, select <strong>New Project</strong>.</p>
+<p>The <strong>New Project</strong> dialog appears.</p>
+</li>
+<li><p>In the left pane, expand <strong>Installed</strong>, then expand <strong>Templates</strong>, then expand <strong>JavaScript</strong> and select the <strong>Windows Store</strong> template type. (If you’re using Visual Studio 2013 with Update 2 or later, expand <strong>JavaScript &gt; Store Apps</strong> and select the <strong>Windows Apps</strong> template type.) The dialog's center pane displays a list of project templates for JavaScript.</p>
+</li>
+<li><p>In the center pane, select the <strong>Navigation App</strong> template.</p>
+</li>
+<li><p>In the <strong>Name</strong> text box, type "PhotoAppSample".</p>
+</li>
+<li><p>Clear the <strong>Create directory for solution</strong> check box.</p>
+<p><img src="images/jj841108.js_tut_4_newproj(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Click <strong>OK</strong> to create the project.</p>
+<p>Visual Studio creates your project and displays it in the <strong>Solution Explorer</strong>.</p>
+<p><img src="images/jj841108.js_tut_4_solutionstart(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Run the app.</p>
+<p><img src="images/jj841108.js_tut_4_app1(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<h2 id="step-2-add-controls-and-content">Step 2: Add controls and content</h2>
+<ol>
+<li><p>In <strong>Solution Explorer</strong>, double-click home.html to open it.</p>
+</li>
+<li><p>Switch to the light style sheet. Replace this reference to the dark style sheet:</p>
+<pre><code class="lang-html">    &lt;!-- WinJS references --&gt;
+    &lt;link href="//Microsoft.WinJS.2.0/css/ui-dark.css" rel="stylesheet" /&gt;
+</code></pre>
+<p>With this one:</p>
+<pre><code class="lang-html">    &lt;!-- WinJS references --&gt;
+    &lt;link href="//Microsoft.WinJS.2.0/css/ui-light.css" rel="stylesheet" /&gt;
+</code></pre>
+</li>
+<li><p>Change the page title to "Photo app sample".</p>
+<pre><code class="lang-html">&lt;body&gt;
+    &lt;!-- The content that will be loaded and displayed. --&gt;
+    &lt;div class="fragment homepage"&gt;
+        &lt;header aria-label="Header content" role="banner"&gt;
+            &lt;button data-win-control="WinJS.UI.BackButton"&gt;&lt;/button&gt;
+            &lt;h1 class="titlearea win-type-ellipsis"&gt;
+                &lt;span class="pagetitle"&gt;Photo app sample&lt;/span&gt;
+            &lt;/h1&gt;
+        &lt;/header&gt;
+        &lt;section aria-label="Main content" role="main"&gt;
+            &lt;p&gt;Content goes here.&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+</code></pre>
+</li>
+<li><p>Replace the content of the main section with elements for selecting and displaying an image and info about the image. Create these elements:</p>
+<ul>
+<li>A <a href="https://msdn.microsoft.com/en-us/library/ms535240" data-linktype="external"><strong>div</strong></a> element for containing everything.</li>
+<li>A <a href="https://msdn.microsoft.com/en-us/library/ms535211" data-linktype="external"><strong>button</strong></a> for selecting a photo.</li>
+<li>A <a href="https://msdn.microsoft.com/en-us/library/ms535240" data-linktype="external"><strong>div</strong></a> element for displaying the name of the image.</li>
+<li>A <a href="https://msdn.microsoft.com/en-us/library/ms535240" data-linktype="external"><strong>div</strong></a> element for containing the image and its info (we'll use this container to help with formatting later).</li>
+<li>An <a href="https://msdn.microsoft.com/en-us/library/ms535259" data-linktype="external"><strong>img</strong></a> element for displaying the image.</li>
+<li>Another <a href="https://msdn.microsoft.com/en-us/library/ms535240" data-linktype="external"><strong>div</strong></a> element for containing the image info (again, we'll use this container to help with formatting later).</li>
+<li>Three labels for identifying the image info</li>
+<li>Three <a href="https://msdn.microsoft.com/en-us/library/ms535240" data-linktype="external"><strong>div</strong></a> elements for displaying the image info.</li>
+</ul>
+<p>Here's the updated markup:</p>
+<pre><code class="lang-javascript">&lt;body&gt;
+    &lt;!-- The content that will be loaded and displayed. --&gt;
+    &lt;div class="fragment homepage"&gt;
+        &lt;header aria-label="Header content" role="banner"&gt;
+            &lt;button data-win-control="WinJS.UI.BackButton"&gt;&lt;/button&gt;
+            &lt;h1 class="titlearea win-type-ellipsis"&gt;
+                &lt;span class="pagetitle"&gt;Photo app sample&lt;/span&gt;
+            &lt;/h1&gt;
+        &lt;/header&gt;
+        &lt;section aria-label="Main content" role="main"&gt;
+            &lt;div id="contentGrid"&gt;
+                &lt;button id="getPhotoButton"&gt;Get photo&lt;/button&gt;
+                &lt;div id="imageName" class="pageSubheader"&gt;Image name&lt;/div&gt;
+
+                &lt;div id="imageGrid"&gt;
+                    &lt;img id="displayImage" src="#"  /&gt;
+                    &lt;div id="imageInfoContainer"&gt;
+                        &lt;label for="fileName"&gt;File name:&lt;/label&gt;
+                        &lt;div id="fileName"&gt;File name&lt;/div&gt;
+                        &lt;label for="path"&gt;Path:&lt;/label&gt;
+                        &lt;div id="path"&gt;Path&lt;/div&gt;
+                        &lt;label for="dateCreated"&gt;Date created:&lt;/label&gt;
+                        &lt;div id="dateCreated"&gt;Date created&lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+</code></pre>
+</li>
+<li><p>Run the app.</p>
+<p><img src="images/jj841108.js_tut_4_app2(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>It doesn't look like much yet. In the next steps, you arrange the elements in a grid layout.</p>
+</li>
+</ol>
+<h2 id="step-3-define-the-main-content-grid">Step 3: Define the main content grid</h2>
+<p>In the past, it was common to use HTML tables for page layout. CSS now provides the <a href="https://msdn.microsoft.com/en-us/library/Hh673533" data-linktype="external">Grid layout</a> and the <a href="https://msdn.microsoft.com/en-us/library/Hh673531" data-linktype="external">Flexible box ("Flexbox")</a> layout. These layout systems provide more features and are more flexible than traditional HTML tables.</p>
+<p>In this tutorial, we use the grid layout. The grid layout lets you align elements in columns and rows.</p>
+<p>To create a grid layout, you create a container element (such as a <a href="https://msdn.microsoft.com/en-us/library/ms535240" data-linktype="external"><strong>div</strong></a>) and set its display property to "-ms-grid"</p>
+<pre><code class="lang-html">&lt;div style="border: 1px solid gray; width: 800px; display: -ms-grid"&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray;"&gt;Child element 1&lt;/p&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray;"&gt;Child element 2&lt;/p&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray;"&gt;Child element 3&lt;/p&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray;"&gt;Child element 4&lt;/p&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray;"&gt;Child element 5&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Next, you specify the tracks (columns and rows) in the grid layout. You use the <a href="https://msdn.microsoft.com/en-us/library/Hh466340" data-linktype="external"><strong>-ms-grid-columns</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh466350" data-linktype="external"><strong>-ms-grid-rows</strong></a> properties to specify the number and size of columns and rows. You can size columns and rows (collectively referred to as <em>tracks</em>) using any of the following:</p>
+<ul>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=204719" data-linktype="external">Standard length units</a>, such as pixels</li>
+<li>A percentage of the object's width (for columns) or height (for rows)</li>
+<li>The <strong>auto</strong> keyword, indicating that the width of the column or height of the row is sized based on the items inside it</li>
+<li>The <strong>min-content</strong> keyword, indicating that the minimum width or height of any child elements is used as the width or height</li>
+<li>The <strong>max-content</strong> keyword, indicating that the maximum width or height of any child elements is used as the width or height</li>
+<li>The <strong>minmax(<em><strong>a</strong></em>,</strong> <em>b</em>**)** keyword, indicating that the width or height is between <em>a</em> and <em>b</em>, as available space allows</li>
+<li>Fraction units (fr), indicating that the available space should be divided among the columns or rows according to their fraction values.</li>
+</ul>
+<p>This example uses pixels, the <strong>auto</strong> keyword, and fractional units to set the size of columns and rows in the grid.</p>
+<pre><code class="lang-html">&lt;div style="border: 1px solid gray; width: 800px; display: -ms-grid
+            -ms-grid-columns: auto 100px 1fr 2fr; 
+            -ms-grid-rows: 50px auto"&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray;"&gt;Child element 1&lt;/p&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray;"&gt;Child element 2&lt;/p&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray;"&gt;Child element 3&lt;/p&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray;"&gt;Child element 4&lt;/p&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray;"&gt;Child element 5&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<p>This grid has four columns, and each column appears as described here:</p>
+<ul>
+<li>Column 1 (<strong>auto</strong> keyword): The column is fitted to the content in the column.</li>
+<li>Column 2 ("100px"): The column is 100 pixels wide.</li>
+<li>Column 3 ("1fr"): The column takes up one fraction unit of the remaining space.</li>
+<li>Column 4 ("2fr"): the column takes up two fraction units of the remaining space.</li>
+</ul>
+<p>Because there are three total fraction units in this grid, Column 3 is allotted 1 fraction unit divided by 3 fraction units—or 1/3—of the remaining space. Column 4 is allotted 2/3 of the remaining space.</p>
+<p>Similarly, this grid has two rows, and each row appears as described here:</p>
+<ul>
+<li>Row 1 ("50px"): The row is 50 pixels tall.</li>
+<li>Row 2 (<strong>auto</strong> keyword): The row is fitted to the content in the row.</li>
+</ul>
+<p>To position child items in the grid, you use the <a href="https://msdn.microsoft.com/en-us/library/Hh466324" data-linktype="external"><strong>-ms-grid-column</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh466346" data-linktype="external"><strong>-ms-grid-row</strong></a> properties to specify the column and row of each item.</p>
+<pre><code class="lang-html">&lt;div style="border: 1px solid gray; width: 800px; display: -ms-grid; 
+            -ms-grid-columns: auto 100px 1fr 2fr; 
+            -ms-grid-rows: 50px auto"&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray; 
+                -ms-grid-column: 1; 
+                -ms-grid-row: 1"&gt;Child element 1&lt;/p&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray; 
+                -ms-grid-column: 2; 
+                -ms-grid-row: 1"&gt;Child element 2&lt;/p&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray; 
+                -ms-grid-column: 3; 
+                -ms-grid-row: 1"&gt;Child element 3&lt;/p&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray; 
+                -ms-grid-column: 4; 
+                -ms-grid-row: 1"&gt;Child element 4&lt;/p&gt;
+    &lt;p style="margin: 2px; border: 1px solid gray; 
+                -ms-grid-column: 1; 
+                -ms-grid-row: 2"&gt;Child element 5&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<p><img src="images/jj841108.js_tut_4_grid(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Now that you understand the basics of using a grid layout, let's update our app to use a grid layout.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To define the main content grid</strong></p>
+<ol>
+<li><p>In the <strong>Solution Explorer</strong>, double-click home.css to open it. The first style in the file, <code>.homepage section[role=main]</code>, defines a margin for the main section. Let's remove the margin setting and leave the style blank for now.</p>
+<pre><code>.homepage section[role=main] {
+
+}
+</code></pre>
+</li>
+<li><p>Let's set up the primary grid container. Your home.html contains a <a href="https://msdn.microsoft.com/en-us/library/Hh453133" data-linktype="external"><strong>div</strong></a> element named <code>contentGrid</code>. This will be our top-level grid.</p>
+<p>Open your home.css file and create a style for <code>contentGrid</code> just after the style for <code>.homepage section[role=main]</code>. Set its display property to <strong>-ms-grid</strong> and give it a single column and three rows. Set the first row to 50 pixels, the second row to 70 pixels, and the third row to <strong>auto</strong>. Give it top margin of 20 pixels and a left and right margin of 120 pixels.</p>
+<pre><code>#contentGrid {
+    display: -ms-grid; 
+    -ms-grid-rows: 50px 70px auto; 
+    margin: 20px 120px 0px 120px;
+}
+</code></pre>
+</li>
+<li><p>Our content grid contains three elements: <code>getPhotoButton</code>, <code>imageName</code>, and <code>imageContainer</code>. Define styles for them that put them in the first, second, and third row of the content grid.</p>
+<p>While we're updating the <code>getPhotoButton</code> style, let's give it a height of 20 pixels.</p>
+<pre><code>#getPhotoButton {
+    -ms-grid-row: 1;
+    width: 120px;
+    height: 20px;
+}
+
+#imageName {
+    -ms-grid-row: 2;
+}
+
+#imageGrid {
+    -ms-grid-row: 3; 
+}
+</code></pre>
+</li>
+<li><p>Define a style for the <code>pageSubheader</code> class.</p>
+<pre><code>.pageSubheader {
+    font-family: 'Segoe UI Light';
+    font-size: 20px;
+    vertical-align: bottom;
+    margin: 0px 0px 40px 0px;
+}
+</code></pre>
+</li>
+<li><p>Run the app.</p>
+<p><img src="images/jj841108.js_tut_4_app3(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<p>We defined a main content grid. Our content is now divided into three rows. If you could see the outlines of the rows, they'd look something like this.</p>
+<p><img src="images/jj841108.js_tut_4_app3_guidelines(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h2 id="step-4-define-the-layout-for-the-rest-of-the-page">Step 4: Define the layout for the rest of the page</h2>
+<p>Now that we've created the main content grid, let's finish laying out the rest of the app.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To define the layout for the rest of the page</strong></p>
+<ol>
+<li><p>Define a grid for the image and accompanying image info. Open home.css and update the style that you created for <code>imageGrid</code> in the last step. Make <code>imageGrid</code> a two-column grid. Set each column width to <strong>auto</strong>.</p>
+<pre><code>#imageGrid {
+    -ms-grid-row: 3; 
+    display: -ms-grid;
+    -ms-grid-columns: auto auto;
+}
+</code></pre>
+</li>
+<li><p>After the style for <code>imageGrid</code>, create a style for the <code>displayImage</code> element. Make it appear in the first column of the <code>imageGrid</code>, set its <a href="https://msdn.microsoft.com/en-us/library/Hh996995" data-linktype="external"><strong>width</strong></a> to 375 pixels and its <a href="https://msdn.microsoft.com/en-us/library/Hh996908" data-linktype="external"><strong>max-height</strong></a> to 375 pixels, give it a black border, and set its background color to "gray".</p>
+<pre><code>#displayImage {
+    -ms-grid-column: 1;
+    width: 375px;
+    max-height: 375px; 
+    border: 1px solid black;
+    background-color: gray; 
+
+}
+</code></pre>
+</li>
+<li><p>Create a style for the <code>imageInfoContainer</code> element. Make it appear in the second column of the <code>imageGrid</code> and give it a left margin of 20 pixels.</p>
+<pre><code>#imageInfoContainer {
+    -ms-grid-column: 2;
+    margin-left: 20px; 
+}
+</code></pre>
+</li>
+<li><p>Create a style for the <a href="https://msdn.microsoft.com/en-us/library/Hh453133" data-linktype="external"><strong>div</strong></a> elements inside the <code>imageInfoContainer</code> element. Give them a 20-pixel left margin, a 40-pixel bottom margin, set their width to 400 pixels, and set their <a href="https://msdn.microsoft.com/en-us/library/Hh996996" data-linktype="external"><strong>word-wrap</strong></a> to "break-word".</p>
+<pre><code>#imageInfoContainer &gt; div {
+    margin-left: 20px;
+    margin-bottom: 40px;
+    width: 400px; 
+    word-wrap: break-word;
+}
+</code></pre>
+</li>
+<li><p>Run the app.</p>
+<p><img src="images/jj841108.js_tut_4_app4(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<h2 id="step-5-adapt-the-page-layout-to-different-orientations-and-views">Step 5: Adapt the page layout to different orientations and views</h2>
+<p>So far, you've designed the app to be viewed full screen in the landscape orientation. But a Windows Store app must adapt to different orientations and layouts. Here, we see how you can make your app look good in any resolution or orientation.</p>
+<p>The easiest way to see what your app looks like in different views is to use Blend for Microsoft Visual Studio&nbsp;2013. Blend provides a visual designer that makes it easy to preview and modify your UI. Let's give it a try.</p>
+<ol>
+<li>Launch Blend.</li>
+<li>On the <strong>File</strong> menu, select <strong>Open Project/Solution</strong>.</li>
+<li>In the <strong>Open Project</strong> dialog box, go to the location that contains your PhotoAppSample app and select the solution file, and then click <strong>Open</strong>.</li>
+</ol>
+<p>As you can see, the Blend environment looks quite a bit different from Microsoft Visual Studio.</p>
+<p><img src="images/jj841108.js_tut_4_blend1(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Let's take a high-level look at the Blend workspace. We'll start at the center of the workspace.</p>
+<p><img src="images/jj841108.js_tut_4_blend_artboard(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The majority of the center panel displays the <em>artboard</em>. The artboard is where you perform most visual layout tasks. Notice that the application area is framed by a virtual tablet device.</p>
+<p>Below the artboard is your HTML and CSS code. The current view (called the <strong>Split</strong> view) displays both code and the artboard. You can switch between the different views (<strong>Design</strong>, <strong>Code</strong>, and <strong>Split</strong> ) by clicking the buttons in the upper-right corner of the artboard panel:</p>
+<p><img src="images/jj841108.js_tut_4_blend_artboardswitcher(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Now let's take a look at some of the panels that surround the center workspace.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Panel</th>
+<th>Image</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Projects</strong></td>
+<td><p><img src="images/jj841108.js_tut_4_blend_projects(en-us,win.10).png" data-linktype="relative-path"></p></td>
+<td><p>The upper-left corner of the workspace contains the <strong>Projects</strong> panel.</p>
+<p>The <strong>Projects</strong> panel is similar to the <strong>Solution Explorer</strong> in Visual Studio. You can use it to open files and add new items.</p></td>
+</tr>
+<tr class="even">
+<td><strong>Live DOM</strong></td>
+<td><p><img src="images/jj841108.js_tut_4_blend_livedompanel(en-us,win.10).png" data-linktype="relative-path"></p></td>
+<td><p>Below the <strong>Projects</strong> panel is the <strong>Live DOM</strong> panel.</p>
+<p>The <strong>Live DOM</strong> panel shows the structure of the app that you’re designing and lets you select elements that you want to style. More important, the <strong>Live DOM</strong> view automatically and dynamically updates as the state of the app changes, including changes to elements declared in the HTML markup and elements that are dynamically generated.</p></td>
+</tr>
+<tr class="odd">
+<td><p><strong>CSS Properties</strong></p></td>
+<td><p><img src="images/jj841108.js_tut_4_blend_csspropertiespanel(en-us,win.10).png" data-linktype="relative-path"></p></td>
+<td><p>The <strong>CSS Properties</strong> panel is where you can view and modify the CSS properties of an HTML element that is selected on the artboard or in the <strong>Live DOM</strong> panel.</p></td>
+</tr>
+<tr class="even">
+<td><strong>Style Rules</strong></td>
+<td><p><img src="images/jj841108.js_tut_4_portrait_styleentry(en-us,win.10).png" data-linktype="relative-path"></p></td>
+<td><p>The <strong>Style Rules</strong> panel lists all of the style sheets attached to the current document and all of the styles defined in them.</p></td>
+</tr>
+<tr class="odd">
+<td><strong>Device</strong></td>
+<td><img src="images/jj841108.js_tut_4_blend_devices(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><p>The <strong>Device</strong> panel is where you select displays, views, and other display options for your app.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Let's use the <strong>Device</strong> panel to see what the app looks like in portrait orientation.</p>
+<p>In the <strong>Device</strong> panel, click the portrait (<img src="images/jj215600.viewportrait(en-us,win.10).png" alt="" data-linktype="relative-path">) button. The designer changes to simulate the portrait view.</p>
+<p>This is what the app looks like when the user rotates it to portrait orientation. Let's make some adjustments so the app can take advantage of the additional vertical space available in portrait mode.</p>
+<p><img src="images/jj841108.js_tut_4_portrait(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To adjust the portrait view</strong></p>
+<ol>
+<li><p>In the <strong>Device</strong> panel, click the portrait (<img src="images/jj215600.viewportrait(en-us,win.10).png" alt="" data-linktype="relative-path">) view button to show the portrait view.</p>
+</li>
+<li><p>In the <strong>Style Rules</strong> panel, right-click on the home.css entry and select **Add At-Rule... &gt; Add <span class="no-loc" dir="ltr" lang="en-us">@media**</span> rule from the context menu.</p>
+<p><img src="images/jj841108.js_tut_4_portrait_styleentry(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>The <strong>Add <span class="no-loc" dir="ltr" lang="en-us">@media</span> Rule</strong> dialog appears. Select <strong>screen and (orientation: portrait)</strong> and click <strong>OK</strong>.</p>
+<p><img src="images/jj841108.js_tut_4_portrait_addmedia(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Expand the home.css entry if it isn't already expanded. Right click the <strong>@media screen and (orientation: portrait)</strong> entry that you just created and select <strong>Add Style Rule</strong>.</p>
+<p><img src="images/jj841108.js_tut_4_portrait_addstylerule(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Blend creates a style called <code>.newStyle</code>.</p>
+</li>
+<li><p>Select <code>.newStyle</code> and rename it ".homepage section[role=main]". Select this style.</p>
+</li>
+<li><p>In the <strong>CSS Properties</strong> panel, expand the <strong>Layout</strong> section. Set the left margin to 0 pixels.</p>
+<p><img src="images/jj841108.js_tut_4_portrait_2(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>In the <strong>Style Rules</strong> panel, next to the <strong>@media screen and (orientation: portrait)</strong> entry, click the <strong>Add New Style</strong> button (<img src="images/jj841108.js_tut_4_addnewstyleicon(en-us,win.10).png" alt="" data-linktype="relative-path">).</p>
+</li>
+<li><p>Set the new style name to "#imageGrid" and select it.</p>
+</li>
+<li><p>In the <strong>CSS Properties</strong> panel, expand the <strong>Grid</strong> section. Set <strong>-ms-grid-columns</strong> to "auto" and <strong>-ms-grid-rows</strong> to "auto auto".</p>
+<p><img src="images/jj841108.js_tut_4_portrait_3(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>In the <strong>Style Rules</strong> panel, next to the <strong>@media screen and (orientation: portrait)</strong> entry, click the <strong>Add New Style</strong> button (<img src="images/jj841108.js_tut_4_addnewstyleicon(en-us,win.10).png" alt="" data-linktype="relative-path">) again. Name this style "#imageInfoContainer" and select it.</p>
+</li>
+<li><p>In the <strong>CSS Properties</strong> panel, expand the <strong>Grid</strong> section. Set <strong>-ms-grid-column</strong> to "1" and <strong>-ms-grid-row</strong> to "2".</p>
+<p><img src="images/jj841108.js_tut_4_portrait_4(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Expand the <strong>Layout</strong> section. Set the top margin to "20px" and the left margin to "0px".</p>
+<p><img src="images/jj841108.js_tut_4_portrait_5(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Here's what the updated CSS looks like.</p>
+<pre><code>@media screen and (orientation: portrait) {
+    .homepage section[role=main] {
+        margin-left: 0px;
+    }
+
+    #imageGrid {
+        -ms-grid-columns: auto;
+        -ms-grid-rows: auto auto;
+    }
+
+    #imageInfoContainer {
+        -ms-grid-column: 1;
+        -ms-grid-row: 2;
+        margin-top: 20px;
+        margin-left: 0px;       
+    }
+}
+</code></pre>
+</li>
+<li><p>Press Ctrl + S to save your work.</p>
+</li>
+<li><p>Run the app. It now looks like this in the portrait view.</p>
+<p><img src="images/jj841108.js_tut_4_portrait_6(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Congratulations, you're done with the fourth tutorial! You learned how to use a grid layout and create styles for different orientations. You also learned how to use Blend to design your UI.</p>
+<h2 id="download-the-sample">Download the sample</h2>
+<p>Did you get stuck, or do you want to check your work? If so, <a href="https://go.microsoft.com/fwlink/p/?linkid=259141" data-linktype="external">download the Getting started with JavaScript sample</a>.</p>
+<h2 id="next-steps">Next steps</h2>
+<p>In the next part of this tutorial series, you learn how to create a more complex app. Go to <a href="jj856913(v=win.10).html" data-linktype="relative-path">Part 5: File access and pickers</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=259141" data-linktype="external">Getting started with JavaScript: Complete code for the tutorial series</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=269853" data-linktype="external">Programming Windows 8 Apps with HTML, CSS, and JavaScript (ebook)</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj841108(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj841108(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj841108(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

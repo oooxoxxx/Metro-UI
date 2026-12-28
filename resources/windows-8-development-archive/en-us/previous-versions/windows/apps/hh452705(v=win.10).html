@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping ARIA roles to UI Automation - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Testing your app for accessibility (Windows Phone)</span><span class="oa-sep">&rsaquo;</span><a href="dn263101(v=win.10).html">Accessibility for Windows Runtime apps</a><span class="oa-sep">&rsaquo;</span><a href="hh452681(v=win.10).html">Accessibility using JavaScript and HTML</a><span class="oa-sep">&rsaquo;</span><a href="hh452708(v=win.10).html">Mapping HTML and ARIA properties to UI Automation</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Tiles, badges, and notifications</span></li><li><span class="oa-a oa-ancestor oa-nolink">Testing your app for accessibility (Windows Phone)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn263101(v=win.10).html">Accessibility for Windows Runtime apps</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh452681(v=win.10).html">Accessibility using JavaScript and HTML</a><ul class="oa-lvl"><li><a class="oa-a" href="hh700338(v=win.10).html">Meeting basic accessibility requirements</a></li><li><a class="oa-a" href="hh452715(v=win.10).html">Practices to avoid</a></li><li><a class="oa-a" href="hh452726(v=win.10).html">Testing your app for accessibility</a></li><li><a class="oa-a" href="hh700322(v=win.10).html">Declaring your app as accessible in the Windows Store</a></li><li><a class="oa-a" href="hh700325(v=win.10).html">Guidelines and checklist for accessibility</a></li><li><a class="oa-a oa-ancestor" href="hh452708(v=win.10).html">Mapping HTML and ARIA properties to UI Automation</a><ul class="oa-lvl"><li><a class="oa-a" href="hh452706(v=win.10).html">Mapping HTML 4.0 to UI Automation</a></li><li><a class="oa-a" href="hh452707(v=win.10).html">Mapping HTML5 to UI Automation</a></li><li><a class="oa-a oa-current" href="hh452705(v=win.10).html" aria-current="page">Mapping ARIA roles to UI Automation</a></li><li><a class="oa-a" href="hh452704(v=win.10).html">Mapping ARIA properties to UI Automation</a></li></ul></li></ul></li><li><a class="oa-a" href="hh452680(v=win.10).html">Accessibility using C#/VB/C++ and XAML</a></li><li><a class="oa-a" href="hh700326(v=win.10).html">Implementing accessibility for particular content types</a></li></ul></li><li><a class="oa-a" href="dn596092(v=win.10).html">Testing your app for accessibility (Windows Phone)</a></li></ul></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Mapping ARIA roles to UI Automation</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>The table in this section shows how Accessible Rich Internet Applications (ARIA) roles map to Microsoft UI Automation control types and control patterns. The following notes pertain to the table:</p>
+<ul>
+<li>Most HTML elements that are typically invisible in UI Automation become visible if the <a href="https://msdn.microsoft.com/en-us/library/Cc304102" data-linktype="external"><strong>role</strong></a> attribute is present. The exceptions include <a href="https://msdn.microsoft.com/en-us/library/ms535835" data-linktype="external"><strong>INPUT TYPE=hidden</strong></a>, a <a href="https://msdn.microsoft.com/en-us/library/ms535880" data-linktype="external"><strong>PARAM</strong></a> hosted in an <a href="https://msdn.microsoft.com/en-us/library/ms535859" data-linktype="external"><strong>OBJECT</strong></a> element, and elements in the <a href="https://msdn.microsoft.com/en-us/library/ms535252" data-linktype="external"><strong>HEAD</strong></a> section.</li>
+<li>Although the <a href="https://msdn.microsoft.com/en-us/library/ms535892" data-linktype="external"><strong>SCRIPT</strong></a> element is typically invisible in UI Automation, it does appear in the UI Automation tree if the <a href="https://msdn.microsoft.com/en-us/library/Cc304102" data-linktype="external"><strong>role</strong></a> attribute is present and the element is closed with the &lt;/SCRIPT&gt; tag. If the <strong>SCRIPT</strong>element has a role attribute but is closed with "/&gt;", the element may or may not appear in the UI Automation tree.</li>
+<li>The "Control type of visible tags" column identifies the control type that results when you apply the specified role to an HTML element that is typically visible in UI Automation.</li>
+<li>The "Control type of invisible tags" column identifies the control type that results when you apply the specified role to an HTML element that is typically invisible in UI Automation, such as the <a href="https://msdn.microsoft.com/en-us/library/ms535240" data-linktype="external"><strong>DIV</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/ms535247" data-linktype="external"><strong>FIELDSET</strong></a> element.</li>
+<li>"Not applicable" means that the role does not affect how the element maps to UI Automation.</li>
+<li>If the <a href="https://msdn.microsoft.com/en-us/library/Cc304102" data-linktype="external"><strong>role</strong></a> attribute exists on an element that is typically mapped to UI Automation as a Text control with no children, the element is mapped as specified in the following table, and the element will contain a Text child element.</li>
+<li>Because the <a href="https://msdn.microsoft.com/en-us/library/Ee671281" data-linktype="external">LegacyIAccessible</a>, <a href="https://msdn.microsoft.com/en-us/library/Ee671284" data-linktype="external">ScrollItem</a> and <a href="https://msdn.microsoft.com/en-us/library/Hh448740" data-linktype="external">TextChild</a> control patterns are always supported, they are omitted from the following table.</li>
+<li>If the <a href="https://msdn.microsoft.com/en-us/library/ms535877" data-linktype="external"><strong>OPTION</strong></a> element includes any ARIA property, the element is mapped as a <a href="https://msdn.microsoft.com/en-us/library/Ee671651" data-linktype="external">Text</a> control instead of a <a href="https://msdn.microsoft.com/en-us/library/Ee671635" data-linktype="external">ListItem</a> control.</li>
+<li>A <a href="https://msdn.microsoft.com/en-us/library/Cc304102" data-linktype="external"><strong>role</strong></a> attribute can add UI Automation control patterns to the patterns that would be supported by the native HTML tag by itself. Exceptions include the following:
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/ms535901" data-linktype="external"><strong>TABLE</strong></a> elements lose their <a href="https://msdn.microsoft.com/en-us/library/Ee671288" data-linktype="external">Table</a> and <a href="https://msdn.microsoft.com/en-us/library/Ee671277" data-linktype="external">Grid</a> control patterns.</li>
+<li>If a <a href="https://msdn.microsoft.com/en-us/library/Cc304102" data-linktype="external"><strong>role</strong></a> attribute is associated with a control pattern that is already supported by the HTML tag, the control pattern for the role might override the control pattern for the HTML tag.</li>
+</ul>
+</li>
+</ul>
+<p>ARIA</p>
+<p>UI Automation</p>
+<p>Role</p>
+<p>Attributes</p>
+<p>Control type of visible tags</p>
+<p>Control type of invisible tags</p>
+<p>Supported control patterns</p>
+<p>Notes</p>
+<p>alert</p>
+<p>Text</p>
+<p>Text</p>
+<p>alertdialog</p>
+<p>Pane</p>
+<p>Pane</p>
+<p>application</p>
+<p>Pane</p>
+<p>Pane</p>
+<p>article</p>
+<p>Not applicable</p>
+<p>Text</p>
+<p>banner</p>
+<p>Not applicable</p>
+<p>Text</p>
+<p>button</p>
+<p>Button</p>
+<p>Button</p>
+<p>Invoke</p>
+<p>checkbox</p>
+<p>CheckBox</p>
+<p>CheckBox</p>
+<p>Toggle</p>
+<p>columnheader</p>
+<p>HeaderItem</p>
+<p>HeaderItem</p>
+<p>GridItem, Invoke, TableItem</p>
+<p>combobox</p>
+<p>ComboBox</p>
+<p>ComboBox</p>
+<p>Selection</p>
+<p>combobox</p>
+<p>+aria-valuetext</p>
+<p>ComboBox</p>
+<p>ComboBox</p>
+<p>Selection, Value</p>
+<p>command</p>
+<p>Group if DIV, Separator if SPAN, Text otherwise</p>
+<p>The patterns supported by Group, Separator, or Text</p>
+<p>Abstract role.</p>
+<p>complementary</p>
+<p>Not applicable</p>
+<p>Text</p>
+<p>composite</p>
+<p>Not applicable</p>
+<p>Group if DIV, Separator if SPAN, Text otherwise</p>
+<p>The patterns supported by Group, Separator, or Text</p>
+<p>Abstract role.</p>
+<p>contentinfo</p>
+<p>Not applicable</p>
+<p>Text</p>
+<p>definition</p>
+<p>Not applicable</p>
+<p>Text</p>
+<p>dialog</p>
+<p>Pane</p>
+<p>Pane</p>
+<p>directory</p>
+<p>List</p>
+<p>List</p>
+<p>document</p>
+<p>document</p>
+<p>document</p>
+<p>form</p>
+<p>Not applicable</p>
+<p>Text</p>
+<p>grid</p>
+<p>DataGrid</p>
+<p>DataGrid</p>
+<p>Grid</p>
+<p>gridcell</p>
+<p>DataItem</p>
+<p>DataItem</p>
+<p>Grid, Invoke</p>
+<p>group</p>
+<p>Group</p>
+<p>Group</p>
+<p>heading</p>
+<p>Text</p>
+<p>Text</p>
+<p>img</p>
+<p>Image</p>
+<p>Image</p>
+<p>input</p>
+<p>Not applicable</p>
+<p>Group if DIV, Separator if SPAN, Text otherwise</p>
+<p>The patterns supported by Group, Separator, or Text</p>
+<p>Abstract role.</p>
+<p>landmark</p>
+<p>Not applicable</p>
+<p>Group if DIV, Separator if SPAN, Text otherwise</p>
+<p>The patterns supported by Group, Separator, or Text</p>
+<p>Abstract role.</p>
+<p>link</p>
+<p>Hyperlink</p>
+<p>Hyperlink</p>
+<p>Invoke</p>
+<p>link</p>
+<p>+aria-valuetext</p>
+<p>Hyperlink</p>
+<p>Hyperlink</p>
+<p>Invoke, Value</p>
+<p>list</p>
+<p>List</p>
+<p>List</p>
+<p>listbox</p>
+<p>List</p>
+<p>List</p>
+<p>Selection</p>
+<p>listitem</p>
+<p>DataItem</p>
+<p>DataItem</p>
+<p>log</p>
+<p>Not applicable</p>
+<p>Text</p>
+<p>main</p>
+<p>Not applicable</p>
+<p>Text</p>
+<p>marquee</p>
+<p>Text</p>
+<p>Text</p>
+<p>math</p>
+<p>Not applicable</p>
+<p>Text</p>
+<p>menu</p>
+<p>Menu</p>
+<p>Menu</p>
+<p>menubar</p>
+<p>MenuBar</p>
+<p>MenuBar</p>
+<p>menuitem</p>
+<p>MenuItem</p>
+<p>MenuItem</p>
+<p>Invoke</p>
+<p>menuitemcheckbox</p>
+<p>MenuItem</p>
+<p>MenuItem</p>
+<p>Toggle</p>
+<p>menuitemradio</p>
+<p>MenuItem</p>
+<p>MenuItem</p>
+<p>navigation</p>
+<p>Not applicable</p>
+<p>Text</p>
+<p>note</p>
+<p>Not applicable</p>
+<p>Text</p>
+<p>option</p>
+<p>ListItem</p>
+<p>ListItem</p>
+<p>Invoke</p>
+<p>presentation</p>
+<p>Not applicable</p>
+<p>Not applicable</p>
+<p>This role has no effect on whether an HTML tag is visible in UI Automation.</p>
+<p>progressbar</p>
+<p>ProgressBar</p>
+<p>ProgressBar</p>
+<p>progressbar</p>
+<p>+aria-valuenow | aria-valuemax | aria-valuemin</p>
+<p>ProgressBar</p>
+<p>ProgressBar</p>
+<p>RangeValue</p>
+<p>radio</p>
+<p>RadioButton</p>
+<p>RadioButton</p>
+<p>radiogroup</p>
+<p>List</p>
+<p>List</p>
+<p>Selection</p>
+<p>range</p>
+<p>Not applicable</p>
+<p>Group if DIV, Separator if SPAN, Text otherwise</p>
+<p>The patterns supported by Group, Separator, or Text</p>
+<p>Abstract role.</p>
+<p>region</p>
+<p>Pane</p>
+<p>Pane</p>
+<p>roletype</p>
+<p>Not applicable</p>
+<p>Group if DIV, Separator if SPAN, Text otherwise</p>
+<p>The patterns supported by Group, Separator, or Text</p>
+<p>Abstract role.</p>
+<p>row</p>
+<p>Group</p>
+<p>Group</p>
+<p>rowgroup</p>
+<p>Group</p>
+<p>Group</p>
+<p>rowheader</p>
+<p>HeaderItem</p>
+<p>HeaderItem</p>
+<p>GridItem, Invoke, TableItem</p>
+<p>scrollbar</p>
+<p>ScrollBar</p>
+<p>ScrollBar</p>
+<p>RangeValue</p>
+<p>search</p>
+<p>Not applicable</p>
+<p>Text</p>
+<p>section</p>
+<p>Not applicable</p>
+<p>Group if DIV, Separator if SPAN, Text otherwise</p>
+<p>The patterns supported by Group, Separator, or Text</p>
+<p>Abstract role.</p>
+<p>sectionhead</p>
+<p>Not applicable</p>
+<p>Group if DIV, Separator if SPAN, Text otherwise</p>
+<p>The patterns supported by Group, Separator, or Text</p>
+<p>Abstract role.</p>
+<p>select</p>
+<p>Not applicable</p>
+<p>Group if DIV, Separator if SPAN, Text otherwise</p>
+<p>The patterns supported by Group, Separator, or Text</p>
+<p>Abstract role.</p>
+<p>separator</p>
+<p>Separator</p>
+<p>Separator</p>
+<p>slider</p>
+<p>Slider</p>
+<p>Slider</p>
+<p>RangeValue</p>
+<p>spinbutton</p>
+<p>Spinner</p>
+<p>Spinner</p>
+<p>RangeValue</p>
+<p>status</p>
+<p>StatusBar</p>
+<p>StatusBar</p>
+<p>structure</p>
+<p>Not applicable</p>
+<p>Group if DIV, Separator if SPAN, Text otherwise</p>
+<p>The patterns supported by Group, Separator, or Text</p>
+<p>Abstract role.</p>
+<p>tab</p>
+<p>TabItem</p>
+<p>TabItem</p>
+<p>tablist</p>
+<p>Tab</p>
+<p>Tab</p>
+<p>Selection</p>
+<p>tabpanel</p>
+<p>Pane</p>
+<p>Pane</p>
+<p>textbox</p>
+<p>Edit</p>
+<p>Edit</p>
+<p>Value</p>
+<p>timer</p>
+<p>Not applicable</p>
+<p>Text</p>
+<p>toolbar</p>
+<p>ToolBar</p>
+<p>ToolBar</p>
+<p>tooltip</p>
+<p>ToolTip</p>
+<p>ToolTip</p>
+<p>tree</p>
+<p>Tree</p>
+<p>Tree</p>
+<p>treegrid</p>
+<p>DataGrid</p>
+<p>DataGrid</p>
+<p>Grid</p>
+<p>treeitem</p>
+<p>TreeItem</p>
+<p>TreeItem</p>
+<p>ExpandCollapse, Invoke</p>
+<p>widget</p>
+<p>Not applicable</p>
+<p>Group if DIV, Separator if SPAN, Text otherwise</p>
+<p>The patterns supported by Group, Separator, or Text</p>
+<p>Abstract role.</p>
+<p>window</p>
+<p>Not applicable</p>
+<p>Group if DIV, Separator if SPAN, Text otherwise</p>
+<p>The patterns supported by Group, Separator, or Text</p>
+<p>Abstract role.</p>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh452708(v=win.10).html" data-linktype="relative-path">Mapping HTML and ARIA properties to UI Automation</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Ee684009" data-linktype="external">UI Automation</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452705(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh452705(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh452705(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to implement a trial experience in an app for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a><span class="oa-sep">&rsaquo;</span><a href="ff967558(v=vs.105).html">Creating trial apps for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="ff967558(v=vs.105).html">Creating trial apps for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh286402(v=vs.105).html" aria-current="page">How to implement a trial experience in an app for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="hh286399(v=vs.105).html">Advertising in apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj206949(v=vs.105).html">In-app purchase for Windows Phone 8</a></li><li><a class="oa-a" href="gg442301(v=vs.105).html">Updating apps in the Store for Windows Phone 8</a></li><li><a class="oa-a" href="ff967553(v=vs.105).html">How to link to Store content Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to implement a trial experience in an app for Windows Phone 8</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>&nbsp;</p>
+<p>This topic describes how to implement a trial experience in your Windows&nbsp;Phone app. The info in this topic applies primarily to apps designed to run on Windows Phone OS 7.1 or Windows Phone OS 7.0. If your app runs only on Windows Phone 8, consider instead using the Windows Runtime version of the <a href="https://msdn.microsoft.com/en-us/library/windowsphone/develop/windows.applicationmodel.store.licenseinformation.aspx" data-linktype="external">LicenseInformation</a> class, also supported for Windows Store apps, to implement a trial experience in your app. You can learn about this approach in the Windows Phone <a href="https://go.microsoft.com/fwlink/?linkid=301509" data-linktype="external">trial experience sample</a> and in the topic <a href="hh694065(v=win.10).html" data-linktype="external">Create a trial version of your app</a> for the Windows Store.</p>
+<p>The purpose of a trial experience is to give the user an opportunity to try your app before they commit to buying it. In a trial experience, you typically offer a limited version of your app, for example, by disabling features, by disabling levels in a game, or by setting a time limit on using the app. The limitation you choose for your app is entirely up to you. This topic demonstrates how to create a simple app that has a feature limit – some features are disabled – in trial mode. Determination of the mode in which the app is running is done using the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.marketplace.licenseinformation(v=VS.105)" data-linktype="external">LicenseInformation</a> class. For more info about how to implement a trial experience, and a complete sample that further demonstrates the app described here, see <a href="https://go.microsoft.com/fwlink/?linkid=221144" data-linktype="external">Trial Applications Sample</a>.</p>
+<p>This topic contains the following sections.</p>
+<ul>
+<li><a href="">Creating the app UI</a></li>
+<li><a href="">Checking for a trial license in your app</a></li>
+<li><a href="">Enabling or disabling a feature based on the current license information</a></li>
+<li><a href="">Prompting the user to buy the app</a></li>
+<li><a href="">Running the app</a></li>
+<li>Related Topics</li>
+</ul>
+<p>&nbsp;</p>
+<h2 id="creating-the-app-ui">Creating the app UI</h2>
+<p>In this section, you create the UI for demonstrating an app with a trial experience. This is a Windows&nbsp;Phone app. When the app starts, it checks the current license for the app. If the app has a trial license, it disables a feature. If the app has a full license, it enables all features. Real license information is available for an app only after it has been published to the Store. Therefore, to test the trial experience, we must simulate license detection. This will be done when the app is running in Debug mode by programmatically setting an IsTrial property in the app. After the app is published, the IsTrial property in the app will be set by examining the LicenseInformation.IsTrial property.</p>
+<h3 id="to-create-the-app-user-interface">To create the app user interface</h3>
+<ol>
+<li><p>In Visual Studio, create a new project by selecting the <strong>File | New Project</strong> menu command.</p>
+</li>
+<li><p>The <strong>New Project</strong> window is displayed. Expand the <strong>Visual C#</strong> templates, and then select the <strong>Windows Phone</strong> templates.</p>
+</li>
+<li><p>Select the **Windows&nbsp;Phone App&nbsp;** template. Fill in the <strong>Name</strong> with a name of your choice.</p>
+</li>
+<li><p>Click <strong>OK</strong>. A new project is created, and <strong>MainPage.xaml</strong> is opened in the Visual Studio designer window.</p>
+</li>
+<li><p>On <strong>MainPage.xaml</strong>, remove the XAML code for the Grid named “LayoutRoot” and replace it with the following code.</p>
+<pre><code>        &lt;Grid x:Name="LayoutRoot" Background="Transparent"&gt;
+        &lt;Grid.RowDefinitions&gt;
+            &lt;RowDefinition Height="Auto"/&gt;
+            &lt;RowDefinition Height="*"/&gt;
+        &lt;/Grid.RowDefinitions&gt;
+
+        &lt;!--TitlePanel contains the name of the application and page title.--&gt;
+        &lt;StackPanel x:Name="TitlePanel" Grid.Row="0" Margin="12,17,0,28"&gt;
+            &lt;TextBlock x:Name="ApplicationTitle" Text="Trial Application Experience" Style="{StaticResource PhoneTextNormalStyle}" Margin="5"/&gt;
+            &lt;TextBlock x:Name="PageTitle" Text="main page" Style="{StaticResource PhoneTextTitle1Style}" Margin="5"/&gt;
+        &lt;/StackPanel&gt;
+
+        &lt;!--ContentPanel - place additional content here--&gt;
+        &lt;Grid x:Name="ContentPanel" Grid.Row="1" Margin="12,0,12,0"&gt;
+            &lt;Grid.RowDefinitions&gt;
+                &lt;RowDefinition Height="200"/&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+            &lt;/Grid.RowDefinitions&gt;
+            &lt;StackPanel Grid.Row="0" Orientation="Horizontal"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"&gt;
+                &lt;TextBlock Text="License:" FontSize="{StaticResource PhoneFontSizeExtraLarge}" /&gt;
+                &lt;TextBlock x:Name="tbTrialStatus" FontSize="{StaticResource PhoneFontSizeExtraLarge}" /&gt;
+            &lt;/StackPanel&gt;
+            &lt;TextBlock Grid.Row="1" Text="My Application Features" HorizontalAlignment="Center"/&gt;
+            &lt;StackPanel Grid.Row="2"  Orientation="Horizontal" HorizontalAlignment="Center"&gt;
+                &lt;Button Content=" A" Height="78" Width="100" x:Name="btnFeatureA" Click="btnFeatureA_Click"/&gt;
+                &lt;Button Content=" B" Height="78" Width="100" x:Name="btnFeatureB" Click="btnFeatureB_Click"/&gt;
+                &lt;Button Content=" C" Height="78" Width="100" x:Name="btnFeatureC" Click="btnFeatureC_Click"/&gt;
+            &lt;/StackPanel&gt;
+            &lt;Button Grid.Row="3" x:Name="btnBuyApplication" Content="Buy the Application" Click="btnBuyApplication_Click" Height="78"/&gt;
+        &lt;/Grid&gt;
+    &lt;/Grid&gt;
+</code></pre>
+<p>The preceding XAML code creates a simple user interface that looks like the following screenshot.</p>
+<p><img src="images/hh286402.ap_con_trialapplicationui(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p>The app contains three buttons, each representing a feature of the app. The UI also contains status text showing the current license information and a button to buy the app. The preceding code and screenshot serve as a basic example to illustrate the core concepts of building a trial experience. The event handlers for each of the buttons will be defined in the following sections.</p>
+</li>
+</ol>
+<h2 id="checking-for-a-trial-license-in-your-app">Checking for a trial license in your app</h2>
+<p>In this section, you use the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.marketplace.licenseinformation(v=VS.105)" data-linktype="external">LicenseInformation</a> object to determine the current license of the app. Real license information is available for an app only after it has been published to the Store. Therefore, to test the trial experience, we must simulate license detection. This will be done when the app is running in Debug mode by programmatically setting an IsTrial property in the app. After the app is published, the IsTrial property in the app will be set by examining the LicenseInformation.IsTrial property.</p>
+<p>To check for a trial license in a Direct3D app, check the <a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.licenseinformation.istrial(v=VS.105)" data-linktype="external">IsTrial</a> property of the <a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.licenseinformation(v=VS.105)" data-linktype="external">LicenseInformation</a> instance returned by the <a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.currentapp.licenseinformation(v=VS.105)" data-linktype="external">LicenseInformation</a> property of the <a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.currentapp(v=VS.105)" data-linktype="external">CurrentApp</a> class.</p>
+<h3 id="to-check-for-a-trial-license-in-your-app">To check for a trial license in your app</h3>
+<ol>
+<li><p>Open <strong>App.xaml.cs</strong> and add the following using directive to the top of the page.</p>
+<pre><code class="lang-csharp">using Microsoft.Phone.Marketplace;
+</code></pre>
+</li>
+<li><p>In the App class, declare the following local static variable. The LicenseInformation class enables an app to determine if it is running under a trial license.</p>
+<pre><code class="lang-csharp">     private static LicenseInformation _licenseInfo = new LicenseInformation();
+</code></pre>
+</li>
+<li><p>In the same App class in <strong>App.xaml.cs</strong>, add the following read-only property and local variable. This property is used to cache the license information while the app is running. The app uses the property whenever the current license information needs to be checked.</p>
+<pre><code class="lang-csharp">        private static bool _isTrial = true;
+        public bool IsTrial
+        {
+            get
+            {
+                return _isTrial;
+            }
+        }
+</code></pre>
+</li>
+<li><p>In the following sections, the license information will be checked in the Application_Launching and Application_Activated event handlers. Since this logic is used in two locations, we wrap it for convenience into its own method. In the App class located in <strong>App.xaml.cs</strong>, add the following method.</p>
+<pre><code class="lang-csharp">        /// &lt;summary&gt;
+        /// Check the current license information for this application
+        /// &lt;/summary&gt;
+        private void CheckLicense()
+        {
+            // When debugging, we want to simulate a trial mode experience. The following conditional allows us to set the _isTrial 
+            // property to simulate trial mode being on or off. 
+#if DEBUG
+            string message = "This sample demonstrates the implementation of a trial mode in an application." +
+                               "Press 'OK' to simulate trial mode. Press 'Cancel' to run the application in normal mode.";
+            if (MessageBox.Show(message, "Debug Trial",
+                 MessageBoxButton.OKCancel) == MessageBoxResult.OK)
+            {
+                _isTrial = true;
+            }
+            else
+            {
+                _isTrial = false;
+            }
+#else
+            _isTrial = _licenseInfo.IsTrial();
+#endif
+        }
+</code></pre>
+<p>The preceding method consists of two code paths, depending on whether the app is run in Debug mode or not. In Debug mode, the code between the conditional compilation directive #if Debug and the #else directive is executed. The user is asked whether they would like to simulate trial mode. If the user selects <strong>OK</strong>, then the _isTrial variable is set to true; otherwise, it is set to false. If the app is built in release mode, the code between the #else and the #endif is executed and the _isTrial variable is set by examining the IsTrial property on the LicenseInformation object.</p>
+</li>
+<li><p>The license for the app should be checked whenever the app starts or resumes. This is done by checking the license information in the Application_Launching and Application_Activated event handlers. Replace the Application_Launching event handler in <strong>App.xaml.cs</strong> with the following code.</p>
+<pre><code class="lang-csharp">        private void Application_Launching(object sender, LaunchingEventArgs e)
+        {
+            CheckLicense();
+        }
+</code></pre>
+</li>
+<li><p>Replace the Application_Activated event handler in <strong>App.xaml.cs</strong> with the following code.</p>
+<pre><code class="lang-csharp">        private void Application_Activated(object sender, ActivatedEventArgs e)
+        {
+            CheckLicense();
+        }
+</code></pre>
+</li>
+</ol>
+<h2 id="enabling-or-disabling-a-feature-based-on-the-current-license-information">Enabling or disabling a feature based on the current license information</h2>
+<p>In this section, you use the information about the app’s current license to limit the app in trial mode. How the app is limited is your choice. In this example, the app is limited in trial mode by disabling a button on the UI that represents a feature of the app. A button is also made visible on the UI to enable the user to buy the app through the Store, by calling the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.tasks.marketplacedetailtask.show(v=VS.105)" data-linktype="external">Show</a> method. Because this app has not been published to the Store, the call to <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.tasks.marketplacedetailtask.show(v=VS.105)" data-linktype="external">Show</a> will result in an error. This is expected behavior.</p>
+<h3 id="to-enable-or-disable-a-feature-based-on-the-current-app-license-information">To enable or disable a feature based on the current app license information.</h3>
+<ul>
+<li><p>In the <strong>MainPage.xaml.cs</strong> code-behind file, add the following methods.</p>
+<pre><code class="lang-csharp">       protected override void OnNavigatedTo(System.Windows.Navigation.NavigationEventArgs e)
+        {
+            base.OnNavigatedTo(e);
+
+            if ((Application.Current as App).IsTrial)
+            {
+                btnBuyApplication.Visibility = System.Windows.Visibility.Visible;
+                btnFeatureC.IsEnabled = false;
+                tbTrialStatus.Text = "Trial";
+            }
+            else
+            {
+                btnBuyApplication.Visibility = System.Windows.Visibility.Collapsed;
+                btnFeatureC.IsEnabled = true;
+                tbTrialStatus.Text = "Full";
+            }
+        }
+
+        private void btnFeatureA_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Feature A");
+        }
+
+        private void btnFeatureB_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Feature B");
+        }
+
+        private void btnFeatureC_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Feature C");
+        }
+</code></pre>
+<p>In the preceding code, the OnNavigatedTo method is overridden to determine the current license information whenever the user navigates to this page. The IsTrial property of the <strong>App</strong> class, defined in the previous sections, is examined to determine whether the app is running in trial mode or running with a full license. If this property returns true, the app is running in trial mode. The <strong>btnFeatureC</strong> button is disabled to simulate disabling a feature when in trial mode. The <strong>btnBuyApplication</strong> button is also made visible so that the user has a way to initiate an app purchase. Finally, the license status is set on the <strong>tbTrialStatus</strong>TextBlock.</p>
+<p>In the case where the IsTrial property is false, all features are enabled. The <strong>btnBuyApplication</strong> button is hidden, since the user has a full license of the app. Finally, the license status is set on the <strong>tbTrialStatus</strong>TextBlock. The three click events are used to show a message when the user clicks one of the feature buttons in the UI.</p>
+</li>
+</ul>
+<h2 id="prompting-the-user-to-buy-the-app">Prompting the user to buy the app</h2>
+<p>In this section, you use the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.tasks.marketplacedetailtask(v=VS.105)" data-linktype="external">MarketplaceDetailTask</a> to bring the user to your app in the Store so that the user can buy the app.</p>
+<h3 id="to-prompt-the-user-to-buy-the-app">To prompt the user to buy the app</h3>
+<ol>
+<li><p>Open <strong>MainPage.xaml.cs</strong> and add the following using directive to the top of the page.</p>
+<pre><code class="lang-csharp">using Microsoft.Phone.Tasks;
+</code></pre>
+</li>
+<li><p>At the top of the MainPage class in the <strong>MainPage.xaml.cs</strong> code-behind file, add the following variable.</p>
+<pre><code class="lang-csharp">        // Declare the MarketplaceDetailTask object with page scope
+        // so we can access it from event handlers.
+        MarketplaceDetailTask _marketPlaceDetailTask = new MarketplaceDetailTask();
+</code></pre>
+</li>
+<li><p>In the <strong>MainPage.xaml.cs</strong> code-behind file, add the following method.</p>
+<pre><code class="lang-csharp">        private void btnBuyApplication_Click(object sender, RoutedEventArgs e)
+        {
+            _marketPlaceDetailTask.Show();
+        }
+</code></pre>
+<p>When the <strong>btnBuyApplication</strong> button is clicked on the UI, the preceding code will show the Store client app and display the details page for the specified product. The user will be able to buy the app. In this example, the app is not published to the Store. As a result, the _marketPlaceDetailTask.Show() call will result in an error being displayed. If this error has the error code <strong>805a0941</strong>, then the call was successful and will operate correctly when the app is published. When your app is published, the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.tasks.marketplacedetailtask.show(v=VS.105)" data-linktype="external">Show</a> will automatically detect your app’s unique ID and launch the correct details page in the Store client app.</p>
+</li>
+</ol>
+<h2 id="running-the-app">Running the app</h2>
+<h3 id="to-run-the-app">To run the app</h3>
+<ol>
+<li>On a device or emulator, run the app by selecting the <strong>Debug | Start Debugging</strong>menu command.</li>
+</ol>
+<div class="NOTE">
+<p>Note</p>
+<p>The option to select trial mode simulation is available only when the app is run in debug mode. This is done to prevent trial mode simulation from running in the release build of the app and accidentally being published to the Store with this test feature enabled.</p>
+</div>
+<ol start="2">
+<li><p>When the app starts, a message box is displayed. Click <strong>OK</strong> to simulate trial mode.</p>
+</li>
+<li><p>In the main page of the app observe that the <strong>License</strong> field is set to <strong>Trial</strong> and the <strong>Feature C</strong> button is disabled.</p>
+</li>
+<li><p>Click the <strong>Buy the Application</strong> button. An attempt is made to open the Store client app.</p>
+</li>
+<li><p>You will see an error dialog that looks like the following image. This indicates that the app successfully opened the Store client app. On a published app, this error will not occur and you will be brought to the details page of the app on the Store where you can purchase the app.</p>
+<p><img src="images/hh286402.ap_con_marketplacedetailtaskerror(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+</li>
+<li><p>Click <strong>Close</strong> on the error dialog. The app will resume.</p>
+</li>
+<li><p>To run the app to simulate a full license, click <strong>Cancel</strong> on the <strong>MessageBox</strong> that appears in step two of this procedure. Alternatively, you can start the app by selecting the <strong>Debug | Start without Debugging</strong>menu command. In this mode, the <strong>Buy the Application</strong> button will be hidden and the <strong>Feature C</strong> button will be enabled.</p>
+</li>
+</ol>
+<h2 id="see-also">See Also</h2>
+<h4 id="reference">Reference</h4>
+<p><a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.tasks.marketplacedetailtask(v=VS.105)" data-linktype="external">MarketplaceDetailTask</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.marketplace.licenseinformation(v=VS.105)" data-linktype="external">LicenseInformation</a></p>
+<h4 id="other-resources">Other Resources</h4>
+<p><a href="ff967558(v=vs.105).html" data-linktype="relative-path">Creating trial apps for Windows Phone 8</a></p>
+<p><a href="https://go.microsoft.com/fwlink/?linkid=221144" data-linktype="external">Trial Applications Sample</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh286402(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh286402(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh286402(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

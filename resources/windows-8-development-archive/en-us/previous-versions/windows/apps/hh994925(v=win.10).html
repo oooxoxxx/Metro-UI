@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developing mouse controls - Developing mouse controls (DirectX and C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><span>How tos (DirectX)</span><span class="oa-sep">&rsaquo;</span><a href="jj262109(v=win.10).html">How tos (DirectX)</a><span class="oa-sep">&rsaquo;</span><a href="hh994932(v=win.10).html">Responding to user interaction</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-ancestor oa-nolink">How tos (DirectX)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj262109(v=win.10).html">How tos (DirectX)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994923(v=win.10).html">Developing for feature levels</a></li><li><a class="oa-a" href="hh994935(v=win.10).html">Writing code for Windows Store apps</a></li><li><a class="oa-a" href="hh994920(v=win.10).html">Creating a UI</a></li><li><a class="oa-a oa-ancestor" href="hh994932(v=win.10).html">Responding to user interaction</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994926(v=win.10).html">Guidelines for user interaction</a></li><li><a class="oa-a" href="hh994931(v=win.10).html">Responding to touch input</a></li><li><a class="oa-a oa-current" href="hh994925(v=win.10).html" aria-current="page">Developing mouse controls</a></li><li><a class="oa-a" href="jj262112(v=win.10).html">Supporting screen orientation</a></li></ul></li><li><a class="oa-a" href="hh994930(v=win.10).html">Launching and resuming apps</a></li><li><a class="oa-a" href="jj852088(v=win.10).html">Direct2D printing from apps</a></li></ul></li></ul></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Developing mouse controls (DirectX and C++)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>In games, the mouse is a common control option that is familiar to many players, and is likewise essential to many genres of games, including first- and third-person shooters, and real-time strategy games. Here we discuss the implementation of relative mouse controls, which don't use the system cursor and don't return absolute screen coordinates; instead, they track the pixel delta between mouse movements.</p>
+<h2 id="relative-mouse-movement-and-corewindow">Relative mouse movement and CoreWindow</h2>
+<p>Some apps, such as games, use the mouse as a more general input device. For example, a 3-D modeler might use mouse input to orient a 3-D object by simulating a virtual trackball; or a game might use the mouse to change the direction of the viewing camera via mouse-look controls.</p>
+<p>In these scenarios, the app requires relative mouse data. Relative mouse values represent how far the mouse moved since the last frame, rather than the absolute x-y coordinate values within a window or screen. Also, apps often hide the mouse cursor since the position of the cursor with respect to the screen coordinates is not relevant when manipulating a 3-D object or scene.</p>
+<p>When the user takes an action that moves the app into a relative 3-D object/scene manipulation mode, the app must:</p>
+<ul>
+<li>Ignore default mouse handling.</li>
+<li>Enable relative mouse handling.</li>
+<li>Hide the mouse cursor by setting it a null pointer (nullptr).</li>
+</ul>
+<p>When the user takes an action that moves the app out of a relative 3-D object/scene manipulation mode, the app must:</p>
+<ul>
+<li>Enable default/absolute mouse handling.</li>
+<li>Turn off relative mouse handling.</li>
+<li>Set the mouse cursor to a non-null value (which makes it visible).</li>
+</ul>
+<p><strong>Note</strong>&nbsp;&nbsp;With this pattern, the location of the absolute mouse cursor is preserved on entering the cursorless relative mode. The cursor re-appears in the same screen coordinate location as it was previous to enabling the relative mouse movement mode.</p>
+<p>&nbsp;</p>
+<h2 id="handling-relative-mouse-movement">Handling relative mouse movement</h2>
+<p>To access relative mouse delta values, register for the <a href="https://msdn.microsoft.com/library/hh758356" data-linktype="external"><strong>MouseDevice::MouseMoved</strong></a> event as shown here.</p>
+<pre><code class="lang-cpp">// register handler for relative mouse movement events
+Windows::Devices::Input::MouseDevice::GetForCurrentView()-&gt;MouseMoved +=
+        ref new TypedEventHandler&lt;MouseDevice^, MouseEventArgs^&gt;(this, &amp;MoveLookController::OnMouseMoved);
+</code></pre>
+<pre><code class="lang-cpp">void MoveLookController::OnMouseMoved(
+    _In_ Windows::Devices::Input::MouseDevice^ mouseDevice,
+    _In_ Windows::Devices::Input::MouseEventArgs^ args
+    )
+{
+    float2 pointerDelta;
+    pointerDelta.x = static_cast&lt;float&gt;(args-&gt;MouseDelta.X);
+    pointerDelta.y = static_cast&lt;float&gt;(args-&gt;MouseDelta.Y);
+
+    float2 rotationDelta;
+    rotationDelta = pointerDelta * ROTATION_GAIN;   // scale for control sensitivity
+
+    // update our orientation based on the command
+    m_pitch -= rotationDelta.y;                     // mouse y increases down, but pitch increases up
+    m_yaw   -= rotationDelta.x;                     // yaw defined as CCW around y-axis
+
+    // limit pitch to straight up or straight down
+    float limit = (float)(M_PI/2) - 0.01f;
+    m_pitch = (float) __max( -limit, m_pitch );
+    m_pitch = (float) __min( +limit, m_pitch );
+
+    // keep longitude in useful range by wrapping
+    if ( m_yaw &gt;  M_PI )
+        m_yaw -= (float)M_PI*2;
+    else if ( m_yaw &lt; -M_PI )
+        m_yaw += (float)M_PI*2;
+}
+</code></pre>
+<p>The event handler in this code example, <strong>OnMouseMoved</strong>, renders the view based on the movements of the mouse. The position of the mouse pointer is passed to the handler as a <a href="https://msdn.microsoft.com/library/hh758357" data-linktype="external"><strong>MouseEventArgs</strong></a> object.</p>
+<p>Skip over processing of absolute mouse data from the <a href="https://msdn.microsoft.com/library/br208276" data-linktype="external"><strong>CoreWindow::PointerMoved</strong></a> event when your app changes to handling relative mouse movement values. However, only skip this input if the <strong>CoreWindow::PointerMoved</strong> event occurred as the result of mouse input (as opposed to touch input). The cursor is hidden by setting the <a href="https://msdn.microsoft.com/library/br208273" data-linktype="external"><strong>CoreWindow::PointerCursor</strong></a>to <strong>nullptr</strong>.</p>
+<h2 id="returning-to-absolute-mouse-movement">Returning to absolute mouse movement</h2>
+<p>When the app exits the 3-D object or scene manipulation mode and no longer uses relative mouse movement (such as when it returns to a menu screen), return to normal processing of absolute mouse movement. At this time, stop reading relative mouse data, restart the processing of standard mouse (and pointer) events, and set <a href="https://msdn.microsoft.com/library/br208273" data-linktype="external"><strong>CoreWindow::PointerCursor</strong></a> to non-null value.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;When your app is in the 3-D object/scene manipulation mode (processing relative mouse movements with the cursor off), the mouse cannot invoke edge UI such as the charms, back stack, or app bar. Therefore, it is important to provide a mechanism to exit this particular mode, such as the commonly used <strong>Esc</strong> key.</p>
+<p>&nbsp;</p>
+<p>For a complete implementation of mouse controls (as well as Windows UI controls) in a Windows Store app using DirectX with C++, download the <a href="https://go.microsoft.com/fwlink/p/?linkid=251789" data-linktype="external">DirectX touch input sample</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh994932(v=win.10).html" data-linktype="relative-path">Responding to user interaction (DirectX and C++)</a></p>
+<p><a href="hh452773(v=win.10).html" data-linktype="relative-path">Tutorial:adding move-look controls to your DirectX game</a></p>
+<p><a href="hh452775(v=win.10).html" data-linktype="relative-path">Tutorial: adding touch controls to your DirectX game</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994925(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994925(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh994925(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

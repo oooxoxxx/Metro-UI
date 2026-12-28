@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementing keyboard accessibility - Implementing keyboard accessibility (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Testing your app for accessibility (Windows Phone)</span><span class="oa-sep">&rsaquo;</span><a href="dn263101(v=win.10).html">Accessibility for Windows Runtime apps</a><span class="oa-sep">&rsaquo;</span><a href="hh452681(v=win.10).html">Accessibility using JavaScript and HTML</a><span class="oa-sep">&rsaquo;</span><a href="hh700338(v=win.10).html">Meeting basic accessibility requirements</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Tiles, badges, and notifications</span></li><li><span class="oa-a oa-ancestor oa-nolink">Testing your app for accessibility (Windows Phone)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn263101(v=win.10).html">Accessibility for Windows Runtime apps</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh452681(v=win.10).html">Accessibility using JavaScript and HTML</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh700338(v=win.10).html">Meeting basic accessibility requirements</a><ul class="oa-lvl"><li><a class="oa-a" href="hh700323(v=win.10).html">Exposing basic information about UI elements</a></li><li><a class="oa-a oa-current" href="hh700327(v=win.10).html" aria-current="page">Implementing keyboard accessibility</a></li><li><a class="oa-a" href="hh700340(v=win.10).html">Supporting high contrast themes</a></li><li><a class="oa-a" href="hh700336(v=win.10).html">Meeting requirements for accessible text</a></li><li><a class="oa-a" href="hh700329(v=win.10).html">Making live regions accessible</a></li><li><a class="oa-a" href="hh700332(v=win.10).html">Making tables accessible</a></li><li><a class="oa-a" href="jj150585(v=win.10).html">Supporting drag-and-drop operations</a></li></ul></li><li><a class="oa-a" href="hh452715(v=win.10).html">Practices to avoid</a></li><li><a class="oa-a" href="hh452726(v=win.10).html">Testing your app for accessibility</a></li><li><a class="oa-a" href="hh700322(v=win.10).html">Declaring your app as accessible in the Windows Store</a></li><li><a class="oa-a" href="hh700325(v=win.10).html">Guidelines and checklist for accessibility</a></li><li><a class="oa-a" href="hh452708(v=win.10).html">Mapping HTML and ARIA properties to UI Automation</a></li></ul></li><li><a class="oa-a" href="hh452680(v=win.10).html">Accessibility using C#/VB/C++ and XAML</a></li><li><a class="oa-a" href="hh700326(v=win.10).html">Implementing accessibility for particular content types</a></li></ul></li><li><a class="oa-a" href="dn596092(v=win.10).html">Testing your app for accessibility (Windows Phone)</a></li></ul></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Implementing keyboard accessibility (HTML)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p><strong>Looking for the C#/VB/C++/XAML version of this topic?</strong> See <a href="hh868161(v=win.10).html" data-linktype="relative-path">Implementing keyboard accessibility (XAML)</a>.</p>
+<p>Many users who are blind or have mobility issues rely on the keyboard as the sole means of navigating your app UI and accessing its functionality. If your app does not provide good keyboard access, these users will have difficulty using your app, or may not be able to use it at all.</p>
+<p>This topic describes the markup and code that you need to implement to ensure that your Windows Store app using JavaScript is accessible to keyboard users.</p>
+<p><strong>See this feature in action as part of our <a href="dn263202(v=win.10).html" data-linktype="external">App features, start to finish</a> series:</strong> <a href="dn263203(v=win.10).html" data-linktype="external">User interaction: Touch input... and beyond</a>.</p>
+<h2 id="initial-keyboard-focus">Initial keyboard focus</h2>
+<p>When your app starts, set initial keyboard focus on the element that users will intuitively (or most likely) interact with first. Typically, the most appropriate location is the main content view of the app so that a user can immediately scroll the content using the arrow keys. For more info on setting focus to specific controls, see <a href="https://msdn.microsoft.com/en-us/library/Hh453187" data-linktype="external"><strong>focus</strong></a>.</p>
+<h2 id="keyboard-navigation-among-ui-elements">Keyboard navigation among UI elements</h2>
+<p>You should set the <a href="https://msdn.microsoft.com/en-us/library/Aa741853" data-linktype="external"><strong>tabIndex</strong></a> attribute to a value that is greater than or equal to 0 for all interactive UI elements that are not in the tab order by default. Setting the <strong>tabIndex</strong> attribute is important because screen reader users navigate among interactive UI elements by using the Tab key.</p>
+<p>The following example includes the top tree element in the tab order. Information about the current tree item is exposed with the <a href="https://msdn.microsoft.com/en-us/library/Hh465692" data-linktype="external"><strong>aria-activedescendant</strong></a> attribute.</p>
+<pre><code class="lang-html">&lt;!-- The top tree item must be added to the tab order. --&gt;
+&lt;div id="folders" role="tree" aria-label="Folders" tabindex="0"
+    aria-activedescendant="n-0" &gt;
+...
+    &lt;div id="n-0" class="selected" role="treeitem" aria-expanded="true" 
+            onclick="..."&gt;
+...
+&lt;/div&gt;
+</code></pre>
+<p>Note that focusable HTML tags like <a href="https://msdn.microsoft.com/en-us/library/Hh465917" data-linktype="external"><strong>a href="…"</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Hh767421" data-linktype="external"><strong>input</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/Hh466252" data-linktype="external"><strong>select</strong></a> are in the tab order by default.</p>
+<p>The following rules apply to the <a href="https://msdn.microsoft.com/en-us/library/Aa741853" data-linktype="external"><strong>tabIndex</strong></a> attribute.</p>
+<ul>
+<li>UI elements with <a href="https://msdn.microsoft.com/en-us/library/Aa741853" data-linktype="external"><strong>tabIndex</strong></a> equal to 0 are added to the tab order based on document order.</li>
+<li>UI elements with <a href="https://msdn.microsoft.com/en-us/library/Aa741853" data-linktype="external"><strong>tabIndex</strong></a> greater than 0 are added to the tab order based on the <strong>tabIndex</strong> value.</li>
+<li>UI elements with <a href="https://msdn.microsoft.com/en-us/library/Aa741853" data-linktype="external"><strong>tabIndex</strong></a> less than 0 are not added to the tab order, but can receive keyboard focus.</li>
+</ul>
+<p><strong>Note</strong>&nbsp;&nbsp;Do not give text elements (such as <code>p</code> tags) a <a href="https://msdn.microsoft.com/en-us/library/Aa741853" data-linktype="external"><strong>tabIndex</strong></a> greater than or equal to 0. Text isn't typically interactive and should not have the connotation that setting focus to it will enable some action that's possible. Text elements will still be detected by assistive technologies, and read aloud in screen readers, but that relies on techniques other than finding those elements in the practical tab order.</p>
+<p>&nbsp;</p>
+<h2 id="keyboard-navigation-within-a-ui-element">Keyboard navigation within a UI element</h2>
+<p>For composite elements, it is important to ensure proper inner navigation among the contained elements. You can implement inner navigation for a composite element in several ways.</p>
+<p>A composite element can manage its current active child to reduce the overhead of having all children be focusable. Such a composite element is included in the tab order, and it handles keyboard navigation events. The composite element exposes information about the currently active child element by using the <a href="https://msdn.microsoft.com/en-us/library/Hh465692" data-linktype="external"><strong>aria-activedescendant</strong></a> attribute.</p>
+<pre><code class="lang-html">&lt;!-- Custom tree view element. --&gt;
+&lt;div id="folders" class="tree" role="tree" aria-label="Folders" tabindex="0"
+        aria-activedescendant="n-0" &gt;
+    &lt;div id="n-0" class="selected" role="treeitem" aria-expanded="true" 
+            onclick="..."&gt;
+        Libraries&lt;/div&gt;
+    &lt;div role="group" &gt;
+        &lt;div id="n-0-1" role="treeitem" aria-expanded="false" onclick="…"&gt;Docs&lt;/div&gt;
+        &lt;div id="n-0-2" role="treeitem" aria-expanded="false" onclick="…"&gt;Music&lt;/div&gt;
+        &lt;div id="n-0-3" role="treeitem" aria-expanded="false" onclick="…"&gt;Pics&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+    var folders = document.getElementById('folders');
+    // Ensure keyboard navigation/operation with arrow keys.
+    folders.addEventListener('keydown', function(e) {
+        var itm = e.srcElement;
+        if (e.keyCode === Win.Utilities.Key.upArrow) {
+            // Update aria-activedescendant with the previous node id.
+            // Update the class attribute to mark the selected node.
+        } else if (e.keyCode === Win.Utilities.Key.downArrow) {
+            // Update aria-activedescendant with the next node id.
+            // Update the class attribute to mark the selected node.
+        }
+    });
+&lt;/script&gt;
+</code></pre>
+<p>An alternative approach is to dynamically manage the <a href="https://msdn.microsoft.com/en-us/library/Aa741853" data-linktype="external"><strong>tabIndex</strong></a> attribute for the node. This method is known as providing a "roving index".</p>
+<pre><code class="lang-html">&lt;!-- Custom tree view element. --&gt;
+&lt;div id="folders" role="tree" aria-label="Folders" &gt;
+    &lt;div id="n-0" role="treeitem" aria-expanded="true" tabindex="0"&gt;Libraries&lt;/div&gt;
+    &lt;div role="group" &gt;
+        &lt;!-- Child tree items: Documents, Music, Pictures ... --&gt;
+        &lt;div id="n-0-1" role="treeitem" aria-expanded="false" tabindex="-1"&gt;Docs&lt;/div&gt;
+        &lt;div id="n-0-2" role="treeitem" aria-expanded="false" tabindex="-1"&gt;Music&lt;/div&gt;
+        &lt;div id="n-0-3" role="treeitem" aria-expanded="false" tabindex="-1"&gt;Pics&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+    var folders = document.getElementById('folders');
+    // Ensure keyboard navigation/operation with arrow keys.
+    folders.addEventListener('keydown', function(e) {
+        var itm = e.srcElement;
+        if (e.keyCode === Win.Utilities.Key.upArrow) {
+            // Update tabindex attributes.
+        } else if (e.keyCode === Win.Utilities.Key.downArrow) {
+            // Update tabindex attributes.
+        }
+    });
+&lt;/script&gt;
+</code></pre>
+<p>As shown in the previous two examples, the recommendation is to use arrow keys as keyboard shortcuts for navigating among child elements. If tree view nodes have separate subelements for handling expand–collapse and node activation, you should use the left and right arrow keys to provide keyboard expand–collapse functionality.</p>
+<h2 id="keyboard-activation">Keyboard activation</h2>
+<p>Ensure that UI elements that can be clicked can also be invoked with the keyboard.</p>
+<p>For UI elements that can be invoked, implement keyboard event handlers for the Space and Enter keys. This makes the basic keyboard accessibility support complete and enables users to accomplish basic app scenarios by using only the keyboard; that is, users can reach all interactive UI elements and activate the default functionality.</p>
+<pre><code class="lang-html">&lt;!-- Custom tree view element. --&gt;
+&lt;div id="folders" role="tree" aria-label="Folders" aria-activedescendant="n-0" 
+        tabindex="0" &gt;
+    &lt;div id="n-0" role="treeitem" aria-expanded="true" onclick="..." &gt;Libraries&lt;/div&gt;
+
+    &lt;div role="group" &gt;
+        &lt;!—Child tree items: Documents, Music, Pictures ... --&gt;
+        &lt;div id="n-0-1" role="treeitem" aria-expanded="false" onclick="..."&gt;Docs&lt;/div&gt;   
+        &lt;div id="n-0-2" role="treeitem" aria-expanded="false" onclick="..."&gt;Music&lt;/div&gt;
+        &lt;div id="n-0-3" role="treeitem" aria-expanded="false" onclick="..."&gt;Pics&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+    // Ensure keyboard activation
+    folders.addEventListener('keydown', function(e) {
+        if (e.srcElement &amp;&amp; (e.keyCode === Win.Utilities.Key.enter ||
+                e.keycode === Win.Utilities.Key.space)) {
+            e.srcElement.click(e);
+        }
+    });
+&lt;/script&gt;
+</code></pre>
+<h2 id="keyboard-shortcuts-optional">Keyboard shortcuts (optional)</h2>
+<p>In addition to implementing keyboard navigation and activation for your app, it is a good practice to implement shortcuts for your app's functionality. A <em>shortcut</em> is a keyboard combination that enhances productivity by providing an efficient way for the user to access app functionality.</p>
+<p>An <em>access key</em> is a shortcut to a piece of UI in your app. Access keys consist of the Alt key and a letter key.</p>
+<p>An <em>accelerator key</em> is a shortcut to an app command. Your app may or may not have UI that corresponds exactly to the command. Accelerator keys consist of the Ctrl key and a letter key.</p>
+<p>It is imperative that you provide an easy way for users who rely on screen readers and other assistive technology to discover your app's shortcut keys. You should declare your shortcut keys in your app's HTML markup by using the <a href="https://msdn.microsoft.com/en-us/library/Aa741832" data-linktype="external"><strong>accesskey</strong></a> and <strong>x-ms-acceleratorkey</strong> attributes, and communicate shortcut keys by using tooltips, accessible names, accessible descriptions, or some other form of on-screen communication. At a minimum, shortcut keys should be well documented in your app's help content.</p>
+<pre><code class="lang-html">&lt;!-- Alt+F sets focus to firstName and is exposed by the --&gt;
+&lt;!-- AccessKey UIA property.                             --&gt;
+&lt;label for="firstName"&gt;First Name&lt;/label&gt;
+&lt;input id="firstName" type="text" accesskey="F" /&gt; 
+
+&lt;!-- Alt+S invokes the Save button and is exposed by the --&gt;
+&lt;!-- AccessKey UIA property.                             --&gt;
+&lt;button accesskey="S"&gt;Save&lt;/button&gt;
+
+&lt;!-- Ctrl+S invokes the Save button and is exposed by a tooltip. --&gt;
+&lt;button id="sendButton" value="Send" title="Send (Ctrl+S)"&gt;Send&lt;/button&gt;
+</code></pre>
+<p>The framework supports shortcut key functionality for setting focus or invoking elements, but you must implement shortcut keys in JavaScript by using keyboard event handlers.</p>
+<pre><code class="lang-html">&lt;script&gt;
+    var sendButton = document.getElementById('sendButton');
+    sendButton.addEventListener('keyup', function(e) {
+        var itm = e.srcElement;
+        if (e.ctrlKey &amp;&amp; e.keyCode === 83 ) {
+            // Invoke send functionality.
+        }
+    });
+&lt;/script&gt;
+</code></pre>
+<p>You must also consider shortcut keys during localization. Localizing shortcut keys is especially important because selecting a shortcut key typically depends on the label for the element.</p>
+<pre><code class="lang-html">&lt;script&gt;
+    var sendButton = document.getElementById('saveButton');
+    sendButton.innerHTML = res.getString('saveButton');
+    sendButton.setAttribute('accesskey',res.getString('saveButtonAccessKey');
+&lt;/script&gt;
+</code></pre>
+<pre><code>&lt;!-- resources.resw --&gt;
+    &lt;data name="saveButton" xml:space="preserve"&gt;&lt;value&gt;Save&lt;/value&gt;&lt;/data&gt; 
+    &lt;data name="saveButtonAccessKey" xml:space="preserve"&gt;&lt;value&gt;S&lt;/value&gt;&lt;/data&gt;
+</code></pre>
+<p>For more guidance about implementing shortcut keys, see <a href="https://go.microsoft.com/fwlink/p/?linkid=221825" data-linktype="external">Shortcut keys</a> in the <em>Windows User Experience Interaction Guidelines</em>.</p>
+<h2 id="keyboard-accessibility-and-windows-phone">Keyboard accessibility and Windows Phone</h2>
+<p>A Windows Phone device typically doesn't have a dedicated, hardware keyboard. However, a Soft Input Panel (SIP) can support several keyboard accessibility scenarios. Screen readers can read text input from the <strong>Text</strong> SIP, including announcing deletions. Users can discover where their fingers are because the screen reader can detect that the user is scanning keys, and it reads the scanned key name aloud. Also, some of the keyboard-oriented accessibility concepts can be mapped to related assistive technology behaviors that don't use a keyboard at all. For example, even though a SIP won't include a Tab key, Narrator supports a touch gesture that's the equivalent of pressing the Tab key, so having a useful tab order through the controls in a UI is still an important accessibility principle. Arrow keys as used for navigating the parts within complex controls are also supported through Narrator touch gestures. Once focus has reached a control that's not for text input, Narrator supports a gesture that invokes that control's action.</p>
+<p>Keyboard shortcuts aren't typically relevant for apps on Windows Phone, because a SIP won't include Control or Alt keys.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh700338(v=win.10).html" data-linktype="relative-path">Meeting basic accessibility requirements</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh700327(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh700327(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh700327(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

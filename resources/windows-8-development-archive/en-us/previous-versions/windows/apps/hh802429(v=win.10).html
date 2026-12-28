@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using asymmetric keys - Using asymmetric keys (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229562(v=win.10).html">Working with data and files</a><span class="oa-sep">&rsaquo;</span><span>Encrypting data and working with certificates</span><span class="oa-sep">&rsaquo;</span><a href="hh464985(v=win.10).html">Encrypting data and working with certificates</a><span class="oa-sep">&rsaquo;</span><a href="hh802431(v=win.10).html">Working with cryptographic keys</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a oa-ancestor" href="br229562(v=win.10).html">Working with data and files</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Data binding</span></li><li><span class="oa-a oa-nolink">Managing app data</span></li><li><span class="oa-a oa-nolink">Accessing data and files</span></li><li><span class="oa-a oa-nolink">Using JavaScript Object Notation (JSON)</span></li><li><span class="oa-a oa-nolink">Transferring a file from a network resource</span></li><li><span class="oa-a oa-nolink">Sharing and exchanging data</span></li><li><span class="oa-a oa-ancestor oa-nolink">Encrypting data and working with certificates</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh464985(v=win.10).html">Encrypting data and working with certificates</a><ul class="oa-lvl"><li><a class="oa-a" href="hh802425(v=win.10).html">Manipulating cryptographic data</a></li><li><a class="oa-a" href="hh802424(v=win.10).html">Hashing data</a></li><li><a class="oa-a oa-ancestor" href="hh802431(v=win.10).html">Working with cryptographic keys</a><ul class="oa-lvl"><li><a class="oa-a" href="hh802430(v=win.10).html">Using symmetric keys</a></li><li><a class="oa-a oa-current" href="hh802429(v=win.10).html" aria-current="page">Using asymmetric keys</a></li><li><a class="oa-a" href="hh802421(v=win.10).html">Deriving keys</a></li></ul></li><li><a class="oa-a" href="hh465034(v=win.10).html">Using the data protection API</a></li><li><a class="oa-a" href="hh465041(v=win.10).html">Working with certificates</a></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Using asymmetric keys (XAML)</h1>
+<p>Because asymmetric cryptography is much slower than symmetric cryptography, it is seldom used to encrypt large amounts of data directly. Instead, it is typically used in the following manner to encrypt keys.</p>
+<ul>
+<li>Alice requires that Bob send her only encrypted messages.</li>
+<li>Alice creates a private/public key pair, keeps her private key secret and publishes her public key.</li>
+<li>Bob has a message he wants to send to Alice.</li>
+<li>Bob creates a symmetric key.</li>
+<li>Bob uses his new symmetric key to encrypt his message to Alice.</li>
+<li>Bob uses Alice’s public key to encrypt his symmetric key.</li>
+<li>Bob sends the encrypted message and the encrypted symmetric key to Alice (enveloped).</li>
+<li>Alice uses her private key (from the private/public pair) to decrypt Bob’s symmetric key.</li>
+<li>Alice uses Bob’s symmetric key to decrypt the message.</li>
+</ul>
+<p>The aspects of the preceding process that can be addressed in code are shown by the following example.</p>
+<pre><code>using Windows.Security.Cryptography;
+using Windows.Security.Cryptography.Core;
+using Windows.Storage.Streams;
+
+namespace SampleAsymmetricKeyAlgorithmProvider
+{
+    sealed partial class AsymmetricKeyAlgorithmApp : Application
+    {
+        static IBuffer buffKeyPair;
+
+        public AsymmetricKeyAlgorithmApp()
+        {
+            // Initialize the application.
+            this.InitializeComponent();
+
+            // Create a symmetric session key.
+            String strSymmetricAlgName = SymmetricAlgorithmNames.AesCbc;
+            UInt32 symmetricKeyLength = 32;
+            IBuffer buffSessionKey;
+            this.SampleCreateSymmetricSessionKey(
+                strSymmetricAlgName, 
+                symmetricKeyLength, 
+                out buffSessionKey);
+
+            // Create an asymmetric key pair.
+            String strAsymmetricAlgName = AsymmetricAlgorithmNames.RsaPkcs1;
+            UInt32 asymmetricKeyLength = 512;
+            IBuffer buffPublicKey;
+            this.SampleCreateAsymmetricKeyPair(
+                strAsymmetricAlgName, 
+                asymmetricKeyLength, 
+                out buffPublicKey);
+ 
+            // Encrypt the symmetric session key by using the asymmetric public key.
+            IBuffer buffEncryptedSessionKey;
+            this.SampleAsymmetricEncryptSessionKey(
+                strAsymmetricAlgName,
+                buffSessionKey,
+                buffPublicKey,
+                out buffEncryptedSessionKey);
+
+            // Decrypt the symmetric session key by using the asymmetric private key
+            // that corresponds to the public key used to encrypt the session key.
+            this.SampleAsymmetricDecryptSessionKey(
+                strAsymmetricAlgName,
+                strSymmetricAlgName,
+                buffEncryptedSessionKey);
+        }
+
+        public void SampleCreateSymmetricSessionKey(
+            string strSymmetricAlgName,
+            UInt32 keyLength,
+            out IBuffer buffSessionKey)
+        {
+            // Open a symmetric algorithm provider for the specified algorithm.
+            SymmetricKeyAlgorithmProvider objAlg = SymmetricKeyAlgorithmProvider.OpenAlgorithm(strSymmetricAlgName);
+
+            // Create a symmetric session key.
+            IBuffer keyMaterial = CryptographicBuffer.GenerateRandom(keyLength);
+            CryptographicKey sessionKey = objAlg.CreateSymmetricKey(keyMaterial);
+
+            buffSessionKey = keyMaterial;
+        }
+
+        public void SampleCreateAsymmetricKeyPair(
+            String strAsymmetricAlgName,
+            UInt32 keyLength,
+            out IBuffer buffPublicKey)
+        {
+            // Open the algorithm provider for the specified asymmetric algorithm.
+            AsymmetricKeyAlgorithmProvider objAlgProv = AsymmetricKeyAlgorithmProvider.OpenAlgorithm(strAsymmetricAlgName);
+
+            // Demonstrate use of the AlgorithmName property (not necessary to create a key pair).
+            String strAlgName = objAlgProv.AlgorithmName;
+
+            // Create an asymmetric key pair.
+            CryptographicKey keyPair = objAlgProv.CreateKeyPair(keyLength);
+
+            // Export the public key to a buffer for use by others.
+            buffPublicKey = keyPair.ExportPublicKey();
+
+            // You should keep your private key (embedded in the key pair) secure. For  
+            // the purposes of this example, however, we're just copying it into a
+            // static class variable for later use during decryption.
+            AsymmetricKeyAlgorithmApp.buffKeyPair = keyPair.Export();
+        }
+ 
+        public void SampleAsymmetricEncryptSessionKey(
+            String strAsymmetricAlgName,
+            IBuffer buffSessionKeyToEncrypt,
+            IBuffer buffPublicKey,
+            out IBuffer buffEncryptedSessionKey)
+        {
+            // Open the algorithm provider for the specified asymmetric algorithm.
+            AsymmetricKeyAlgorithmProvider objAlgProv = AsymmetricKeyAlgorithmProvider.OpenAlgorithm(strAsymmetricAlgName);
+
+            // Import the public key from a buffer.
+            CryptographicKey publicKey = objAlgProv.ImportPublicKey(buffPublicKey);
+
+            // Encrypt the session key by using the public key.
+            buffEncryptedSessionKey = CryptographicEngine.Encrypt(publicKey, buffSessionKeyToEncrypt, null);
+        }
+
+        public void SampleAsymmetricDecryptSessionKey(
+            String strAsymmetricAlgName,
+            String strSymmetricAlgName,
+            IBuffer buffEncryptedSessionKey)
+        {
+            // Open the algorithm provider for the specified asymmetric algorithm.
+            AsymmetricKeyAlgorithmProvider objAsymmAlgProv = AsymmetricKeyAlgorithmProvider.OpenAlgorithm(strAsymmetricAlgName);
+
+            // Import the public key from a buffer. You should keep your private key
+            // secure. For the purposes of this example, however, the private key is
+            // just stored in a static class variable.
+            CryptographicKey keyPair = objAsymmAlgProv.ImportKeyPair(AsymmetricKeyAlgorithmApp.buffKeyPair);
+
+            // Use the private key embedded in the key pair to decrypt the session key.
+            IBuffer buffDecryptedSessionKey = CryptographicEngine.Decrypt(keyPair, buffEncryptedSessionKey, null);
+
+            // Convert the decrypted session key into a CryptographicKey object that
+            // can be used to decrypt the message that it previously encrypted (not shown).
+            SymmetricKeyAlgorithmProvider objSymmAlgProv = SymmetricKeyAlgorithmProvider.OpenAlgorithm(strSymmetricAlgName);
+            CryptographicKey sessionKey = objSymmAlgProv.CreateSymmetricKey(buffDecryptedSessionKey);
+        }
+    }
+}
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh802421(v=win.10).html" data-linktype="relative-path">Deriving keys</a></p>
+<p><a href="hh802430(v=win.10).html" data-linktype="relative-path">Using symmetric keys</a></p>
+<p><a href="hh802431(v=win.10).html" data-linktype="relative-path">Working with cryptographic keys</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh802429(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh802429(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh802429(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

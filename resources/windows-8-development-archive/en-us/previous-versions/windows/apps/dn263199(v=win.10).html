@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geofencing - Geofencing, start to finish (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229565(v=win.10).html">How tos (HTML)</a><span class="oa-sep">&rsaquo;</span><a href="dn263202(v=win.10).html">App features, start to finish</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a oa-ancestor" href="br229565(v=win.10).html">How tos (HTML)</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn263202(v=win.10).html">App features, start to finish</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263196(v=win.10).html">Flat navigation</a></li><li><a class="oa-a" href="dn263197(v=win.10).html">Hierarchical navigation</a></li><li><a class="oa-a" href="dn263201(v=win.10).html">App UI</a></li><li><a class="oa-a" href="dn263195(v=win.10).html">App state</a></li><li><a class="oa-a" href="dn595121(v=win.10).html">File handling</a></li><li><a class="oa-a" href="dn263203(v=win.10).html">User interaction</a></li><li><a class="oa-a" href="dn458385(v=win.10).html">User interaction customization</a></li><li><a class="oa-a" href="dn263200(v=win.10).html">Media playback</a></li><li><a class="oa-a oa-current" href="dn263199(v=win.10).html" aria-current="page">Geofencing</a></li></ul></li><li><a class="oa-a" href="br211362(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh465228(v=win.10).html">Defining app resources</a></li><li><a class="oa-a" href="hh700412(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="br229561(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br211370(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br211367(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770838(v=win.10).html">Launching, resuming and multitasking</a></li><li><a class="oa-a" href="hh465132(v=win.10).html">Adding multimedia</a></li><li><a class="oa-a" href="br211360(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><a class="oa-a" href="jj193599(v=win.10).html">Adding trials, in-app products, and ads</a></li><li><a class="oa-a" href="hh465006(v=win.10).html">Globalizing your app</a></li></ul></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Geofencing, start to finish (HTML)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Geofencing allows an app to define a geographical region and have the system alert the app when the device it's running on enters or exits that area.</p>
+<p>With geofencing, your app can send a reminder to a user who is leaving work or arriving home. By setting up a series of geofences, you could display coupons whenever the user is near a coffee shop. Using cloud services like Azure Mobile Services, you could also create an app that notifies you when friends are nearby.</p>
+<p>To use a geofence in your app, you'll first need to define a <a href="https://msdn.microsoft.com/en-us/library/dn263587(v=win.10)" data-linktype="external"><strong>Geofence</strong></a>, then set up an event handler to listen for events, and finally, handle those events once they occur.</p>
+<p>If you're new to developing Windows Store apps using JavaScript, take a look at <a href="br211385(v=win.10).html" data-linktype="external">Create your first Windows Store app using JavaScript</a>.</p>
+<h2 id="set-up-your-geofences">Set up your geofences</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="images/dn263195.step_start(en-us,win.10).jpg" title="start icon" alt="start icon" data-linktype="relative-path"></td>
+<td><p>You can start by reviewing the geolocation API's. The <a href="hh465129(v=win.10).html" data-linktype="relative-path">Detect the user's location</a> topic will show how to get the user's location. The <a href="hh465157(v=win.10).html" data-linktype="relative-path">Respond to location updates</a> topic will show how to get location updates.</p></td>
+</tr>
+<tr class="even">
+<td><img src="images/dn263195.step_regular(en-us,win.10).jpg" title="step icon" alt="step icon" data-linktype="relative-path"></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/dn631756(v=win.10)" data-linktype="external">Guidelines for geofencing</a>Next you can review some best practices for working with geofences. These can help you make decisions about the design of your app and how you can incorporate geofencing into it.</p>
+<p>One important decision will be to decide if your app will handle the geofence events in the foreground while your app is running or if you will set up a background task and then handle the event when the background trigger is fired.</p>
+<p>These guidelines can also help you decide on the number and size of the geofences you want to create.</p></td>
+</tr>
+<tr class="odd">
+<td><img src="images/dn263195.step_regular(en-us,win.10).jpg" title="step icon" alt="step icon" data-linktype="relative-path"></td>
+<td><p><a href="dn495077(v=win.10).html" data-linktype="relative-path">Set up a geofence</a></p>
+<p>Once you have reviewed the best practices, you can set up one or more geofences. You'll also want to be sure the user has enabled the location permissions, in order to receive any geofence events.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="handle-geofence-notifications">Handle geofence notifications</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="images/dn263195.step_regular(en-us,win.10).jpg" title="step icon" alt="step icon" data-linktype="relative-path"></td>
+<td><p><a href="dn495075(v=win.10).html" data-linktype="relative-path">Handle geofence notifications in the foreground</a></p>
+<p>If you want to process geofence events in the foreground while your app is running, then you can add the event handlers to handle what happens when a geofence is entered, exited, or removed.</p></td>
+</tr>
+<tr class="even">
+<td><img src="images/dn263195.step_regular(en-us,win.10).jpg" title="step icon" alt="step icon" data-linktype="relative-path"></td>
+<td><p><a href="dn495076(v=win.10).html" data-linktype="relative-path">Listen for geofence events in the background</a></p>
+<p>On the other hand, if you want to set up a background task to handle the geofence events, you must follow a number of steps to make sure your app is set up and configured by the user to work in the background.</p></td>
+</tr>
+<tr class="odd">
+<td><img src="images/dn263195.step_regular(en-us,win.10).jpg" title="step icon" alt="step icon" data-linktype="relative-path"></td>
+<td><p><a href="dn495074(v=win.10).html" data-linktype="relative-path">Handle geofence notifications from a background task</a></p>
+<p>If you've reviewed the <a href="https://msdn.microsoft.com/en-us/library/dn631756(v=win.10)" data-linktype="external">Guidelines for geofencing</a> and decided to set up a background task for your geofences, then you need to handle the events when they are triggered. This code will allow you to alert the user that a geofence event has occurred.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="test-and-debug-your-geofencing-apps">Test and debug your geofencing apps</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="images/dn263195.step_regular(en-us,win.10).jpg" title="step icon" alt="step icon" data-linktype="relative-path"></td>
+<td><p><a href="dn469428(v=win.10).html" data-linktype="relative-path">Test and debug your geofencing apps</a></p>
+<p>Once you have completed your geofencing app, you can use a variety of tools to test and debug it.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="want-to-know-more">Want to know more?</h2>
+<p>Now that you have seen how geofencing works, here is some more info on related topics.</p>
+<p><a href="dn263201(v=win.10).html" data-linktype="relative-path">Design and create a Windows Store app UI, start to finish</a></p>
+<p>Learn more about designing Windows Store app UI.</p>
+<p><a href="hh465037(v=win.10).html" data-linktype="external">Roadmap for Windows Store apps using JavaScript</a></p>
+<p>Learn more about creating Windows Store apps using JavaScript in general.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/hh767284(v=win.10)" data-linktype="external">Designing UX for apps</a></p>
+<p>Learn more about designing great user experiences.</p>
+<p><a href="jj850315(v=win.10).html" data-linktype="external">Display your location using Bing Maps</a></p>
+<p>Learn how to detect the user's current location and display it on a map.</p>
+<p><a href="https://msdn.microsoft.com/en-us/library/hh465148(v=win.10)" data-linktype="external"><strong>Guidelines for location-aware apps</strong></a></p>
+<p>Learn about some best practice for your location-aware app.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263199(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263199(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263199(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

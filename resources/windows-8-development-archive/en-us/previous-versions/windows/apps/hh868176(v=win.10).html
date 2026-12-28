@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to trim a video file - How to trim a video file (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><span>Adding multimedia</span><span class="oa-sep">&rsaquo;</span><a href="hh465134(v=win.10).html">Adding multimedia</a><span class="oa-sep">&rsaquo;</span><a href="hh868175(v=win.10).html">Transcoding</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-ancestor oa-nolink">Adding multimedia</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465134(v=win.10).html">Adding multimedia</a><ul class="oa-lvl"><li><a class="oa-a" href="hh465144(v=win.10).html">Capturing or rendering audio, video, and images</a></li><li><a class="oa-a" href="hh465154(v=win.10).html">Playing and previewing audio and video</a></li><li><a class="oa-a" href="hh465080(v=win.10).html">Processing image files</a></li><li><a class="oa-a oa-ancestor" href="hh868175(v=win.10).html">Transcoding</a><ul class="oa-lvl"><li><a class="oa-a" href="hh868172(v=win.10).html">Quickstart: transcoding video files</a></li><li><a class="oa-a oa-current" href="hh868176(v=win.10).html" aria-current="page">How to trim a video file</a></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to trim a video file (XAML)</h1>
+
+					<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/BR207080" data-linktype="external"><strong>MediaTranscoder</strong></a> object can be used to trim a media file.</p>
+<p>In this example, two edit points are set, a start point and an end point. These edit points specify the start and end points of the output video. The <a href="https://msdn.microsoft.com/en-us/library/BR207080" data-linktype="external"><strong>MediaTranscoder</strong></a> object outputs a file with the same encoding profile as the source file, but trims the video at the two edit points.</p>
+<p>This how-to describes how to use the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> class to open a video file from the system, the <a href="https://msdn.microsoft.com/en-us/library/BR207080" data-linktype="external"><strong>MediaTranscoder</strong></a> class to trim the file, and finally the <a href="https://msdn.microsoft.com/en-us/library/BR207871" data-linktype="external"><strong>FileSavePicker</strong></a> class to save the newly encoded file.</p>
+<p>For another example of transcoding in a Windows Runtime app using C++, C#, or Visual Basic, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=242136" data-linktype="external">Transcoding media sample</a>.</p>
+<h3 id="prerequisites">Prerequisites</h3>
+<p>This topic assumes that you can create a basic Windows Runtime app using C++, C#, or Visual Basic. For help creating your first app, see <a href="br211380(v=win.10).html" data-linktype="relative-path">Create your first Windows Store app using C# or Visual Basic</a>.</p>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-create-new-project">Step 1: Create new project</h3>
+<p>Start by creating a blank project in Microsoft Visual Studio.</p>
+<h3 id="step-2-select-a-source-file-and-create-a-destination-file">Step 2: Select a source file and create a destination file</h3>
+<p>Use the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> class to select a source file and the <a href="https://msdn.microsoft.com/en-us/library/BR207871" data-linktype="external"><strong>FileSavePicker</strong></a> class to create the destination file. Set the <a href="https://msdn.microsoft.com/library/br207854" data-linktype="external"><strong>SuggestedStartLocation</strong></a> and <a href="https://msdn.microsoft.com/library/br207850" data-linktype="external"><strong>FileTypeFilter</strong></a> properties on the <strong>FileOpenPicker</strong>. On the <strong>FileSavePicker</strong> object, set the <a href="https://msdn.microsoft.com/en-us/library/BR207880" data-linktype="external"><strong>SuggestedStartLocation</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR207873" data-linktype="external"><strong>DefaultFileExtension</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR207878" data-linktype="external"><strong>SuggestedFileName</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/BR207875" data-linktype="external"><strong>FileTypeChoices</strong></a> properties. Note that this method calls a method called <strong>TrimFile</strong>. This is a user-defined method that performs the transcode operation. We will create this method in the next step.</p>
+<p>Windows Phone Store app must use <a href="https://msdn.microsoft.com/en-us/library/Dn652521" data-linktype="external"><strong>pickSingleFileAndContinue</strong></a>.</p>
+<pre><code class="lang-csharp">async void TrimVideoFile()
+{
+    Windows.Storage.StorageFile source;
+    Windows.Storage.StorageFile destination;
+
+    var openPicker = new Windows.Storage.Pickers.FileOpenPicker();
+
+    openPicker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.VideosLibrary;
+    openPicker.FileTypeFilter.Add(".wmv");
+    openPicker.FileTypeFilter.Add(".mp4");
+
+    source = await openPicker.PickSingleFileAsync();
+
+    var savePicker = new Windows.Storage.Pickers.FileSavePicker();
+
+    savePicker.SuggestedStartLocation =
+        Windows.Storage.Pickers.PickerLocationId.VideosLibrary;
+
+    savePicker.DefaultFileExtension = ".mp4";
+    savePicker.SuggestedFileName = "New Video";
+
+    savePicker.FileTypeChoices.Add("MPEG4", new string[] { ".mp4" });
+
+    destination = await savePicker.PickSaveFileAsync();
+
+    // Method to perform the transcoding.
+    TrimFile(source, destination);
+}
+</code></pre>
+<h3 id="step-3-initialize-the-mediatranscoder">Step 3: Initialize the MediaTranscoder</h3>
+<p>Create a <a href="https://msdn.microsoft.com/en-us/library/Hh701026" data-linktype="external"><strong>MediaEncodingProfile</strong></a> object by calling <a href="https://msdn.microsoft.com/en-us/library/Hh701078" data-linktype="external"><strong>MediaEncodingProfile.CreateMp4</strong></a>. Then, create a <a href="https://msdn.microsoft.com/en-us/library/BR207080" data-linktype="external"><strong>MediaTranscoder</strong></a> object and set the <a href="https://msdn.microsoft.com/en-us/library/BR207103" data-linktype="external"><strong>TrimStartTime</strong></a> property to 1 second and <a href="https://msdn.microsoft.com/en-us/library/BR207104" data-linktype="external"><strong>TrimStopTime</strong></a> property to 9 seconds.</p>
+<pre><code class="lang-csharp">MediaEncodingProfile profile =
+    MediaEncodingProfile.CreateMp4(VideoEncodingQuality.HD720p);
+
+MediaTranscoder transcoder = new MediaTranscoder();
+
+// Set the start of the trim.
+transcoder.TrimStartTime = new TimeSpan(0, 0, 1);
+
+// Set the end of the trim.
+transcoder.TrimStopTime = new TimeSpan(0, 0, 9);
+</code></pre>
+<h3 id="step-4-trim-the-file">Step 4: Trim the File</h3>
+<p>To trim the file, call the aysnc method <a href="https://msdn.microsoft.com/en-us/library/Hh700936" data-linktype="external"><strong>PrepareFileTranscodeAsync</strong></a> and then call the <a href="https://msdn.microsoft.com/en-us/library/Hh700946" data-linktype="external"><strong>TranscodeAsync</strong></a> method on the <a href="https://msdn.microsoft.com/en-us/library/Hh700941" data-linktype="external"><strong>PrepareTranscodeResult</strong></a> object.</p>
+<p>Be aware that the code in this example calls a method name <strong>OutputText</strong>. This is a helper method created to output messages to the UI. The code for this method is defined at the end of this topic.</p>
+<pre><code class="lang-csharp">async void TrimFile(StorageFile srcFile, StorageFile destFile)
+{
+    MediaEncodingProfile profile =
+        MediaEncodingProfile.CreateMp4(VideoEncodingQuality.HD720p);
+
+    MediaTranscoder transcoder = new MediaTranscoder();
+
+    // Set the start of the trim.
+    transcoder.TrimStartTime = new TimeSpan(0, 0, 1);
+
+    // Set the end of the trim.
+    transcoder.TrimStopTime = new TimeSpan(0, 0, 9);
+
+    PrepareTranscodeResult prepareOp = await
+        transcoder.PrepareFileTranscodeAsync(srcFile, destFile, profile);
+
+    if (prepareOp.CanTranscode)
+    {
+        var transcodeOp = prepareOp.TranscodeAsync();
+        transcodeOp.Progress +=
+            new AsyncActionProgressHandler&lt;double&gt;(TranscodeProgress);
+        transcodeOp.Completed +=
+            new AsyncActionWithProgressCompletedHandler&lt;double&gt;(TranscodeComplete);
+    }
+    else
+    {
+        switch (prepareOp.FailureReason)
+        {
+            case TranscodeFailureReason.CodecNotFound:
+                OutputText("Codec not found.");
+                break;
+            case TranscodeFailureReason.InvalidProfile:
+                OutputText("Invalid profile.");
+                break;
+            default:
+                OutputText("Unknown failure.");
+                break;
+        }
+    }
+}
+</code></pre>
+<p>When you trim a media file, you don't have to specify an encoding profile in the <a href="https://msdn.microsoft.com/en-us/library/Hh700936" data-linktype="external"><strong>PrepareFileTranscodeAsync</strong></a> method. If you omit the profile, the destination file has the same format as the input file.</p>
+<h3 id="step-5-output-progress-to-the-ui">Step 5: Output Progress to the UI</h3>
+<p>It can be useful to output progress and status information to the user interface.</p>
+<pre><code class="lang-xaml">    &lt;StackPanel Background="{StaticResource ApplicationPageBackgroundBrush}"&gt;
+        &lt;TextBlock Name="txtDisplay" Text="Display"&gt;&lt;/TextBlock&gt;
+        &lt;TextBlock Name="txtProgress" Text="Progress"&gt;&lt;/TextBlock&gt;
+    &lt;/StackPanel&gt;
+</code></pre>
+<pre><code class="lang-csharp">void TranscodeProgress(IAsyncActionWithProgress&lt;double&gt; asyncInfo, double percent)
+{
+    // Display or handle progress info.
+}
+
+void TranscodeComplete(IAsyncActionWithProgress&lt;double&gt; asyncInfo, AsyncStatus status)
+{
+    asyncInfo.GetResults();
+    if (asyncInfo.Status == AsyncStatus.Completed)
+    {
+        // Display or handle complete info.
+    }
+    else if (asyncInfo.Status == AsyncStatus.Canceled)
+    {
+        // Display or handle cancel info.
+    }
+    else
+    {
+        // Display or handle error info.
+    }
+}
+</code></pre>
+<h2 id="complete-example">Complete example</h2>
+<p>The following code sample shows the complete sequence of calls for a trimming operation.</p>
+<p>First, here is the code to open and save the file.</p>
+<pre><code class="lang-csharp">async void TrimVideoFile()
+{
+    Windows.Storage.StorageFile source;
+    Windows.Storage.StorageFile destination;
+
+    var openPicker = new Windows.Storage.Pickers.FileOpenPicker();
+
+    openPicker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.VideosLibrary;
+    openPicker.FileTypeFilter.Add(".wmv");
+    openPicker.FileTypeFilter.Add(".mp4");
+
+    source = await openPicker.PickSingleFileAsync();
+
+    var savePicker = new Windows.Storage.Pickers.FileSavePicker();
+
+    savePicker.SuggestedStartLocation =
+        Windows.Storage.Pickers.PickerLocationId.VideosLibrary;
+
+    savePicker.DefaultFileExtension = ".mp4";
+    savePicker.SuggestedFileName = "New Video";
+
+    savePicker.FileTypeChoices.Add("MPEG4", new string[] { ".mp4" });
+
+    destination = await savePicker.PickSaveFileAsync();
+
+    // Method to perform the transcoding.
+    TrimFile(source, destination);
+}
+</code></pre>
+<p>Next, here is the code to transcode the file.</p>
+<pre><code class="lang-csharp">async void TrimFile(StorageFile srcFile, StorageFile destFile)
+{
+    MediaEncodingProfile profile =
+        MediaEncodingProfile.CreateMp4(VideoEncodingQuality.HD720p);
+
+    MediaTranscoder transcoder = new MediaTranscoder();
+
+    // Set the start of the trim.
+    transcoder.TrimStartTime = new TimeSpan(0, 0, 1);
+
+    // Set the end of the trim.
+    transcoder.TrimStopTime = new TimeSpan(0, 0, 9);
+
+    PrepareTranscodeResult prepareOp = await
+        transcoder.PrepareFileTranscodeAsync(srcFile, destFile, profile);
+
+    if (prepareOp.CanTranscode)
+    {
+        var transcodeOp = prepareOp.TranscodeAsync();
+        transcodeOp.Progress +=
+            new AsyncActionProgressHandler&lt;double&gt;(TranscodeProgress);
+        transcodeOp.Completed +=
+            new AsyncActionWithProgressCompletedHandler&lt;double&gt;(TranscodeComplete);
+    }
+    else
+    {
+        switch (prepareOp.FailureReason)
+        {
+            case TranscodeFailureReason.CodecNotFound:
+                OutputText("Codec not found.");
+                break;
+            case TranscodeFailureReason.InvalidProfile:
+                OutputText("Invalid profile.");
+                break;
+            default:
+                OutputText("Unknown failure.");
+                break;
+        }
+    }
+}
+</code></pre>
+<p>Next here is the code to handle the transcode progress, error, and completion.</p>
+<pre><code class="lang-csharp">void TranscodeProgress(IAsyncActionWithProgress&lt;double&gt; asyncInfo, double percent)
+{
+    // Display or handle progress info.
+}
+
+void TranscodeComplete(IAsyncActionWithProgress&lt;double&gt; asyncInfo, AsyncStatus status)
+{
+    asyncInfo.GetResults();
+    if (asyncInfo.Status == AsyncStatus.Completed)
+    {
+        // Display or handle complete info.
+    }
+    else if (asyncInfo.Status == AsyncStatus.Canceled)
+    {
+        // Display or handle cancel info.
+    }
+    else
+    {
+        // Display or handle error info.
+    }
+}
+</code></pre>
+<p>Finally the UI objects for displaying progress and status messages.</p>
+<pre><code class="lang-xaml">    &lt;StackPanel Background="{StaticResource ApplicationPageBackgroundBrush}"&gt;
+        &lt;TextBlock Name="txtDisplay" Text="Display"&gt;&lt;/TextBlock&gt;
+        &lt;TextBlock Name="txtProgress" Text="Progress"&gt;&lt;/TextBlock&gt;
+    &lt;/StackPanel&gt;
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Roadmaps</strong></p>
+<p><a href="br229583(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C# and Visual Basic</a></p>
+<p><a href="hh700360(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C++</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh767284" data-linktype="external">Designing UX for apps</a></p>
+<p><a href="hh465134(v=win.10).html" data-linktype="relative-path">Adding multimedia</a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=242136" data-linktype="external">Transcoding media sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=241427" data-linktype="external">Media extension sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=245973" data-linktype="external">Real-Time communication sample</a></p>
+<p><strong>Tasks</strong></p>
+<p><a href="hh868172(v=win.10).html" data-linktype="relative-path">Quickstart: transcoding video files</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR241009" data-linktype="external"><strong>Windows.Media</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh701296" data-linktype="external"><strong>Windows.Media.MediaProperties</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR207105" data-linktype="external"><strong>Windows.Media.Transcoding</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR207080" data-linktype="external"><strong>MediaTranscoder</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh700941" data-linktype="external"><strong>PrepareTranscodeResult</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh700946" data-linktype="external"><strong>TranscodeAsync</strong></a></p>
+<p><strong>Other resources</strong></p>
+<p><a href="hh986969(v=win.10).html" data-linktype="external">Supported audio and video formats</a></p>
+<p><a href="hh994642(v=win.10).html" data-linktype="relative-path">Optimize media resources</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh868176(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh868176(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh868176(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

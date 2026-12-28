@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart: Schedule tasks using WinJS - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Writing code using the Windows Library for JavaScript</span><span class="oa-sep">&rsaquo;</span><a href="hh967792(v=win.10).html">Writing code using the Windows Library for JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-ancestor oa-nolink">Writing code using the Windows Library for JavaScript</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh967792(v=win.10).html">Writing code using the Windows Library for JavaScript</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn465795(v=win.10).html" aria-current="page">Quickstart: Schedule tasks using WinJS</a></li><li><a class="oa-a" href="dn439318(v=win.10).html">Quickstart: Use the dispose model in WinJS</a></li><li><a class="oa-a" href="hh967790(v=win.10).html">Custom types and WinJS.Class</a></li><li><a class="oa-a" href="hh967793(v=win.10).html">Custom namespaces and WinJS.Namespace</a></li><li><a class="oa-a" href="hh967789(v=win.10).html">WinJS mixins</a></li><li><a class="oa-a" href="hh967791(v=win.10).html">Event capture and bubbling with DOM events</a></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Quickstart: Schedule tasks using WinJS</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p><img src="images/hh464906.windows_and_phone(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The <a href="dn301978(v=win.10).html" data-linktype="relative-path"><strong>Scheduler</strong></a> allows your Windows Runtime app using JavaScript to perform background work without disrupting the app's foreground tasks (like animation). This helps minimize a seemingly unresponsive or 'stuttering' experience for users and can possibly shorten startup time. This quickstart explains how to schedule prioritized background tasks using the <a href="dn301978(v=win.10).html" data-linktype="relative-path"><strong>Scheduler</strong></a> object in the Windows Library for JavaScript.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;For more examples and sample code that demonstrate how to use the <a href="dn301978(v=win.10).html" data-linktype="relative-path"><strong>Scheduler</strong></a>, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=317475" data-linktype="external">HTML Scheduler sample</a>.</p>
+<p>&nbsp;</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>For this quickstart, you need to be able to create a basic Windows Runtime apps using JavaScript that uses WinJS in Windows&nbsp;8.1 or Windows Phone 8.1. For help creating your first app, see <a href="br211385(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using JavaScript</a>.</p>
+<h2 id="instructions">Instructions</h2>
+<p><strong>Create a new project by using the Blank App template</strong></p>
+<p>This article uses a basic <strong>Blank App</strong> template in Microsoft Visual Studio&nbsp;2013. To create a new <strong>Blank App</strong>, do this:.</p>
+<ol>
+<li><p>Start Microsoft Visual Studio Express&nbsp;2013 for Windows.</p>
+</li>
+<li><p>From the <strong>Start Page</strong> tab, click <strong>New Project</strong>. The <strong>New Project</strong> dialog opens.</p>
+</li>
+<li><p>In the <strong>Installed</strong> pane, expand <strong>Templates</strong>, <strong>JavaScript</strong>, and then <strong>Store Apps</strong>. Select the type of project (<strong>Windows</strong>, <strong>Windows Phone</strong>, or <strong>Universal</strong>) that you want to create. The available project templates forJavaScript are displayed in the center pane of the dialog.</p>
+</li>
+<li><p>In the center pane, pick the <strong>Blank App</strong> project template.</p>
+</li>
+<li><p>In the <strong>Name</strong> text box, type <strong>Scheduler demo</strong>.</p>
+</li>
+<li><p>Click <strong>OK</strong> to create the project.</p>
+</li>
+</ol>
+<p><strong>Add the HTML and CSS for the app</strong></p>
+<p>The sample app provided in this article uses a simple HTML interface that is laid out in a grid with two rows and two columns. To set up the HTML markup for the page and the Cascading Style Sheets (CSS) that are used to style the app, do this:</p>
+<ol>
+<li><p>Open default.html and insert the following HTML into the <strong>&lt;body&gt;</strong> element. This code should be a direct child of the <strong>&lt;body&gt;</strong> element. The HTML creates three <strong>&lt;div&gt;</strong> elements, used to display output from the JavaScript code.</p>
+<pre><code class="lang-html">&lt;div id="scheduler"&gt;
+    &lt;button id="getState"&gt;Get scheduler state&lt;/button&gt;&lt;br /&gt;
+&lt;/div&gt;
+&lt;div id="counter"&gt;
+    &lt;h2&gt;Counter&lt;/h2&gt;
+    &lt;div id="counterOutput"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id="state"&gt;
+    &lt;h2&gt;Scheduler state&lt;/h2&gt;
+    &lt;textarea id="stateResult"&gt;&lt;/textarea&gt;
+&lt;/div&gt;
+</code></pre>
+</li>
+<li><p>Open the default.css file (css/default.css) and replace the contents with the following code. This CSS arranges the HTML in the app in a simple 2 × 2 grid.</p>
+<pre><code>body {
+    display: -ms-grid;
+    -ms-grid-columns: 500px 1fr;
+    -ms-grid-rows: 500px 1fr
+}
+body * {
+    margin: 20px;
+}
+
+#scheduler {
+    -ms-grid-column: 1;
+    -ms-grid-row: 1
+}
+
+#state {
+    -ms-grid-column: 2;
+    -ms-grid-row: 2;
+}
+
+#state textarea {
+    width: 400px;
+    height: 200px;
+}
+
+#counter {
+    -ms-grid-column: 1;
+    -ms-grid-row: 2;
+}
+
+#counter div {
+    font-size: 20pt;
+    color: aqua;
+}
+</code></pre>
+</li>
+</ol>
+<p><strong>Add the code to schedule jobs on the Scheduler</strong></p>
+<p>The <a href="dn301978(v=win.10).html" data-linktype="relative-path"><strong>Scheduler</strong></a> object in Windows Library for JavaScript (WinJS) uses a single universal queue with a priority-based scheduling policy. This allows you to specify tasks at varying levels of priority. The tasks are then prioritized against other tasks within the system.</p>
+<p>Using the <a href="dn301941(v=win.10).html" data-linktype="relative-path"><strong>Scheduler.schedule</strong></a> method, you can queue up jobs on the scheduler. The <strong>schedule</strong> method accepts four parameters: <em>work</em>, <em>priority</em>, <em>thisArg</em>, and <em>name</em>.</p>
+<ul>
+<li>The <em>work</em> parameter accepts a function that defines the work to be done. When the function is called, it is passed a single argument—a <a href="dn255148(v=win.10).html" data-linktype="relative-path"><strong>IJobInfo</strong></a> object. The <strong>IJobInfo</strong> object includes members for managing the execution of the job. The <a href="dn255151(v=win.10).html" data-linktype="relative-path"><strong>shouldYield</strong></a> property specifies whether the job should be paused for other, higher-priority work. The <a href="dn255150(v=win.10).html" data-linktype="relative-path"><strong>setWork</strong></a> method allows the job to cooperatively yield. It can be rescheduled to finish its work in the future when the scheduler determines it to be the right time, without the job losing its spot within its current priority level. The <strong>IJobInfo</strong> object also includes a <a href="dn255147(v=win.10).html" data-linktype="relative-path"><strong>job</strong></a> property that returns an <a href="dn255156(v=win.10).html" data-linktype="relative-path"><strong>IJob</strong></a> object, which contains details about the job itself.</li>
+<li>The <em>priority</em> parameter, as the name implies, sets the priority of the job. It accepts a value from the <a href="dn301907(v=win.10).html" data-linktype="relative-path"><strong>Priority</strong></a> enumeration. For example, a <strong>high</strong> priority job is executed before a <strong>normal</strong> priority job, which is executed before a <strong>belowNormal</strong> priority job (and so on).</li>
+<li>You can use the <em>thisArg</em> parameter of the <a href="dn301941(v=win.10).html" data-linktype="relative-path"><strong>schedule</strong></a> method to specify a context to run the job on. When the job is running, the function passed in for the <em>work</em> parameter can access the context through the <strong>this</strong> keyword.</li>
+<li>The fourth parameter, <em>name</em>, provides a means of identifying the job within the scheduler's queue. This parameter allows you to identify tasks running on the scheduler when you're debugging or logging events.</li>
+</ul>
+<p>In this next procedure, you create a job to run on the scheduler. This code schedules a low-priority job that counts from 1 through 100,000, updating the user interface as it counts. A counter variable, contained in the parent's lexical scope, maintains the state of the job. When a higher-priority job enters the queue, this job exits and reschedules its work on the scheduler.</p>
+<ol>
+<li><p>Open default.js and add the following code to the handler for the <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>app.onactivated</strong></a> event (after the call to <code>args.setPromise</code>).</p>
+<pre><code class="lang-javascript">var scheduler = WinJS.Utilities.Scheduler;
+
+// Define a low-priority, time-consuming, job for the scheduler
+// to execute. This job counts from 1 to 100K, displaying each
+// number that it counts.
+var counter = 0;
+var counting = function (jobInfo) {
+
+    while (counter &lt; Math.pow(10, 5)) {
+
+        counter++;
+        counterOutput.innerText = counter;
+
+        // Force the job to pause if a higher priority job
+        // comes into the queue, and resume the job after
+        // the other job is complete. Note that you need to 
+        // include the 'break' to exit the while block.
+        if (jobInfo.shouldYield) {
+            jobInfo.setWork(counting);
+            break;
+        }    
+    }
+}
+
+// Schedule the counting job at a low-level priority.
+scheduler.schedule(counting, 
+    scheduler.Priority.idle, 
+    null,
+    "counting")
+</code></pre>
+</li>
+<li><p>Add the following code to the event handler for the <a href="br212679(v=win.10).html" data-linktype="relative-path"><strong>app.onactivated</strong></a>, below the code that you added previously. This code adds an event handler to the <strong>click</strong> event of the button that is declared in the HTML. The event handler schedules a new job called <code>gettingState</code> on the scheduler with a <strong>normal</strong> priority. Since the <code>counting</code> job has a priority of <strong>idle</strong>, the <code>gettingState</code> job preempts it because it has a <strong>normal</strong> priority.</p>
+<pre><code class="lang-javascript">// Get the state of the scheduler. While the counting job
+// is running, this will display two jobs: this 'getting state'
+// job and the 'counting' job.
+var gettingState = function (jobInfo) {
+    var currentTime = new Date();
+    currentTime = currentTime.toLocaleTimeString();
+
+    var state = scheduler.retrieveState();
+    stateResult.value = currentTime + "\n\n" + state;
+}
+
+// When the button is clicked, display the current state of 
+// the scheduler to the user. This is scheduled as a 
+// normal-priority job so that the 'counting' job will yield to it.
+getState.addEventListener("click", function () { 
+
+    scheduler.schedule( 
+        gettingState, 
+        scheduler.Priority.normal, 
+        null, 
+        "getting state");
+
+});
+</code></pre>
+</li>
+<li><p>Press F5 to run the sample and, with the counter running, click the <strong>Get scheduler state</strong> button. The output under <strong>Scheduler state</strong> looks something like this.</p>
+<pre><code>9:11:52PM
+
+Jobs:
+  *id: 3, priority: normal, name: getting state
+   id: 2, priority: idle, name: counting
+Drain requests:
+   None
+</code></pre>
+<p>The output shows the jobs currently in the queue for the scheduler. The asterisk indicates the job that is currently running on the scheduler.</p>
+</li>
+</ol>
+<p>You can also preempt all other jobs on the scheduler by using the <a href="dn301933(v=win.10).html" data-linktype="relative-path"><strong>Scheduler.execHigh</strong></a> method. The <strong>execHigh</strong> method executes some code synchronously (it is done when <strong>execHigh</strong> returns) at the high priority level. This ensures that any asynchronous operations which are started during that execution have a high priority.</p>
+<p>The following procedure changes the <code>gettingState</code> job so that it is scheduled using the <a href="dn301933(v=win.10).html" data-linktype="relative-path"><strong>execHigh</strong></a> method.</p>
+<ol>
+<li><p>Replace the <strong>click</strong> event handler for the <code>getState</code> button with the following code.</p>
+<pre><code class="lang-javascript">// When the button is clicked, display the current state of 
+// the scheduler to the user. This is scheduled with the highest
+// priority, so the counting job yields to it.
+getState.addEventListener("click", function () {
+
+    scheduler.execHigh(gettingState);
+
+});
+</code></pre>
+</li>
+<li><p>Press F5 to run the sample and with the counter running, click the <strong>Get scheduler state</strong> button. The output under <strong>Scheduler state</strong> now looks something like this.</p>
+<pre><code>9:32:49PM
+
+Jobs:
+   id: 2, priority: idle, name: counting
+Drain requests:
+   None
+</code></pre>
+<p>You see that the <code>gettingState</code> job again preempts the <code>counting</code> job. In this case, however, <code>gettingState</code> doesn't show up in the queue because it is executed immediately.</p>
+</li>
+</ol>
+<p>Here's the complete code for default.js.</p>
+<pre><code class="lang-javascript">(function () {
+    "use strict";
+
+    var app = WinJS.Application;
+    var activation = Windows.ApplicationModel.Activation;
+    var scheduler = WinJS.Utilities.Scheduler;
+
+    app.onactivated = function (args) {
+        if (args.detail.kind === activation.ActivationKind.launch) {
+            if (args.detail.previousExecutionState !== activation.ApplicationExecutionState.terminated) {
+                // TODO: This application has been newly launched. Initialize
+                // your application here.
+            } else {
+                // TODO: This application has been reactivated from suspension.
+                // Restore application state here.
+            }
+            args.setPromise(WinJS.UI.processAll());
+
+            // Define a low-priority, time-consuming, job for the scheduler
+            // to execute. This job counts from 1 to 100K, displaying each
+            // number that it counts.
+            var counter = 0;
+            var counting = function (jobInfo) {
+
+                while (counter &lt; Math.pow(10, 5)) {
+
+                    counter++;
+                    counterOutput.innerText = counter;
+
+                    // Force the job to pause if a higher priority job
+                    // comes into the queue, and resume the job after
+                    // the other job is complete. Note that you need to 
+                    // include the 'break' to exit the while block.
+                    if (jobInfo.shouldYield) {
+                        jobInfo.setWork(counting);
+                        break;
+                    }    
+                }
+            }
+
+            // Schedule the counting job at a low-level priority.
+            scheduler.schedule(counting, 
+                scheduler.Priority.idle, 
+                null,
+                "counting")
+
+            // Get the state of the scheduler. While the counting job
+            // is running, this will display two jobs: this 'getting state'
+            // job and the 'counting' job.
+            var gettingState = function (jobInfo) {
+                var currentTime = new Date();
+                currentTime = currentTime.toLocaleTimeString();
+
+                var state = scheduler.retrieveState();
+                stateResult.value = currentTime + "\n\n" + state;
+            }
+
+            // When the button is clicked, display the current state of 
+            // the scheduler to the user. This is scheduled as a 
+            // normal-priority job so that the 'counting' job will yield to it.
+            getState.addEventListener("click", function () {
+
+                // Uncomment the following line of code to run the gettingState
+                                                    // job at a 'normal' priority.
+                //scheduler.schedule(gettingState,scheduler.Priority.normal, null, "getting state");
+                scheduler.execHigh(gettingState);
+
+            });
+        }
+    };
+
+    app.oncheckpoint = function (args) {
+        // TODO: This application is about to be suspended. Save any state
+        // that needs to persist across suspensions here. You might use the
+        // WinJS.Application.sessionState object, which is automatically
+        // saved and restored across suspension. If you need to complete an
+        // asynchronous operation before your application is suspended, call
+        // args.setPromise().
+    };
+
+    app.start();
+})();
+</code></pre>
+<h2 id="summary-and-next-steps">Summary and next steps</h2>
+<p>In this quickstart, you learned how to schedule simple jobs and saw how the scheduler can preempt jobs in favor of higher-priority jobs.</p>
+<p>When you looked at the output of the <code>gettingState</code> job, you probably noticed the <code>Drain requests</code> string. The scheduler can drain all high-priority jobs from the queue—that is, it can run all of the tasks in the universal queue for the <a href="dn301978(v=win.10).html" data-linktype="relative-path"><strong>Scheduler</strong></a>. Using this method, you trade responsiveness for throughput. It's best to use this method sparingly and only when responsiveness is not an issue (for instance, during app startup). For more info, see the <a href="dn301934(v=win.10).html" data-linktype="relative-path"><strong>Scheduler.requestDrain</strong></a> method.</p>
+<p>This quickstart also didn't discuss how to get or execute promises on the scheduler or how to use owner tokens. For more info about those subjects, see the <a href="dn301978(v=win.10).html" data-linktype="relative-path"><strong>Scheduler</strong></a> object reference topics.</p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=317475" data-linktype="external">HTML Scheduler sample</a></p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=323465" data-linktype="external">JavaScript Web Workers sample</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn465795(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn465795(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn465795(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

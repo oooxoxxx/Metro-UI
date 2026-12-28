@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using network loopback in side-loaded Windows Store apps - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>White papers</span><span class="oa-sep">&rsaquo;</span><a href="hh465413(v=win.10).html">White papers</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">White papers</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465413(v=win.10).html">White papers</a><ul class="oa-lvl"><li><a class="oa-a" href="dn785189(v=win.10).html">Create a universal Windows app to access SAP data by using SAP Gateway for Microsoft</a></li><li><a class="oa-a oa-current" href="dn640582(v=win.10).html" aria-current="page">Using network loopback in side-loaded Windows Store apps</a></li><li><a class="oa-a" href="dn630195(v=win.10).html">Brokered Windows Runtime Components for side-loaded Windows Store apps</a></li><li><a class="oa-a" href="hh465399(v=win.10).html">Developing connected applications</a></li><li><a class="oa-a" href="hh849625(v=win.10).html">Developing secure apps</a></li><li><a class="oa-a" href="dn449150(v=win.10).html">Developing a Human Interface Device (HID) app</a></li><li><a class="oa-a" href="hh465408(v=win.10).html">Windows Store apps using JavaScript versus traditional web apps</a></li><li><a class="oa-a" href="hh465404(v=win.10).html">The touch keyboard</a></li><li><a class="oa-a" href="jj856306(v=win.10).html">Managed desktop apps and Windows Runtime</a></li><li><a class="oa-a" href="dn466732(v=win.10).html">Supporting Encrypted Media Extensions with Microsoft PlayReady DRM in web browsers</a></li></ul></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Using network loopback in side-loaded Windows Store apps</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>This paper provides information about the use of network loopback for side-loaded Windows Store apps in Windows&nbsp;8.1 Update.</p>
+<h2 id="introduction">Introduction</h2>
+<p>Windows&nbsp;8 introduced a new approach for app confidence. Consumers must be confident that apps from the Windows Store will perform, co-exist well with other apps on the system and use only the data the user allows. To achieve this confidence, Windows isolates Windows Store apps from each other. Windows Store apps can't communicate with each other except via system-provided contracts and extensions. Likewise, Windows isolates Windows Store apps from apps running on the desktop.</p>
+<p>Unfortunately, app isolation blocks many common app architectures used in commercial, line-of-business style apps. In particular, this isolation blocks the use of network loopback for inter-process communication.</p>
+<p>With Windows&nbsp;8.1 Update, we now support the use of network loopback for side-loaded Windows Store apps. This white paper will describe how to develop and deploy such a solution. This white paper has several associated samples:</p>
+<ul>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=397346" data-linktype="external">Using network loopback in side-loaded Windows Store apps with WCF - Host app</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=397347" data-linktype="external">Using network loopback in side-loaded Windows Store apps with WCF - Client app</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=397344" data-linktype="external">Using network loopback in side-loaded Windows Store apps with REST - Host app</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=397345" data-linktype="external">Using network loopback in side-loaded Windows Store apps with REST- Client app</a></li>
+</ul>
+<h2 id="app-architecture">App architecture</h2>
+<p>At its heart, a network loopback based solution is like a traditional connected app. A traditional connected app connects to a remote service that exposes data via XML or JSON. In a network loopback based solution, the client app still connects to a service that exposes data via XML or JSON. The only difference is that the service runs on the same device as the connected client app.</p>
+<p><img src="images/dn640582.networkloopbackblockdiagram(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Likewise, the development process for a network loopback based solution will be like that of a connected app. The developer builds the back end of the solution using whatever service technology they desire. For managed developers, this is often WCF or ASP.NET. However, a developer could choose to use other technologies such as node.js or PHP instead.</p>
+<p>Regardless of the technology used, the service gets installed on the client device. Like a server in a data center, this service listens on a network port for incoming requests. For security purposes, an admin can configure the service to only respond to local machine requests.</p>
+<p>The Windows Store app connects to the service via a "localhost" address. Localhost is a special network machine name that resolves to the local machine. Once connected, the Windows Store apps sends requests to and receives responses from the service as if it were on a remote server.</p>
+<h2 id="managed-service-technologies">Managed service technologies</h2>
+<p>Managed developers often use either Windows Communication Foundation (WCF) or ASP.NET Web API to build services running on remote servers. Both WCF and ASP.NET Web API support hosting inside a local service running on a client device. Either technology is a good choice for network loopback scenarios.</p>
+<p><strong>Windows Communication Foundation</strong></p>
+<p>Windows Communication Foundation(WCF) is a unified programming model for building service-oriented applications. While WCF services are usually accessed across the network, we can also access them via the network loopback. Local services and console apps can host WCF services for loopback scenarios.</p>
+<p><strong>WCF service</strong></p>
+<p>To use WCF in a loopback scenario, you start by defining and implementing a service contract. Note, these are exactly the same steps you would follow for using WCF in a remote service scenario. The primary difference between loopback and remote scenarios is how the WCF service is hosted. WCF is typically hosted by IIS in remote scenarios. For loopback scenarios, it is more common for WCF services to be hosted in a managed Windows service instead.</p>
+<p>The NetworkLoopbackWcf sample includes the following service contract for retrieving information from a Northwind database instance.</p>
+<pre><code class="lang-csharp">[DataContract]
+public class Product
+{
+    [DataMember]
+    public int ID { get; set; }
+    [DataMember]
+    public string Name { get; set; }
+    [DataMember]
+    public string QuantityPerUnit { get; set; }
+    [DataMember]
+    public Nullable&lt;decimal&gt; UnitPrice { get; set; }
+    [DataMember]
+    public Nullable&lt;short&gt; UnitsInStock { get; set; }
+    [DataMember]
+    public Nullable&lt;short&gt; UnitsOnOrder { get; set; }
+    [DataMember]
+    public Nullable&lt;short&gt; ReorderLevel { get; set; }
+    [DataMember]
+    public bool Discontinued { get; set; }
+}
+
+[ServiceContract]
+public interface INorthwindService
+{
+    [OperationContract]
+    Task&lt;IEnumerable&lt;string&gt;&gt; GetCategories();
+ 
+    [OperationContract]
+    Task&lt;IEnumerable&lt;Product&gt;&gt; GetProductsByCategory(string category);
+}
+</code></pre>
+<p>Once the service contract is defined, the next step is to implement the contract. Here is the service implementation for the INorthwindService defined above.</p>
+<pre><code class="lang-csharp">class NorthwindService : INorthwindService
+{
+    public async Task&lt;IEnumerable&lt;string&gt;&gt; GetCategories()
+    {
+        using (var db = new NorthwindDB.NorthwindEntities())
+        {
+            return await db.Categories
+                .Select(cat =&gt; cat.CategoryName)
+                .ToListAsync();
+        }
+    }
+ 
+    public async Task&lt;IEnumerable&lt;Product&gt;&gt; GetProductsByCategory(
+                                                string category)
+    {
+        using (var db = new NorthwindDB.NorthwindEntities())
+        {
+            var cat = await db.Categories
+                .Where(c =&gt; c.CategoryName == category)
+                .FirstAsync();
+ 
+            return await db.Products
+                .Where(prod =&gt; prod.CategoryID == cat.CategoryID)
+                .Select(p =&gt; new Product
+                    {
+                        ID = p.ProductID,
+                        Name = p.ProductName,
+                        Discontinued = p.Discontinued,
+                        QuantityPerUnit = p.QuantityPerUnit,
+                        ReorderLevel = p.ReorderLevel,
+                        UnitPrice = p.UnitPrice,
+                        UnitsInStock = p.UnitsInStock,
+                        UnitsOnOrder = p.UnitsOnOrder,
+                    })
+                .ToListAsync();
+        }
+    }
+}
+</code></pre>
+<p>This code uses Entity Framework to query the Northwind Database and transform the results into types that WCF can send across the network.</p>
+<p>Once the WCF service has been implemented, it must be hosted inside a process on the local device. For production scenarios, it is recommended that the WCF service be hosted inside a managed Windows service. However, during development it is often more convienent to host the WCF service inside a simple console app. Console apps can easily be started, stopped and recompiled more easily than managed Window services.</p>
+<p>The NetworkLoopbackWcf sample hosts the NorthwindService in a console app. This is the main entry point of the WcfServiceHost project within the sample solution:</p>
+<pre><code class="lang-csharp">static void Main(string[] args)
+{
+    var baseAddress = new Uri("net.tcp://localhost:8888/");
+ 
+    // Create the ServiceHost.
+    using (var host = new ServiceHost(typeof(NorthwindService), 
+                                      baseAddress))
+    {
+        //configure service metadata behavior
+        var smb = host.Description.Behaviors
+             .Find&lt;ServiceMetadataBehavior&gt;()
+             ?? new ServiceMetadataBehavior();
+        smb.MetadataExporter.PolicyVersion = PolicyVersion.Policy15;
+        host.Description.Behaviors.Add(smb);
+ 
+#if DEBUG
+        //add metadata exchange endpoint in debug builds only
+        host.AddServiceEndpoint(
+            ServiceMetadataBehavior.MexContractName,
+            MetadataExchangeBindings.CreateMexTcpBinding(),
+            "mex");
+#endif
+ 
+        //add service endpoint
+        host.AddServiceEndpoint(
+            typeof(INorthwindService),
+            new NetTcpBinding(SecurityMode.None),
+            string.Empty);
+ 
+        // Open the ServiceHost to start listening for messages. 
+        host.Open();
+        Console.WriteLine("The service is ready at {0}", 
+                          host.BaseAddresses.First());
+ 
+        Console.WriteLine("Press &lt;Enter&gt; to stop the services.");
+        Console.ReadLine();
+ 
+        // Close the ServiceHost.
+        host.Close();
+    }
+}
+</code></pre>
+<p>This is fairly straight forward WCF hosting code that is covered in depth in the WCF documentation. One thing to note is the inclusion of a metadata exchange endpoint in debug builds of the service. We will use that endpoint in the next section to automatically generate the client side code for interacting with this WCF service. Since the code generation only occurs during development, the metadata endpoint is not needed in production and is removed via the #if DEBUG directive.</p>
+<p><strong>WCF client</strong></p>
+<p>Once the service is implemented, the next step is to implement the WCF client. Because the service exposes a metadata endpoint, we can use the Visual Studio Add Service Reference feature to generate the client side code for interacting with the service.</p>
+<p>In order to use the Add Service Reference feature, the WCF service needs to be running. In Visual Studio, you can right click the command line service host process and select <strong>Set as StartUp project</strong> and then select <strong>Debug / Start Without Debugging</strong> from the main menu.</p>
+<p>Once the service host process is running, you can right click on the References node of the client project in the Solution Explorer and select <strong>Add Service Reference…</strong>. This will bring up the Add Service Reference dialog.</p>
+<p><img src="images/dn640582.addservicedialognetworkloopback(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Enter the address for the local service (in the sample app, the address is <strong>net.tcp://localhost:888</strong>) and press the <strong>Go</strong> button. Visual Studio will automatically connect to the metadata endpoint of the service and pull down the information needed to generate the client side code. Enter a reasonable namespace name (it defaults to "ServiceReference1") and press <strong>OK</strong>.</p>
+<p>Once the client side code has been generated, you can create an instance of the client object and invoke methods on it directly. Note, all of the methods on the generated client will be async methods, so use C# 5.0 <strong>async</strong> and <strong>await</strong> keywords to simplify your async code. Here is an example event handler from the sample app.</p>
+<pre><code class="lang-csharp">private async void GetCategories_Click(object sender, 
+                                       RoutedEventArgs e)
+{
+    NorthwindServiceClient nwindClient = new NorthwindServiceClient();
+    var categories = await nwindClient.GetCategoriesAsync();
+    CategoriesListBox.ItemsSource = categories;
+}
+</code></pre>
+<p><strong>ASP.NET</strong></p>
+<p>ASP.NET is a framework for building web sites, apps and services. It includes the Web API framework for building web services. It also includes the SignalR library that enables bi-directional communication between server and client. Both Web API and SignalR can be hosted in console apps and local services for loopback scenarios.</p>
+<p><strong>Web API controllers</strong></p>
+<p>To use ASP.NET Web API in a loopback scenario, you start by defining and implementing a Web API controller. Note, these are exactly the same steps you would follow for using Web API in a remote service scenario. The primary difference between loopback and remote scenarios is how the Web API components are hosted. Like WCF, Web API is typically hosted by IIS in remote scenarios. For loopback scenarios, it is more common for Web API components to be hosted in a managed Windows service instead.</p>
+<p>The NetworkLoopbackRest sample includes the following Web API controllers for retrieving information from a Northwind database instance.</p>
+<pre><code class="lang-csharp">public class CategoriesController : ApiController
+{
+    public IEnumerable&lt;string&gt; Get()
+    {
+        using (var db = new NorthwindEntities())
+        {
+            var cats = db.Categories
+                .Select(c =&gt; c.CategoryName.Replace('/', '-‘))
+                .Select(s =&gt; WebUtility.UrlEncode(s))
+                .ToList();
+ 
+            return cats;
+        }
+    }
+}
+
+public class ProductsController : ApiController
+{
+    public IEnumerable&lt;Product&gt; Get()
+    {
+        using (var db = new NorthwindEntities())
+        {
+            var p = db.Products
+                .Include("Category")
+                .Include("Supplier")
+                .ToList();
+
+            return p;
+        }
+    }
+
+    public IEnumerable&lt;Product&gt; Get(string id)
+    {
+        var cat_name = WebUtility.UrlDecode(id.Replace('-', '/'));
+
+        using (var db = new NorthwindEntities())
+        {
+            var products = db.Products
+                .Include("Category")
+                .Include("Supplier")
+                .Where(p =&gt; string.Compare(p.Category.CategoryName,
+                                           cat_name, true) == 0)
+                .ToList();
+
+            return products;
+        }
+    }
+}
+</code></pre>
+<p>As you can see, we have a separate Web API controller for each data entity we want to expose. Like the WCF sample, we are using Entity Framework for data access.</p>
+<p>Additionally, the data needs to be encoded in a way that allows for transfer via standard web protocols such as URIs, JSON and XML. For Categories, that are simple strings, the sample does the encoding directly in the Get function. For Products, the sample includes a type (ProductJsonConverter) to handle the JSON encoding. Data encoding is a standard part of Web API and is not covered in this whitepaper.</p>
+<p><strong>SignalR Connections and Hubs</strong></p>
+<p>To use ASP.NET SignalR in a loopback scenario, you start by defining and implementing a SignalR Connection and/or Hub. Note, these are exactly the same steps you would follow for using SignalR in a remote service scenario.</p>
+<p>The NetworkLoopbackRest sample includes the following SignalR connection for handling messages received from the client. In this trivial example, the received message is simply reversed and re-broadcast to the client.</p>
+<pre><code class="lang-csharp">public class MyConnection : PersistentConnection
+{
+    protected override Task OnReceived(IRequest request, 
+                                       string connectionId, 
+                                       string data)
+    {
+        // Broadcast data to all clients
+        Console.WriteLine("{0} {1}", connectionId, data);
+        string it = new string(data.Reverse().ToArray());
+ 
+        return Connection.Send(connectionId, it);
+    }
+}
+</code></pre>
+<p>Additionally, the NetworkLoopbackRest sample includes the following code to read messages from the commandline and then broadcast them to the client app.</p>
+<pre><code class="lang-csharp">var ctx = GlobalHost.ConnectionManager
+            .GetConnectionContext&lt;MyConnection&gt;();
+
+var line = Console.ReadLine();
+while (!string.IsNullOrWhiteSpace(line))
+{
+    ctx.Connection.Broadcast(line);
+    line = Console.ReadLine();
+}
+</code></pre>
+<p><strong>Hosting Web API and SignalR components</strong></p>
+<p>Web API and SignalR component must be hosted in a process in order to be accessable to app clients. ASP.NET has a standard hosting interface (Open Web Interface for .NET or OWIN) and a set of hosting components (project Katana) that developers can use in hosting these components in loopback scenarios.</p>
+<p>The host process can be a console app or a local service. Either way, the Katana hosting components looks for a class named Startup that describes what services are to be hosted and where. Here is the startup class from the NetworkLoopbackRest sample:</p>
+<pre><code class="lang-csharp">public class Startup
+{
+    public void Configuration(IAppBuilder app)
+    {
+        var config = new HttpConfiguration();
+        config.Routes.MapHttpRoute(
+            name: "DefaultApi",
+            routeTemplate: "api/{controller}/{id}",
+            defaults: new { id = RouteParameter.Optional }
+        );
+
+        //Add a custom JSON converter for Product 
+        //to eliminate circuluar references 
+        config.Formatters.JsonFormatter.SerializerSettings
+          .Converters.Add(new ProductJsonConverter());
+ 
+        app.UseWebApi(config);
+        app.MapSignalR&lt;MyConnection&gt;("/myconnection");
+    }
+}
+</code></pre>
+<p>Details regarding self hosting for Web API and SignalR are included in the official documentation for those products. However, please note the registration of ProductJsonConverter described earlier.</p>
+<p>Once the Startup class is defined, it is passed as a type parameter to the WebApp.Start method when the apps start. In the case of the NetworkLoopbackRest sample, it is in the Main method of the console host app. This code registers both the Web API and SignalR components to listen on localhost port 9000. Additionally, note the code we saw earlier for reading messages off the command line and sending them to the client app.</p>
+<pre><code class="lang-csharp">static void Main(string[] args)
+{
+    string baseAddress = "https://localhost:9000/";
+ 
+    using (Microsoft.Owin.Hosting.WebApp.Start&lt;Startup&gt;(baseAddress))
+    {
+       Console.WriteLine("REST service is ready at {0}", baseAddress);
+       Console.WriteLine("Enter message to send, empty line to exit");
+ 
+       var ctx = GlobalHost.ConnectionManager
+                   .GetConnectionContext&lt;MyConnection&gt;();
+
+        var line = Console.ReadLine();
+        while (!string.IsNullOrWhiteSpace(line))
+        {
+             ctx.Connection.Broadcast(line);
+             line = Console.ReadLine();
+        }
+    }
+}
+</code></pre>
+<p><strong>Web API client</strong></p>
+<p>Once the Web API and SignalR components as well as the process to host them, the next step is to build the client app.</p>
+<p>For Web API client code, there isn't a strongly typed client-side class like there was for WCF clients. However, because Web API controllers return code in a self-defining format like JSON or XML, it's fairly straight forward to parse the string returned from the controller into an object that can be consumed in the client code.</p>
+<p>Here is the code from networkLoopbackRest to retrieve the list of categories. The data is returned as an array of strings. The code below uses LINQ to extract the string from the JsonArray so it can be data bound directly in the XAML.</p>
+<pre><code class="lang-csharp">private async void CategoriesListBox_SelectionChanged(object sender, 
+                     SelectionChangedEventArgs e)
+{
+    if (CategoriesListBox.SelectedItem == null)
+    {
+        ProductsListBox.ItemsSource = null;
+        return;
+    }
+ 
+    var url = new Uri("https://localhost:9000/api/products/" + 
+       CategoriesListBox.SelectedItem.ToString());
+    var client = new HttpClient();
+    var json = await client.GetStringAsync(url);
+ 
+    var products = JsonArray.Parse(json)
+       .Select(jv =&gt; jv.GetObject());
+    ProductsListBox.ItemsSource = products
+       .Select(jo =&gt; jo.GetNamedString("name"));
+}
+</code></pre>
+<p><strong>SignalR client</strong></p>
+<p>SignalR provides client libraries for both JavaScript and .NET. The NetworkLoopbackRest sample uses .NET, but could also have been built in HTML and JavaScript.</p>
+<p>The client library provides a simple to use object model for connecting to SignalR endpoints. Here is the sample code for connecting to the SignalR connection shown previously:</p>
+<pre><code class="lang-csharp">protected override async void OnNavigatedTo(NavigationEventArgs e)
+{
+    connection = new Connection("https://localhost:9000/myconnection");
+    connection.Received += connection_Received;
+    await connection.Start();
+}
+</code></pre>
+<p>Once the connection has been created and started, client code can send messages to the server via SignalR via the Connection.Send method. Any messages from the server will trigger the Connection.Received event. Here is code from the sample demonstrating both:</p>
+<pre><code class="lang-csharp">private async void Go_Click(object sender, RoutedEventArgs e)
+{
+    var msg = MessageTextBox.Text;
+    await connection.Send(msg);
+}
+
+async void connection_Received(string obj)
+{
+    await Dispatcher.RunIdleAsync(args =&gt;
+    {
+        rootPage.NotifyUser("Message Received: " + obj,
+                            NotifyType.StatusMessage);
+    });
+}
+</code></pre>
+<h2 id="configuring-the-firewall">Configuring the firewall</h2>
+<p>Windows Firewall blocks inbound network connections by default. This includes inbound connections that originate on the device. The Windows Firewall must be configured to the service to communicate thru the firewall.</p>
+<p><strong>CheckNetIsolation utility</strong></p>
+<p>Windows Firewall also blocks loopback connections for all Windows Store apps by default. A device admin can enable loopback for a Windows Store app using the <strong>CheckNetIsolation.exe</strong> tool. This tool is available on the command line in any Windows&nbsp;8.1 installation.</p>
+<p>To see a list of all Windows Store apps currently allowed to use loopback connections, run <strong>checknetisolation loopbackexempt -s</strong>.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;f you do this from a machine that is used for Windows Store app development, you may see entries for apps currently under development on the machine. Visual Studio automatically enables loopback access though the firewall for any apps that are in development.</p>
+<p>&nbsp;</p>
+<p>To add a Windows Store app to the list of apps that are exempt from the loopback firewall, run <strong>checknetisolation loopbackexempt -a -n=&lt;package family name&gt;</strong> from an elevated command prompt. The package family name for a Windows Store app is available from Visual Studio via the Package.appxmanifest editor on the packaging tab.</p>
+<p><img src="images/dn640582.networkloopbackrequest(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p><strong>Firewall management API</strong></p>
+<p>Windows includes a set of firewall management APIs that can be used to disable the loopback firewall programmatically. Demonstration of this is beyond the scope of this white paper, but the Windows 8 Loopback Exemption Manager project on CodePlex (<a href="https://go.microsoft.com/fwlink/p/?linkid=393651" data-linktype="external">Windows 8 Loopback Exemption Manager</a>) demonstrates how to use the APIs to disable the firewall for specific Windows Store apps. In particular, there are two functions needed to disable the firewall:</p>
+<ul>
+<li>NetworkIsolationEnumAppContainers is used to retrieve an array of properties about installed Windows Store apps. In particular, the properties include the Package Family Name (shown above) and the app container's security identifier (or SID).</li>
+<li>NetworkIsolationSetAppContainerConfig is used to add specific Windows Store apps to list of apps allowed to traverse the loopback firewall. This function needs the app container's SID, which can be found using the NetworkIsolationEnumAppContainers function described above.</li>
+</ul>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="hh780593(v=win.10).html" data-linktype="external">How to enable loopback and troubleshoot network isolation (Windows Store apps)</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=393644" data-linktype="external">Delivering reliable and trustworthy Windows apps</a></li>
+<li><a href="hh464906(v=win.10).html" data-linktype="relative-path">App contracts and extensions (Windows Store apps)</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh832040" data-linktype="external">What is sideloading?</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/JJ657971" data-linktype="external">Deploying enterprise apps</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=264770" data-linktype="external">Deploying Windows apps to businesses</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=246551" data-linktype="external">Windows Firewall from start to finish</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh156544" data-linktype="external">Developing Service-Oriented Applications with WCF</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/ms734712" data-linktype="external">WCF Getting Started Tutorial</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/ms733069" data-linktype="external">How to: Host a WCF Service in a Managed Windows Service</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh191443" data-linktype="external">Asynchronous Programming with Async and Await</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=320959" data-linktype="external">Getting Started with Web API 2</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=393645" data-linktype="external">Introduction to SignalR</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=393646" data-linktype="external">Use OWIN to Self-Host ASP.NET Web API 2</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=393647" data-linktype="external">Tutorial: SignalR Self -Host</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=393648" data-linktype="external">Getting Started with OWIN and Katana</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=393649" data-linktype="external">Microsoft ASP.NET SignalR JavaScript Client NuGet Pacakge</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=393650" data-linktype="external">Microsoft ASP.NET SignalR .NET Client NuGet Package</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=393651" data-linktype="external">Windows 8 Loopback Exemption Manager</a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh447488" data-linktype="external">Windows Firewall with Advanced Security Functions</a></li>
+</ul>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn640582(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn640582(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn640582(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

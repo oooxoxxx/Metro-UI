@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to suspend an app - How to suspend an app (DirectX and C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><span>How tos (DirectX)</span><span class="oa-sep">&rsaquo;</span><a href="jj262109(v=win.10).html">How tos (DirectX)</a><span class="oa-sep">&rsaquo;</span><a href="hh994930(v=win.10).html">Launching and resuming apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-ancestor oa-nolink">How tos (DirectX)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj262109(v=win.10).html">How tos (DirectX)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994923(v=win.10).html">Developing for feature levels</a></li><li><a class="oa-a" href="hh994935(v=win.10).html">Writing code for Windows Store apps</a></li><li><a class="oa-a" href="hh994920(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh994932(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a oa-ancestor" href="hh994930(v=win.10).html">Launching and resuming apps</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994927(v=win.10).html">How to activate an app</a></li><li><a class="oa-a oa-current" href="hh994929(v=win.10).html" aria-current="page">How to suspend an app</a></li><li><a class="oa-a" href="hh994928(v=win.10).html">How to resume an app</a></li></ul></li><li><a class="oa-a" href="jj852088(v=win.10).html">Direct2D printing from apps</a></li></ul></li></ul></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to suspend an app (DirectX and C++)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>This topic shows how to save important system state and app data when the system suspends your Windows Runtime app using DirectX with C++.</p>
+<h2 id="register-the-suspending-event-handler">Register the suspending event handler</h2>
+<p>First, register to handle the <a href="https://msdn.microsoft.com/library/br205860" data-linktype="external"><strong>CoreApplication::Suspending</strong></a> event, which is raised when your app is moved to a suspended state by a user or system action.</p>
+<p>Add this code to your implementation of the <a href="https://msdn.microsoft.com/library/hh700495" data-linktype="external"><strong>IFrameworkView::Initialize</strong></a> method of your view provider (named <strong>MyViewProvider</strong> in the example):</p>
+<pre><code class="lang-cpp">using namespace concurrency;
+using namespace Windows::ApplicationModel;
+using namespace Windows::ApplicationModel::Activation;
+using namespace Windows::ApplicationModel::Core;
+using namespace Windows::UI::Core;
+using namespace Windows::UI::ViewManagement;
+
+MyViewProvider::MyViewProvider() :
+    // class fields
+    // ...
+    bool m_visible;
+    bool m_windowsClosed;
+{
+
+}
+
+void MyViewProvider::Initialize(
+    _In_ CoreApplicationView^ applicationView
+    )
+{
+
+   // ...
+
+    CoreApplication::Suspending +=
+        ref new EventHandler&lt;SuspendingEventArgs^&gt;(this, &amp;MyViewProvider::OnSuspending);
+
+   // ...
+
+}
+</code></pre>
+<h2 id="save-any-app-data-before-suspending">Save any app data before suspending</h2>
+<p>When your app handles the <a href="https://msdn.microsoft.com/library/br205860" data-linktype="external"><strong>CoreApplication::Suspending</strong></a> event, it has the opportunity to save its important application data in the handler function. The app should use the <a href="https://msdn.microsoft.com/library/br241622" data-linktype="external"><strong>LocalSettings</strong></a> storage API to save simple application data synchronously. If you are developing a game, save any critical game state information. Don't forget to suspend the audio processing!</p>
+<p>Now, implement the callback. Save the app data in this method.</p>
+<pre><code class="lang-cpp">void App::OnSuspending(
+    _In_ Platform::Object^ sender,
+    _In_ Windows::ApplicationModel::SuspendingEventArgs^ args
+    )
+{
+    Windows::ApplicationModel::SuspendingDeferral^ deferral = args-&gt;SuspendingOperation-&gt;GetDeferral();
+
+   // Save application data
+
+    deferral-&gt;Complete();
+}
+</code></pre>
+<p>This callback must complete with 5 seconds. During this callback, you must request a deferral by calling <a href="https://msdn.microsoft.com/library/br224690" data-linktype="external"><strong>SuspendingOperation::GetDeferral</strong></a>, which starts the countdown. When your app completes the save operation, call <a href="https://msdn.microsoft.com/library/br224685" data-linktype="external"><strong>SuspendingDeferral::Complete</strong></a> to tell the system that your app is now ready to be suspended. If you do not request a deferral, or if your app takes longer than 5 seconds to save the data, your app is automatically suspended.</p>
+<p>This callback occurs as an event message processed by the <a href="https://msdn.microsoft.com/en-us/library/BR208211" data-linktype="external"><strong>CoreDispatcher</strong></a> for the app's <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a>. This callback will not be invoked if you do not call <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher::ProcessEvents</strong></a> from your app's main loop (implemented in the <a href="https://msdn.microsoft.com/library/hh700505" data-linktype="external"><strong>IFrameworkView::Run</strong></a> method of your view provider).</p>
+<pre><code>// m_visible and m_windowsClose are class-level bool variables on MyViewProvider.
+
+// ...
+
+void MyViewProvider::Run()
+{
+    // your app's main loop!
+    while (!m_windowClosed) // the app window is NOT closed
+    {
+        if (m_visible) // and if the app window is visible
+        {
+            CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(
+                                                           CoreProcessEventsOption::ProcessAllIfPresent
+                                                           );
+        }
+        else 
+        {
+            CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(
+                                                           CoreProcessEventsOption::ProcessOneAndAllPending
+                                                           );
+        }
+    }
+}
+</code></pre>
+<h2 id="call-trim">Call Trim()</h2>
+<p>Starting in Windows&nbsp;8.1, all DirectX Windows Store apps must call <a href="https://msdn.microsoft.com/en-us/library/Dn280346" data-linktype="external"><strong>IDXGIDevice3::Trim</strong></a> when suspending. This call tells the graphics driver to release all temporary buffers allocated for the app, which reduces the chance that the app will be terminated to reclaim memory resources while in the suspend state. This is a certification requirement for Windows&nbsp;8.1.</p>
+<pre><code class="lang-cpp">void App::OnSuspending(
+    _In_ Platform::Object^ sender,
+    _In_ Windows::ApplicationModel::SuspendingEventArgs^ args
+    )
+{
+    Windows::ApplicationModel::SuspendingDeferral^ deferral = args-&gt;SuspendingOperation-&gt;GetDeferral();
+
+   // Save application data
+
+    m_exampleDxgiAdapter-&gt;Trim();
+    deferral-&gt;Complete();
+}
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;In the Windows&nbsp;8.1 DirectX templates, the DXGI adapter is handled by the template's device resources handler object. The templates already include necessary code that notifies the device resources object to call <a href="https://msdn.microsoft.com/en-us/library/Dn280346" data-linktype="external"><strong>IDXGIDevice3::Trim</strong></a> during suspend.</p>
+<p>&nbsp;</p>
+<h2 id="release-any-exclusive-resources-and-file-handles">Release any exclusive resources and file handles</h2>
+<p>When your app handles the <a href="https://msdn.microsoft.com/library/br205860" data-linktype="external"><strong>CoreApplication::Suspending</strong></a> event, it also has the opportunity to release exclusive resources and file handles. Explicitly releasing exclusive resources and file handles helps to ensure that other apps can access them while your app isn't using them. When the app is activated after termination, it should open its exclusive resources and file handles.</p>
+<h2 id="remarks">Remarks</h2>
+<p>The system suspends your app whenever the user switches to another app or to the desktop. The system resumes your app whenever the user switches back to it. When the system resumes your app, the content of your variables and data structures is the same as it was before the system suspended the app. The system restores the app exactly where it left off, so that it appears to the user as if it's been running in the background.</p>
+<p>The system attempts to keep your app and its data in memory while it's suspended. However, if the system does not have the resources to keep your app in memory, the system will terminate your app. When the user switches back to a suspended app that has been terminated, the system sends an <a href="https://msdn.microsoft.com/library/br225018" data-linktype="external"><strong>Activated</strong></a> event and should restore its application data in its handler for the <strong>CoreApplicationView::Activated</strong> event.</p>
+<p>The system doesn't notify an app when it's terminated, so your app must save its application data and release exclusive resources and file handles when it's suspended, and restore them when the app is activated after termination.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh994928(v=win.10).html" data-linktype="relative-path">How to resume an app (DirectX and C++)</a></p>
+<p><a href="hh994927(v=win.10).html" data-linktype="relative-path">How to activate an app (DirectX and C++)</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external">Guidelines for app suspend and resume</a></p>
+<p><a href="hh464925(v=win.10).html" data-linktype="relative-path">Application lifecycle (Store apps)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994929(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994929(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh994929(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

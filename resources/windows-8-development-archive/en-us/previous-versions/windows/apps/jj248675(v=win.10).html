@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to submit a work item using a timer - How to submit a work item using a timer (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Using the thread pool in Windows Runtime apps</span><span class="oa-sep">&rsaquo;</span><a href="hh465290(v=win.10).html">Using the thread pool in Windows Runtime apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-ancestor oa-nolink">Using the thread pool in Windows Runtime apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465290(v=win.10).html">Using the thread pool in Windows Runtime apps</a><ul class="oa-lvl"><li><a class="oa-a" href="jj248677(v=win.10).html">Quickstart: Submitting a work item to the thread pool</a></li><li><a class="oa-a oa-current" href="jj248675(v=win.10).html" aria-current="page">How to submit a work item using a timer</a></li><li><a class="oa-a" href="jj248676(v=win.10).html">How to create a periodic work item</a></li><li><a class="oa-a" href="jj248673(v=win.10).html">How to create and use pre-allocated work items</a></li><li><a class="oa-a" href="jj248674(v=win.10).html">How to respond to named events and semaphores</a></li><li><a class="oa-a" href="jj710193(v=win.10).html">How to use functions as work item delegates</a></li><li><a class="oa-a" href="jj248672(v=win.10).html">Best practices for using the thread pool</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to submit a work item using a timer (XAML)</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Learn how to create a work item that runs after a timer elapses.</p>
+<h3 id="technologies">Technologies</h3>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br229642" data-linktype="external"><strong>Windows.System.Threading namespace</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br208383" data-linktype="external"><strong>Windows.UI.Core namespace</strong></a></li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-create-a-single-shot-timer">Step 1: Create a single-shot timer</h3>
+<p>Use the <a href="https://msdn.microsoft.com/library/br230590" data-linktype="external"><strong>CreateTimer</strong></a> method to create a timer for the work item. Supply a lambda that accomplishes the work, and use the <em>delay</em> parameter to specify how long the thread pool waits before it can assign the work item to an available thread. The delay is specified using a <a href="https://msdn.microsoft.com/library/br225996" data-linktype="external"><strong>TimeSpan</strong></a> structure.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;You can use <a href="https://msdn.microsoft.com/en-us/library/Hh750317" data-linktype="external"><strong>CoreDispatcher.RunAsync</strong></a> to access the UI and show progress from the work item.</p>
+<p>&nbsp;</p>
+<p>The following example creates a work item that runs in three minutes:</p>
+<pre><code class="lang-csharp">TimeSpan delay = TimeSpan.FromMinutes(3);
+            
+ThreadPoolTimer DelayTimer = ThreadPoolTimer.CreateTimer(
+    (source) =&gt;
+    {
+        // 
+        // TODO: Work
+        // 
+        
+        // 
+        // Update the UI thread by using the UI core dispatcher.
+        // 
+        Dispatcher.RunAsync(
+            CoreDispatcherPriority.High,
+            () =&gt;
+            {
+                // 
+                // UI components can be accessed within this scope.
+                // 
+
+            });
+
+    }, delay);
+</code></pre>
+<pre><code class="lang-cpp">TimeSpan delay;
+delay.Duration = 3 * 60 * 10000000; // 10,000,000 ticks per second
+
+ThreadPoolTimer ^ DelayTimer = ThreadPoolTimer::CreateTimer(
+        ref new TimerElapsedHandler([this](ThreadPoolTimer^ source)
+        {
+            // 
+            // TODO: Work
+            // 
+            
+            // 
+            // Update the UI thread by using the UI core dispatcher.
+            // 
+            Dispatcher-&gt;RunAsync(CoreDispatcherPriority::High,
+                ref new DispatchedHandler([this]()
+                {
+                    // 
+                    // UI components can be accessed within this scope.
+                    // 
+
+                    ExampleUIUpdateMethod("Timer completed.");
+
+                }));
+
+        }), delay);
+</code></pre>
+<h3 id="step-2-provide-a-completion-handler">Step 2: Provide a completion handler</h3>
+<p>If needed, handle cancellation and completion of the work item with a <a href="https://msdn.microsoft.com/library/hh967926" data-linktype="external"><strong>TimerDestroyedHandler</strong></a>. Use the <a href="https://msdn.microsoft.com/library/br230590" data-linktype="external"><strong>CreateTimer</strong></a> overload to supply an additional lambda. This runs when the timer is cancelled or when the work item completes.</p>
+<p>The following example creates a timer that submits the work item, and calls a method when the work item finishes or the timer is cancelled:</p>
+<pre><code class="lang-csharp">TimeSpan delay = TimeSpan.FromMinutes(3);
+            
+bool completed = false;
+
+ThreadPoolTimer DelayTimer = ThreadPoolTimer.CreateTimer(
+    (source) =&gt;
+    {
+        // 
+        // TODO: Work
+        // 
+
+        // 
+        // Update the UI thread by using the UI core dispatcher.
+        // 
+        Dispatcher.RunAsync(
+                CoreDispatcherPriority.High,
+                () =&gt;
+                {
+                    // 
+                    // UI components can be accessed within this scope.
+                    // 
+
+                });
+
+        completed = true;
+    },
+    delay,
+    (source) =&gt;
+    {
+        // 
+        // TODO: Handle work cancellation/completion.
+        // 
+
+
+        // 
+        // Update the UI thread by using the UI core dispatcher.
+        // 
+        Dispatcher.RunAsync(
+            CoreDispatcherPriority.High,
+            () =&gt;
+            {
+                // 
+                // UI components can be accessed within this scope.
+                // 
+
+                if (completed)
+                {
+                    // Timer completed.
+                }
+                else
+                {
+                    // Timer cancelled.
+                }
+
+            });
+    });
+</code></pre>
+<pre><code class="lang-cpp">TimeSpan delay;
+delay.Duration = 3 * 60 * 10000000; // 10,000,000 ticks per second
+
+completed = false;
+
+ThreadPoolTimer ^ DelayTimer = ThreadPoolTimer::CreateTimer(
+        ref new TimerElapsedHandler([&amp;](ThreadPoolTimer ^ source)
+        {
+            // 
+            // TODO: Work
+            // 
+
+            // 
+            // Update the UI thread by using the UI core dispatcher.
+            // 
+            Dispatcher-&gt;RunAsync(CoreDispatcherPriority::High,
+                ref new DispatchedHandler([&amp;]()
+                {
+                    // 
+                    // UI components can be accessed within this scope.
+                    // 
+
+                }));
+
+            completed = true;
+
+        }),
+        delay,
+        ref new TimerDestroyedHandler([&amp;](ThreadPoolTimer ^ source)
+        {
+            // 
+            // TODO: Handle work cancellation/completion.
+            // 
+
+            Dispatcher-&gt;RunAsync(CoreDispatcherPriority::High,
+                ref new DispatchedHandler([&amp;]()
+                {
+                    // 
+                    // Update the UI thread by using the UI core dispatcher.
+                    // 
+
+                    if (completed)
+                    {
+                        // Timer completed.
+                    }
+                    else
+                    {
+                        // Timer cancelled.
+                    }
+
+                }));
+        }));
+</code></pre>
+<h3 id="step-3-cancel-the-timer">Step 3: Cancel the timer</h3>
+<p>If the timer is still counting down, but the work item is no longer needed, call <a href="https://msdn.microsoft.com/library/br230588" data-linktype="external"><strong>Cancel</strong></a>. The timer is cancelled and the work item won't be submitted to the thread pool.</p>
+<pre><code class="lang-csharp">DelayTimer.Cancel();
+</code></pre>
+<pre><code class="lang-cpp">DelayTimer-&gt;Cancel();
+</code></pre>
+<h2 id="remarks">Remarks</h2>
+<p>Windows Runtime apps can't use <strong>Thread.Sleep</strong> because it can block the UI thread. You can use a <a href="https://msdn.microsoft.com/library/br230587" data-linktype="external"><strong>ThreadPoolTimer</strong></a> to create a work item instead, and this will delay the task accomplished by the work item without blocking the UI thread.</p>
+<p>See the <a href="https://go.microsoft.com/fwlink/p/?linkid=255387" data-linktype="external">thread pool sample</a> for a complete code sample that demonstrates work items, timer work items, and periodic work items.</p>
+<p>For information about repeating timers, see <a href="jj248676(v=win.10).html" data-linktype="relative-path">How to create a periodic work item</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="jj248677(v=win.10).html" data-linktype="relative-path">Quickstart: Submitting a work item to the thread pool</a></p>
+<p><a href="jj248676(v=win.10).html" data-linktype="relative-path">How to create a periodic work item</a></p>
+<p><a href="jj248673(v=win.10).html" data-linktype="relative-path">How to create and use pre-allocated work items</a></p>
+<p><a href="jj248674(v=win.10).html" data-linktype="relative-path">How to respond to named events and semaphores</a></p>
+<p><a href="jj710193(v=win.10).html" data-linktype="relative-path">How to use functions as work item delegates</a></p>
+<p><a href="jj248672(v=win.10).html" data-linktype="relative-path">Best practices for using the thread pool</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj248675(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj248675(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj248675(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

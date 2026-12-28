@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using JavaScript Object Notation (JSON) - Using JavaScript Object Notation (JSON) (Windows Runtime app using C++, C#, or Visual Basic) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229562(v=win.10).html">Working with data and files</a><span class="oa-sep">&rsaquo;</span><span>Using JavaScript Object Notation (JSON)</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a oa-ancestor" href="br229562(v=win.10).html">Working with data and files</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Data binding</span></li><li><span class="oa-a oa-nolink">Managing app data</span></li><li><span class="oa-a oa-nolink">Accessing data and files</span></li><li><span class="oa-a oa-ancestor oa-nolink">Using JavaScript Object Notation (JSON)</span><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh770289(v=win.10).html" aria-current="page">Using JavaScript Object Notation (JSON)</a></li></ul></li><li><span class="oa-a oa-nolink">Transferring a file from a network resource</span></li><li><span class="oa-a oa-nolink">Sharing and exchanging data</span></li><li><span class="oa-a oa-nolink">Encrypting data and working with certificates</span></li></ul></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Using JavaScript Object Notation (JSON) (Windows Runtime app using C++, C#, or Visual Basic)</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<h2 id="purpose">Purpose</h2>
+<p>Parse values, strings, objects, and arrays from JavaScript Object Notation (JSON) text or serialize value types into JSON text using features in the <a href="https://msdn.microsoft.com/en-us/library/BR240639" data-linktype="external"><strong>Windows.Data.Json</strong></a> namespace.</p>
+<p>JSON is an open, text-based data exchange format (see <a href="http://tools.ietf.org/html/rfc4627" data-linktype="external">RFC 4627</a>). It is platform independent and enjoys a wide availability of implementations. Data formatted according to the JSON standard is lightweight and can be parsed by JavaScript implementations with incredible ease. Since it is primarily a data format, JSON can be used in virtually any scenario where applications need to exchange or store structured information as text.</p>
+<p>The following features can be used in a Windows Runtime app to retrieve text that contains JSON from an HTTP server or send text that contains JSON to an HTTP server.</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/Dn298639" data-linktype="external"><strong>Windows.Web.Http.HttpClient</strong></a> - Supports apps written in JavaScript, C#, Visual Basic, or C++.</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh831163" data-linktype="external">XML HTTP Extended Request (IXMLHttpRequest2)</a> - Supports apps written in C++.</li>
+<li><a href="https://msdn.microsoft.com/library/jj988008(v=vs.120).aspx" data-linktype="external">C++ REST SDK</a> - Supports apps written in C++.</li>
+</ul>
+<p><strong>Parsing JSON and serializing data into JSON</strong></p>
+<p>The following sections will demonstrate how to parse JSON text for number, string, object, and array values and represent each as manageable objects or take values and convert them to objects and serialize them into JSON.</p>
+<p><strong>Objects</strong></p>
+<p>Deserialize an object from JSON text into a <a href="https://msdn.microsoft.com/en-us/library/BR225267" data-linktype="external"><strong>JsonObject</strong></a> and retrieve the named values that it contains.</p>
+<pre><code class="lang-csharp">JsonValue jsonValue = JsonValue.Parse("{\"Width\": 800, \"Height\": 600, \"Title\": \"View from 15th Floor\", \"IDs\": [116, 943, 234, 38793]}");
+double width = jsonValue.GetObject().GetNamedNumber("Width");
+double height = jsonValue.GetObject().GetNamedNumber("Height");
+string title = jsonValue.GetObject().GetNamedString("Title");
+JsonArray ids = jsonValue.GetObject().GetNamedArray("IDs");
+</code></pre>
+<pre><code class="lang-cpp">JsonValue^ jsonValue = JsonValue::Parse("{\"Width\": 800, \"Height\": 600, \"Title\": \"View from 15th Floor\", \"IDs\": [116, 943, 234, 38793]}");
+double width = jsonValue-&gt;GetObject()-&gt;GetNamedNumber("Width");
+double height = jsonValue-&gt;GetObject()-&gt;GetNamedNumber("Height");
+String^ title = jsonValue-&gt;GetObject()-&gt;GetNamedString("Title");
+JsonArray^ ids = jsonValue-&gt;GetObject()-&gt;GetNamedArray("IDs");
+</code></pre>
+<p>Create a new <a href="https://msdn.microsoft.com/en-us/library/BR225267" data-linktype="external"><strong>JsonObject</strong></a> and populate it with new name/<a href="https://msdn.microsoft.com/en-us/library/BR240622" data-linktype="external"><strong>JsonValue</strong></a> pairs using the <a href="https://msdn.microsoft.com/en-us/library/BR240608" data-linktype="external"><strong>JsonObject::Insert</strong></a> method. Once finished, call <a href="https://msdn.microsoft.com/en-us/library/BR240620" data-linktype="external"><strong>JsonObject::Stringify</strong></a> to serialize the <strong>JsonObject</strong> as JSON text.</p>
+<pre><code class="lang-csharp">JsonObject jsonObject = new JsonObject();
+jsonObject["Width"] = JsonValue.CreateNumberValue(800);
+jsonObject["Height"] = JsonValue.CreateNumberValue(600);
+jsonObject["Title"] = JsonValue.CreateStringValue("View from 15th Floor");
+jsonObject["IDs"] = JsonValue.Parse("[116, 943, 234, 38793]");
+string jsonString = jsonObject.Stringify();
+</code></pre>
+<pre><code class="lang-cpp">JsonObject^ jsonObject = ref new JsonObject();
+jsonObject-&gt;Insert("Width", JsonValue::CreateNumberValue(800));
+jsonObject-&gt;Insert("Height", JsonValue::CreateNumberValue(600));
+jsonObject-&gt;Insert("Title", JsonValue::CreateStringValue("View from 15th Floor"));
+jsonObject-&gt;Insert("IDs", JsonValue::Parse("[116, 943, 234, 38793]"));
+String^ jsonString = jsonObject-&gt;Stringify();
+</code></pre>
+<p><strong>Arrays</strong></p>
+<p>Deserialize an array from JSON text into a <a href="https://msdn.microsoft.com/en-us/library/BR225234" data-linktype="external"><strong>JsonArray</strong></a> and retrieve the indexed values that it contains.</p>
+<pre><code class="lang-csharp">JsonValue jsonValue = JsonValue.Parse("[116, 3.14159, true, \"abc\"]");
+double element1 = jsonValue.GetArray().GetNumberAt(0);
+double element2 = jsonValue.GetArray().GetNumberAt(1);
+bool element3 = jsonValue.GetArray().GetBooleanAt(2);
+string element4 = jsonValue.GetArray().GetStringAt(3);
+</code></pre>
+<pre><code class="lang-cpp">JsonValue^ jsonValue = JsonValue::Parse("[116, 3.14159, true, \"abc\"]");
+double element1 = jsonValue-&gt;GetArray()-&gt;GetNumberAt(0);
+double element2 = jsonValue-&gt;GetArray()-&gt;GetNumberAt(1);
+bool element3 = jsonValue-&gt;GetArray()-&gt;GetBooleanAt(2);
+String^ element4 = jsonValue-&gt;GetArray()-&gt;GetStringAt(3);
+</code></pre>
+<p>Alternatively, values contained in a <a href="https://msdn.microsoft.com/en-us/library/BR225234" data-linktype="external"><strong>JsonArray</strong></a> can be retrieved using the <a href="https://msdn.microsoft.com/en-us/library/BR225240" data-linktype="external"><strong>GetAt</strong></a> method. In the following example each indexed value is run through a switch case statement, the <a href="https://msdn.microsoft.com/en-us/library/BR225266" data-linktype="external"><strong>ValueType</strong></a> property expressed within each <a href="https://msdn.microsoft.com/en-us/library/BR240622" data-linktype="external"><strong>JsonValue</strong></a> determining the specific method used to retrieve the value.</p>
+<pre><code class="lang-csharp">JsonValue jsonValue = JsonValue.Parse("[116, 3.14159, true, \"abc\"]");
+int arraySize = jsonValue.GetArray().Count;
+for (int i = 0; i &lt; arraySize; i++)
+{
+    IJsonValue element = jsonValue.GetArray()[i];
+    switch (element.ValueType)
+    {
+       case JsonValueType.Number:
+           double numberValue = element.GetNumber();
+           break;
+       // ...
+    }
+}
+</code></pre>
+<pre><code class="lang-cpp">JsonValue^ jsonValue = JsonValue::Parse("[116, 3.14159, true, \"abc\"]");
+int arraySize = jsonValue-&gt;GetArray()-&gt;Size;
+for (int i = 0; i &lt; arraySize; i++)
+{
+     IJsonValue^ element = jsonValue-&gt;GetArray()-&gt;GetAt(i);
+     switch (element-&gt;ValueType)
+     {
+     case JsonValueType::Number:
+            double numberValue = element-&gt;GetNumber();
+            break;
+            // ...
+     }
+}
+</code></pre>
+<p>Create a new <a href="https://msdn.microsoft.com/en-us/library/BR225234" data-linktype="external"><strong>JsonArray</strong></a> object and populate it with <a href="https://msdn.microsoft.com/en-us/library/BR240622" data-linktype="external"><strong>JsonValue</strong></a> objects using the <a href="https://msdn.microsoft.com/en-us/library/BR225235" data-linktype="external"><strong>JsonArray::Append</strong></a> method. Once finished, call <a href="https://msdn.microsoft.com/en-us/library/BR225265" data-linktype="external"><strong>JsonArray::Stringify</strong></a> to serialize the <strong>JsonArray</strong> as JSON text.</p>
+<pre><code class="lang-csharp">JsonArray jsonArray = new JsonArray();
+jsonArray.Add(JsonValue.CreateNumberValue(116));
+jsonArray.Add(JsonValue.CreateNumberValue(3.14159));
+jsonArray.Add(JsonValue.CreateBooleanValue(true));
+jsonArray.Add(JsonValue.CreateStringValue("abc"));
+string jsonString = jsonArray.Stringify();
+</code></pre>
+<pre><code class="lang-cpp">JsonArray^ jsonArray = ref new JsonArray();
+jsonArray-&gt;Append(JsonValue::CreateNumberValue(116));
+jsonArray-&gt;Append(JsonValue::CreateNumberValue(3.14159));
+jsonArray-&gt;Append(JsonValue::CreateBooleanValue(true));
+jsonArray-&gt;Append(JsonValue::CreateStringValue("abc"));
+String^ jsonString = jsonArray-&gt;Stringify();
+</code></pre>
+<p><strong>Numbers</strong></p>
+<p>Parse a number value from JSON text, and retrieve the number from the resulting <a href="https://msdn.microsoft.com/en-us/library/BR240622" data-linktype="external"><strong>JsonValue</strong></a> using <a href="https://msdn.microsoft.com/en-us/library/BR240629" data-linktype="external"><strong>JsonValue::GetNumber</strong></a></p>
+<pre><code class="lang-csharp">JsonValue jsonValue = JsonValue.Parse("5");
+double numberValue = jsonValue.GetNumber();
+</code></pre>
+<pre><code class="lang-cpp">JsonValue^ jsonValue = JsonValue::Parse("5");
+double numberValue = jsonValue-&gt;GetNumber();
+</code></pre>
+<p>To serialize a number value as JSON text, create a new <a href="https://msdn.microsoft.com/en-us/library/BR240622" data-linktype="external"><strong>JsonValue</strong></a> and assign desired value with <a href="https://msdn.microsoft.com/en-us/library/BR240625" data-linktype="external"><strong>JsonValue::CreateNumberValue</strong></a>.</p>
+<pre><code class="lang-csharp">JsonValue jsonValue = JsonValue.CreateNumberValue(5);
+string jsonString = jsonValue.Stringify();
+</code></pre>
+<pre><code class="lang-cpp">JsonValue^ jsonValue = JsonValue::CreateNumberValue(5);
+String^ jsonString = jsonValue-&gt;Stringify();
+</code></pre>
+<p><strong>Strings</strong></p>
+<p>Parse a string value from JSON text, and retrieve the string from the resulting <a href="https://msdn.microsoft.com/en-us/library/BR240622" data-linktype="external"><strong>JsonValue</strong></a> using <a href="https://msdn.microsoft.com/en-us/library/BR240631" data-linktype="external"><strong>JsonValue::GetString</strong></a></p>
+<pre><code class="lang-csharp">JsonValue jsonValue = JsonValue.Parse("\"test string\"");
+string stringValue = jsonValue.GetString();
+</code></pre>
+<pre><code class="lang-cpp">JsonValue^ jsonValue = JsonValue::Parse("\"test string\"");
+String^ stringValue = jsonValue-&gt;GetString();
+</code></pre>
+<p>To serialize a string value as JSON text, create a new <a href="https://msdn.microsoft.com/en-us/library/BR240622" data-linktype="external"><strong>JsonValue</strong></a> and assign desired value with <a href="https://msdn.microsoft.com/en-us/library/BR240626" data-linktype="external"><strong>JsonValue::CreateStringValue</strong></a>.</p>
+<pre><code class="lang-csharp">JsonValue jsonValue = JsonValue.CreateStringValue("test string");
+string jsonString = jsonValue.Stringify();
+</code></pre>
+<pre><code class="lang-cpp">JsonValue^ jsonValue = JsonValue::CreateStringValue("test string");
+String^ jsonString = jsonValue-&gt;Stringify();
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Other resources</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=392779" data-linktype="external">Parse JSON Strings in Windows Runtime Components</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/library/jj988008(v=vs.120).aspx" data-linktype="external">C++ REST SDK</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR225234" data-linktype="external"><strong>JsonArray</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR225267" data-linktype="external"><strong>JsonObject</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR240622" data-linktype="external"><strong>JsonValue</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR240639" data-linktype="external"><strong>Windows.Data.Json</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn279692" data-linktype="external"><strong>Windows.Web.Http</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn298639" data-linktype="external"><strong>Windows.Web.Http.HttpClient</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh831163" data-linktype="external">XML HTTP Extended Request (IXMLHttpRequest2)</a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=392777" data-linktype="external">Json Sample</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh770289(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh770289(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh770289(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

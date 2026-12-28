@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enable in-app product purchases - Enable in-app product purchases (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229565(v=win.10).html">How tos (HTML)</a><span class="oa-sep">&rsaquo;</span><a href="jj193599(v=win.10).html">Adding trials, in-app products, and ads</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a oa-ancestor" href="br229565(v=win.10).html">How tos (HTML)</a><ul class="oa-lvl"><li><a class="oa-a" href="dn263202(v=win.10).html">App features, start to finish</a></li><li><a class="oa-a" href="br211362(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh465228(v=win.10).html">Defining app resources</a></li><li><a class="oa-a" href="hh700412(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="br229561(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br211370(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br211367(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770838(v=win.10).html">Launching, resuming and multitasking</a></li><li><a class="oa-a" href="hh465132(v=win.10).html">Adding multimedia</a></li><li><a class="oa-a" href="br211360(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><a class="oa-a oa-ancestor" href="jj193599(v=win.10).html">Adding trials, in-app products, and ads</a><ul class="oa-lvl"><li><a class="oa-a" href="hh694065(v=win.10).html">Create a trial version of your app</a></li><li><a class="oa-a oa-current" href="hh694067(v=win.10).html" aria-current="page">Enable in-app product purchases</a></li><li><a class="oa-a" href="dn468257(v=win.10).html">Enable consumable in-app product purchases</a></li><li><a class="oa-a" href="dn530629(v=win.10).html">How to manage a large catalog of in-app products</a></li><li><a class="oa-a" href="jj649137(v=win.10).html">Using receipts to verify product purchases</a></li><li><a class="oa-a" href="dn751526(v=win.10).html">Adding ads to your apps</a></li></ul></li><li><a class="oa-a" href="hh465006(v=win.10).html">Globalizing your app</a></li></ul></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Enable in-app product purchases (HTML)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Your app can offer products and features that your customers can buy from within the app. Here we show you how to enable these offers in your app.</p>
+<p>Note that a customer can only buy an in-app product if they've purchased a full version of your app.</p>
+<h2 id="what-you-need-to-know">What you need to know</h2>
+<h3 id="technologies">Technologies</h3>
+<ul>
+<li>Windows Runtime</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/br225197(v=win.10)" data-linktype="external"><strong>Windows.ApplicationModel.Store</strong></a></li>
+</ul>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>A Windows Runtime app in which to add features for customers to buy.</li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-initialize-the-license-info-for-your-app">Step 1: Initialize the license info for your app</h3>
+<p>When your app is initializing, get the <a href="https://msdn.microsoft.com/en-us/library/br225157(v=win.10)" data-linktype="external"><strong>LicenseInformation</strong></a> object for your app by initializing the <a href="https://msdn.microsoft.com/en-us/library/hh779765(v=win.10)" data-linktype="external"><strong>CurrentApp</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/hh779766(v=win.10)" data-linktype="external"><strong>CurrentAppSimulator</strong></a> to enable purchases of in-app product.</p>
+<pre><code class="lang-javascript">function appInit()
+{
+    // some app initialization functions
+
+        // Get current product object 
+        // Execute only one of these statements. 
+        // The next line is commented out for testing.
+        // currentApp = Windows.ApplicationModel.Store.CurrentApp;
+
+        // The next line is commented out for production/release.
+        currentApp = Windows.ApplicationModel.Store.CurrentAppSimulator;
+
+        // We should have either a real or a simulated CurrentProduct object here.
+
+        // Get the license info
+        licenseInformation = currentApp.licenseInformation;
+
+    // other app initializations function
+}
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;When you code and test new in-app product for the first time, you must use the <a href="https://msdn.microsoft.com/en-us/library/hh779766(v=win.10)" data-linktype="external"><strong>CurrentAppSimulator</strong></a> object instead of the <a href="https://msdn.microsoft.com/en-us/library/hh779765(v=win.10)" data-linktype="external"><strong>CurrentApp</strong></a> object. This way you can verify your license logic using simulated calls to the license server instead of calling the live server. To do this, you need to customize the file named "WindowsStoreProxy.xml" in %userprofile%\AppData\local\packages\&lt;package name&gt;\LocalState\Microsoft\Windows Store\ApiData. The Microsoft Visual Studio simulator creates this file when you run your app for the first time—or you can also load a custom one at runtime. For more info, see <strong>CurrentAppSimulator</strong> docs.</p>
+<p>&nbsp;</p>
+<h3 id="step-2-add-the-in-app-product-offers-to-your-app">Step 2: Add the in-app product offers to your app</h3>
+<p>For each feature that you want to make available through an in-app product, create an offer and add it to your app.</p>
+<p><strong>Important</strong>&nbsp;&nbsp;You must add all the in-app products that you want to present to your customers to your app before you submit it to the Store. If you want to add new in-app products later, you must update your app and re-submit a new version.</p>
+<p>&nbsp;</p>
+<ol>
+<li><p><strong>Create an in-app offer token</strong></p>
+<p>You identify each in-app product in your app by a token. This token is a string that you define and use in your app and in the Store to identify a specific in-app product. Give it a unique (to your app) and meaningful name so that you can quickly identify the correct feature it represents while you are coding. Here are some examples of names:</p>
+<ul>
+<li>"SpaceMissionLevel4"</li>
+<li>"ContosoCloudSave"</li>
+<li>"RainbowThemePack".</li>
+</ul>
+</li>
+<li><p><strong>Code the feature in a conditional block</strong></p>
+<p>You must put the code for each feature that is associated with an in-app product in a conditional block that tests to see if the customer has a license to use that feature.</p>
+<p>Here's an example that shows how you can code a product feature named <strong>featureName</strong> in a license-specific conditional block. The string, <strong>featureName</strong>, is the token that uniquely identifies this product within the app and is also used to identify it in the Store.</p>
+<pre><code class="lang-javascript">
+if (licenseInformation.productLicenses.lookup("featureName").isActive) 
+{
+    // the customer can access this feature
+}
+else 
+{
+    // the customer can't access this feature
+}
+</code></pre>
+</li>
+<li><p><strong>Add the purchase UI for this feature</strong></p>
+<p>Your app must also provide a way for your customers to purchase the product or feature offered by the in-app product. They can't purchase them through the Store in the same way they purchased the full app.</p>
+<p>Here's how to test to see if your customer already owns an in-app product and, if they don't, displays the purchase dialog so they can buy it. Replace the comment "show the purchase dialog" with your custom code for the purchase dialog (such as a page with a friendly "Buy this app!" button).</p>
+<pre><code class="lang-javascript">function buyFeature1() {
+    if (!licenseInformation.productLicenses.lookup("featureName").isActive)
+    {
+        // The customer doesn't own this feature, so 
+        // show the purchase dialog.
+
+        // note: currentApp is a reference to CurrentAppSimulator from a previous declaration
+        currentApp.requestProductPurchaseAsync("featureName", false).then(
+            function () {
+                //Check the license state to determine if the in-app purchase was successful.
+            }, 
+            function () {
+                // The in-app purchase was not completed because 
+                // there was an error.
+            });
+    } 
+    else
+    {
+        // The customer already owns this feature.
+    }
+}
+</code></pre>
+</li>
+</ol>
+<h3 id="step-3-change-the-test-code-to-the-final-calls">Step 3: Change the test code to the final calls</h3>
+<p>This is an easy step: change every reference to <a href="https://msdn.microsoft.com/en-us/library/hh779766(v=win.10)" data-linktype="external"><strong>CurrentAppSimulator</strong></a> to <a href="https://msdn.microsoft.com/en-us/library/hh779765(v=win.10)" data-linktype="external"><strong>CurrentApp</strong></a> in your app's code. You don't need to provide the WindowsStoreProxy.xml file any longer, so remove it from your app's path (although you may want to save it for reference when you configure the in-app offer in the next step).</p>
+<h3 id="step-4-configure-the-in-app-product-offer-in-the-store">Step 4: Configure the in-app product offer in the Store</h3>
+<p>Before you submit your app to the Store, add each in-app product in the <strong>Submit an app</strong> workflow. This is where you specify the token, price, and feature lifetime of an in-app product. Make sure that you configure it identically to the configuration you set in WindowsStoreProxy.xml when testing.</p>
+<h3 id="step-5-describe-the-in-app-product-in-the-store">Step 5: Describe the in-app product in the Store</h3>
+<p>After you upload your app's package to the Store, you can enter the description of each in-app product on the <strong>Description</strong> page when <a href="https://msdn.microsoft.com/windows/uwp/publish/app-submissions" data-linktype="external">submitting your app</a>. If your app supports more than one language, you must describe each in-app product in every language that your app supports.</p>
+<p>Provide a clear, specific description that precisely calls out what feature the in-app product adds to the app. If you aren't clear about the value of the product above and beyond what the app itself provides, it will be hard for you to sell it. For more details on specific parts of an in-app product description, see <a href="https://msdn.microsoft.com/windows/uwp/publish/create-app-descriptions" data-linktype="external">Your app's description</a>.</p>
+<h2 id="remarks">Remarks</h2>
+<p>If you're interested in providing your customers with consumable in-app product options, move on to the <a href="dn468257(v=win.10).html" data-linktype="relative-path">Enable consumable in-app product purchases</a> topic.</p>
+<p>If you need to use receipts to verify that user purchased an in-app product, be sure to review <a href="jj649137(v=win.10).html" data-linktype="relative-path">Using receipts to verify product purchases</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="dn468257(v=win.10).html" data-linktype="relative-path">Enable consumable in-app product purchases</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=144754" data-linktype="external">Trial app and in-app purchase sample</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh694067(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh694067(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh694067(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

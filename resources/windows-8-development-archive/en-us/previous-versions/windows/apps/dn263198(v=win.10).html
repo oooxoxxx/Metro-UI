@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File handling - File handling, start to finish - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><span>App features, start to finish</span><span class="oa-sep">&rsaquo;</span><a href="dn632431(v=win.10).html">App features, start to finish</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">App features, start to finish</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn632431(v=win.10).html">App features, start to finish</a><ul class="oa-lvl"><li><a class="oa-a" href="dn440584(v=win.10).html">Flat navigation</a></li><li><a class="oa-a" href="dn440585(v=win.10).html">Hierarchical navigation</a></li><li><a class="oa-a" href="dn263191(v=win.10).html">App UI</a></li><li><a class="oa-a" href="dn369251(v=win.10).html">App state</a></li><li><a class="oa-a oa-current" href="dn263198(v=win.10).html" aria-current="page">File handling</a></li><li><a class="oa-a" href="dn263193(v=win.10).html">User interaction</a></li><li><a class="oa-a" href="dn535959(v=win.10).html">User interaction customization</a></li><li><a class="oa-a" href="dn263192(v=win.10).html">Media playback</a></li><li><a class="oa-a" href="dn342943(v=win.10).html">Geofencing</a></li></ul></li></ul></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>File handling, start to finish</h1>
+
+					<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Learn how to add file-handling capabilities to your Windows Store app using C++, C#, or Visual Basic and running on Windows&nbsp;8.1.</p>
+<p>Each section of this topic describes a key file-handling feature, links to a topic that provides more detail on that feature, and offers info about how to quickly find the relevant code in this topic's companion <a href="https://go.microsoft.com/fwlink/p/?linkid=325355" data-linktype="external">File handling, start to finish companion sample</a>.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Many of the methods used to interact with folders and files are asynchronous. You can learn how to write asynchronous Microsoft Visual&nbsp;C# apps in <a href="hh452713(v=win.10).html" data-linktype="relative-path">Quickstart: Using the await operator for asynchronous programming</a>.</p>
+<p>&nbsp;</p>
+<h2 id="file-access-basics---enumerating-getting-properties-and-reading-and-writing-data">File access basics - enumerating, getting properties, and reading and writing data</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="jj150593(v=win.10).html" data-linktype="relative-path">Quickstart: Accessing files programmatically</a></p>
+<p>You can access files in a location such as a folder, library, device, or network location, with just two lines of code—a call to the <a href="https://msdn.microsoft.com/library/br227273" data-linktype="external"><strong>StorageFolder.GetFilesAsync</strong></a> function. See <a href="jj150593(v=win.10).html" data-linktype="relative-path">Quickstart: Accessing files programmatically</a> for step-by-step instructions that show how to perform tasks like enumerating the top-level files and folders of a specified location and querying files in a location.</p>
+<p>These steps show you how to enumerate files in a particular location:</p>
+<ol>
+<li>Acquire a <a href="https://msdn.microsoft.com/en-us/library/BR207881" data-linktype="external"><strong>StorageFolder</strong></a> object for the location you want. For example, you can do this by referencing one of the static <a href="https://msdn.microsoft.com/library/br227151" data-linktype="external"><strong>KnownFolders</strong></a> properties - such as <a href="https://msdn.microsoft.com/library/br227156" data-linktype="external"><strong>KnowFolders.PicturesLibrary</strong></a>.</li>
+<li>Call the returned <a href="https://msdn.microsoft.com/en-us/library/BR207881" data-linktype="external"><strong>StorageFolder</strong></a> object's <a href="https://msdn.microsoft.com/library/br227252" data-linktype="external"><strong>StorageFolder.CreateFileQuery</strong></a> method with no parameters, indicating that you want all folders and files returned.</li>
+<li>When the <a href="https://msdn.microsoft.com/library/br227252" data-linktype="external"><strong>StorageFolder.CreateFileQuery</strong></a> call returns, you'll have a <a href="https://msdn.microsoft.com/library/br208046" data-linktype="external"><strong>StorageFileQueryResult</strong></a> object. Call its <a href="https://msdn.microsoft.com/library/br208052" data-linktype="external"><strong>GetFilesAsync</strong></a> method.</li>
+<li>The <a href="https://msdn.microsoft.com/library/br208052" data-linktype="external"><strong>StorageFileQueryResult.GetFilesAsync</strong></a> method returns an <a href="https://go.microsoft.com/fwlink/p/?linkid=324970" data-linktype="external">IReadOnlyList</a> collection of <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> objects that can be iterated with a <strong>foreach</strong> loop.</li>
+</ol>
+<p>This code example enumerates all files in Pictures. A Visual C# extension method is used so that you can easily query the files from any supported location.</p>
+<pre class="sourceCode csharp" id="cb1"><code class="sourceCode cs"><div class="sourceLine" id="cb1-1" data-line-number="1"><span class="co">// Generic extension method that returns all files for the specified </span></div>
+<div class="sourceLine" id="cb1-2" data-line-number="2"><span class="co">// KnownFolders location.</span></div>
+<div class="sourceLine" id="cb1-3" data-line-number="3"><span class="kw">public</span> <span class="kw">static</span> async </div>
+<div class="sourceLine" id="cb1-4" data-line-number="4">Task&lt;System.<span class="fu">Collections</span>.<span class="fu">Generic</span>.<span class="fu">IReadOnlyList</span>&lt;StorageFile&gt;&gt; </div>
+<div class="sourceLine" id="cb1-5" data-line-number="5"><span class="fu">GetLibraryFilesAsync</span>(<span class="kw">this</span> StorageFolder folder)</div>
+<div class="sourceLine" id="cb1-6" data-line-number="6">{</div>
+<div class="sourceLine" id="cb1-7" data-line-number="7">    <span class="dt">var</span> query = folder.<span class="fu">CreateFileQuery</span>();</div>
+<div class="sourceLine" id="cb1-8" data-line-number="8">    <span class="kw">return</span> await query.<span class="fu">GetFilesAsync</span>();</div>
+<div class="sourceLine" id="cb1-9" data-line-number="9">}</div>
+<div class="sourceLine" id="cb1-10" data-line-number="10"></div>
+<div class="sourceLine" id="cb1-11" data-line-number="11">...</div>
+<div class="sourceLine" id="cb1-12" data-line-number="12"></div>
+<div class="sourceLine" id="cb1-13" data-line-number="13"><span class="co">// Enumerate all files in Pictures.</span></div>
+<div class="sourceLine" id="cb1-14" data-line-number="14"><span class="dt">var</span> files = await KnownFolders.<span class="fu">PicturesLibrary</span>.<span class="fu">GetLibraryFilesAsync</span>();</div>
+<div class="sourceLine" id="cb1-15" data-line-number="15"></div>
+<div class="sourceLine" id="cb1-16" data-line-number="16"><span class="co">// For each file found ...</span></div>
+<div class="sourceLine" id="cb1-17" data-line-number="17"><span class="kw">foreach</span> (StorageFile file <span class="kw">in</span> files)</div>
+<div class="sourceLine" id="cb1-18" data-line-number="18">{</div>
+<div class="sourceLine" id="cb1-19" data-line-number="19">    <span class="co">// ... perform your processing.</span></div>
+<div class="sourceLine" id="cb1-20" data-line-number="20">}</div></code></pre>
+<p>This screen shot shows an example of enumerating the files in Pictures.</p>
+<p><img src="images/dn263198.filehandling-cs-fileaccessbasics-enumpictures(en-us,win.10).png" data-linktype="relative-path"></p>
+<p><strong>Find it in the sample:</strong> The sample includes a page titled <strong>File Access Basics</strong>, which includes the examples presented in this section. The relevant Visual C# and XAML code is centralized to the FileAccessBasicsPage.xaml.cs (<code>OnEnumPicturesClick</code> method) and FileAccessBasicsPage.xaml files, respectively, along with the extension method in the FileHelper.cs file.</p></td>
+</tr>
+<tr class="even">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="dn457489(v=win.10).html" data-linktype="relative-path">Quickstart: Getting a file's properties</a></p>
+<p>File properties describe or quantify an attribute of a file or its contents. For example, file properties include data such as file name, path, file size, file attributes, and date last accessed. <a href="dn457489(v=win.10).html" data-linktype="relative-path">Quickstart: Getting a file's properties</a>shows how to retrieve and display a file's top-level and basic properties.</p>
+<p>These steps show you how to get either top-level, basic, and extended file properties.</p>
+<ul>
+<li>Top-level file properties—You retrieve the basic file properties as properties of the <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> class. These include <a href="https://msdn.microsoft.com/library/br227187" data-linktype="external"><strong>StorageFile.Attributes</strong></a>, <a href="https://msdn.microsoft.com/library/br227188" data-linktype="external"><strong>StorageFile.ContentType</strong></a>, <a href="https://msdn.microsoft.com/library/br227197" data-linktype="external"><strong>StorageFile.DateCreated</strong></a>, <a href="https://msdn.microsoft.com/library/hh701736" data-linktype="external"><strong>StorageFile.DisplayName</strong></a>, <a href="https://msdn.microsoft.com/library/br227202" data-linktype="external"><strong>StorageFile.DisplayType</strong></a>, <a href="https://msdn.microsoft.com/library/br227204" data-linktype="external"><strong>StorageFile.FileType</strong></a>, <a href="https://msdn.microsoft.com/library/br227205" data-linktype="external"><strong>StorageFile.FolderRelativeId</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Dn298483" data-linktype="external"><strong>StorageFile.IsAvailable</strong></a>, <a href="https://msdn.microsoft.com/library/br227220" data-linktype="external"><strong>StorageFile.Name</strong></a>, <a href="https://msdn.microsoft.com/library/br227224" data-linktype="external"><strong>StorageFile.Path</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/Dn298485" data-linktype="external"><strong>StorageFile.Provider</strong></a>. (<a href="dn467360(v=win.10).html" data-linktype="relative-path">Quickstart: Determining availability of Microsoft OneDrive files</a> explains how to use <strong>StorageFile.IsAvailable</strong>.)</li>
+<li>Basic file properties—You retrieve a file's basic properties by calling the <a href="https://msdn.microsoft.com/library/hh701737" data-linktype="external"><strong>StorageFile.GetBasicPropertiesAsync</strong></a> function, which returns a <a href="https://msdn.microsoft.com/library/br212113" data-linktype="external"><strong>BasicProperties</strong></a> object that you can then use to retrieve file properties such as <a href="https://msdn.microsoft.com/library/br212123" data-linktype="external"><strong>BasicProperties.DateModified</strong></a>, <a href="https://msdn.microsoft.com/library/hh965461" data-linktype="external"><strong>BasicProperties.ItemDate</strong></a>, and <a href="https://msdn.microsoft.com/library/br212128" data-linktype="external"><strong>BasicProperties.Size</strong></a>.</li>
+<li>Extended file properties—You retrieve a file's extended properties by getting the <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> object's <a href="https://msdn.microsoft.com/library/br227225" data-linktype="external"><strong>Properties</strong></a> property. This is a <a href="https://msdn.microsoft.com/en-us/library/Hh770642" data-linktype="external"><strong>StorageItemContentProperties</strong></a> object whose <a href="https://msdn.microsoft.com/en-us/library/Hh770652" data-linktype="external"><strong>RetrievePropertiesAsync</strong></a> method is called with an enumerable list of property names to retrieve.</li>
+</ul>
+<p>This code example enumerates all files in Pictures and displays various top-level, basic file, and extended properties.</p>
+<pre class="sourceCode csharp" id="cb2"><code class="sourceCode cs"><div class="sourceLine" id="cb2-1" data-line-number="1"><span class="co">// Generic extension method that returns all files for the </span></div>
+<div class="sourceLine" id="cb2-2" data-line-number="2"><span class="co">// specified KnownFolders location.</span></div>
+<div class="sourceLine" id="cb2-3" data-line-number="3"><span class="kw">public</span> <span class="kw">static</span> async Task&lt;IReadOnlyList&lt;StorageFile&gt;&gt; </div>
+<div class="sourceLine" id="cb2-4" data-line-number="4"><span class="fu">GetLibraryFilesAsync</span>(<span class="kw">this</span> StorageFolder folder)</div>
+<div class="sourceLine" id="cb2-5" data-line-number="5">{</div>
+<div class="sourceLine" id="cb2-6" data-line-number="6">    <span class="dt">var</span> query = folder.<span class="fu">CreateFileQuery</span>();</div>
+<div class="sourceLine" id="cb2-7" data-line-number="7">    <span class="kw">return</span> await query.<span class="fu">GetFilesAsync</span>();</div>
+<div class="sourceLine" id="cb2-8" data-line-number="8">}</div>
+<div class="sourceLine" id="cb2-9" data-line-number="9"></div>
+<div class="sourceLine" id="cb2-10" data-line-number="10">...</div>
+<div class="sourceLine" id="cb2-11" data-line-number="11"></div>
+<div class="sourceLine" id="cb2-12" data-line-number="12"><span class="co">// Enumerate all files in the Pictures library.</span></div>
+<div class="sourceLine" id="cb2-13" data-line-number="13"><span class="dt">var</span> files = await KnownFolders.<span class="fu">PicturesLibrary</span>.<span class="fu">GetLibraryFilesAsync</span>();</div>
+<div class="sourceLine" id="cb2-14" data-line-number="14"></div>
+<div class="sourceLine" id="cb2-15" data-line-number="15"><span class="co">// For each file found ...</span></div>
+<div class="sourceLine" id="cb2-16" data-line-number="16"><span class="kw">foreach</span> (StorageFile file <span class="kw">in</span> files)</div>
+<div class="sourceLine" id="cb2-17" data-line-number="17">{</div>
+<div class="sourceLine" id="cb2-18" data-line-number="18">    <span class="co">// Get top-level file properties.</span></div>
+<div class="sourceLine" id="cb2-19" data-line-number="19">    StringBuilder fileProperties = <span class="kw">new</span> <span class="fu">StringBuilder</span>();</div>
+<div class="sourceLine" id="cb2-20" data-line-number="20">    fileProperties.<span class="fu">AppendLine</span>(<span class="st">"File name: "</span> + file.<span class="fu">Name</span>);</div>
+<div class="sourceLine" id="cb2-21" data-line-number="21">    fileProperties.<span class="fu">AppendLine</span>(<span class="st">"File type: "</span> + file.<span class="fu">FileType</span>);</div>
+<div class="sourceLine" id="cb2-22" data-line-number="22"></div>
+<div class="sourceLine" id="cb2-23" data-line-number="23">    <span class="co">// Get basic properties.</span></div>
+<div class="sourceLine" id="cb2-24" data-line-number="24">    BasicProperties basicProperties = await file.<span class="fu">GetBasicPropertiesAsync</span>();</div>
+<div class="sourceLine" id="cb2-25" data-line-number="25">    <span class="dt">string</span> fileSize = <span class="dt">string</span>.<span class="fu">Format</span>(<span class="st">"{0:n0}"</span>, basicProperties.<span class="fu">Size</span>);</div>
+<div class="sourceLine" id="cb2-26" data-line-number="26">    fileProperties.<span class="fu">AppendLine</span>(<span class="st">"File size: "</span> + fileSize + <span class="st">" bytes"</span>);</div>
+<div class="sourceLine" id="cb2-27" data-line-number="27">    fileProperties.<span class="fu">AppendLine</span>(<span class="st">"Date modified: "</span> + basicProperties.<span class="fu">DateModified</span>);</div>
+<div class="sourceLine" id="cb2-28" data-line-number="28"></div>
+<div class="sourceLine" id="cb2-29" data-line-number="29">    <span class="co">// Specify extended properties to be retrieved.</span></div>
+<div class="sourceLine" id="cb2-30" data-line-number="30">    List&lt;<span class="dt">string</span>&gt; propertiesName = <span class="kw">new</span> List&lt;<span class="dt">string</span>&gt;();</div>
+<div class="sourceLine" id="cb2-31" data-line-number="31">    propertiesName.<span class="fu">Add</span>(dateAccessedProperty);</div>
+<div class="sourceLine" id="cb2-32" data-line-number="32">    propertiesName.<span class="fu">Add</span>(fileOwnerProperty);</div>
+<div class="sourceLine" id="cb2-33" data-line-number="33"></div>
+<div class="sourceLine" id="cb2-34" data-line-number="34">    <span class="co">// Get extended properties.</span></div>
+<div class="sourceLine" id="cb2-35" data-line-number="35">    IDictionary&lt;<span class="dt">string</span>, <span class="dt">object</span>&gt; extraProperties = </div>
+<div class="sourceLine" id="cb2-36" data-line-number="36">        await file.<span class="fu">Properties</span>.<span class="fu">RetrievePropertiesAsync</span>(propertiesName);</div>
+<div class="sourceLine" id="cb2-37" data-line-number="37"></div>
+<div class="sourceLine" id="cb2-38" data-line-number="38">    <span class="co">// Get LastDateAccessed property.</span></div>
+<div class="sourceLine" id="cb2-39" data-line-number="39">    <span class="dt">var</span> propValue = extraProperties[dateAccessedProperty];</div>
+<div class="sourceLine" id="cb2-40" data-line-number="40">    <span class="kw">if</span> (propValue != <span class="kw">null</span>)</div>
+<div class="sourceLine" id="cb2-41" data-line-number="41">    {</div>
+<div class="sourceLine" id="cb2-42" data-line-number="42">        fileProperties.<span class="fu">AppendLine</span>(<span class="st">"Date accessed: "</span> + propValue);</div>
+<div class="sourceLine" id="cb2-43" data-line-number="43">    }</div>
+<div class="sourceLine" id="cb2-44" data-line-number="44"></div>
+<div class="sourceLine" id="cb2-45" data-line-number="45">    <span class="co">// Get FileOwner property.</span></div>
+<div class="sourceLine" id="cb2-46" data-line-number="46">    propValue = extraProperties[fileOwnerProperty];</div>
+<div class="sourceLine" id="cb2-47" data-line-number="47">    <span class="kw">if</span> (propValue != <span class="kw">null</span>)</div>
+<div class="sourceLine" id="cb2-48" data-line-number="48">    {</div>
+<div class="sourceLine" id="cb2-49" data-line-number="49">        fileProperties.<span class="fu">AppendLine</span>(<span class="st">"File owner: "</span> + propValue);</div>
+<div class="sourceLine" id="cb2-50" data-line-number="50">    }</div>
+<div class="sourceLine" id="cb2-51" data-line-number="51">}</div></code></pre>
+<p>This screen shot shows the results of querying for various file properties.</p>
+<p><img src="images/dn263198.filehandling-cs-fileaccessbasics-getfileproperties(en-us,win.10).png" data-linktype="relative-path"></p>
+<p><strong>Find it in the sample:</strong> The sample includes a page titled <strong>File Access Basics</strong>, which includes the examples presented in this section. All of the relevant Visual C# and XAML code is centralized to the FileAccessBasicsPage.xaml.cs (<code>OnGetFilePropertiesClick</code> method) and FileAccessBasicsPage.xaml files, respectively, along with the extension method in the FileHelper.cs file.</p></td>
+</tr>
+<tr class="odd">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="hh758325(v=win.10).html" data-linktype="relative-path">Quickstart: Reading and writing a file</a></p>
+<p>A Windows Store app reads and writes files via the <a href="https://msdn.microsoft.com/en-us/library/Hh701440" data-linktype="external"><strong>FileIO</strong></a> class. See <a href="hh758325(v=win.10).html" data-linktype="relative-path">Quickstart: Reading and writing a file</a> for code examples that show how to read and write various types of data using the <strong>FileIO</strong> and <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> classes.</p>
+<p></p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Writing text to a file</strong></p>
+<ol>
+<li>To write to a file, you must first acquire a <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> object to pass to one of the <a href="https://msdn.microsoft.com/en-us/library/Hh701440" data-linktype="external"><strong>FileIO</strong></a> functions for writing data. In the companion sample, this is done by creating a file via the <a href="https://msdn.microsoft.com/library/br227249" data-linktype="external"><strong>StorageFolder.CreateFileAsync</strong></a> function.</li>
+<li>Once you have a <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> object, you can write text to its underlying file via one of the overloaded <a href="https://msdn.microsoft.com/en-us/library/Hh701505" data-linktype="external"><strong>FileIO.WriteTextAsync</strong></a> functions.</li>
+</ol>
+This code example writes the current data/time to a sample file.
+<pre class="sourceCode csharp" id="cb3"><code class="sourceCode cs"><div class="sourceLine" id="cb3-1" data-line-number="1"><span class="co">// Create the sample file; replacing it if it already exists.</span></div>
+<div class="sourceLine" id="cb3-2" data-line-number="2">StorageFile sampleFile = </div>
+<div class="sourceLine" id="cb3-3" data-line-number="3">    await KnownFolders.<span class="fu">PicturesLibrary</span>.<span class="fu">CreateFileAsync</span>(sampleFileName, </div>
+<div class="sourceLine" id="cb3-4" data-line-number="4">        CreationCollisionOption.<span class="fu">ReplaceExisting</span>);</div>
+<div class="sourceLine" id="cb3-5" data-line-number="5"></div>
+<div class="sourceLine" id="cb3-6" data-line-number="6"><span class="co">// Write the current timestamp to the sample file.</span></div>
+<div class="sourceLine" id="cb3-7" data-line-number="7"><span class="dt">string</span> sampleFileContents = DateTime.<span class="fu">Now</span>.<span class="fu">ToString</span>();</div>
+<div class="sourceLine" id="cb3-8" data-line-number="8">await FileIO.<span class="fu">WriteTextAsync</span>(sampleFile, sampleFileContents);</div></code></pre>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Reading text from a file</strong></p>
+<ol>
+<li>To read the contents of a file, you must first acquire a <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> object to pass to one of the <a href="https://msdn.microsoft.com/en-us/library/Hh701440" data-linktype="external"><strong>FileIO</strong></a> functions for reading data. In the companion sample, this is done by calling the <a href="https://msdn.microsoft.com/library/br227272" data-linktype="external"><strong>StorageFolder.GetFileAsync</strong></a> function.</li>
+<li>Once you have a <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> object, you can read text from its underlying file via one of the overloaded <a href="https://msdn.microsoft.com/en-us/library/Hh701482" data-linktype="external"><strong>FileIO.ReadTextAsync</strong></a> functions.</li>
+</ol>
+This code example reads the contents from a sample file.
+<pre class="sourceCode csharp" id="cb4"><code class="sourceCode cs"><div class="sourceLine" id="cb4-1" data-line-number="1"><span class="co">// Get StorageFile object for sample file.</span></div>
+<div class="sourceLine" id="cb4-2" data-line-number="2">StorageFile sampleFile = </div>
+<div class="sourceLine" id="cb4-3" data-line-number="3">    await KnownFolders.<span class="fu">PicturesLibrary</span>.<span class="fu">GetFileAsync</span>(sampleFileName);</div>
+<div class="sourceLine" id="cb4-4" data-line-number="4"></div>
+<div class="sourceLine" id="cb4-5" data-line-number="5"><span class="kw">if</span> (sampleFile != <span class="kw">null</span>)</div>
+<div class="sourceLine" id="cb4-6" data-line-number="6">{</div>
+<div class="sourceLine" id="cb4-7" data-line-number="7">    <span class="co">// Read and display sample file's contents.</span></div>
+<div class="sourceLine" id="cb4-8" data-line-number="8">    <span class="dt">string</span> fileContent = await FileIO.<span class="fu">ReadTextAsync</span>(sampleFile);</div>
+<div class="sourceLine" id="cb4-9" data-line-number="9">}</div></code></pre>
+<p>This screen shot shows an example of running the sample and writing to the sample file.</p>
+<p><img src="images/dn263198.filehandling-cs-fileaccessbasics-writingdata(en-us,win.10).png" data-linktype="relative-path"></p>
+<p><strong>Find it in the sample:</strong> The sample includes a page titled <strong>File Access Basics</strong>, which includes the samples presented in this section. All of the relevant Visual C# and XAML code is centralized to the FileAccessBasicsPage.xaml.cs (<code>OnWriteTextToFileClick</code> and <code>OnReadTextFromFileClick</code> methods) and FileAccessBasicsPage.xaml files, respectively.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="working-with-file-and-folder-pickers">Working with file and folder pickers</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="hh771180(v=win.10).html" data-linktype="relative-path">Quickstart: Accessing files with file pickers</a></p>
+<p>Pickers—both file pickers and folder pickers—are used to display a list of files or folders from which users can select one or more items for further processing. Pickers can be configured programmatically to search for files and folders that match a specified filter (such as files with specific extensions), start at a particular folder, display a specific view mode (list or thumbnail), and much more.</p>
+<p>The following procedures illustrate how to configure a file or folder picker for various tasks:</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Configuring a single-file selection file picker</strong></p>
+<ol>
+<li>Instantiate a <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> object.</li>
+<li>Set the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> object's <a href="https://msdn.microsoft.com/library/br207855" data-linktype="external"><strong>ViewMode</strong></a>, <a href="https://msdn.microsoft.com/library/br207854" data-linktype="external"><strong>SuggestedStartLocation</strong></a>, and <a href="https://msdn.microsoft.com/library/br207850" data-linktype="external"><strong>FileTypeFilter</strong></a> properties as needed.</li>
+<li>Call the <a href="https://msdn.microsoft.com/library/br207852" data-linktype="external"><strong>FileOpenPicker.PickSingleFileAsync</strong></a> method. When the <strong>FileOpenPicker.PickSingleFileAsync</strong> method is complete, the app has read/write access to the selected file.</li>
+</ol>
+This code example instantiates and displays a file picker for single-file selection.
+<pre class="sourceCode csharp" id="cb1"><code class="sourceCode cs"><div class="sourceLine" id="cb1-1" data-line-number="1"><span class="kw">public</span> <span class="kw">static</span> FileOpenPicker </div>
+<div class="sourceLine" id="cb1-2" data-line-number="2"><span class="fu">CreateFileOpenPicker</span>(<span class="kw">this</span> PickerLocationId location, </div>
+<div class="sourceLine" id="cb1-3" data-line-number="3">                     <span class="dt">string</span>[] filters)</div>
+<div class="sourceLine" id="cb1-4" data-line-number="4">{</div>
+<div class="sourceLine" id="cb1-5" data-line-number="5">    FileOpenPicker picker = <span class="kw">new</span> <span class="fu">FileOpenPicker</span>()</div>
+<div class="sourceLine" id="cb1-6" data-line-number="6">    {</div>
+<div class="sourceLine" id="cb1-7" data-line-number="7">        SuggestedStartLocation = location,</div>
+<div class="sourceLine" id="cb1-8" data-line-number="8">        ViewMode = PickerViewMode.<span class="fu">Thumbnail</span></div>
+<div class="sourceLine" id="cb1-9" data-line-number="9">    };</div>
+<div class="sourceLine" id="cb1-10" data-line-number="10">    <span class="kw">foreach</span> (<span class="dt">string</span> filter <span class="kw">in</span> filters)</div>
+<div class="sourceLine" id="cb1-11" data-line-number="11">    {</div>
+<div class="sourceLine" id="cb1-12" data-line-number="12">        picker.<span class="fu">FileTypeFilter</span>.<span class="fu">Add</span>(filter);</div>
+<div class="sourceLine" id="cb1-13" data-line-number="13">    }</div>
+<div class="sourceLine" id="cb1-14" data-line-number="14"></div>
+<div class="sourceLine" id="cb1-15" data-line-number="15">    <span class="kw">return</span> picker;</div>
+<div class="sourceLine" id="cb1-16" data-line-number="16">}</div>
+<div class="sourceLine" id="cb1-17" data-line-number="17"></div>
+<div class="sourceLine" id="cb1-18" data-line-number="18">...</div>
+<div class="sourceLine" id="cb1-19" data-line-number="19"></div>
+<div class="sourceLine" id="cb1-20" data-line-number="20"><span class="co">// Instantiate/configure picker object.</span></div>
+<div class="sourceLine" id="cb1-21" data-line-number="21">FileOpenPicker openPicker = </div>
+<div class="sourceLine" id="cb1-22" data-line-number="22">    PickerLocationId.<span class="fu">PicturesLibrary</span>.<span class="fu">CreateFileOpenPicker</span>(<span class="kw">new</span> <span class="dt">string</span>[] </div>
+<div class="sourceLine" id="cb1-23" data-line-number="23">    { <span class="st">".jpg"</span>, <span class="st">".jpeg"</span>, <span class="st">".png"</span> });</div>
+<div class="sourceLine" id="cb1-24" data-line-number="24"></div>
+<div class="sourceLine" id="cb1-25" data-line-number="25"><span class="co">// Display picker and allow user to select a single file.</span></div>
+<div class="sourceLine" id="cb1-26" data-line-number="26">StorageFile file = await openPicker.<span class="fu">PickSingleFileAsync</span>();</div>
+<div class="sourceLine" id="cb1-27" data-line-number="27"></div>
+<div class="sourceLine" id="cb1-28" data-line-number="28"><span class="co">// If the user selected a file ...</span></div>
+<div class="sourceLine" id="cb1-29" data-line-number="29"><span class="kw">if</span> (file != <span class="kw">null</span>)</div>
+<div class="sourceLine" id="cb1-30" data-line-number="30">{</div>
+<div class="sourceLine" id="cb1-31" data-line-number="31">    <span class="co">// ... process file as needed.</span></div>
+<div class="sourceLine" id="cb1-32" data-line-number="32">}</div>
+<div class="sourceLine" id="cb1-33" data-line-number="33"><span class="kw">else</span></div>
+<div class="sourceLine" id="cb1-34" data-line-number="34">{</div>
+<div class="sourceLine" id="cb1-35" data-line-number="35">    <span class="co">// User canceled the operation.</span></div>
+<div class="sourceLine" id="cb1-36" data-line-number="36">}</div></code></pre>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Configuring a multi-file select file picker</strong></p>
+<ol>
+<li>Instantiate a <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> object.</li>
+<li>Set the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> object's <a href="https://msdn.microsoft.com/library/br207855" data-linktype="external"><strong>ViewMode</strong></a>, <a href="https://msdn.microsoft.com/library/br207854" data-linktype="external"><strong>SuggestedStartLocation</strong></a>, and <a href="https://msdn.microsoft.com/library/br207850" data-linktype="external"><strong>FileTypeFilter</strong></a> properties as needed.</li>
+<li>Call the <a href="https://msdn.microsoft.com/library/br207852" data-linktype="external"><strong>FileOpenPicker.PickMultipleFilesAsync</strong></a> method. When the <strong>FileOpenPicker.PickMultipleFilesAsync</strong> method is complete, the app has read/write access to the selected files. The files selected are represented by an <a href="hh192385(v=vs.105).html" data-linktype="relative-path">IReadOnlyList</a> collection. This collection can be iterated using a <a href="https://go.microsoft.com/fwlink/p/?linkid=325253" data-linktype="external">foreach</a> loop.</li>
+</ol>
+This code example instantiates and displays a file picker for multiple-file selection.
+<pre class="sourceCode csharp" id="cb2"><code class="sourceCode cs"><div class="sourceLine" id="cb2-1" data-line-number="1"><span class="kw">public</span> <span class="kw">static</span> FileOpenPicker </div>
+<div class="sourceLine" id="cb2-2" data-line-number="2"><span class="fu">CreateFileOpenPicker</span>(<span class="kw">this</span> PickerLocationId location, </div>
+<div class="sourceLine" id="cb2-3" data-line-number="3">                     <span class="dt">string</span>[] filters)</div>
+<div class="sourceLine" id="cb2-4" data-line-number="4">{</div>
+<div class="sourceLine" id="cb2-5" data-line-number="5">    FileOpenPicker picker = <span class="kw">new</span> <span class="fu">FileOpenPicker</span>()</div>
+<div class="sourceLine" id="cb2-6" data-line-number="6">    {</div>
+<div class="sourceLine" id="cb2-7" data-line-number="7">        SuggestedStartLocation = location,</div>
+<div class="sourceLine" id="cb2-8" data-line-number="8">        ViewMode = PickerViewMode.<span class="fu">Thumbnail</span></div>
+<div class="sourceLine" id="cb2-9" data-line-number="9">    };</div>
+<div class="sourceLine" id="cb2-10" data-line-number="10">    <span class="kw">foreach</span> (<span class="dt">string</span> filter <span class="kw">in</span> filters)</div>
+<div class="sourceLine" id="cb2-11" data-line-number="11">    {</div>
+<div class="sourceLine" id="cb2-12" data-line-number="12">        picker.<span class="fu">FileTypeFilter</span>.<span class="fu">Add</span>(filter);</div>
+<div class="sourceLine" id="cb2-13" data-line-number="13">    }</div>
+<div class="sourceLine" id="cb2-14" data-line-number="14"></div>
+<div class="sourceLine" id="cb2-15" data-line-number="15">    <span class="kw">return</span> picker;</div>
+<div class="sourceLine" id="cb2-16" data-line-number="16">}</div>
+<div class="sourceLine" id="cb2-17" data-line-number="17"></div>
+<div class="sourceLine" id="cb2-18" data-line-number="18">...</div>
+<div class="sourceLine" id="cb2-19" data-line-number="19"></div>
+<div class="sourceLine" id="cb2-20" data-line-number="20"><span class="co">// Instantiate/configure picker object.</span></div>
+<div class="sourceLine" id="cb2-21" data-line-number="21">FileOpenPicker openPicker = </div>
+<div class="sourceLine" id="cb2-22" data-line-number="22">    PickerLocationId.<span class="fu">PicturesLibrary</span>.<span class="fu">CreateFileOpenPicker</span>(<span class="kw">new</span> <span class="dt">string</span>[] </div>
+<div class="sourceLine" id="cb2-23" data-line-number="23">    { <span class="st">".jpg"</span>, <span class="st">".jpeg"</span>, <span class="st">".png"</span> });</div>
+<div class="sourceLine" id="cb2-24" data-line-number="24"></div>
+<div class="sourceLine" id="cb2-25" data-line-number="25"><span class="co">// Display picker and allow user to select multiple files.</span></div>
+<div class="sourceLine" id="cb2-26" data-line-number="26">IReadOnlyList&lt;StorageFile&gt; files = await openPicker.<span class="fu">PickMultipleFilesAsync</span>();</div>
+<div class="sourceLine" id="cb2-27" data-line-number="27"></div>
+<div class="sourceLine" id="cb2-28" data-line-number="28"><span class="co">// For each selected file ...</span></div>
+<div class="sourceLine" id="cb2-29" data-line-number="29"><span class="kw">foreach</span> (StorageFile file <span class="kw">in</span> files)</div>
+<div class="sourceLine" id="cb2-30" data-line-number="30">{</div>
+<div class="sourceLine" id="cb2-31" data-line-number="31">    <span class="co">// ... process file as needed.</span></div>
+<div class="sourceLine" id="cb2-32" data-line-number="32">}</div></code></pre>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" data-linktype="relative-path"><strong>Configuring a folder picker</strong></p>
+<ol>
+<li>Instantiate a <a href="https://msdn.microsoft.com/en-us/library/BR207881" data-linktype="external"><strong>FolderPicker</strong></a> object.</li>
+<li>Set the <a href="https://msdn.microsoft.com/en-us/library/BR207881" data-linktype="external"><strong>FolderPicker</strong></a> object's <a href="https://msdn.microsoft.com/en-us/library/BR207889" data-linktype="external"><strong>ViewMode</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR207887" data-linktype="external"><strong>SuggestedStartLocation</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/BR207883" data-linktype="external"><strong>FolderPicker.FileTypeFilter</strong></a> properties as needed.</li>
+<li>Call the<a href="https://msdn.microsoft.com/en-us/library/BR207885" data-linktype="external"><strong>FolderPicker.PickSingleFolderAsync</strong></a> method, which returns a <a href="https://msdn.microsoft.com/en-us/library/BR207881" data-linktype="external"><strong>StorageFolder</strong></a> object representing the selected folder. When the <strong>FolderPicker.PickSingleFolderAsync</strong> method is complete, the app has read/write access to all contents in the selected folder, including subfolders.</li>
+</ol>
+This code example instantiates and displays a folder picker.
+<pre class="sourceCode csharp" id="cb3"><code class="sourceCode cs"><div class="sourceLine" id="cb3-1" data-line-number="1">        </div>
+<div class="sourceLine" id="cb3-2" data-line-number="2"><span class="kw">public</span> <span class="kw">static</span> FolderPicker </div>
+<div class="sourceLine" id="cb3-3" data-line-number="3"><span class="fu">CreateFolderOpenPicker</span>(<span class="kw">this</span> PickerLocationId location, </div>
+<div class="sourceLine" id="cb3-4" data-line-number="4">                       <span class="dt">string</span>[] filters)</div>
+<div class="sourceLine" id="cb3-5" data-line-number="5">{</div>
+<div class="sourceLine" id="cb3-6" data-line-number="6">    FolderPicker picker = <span class="kw">new</span> <span class="fu">FolderPicker</span>()</div>
+<div class="sourceLine" id="cb3-7" data-line-number="7">    {</div>
+<div class="sourceLine" id="cb3-8" data-line-number="8">        SuggestedStartLocation = location,</div>
+<div class="sourceLine" id="cb3-9" data-line-number="9">        ViewMode = PickerViewMode.<span class="fu">Thumbnail</span></div>
+<div class="sourceLine" id="cb3-10" data-line-number="10">    };</div>
+<div class="sourceLine" id="cb3-11" data-line-number="11">    <span class="kw">foreach</span> (<span class="dt">string</span> filter <span class="kw">in</span> filters)</div>
+<div class="sourceLine" id="cb3-12" data-line-number="12">    {</div>
+<div class="sourceLine" id="cb3-13" data-line-number="13">        picker.<span class="fu">FileTypeFilter</span>.<span class="fu">Add</span>(filter);</div>
+<div class="sourceLine" id="cb3-14" data-line-number="14">    }</div>
+<div class="sourceLine" id="cb3-15" data-line-number="15"></div>
+<div class="sourceLine" id="cb3-16" data-line-number="16">    <span class="kw">return</span> picker;</div>
+<div class="sourceLine" id="cb3-17" data-line-number="17">}</div>
+<div class="sourceLine" id="cb3-18" data-line-number="18"></div>
+<div class="sourceLine" id="cb3-19" data-line-number="19">...</div>
+<div class="sourceLine" id="cb3-20" data-line-number="20"></div>
+<div class="sourceLine" id="cb3-21" data-line-number="21"><span class="co">// Instantiate/configure picker object.</span></div>
+<div class="sourceLine" id="cb3-22" data-line-number="22">FolderPicker folderPicker = </div>
+<div class="sourceLine" id="cb3-23" data-line-number="23">    PickerLocationId.<span class="fu">Desktop</span>.<span class="fu">CreateFolderOpenPicker</span>(<span class="kw">new</span> <span class="dt">string</span>[] </div>
+<div class="sourceLine" id="cb3-24" data-line-number="24">    { <span class="st">".jpg"</span>, <span class="st">".jpeg"</span>, <span class="st">".png"</span> });</div>
+<div class="sourceLine" id="cb3-25" data-line-number="25"></div>
+<div class="sourceLine" id="cb3-26" data-line-number="26"><span class="co">// Display picker and allow user to select a folder.</span></div>
+<div class="sourceLine" id="cb3-27" data-line-number="27">StorageFolder folder = await folderPicker.<span class="fu">PickSingleFolderAsync</span>();</div>
+<div class="sourceLine" id="cb3-28" data-line-number="28"></div>
+<div class="sourceLine" id="cb3-29" data-line-number="29"><span class="co">// If the user selected a folder ...</span></div>
+<div class="sourceLine" id="cb3-30" data-line-number="30"><span class="kw">if</span> (folder != <span class="kw">null</span>)</div>
+<div class="sourceLine" id="cb3-31" data-line-number="31">{</div>
+<div class="sourceLine" id="cb3-32" data-line-number="32">    <span class="co">// ... process file as needed.</span></div>
+<div class="sourceLine" id="cb3-33" data-line-number="33">}</div>
+<div class="sourceLine" id="cb3-34" data-line-number="34"><span class="kw">else</span></div>
+<div class="sourceLine" id="cb3-35" data-line-number="35">{</div>
+<div class="sourceLine" id="cb3-36" data-line-number="36">    <span class="co">// User canceled operation.</span></div>
+<div class="sourceLine" id="cb3-37" data-line-number="37">}</div></code></pre>
+<p>This screen shot shows the results of running the sample and selecting two files (sample1.png and sample2.png).</p>
+<p><img src="images/dn263198.filehandling-cs-filepicker-selectmultiplefiles(en-us,win.10).png" data-linktype="relative-path"></p>
+<p><strong>Find it in the sample:</strong> The sample includes a page titled <strong>File Picker</strong>, which demonstrates the tasks outlined in this section (for both file and folder pickers). The Visual C# code and XAML for this sample is located in the FilePickerPage.xaml.cs and FilePickerPage.xaml files, respectively, along with helper methods in the FileHelper.cs file.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="working-with-onedrive-files">Working with OneDrive files</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="dn467360(v=win.10).html" data-linktype="relative-path">Quickstart: Determining availability of OneDrive files</a></p>
+<p>Windows&nbsp;8.1 enables users to mark OneDrive files as online only. When the user is disconnected from OneDrive, these files are not available. To help you programmatically determine the availability of a file, there's a new property called <a href="https://msdn.microsoft.com/en-us/library/Dn298483" data-linktype="external"><strong>StorageFile.IsAvailable</strong></a>.</p>
+<p>These steps show you how to determine the availability of files using the <a href="https://msdn.microsoft.com/en-us/library/Dn298483" data-linktype="external"><strong>StorageFile.IsAvailable</strong></a> property.</p>
+<ol>
+<li>Acquire a <a href="https://msdn.microsoft.com/en-us/library/BR207881" data-linktype="external"><strong>StorageFolder</strong></a> object for the location you want. For example, you can do this by referencing one of the static <a href="https://msdn.microsoft.com/library/br227151" data-linktype="external"><strong>KnownFolders</strong></a> properties - such as <a href="https://msdn.microsoft.com/library/br227156" data-linktype="external"><strong>KnowFolders.PicturesLibrary</strong></a>.</li>
+<li>Call the returned <a href="https://msdn.microsoft.com/en-us/library/BR207881" data-linktype="external"><strong>StorageFolder</strong></a> object's <a href="https://msdn.microsoft.com/library/br227252" data-linktype="external"><strong>StorageFolder.CreateFileQuery</strong></a> method with no parameters, indicating that you want all folders and files returned.</li>
+<li>When the <a href="https://msdn.microsoft.com/library/br227252" data-linktype="external"><strong>StorageFolder.CreateFileQuery</strong></a> call returns, you'll have a <a href="https://msdn.microsoft.com/library/br208046" data-linktype="external"><strong>StorageFileQueryResult</strong></a> object. Call its <a href="https://msdn.microsoft.com/library/br208052" data-linktype="external"><strong>GetFilesAsync</strong></a> method.</li>
+<li>The <a href="https://msdn.microsoft.com/library/br208052" data-linktype="external"><strong>StorageFileQueryResult.GetFilesAsync</strong></a> method returns an <a href="https://go.microsoft.com/fwlink/p/?linkid=324970" data-linktype="external">IReadOnlyList</a> collection of <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> objects that can be iterated with a <strong>foreach</strong> loop.</li>
+<li>Reference the <a href="https://msdn.microsoft.com/en-us/library/Dn298483" data-linktype="external"><strong>StorageFile.IsAvailable</strong></a> boolean property.</li>
+</ol>
+This code example enumerates all files in Pictures, displaying each file's name, provider name, and availability.
+<pre class="sourceCode javascript" id="cb1"><code class="sourceCode javascript"><div class="sourceLine" id="cb1-1" data-line-number="1"><span class="co">// Generic extension method that returns all files for the </span></div>
+<div class="sourceLine" id="cb1-2" data-line-number="2"><span class="co">// specified KnownFolders location.</span></div>
+<div class="sourceLine" id="cb1-3" data-line-number="3"><span class="kw">public</span> <span class="kw">static</span> async Task<span class="op">&lt;</span>IReadOnlyList<span class="op">&lt;</span>StorageFile<span class="op">&gt;&gt;</span> </div>
+<div class="sourceLine" id="cb1-4" data-line-number="4"><span class="at">GetLibraryFilesAsync</span>(<span class="kw">this</span> StorageFolder folder)</div>
+<div class="sourceLine" id="cb1-5" data-line-number="5"><span class="op">{</span></div>
+<div class="sourceLine" id="cb1-6" data-line-number="6">    <span class="kw">var</span> query <span class="op">=</span> <span class="va">folder</span>.<span class="at">CreateFileQuery</span>()<span class="op">;</span></div>
+<div class="sourceLine" id="cb1-7" data-line-number="7">    <span class="cf">return</span> await <span class="va">query</span>.<span class="at">GetFilesAsync</span>()<span class="op">;</span></div>
+<div class="sourceLine" id="cb1-8" data-line-number="8"><span class="op">}</span></div>
+<div class="sourceLine" id="cb1-9" data-line-number="9"></div>
+<div class="sourceLine" id="cb1-10" data-line-number="10">...</div>
+<div class="sourceLine" id="cb1-11" data-line-number="11"></div>
+<div class="sourceLine" id="cb1-12" data-line-number="12"><span class="co">// Display file list with storage provider and availability.</span></div>
+<div class="sourceLine" id="cb1-13" data-line-number="13"><span class="kw">var</span> files <span class="op">=</span> await <span class="va">KnownFolders</span>.<span class="va">PicturesLibrary</span>.<span class="at">GetLibraryFilesAsync</span>()<span class="op">;</span></div>
+<div class="sourceLine" id="cb1-14" data-line-number="14"><span class="at">foreach</span> (StorageFile file <span class="kw">in</span> files)</div>
+<div class="sourceLine" id="cb1-15" data-line-number="15"><span class="op">{</span></div>
+<div class="sourceLine" id="cb1-16" data-line-number="16">    <span class="co">// Reference the file.IsAvailable property as needed.</span></div>
+<div class="sourceLine" id="cb1-17" data-line-number="17"><span class="op">}</span>   </div></code></pre>
+<p><img src="images/dn263198.filehandling-cs-onedrive-displayavailability(en-us,win.10).png" data-linktype="relative-path"></p>
+<p><strong>Find it in the sample:</strong> The sample includes a page titled <strong>OneDrive Files</strong>, which has a button that enumerates all of the files in the local machine's Pictures library. Each file name is displayed, along with its provider (This PC or OneDrive) and whether it is available. The Visual C# code and XAML for this sample are in the OneDriveFilesPage.xaml.cs and OneDriveFilesPage.xaml files, respectively, along with helper methods in the FileHelper.cs file.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="finish-up">Finish up</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="images/dn263192.step_storereq(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="hh694081(v=win.10).html" data-linktype="relative-path">Using the Windows App Certification Kit</a></p>
+<p>Recommended. Running the Windows App Certification Kit helps you make sure that your app fulfills Windows Store requirements. We recommend you run it whenever you add major functionality to your app.</p></td>
+</tr>
+<tr class="even">
+<td><img src="images/dn263192.step_stop(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p>You’re finished! Now that you’ve explored different file-handling capabilities for your app, you're ready to create an app like the <a href="https://go.microsoft.com/fwlink/p/?linkid=325355" data-linktype="external">File handling, start to finish companion sample</a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="want-to-know-more">Want to know more?</h2>
+<p><a href="hh452713(v=win.10).html" data-linktype="relative-path">Quickstart: Using the await operator for asynchronous programming</a></p>
+<p>Learn more about asynchronous programming in C#.</p>
+<p><a href="jj150596(v=win.10).html" data-linktype="external">Quickstart: Accessing files programmatically</a></p>
+<p>Learn more about enumerating files.</p>
+<p><a href="dn457489(v=win.10).html" data-linktype="relative-path">Quickstart: Getting a file's properties</a></p>
+<p>Learn more about retrieving a file's top-level, basic, and extended properties.</p>
+<p><a href="hh758325(v=win.10).html" data-linktype="relative-path">Quickstart: Reading and writing a file</a></p>
+<p>Learn more about reading and writing files.</p>
+<p><a href="dn467360(v=win.10).html" data-linktype="relative-path">Quickstart: Determining availability of OneDrive files</a></p>
+<p>Learn more about determining whether a file is available.</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263198(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263198(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263198(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

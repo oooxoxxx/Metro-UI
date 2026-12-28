@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to disable features in apps for lower-memory phones for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a><span class="oa-sep">&rsaquo;</span><a href="ff967560(v=vs.105).html">App performance considerations for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="hh202996(v=vs.105).html">Windows Phone versions</a></li><li><a class="oa-a" href="hh394031(v=vs.105).html">Porting your app to Windows Phone 8</a></li><li><a class="oa-a" href="jj681687(v=vs.105).html">Native code for Windows Phone 8</a></li><li><a class="oa-a" href="jj206948(v=vs.105).html">XAML concepts for Windows Phone 8</a></li><li><a class="oa-a" href="jj206943(v=vs.105).html">Company app distribution for Windows Phone</a></li><li><a class="oa-a" href="ff402533(v=vs.105).html">Security for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="ff967560(v=vs.105).html">App performance considerations for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="jj681682(v=vs.105).html">App memory limits for Windows Phone 8</a></li><li><a class="oa-a" href="hh855081(v=vs.105).html">Developing apps for lower-memory phones for Windows Phone 8</a></li><li><a class="oa-a oa-current" href="hh855083(v=vs.105).html" aria-current="page">How to disable features in apps for lower-memory phones for Windows Phone 8</a></li><li><a class="oa-a" href="hh855082(v=vs.105).html">Improving memory and power use for XNA games for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="jj662921(v=vs.105).html">Roadmap for the .NET Framework for Windows Phone 8</a></li><li><a class="oa-a" href="ff462082(v=vs.105).html">Web development for Windows Phone 8</a></li><li><a class="oa-a" href="ff431792(v=vs.105).html">Reactive extensions for .NET (Rx .NET) for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to disable features in apps for lower-memory phones for Windows Phone 8</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>If you create an app to run on a lower-memory device, but the app uses features that consume too much memory or you have used a generic background agent, you can detect the memory working set of the device running the app, and then disable the background agent or other memory-intensive features. This topic shows you an example of how to do this.</p>
+<h3 id="to-detect-the-memory-limit-and-change-app-behavior">To detect the memory limit and change app behavior</h3>
+<ol>
+<li><p>Declare a property to hold a value that indicates whether or not the device is a lower-memory device. Typically you would store this value in app settings.</p>
+<pre><code class="lang-csharp">private static bool isLowMemDeviceValue;
+public static bool IsLowMemDevice
+{
+    get
+    {
+        if (IsolatedStorageSettings.ApplicationSettings.Contains("IsLowMemDevice"))
+            isLowMemDeviceValue = (bool)IsolatedStorageSettings.ApplicationSettings["IsLowMemDevice"];
+        return isLowMemDeviceValue;
+    }
+    set {
+        if (value != IsLowMemDevice)
+            IsolatedStorageSettings.ApplicationSettings["IsLowMemDevice"] = value;
+    }
+}
+</code></pre>
+</li>
+<li><p>Check the app memory limit for the device. Do this by calling <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.info.deviceextendedproperties.getvalue(system.string)(v=VS.105)" data-linktype="external">GetValue(String)</a>, passing ApplicationWorkingSetLimit. This method returns a long value that indicates the app memory limit for the device.</p>
+</li>
+<li><p>Check to see whether the value returned from <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.info.deviceextendedproperties.getvalue(system.string)(v=VS.105)" data-linktype="external">GetValue(String)</a> method is less than 90 MB (94371840). If it is, the device is a lower-memory device.</p>
+</li>
+<li><p>Wrap the call to <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.info.deviceextendedproperties.getvalue(system.string)(v=VS.105)" data-linktype="external">GetValue(String)</a> in a try/catch block. It’s possible the user has not upgraded their device to the latest version of the Windows&nbsp;Phone operating system, which means this call is not supported on their device and an ArgumentOutOfRangeException could occur.</p>
+</li>
+</ol>
+<div class="NOTE">
+<p>Note</p>
+<p>Some calls to <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.info.deviceextendedproperties.getvalue(system.string)(v=VS.105)" data-linktype="external">GetValue(String)</a> require the device identity capability, ID_CAP_IDENTITY_DEVICE, and this capability is added during ingestion if you use the DeviceExtendedProperties class in your application. However, if you use the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.info.deviceextendedproperties.getvalue(system.string)(v=VS.105)" data-linktype="external">GetValue(String)</a> method to get the ApplicationWorkingSetLimit you can opt out of the device identity capability by removing it from the app manifest prior to app ingestion and it will not be added back in during the ingestion process.</p>
+</div>
+<ol start="5">
+<li><p>Depending on the results of the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.info.deviceextendedproperties.getvalue(system.string)(v=VS.105)" data-linktype="external">GetValue(String)</a> method, set the property declared in the first step. The following code shows an example of performing steps 2–5 when the app launches.</p>
+<pre><code class="lang-csharp">private void Application_Launching(object sender, LaunchingEventArgs e)
+{
+    try
+    {
+        // Check the working set limit and set the IsLowMemDevice flag accordingly.
+        Int64 result = (Int64)DeviceExtendedProperties.GetValue("ApplicationWorkingSetLimit");
+        if (result &lt; 94371840L)
+            MainPage.IsLowMemDevice = true;
+        else
+            MainPage.IsLowMemDevice = false;
+    }
+    catch (ArgumentOutOfRangeException)
+    {
+        // Windows Phone OS update not installed, which indicates a 512-MB device.
+         MainPage.IsLowMemDevice = false;
+    }
+}
+</code></pre>
+</li>
+<li><p>Use the stored value to vary the code path and to exclude features that would exceed the memory limit or that are not supported on a lower-memory device. The following code shows the OnNavigatedPage method. The code checks to determine whether the device is a lower-memory device, and displays a different UI if it is. This prevents the background agents from running.</p>
+<pre><code class="lang-csharp">protected override void OnNavigatedTo(System.Windows.Navigation.NavigationEventArgs e)
+{
+    if (IsLowMemDevice)
+        ShowMemPanel();
+    else
+    {
+        periodicTask = ScheduledActionService.Find(periodicTaskName) as PeriodicTask;
+        if (periodicTask != null)
+        {
+            PeriodicStackPanel.DataContext = periodicTask;
+        }
+        resourceIntensiveTask = ScheduledActionService.Find(resourceIntensiveTaskName) as ResourceIntensiveTask;
+        if (resourceIntensiveTask != null)
+        {
+            ResourceIntensiveStackPanel.DataContext = resourceIntensiveTask;
+        }
+        ignoreCheckBoxEvents = false;
+    }
+}
+
+private void ShowMemPanel()
+{
+    // Hide the agent panels and show a simple panel with a textblock instead.
+    // The user will not be able to start the background agents.
+    MemTextBlock.Text = "Mem usage: " + DeviceStatus.ApplicationPeakMemoryUsage +
+        "/" + DeviceStatus.ApplicationMemoryUsageLimit;
+    MemStackPanel.Visibility = Visibility.Visible;
+    PeriodicStackPanel.Visibility = Visibility.Collapsed;
+    ResourceIntensiveStackPanel.Visibility = Visibility.Collapsed;
+    ignoreCheckBoxEvents = true;
+}
+</code></pre>
+</li>
+</ol>
+<h2 id="see-also">See Also</h2>
+<h4 id="other-resources">Other Resources</h4>
+<p><a href="hh855081(v=vs.105).html" data-linktype="relative-path">Developing apps for lower-memory phones for Windows Phone 8</a></p>
+<p><a href="hh202942(v=vs.105).html" data-linktype="relative-path">Background agents for Windows Phone 8</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh855083(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh855083(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh855083(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

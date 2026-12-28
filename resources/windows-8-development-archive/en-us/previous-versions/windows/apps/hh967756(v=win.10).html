@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to get notifications if devices are added, removed, or changed - How to get notifications if devices are added, removed, or changed (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a><span class="oa-sep">&rsaquo;</span><span>Enumerating devices</span><span class="oa-sep">&rsaquo;</span><a href="hh464971(v=win.10).html">Enumerating devices</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a oa-ancestor" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Enabling and disabling device capabilities</span></li><li><span class="oa-a oa-ancestor oa-nolink">Enumerating devices</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh464971(v=win.10).html">Enumerating devices</a><ul class="oa-lvl"><li><a class="oa-a" href="hh872189(v=win.10).html">Quickstart: enumerating commonly used devices</a></li><li><a class="oa-a oa-current" href="hh967756(v=win.10).html" aria-current="page">How to get notifications if devices are added, removed, or changed</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Communicating with peripheral devices</span></li><li><span class="oa-a oa-nolink">Printing</span></li><li><span class="oa-a oa-nolink">Responding to light sensors</span></li><li><span class="oa-a oa-nolink">Detect location</span></li><li><span class="oa-a oa-nolink">Battery and power</span></li><li><span class="oa-a oa-nolink">Maps and directions</span></li><li><span class="oa-a oa-nolink">Accessing content on removable storage</span></li></ul></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to get notifications if devices are added, removed, or changed (XAML)</h1>
+
+					<p>This tutorial shows you how to enumerate devices dynamically. Then, your app can receive notification if devices are added or removed, or if device properties change.</p>
+<p>You use the <a href="https://msdn.microsoft.com/en-us/library/BR225446" data-linktype="external"><strong>DeviceWatcher</strong></a> class to start a device enumeration. For each device that's found, <strong>DeviceWatcher</strong> raises an <a href="https://msdn.microsoft.com/en-us/library/BR225450" data-linktype="external"><strong>Added</strong></a> event until all devices are found and the enumeration is complete. After the initial enumeration is complete, <strong>DeviceWatcher</strong> raises an <a href="https://msdn.microsoft.com/en-us/library/BR225451" data-linktype="external"><strong>EnumerationCompleted</strong></a> event and continues to raise events if a device is added, updated, or removed.</p>
+<h2 id="what-you-need-to-know">What you need to know</h2>
+<h3 id="technologies">Technologies</h3>
+<ul>
+<li>Windows Runtime</li>
+</ul>
+<h3 id="prerequisites">Prerequisites</h3>
+<p>We assume that you are familiar with Visual C# and XAML.</p>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1">Step 1:</h3>
+<p>Open an instance of Microsoft Visual Studio.</p>
+<h3 id="step-2-create-a-new-project">Step 2: Create a new project</h3>
+<p>In the <strong>New Project</strong> dialog box, from the Visual C#/Windows Store style project types, pick a Blank Application.</p>
+<h3 id="step-3-insert-the-app-xaml">Step 3: Insert the app XAML</h3>
+<p>Open your BlankPage.xaml and copy this code into the file, replacing the file's contents.</p>
+<p>This XAML provides a user interface that lets users dynamically enumerate a list of all devices on their systems.</p>
+<pre><code class="lang-xaml">&lt;Page
+    x:Class="Application1.BlankPage"
+    xmlns="https://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="https://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Application1"
+    xmlns:d="https://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="https://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"&gt;
+
+    &lt;Grid x:Name="ContentRoot" Background="Black" Margin="100,20,100,20"&gt;
+        &lt;Grid.RowDefinitions&gt;
+            &lt;RowDefinition Height="Auto"/&gt;
+            &lt;RowDefinition Height="*"/&gt;
+            &lt;RowDefinition Height="Auto"/&gt;
+        &lt;/Grid.RowDefinitions&gt;
+
+        &lt;!-- Header --&gt;
+        &lt;StackPanel x:Name="Header" Grid.Row="0"&gt;
+            &lt;StackPanel Orientation="Horizontal"/&gt;
+        &lt;/StackPanel&gt;
+
+        &lt;!-- Content --&gt;
+        &lt;ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Grid.Row="1" ZoomMode="Disabled"&gt;
+            &lt;StackPanel x:Name="ContentPanel"&gt;
+                &lt;TextBlock Text="Device Enumeration Sample" Margin="0,25,0,20" Height="25" /&gt;
+
+                &lt;StackPanel x:Name="InputPanel" Orientation="Horizontal" HorizontalAlignment="Left" Height="266"&gt;
+                    &lt;StackPanel/&gt;
+                    &lt;StackPanel x:Name="Description" MaxWidth="900"&gt;
+
+                        &lt;!-- Enumerate Device Interfaces --&gt;
+                        &lt;StackPanel x:Name="EnumerateDevicesInput" Height="270" Width="857"&gt;
+
+                            &lt;TextBlock Text="Input" Margin="0,25,0,20" /&gt;
+
+                            &lt;TextBlock TextWrapping="Wrap" Text="This example app incrementally enumerates devices, adding them to a list each time a device is found, and also watching for updates. After enumeration is complete, the app prints the list of devices. The app reprints the list if devices are updated, removed, or added." HorizontalAlignment="Left"/&gt;
+                            &lt;StackPanel Orientation="Horizontal" Margin="0,10,0,0"/&gt;
+                            &lt;StackPanel Orientation="Horizontal" Margin="0,10,0,0"/&gt;
+                            &lt;Button Name="WatchAllDevices" Content="Watch (All devices)" Margin="0,10,10,0" Click="WatchDevices" /&gt;
+                            &lt;Button Name="StopAllWatcher" Content="Stop" Margin="0,10,10,0" Click="StopWatcher" /&gt;
+                        &lt;/StackPanel&gt;
+
+                    &lt;/StackPanel&gt;
+                &lt;/StackPanel&gt;
+                &lt;TextBlock Text="Output" Margin="0,25,0,20" /&gt;
+
+                &lt;!-- Output section --&gt;
+                &lt;StackPanel x:Name="Output"  HorizontalAlignment="Left"&gt;
+                    &lt;TextBlock Name="OutputText" /&gt;
+
+                    &lt;!-- Device Interfaces--&gt;
+                    &lt;ListBox Name="DeviceInterfacesOutputList" IsEnabled="False" BorderThickness="0" /&gt;
+
+                &lt;/StackPanel&gt;
+            &lt;/StackPanel&gt;
+        &lt;/ScrollViewer&gt;
+
+    &lt;/Grid&gt;
+&lt;/Page&gt;
+</code></pre>
+<h3 id="step-4-insert-the-app-c">Step 4: Insert the app C#</h3>
+<p>Open your project's BlankPage.xaml.cs file and replace the existing code with this code.</p>
+<p>The app lists the devices. If devices are added, deleted, or updated the list changes.</p>
+<pre><code class="lang-csharp">using System;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.IO;
+using System.Diagnostics;
+using System.Linq;
+using System.Text;
+using Windows.Foundation;
+using Windows.Foundation.Collections;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Controls.Primitives;
+using Windows.UI.Xaml.Data;
+using Windows.UI.Xaml.Input;
+using Windows.UI.Xaml.Media;
+using Windows.UI.Xaml.Navigation;
+using Windows.UI.Xaml.Media.Imaging;
+
+using Windows.Devices.Enumeration;
+using Windows.Devices.Enumeration.Pnp;
+
+
+// The Blank Page item template is documented at https://go.microsoft.com/fwlink/?LinkId=234238
+
+namespace Application1
+{
+    /// &lt;summary&gt;
+    /// An empty page that can be used on its own or navigated to within a Frame.
+    /// &lt;/summary&gt;
+    /// 
+    public sealed partial class BlankPage : Page
+    {
+        public BlankPage()
+        {
+
+            this.InitializeComponent();
+        }
+        Windows.UI.Core.CoreDispatcher dispatcher;
+        public static DeviceWatcher watcher = null;
+        public static int count = 0;
+        public static DeviceInformation[] interfaces = new DeviceInformation[1000];
+        public static bool isEnumerationComplete = false;
+        public static string StopStatus = null;
+
+        async void WatchDevices(object sender, RoutedEventArgs eventArgs)
+        {
+            try
+            {
+                dispatcher = Window.Current.CoreWindow.Dispatcher;
+                watcher = DeviceInformation.CreateWatcher();
+                // Add event handlers
+                watcher.Added += watcher_Added;
+                watcher.Removed += watcher_Removed;
+                watcher.Updated += watcher_Updated;
+                watcher.EnumerationCompleted += watcher_EnumerationCompleted;
+                watcher.Stopped += watcher_Stopped;
+                watcher.Start();
+                OutputText.Text = "Enumeration started.";
+
+            }
+            catch (ArgumentException)
+            {
+                //The ArgumentException gets thrown by FindAllAsync when the GUID isn't formatted properly
+                //The only reason we're catching it here is because the user is allowed to enter GUIDs without validation
+                //In normal usage of the API, this exception handling probably wouldn't be necessary when using known-good GUIDs 
+                OutputText.Text = "Caught ArgumentException. Failed to create watcher.";
+            }
+        }
+
+        async void StopWatcher(object sender, RoutedEventArgs eventArgs)
+        {
+            try
+            {
+                if (watcher.Status == Windows.Devices.Enumeration.DeviceWatcherStatus.Stopped)
+                {
+                    StopStatus = "The enumeration is already stopped.";
+                }
+                else
+                {
+                    watcher.Stop();
+                }
+            }
+            catch (ArgumentException)
+            {
+                OutputText.Text = "Caught ArgumentException. Failed to stop watcher.";
+            }
+        }
+
+        async void watcher_Added(DeviceWatcher sender, DeviceInformation deviceInterface)
+        {
+            interfaces[count] = deviceInterface;
+            count += 1;
+            if (isEnumerationComplete)
+            {
+                await dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal, () =&gt;
+                {
+                    DisplayDeviceInterfaceArray();
+                });
+            }
+        }
+
+        async void watcher_Updated(DeviceWatcher sender, DeviceInformationUpdate devUpdate)
+        {
+            int count2 = 0;
+            foreach (DeviceInformation deviceInterface in interfaces)
+            {
+                if (count2 &lt; count)
+                {
+                    if (interfaces[count2].Id == devUpdate.Id)
+                    {
+                        //Update the element.
+                        interfaces[count2].Update(devUpdate);
+                    }
+
+                }
+                count2 += 1;
+            }
+            await dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal, () =&gt;
+            {
+                OutputText.Text = "Enumeration updated. ";
+                DisplayDeviceInterfaceArray();
+            });
+        }
+
+        async void watcher_Removed(DeviceWatcher sender, DeviceInformationUpdate devUpdate)
+        {
+            int count2 = 0;
+            //Convert interfaces array to a list (IList).
+            List&lt;DeviceInformation&gt; interfaceList = new List&lt;DeviceInformation&gt;(interfaces);
+            foreach (DeviceInformation deviceInterface in interfaces)
+            {
+                if (count2 &lt; count)
+                {
+                    if (interfaces[count2].Id == devUpdate.Id)
+                    {
+                        //Remove the element.
+                        interfaceList.RemoveAt(count2);
+                    }
+
+                }
+                count2 += 1;
+            }
+            //Convert the list back to the interfaces array.
+            interfaces = interfaceList.ToArray();
+            count -= 1;
+            await dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal, () =&gt;
+            {
+                OutputText.Text = "Enumeration device was removed. ";
+                DisplayDeviceInterfaceArray();
+            });
+        }
+
+        async void watcher_EnumerationCompleted(DeviceWatcher sender, object args)
+        {
+            isEnumerationComplete = true;
+            await dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal, () =&gt;
+                {
+                    OutputText.Text = "Enumeration complete. ";
+                    DisplayDeviceInterfaceArray();
+                });
+        }
+
+        async void watcher_Stopped(DeviceWatcher sender, object args)
+        {
+            if (watcher.Status == Windows.Devices.Enumeration.DeviceWatcherStatus.Aborted)
+            {
+                StopStatus = "Enumeration stopped unexpectedly. Click Watch to restart enumeration.";
+            }
+            else if (watcher.Status == Windows.Devices.Enumeration.DeviceWatcherStatus.Stopped)
+            {
+                StopStatus = "You requested to stop the enumeration. Click Watch to restart enumeration.";
+            }
+        }
+
+        async void DisplayDeviceInterfaceArray()
+        {
+            DeviceInterfacesOutputList.Items.Clear();
+            int count2 = 0;
+            foreach (DeviceInformation deviceInterface in interfaces)
+            {
+                if (count2 &lt; count)
+                {
+                    DisplayDeviceInterface(deviceInterface);
+                }
+                count2 += 1;
+            }
+        }
+
+        async void DisplayDeviceInterface(DeviceInformation deviceInterface)
+        {
+            var id = "Id:" + deviceInterface.Id;
+            var name = deviceInterface.Name;
+            var isEnabled = "IsEnabled:" + deviceInterface.IsEnabled;
+
+
+            var item = id + " is \n" + name + " and \n" + isEnabled;
+
+            DeviceInterfacesOutputList.Items.Add(item);
+        }
+    }
+}
+</code></pre>
+<h2 id="remarks">Remarks</h2>
+<p>This example incrementally enumerates devices. It adds them to a list each time a device is found, and also watches for updates. After enumeration is complete, the app prints a list of devices. The app also reprints the list of devices if a user added, updated, or removed any devices after the initial enumeration completes.</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh967756(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh967756(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh967756(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

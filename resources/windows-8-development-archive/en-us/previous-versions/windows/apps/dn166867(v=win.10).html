@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare EGL code to DXGI and Direct3D - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="hh452744(v=win.10).html">Develop games</a><span class="oa-sep">&rsaquo;</span><span>Prepare your Windows Store DirectX game programming environment</span><span class="oa-sep">&rsaquo;</span><a href="dn166874(v=win.10).html">Port from OpenGL ES 2.0 to Direct3D 11.1</a><span class="oa-sep">&rsaquo;</span><a href="dn166866(v=win.10).html">Map OpenGL ES 2.0 to Direct3D 11.1</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a oa-ancestor" href="hh452744(v=win.10).html">Develop games</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Prepare your Windows Store DirectX game programming environment</span><ul class="oa-lvl"><li><a class="oa-a" href="dn166876(v=win.10).html">Prepare your Windows Store DirectX game programming environment</a></li><li><a class="oa-a" href="dn166862(v=win.10).html">Add Windows Store features for DirectX 11 games</a></li><li><a class="oa-a" href="hh452788(v=win.10).html">Prepare your Windows game for publishing</a></li><li><a class="oa-a" href="dn166872(v=win.10).html">Port from DirectX 9 to Windows Store</a></li><li><a class="oa-a oa-ancestor" href="dn166874(v=win.10).html">Port from OpenGL ES 2.0 to Direct3D 11.1</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn166866(v=win.10).html">Map OpenGL ES 2.0 to Direct3D 11.1</a><ul class="oa-lvl"><li><a class="oa-a" href="dn166861(v=win.10).html">Plan your port from OpenGL ES 2.0 to Direct3D</a></li><li><a class="oa-a oa-current" href="dn166867(v=win.10).html" aria-current="page">Compare EGL code to DXGI and Direct3D</a></li><li><a class="oa-a" href="dn166871(v=win.10).html">Compare OpenGL ES 2.0 buffers, uniforms, and vertex attributes to Direct3D</a></li><li><a class="oa-a" href="dn166860(v=win.10).html">Compare the OpenGL ES 2.0 shader pipeline to Direct3D</a></li></ul></li><li><a class="oa-a" href="dn166883(v=win.10).html">Walkthrough sample ports from OpenGL ES 2.0</a></li><li><a class="oa-a" href="dn166868(v=win.10).html">OpenGL ES 2.0 to Direct3D 11.1 reference</a></li></ul></li><li><a class="oa-a" href="hh465149(v=win.10).html">DirectX game development and sample walkthroughs</a></li><li><a class="oa-a" href="hh465158(v=win.10).html">JavaScript support for Windows Store games</a></li><li><a class="oa-a" href="jj712230(v=win.10).html">Reversi, a Windows Store game in XAML, C#, and C++</a></li><li><a class="oa-a" href="dn194515(v=win.10).html">Additional game programming resources</a></li><li><a class="oa-a" href="dn344644(v=win.10).html">Windows 8.1 x86 and x64 graphics driver availability status</a></li></ul></li></ul></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Compare EGL code to DXGI and Direct3D</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>The DirectX Graphics Interface (DXGI) and several Direct3D APIs serve the same role as EGL. This topic helps you understand DXGI and Direct3D 11 from the perspective of EGL.</p>
+<p>DXGI and Direct3D, like EGL, provide methods to configure graphics resources, obtain a rendering context for your shaders to draw into, and to display the results in a window. However, DXGI and Direct3D have quite a few more options, and require more effort to set up correctly when porting from EGL.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;This guidance is based off the Khronos Group's open specification for EGL 1.4, found here: <a href="http://www.khronos.org/registry/egl/specs/eglspec.1.4.20110406.pdf" data-linktype="external">Khronos Native Platform Graphics Interface (EGL Version 1.4 - April 6, 2011) [PDF]</a>. All OpenGL ES 2.0 code is provided in C/C++ syntax as compiled on Windows 8 with Visual Studio 2012. Differences in syntax specific to other platforms and development languages are not covered in this guidance.</p>
+<p>&nbsp;</p>
+<h2 id="how-does-dxgi-and-direct3d-compare">How does DXGI and Direct3D compare?</h2>
+<p>The big advantage of EGL over DXGI and Direct3D is that it is relatively simple to start drawing to a window surface. This is because OpenGL ES 2.0—and therefore EGL—is a specification implemented by multiple platform providers, whereas DXGI and Direct3D are a single reference that hardware vendor drivers must conform to. This means that Microsoft must implement a set of APIs that enable the broadest possible set of vendor features, rather than focusing on a functional subset offered by a specific vendor, or by combining vendor-specific setup commands into simpler APIs. On the other hand, Direct3D provides a single set of APIs that cover a very broad range of graphics hardware platforms and feature levels, and offer more flexibility for developers experienced with the platform.</p>
+<p>Like EGL, DXGI and Direct3D provide APIs for the following behaviors:</p>
+<ul>
+<li>Obtaining, and reading and writing to a frame buffer (called a "swap chain" in DXGI).</li>
+<li>Associating the frame buffer with a UI window.</li>
+<li>Obtaining and configuring rendering contexts in which to draw.</li>
+<li>Issuing commands to the graphics pipeline for a specific rendering context.</li>
+<li>Creating and managing shader resources, and associating them with a rendering content.</li>
+<li>Rendering to specific render targets (such as textures).</li>
+<li>Updating the window's display surface with the results of rendering with the graphics resources.</li>
+</ul>
+<p>To see the basic Direct3D process for configuring the graphics pipeline, check out the Direct3D Windows Store app template in Microsoft Visual Studio. The base rendering class in it provides a good baseline for setting up the Direct3D 11 graphics infrastructure and configuring basic resources on it, as well as supporting Windows Store app features such as screen rotation.</p>
+<p>EGL has very few APIs relative to Direct3D 11, and navigating the latter can be a challenge if you aren't familiar with the naming and jargon particular to the platform. Here's a simple overview to help you get oriented.</p>
+<p>First, review the basic EGL object to Direct3D interface mapping:</p>
+<table>
+<thead>
+<tr class="header">
+<th>EGL abstraction</th>
+<th>Similar Direct3D representation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>EGLDisplay</strong></td>
+<td>In Direct3D (for Windows Store apps), the display handle is obtained through the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>Windows::UI::CoreWindow</strong></a> API (or the <strong>ICoreWindowInterop</strong> interface that exposes the HWND). The adapter and hardware configuration are set with the <a href="https://msdn.microsoft.com/en-us/library/Bb174523" data-linktype="external"><strong>IDXGIAdapter</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh404543" data-linktype="external"><strong>IDXGIDevice1</strong></a> COM interfaces, respectively.</td>
+</tr>
+<tr class="even">
+<td><strong>EGLSurface</strong></td>
+<td>In Direct3D, the buffers and other window resources (visible or offscreen) are created and configured by specific DXGI interfaces, including <a href="https://msdn.microsoft.com/en-us/library/Hh404556" data-linktype="external"><strong>IDXGIFactory2</strong></a> (a factory pattern implementation used to acquire DXGI resources such as the<a href="https://msdn.microsoft.com/en-us/library/Hh404631" data-linktype="external"><strong>IDXGISwapChain1</strong></a> (display buffers). The <a href="https://msdn.microsoft.com/en-us/library/Hh404575" data-linktype="external"><strong>ID3D11Device1</strong></a> that represents the graphics device and its resources, is acquired with <a href="https://msdn.microsoft.com/en-us/library/Ff476082" data-linktype="external"><strong>D3D11Device::CreateDevice</strong></a>. For render targets, use the <a href="https://msdn.microsoft.com/en-us/library/Ff476582" data-linktype="external"><strong>ID3D11RenderTargetView</strong></a> interface.</td>
+</tr>
+<tr class="odd">
+<td><strong>EGLContext</strong></td>
+<td>In Direct3D, you configure and issue commands to the graphics pipeline with the <a href="https://msdn.microsoft.com/en-us/library/Hh404598" data-linktype="external"><strong>ID3D11DeviceContext1</strong></a> interface.</td>
+</tr>
+<tr class="even">
+<td><strong>EGLConfig</strong></td>
+<td>In Direct3D 11, you create and configure graphics resources such as a buffers, textures, stencils and shaders with methods on the <a href="https://msdn.microsoft.com/en-us/library/Hh404575" data-linktype="external"><strong>ID3D11Device1</strong></a> interface.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Now, here's the most basic process for setting up a simple graphics display in a Windows Store app, resources and context in DXGI and Direct3D for a Windows Store app.</p>
+<ol>
+<li>Obtain a handle to the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> object for the app's core UI thread by calling <a href="https://msdn.microsoft.com/library/hh701589" data-linktype="external"><strong>CoreWindow::GetForCurrentThread</strong></a>.</li>
+<li>For Windows Store apps, acquire a swap chain from the <a href="https://msdn.microsoft.com/en-us/library/Hh404537" data-linktype="external"><strong>IDXGIAdapter2</strong></a> with <a href="https://msdn.microsoft.com/en-us/library/Hh404559" data-linktype="external"><strong>IDXGIFactory2::CreateSwapChainForCoreWindow</strong></a>, and pass it the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> reference you obtained in step 1. You will get an <a href="https://msdn.microsoft.com/en-us/library/Hh404631" data-linktype="external"><strong>IDXGISwapChain1</strong></a> instance in return. Scope it to your renderer object and its rendering thread.</li>
+<li>Obtain <a href="https://msdn.microsoft.com/en-us/library/Hh404575" data-linktype="external"><strong>ID3D11Device1</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh404598" data-linktype="external"><strong>ID3D11DeviceContext1</strong></a> instances by calling the <a href="https://msdn.microsoft.com/en-us/library/Ff476082" data-linktype="external"><strong>D3D11Device::CreateDevice</strong></a> method. Scope them to your renderer object as well.</li>
+<li>Create shaders, textures, and other resources using methods on your renderer's <a href="https://msdn.microsoft.com/en-us/library/Hh404575" data-linktype="external"><strong>ID3D11Device1</strong></a> object.</li>
+<li>Define buffers, run shaders and manage the pipeline stages using methods on your renderer's <a href="https://msdn.microsoft.com/en-us/library/Hh404598" data-linktype="external"><strong>ID3D11DeviceContext1</strong></a> object.</li>
+<li>When the pipeline has executed and a frame is drawn to the back buffer, present it to the screen with <a href="https://msdn.microsoft.com/en-us/library/Hh446797" data-linktype="external"><strong>IDXGISwapChain1::Present1</strong></a>.</li>
+</ol>
+<p>To examine this process in more detail, review <a href="https://msdn.microsoft.com/en-us/library/Hh309467" data-linktype="external">Getting started with DirectX graphics</a>. The rest of this article covers many of the common steps for basic graphics pipeline setup and management.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Windows Desktop apps have different APIs for obtaining a Direct3D swap chain, such as <a href="https://msdn.microsoft.com/en-us/library/Ff476083" data-linktype="external"><strong>D3D11Device::CreateDeviceAndSwapChain</strong></a>, and do not use a <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> object.</p>
+<p>&nbsp;</p>
+<h2 id="obtaining-a-window-for-display">Obtaining a window for display</h2>
+<p>In this example, eglGetDisplay is passed an HWND for a window resource specific to the Microsoft Windows platform. Other platforms, such as Apple's iOS (Cocoa) and Google's Android, have different handles or references to window resources, and may have different calling syntax altogether. After obtaining a display, you initialize it, set the preferred configuration, and create a surface with a back buffer you can draw into.</p>
+<p>Obtaining a display and configuring it with EGL..</p>
+<pre><code>// Obtain an EGL display object.
+EGLDisplay display = eglGetDisplay(GetDC(hWnd));
+if (display == EGL_NO_DISPLAY)
+{
+  return EGL_FALSE;
+}
+
+// Initialize the display
+if (!eglInitialize(display, &amp;majorVersion, &amp;minorVersion))
+{
+  return EGL_FALSE;
+}
+
+// Obtain the display configs
+if (!eglGetConfigs(display, NULL, 0, &amp;numConfigs))
+{
+  return EGL_FALSE;
+}
+
+// Choose the display config
+if (!eglChooseConfig(display, attribList, &amp;config, 1, &amp;numConfigs))
+{
+  return EGL_FALSE;
+}
+
+// Create a surface
+surface = eglCreateWindowSurface(display, config, (EGLNativeWindowType)hWnd, NULL);
+if (surface == EGL_NO_SURFACE)
+{
+  return EGL_FALSE;
+}
+</code></pre>
+<p>In Direct3D, a Windows Store app's main window is represented by the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> object, which can be obtained from the app object by calling <a href="https://msdn.microsoft.com/library/hh701589" data-linktype="external"><strong>CoreWindow::GetForCurrentThread</strong></a> as part of the initialization process of the "view provider" you construct for Direct3D. (If you are using Direct3D-XAML interop, you use the XAML framework's view provider.) The process for creating a Direct3D view provider is covered in <a href="hh465077(v=win.10).html" data-linktype="relative-path">How to set up your app to display a view</a>.</p>
+<p>Obtaining a CoreWindow for Direct3D.</p>
+<pre><code>CoreWindow::GetForCurrentThread();
+</code></pre>
+<p>Once the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> reference is obtained, the window must be activated, which executes the <strong>Run</strong> method of your main object and begins window event processing. After that, create an <a href="https://msdn.microsoft.com/en-us/library/Hh404575" data-linktype="external"><strong>ID3D11Device1</strong></a> and an <a href="https://msdn.microsoft.com/en-us/library/Hh404598" data-linktype="external"><strong>ID3D11DeviceContext1</strong></a>, and use them to get the underlying <a href="https://msdn.microsoft.com/en-us/library/Ff471331" data-linktype="external"><strong>IDXGIDevice1</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Bb174523" data-linktype="external"><strong>IDXGIAdapter</strong></a> so you can obtain an <a href="https://msdn.microsoft.com/en-us/library/Hh404556" data-linktype="external"><strong>IDXGIFactory2</strong></a> object to create a swap chain resource based on your <a href="https://msdn.microsoft.com/en-us/library/Hh404528" data-linktype="external"><strong>DXGI_SWAP_CHAIN_DESC1</strong></a> configuration.</p>
+<p>Configuring and setting the DXGI swap chain on the CoreWindow for Direct3D.</p>
+<pre><code>// Called when the CoreWindow object is created (or re-created).
+void SimpleDirect3DApp::SetWindow(CoreWindow^ window)
+{
+  // Register event handlers with the CoreWindow object.
+  // ...
+
+  // Obtain your ID3D11Device1 and ID3D11DeviceContext1 objects
+  // In this example, m_d3dDevice contains the scoped ID3D11Device1 object
+  // ...
+
+  ComPtr&lt;IDXGIDevice1&gt;  dxgiDevice;
+  // Get the underlying DXGI device of the Direct3D device.
+  m_d3dDevice.As(&amp;dxgiDevice);
+
+  ComPtr&lt;IDXGIAdapter&gt; dxgiAdapter;
+  dxgiDevice-&gt;GetAdapter(&amp;dxgiAdapter);
+
+  ComPtr&lt;IDXGIFactory2&gt; dxgiFactory;
+  dxgiAdapter-&gt;GetParent(
+    __uuidof(IDXGIFactory2), 
+    &amp;dxgiFactory);
+
+  DXGI_SWAP_CHAIN_DESC1 swapChainDesc = {0};
+  swapChainDesc.Width = static_cast&lt;UINT&gt;(m_d3dRenderTargetSize.Width); // Match the size of the window.
+  swapChainDesc.Height = static_cast&lt;UINT&gt;(m_d3dRenderTargetSize.Height);
+  swapChainDesc.Format = DXGI_FORMAT_B8G8R8A8_UNORM; // This is the most common swap chain format.
+  swapChainDesc.Stereo = false;
+  swapChainDesc.SampleDesc.Count = 1; // Don't use multi-sampling.
+  swapChainDesc.SampleDesc.Quality = 0;
+  swapChainDesc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+  swapChainDesc.BufferCount = 2; // Use double-buffering to minimize latency.
+  swapChainDesc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL; // All Windows Store apps must use this SwapEffect.
+  swapChainDesc.Flags = 0;
+
+  // ...
+
+  Windows::UI::Core::CoreWindow^ window = m_window.Get();
+  dxgiFactory-&gt;CreateSwapChainForCoreWindow(
+    m_d3dDevice.Get(),
+    reinterpret_cast&lt;IUnknown*&gt;(window),
+    &amp;swapChainDesc,
+    nullptr, // Allow on all displays.
+    &amp;m_swapChainCoreWindow);
+}
+</code></pre>
+<p>Call the <a href="https://msdn.microsoft.com/en-us/library/Hh446797" data-linktype="external"><strong>IDXGISwapChain1::Present1</strong></a> method after you prepare a frame in order to display it.</p>
+<p>Note that in Direct3D 11, there isn't an abstraction identical to EGLSurface. (There is <a href="https://msdn.microsoft.com/en-us/library/Ff471343" data-linktype="external"><strong>IDXGISurface1</strong></a>, but it is used differently.) The closest conceptual approximation is the <a href="https://msdn.microsoft.com/en-us/library/Ff476582" data-linktype="external"><strong>ID3D11RenderTargetView</strong></a> object that we use to assign a texture (<a href="https://msdn.microsoft.com/en-us/library/Ff476635" data-linktype="external"><strong>ID3D11Texture2D</strong></a>) as the back buffer that our shader pipeline will draw into.</p>
+<p>Setting up the back buffer for the swap chain in Direct3D 11</p>
+<pre><code>ComPtr&lt;ID3D11RenderTargetView&gt;    m_d3dRenderTargetViewWin; // scoped to renderer object
+
+// ...
+
+ComPtr&lt;ID3D11Texture2D&gt; backBuffer2;
+    
+m_swapChainCoreWindow-&gt;GetBuffer(0, IID_PPV_ARGS(&amp;backBuffer2));
+
+m_d3dDevice-&gt;CreateRenderTargetView(
+  backBuffer2.Get(),
+  nullptr,
+    &amp;m_d3dRenderTargetViewWin);
+</code></pre>
+<p>A good practice is to call this code whenever the window is created or changes size. During rendering, set the render target view with <a href="https://msdn.microsoft.com/en-us/library/Ff476464" data-linktype="external"><strong>ID3D11DeviceContext1::OMSetRenderTargets</strong></a> before setting up any other subresources like vertex buffers or shaders.</p>
+<pre><code>// Set the render target for the draw operation.
+m_d3dContext-&gt;OMSetRenderTargets(
+        1,
+        d3dRenderTargetView.GetAddressOf(),
+        nullptr);
+</code></pre>
+<h2 id="creating-a-rendering-context">Creating a rendering context</h2>
+<p>In EGL 1.4, a "display" represents a set of window resources. Typically, you configure a "surface" for the display by supplying a set of attributes to the display object and getting a surface in return. You create a context for displaying the contents of the surface by creating that context and binding it to the surface and the display.</p>
+<p>The call flow usually looks similar to this:</p>
+<ul>
+<li>Call eglGetDisplay with the handle to a display or window resource and obtain a display object.</li>
+<li>Initialize the display with eglInitialize.</li>
+<li>Obtain the available display configuration and select one with eglGetConfigs and eglChooseConfig.</li>
+<li>Create a window surface with eglCreateWindowSurface.</li>
+<li>Create a display context for drawing with eglCreateContext.</li>
+<li>Bind the display context to the display and the surface with eglMakeCurrent.</li>
+</ul>
+<p>n the previous section, we created the EGLDisplay and the EGLSurface, and now we use the EGLDisplay to create a context and associate that context with the display, using the configured EGLSurface to parameterize the output.</p>
+<p>Obtaining a rendering context with EGL 1.4</p>
+<pre><code class="lang-cpp">// Configure your EGLDisplay and obtain an EGLSurface here ...
+// ...
+
+// Create a drawing context from the EGLDisplay
+context = eglCreateContext(display, config, EGL_NO_CONTEXT, contextAttribs);
+if (context == EGL_NO_CONTEXT)
+{
+  return EGL_FALSE;
+}   
+   
+// Make the context current
+if (!eglMakeCurrent(display, surface, surface, context))
+{
+  return EGL_FALSE;
+}
+</code></pre>
+<p>A rendering context in Direct3D 11 is represented by an <a href="https://msdn.microsoft.com/en-us/library/Hh404575" data-linktype="external"><strong>ID3D11Device1</strong></a> object, which represents the adapter and allows you to create Direct3D resources such as buffers and shaders; and by the <a href="https://msdn.microsoft.com/en-us/library/Hh404598" data-linktype="external"><strong>ID3D11DeviceContext1</strong></a> object, which allows you to manage the graphics pipeline and execute the shaders.</p>
+<p>Be aware of Direct3D feature levels! These are used to support older Direct3D hardware platforms, from DirectX 9.1 to DirectX 11. Many platforms that use low power graphics hardware, such as tablets, only have access to DirectX 9.1 features, and older supported graphics hardware could be from 9.1 through 11. For more information on Direct3D feature levels, read <a href="hh994923(v=win.10).html" data-linktype="relative-path">Developing for different Direct3D feature levels</a>.</p>
+<p>Creating a rendering context with DXGI and Direct3D</p>
+<pre><code class="lang-cpp">
+// ... 
+
+UINT creationFlags = D3D11_CREATE_DEVICE_BGRA_SUPPORT;
+ComPtr&lt;IDXGIDevice&gt; dxgiDevice;
+
+D3D_FEATURE_LEVEL featureLevels[] = 
+{
+        D3D_FEATURE_LEVEL_11_1,
+        D3D_FEATURE_LEVEL_11_0,
+        D3D_FEATURE_LEVEL_10_1,
+        D3D_FEATURE_LEVEL_10_0,
+        D3D_FEATURE_LEVEL_9_3,
+        D3D_FEATURE_LEVEL_9_2,
+        D3D_FEATURE_LEVEL_9_1
+};
+
+// Create the Direct3D 11 API device object and a corresponding context.
+ComPtr&lt;ID3D11Device&gt; device;
+ComPtr&lt;ID3D11DeviceContext&gt; d3dContext;
+
+D3D11CreateDevice(
+  nullptr, // Specify nullptr to use the default adapter.
+  D3D_DRIVER_TYPE_HARDWARE,
+  nullptr,
+  creationFlags, // Set set debug and Direct2D compatibility flags.
+  featureLevels, // List of feature levels this app can support.
+  ARRAYSIZE(featureLevels),
+  D3D11_SDK_VERSION, // Always set this to D3D11_SDK_VERSION for Windows Store apps.
+  &amp;device, // Returns the Direct3D device created.
+  &amp;m_featureLevel, // Returns feature level of device created.
+  &amp;d3dContext // Returns the device immediate context.
+);
+</code></pre>
+<h2 id="drawing-into-a-texture-or-pixmap-resource">Drawing into a texture or pixmap resource</h2>
+<p>To draw into a texture with OpenGL ES 2.0, configure a pixel buffer, or PBuffer. After you successfully a configure and create an EGLSurface for it you can supply it with a rendering context and execute the shader pipeline to draw into the texture.</p>
+<p>Draw into a pixel buffer with OpenGL ES 2.0</p>
+<pre><code>// Create a pixel buffer surface to draw into
+EGLConfig pBufConfig;
+EGLint totalpBufAttrs;
+
+const EGLint pBufConfigAttrs[] =
+{
+    // Configure the pBuffer here...
+};
+ 
+eglChooseConfig(eglDsplay, pBufConfigAttrs, &amp;pBufConfig, 1, &amp;totalpBufAttrs);
+EGLSurface pBuffer = eglCreatePbufferSurface(eglDisplay, pBufConfig, EGL_TEXTURE_RGBA); 
+</code></pre>
+<p>In Direct3D 11, you create an <a href="https://msdn.microsoft.com/en-us/library/Ff476635" data-linktype="external"><strong>ID3D11Texture2D</strong></a> resource and makei it a render target. Configure the render target using <a href="https://msdn.microsoft.com/en-us/library/Ff476201" data-linktype="external"><strong>D3D11_RENDER_TARGET_VIEW_DESC</strong></a>. When you call the <a href="https://msdn.microsoft.com/en-us/library/Ff476407" data-linktype="external"><strong>ID3D11DeviceContext::Draw</strong></a> method(or a similar Draw* operation on the device context) using this render target, the results are drawn into a texture.</p>
+<p>Draw into a texture with Direct3D 11</p>
+<pre><code>ComPtr&lt;ID3D11Texture2D&gt; renderTarget1;
+
+D3D11_RENDER_TARGET_VIEW_DESC renderTargetDesc = {0};
+// Configure renderTargetDesc here ...
+
+m_d3dDevice-&gt;CreateRenderTargetView(
+  renderTarget1.Get(),
+  nullptr,
+  &amp;m_d3dRenderTargetViewWin);
+
+// Later, in your render loop...
+
+// Set the render target for the draw operation.
+m_d3dContext-&gt;OMSetRenderTargets(
+        1,
+        d3dRenderTargetView.GetAddressOf(),
+        nullptr);
+</code></pre>
+<p>This texture can be passed to a shader if it is associated with an <a href="https://msdn.microsoft.com/en-us/library/Ff476628" data-linktype="external"><strong>ID3D11ShaderResourceView</strong></a>.</p>
+<h2 id="drawing-to-the-screen">Drawing to the screen</h2>
+<p>Once you have used your EGLContext to configure your buffers and update your data, you run the shaders bound to it and draw the results to the back buffer with glDrawElements. You display the back buffer by calling eglSwapBuffers.</p>
+<p>Open GL ES 2.0: Drawing to the screen.</p>
+<pre><code>glDrawElements(GL_TRIANGLES, renderer-&gt;numIndices, GL_UNSIGNED_INT, 0);
+
+eglSwapBuffers(drawContext-&gt;eglDisplay, drawContext-&gt;eglSurface);
+</code></pre>
+<p>In Direct3D 11, you configure your buffers and bind shaders with your <a href="https://msdn.microsoft.com/en-us/library/Hh446797" data-linktype="external"><strong>IDXGISwapChain::Present1</strong></a>. Then you call one of the <a href="https://msdn.microsoft.com/en-us/library/Ff476407" data-linktype="external"><strong>ID3D11DeviceContext1::Draw</strong></a>* methods to run the shaders and draw the results to a render target configured as the back buffer for the swap chain. After that, you simply present the back buffer to the display by calling <strong>IDXGISwapChain::Present1</strong>.</p>
+<p>Direct3D 11: Drawing to the screen.</p>
+<pre><code>
+m_d3dContext-&gt;DrawIndexed(
+        m_indexCount,
+        0,
+        0);
+
+// ...
+
+m_swapChainCoreWindow-&gt;Present1(1, 0, &amp;parameters);
+</code></pre>
+<h2 id="releasing-graphics-resources">Releasing graphics resources</h2>
+<p>In EGL, you release the window resources by passing the EGLDisplay to eglTerminate.</p>
+<p>Terminating a display with EGL 1.4</p>
+<pre><code class="lang-cpp">EGLBoolean eglTerminate(eglDisplay);
+</code></pre>
+<p>In a Windows Store app, you can close the CoreWindow with <a href="https://msdn.microsoft.com/library/br208260" data-linktype="external"><strong>CoreWindow::Close</strong></a>, although this can only be used for secondary UI windows. The primary UI thread and its associated CoreWindow cannot be closed; rather, they are expired by the operating system. However, when a secondary CoreWindow is closed, the <a href="https://msdn.microsoft.com/library/br208261" data-linktype="external"><strong>CoreWindow::Closed</strong></a> event is raised.</p>
+<h2 id="api-reference-mapping-for-egl-to-direct3d-11">API Reference mapping for EGL to Direct3D 11</h2>
+<table>
+<thead>
+<tr class="header">
+<th>EGL API</th>
+<th>Similar Direct3D 11 API or behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>eglBindAPI</td>
+<td>N/A.</td>
+</tr>
+<tr class="even">
+<td>eglBindTexImage</td>
+<td>Call <a href="https://msdn.microsoft.com/en-us/library/Ff476521" data-linktype="external"><strong>ID3D11Device::CreateTexture2D</strong></a> to set a 2D texture.</td>
+</tr>
+<tr class="odd">
+<td>eglChooseConfig</td>
+<td>Direct3D does not supply a set of default frame buffer configurations. The swap chain's configuration</td>
+</tr>
+<tr class="even">
+<td>eglCopyBuffers</td>
+<td>To copy a buffer data, call <a href="https://msdn.microsoft.com/en-us/library/Ff476393" data-linktype="external"><strong>ID3D11DeviceContext::CopyStructureCount</strong></a>. To copy a resource, call <a href="https://msdn.microsoft.com/en-us/library/Ff476392" data-linktype="external"><strong>ID3DDeviceCOntext::CopyResource</strong></a>.</td>
+</tr>
+<tr class="odd">
+<td>eglCreateContext</td>
+<td>Create a Direct3D device context by calling <a href="https://msdn.microsoft.com/en-us/library/Ff476082" data-linktype="external"><strong>D3D11CreateDevice</strong></a>, which returns both a handle to a Direct3D device and a default Direct3D immediate context (<a href="https://msdn.microsoft.com/en-us/library/Hh404598" data-linktype="external"><strong>ID3D11DeviceContext1</strong></a> object). You can also create a Direct3D deferred context by calling <a href="https://msdn.microsoft.com/en-us/library/Dn280495" data-linktype="external"><strong>ID3D11Device2::CreateDeferredContext</strong></a> on the returned <a href="https://msdn.microsoft.com/en-us/library/Hh404575" data-linktype="external"><strong>ID3D11Device1</strong></a> object.</td>
+</tr>
+<tr class="even">
+<td>eglCreatePbufferFromClientBuffer</td>
+<td>All buffers are read and written as a Direct3D subresource, such as an <a href="https://msdn.microsoft.com/en-us/library/Ff476635" data-linktype="external"><strong>ID3D11Texture2D</strong></a>. Copy from one to another compatible subresource type with a methods such as <a href="https://msdn.microsoft.com/en-us/library/Ff476392" data-linktype="external"><strong>ID3D11DeviceContext1:CopyResource</strong></a>.</td>
+</tr>
+<tr class="odd">
+<td>eglCreatePbufferSurface</td>
+<td>To create a Direct3D device with no swap chain, call the static <a href="https://msdn.microsoft.com/en-us/library/Ff476082" data-linktype="external"><strong>D3D11CreateDevice</strong></a> method. For a Direct3D render target view, call <a href="https://msdn.microsoft.com/en-us/library/Ff476517" data-linktype="external"><strong>ID3D11Device::CreateRenderTargetView</strong></a>.</td>
+</tr>
+<tr class="even">
+<td>eglCreatePixmapSurface</td>
+<td>To create a Direct3D device with no swap chain, call the static <a href="https://msdn.microsoft.com/en-us/library/Ff476082" data-linktype="external"><strong>D3D11CreateDevice</strong></a> method. For a Direct3D render target view, call <a href="https://msdn.microsoft.com/en-us/library/Ff476517" data-linktype="external"><strong>ID3D11Device::CreateRenderTargetView</strong></a>.</td>
+</tr>
+<tr class="odd">
+<td>eglCreateWindowSurface</td>
+<td>Ontain an <a href="https://msdn.microsoft.com/en-us/library/Hh404631" data-linktype="external"><strong>IDXGISwapChain1</strong></a> (for the display buffers) and an <a href="https://msdn.microsoft.com/en-us/library/Hh404575" data-linktype="external"><strong>ID3D11Device1</strong></a> (a virtual interface for the graphics device and its resources). Use the <strong>ID3D11Device1</strong> to define an <a href="https://msdn.microsoft.com/en-us/library/Ff476582" data-linktype="external"><strong>ID3D11RenderTargetView</strong></a> that you can use to create the frame buffer you supply to the <strong>IDXGISwapChain1</strong>.</td>
+</tr>
+<tr class="even">
+<td>eglDestroyContext</td>
+<td>N/A. Use <a href="https://msdn.microsoft.com/en-us/library/JJ247573" data-linktype="external"><strong>ID3D11DeviceContext::DiscardView1</strong></a> to get rid of a render target view. To close the parent <a href="https://msdn.microsoft.com/en-us/library/Hh404598" data-linktype="external"><strong>ID3D11DeviceContext1</strong></a>, set the instance to null and wait for the platform to reclaim its resources. You cannot destroy the device context directly.</td>
+</tr>
+<tr class="odd">
+<td>eglDestroySurface</td>
+<td>N/A. Graphics resources are cleaned up when the Windows Store app's CoreWindow is closed by the platform.</td>
+</tr>
+<tr class="even">
+<td>eglGetCurrentDisplay</td>
+<td>Call <a href="https://msdn.microsoft.com/library/hh701589" data-linktype="external"><strong>CoreWindow::GetForCurrentThread</strong></a> to get a reference to the current main app window.</td>
+</tr>
+<tr class="odd">
+<td>eglGetCurrentSurface</td>
+<td>This is the current <a href="https://msdn.microsoft.com/en-us/library/Ff476582" data-linktype="external"><strong>ID3D11RenderTargetView</strong></a>. Typically, this is scoped to your renderer object.</td>
+</tr>
+<tr class="even">
+<td>eglGetError</td>
+<td>Errors are obtained as HRESULTs returned by most methods on DirectX interfaces. If the method does not return an HRESULT, call <a href="https://msdn.microsoft.com/en-us/library/ms679360" data-linktype="external"><strong>GetLastError</strong></a>. To convert a system error into an&nbsp;HRESULT&nbsp;value, use the&nbsp;<a href="https://msdn.microsoft.com/en-us/library/ms680746" data-linktype="external"><strong>HRESULT_FROM_WIN32</strong></a>&nbsp;macro.</td>
+</tr>
+<tr class="odd">
+<td>eglInitialize</td>
+<td>Call <a href="https://msdn.microsoft.com/library/hh701589" data-linktype="external"><strong>CoreWindow::GetForCurrentThread</strong></a> to get a reference to the current main app window.</td>
+</tr>
+<tr class="even">
+<td>eglMakeCurrent</td>
+<td>Set a render target for drawing on the current context with <a href="https://msdn.microsoft.com/en-us/library/Ff476464" data-linktype="external"><strong>ID3D11DeviceContext1::OMSetRenderTargets</strong></a>.</td>
+</tr>
+<tr class="odd">
+<td>eglQueryContext</td>
+<td>N/A. However, you may acquire rendering targets from an <a href="https://msdn.microsoft.com/en-us/library/Hh404575" data-linktype="external"><strong>ID3D11Device1</strong></a> instance, as well as some configuration data. (See the link for the list of available methods.)</td>
+</tr>
+<tr class="even">
+<td>eglQuerySurface</td>
+<td>N/A. However, you may acquire data about viewports and the current graphics hardware from methods on an <a href="https://msdn.microsoft.com/en-us/library/Hh404575" data-linktype="external"><strong>ID3D11Device1</strong></a> instance. (See the link for the list of available methods.)</td>
+</tr>
+<tr class="odd">
+<td>eglReleaseTexImage</td>
+<td>N/A.</td>
+</tr>
+<tr class="even">
+<td>eglReleaseThread</td>
+<td>For general GPU multithreading, read <a href="https://msdn.microsoft.com/en-us/library/Ff476891" data-linktype="external">Multithreading</a>.</td>
+</tr>
+<tr class="odd">
+<td>eglSurfaceAttrib</td>
+<td>Use <a href="https://msdn.microsoft.com/en-us/library/Ff476201" data-linktype="external"><strong>D3D11_RENDER_TARGET_VIEW_DESC</strong></a> to configure a Direct3D render target view,</td>
+</tr>
+<tr class="even">
+<td>eglSwapBuffers</td>
+<td>Use <a href="https://msdn.microsoft.com/en-us/library/Hh446797" data-linktype="external"><strong>IDXGISwapChain1::Present1</strong></a>.</td>
+</tr>
+<tr class="odd">
+<td>eglSwapInterval</td>
+<td>See <a href="https://msdn.microsoft.com/en-us/library/Hh404631" data-linktype="external"><strong>IDXGISwapChain1</strong></a>.</td>
+</tr>
+<tr class="even">
+<td>eglTerminate</td>
+<td>The CoreWindow used to display the output of the graphics pipeline is managed by the operating system.</td>
+</tr>
+<tr class="odd">
+<td>eglWaitClient</td>
+<td>For shared surfaces, use IDXGIKeyedMutex. For general GPU multithreading, read <a href="https://msdn.microsoft.com/en-us/library/Ff476891" data-linktype="external">Multithreading</a>.</td>
+</tr>
+<tr class="even">
+<td>eglWaitGL</td>
+<td>For shared surfaces, use IDXGIKeyedMutex. For general GPU multithreading, read <a href="https://msdn.microsoft.com/en-us/library/Ff476891" data-linktype="external">Multithreading</a>.</td>
+</tr>
+<tr class="odd">
+<td>eglWaitNative</td>
+<td>For shared surfaces, use IDXGIKeyedMutex. For general GPU multithreading, read <a href="https://msdn.microsoft.com/en-us/library/Ff476891" data-linktype="external">Multithreading</a>.</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn166867(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn166867(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn166867(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

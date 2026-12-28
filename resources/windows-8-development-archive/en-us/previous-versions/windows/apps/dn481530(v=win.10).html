@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handle input state - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a><span class="oa-sep">&rsaquo;</span><a href="dn481529(v=win.10).html">Get started developing a simple DirectX game for the Windows Store</a><span class="oa-sep">&rsaquo;</span><a href="dn481538(v=win.10).html">Use the WDC DirectX game learning template</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><ul class="oa-lvl"><li><a class="oa-a" href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a></li><li><a class="oa-a" href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a></li><li><a class="oa-a" href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a></li><li><a class="oa-a oa-ancestor" href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a><ul class="oa-lvl"><li><a class="oa-a" href="hh465061(v=win.10).html">Prerequisites for developing a Windows Store app using DirectX</a></li><li><a class="oa-a oa-ancestor" href="dn481529(v=win.10).html">Get started developing a simple DirectX game for the Windows Store</a><ul class="oa-lvl"><li><a class="oa-a" href="dn481536(v=win.10).html">Use the Microsoft Visual Studio 2013 DirectX templates</a></li><li><a class="oa-a oa-ancestor" href="dn481538(v=win.10).html">Use the WDC DirectX game learning template</a><ul class="oa-lvl"><li><a class="oa-a" href="dn481528(v=win.10).html">Create overlays with Direct2D</a></li><li><a class="oa-a oa-current" href="dn481530(v=win.10).html" aria-current="page">Handle input state</a></li><li><a class="oa-a" href="dn481532(v=win.10).html">Play simple sounds and music</a></li></ul></li></ul></li><li><a class="oa-a" href="hh465077(v=win.10).html">How to set up your DirectX Windows Store app to display a view</a></li><li><a class="oa-a" href="jj126138(v=win.10).html">Roadmap for Windows Store apps using DirectX and C++</a></li></ul></li><li><a class="oa-a" href="br211384(v=win.10).html">Build a Universal Windows 8 app</a></li><li><a class="oa-a" href="hh465051(v=win.10).html">Download, build, and run the Windows SDK samples</a></li></ul></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Handle input state</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Learn how to use and modify the <strong>WDC DirectX game learning template's</strong>&nbsp;<strong>InputManager</strong> class to incorporate controls into your project.</p>
+<h2 id="adding-inputmanager-into-your-game-app">Adding InputManager into your game app</h2>
+<p><strong>InputManager</strong> is a "helper" learning template class provided to demonstrate how to consolidate and incorporate common controls into your game. It is not designed to replace specific, tailored controls, but rather is intended to allow you to explore game code with a working input model. This class takes input from a touch surface, mouse and keyboard, and Xbox controllers. It processes input from all these sources and returns an appropriate game action, such as "move" or "jump," along with any data that you can use in calculating game object behaviors.</p>
+<p>To use input manager, declare a reference to it on your game's main class. In the template, it's declared like this.</p>
+<pre><code class="lang-cpp">// Input manager instance
+std::unique_ptr&lt;InputManager&gt;      m_inputManager;
+</code></pre>
+<p>Once you've declared a member variable for the <strong>InputManager</strong> instance (for example, in the <strong>Initialize</strong> method of your main app class's view provider implementation), you create it like this:</p>
+<pre><code class="lang-cpp">m_inputManager = std::unique_ptr&lt;InputManager&gt;(new InputManager());
+// Supports all control types by default.
+m_inputManager-&gt;SetFilter(INPUT_DEVICE_ALL);
+m_inputManager-&gt;Initialize(CoreWindow::GetForCurrentThread());
+</code></pre>
+<p>Additionally, if you are using touch controls, you'll need some way to manage the touch regions you create. Touch regions contain specific touch controls, like virtual analog sticks and buttons, and touch controls will likely be different for different game screens. Having access to the regions you created lets you turn them on and off as needed. The template uses a simple array to store IDs of the touch regions it creates. If you create more touch control regions, you should expand this array.</p>
+<pre><code class="lang-cpp">// Tracks the touch region ID, allowing you to enable/disable touch regions.
+// Note to developer: You can expand this array and use it to enable/disable regions for different game screens.
+unsigned int m_touchRegionIDs[3];
+</code></pre>
+<h2 id="processing-user-input-with-inputmanager">Processing user input with InputManager</h2>
+<p>One you've initialized input manager, you can begin processing user input in your game. The following code is taken from the template (SampleDebugTextRenderer.cpp) and demonstrates the use of <strong>InputManager</strong> to draw the processed input states and values to a Direct2D overlay.</p>
+<pre><code class="lang-cpp">m_playersAttached = playersAttached;
+
+for (unsigned int i = 0; i &lt; XINPUT_MAX_CONTROLLERS; i++)
+{
+  std::wstring inputText = L"";
+
+  unsigned int playerAttached = (playersAttached &amp; (1 &lt;&lt; i));
+
+  if (!playerAttached)
+    continue;
+
+  for (unsigned int j = 0; j &lt; playerInputs-&gt;size(); j++)
+  {
+    PlayerInputData playerAction = (*playerInputs)[j];
+
+    if (playerAction.ID != i) continue;
+
+    switch (playerAction.PlayerAction)
+    {
+      case PLAYER_ACTION_TYPES::INPUT_FIRE_PRESSED:
+          inputText += L"\n FirePressed(" + std::to_wstring(playerAction.NormalizedInputValue) + L") ";
+          break;
+      case PLAYER_ACTION_TYPES::INPUT_FIRE_DOWN:
+          inputText += L"\n FireDown(" + std::to_wstring(playerAction.NormalizedInputValue) + L") ";
+          break;
+      case PLAYER_ACTION_TYPES::INPUT_FIRE_RELEASED:
+          inputText += L"\n FireReleased(" + std::to_wstring(playerAction.NormalizedInputValue) + L") ";
+          break;
+      case PLAYER_ACTION_TYPES::INPUT_JUMP_PRESSED:
+          inputText += L"\n JumpPressed(" + std::to_wstring(playerAction.NormalizedInputValue) + L") ";
+          break;
+      case PLAYER_ACTION_TYPES::INPUT_JUMP_DOWN:
+          inputText += L"\n JumpDown(" + std::to_wstring(playerAction.NormalizedInputValue) + L") ";
+          break;
+      case PLAYER_ACTION_TYPES::INPUT_JUMP_RELEASED:
+          inputText += L"\n JumpReleased(" + std::to_wstring(playerAction.NormalizedInputValue) + L") ";
+          break;
+      case PLAYER_ACTION_TYPES::INPUT_MOVE:
+          inputText += L"\n MoveX(" + std::to_wstring(playerAction.X) + L") ";
+          inputText += L"\n MoveY(" + std::to_wstring(playerAction.Y) + L") ";
+          break;
+      case PLAYER_ACTION_TYPES::INPUT_AIM:
+          inputText += L"\n AimX(" + std::to_wstring(playerAction.X) + L") ";
+          inputText += L"\n AimY(" + std::to_wstring(playerAction.Y) + L") ";
+          break;
+      case PLAYER_ACTION_TYPES::INPUT_BRAKE:
+          inputText += L"\n Brake(" + std::to_wstring(playerAction.NormalizedInputValue) + L") ";
+          break;
+      default:
+          break;
+    }
+  }
+}
+</code></pre>
+<p>The states (<strong>PLAYER_ACTION_TYPES</strong> enumeration) are defined in InputManager.h and can be changed by editing the <strong>InputManager</strong> implementation code.</p>
+<h2 id="incorporating-touch-controls">Incorporating touch controls</h2>
+<h3 id="adding-a-touch-region">Adding a touch region</h3>
+<p>The <strong>WDC DirectX game learning template</strong> implements a virtual analog stick and buttons using defined touch regions. You can use this code, found in SampleVirtualController.h and SampleVirtualController.cpp, as a base for implementing your own touch controls.</p>
+<p>To start using touch regions in conjunction with the input manager, set up the regions when initializing or loading your app (<strong>Initialize</strong> and <strong>Load</strong> in your view provider implementation) like this:</p>
+<pre><code class="lang-cpp">// Here we set up the touch control regions.
+Windows::Foundation::Size logicalSize = m_deviceResources-&gt;GetLogicalSize();
+XMFLOAT2 screenTopLeft = XMFLOAT2(0, 0);
+XMFLOAT2 screenTopRight = XMFLOAT2(logicalSize.Width, 0);
+XMFLOAT2 screenBottomLeft = XMFLOAT2(0, logicalSize.Height);
+XMFLOAT2 screenBottomRight = XMFLOAT2(logicalSize.Width, logicalSize.Height);
+float width = screenTopRight.x - screenTopLeft.x;
+float height = screenBottomLeft.y - screenTopLeft.y;
+
+// Clear previous touch regions.
+m_virtualControllerRenderer-&gt;ClearTouchControlRegions();
+m_inputManager-&gt;ClearTouchRegions();
+
+// The following scoped code region sets up the analog stick.
+{
+    const float stickRegionPercent = 0.75f;
+    float stickRegionWidth = (width * stickRegionPercent);
+    XMFLOAT2 touchRegionBoundary = XMFLOAT2(screenTopLeft.x + stickRegionWidth, screenBottomRight.y);
+
+    TouchControlRegion touchControlRegionStick(
+        screenTopLeft,
+        touchRegionBoundary,
+        TOUCH_CONTROL_REGION_ANALOG_STICK,
+        PLAYER_ACTION_TYPES::INPUT_MOVE,
+        PLAYER_ID::PLAYER_ID_ONE
+        );
+
+    DWORD errorCode = m_inputManager-&gt;SetDefinedTouchRegion(&amp;touchControlRegionStick, m_touchRegionIDs[0]);
+
+    if (!errorCode)
+        m_virtualControllerRenderer-&gt;AddTouchControlRegion(touchControlRegionStick);
+}
+
+// The following scoped code region sets up the buttons.
+{
+    const float buttonRegionPercent = 0.2f;
+    const float buttonWidthHeight = 80.f;
+    const float buttonDesiredOffset = 300.f;
+
+    // Control the max location to prevent overlap
+    float buttonWidthOffset = (width * buttonRegionPercent) - buttonWidthHeight;
+    buttonWidthOffset = buttonWidthOffset &lt; buttonDesiredOffset ? buttonWidthOffset : buttonDesiredOffset;
+
+    // Set up button A
+    XMFLOAT2 location1 = { width - (buttonWidthOffset + 1.f * buttonWidthHeight), height - buttonDesiredOffset };
+    TouchControlRegion touchControlRegionButtonA(
+        XMFLOAT2(location1.x, location1.y),
+        XMFLOAT2(location1.x + buttonWidthHeight, location1.y + buttonWidthHeight),
+        TOUCH_CONTROL_REGION_TYPES::TOUCH_CONTROL_REGION_BUTTON,
+        PLAYER_ACTION_TYPES::INPUT_FIRE_DOWN,
+        PLAYER_ID::PLAYER_ID_ONE
+        );
+
+    DWORD errorCode = m_inputManager-&gt;SetDefinedTouchRegion(&amp;touchControlRegionButtonA, m_touchRegionIDs[1]);
+    if (!errorCode)
+        m_virtualControllerRenderer-&gt;AddTouchControlRegion(touchControlRegionButtonA);
+
+    // Set up button B
+    XMFLOAT2 location2 = { width - buttonWidthOffset, height - buttonDesiredOffset - (1.f * buttonWidthHeight) };
+    TouchControlRegion touchControlRegionButtonB(
+        XMFLOAT2(location2.x, location2.y),
+        XMFLOAT2(location2.x + buttonWidthHeight, location2.y + buttonWidthHeight),
+        TOUCH_CONTROL_REGION_TYPES::TOUCH_CONTROL_REGION_BUTTON,
+        PLAYER_ACTION_TYPES::INPUT_JUMP_DOWN,
+        PLAYER_ID::PLAYER_ID_ONE
+        );
+
+    errorCode = m_inputManager-&gt;SetDefinedTouchRegion(&amp;touchControlRegionButtonB, m_touchRegionIDs[2]);
+    if (!errorCode)
+        m_virtualControllerRenderer-&gt;AddTouchControlRegion(touchControlRegionButtonB);
+}
+</code></pre>
+<p>Once you've defined the regions and behaviors, you must also have a class to draw the virtual controls. Check out the example provided in the <strong>SampleVirtualController</strong> class of the <strong>WDC DirectX game learning template</strong>:</p>
+<p>Drawing a virtual button:</p>
+<pre><code class="lang-cpp">D2D1_ELLIPSE outerStickEllipse;
+                
+if (touchControl.PointerRawX &gt; 0)
+{
+   // If there is analog stick input, center on the raw location.
+   outerStickEllipse = D2D1::Ellipse(D2D1::Point2F(touchControl.PointerRawX, touchControl.PointerRawY), 100, 100);
+}
+else 
+{
+   // If there is no analog stick input, center on the last throw location.
+   outerStickEllipse = D2D1::Ellipse(D2D1::Point2F(touchControl.PointerThrowX, touchControl.PointerThrowY), 100, 100);
+}
+D2D1_ELLIPSE innerStickEllipse = D2D1::Ellipse(D2D1::Point2F(touchControl.PointerThrowX, touchControl.PointerThrowY), 75, 75);
+
+// Get opacity based on the time since the user has used the virtual analog stick.
+float opacity = m_stickFadeTimer / 0.25f;
+
+// save current opacity.
+float previousOpacity = m_whiteBrush-&gt;GetOpacity();
+
+m_whiteBrush-&gt;SetOpacity(opacity);
+
+context-&gt;DrawEllipse(outerStickEllipse, m_whiteBrush.Get());
+context-&gt;FillEllipse(innerStickEllipse, m_whiteBrush.Get());
+
+m_whiteBrush-&gt;SetOpacity(previousOpacity);
+</code></pre>
+<p>Drawing a virtual analog stick:</p>
+<pre><code class="lang-cpp">// Draw a virtual analog stick                                                              
+D2D1_ELLIPSE outerStickEllipse;
+                
+if (touchControl.PointerRawX &gt; 0)
+{
+  // If there is analog stick input, center on the raw location.
+  outerStickEllipse = D2D1::Ellipse(D2D1::Point2F(touchControl.PointerRawX, touchControl.PointerRawY), 100, 100);
+}
+else
+{
+   // If there is no analog stick input, center on the last throw location.
+   outerStickEllipse = D2D1::Ellipse(D2D1::Point2F(touchControl.PointerThrowX, touchControl.PointerThrowY), 100, 100);
+}
+D2D1_ELLIPSE innerStickEllipse = D2D1::Ellipse(D2D1::Point2F(touchControl.PointerThrowX, touchControl.PointerThrowY), 75, 75);
+
+// Get opacity based on the time since the user has used the virtual analog stick.
+float opacity = m_stickFadeTimer / 0.25f;
+
+// Save current opacity.
+float previousOpacity = m_whiteBrush-&gt;GetOpacity();
+
+m_whiteBrush-&gt;SetOpacity(opacity);
+
+context-&gt;DrawEllipse(outerStickEllipse, m_whiteBrush.Get());
+context-&gt;FillEllipse(innerStickEllipse, m_whiteBrush.Get());
+
+m_whiteBrush-&gt;SetOpacity(previousOpacity);
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="dn481528(v=win.10).html" data-linktype="relative-path">Create overlays with Direct2D</a></p>
+<p><a href="dn481538(v=win.10).html" data-linktype="relative-path">Use the WDC DirectX game learning template</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn481530(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn481530(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn481530(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

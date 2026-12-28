@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to store user credentials - How to store user credentials (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229572(v=win.10).html">Managing user info</a><span class="oa-sep">&rsaquo;</span><span>Authentication and User Identity</span><span class="oa-sep">&rsaquo;</span><a href="hh750301(v=win.10).html">Authentication and User Identity</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a oa-ancestor" href="br229572(v=win.10).html">Managing user info</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Authentication and User Identity</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750301(v=win.10).html">Authentication and User Identity</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh465069(v=win.10).html" aria-current="page">How to store user credentials</a></li><li><a class="oa-a" href="dn596094(v=win.10).html">Quickstart: Connecting to an online identity provider (Phone)</a></li><li><a class="oa-a" href="dn448945(v=win.10).html">Quickstart: Connecting to an online identity provider (Windows)</a></li><li><a class="oa-a" href="dn448947(v=win.10).html">Quickstart: Sharing user certificates between Windows Store apps</a></li><li><a class="oa-a" href="dn439317(v=win.10).html">Quickstart: Using the Accounts Settings flyout pane</a></li><li><a class="oa-a" href="dn448944(v=win.10).html">How to provide fingerprint (biometric) authentication</a></li><li><a class="oa-a" href="dn456355(v=win.10).html">How to authenticate with smart cards and virtual smart cards</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Managing user contacts and appointments</span></li><li><span class="oa-a oa-nolink">Wallet for Windows Phone Store apps</span></li></ul></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to store user credentials (XAML)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>The task of storing and retrieving user credentials securely and allowing user credentials roam at no cost with the user's Microsoft account is simplified with the Credential Locker.</p>
+<p>For example, you have an app that connects to a service to access protected resources such as media files, or social networking. Your service requires login information for each user. So, you’ve built UI into your app that gets the username and password for the user, which is then used to log the user into the service.</p>
+<p>Now you want to go that extra mile for your users and store their login information securely so they don’t have to log in every time they use your app. With a few simple calls to the Credential Locker API, you can store the username and password for your user and easily retrieve them and log the user in the next time they open your app.</p>
+<p><strong>Secure storage</strong></p>
+<p>The great advantage that Credential Locker brings to your app is that it stores the user credentials in a secure location, and the credential information is encrypted when it’s stored. Sure, you could store your user credentials in a file in the local storage for your app, but storing user credentials in plain text presents a considerable security hole. If a user’s device is compromised in some way, the user’s username and password would be easy to access and manipulate. However, if the username and password are stored using Credential Locker, the best that a malicious source could get a hold of is an encrypted file.</p>
+<p><strong>Roaming credentials</strong></p>
+<p>As an added benefit to your users, when you store their username and password using Credential Locker, the stored credentials roam with their Microsoft account to any other trusted machine they use with the same Microsoft account. This makes your secure app even more convenient for your users because your app can log them in automatically—without prompting them user for credentials--from any trusted device they have installed your app on and associated with their Microsoft account.</p>
+<p>Things work a little differently for domain accounts. If there are credentials stored with your Microsoft account, and you associate that account with a domain account (such as the account that you use at work), your credentials will roam to that domain account. However, any new credentials added when signed on with the domain account won’t roam. This ensures that private credentials for the domain aren’t exposed outside of the domain.</p>
+<h3 id="technologies">Technologies</h3>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR227089" data-linktype="external"><strong>Windows.Security.Credentials</strong></a></li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-storing-user-credentials">Step 1: Storing user credentials</h3>
+<p>Storing user credentials in the Credential Locker is a quick, two-step process.</p>
+<ol>
+<li>Obtain a reference to the Credential Locker using the <a href="https://msdn.microsoft.com/en-us/library/BR227081" data-linktype="external"><strong>PasswordVault</strong></a> object from the <a href="https://msdn.microsoft.com/en-us/library/BR227089" data-linktype="external"><strong>Windows.Security.Credentials</strong></a> namespace.</li>
+<li>Create a <a href="https://msdn.microsoft.com/en-us/library/BR227061" data-linktype="external"><strong>PasswordCredential</strong></a> object that contains an identifier for your app, the username and the password, and pass that to the <a href="https://msdn.microsoft.com/en-us/library/Hh701231" data-linktype="external"><strong>PasswordVault.Add</strong></a> method to add the credential to the locker.</li>
+</ol>
+<!-- end list -->
+<pre><code class="lang-csharp">var vault = new Windows.Security.Credentials.PasswordVault();
+vault.Add(new Windows.Security.Credentials.PasswordCredential(
+    "My App", username, password));
+</code></pre>
+<h3 id="step-2-retrieving-user-credentials">Step 2: Retrieving user credentials</h3>
+<p>You have several options for retrieving user credentials from the Credential Locker after you have a reference to the <a href="https://msdn.microsoft.com/en-us/library/BR227081" data-linktype="external"><strong>PasswordVault</strong></a> object.</p>
+<ul>
+<li><p>You can retrieve all the credentials the user has supplied for your app in the locker with the <a href="https://msdn.microsoft.com/en-us/library/BR227088" data-linktype="external"><strong>PasswordVault.RetrieveAll</strong></a> method.</p>
+</li>
+<li><p>If you know the username for the stored credentials, you can retrieve all the credentials for that username with the <a href="https://msdn.microsoft.com/en-us/library/BR227084" data-linktype="external"><strong>PasswordVault.FindAllByUserName</strong></a> method.</p>
+</li>
+<li><p>If you know the resource name for the stored credentials, you can retrieve all the credentials for that resource name with the <a href="https://msdn.microsoft.com/en-us/library/BR227083" data-linktype="external"><strong>PasswordVault.FindAllByResource</strong></a> method.</p>
+</li>
+<li><p>Finally, if you know both the username and the resource name for a credential, you can retrieve just that credential with the <a href="https://msdn.microsoft.com/en-us/library/BR227087" data-linktype="external"><strong>PasswordVault.Retrieve</strong></a> method.</p>
+</li>
+</ul>
+<p>Let’s look at an example where we have stored the resource name globally in an app and we log the user on automatically if we find a credential for them. If we find multiple credentials for the same user, we ask the user to select a default credential to use when logging on.</p>
+<pre><code class="lang-csharp">private string resourceName = "My App";
+private string defaultUserName;
+
+private void Login()
+{
+    var loginCredential = GetCredentialFromLocker();
+
+    if (loginCredential != null)
+    {
+        // There is a credential stored in the locker.
+        // Populate the Password property of the credential
+        // for automatic login.
+        loginCredential.RetrievePassword();
+    }
+    else
+    {
+        // There is no credential stored in the locker.
+        // Display UI to get user credentials.
+        loginCredential = GetLoginCredentialUI();
+    }
+
+    // Log the user in.
+    ServerLogin(loginCredential.UserName, loginCredential.Password);
+}
+
+
+private Windows.Security.Credentials.PasswordCredential GetCredentialFromLocker()
+{
+    Windows.Security.Credentials.PasswordCredential credential = null;
+
+    var vault = new Windows.Security.Credentials.PasswordVault();
+    var credentialList = vault.FindAllByResource(resourceName);
+    if (credentialList.Count &gt; 0)
+    {
+        if (credentialList.Count == 1)
+        {
+            credential = credentialList[0];
+        }
+        else
+        {
+            // When there are multiple usernames,
+            // retrieve the default username. If one doesn’t
+            // exist, then display UI to have the user select
+            // a default username.
+
+            defaultUserName = GetDefaultUserNameUI();
+
+            credential = vault.Retrieve(resourceName, defaultUserName);
+        }
+    }
+
+    return credential;
+}
+</code></pre>
+<h3 id="step-3-deleting-user-credentials">Step 3: Deleting user credentials</h3>
+<p>Deleting user credentials in the Credential Locker is also a quick, two-step process.</p>
+<ol>
+<li><p>Obtain a reference to the Credential Locker using the <a href="https://msdn.microsoft.com/en-us/library/BR227081" data-linktype="external"><strong>PasswordVault</strong></a> object from the <a href="https://msdn.microsoft.com/en-us/library/BR227089" data-linktype="external"><strong>Windows.Security.Credentials</strong></a> namespace.</p>
+</li>
+<li><p>Pass the credential you want to delete to the <a href="https://msdn.microsoft.com/en-us/library/Hh701242" data-linktype="external"><strong>PasswordVault.Remove</strong></a> method.</p>
+</li>
+</ol>
+<!-- end list -->
+<pre><code class="lang-csharp">var vault = new Windows.Security.Credentials.PasswordVault();
+vault.Remove(new Windows.Security.Credentials.PasswordCredential(
+    "My App", username, password));
+</code></pre>
+<h2 id="remarks">Remarks</h2>
+<p>As you can see, the Credential Locker is an easy-to-use feature that simplifies your task of authenticating users and storing those user credentials for future use—all in a highly secure fashion.</p>
+<p>Other app authentication topics include the Web Authentication Broker, which you can use to retrieve an authentication token from a website (for example, OAuth), and personalizing your app based on a user’s Microsoft account.</p>
+<p><strong>Best practices</strong></p>
+<p>Only use the credential locker for passwords and not for larger data blobs.</p>
+<p>Save passwords in the credential locker only if the following criteria are met:</p>
+<ul>
+<li>The user has successfully signed in.</li>
+<li>The user has opted to save passwords.</li>
+</ul>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=294629" data-linktype="external">Credential Locker sample</a></p>
+<p><a href="hh750301(v=win.10).html" data-linktype="relative-path">Authentication and User Identity</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR227089" data-linktype="external"><strong>Windows.Security.Credentials</strong></a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465069(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465069(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh465069(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

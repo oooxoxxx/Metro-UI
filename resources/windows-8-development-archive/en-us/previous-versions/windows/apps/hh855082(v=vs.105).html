@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improving memory and power use for XNA games for Windows Phone 8 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a><span class="oa-sep">&rsaquo;</span><a href="ff967560(v=vs.105).html">App performance considerations for Windows Phone 8</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="hh202996(v=vs.105).html">Windows Phone versions</a></li><li><a class="oa-a" href="hh394031(v=vs.105).html">Porting your app to Windows Phone 8</a></li><li><a class="oa-a" href="jj681687(v=vs.105).html">Native code for Windows Phone 8</a></li><li><a class="oa-a" href="jj206948(v=vs.105).html">XAML concepts for Windows Phone 8</a></li><li><a class="oa-a" href="jj206943(v=vs.105).html">Company app distribution for Windows Phone</a></li><li><a class="oa-a" href="ff402533(v=vs.105).html">Security for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="ff967560(v=vs.105).html">App performance considerations for Windows Phone 8</a><ul class="oa-lvl"><li><a class="oa-a" href="jj681682(v=vs.105).html">App memory limits for Windows Phone 8</a></li><li><a class="oa-a" href="hh855081(v=vs.105).html">Developing apps for lower-memory phones for Windows Phone 8</a></li><li><a class="oa-a" href="hh855083(v=vs.105).html">How to disable features in apps for lower-memory phones for Windows Phone 8</a></li><li><a class="oa-a oa-current" href="hh855082(v=vs.105).html" aria-current="page">Improving memory and power use for XNA games for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="jj662921(v=vs.105).html">Roadmap for the .NET Framework for Windows Phone 8</a></li><li><a class="oa-a" href="ff462082(v=vs.105).html">Web development for Windows Phone 8</a></li><li><a class="oa-a" href="ff431792(v=vs.105).html">Reactive extensions for .NET (Rx .NET) for Windows Phone 8</a></li></ul></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Improving memory and power use for XNA games for Windows Phone 8</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>XNA Framework games typically use several images, audio files, and other resources that can cause the game to exceed the recommended memory limit for phone applications. There are tools that help you detect the memory use of your game so you can determine whether you need to performance-tune your game. This topic tells you what tools you can use to evaluate the memory use of your game, and provides guidelines to help you reduce it. This topic also describes an API you can use to suppress drawing when your visuals are not animating in order to improve your game’s power consumption.</p>
+<p>This topic contains the following sections.</p>
+<ul>
+<li><a href="">Evaluating the Memory Use of Your Game</a></li>
+<li><a href="">Format and Size</a></li>
+<li><a href="">Use fewer resources</a></li>
+<li><a href="">Vertex compressions</a></li>
+<li><a href="">Suppress drawing to improve power consumption</a></li>
+<li>Related Topics</li>
+</ul>
+<h2 id="evaluating-the-memory-use-of-your-game">Evaluating the Memory Use of Your Game</h2>
+<p>The Windows Phone Performance Analysis tool can help you evaluate your game’s memory use. If your game exceeds the memory limit for lower-memory devices, you can use some of the techniques described in this topic to reduce memory use, or to opt out of lower-memory devices. For more information, see <a href="jj215907(v=vs.105).html" data-linktype="relative-path">App monitoring for Windows Phone 8</a>. For information about opting out, see <a href="jj681682(v=vs.105).html" data-linktype="relative-path">App memory limits for Windows Phone 8</a> or <a href="hh855081(v=vs.105).html" data-linktype="relative-path">Developing apps for lower-memory phones for Windows Phone 8</a>.</p>
+<h2 id="format-and-size">Format and Size</h2>
+<p>You can reduce memory use in your games by using specific formats for images and sounds. The following sections discuss how you can reduce memory use in your XNA Framework game by using these formats.</p>
+<h3 id="sound-formats">Sound Formats</h3>
+<p>Playback on the phone is lower quality than a typical computer or television that uses external speakers; the difference in sound quality based on choosing to use a particular sound format likely will not be noticeable to the user. The memory consumption of a sound depends on the format of the sound, and on the duration of the sound effect. Sound files with a higher sample rate (48 kHz versus 22 kHz) or higher bit depth (16-bit versus 8-bit) consume more memory than a lower sample rate or lower bit-depth file. To minimize memory use, you should use sounds with lower sample rates and bit depth where possible, particularly for long-playing sounds.</p>
+<p>Adaptive Differential Pulse Code Modulation (ADPCM) is a lossy compression format that is supported on Windows Phone, and which can significantly reduce the size of sounds you use in your game. ADPCM typically is best suited for UI and ambient sounds because of its lower quality. For more information about Windows Phone support for ADPCM, see <a href="ff462087(v=vs.105).html" data-linktype="relative-path">Supported media codecs for Windows Phone 8</a>.</p>
+<h3 id="image-size-and-formats">Image Size and Formats</h3>
+<p>To optimize your game to run on a 256-MB device, you can reduce the size and image quality in your game to an appropriate level for the device. The phone has a smaller display and therefore does not require the level of detail and the high-resolution images you would use on a larger display.</p>
+<p>In addition, you can use Direct-X Texture (DXT) Compression format for your images to minimize memory use in your game. The graphics unit implements DXT files in hardware, and they remain compressed when the files are loaded into memory. The graphics card decompresses the files when they render. This is different from how the graphics unit handles PNG and JPG files. Although PNG and JPG files are compressed on disk, they use the same amount of memory as an uncompressed file type. A DXT file has slightly lower image quality than a JPG file of the same image, but the memory footprint is much smaller.</p>
+<p>The following table compares the memory use and file size of a typical 256 × 256 MB image.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>File type</p></th>
+<th><p>File size</p></th>
+<th><p>Memory use</p></th>
+<th><p>Quality</p></th>
+<th><p>Alpha channel</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>32-bit .xnb</p></td>
+<td><p>256 KB</p></td>
+<td><p>256 KB</p></td>
+<td><p>Lossless</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="even">
+<td><p>PNG</p></td>
+<td><p>161 KB</p></td>
+<td><p>256 KB</p></td>
+<td><p>Lossless</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="odd">
+<td><p>JPG</p></td>
+<td><p>20-90 KB</p></td>
+<td><p>256 KB</p></td>
+<td><p>Lossy</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="even">
+<td><p>DXT .xnb</p></td>
+<td><p>32 KB</p></td>
+<td><p>32 KB</p></td>
+<td><p>Lossy</p></td>
+<td><p>Yes (double size)</p></td>
+</tr>
+</tbody>
+</table>
+<h4 id="to-convert-your-images-to-dxt-format">To convert your images to DXT format</h4>
+<ol>
+<li><p>In your Visual Studio project, display the property grid for the image you want convert to DXT format.</p>
+</li>
+<li><p>In the property grid, expand the <strong>Content Processor</strong> section.</p>
+</li>
+<li><p>Change the <strong>Texture Format</strong> value to <strong>DXT Compressed</strong>.</p>
+</li>
+<li><p>If necessary, change the <strong>Resize to Power of Two</strong> property to <strong>True</strong>. DXT images must be sized to powers of two.</p>
+<p><img src="images/hh855082.ap_con_vsdxt(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+</li>
+</ol>
+<h2 id="use-fewer-resources">Use fewer resources</h2>
+<p>One of the easiest things you can do to reduce the memory use of your XNA Framework game is to limit the number of images and sounds that the game uses. A typical XNA Framework game file is composed of less than 1% code and between 70% and 90% image textures and audio files. There is a memory cost for loading all of these resources. The following sections give you ideas about how you can reduce the quantity of textures and sounds that you use in your XNA Framework games.</p>
+<h3 id="use-fewer-sounds">Use fewer sounds</h3>
+<p>The following list contains a few ways that you can reduce the number of sounds in your games.</p>
+<ol>
+<li><p>Reuse a sound instead of using different sounds for similar actions in different parts of the game. Alternatively, reuse a sound but use parametric variations at playback to vary it.</p>
+</li>
+<li><p>Apply the level-of-detail pattern when you create the sounds for your game.. For example, use a single sound to represent a group of enemies as opposed to using individual enemy sounds played together to represent the same group.</p>
+</li>
+<li><p>Call the SoundEffect.Dispose method for SoundEffect objects when you are finished using them. This enables the sound effect to be garbage collected, and this reduces the number of sounds in memory.</p>
+</li>
+</ol>
+<h3 id="use-fewer-images-and-textures">Use fewer images and textures</h3>
+<p>Similar to reducing sounds, you can reduce the use of images and textures by using fewer images and by being creative in how you use your images. If you need to represent a group of enemies, use a few enemy images and repeat those many times to represent a group of enemies. This comes at much lower cost in memory use than if you use several unique enemy images to represent the group.</p>
+<p>In addition, you can use a sprite sheet object to store many small images as a single image in your game. This results in faster loading and drawing, and a lower memory footprint because you are loading a single image. Also, you can avoid the power of two restrictions of the DXT format when using a sprite sheet.</p>
+<p>The most difficult part about using sprite sheets can be composing them. You can compose them by hand, but the easiest way to create a sprite sheet is to use the sample posted on the <a href="https://go.microsoft.com/fwlink/?linkid=243209" data-linktype="external">Xbox Live Indie Games</a> site. This sample uses a custom content processer to combine several images into a single texture, and then records the location of each individual texture. For more information and to download the sample, go to <a href="https://go.microsoft.com/fwlink/?linkid=244023" data-linktype="external">Sprite Sheet</a>. After you create a sprite sheet, use an overload of the <a href="https://go.microsoft.com/fwlink/?linkid=243208" data-linktype="external">SpriteBatch.Draw</a> method, which takes a sourceRectangle parameter, to indicate the position of the texture you want to draw.</p>
+<h2 id="vertex-compressions">Vertex compressions</h2>
+<p>As discussed earlier in this topic, the DXT file format is a compressed image format that usually is sufficient to help smaller games meet the 90-MB memory limit. However, if you are working with detailed models and complex terrains, you might need to compress your vertex data to further reduce your game’s memory use.</p>
+<p>By default, XNA Framework stores most vertex data as 32-bit floating point values. These floating point values offer high precision, but often games do not require that much accuracy. For example, the VertexPositionNormalTexture structure is 32 bytes in size. This type stores its Position and Normal property values as Vector3 types, which are 12 bytes each, and its TextureCoordinate property as a Vector2, which is 8 bytes. Typically, less precision also means less memory consumption, and there are other, less precise, formats you can use when you develop your game. The following are the VertexElementFormat values that Windows&nbsp;Phone supports.</p>
+<ul>
+<li><p>Single</p>
+</li>
+<li><p>Vector2</p>
+</li>
+<li><p>Vector3</p>
+</li>
+<li><p>Vector4</p>
+</li>
+<li><p>Color</p>
+</li>
+<li><p>Byte4</p>
+</li>
+<li><p>Short2</p>
+</li>
+<li><p>Short4</p>
+</li>
+<li><p>NormalizedShort2</p>
+</li>
+<li><p>NormalizedShort4</p>
+</li>
+</ul>
+<div class="NOTE">
+<p>Note</p>
+<p>The HalfVector2 and HalfVector4 are supported only in the HiDef profile of the XNA Framework, which is supported only on Xbox or PC hardware.</p>
+</div>
+<p>You can use the types in the Microsoft.Xna.Framework.Graphics.PackedVector namespace to generate compressed vectors. The following code shows an example of how you could create your own compressed version of the VertexPositionNormalTexture type. This example extends the ModelProcessor class and overrides the ProcessVertexChannel method to convert normal data to NormalizedShort4 format, and to convert texture coordinates to NormalizedShort2. This results in an 8-byte reduction in vertex size.</p>
+<pre><code class="lang-csharp">using Microsoft.Xna.Framework.Content.Pipeline;
+    using Microsoft.Xna.Framework.Content.Pipeline.Graphics;
+    using Microsoft.Xna.Framework.Content.Pipeline.Processors;
+    using Microsoft.Xna.Framework.Graphics.PackedVector;
+ 
+    [ContentProcessor]
+    public class PackedVertexDataModelProcessor : ModelProcessor
+    {
+        protected override void ProcessVertexChannel(GeometryContent geometry, 
+            int vertexChannelIndex, ContentProcessorContext context)
+        {
+            VertexChannelCollection channels = geometry.Vertices.Channels;
+            string name = channels[vertexChannelIndex].Name;
+
+            if (name == VertexChannelNames.Normal())
+            {
+                channels.ConvertChannelContent&lt;NormalizedShort4&gt;(vertexChannelIndex);
+            }
+            else if (name == VertexChannelNames.TextureCoordinate(0))
+            {
+                channels.ConvertChannelContent&lt;NormalizedShort2&gt;(vertexChannelIndex);
+            }
+            else
+            {
+                base.ProcessVertexChannel(geometry, vertexChannelIndex, context);
+            }
+        }
+    }
+</code></pre>
+<p>For more information about vector compression, see <a href="https://blogs.msdn.com/b/shawnhar/archive/2010/11/19/compressed-vertex-data.aspx" data-linktype="external">Compressing Vertex Data</a>.</p>
+<h2 id="suppress-drawing-to-improve-power-consumption">Suppress drawing to improve power consumption</h2>
+<p>On mobile devices like phones, the power consumption of your app is critical to providing a good user experience. When your game is in a state in which the graphics are not animating, such as a static pause screen, you should tell XNA not to redraw the screen. Do this by calling <a href="https://msdn.microsoft.com/en-us/library/microsoft.xna.framework.game.suppressdraw(v=VS.105)" data-linktype="external">SuppressDraw</a> from within your Update method. When you call this method, XNA will skip calling your Draw method until after the next call to Update. Using this technique to prevent unnecessary redrawing of the screen can result in significant power savings.</p>
+<h2 id="see-also">See Also</h2>
+<h4 id="other-resources">Other Resources</h4>
+<p><a href="ff967560(v=vs.105).html" data-linktype="relative-path">App performance considerations for Windows Phone 8</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh855082(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh855082(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh855082(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

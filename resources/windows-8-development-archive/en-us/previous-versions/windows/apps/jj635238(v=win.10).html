@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to connect with a datagram socket - How to connect with a datagram socket (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229573(v=win.10).html">Connecting to networks and web services</a><span class="oa-sep">&rsaquo;</span><span>Connecting with sockets</span><span class="oa-sep">&rsaquo;</span><a href="hh452976(v=win.10).html">Connecting with sockets</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a oa-ancestor" href="br229573(v=win.10).html">Connecting to networks and web services</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Adding support for networking</span></li><li><span class="oa-a oa-nolink">Connecting to web services</span></li><li><span class="oa-a oa-ancestor oa-nolink">Connecting with sockets</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh452976(v=win.10).html">Connecting with sockets</a><ul class="oa-lvl"><li><a class="oa-a" href="jj150599(v=win.10).html">How to connect with a stream socket</a></li><li><a class="oa-a oa-current" href="jj635238(v=win.10).html" aria-current="page">How to connect with a datagram socket</a></li><li><a class="oa-a" href="jj150598(v=win.10).html">How to use advanced socket controls</a></li><li><a class="oa-a" href="jj150597(v=win.10).html">How to secure socket connections with TLS/SSL</a></li><li><a class="oa-a" href="jj710176(v=win.10).html">How to set timeouts on socket operations</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Connecting with WebSockets</span></li><li><span class="oa-a oa-nolink">Using Windows Live Services to personalize apps</span></li><li><span class="oa-a oa-nolink">Connecting to mobile services</span></li><li><span class="oa-a oa-nolink">Proximity and tapping</span></li><li><span class="oa-a oa-nolink">Accessing network connection state and managing network costs</span></li><li><span class="oa-a oa-nolink">Accessing and managing syndicated content</span></li></ul></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to connect with a datagram socket (XAML)</h1>
+
+					<p>This topic shows how to enable a Windows Runtime app to send and receive data with a UDP datagram socket using a <a href="https://msdn.microsoft.com/library/br241319" data-linktype="external"><strong>DatagramSocket</strong></a>. This type of socket can be used to send and receive network packets with low overhead, but reception of the data is not guaranteed.</p>
+<p>The client component of the sample demonstrates the following features:</p>
+<ul>
+<li>Use the <a href="https://msdn.microsoft.com/library/br241319" data-linktype="external"><strong>DatagramSocket</strong></a> class to create a UDP socket for the client to send and receive data.</li>
+<li>Add a handler for a <a href="https://msdn.microsoft.com/library/br241358" data-linktype="external"><strong>DatagramSocket.MessageReceived</strong></a> event that indicates that a UDP datagram was received on the <a href="https://msdn.microsoft.com/library/br241319" data-linktype="external"><strong>DatagramSocket</strong></a> object.</li>
+<li>Set the remote endpoint for a UDP network server where packets should be sent using one of the <a href="https://msdn.microsoft.com/library/hh701219" data-linktype="external"><strong>DatagramSocket.ConnectAsync</strong></a> methods.</li>
+<li>Send data to the server using the <a href="https://msdn.microsoft.com/library/br208154" data-linktype="external"><strong>Streams.DataWriter</strong></a> object which allows a programmer to write common types (integers and strings, for example) on any stream.</li>
+<li>Close the socket.</li>
+</ul>
+<p>The server component of the sample demonstrates the following features:</p>
+<ul>
+<li>Use the <a href="https://msdn.microsoft.com/library/br241319" data-linktype="external"><strong>DatagramSocket</strong></a> class to create a UDP socket to listen for and receive incoming datagram packets and for sending packets.</li>
+<li>Add a handler for a <a href="https://msdn.microsoft.com/library/br241358" data-linktype="external"><strong>DatagramSocket.MessageReceived</strong></a> event that indicates that a UDP datagram was received on the <a href="https://msdn.microsoft.com/library/br241319" data-linktype="external"><strong>DatagramSocket</strong></a> object.</li>
+<li>Bind the socket to a local service name to listen for incoming UDP packets using the <a href="https://msdn.microsoft.com/library/hh701211" data-linktype="external"><strong>DatagramSocket.BindServiceNameAsync</strong></a> method.</li>
+<li>Receive a <a href="https://msdn.microsoft.com/library/br241358" data-linktype="external"><strong>DatagramSocket.MessageReceived</strong></a> event that indicates that a UDP datagram was received on the <a href="https://msdn.microsoft.com/library/br241319" data-linktype="external"><strong>DatagramSocket</strong></a> object.</li>
+<li>Receive data from the client using the <a href="https://msdn.microsoft.com/library/br241358" data-linktype="external"><strong>DatagramSocket.MessageReceived</strong></a> handler. The <a href="https://msdn.microsoft.com/library/br241344" data-linktype="external"><strong>DatagramSocketMessageReceivedEventArgs</strong></a> object passed to the <strong>DatagramSocket.MessageReceived</strong> handler allows an app to receive data from the client and also determine the remote address and port that sent the data.</li>
+<li>Close the socket.</li>
+</ul>
+<p><strong>Note</strong>&nbsp;&nbsp;Use of this sample requires network access using the loopback interface.</p>
+<p>&nbsp;</p>
+<p><strong>Objective:</strong> Create a network connection to another computer or device using a <a href="https://msdn.microsoft.com/library/br241319" data-linktype="external"><strong>DatagramSocket</strong></a> socket.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>The following examples use C# or C++ and are loosely based on the <a href="https://go.microsoft.com/fwlink/p/?linkid=243037" data-linktype="external">DatagramSocket sample</a>. For general help creating a Windows Runtime app using C# or Visual Basic, see <a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C# or Visual Basic</a>. For general help creating a Windows Runtime app using C++, see <a href="hh974580(v=win.10).html" data-linktype="relative-path">Create your first Windows Runtime app using C++</a>.</p>
+<p>To ensure your Windows Runtime app is network ready, you must set any network capabilities that are needed in the project <strong>Package.appxmanifest</strong> file. For more information, see <a href="hh770532(v=win.10).html" data-linktype="external">How to set network capabilities</a>.</p>
+<h3 id="create-a-new-project">Create a new project</h3>
+<ol>
+<li>Open Microsoft Visual Studio&nbsp;2013 and select <strong>New Project</strong> from the <strong>File</strong> menu.</li>
+<li>In the list of templates, choose <strong>Visual C# or Visual C++</strong> (depending on your preferred development language).</li>
+<li>Under the section, choose <strong>Store apps</strong>.</li>
+<li>Under the section, select <strong>Universal Apps</strong>, <strong>Windows apps</strong>, or <strong>Windows Phone apps</strong> (depending on the platform you are targeting), and then select <strong>Blank Application</strong>.</li>
+<li>Name the application <code>DatagramsocketBasic</code> and click <strong>OK.</strong></li>
+</ol>
+<h3 id="set-capabilities-to-enable-network-access">Set capabilities to enable network access</h3>
+<p>You need to set network capabilities for your app to enable access to the local network and the Internet. For an app using a <a href="https://msdn.microsoft.com/library/br241319" data-linktype="external"><strong>DatagramSocket</strong></a> to connect to a network service on a different computer, the app would need network capabilities set. If the app needs to be able to connect as a client to remote services on the Internet, then the <strong>Internet (Client)</strong> capability is needed. If the app needs to be able to connect as a client to remote services on a home network or work network, then the <strong>Private Networks (Client &amp; Server)</strong> capability is needed.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;On Windows Phone, there is only one network capability (<strong>Internet (Client &amp; Server)</strong>)which enables all network access for the app.</p>
+<p>&nbsp;</p>
+<p>For more information on network access, see <a href="hh770532(v=win.10).html" data-linktype="external">How to configure network isolation capabilities</a>.</p>
+<p>The steps below show how to set network capabilities.</p>
+<ol>
+<li><p>Use Microsoft Visual Studio to open the package.appxmanifest file.</p>
+</li>
+<li><p>Select the <strong>Capabilities</strong> tab.</p>
+</li>
+<li><p>To build the Windows version of the sample, Select the <strong>Internet (Client)</strong> and <strong>Private Networks (Client &amp; Server)</strong> capabilities.</p>
+<p>To build the Windows Phone version of the sample, select the <strong>Internet (Client &amp; Server)</strong> capability.</p>
+</li>
+<li><p>Save and close the manifest file.</p>
+</li>
+</ol>
+<h3 id="add-xaml-ui">Add XAML UI</h3>
+<p>In this section, we define the app layout in XAML to specify the size and position of each object in the app. We complete the UI for the app by adding controls and content to display data.</p>
+<p>This sample uses simple XAML UI elements that include the following:</p>
+<ul>
+<li>A horizontal <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> that contains a <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> for a label, a <a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a> to input the server hostname or IP address, a <strong>TextBox</strong> to input the service name or UDP port number to connect to, and a <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a> used to start the asynchronous connection request.</li>
+<li>A horizontal <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> that contains a <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> for a label, a <a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a> to input text data to send to the server, and a <a href="https://msdn.microsoft.com/en-us/library/BR209265" data-linktype="external"><strong>Button</strong></a> used to start the asynchronous request to send the data.</li>
+<li>A horizontal <a href="https://msdn.microsoft.com/en-us/library/BR209635" data-linktype="external"><strong>StackPanel</strong></a> that contains a <a href="https://msdn.microsoft.com/en-us/library/BR209652" data-linktype="external"><strong>TextBlock</strong></a> for a label and a <a href="https://msdn.microsoft.com/en-us/library/BR209683" data-linktype="external"><strong>TextBox</strong></a> for the current status. This is where status and error messages will be displayed.</li>
+<li>A <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a> where any output received from the network service is displayed. In this sample, any text data received is displayed as plain text.</li>
+</ul>
+<!-- end list -->
+<ol>
+<li><p>For a <strong>Visual C#</strong> sample, open the <strong>cs</strong> folder. For a <strong>Visual C++</strong> sample, open the <strong>cpp</strong> folder. Open the existing <em>blankPage.xaml</em> file and rename the file to <em>StartListener.xaml</em>. Add the following UI elements to this file.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The XAML code below will need to be changed for a Windows Phone Store app.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-xaml">&lt;common:LayoutAwarePage
+    x:Class="DatagramSocketBasic.StartListener"
+    xmlns="https://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="https://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SDKTemplate"
+    xmlns:common="using:SDKTemplate.Common"
+    xmlns:d="https://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="https://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"&gt;
+
+    &lt;Grid x:Name="LayoutRoot" Background="White" HorizontalAlignment="Left" VerticalAlignment="Top"&gt;
+        &lt;Grid.RowDefinitions&gt;
+            &lt;RowDefinition Height="*"/&gt;
+            &lt;RowDefinition Height="*"/&gt;
+            &lt;RowDefinition Height="*"/&gt;
+        &lt;/Grid.RowDefinitions&gt;
+        &lt;Grid x:Name="Input" Grid.Row="0" Grid.RowSpan="2"&gt;
+            &lt;Grid.RowDefinitions&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+                &lt;RowDefinition Height="*"/&gt;
+            &lt;/Grid.RowDefinitions&gt;
+            &lt;TextBlock x:Name="InputTextBlock1" TextWrapping="Wrap" Grid.Row="0" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Left" &gt;
+                DatagramSocket is used to create the 'server' side of a connection. It listens on a 'service name' (often a port number) and 
+                each time a datagram is received on the port number it fires MessageReceived event.
+            &lt;/TextBlock&gt;
+            &lt;TextBlock Grid.Row="1" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Stretch" VerticalAlignment="Center"&gt;
+                Service name:  
+            &lt;/TextBlock&gt;
+            &lt;TextBox x:Name="ServiceNameForListener" Grid.Row="1" Text="22112" Margin="103,0,0,0" HorizontalAlignment="Left" Width="200"/&gt;
+            &lt;Button x:Name="StartListener" Content="Listen" Grid.Row="2" Margin="0,39,0,-39" Click="StartListener_Click"/&gt;
+        &lt;/Grid&gt;
+
+        &lt;Grid x:Name="Output" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="3"&gt;
+        &lt;/Grid&gt;
+
+        &lt;!-- Add Storyboards to the visual states below 
+             as necessary for supporting the various layouts --&gt;
+        &lt;VisualStateManager.VisualStateGroups&gt;
+            &lt;VisualStateGroup&gt;
+                &lt;VisualState x:Name="FullScreenLandscape"/&gt;
+                &lt;VisualState x:Name="Filled"/&gt;
+                &lt;VisualState x:Name="FullScreenPortrait"/&gt;
+                &lt;VisualState x:Name="Snapped"/&gt;
+            &lt;/VisualStateGroup&gt;
+        &lt;/VisualStateManager.VisualStateGroups&gt;
+    &lt;/Grid&gt;
+&lt;/common:LayoutAwarePage&gt;
+</code></pre>
+</li>
+<li><p>Open a new <em>ConnectToListener.xaml</em> file and add the following UI elements to this file.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The XAML code below will need to be changed for a Windows Phone Store app.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-xaml">&lt;common:LayoutAwarePage
+    x:Class="DatagramSocketBasic.ConnectToListener"
+    xmlns="https://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="https://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SDKTemplate"
+    xmlns:common="using:SDKTemplate.Common"
+    xmlns:d="https://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="https://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"&gt;
+
+    &lt;Grid x:Name="LayoutRoot" Background="White"&gt;
+        &lt;Grid.ColumnDefinitions&gt;
+            &lt;ColumnDefinition Width="6*"/&gt;
+            &lt;ColumnDefinition Width="677*"/&gt;
+        &lt;/Grid.ColumnDefinitions&gt;
+        &lt;Grid.RowDefinitions&gt;
+            &lt;RowDefinition Height="Auto"/&gt;
+            &lt;RowDefinition Height="*"/&gt;
+        &lt;/Grid.RowDefinitions&gt;
+        &lt;Grid x:Name="Input" Grid.Row="0" Grid.ColumnSpan="2"&gt;
+            &lt;Grid.RowDefinitions&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+            &lt;/Grid.RowDefinitions&gt;
+            &lt;TextBlock Grid.Row="0" TextWrapping="Wrap" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Left"&gt;
+                Next, you need the 'other side of the connection' -- you need to connect to a listener. The host name and service name 
+                (often a port number) to connect to are the 'Host name:' and 'Service name:' entries. 
+                The service name should match what you started to listen to!
+            &lt;/TextBlock&gt;
+            &lt;TextBlock Grid.Row="1" TextWrapping="Wrap" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Left"&gt;
+                The connection will automatically use IPv6 as needed. It will also resolve internationalized domain names.
+            &lt;/TextBlock&gt;
+            &lt;TextBlock Grid.Row="2" TextWrapping="Wrap" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Left"&gt;
+                Due to the network security system, you cannot connect to other applications running on the same machine. 
+                This means that you can only use 'localhost' to connect to the same application (specifically, you can connect to
+                a listener on the same machine running in the same app container)
+            &lt;/TextBlock&gt;
+            &lt;TextBlock Grid.Row="3" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Stretch" VerticalAlignment="Center"&gt;
+                Host name:
+            &lt;/TextBlock&gt;
+            &lt;TextBox x:Name="HostNameForConnect" Grid.Row="3" Text="localhost" IsEnabled="False" HorizontalAlignment="Left" Margin="103,0,0,0" Width="200"/&gt;
+            &lt;TextBlock Grid.Row="4" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Stretch" VerticalAlignment="Center"&gt;
+                Service name:
+            &lt;/TextBlock&gt;
+            &lt;TextBox x:Name="ServiceNameForConnect" Grid.Row="4" Text="22112" HorizontalAlignment="Left" Margin="103,0,0,0" Width="200"/&gt;
+            &lt;Button x:Name="ConnectSocket" Grid.Row="5" Content="Connect" Margin="0,0,10,0" Click="ConnectSocket_Click"/&gt;
+        &lt;/Grid&gt;
+
+        &lt;Grid x:Name="Output" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,180,0,0"/&gt;
+
+        &lt;!-- Add Storyboards to the visual states below 
+             as necessary for supporting the various layouts --&gt;
+        &lt;VisualStateManager.VisualStateGroups&gt;
+            &lt;VisualStateGroup&gt;
+                &lt;VisualState x:Name="FullScreenLandscape"/&gt;
+                &lt;VisualState x:Name="Filled"/&gt;
+                &lt;VisualState x:Name="FullScreenPortrait"/&gt;
+                &lt;VisualState x:Name="Snapped"/&gt;
+            &lt;/VisualStateGroup&gt;
+        &lt;/VisualStateManager.VisualStateGroups&gt;
+
+    &lt;/Grid&gt;
+&lt;/common:LayoutAwarePage&gt;
+</code></pre>
+</li>
+<li><p>Open a new <em>SendData.xaml</em> file and add the following UI elements to this file.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The XAML code below will need to be changed for a Windows Phone Store app.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-xaml">&lt;common:LayoutAwarePage
+    x:Class="DatagramSocketBasic.SendData"
+    xmlns="https://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="https://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SDKTemplate"
+    xmlns:common="using:SDKTemplate.Common"
+    xmlns:d="https://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="https://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"&gt;
+
+    &lt;Grid x:Name="LayoutRoot" Background="White"&gt;
+        &lt;Grid.RowDefinitions&gt;
+            &lt;RowDefinition Height="Auto"/&gt;
+            &lt;RowDefinition Height="*"/&gt;
+        &lt;/Grid.RowDefinitions&gt;
+        &lt;Grid x:Name="Input" Grid.Row="0"&gt;
+            &lt;Grid.RowDefinitions&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+            &lt;/Grid.RowDefinitions&gt;
+            &lt;TextBlock x:Name="InputTextBlock1" Grid.Row="0" TextWrapping="Wrap" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Left"&gt;
+                Now you can send data to the 'server'. Sending data is often done with the DataWriter object;
+                it will write to the socket stream.
+            &lt;/TextBlock&gt;
+            &lt;Button x:Name="SendHello" Grid.Row="1" Content="Send 'hello'" Margin="0,0,10,0" Click="SendHello_Click"/&gt;
+        &lt;/Grid&gt;
+
+        &lt;Grid x:Name="Output" Grid.Row="1"&gt;
+            &lt;TextBlock x:Name="SendOutput" Grid.Row="0" TextWrapping="Wrap" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Left"/&gt;
+        &lt;/Grid&gt;
+
+        &lt;!-- Add Storyboards to the visual states below 
+             as necessary for supporting the various layouts --&gt;
+        &lt;VisualStateManager.VisualStateGroups&gt;
+            &lt;VisualStateGroup&gt;
+                &lt;VisualState x:Name="FullScreenLandscape"/&gt;
+                &lt;VisualState x:Name="Filled"/&gt;
+                &lt;VisualState x:Name="FullScreenPortrait"/&gt;
+                &lt;VisualState x:Name="Snapped"/&gt;
+            &lt;/VisualStateGroup&gt;
+        &lt;/VisualStateManager.VisualStateGroups&gt;
+    &lt;/Grid&gt;
+&lt;/common:LayoutAwarePage&gt;
+</code></pre>
+</li>
+<li><p>Open a new <em>CloseSocket.xaml</em> file and add the following UI elements to this file.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The XAML code below will need to be changed for a Windows Phone Store app.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-xaml">&lt;common:LayoutAwarePage
+    x:Class="DatagramSocketSample.Scenario4"
+    xmlns="https://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="https://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SDKTemplate"
+    xmlns:common="using:SDKTemplate.Common"
+    xmlns:d="https://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="https://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"&gt;
+
+    &lt;Grid x:Name="LayoutRoot" Background="White"&gt;
+        &lt;Grid.RowDefinitions&gt;
+            &lt;RowDefinition Height="Auto"/&gt;
+            &lt;RowDefinition Height="*"/&gt;
+        &lt;/Grid.RowDefinitions&gt;
+        &lt;Grid x:Name="Input" Grid.Row="0"&gt;
+            &lt;Grid.RowDefinitions&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+                &lt;RowDefinition Height="Auto"/&gt;
+            &lt;/Grid.RowDefinitions&gt;
+            &lt;TextBlock x:Name="InputTextBlock1" Grid.Row="0" TextWrapping="Wrap" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Left"&gt;
+                Lastly, you can close all sockets.
+            &lt;/TextBlock&gt;
+            &lt;TextBlock x:Name="InputTextBlock2" Grid.Row="1" TextWrapping="Wrap" Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Left"&gt;
+                If you don't close your socket, it will be closed for you when the application exits.
+            &lt;/TextBlock&gt;
+            &lt;Button x:Name="CloseSockets" Grid.Row="2" Content="Close" Margin="0,0,10,0" Click="CloseSockets_Click"/&gt;
+        &lt;/Grid&gt;
+
+        &lt;Grid x:Name="Output" Grid.Row="1"&gt;
+        &lt;/Grid&gt;
+
+        &lt;!-- Add Storyboards to the visual states below 
+             as necessary for supporting the various layouts --&gt;
+        &lt;VisualStateManager.VisualStateGroups&gt;
+            &lt;VisualStateGroup&gt;
+                &lt;VisualState x:Name="FullScreenLandscape"/&gt;
+                &lt;VisualState x:Name="Filled"/&gt;
+                &lt;VisualState x:Name="FullScreenPortrait"/&gt;
+                &lt;VisualState x:Name="Snapped"/&gt;
+            &lt;/VisualStateGroup&gt;
+        &lt;/VisualStateManager.VisualStateGroups&gt;
+    &lt;/Grid&gt;
+&lt;/common:LayoutAwarePage&gt;
+</code></pre>
+</li>
+</ol>
+<h3 id="define-variables-for-sockets-and-event-functions">Define variables for sockets and event functions</h3>
+<p>The code in this step creates a number of variables including the listener socket, the client socket, and various variable for errors and events. Variables are created to track whether the client socket is in a connected or closing state. This step also defines the hostname and service name (UDP port) to connect and send data to as well as the local service name (UDP port) on which to accept and receive data. The value of the remote hostname, remote service name, and local service name are set to a default value which can be changed in the UI.</p>
+<ul>
+<li><p>For a <strong>Visual C#</strong> sample, open the <strong>cs</strong> folder and open a new <em>StartListener.cs</em> file. For a <strong>Visual C++</strong> sample, open the <strong>cpp</strong> folder and open a new <em>StartListener.cpp</em> file.</p>
+<pre><code class="lang-csharp">using System;
+using Windows.ApplicationModel.Core;
+using Windows.Networking;
+using Windows.Networking.Sockets;
+using Windows.Storage.Streams;
+using Windows.UI.Core;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Navigation;
+
+namespace DatagramSocketBasic
+{
+    /// &lt;summary&gt;
+    /// A page for first scenario.
+    /// &lt;/summary&gt;
+    public sealed partial class Scenario1 : SDKTemplate.Common.LayoutAwarePage
+    {
+        // A pointer back to the main page.  
+        // This is needed if you want to call methods in MainPage such
+        // as NotifyUser()
+        MainPage rootPage = MainPage.Current;
+
+        public Scenario1()
+        {
+            this.InitializeComponent();
+        }
+
+        /// &lt;summary&gt;
+        /// Invoked when this page is about to be displayed in a Frame.
+        /// &lt;/summary&gt;
+        /// &lt;param name="e"&gt;Event data that describes how this page was reached.  The Parameter
+        /// property is typically used to configure the page.&lt;/param&gt;
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+        }
+
+        /// &lt;summary&gt;
+        /// This is the click handler for the 'StartListener' button.
+        /// &lt;/summary&gt;
+        /// &lt;param name="sender"&gt;Object for which the event was generated.&lt;/param&gt;
+        /// &lt;param name="e"&gt;Event's parameters.&lt;/param&gt;
+        private async void StartListener_Click(object sender, RoutedEventArgs e)
+        {
+            if (String.IsNullOrEmpty(ServiceNameForListener.Text))
+            {
+                rootPage.NotifyUser("Please provide a service name.", NotifyType.ErrorMessage);
+                return;
+            }
+
+            if (CoreApplication.Properties.ContainsKey("listener"))
+            {
+                rootPage.NotifyUser("This step has already been executed. Please move to the next one.", NotifyType.ErrorMessage);
+                return;
+            }
+
+            DatagramSocket listener = new DatagramSocket();
+            listener.MessageReceived += MessageReceived;
+
+            // Save the socket, so subsequent steps can use it.
+            CoreApplication.Properties.Add("listener", listener);
+
+            // Start listen operation.
+            try
+            {
+                await listener.BindServiceNameAsync(ServiceNameForListener.Text);
+                rootPage.NotifyUser("Listening", NotifyType.StatusMessage);
+            }
+            catch (Exception exception)
+            {
+                CoreApplication.Properties.Remove("listener");
+
+                // If this is an unknown status it means that the error is fatal and retry will likely fail.
+                if (SocketError.GetStatus(exception.HResult) == SocketErrorStatus.Unknown)
+                {
+                    throw;
+                }
+
+                rootPage.NotifyUser("Start listening failed with error: " + exception.Message, NotifyType.ErrorMessage);
+            }
+        }
+
+        async void MessageReceived(DatagramSocket socket, DatagramSocketMessageReceivedEventArgs eventArguments)
+        {
+            object outObj;
+            if (CoreApplication.Properties.TryGetValue("remotePeer", out outObj))
+            {
+                EchoMessage((RemotePeer)outObj, eventArguments);
+                return;
+            }
+
+            // We do not have an output stream yet so create one.
+            try
+            {
+                IOutputStream outputStream = await socket.GetOutputStreamAsync(eventArguments.RemoteAddress, eventArguments.RemotePort);
+
+                // It might happen that the OnMessage was invoked more than once before the GetOutputStreamAsync completed.
+                // In this case we will end up with multiple streams - make sure we have just one of it.
+                RemotePeer peer;
+                lock (this)
+                {
+                    if (CoreApplication.Properties.TryGetValue("remotePeer", out outObj))
+                    {
+                        peer = (RemotePeer)outObj;
+                    }
+                    else
+                    {
+                        peer = new RemotePeer(outputStream, eventArguments.RemoteAddress, eventArguments.RemotePort);
+                        CoreApplication.Properties.Add("remotePeer", peer);
+                    }
+                }
+
+                EchoMessage(peer, eventArguments);
+            }
+            catch (Exception exception)
+            {
+                // If this is an unknown status it means that the error is fatal and retry will likely fail.
+                if (SocketError.GetStatus(exception.HResult) == SocketErrorStatus.Unknown)
+                {
+                    throw;
+                }
+
+                NotifyUserFromAsyncThread("Connect failed with error: " + exception.Message, NotifyType.ErrorMessage);
+            }
+        }
+
+        async void EchoMessage(RemotePeer peer, DatagramSocketMessageReceivedEventArgs eventArguments)
+        {
+            if (!peer.IsMatching(eventArguments.RemoteAddress, eventArguments.RemotePort))
+            {
+                // In the sample we are communicating with just one peer. To communicate with multiple peers application
+                // should cache output streams (i.e. by using a hash map), because creating an output stream for each
+                //  received datagram is costly. Keep in mind though, that every cache requires logic to remove old
+                // or unused elements; otherwise cache turns into a memory leaking structure.
+                NotifyUserFromAsyncThread(String.Format("Got datagram from {0}:{1}, but already 'connected' to {3}", eventArguments.RemoteAddress, eventArguments.RemotePort, peer), NotifyType.ErrorMessage);
+            }
+
+            try
+            {
+                await peer.OutputStream.WriteAsync(eventArguments.GetDataReader().DetachBuffer());
+            }
+            catch (Exception exception)
+            {
+                // If this is an unknown status it means that the error is fatal and retry will likely fail.
+                if (SocketError.GetStatus(exception.HResult) == SocketErrorStatus.Unknown)
+                {
+                    throw;
+                }
+
+                NotifyUserFromAsyncThread("Send failed with error: " + exception.Message, NotifyType.ErrorMessage);
+            }
+        }
+
+        private void NotifyUserFromAsyncThread(string strMessage, NotifyType type)
+        {
+            var ignore = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =&gt; rootPage.NotifyUser(strMessage, type));
+        }
+    }
+
+    class RemotePeer
+    {
+        IOutputStream outputStream;
+        HostName hostName;
+        String port;
+
+        public RemotePeer(IOutputStream outputStream, HostName hostName, String port)
+        {
+            this.outputStream = outputStream;
+            this.hostName = hostName;
+            this.port = port;
+        }
+
+        public bool IsMatching(HostName hostName, String port)
+        {
+            return (this.hostName == hostName &amp;&amp; this.port == port);
+        }
+
+        public IOutputStream OutputStream
+        {
+            get { return outputStream; }
+        }
+
+        public override String ToString()
+        {
+            return hostName + port;
+        }
+    }
+}
+</code></pre>
+</li>
+</ul>
+<h3 id="create-a-listener-and-start-listening-to-a-service-name-port">Create a listener and start listening to a service name (port)</h3>
+<p>The code in this section creates a listener and starts listening. There are also functions added to handle events when the user requests that the listener bind to an IP address and UDP port, accept a connection, and read data sent from the client.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Although this specific example is self-contained (client and server are in the same app), you would normally have separate client and server apps.</p>
+<p>&nbsp;</p>
+<ul>
+<li><p>For a <strong>Visual C#</strong> sample, open the <strong>cs</strong> folder and open a new <em>StartListener.cs</em> file. For a <strong>Visual C++</strong> sample, open the <strong>cpp</strong> folder and open a new <em>StartListener.cpp</em> file.</p>
+<pre><code class="lang-csharp">using System;
+using Windows.ApplicationModel.Core;
+using Windows.Networking;
+using Windows.Networking.Sockets;
+using Windows.Storage.Streams;
+using Windows.UI.Core;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Navigation;
+
+namespace DatagramSocketBasic
+{
+    /// &lt;summary&gt;
+    /// A page for first scenario.
+    /// &lt;/summary&gt;
+    public sealed partial class Scenario1 : SDKTemplate.Common.LayoutAwarePage
+    {
+        // A pointer back to the main page.  
+        // This is needed if you want to call methods in MainPage such
+        // as NotifyUser()
+        MainPage rootPage = MainPage.Current;
+
+        public Scenario1()
+        {
+            this.InitializeComponent();
+        }
+
+        /// &lt;summary&gt;
+        /// Invoked when this page is about to be displayed in a Frame.
+        /// &lt;/summary&gt;
+        /// &lt;param name="e"&gt;Event data that describes how this page was reached.  The Parameter
+        /// property is typically used to configure the page.&lt;/param&gt;
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+        }
+
+        /// &lt;summary&gt;
+        /// This is the click handler for the 'StartListener' button.
+        /// &lt;/summary&gt;
+        /// &lt;param name="sender"&gt;Object for which the event was generated.&lt;/param&gt;
+        /// &lt;param name="e"&gt;Event's parameters.&lt;/param&gt;
+        private async void StartListener_Click(object sender, RoutedEventArgs e)
+        {
+            if (String.IsNullOrEmpty(ServiceNameForListener.Text))
+            {
+                rootPage.NotifyUser("Please provide a service name.", NotifyType.ErrorMessage);
+                return;
+            }
+
+            if (CoreApplication.Properties.ContainsKey("listener"))
+            {
+                rootPage.NotifyUser("This step has already been executed. Please move to the next one.", NotifyType.ErrorMessage);
+                return;
+            }
+
+            DatagramSocket listener = new DatagramSocket();
+            listener.MessageReceived += MessageReceived;
+
+            // Save the socket, so subsequent steps can use it.
+            CoreApplication.Properties.Add("listener", listener);
+
+            // Start listen operation.
+            try
+            {
+                await listener.BindServiceNameAsync(ServiceNameForListener.Text);
+                rootPage.NotifyUser("Listening", NotifyType.StatusMessage);
+            }
+            catch (Exception exception)
+            {
+                CoreApplication.Properties.Remove("listener");
+
+                // If this is an unknown status it means that the error is fatal and retry will likely fail.
+                if (SocketError.GetStatus(exception.HResult) == SocketErrorStatus.Unknown)
+                {
+                    throw;
+                }
+
+                rootPage.NotifyUser("Start listening failed with error: " + exception.Message, NotifyType.ErrorMessage);
+            }
+        }
+
+        async void MessageReceived(DatagramSocket socket, DatagramSocketMessageReceivedEventArgs eventArguments)
+        {
+            object outObj;
+            if (CoreApplication.Properties.TryGetValue("remotePeer", out outObj))
+            {
+                EchoMessage((RemotePeer)outObj, eventArguments);
+                return;
+            }
+
+            // We do not have an output stream yet so create one.
+            try
+            {
+                IOutputStream outputStream = await socket.GetOutputStreamAsync(eventArguments.RemoteAddress, eventArguments.RemotePort);
+
+                // It might happen that the OnMessage was invoked more than once before the GetOutputStreamAsync completed.
+                // In this case we will end up with multiple streams - make sure we have just one of it.
+                RemotePeer peer;
+                lock (this)
+                {
+                    if (CoreApplication.Properties.TryGetValue("remotePeer", out outObj))
+                    {
+                        peer = (RemotePeer)outObj;
+                    }
+                    else
+                    {
+                        peer = new RemotePeer(outputStream, eventArguments.RemoteAddress, eventArguments.RemotePort);
+                        CoreApplication.Properties.Add("remotePeer", peer);
+                    }
+                }
+
+                EchoMessage(peer, eventArguments);
+            }
+            catch (Exception exception)
+            {
+                // If this is an unknown status it means that the error is fatal and retry will likely fail.
+                if (SocketError.GetStatus(exception.HResult) == SocketErrorStatus.Unknown)
+                {
+                    throw;
+                }
+
+                NotifyUserFromAsyncThread("Connect failed with error: " + exception.Message, NotifyType.ErrorMessage);
+            }
+        }
+
+        async void EchoMessage(RemotePeer peer, DatagramSocketMessageReceivedEventArgs eventArguments)
+        {
+            if (!peer.IsMatching(eventArguments.RemoteAddress, eventArguments.RemotePort))
+            {
+                // In the sample we are communicating with just one peer. To communicate with multiple peers application
+                // should cache output streams (i.e. by using a hash map), because creating an output stream for each
+                //  received datagram is costly. Keep in mind though, that every cache requires logic to remove old
+                // or unused elements; otherwise cache turns into a memory leaking structure.
+                NotifyUserFromAsyncThread(String.Format("Got datagram from {0}:{1}, but already 'connected' to {3}", eventArguments.RemoteAddress, eventArguments.RemotePort, peer), NotifyType.ErrorMessage);
+            }
+
+            try
+            {
+                await peer.OutputStream.WriteAsync(eventArguments.GetDataReader().DetachBuffer());
+            }
+            catch (Exception exception)
+            {
+                // If this is an unknown status it means that the error is fatal and retry will likely fail.
+                if (SocketError.GetStatus(exception.HResult) == SocketErrorStatus.Unknown)
+                {
+                    throw;
+                }
+
+                NotifyUserFromAsyncThread("Send failed with error: " + exception.Message, NotifyType.ErrorMessage);
+            }
+        }
+
+        private void NotifyUserFromAsyncThread(string strMessage, NotifyType type)
+        {
+            var ignore = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =&gt; rootPage.NotifyUser(strMessage, type));
+        }
+    }
+
+    class RemotePeer
+    {
+        IOutputStream outputStream;
+        HostName hostName;
+        String port;
+
+        public RemotePeer(IOutputStream outputStream, HostName hostName, String port)
+        {
+            this.outputStream = outputStream;
+            this.hostName = hostName;
+            this.port = port;
+        }
+
+        public bool IsMatching(HostName hostName, String port)
+        {
+            return (this.hostName == hostName &amp;&amp; this.port == port);
+        }
+
+        public IOutputStream OutputStream
+        {
+            get { return outputStream; }
+        }
+
+        public override String ToString()
+        {
+            return hostName + port;
+        }
+    }
+}
+</code></pre>
+</li>
+</ul>
+<h3 id="create-the-socket-and-connect-to-a-remote-endpoint">Create the socket and connect to a remote endpoint</h3>
+<p>The code in this step adds a function to create the socket and connect to the remote endpoint, typically a server, using the <strong>DatagramSocket.ConnectAsync</strong> method. A function is added to handle when a message is received by the client. A function is also added to handle cases when there is an error when the client tries to make a connection.</p>
+<ul>
+<li><p>For a <strong>Visual C#</strong> sample, open the <strong>cs</strong> folder and open a new <em>ConnectToListener.cs</em> file. For a <strong>Visual C++</strong> sample, open the <strong>cpp</strong> folder and open a new <em>ConnectToListener.cpp</em> file.</p>
+<pre><code class="lang-csharp">using System;
+using Windows.ApplicationModel.Core;
+using Windows.Networking;
+using Windows.Networking.Sockets;
+using Windows.Storage.Streams;
+using Windows.UI.Core;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Navigation;
+
+namespace DatagramSocketBasic
+{
+    /// &lt;summary&gt;
+    /// A page for second scenario.
+    /// &lt;/summary&gt;
+    public sealed partial class Scenario2 : SDKTemplate.Common.LayoutAwarePage
+    {
+        // A pointer back to the main page.  This is needed if you want to call methods in MainPage such
+        // as NotifyUser()
+        MainPage rootPage = MainPage.Current;
+
+        public Scenario2()
+        {
+            this.InitializeComponent();
+        }
+
+        /// &lt;summary&gt;
+        /// Invoked when this page is about to be displayed in a Frame.
+        /// &lt;/summary&gt;
+        /// &lt;param name="e"&gt;Event data that describes how this page was reached.  The Parameter
+        /// property is typically used to configure the page.&lt;/param&gt;
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+        }
+
+        /// &lt;summary&gt;
+        /// This is the click handler for the 'ConnectSocket' button.
+        /// &lt;/summary&gt;
+        /// &lt;param name="sender"&gt;Object for which the event was generated.&lt;/param&gt;
+        /// &lt;param name="e"&gt;Event's parameters.&lt;/param&gt;
+        private async void ConnectSocket_Click(object sender, RoutedEventArgs e)
+        {
+            if (String.IsNullOrEmpty(ServiceNameForConnect.Text))
+            {
+                rootPage.NotifyUser("Please provide a service name.", NotifyType.ErrorMessage);
+                return;
+            }
+
+            // By default 'HostNameForConnect' is disabled and host name validation is not required. When enabling the text
+            // box validating the host name is required since it was received from an untrusted source (user input).
+            // The host name is validated by catching ArgumentExceptions thrown by the HostName constructor for invalid
+            // input.
+            // Note that when enabling the text box users may provide names for hosts on the intErnet that require the
+            // "Internet (Client)" capability.
+            HostName hostName;
+            try
+            {
+                hostName = new HostName(HostNameForConnect.Text);
+            }
+            catch (ArgumentException)
+            {
+                rootPage.NotifyUser("Error: Invalid host name.", NotifyType.ErrorMessage);
+                return;
+            }
+
+            if (CoreApplication.Properties.ContainsKey("clientSocket"))
+            {
+                rootPage.NotifyUser("This step has already been executed. Please move to the next one.", NotifyType.ErrorMessage);
+                return;
+            }
+
+            DatagramSocket socket = new DatagramSocket();
+            socket.MessageReceived += MessageReceived;
+
+            // Save the socket, so subsequent steps can use it.
+            CoreApplication.Properties.Add("clientSocket", socket);
+
+            rootPage.NotifyUser("Connecting to: " + HostNameForConnect.Text, NotifyType.StatusMessage);
+
+            try
+            {
+                // Connect to the server (in our case the listener we created in previous step).
+                await socket.ConnectAsync(hostName, ServiceNameForConnect.Text);
+
+                rootPage.NotifyUser("Connected", NotifyType.StatusMessage);
+
+                // Mark the socket as connected. Set the value to null, as we care only about the fact that the property is set.
+                CoreApplication.Properties.Add("connected", null);
+            }
+            catch (Exception exception)
+            {
+                // If this is an unknown status it means that the error is fatal and retry will likely fail.
+                if (SocketError.GetStatus(exception.HResult) == SocketErrorStatus.Unknown)
+                {
+                    throw;
+                }
+
+                rootPage.NotifyUser("Connect failed with error: " + exception.Message, NotifyType.ErrorMessage);
+            }
+        }
+
+        void MessageReceived(DatagramSocket socket, DatagramSocketMessageReceivedEventArgs eventArguments)
+        {
+            try
+            {
+                uint stringLength = eventArguments.GetDataReader().UnconsumedBufferLength;
+                NotifyUserFromAsyncThread("Receive data from remote peer: \"" + eventArguments.GetDataReader().ReadString(stringLength) + "\"", NotifyType.StatusMessage);
+            }
+            catch (Exception exception)
+            {
+                SocketErrorStatus socketError = SocketError.GetStatus(exception.HResult);
+                if (socketError == SocketErrorStatus.ConnectionResetByPeer)
+                {
+                    // This error would indicate that a previous send operation resulted in an ICMP "Port Unreachable" message.
+                    NotifyUserFromAsyncThread("Peer does not listen on the specific port. Please make sure that you run step 1 first " +
+                        "or you have a server properly working on a remote server.", NotifyType.ErrorMessage);
+                }
+                else if (socketError != SocketErrorStatus.Unknown)
+                {
+                    NotifyUserFromAsyncThread("Error happened when receiving a datagram: " + socketError.ToString(), NotifyType.ErrorMessage);
+                }
+                else
+                {
+                    throw;
+                }
+            }
+        }
+
+        private void NotifyUserFromAsyncThread(string strMessage, NotifyType type)
+        {
+            var ignore = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =&gt; rootPage.NotifyUser(strMessage, type));
+        }
+    }
+}
+</code></pre>
+</li>
+</ul>
+<h3 id="send-and-receive-data-on-the-client">Send and receive data on the client</h3>
+<p>The code in this step adds a function to send data to the remote UDP endpoint using methods on the <a href="https://msdn.microsoft.com/library/br208154" data-linktype="external"><strong>Windows.Storage.Streams.DataWriter</strong></a> class.</p>
+<ul>
+<li><p>For a <strong>Visual C#</strong> sample, open the <strong>cs</strong> folder and open a new <em>SendData.cs</em> file. For a <strong>Visual C++</strong> sample, open the <strong>cpp</strong> folder and open a new <em>SendData.cpp</em> file.</p>
+<pre><code class="lang-csharp">using System;
+using System.Diagnostics;
+using Windows.ApplicationModel.Core;
+using Windows.Networking;
+using Windows.Networking.Sockets;
+using Windows.Storage.Streams;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Navigation;
+
+namespace DatagramSocketBasic
+{
+    /// &lt;summary&gt;
+    /// A page for third scenario.
+    /// &lt;/summary&gt;
+    public sealed partial class Scenario3 : SDKTemplate.Common.LayoutAwarePage
+    {
+        // A pointer back to the main page.  This is needed if you want to call methods in MainPage such
+        // as NotifyUser()
+        MainPage rootPage = MainPage.Current;
+
+        public Scenario3()
+        {
+            this.InitializeComponent();
+        }
+
+        /// &lt;summary&gt;
+        /// Invoked when this page is about to be displayed in a Frame.
+        /// &lt;/summary&gt;
+        /// &lt;param name="e"&gt;Event data that describes how this page was reached.  The Parameter
+        /// property is typically used to configure the page.&lt;/param&gt;
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+        }
+
+        /// &lt;summary&gt;
+        /// This is the click handler for the 'SendHello' button.
+        /// &lt;/summary&gt;
+        /// &lt;param name="sender"&gt;Object for which the event was generated.&lt;/param&gt;
+        /// &lt;param name="e"&gt;Event's parameters.&lt;/param&gt;
+        private async void SendHello_Click(object sender, RoutedEventArgs e)
+        {
+            if (!CoreApplication.Properties.ContainsKey("connected"))
+            {
+                rootPage.NotifyUser("Please run previous steps before doing this one.", NotifyType.ErrorMessage);
+                return;
+            }
+
+            object outValue;
+            DatagramSocket socket;
+            if (!CoreApplication.Properties.TryGetValue("clientSocket", out outValue))
+            {
+                rootPage.NotifyUser("Please run previous steps before doing this one.", NotifyType.ErrorMessage);
+                return;
+            }
+
+            socket = (DatagramSocket)outValue;
+
+            // Create a DataWriter if we did not create one yet. Otherwise use one that is already cached.
+            DataWriter writer;
+            if (!CoreApplication.Properties.TryGetValue("clientDataWriter", out outValue))
+            {
+                writer = new DataWriter(socket.OutputStream);
+                CoreApplication.Properties.Add("clientDataWriter", writer);
+            }
+            else
+            {
+                writer = (DataWriter)outValue;
+            }
+
+            // Write first the length of the string as UINT32 value followed up by the string. Writing data to the writer will just store data in memory.
+            string stringToSend = "Hello";
+            writer.WriteString(stringToSend);
+
+            // Write the locally buffered data to the network.
+            try
+            {
+                await writer.StoreAsync();
+                SendOutput.Text = "\"" + stringToSend + "\" sent successfully.";
+            }
+            catch (Exception exception)
+            {
+                // If this is an unknown status it means that the error if fatal and retry will likely fail.
+                if (SocketError.GetStatus(exception.HResult) == SocketErrorStatus.Unknown)
+                {
+                    throw;
+                }
+
+                rootPage.NotifyUser("Send failed with error: " + exception.Message, NotifyType.ErrorMessage);
+            }
+        }
+    }
+}
+</code></pre>
+</li>
+</ul>
+<h3 id="close-the-sockets">Close the sockets</h3>
+<p>The code in this step will close the sockets using the <a href="https://msdn.microsoft.com/library/br241352" data-linktype="external"><strong>DatagramSocket.Close</strong></a> method. When sockets are closed, all pending operations will end and the error routines are called.</p>
+<ul>
+<li><p>For a <strong>Visual C#</strong> sample, open the <strong>cs</strong> folder and open a new <em>SocketClose.cs</em> file. For a <strong>Visual C++</strong> sample, open the <strong>cpp</strong> folder and open a new <em>SocketClose.cpp</em> file.</p>
+<pre><code class="lang-csharp">using System;
+using System.Diagnostics;
+using Windows.ApplicationModel.Core;
+using Windows.Networking;
+using Windows.Networking.Sockets;
+using Windows.Storage.Streams;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Navigation;
+
+namespace DatagramSocketBasic{
+    /// &lt;summary&gt;
+    /// A page for fourth scenario.
+    /// &lt;/summary&gt;
+    public sealed partial class Scenario4 : SDKTemplate.Common.LayoutAwarePage
+    {
+        // A pointer back to the main page.  This is needed if you want to call methods in MainPage such
+        // as NotifyUser()
+        MainPage rootPage = MainPage.Current;
+
+        public Scenario4()
+        {
+            this.InitializeComponent();
+        }
+
+        /// &lt;summary&gt;
+        /// Invoked when this page is about to be displayed in a Frame.
+        /// &lt;/summary&gt;
+        /// &lt;param name="e"&gt;Event data that describes how this page was reached.  The Parameter
+        /// property is typically used to configure the page.&lt;/param&gt;
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+        }
+
+        /// &lt;summary&gt;
+        /// This is the click handler for the 'CloseSockets' button.
+        /// &lt;/summary&gt;
+        /// &lt;param name="sender"&gt;Object for which the event was generated.&lt;/param&gt;
+        /// &lt;param name="e"&gt;Event's parameters.&lt;/param&gt;
+        private void CloseSockets_Click(object sender, RoutedEventArgs e)
+        {
+            object outValue;
+            if (CoreApplication.Properties.TryGetValue("clientDataWriter", out outValue))
+            {
+                // Remove the data writer from the list of application properties as we are about to close it.
+                CoreApplication.Properties.Remove("clientDataWriter");
+                DataWriter dataWriter = (DataWriter)outValue;
+
+                // To reuse the socket with other data writer, application has to detach the stream from the writer
+                // before disposing it. This is added for completeness, as this sample closes the socket in
+                // very next block.
+                dataWriter.DetachStream();
+                dataWriter.Dispose();
+            }
+
+            if (CoreApplication.Properties.TryGetValue("clientSocket", out outValue))
+            {
+                // Remove the socket from the list of application properties as we are about to close it.
+                CoreApplication.Properties.Remove("clientSocket");
+                DatagramSocket socket = (DatagramSocket)outValue;
+                socket.Dispose();
+            }
+
+            if (CoreApplication.Properties.TryGetValue("listener", out outValue))
+            {
+                // Remove the listener from the list of application properties as we are about to close it.
+                CoreApplication.Properties.Remove("listener");
+                DatagramSocket listener = (DatagramSocket)outValue;
+                listener.Dispose();
+            }
+
+            if (CoreApplication.Properties.ContainsKey("remotePeer"))
+            {
+                // Remove the remote perr from the list of application properties.
+                CoreApplication.Properties.Remove("remotePeer");
+            }
+
+            if (CoreApplication.Properties.ContainsKey("connected"))
+            {
+                CoreApplication.Properties.Remove("connected");
+            }
+
+            rootPage.NotifyUser("Socket and listener closed", NotifyType.StatusMessage);
+        }
+
+    }
+}
+</code></pre>
+</li>
+</ul>
+<h3 id="run-the-application">Run the application</h3>
+<ul>
+<li>To run the app, press F5 in Microsoft Visual Studio Express&nbsp;2012 for Windows&nbsp;8 to run the project. Select the buttons in order to start the listener, to connect the client to the listener, to send data, and to close sockets.</li>
+</ul>
+<h2 id="summary-and-next-steps">Summary and next steps</h2>
+<p>In this topic, you created an app that uses a UDP datagram socket to make a network connection and send data using a <a href="https://msdn.microsoft.com/library/br241319" data-linktype="external"><strong>DatagramSocket</strong></a> object. The app also showed how to listen on a UDP port and receive data.</p>
+<p>The source code and build files for this topic are available as the <a href="https://go.microsoft.com/fwlink/p/?linkid=243037" data-linktype="external">DatagramSocket sample</a>.</p>
+<p>You can also use a stream socket to make a network connection used to send and receive data. For an example, see <a href="jj150599(v=win.10).html" data-linktype="relative-path">How to connecting with a stream socket</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Other resources</strong></p>
+<p><a href="hh452976(v=win.10).html" data-linktype="relative-path">Connecting with sockets</a></p>
+<p><a href="hh770532(v=win.10).html" data-linktype="external">How to configure network isolation capabilities</a></p>
+<p><a href="jj150599(v=win.10).html" data-linktype="relative-path">How to connect with a stream socket</a></p>
+<p><a href="jj710176(v=win.10).html" data-linktype="relative-path">How to set timeouts on socket operations</a></p>
+<p><a href="jj150598(v=win.10).html" data-linktype="relative-path">How to use advanced socket controls</a></p>
+<p><a href="hh770534(v=win.10).html" data-linktype="external">Troubleshoot and debug network connections</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/library/br241319" data-linktype="external"><strong>DatagramSocket</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br207124" data-linktype="external"><strong>Windows.Networking</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br226960" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=243037" data-linktype="external">DatagramSocket sample</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj635238(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj635238(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj635238(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

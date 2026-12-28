@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementing a Share target in a Windows Phone Silverlight 8.1 app - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a oa-ancestor" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642080(v=vs.105).html">Supported features for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn642084(v=vs.105).html">Platform compatibility and breaking changes for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn655124(v=vs.105).html">Differences in Windows Phone 8.1 feature behavior for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn642081(v=vs.105).html">Upgrade Windows Phone 8 apps to Windows Phone Silverlight 8.1</a></li><li><a class="oa-a" href="dn655122(v=vs.105).html">Prepare your Windows Phone Silverlight 8.1 app for publishing</a></li><li><a class="oa-a" href="dn642083(v=vs.105).html">Implementing contact bindings in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn642079(v=vs.105).html">Implementing online media extensibility in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn744304(v=vs.105).html">Integrating with the Me card in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn642086(v=vs.105).html">Continue your Windows Phone Silverlight 8.1 app after calling a file picker</a></li><li><a class="oa-a" href="dn642085(v=vs.105).html">Choosing MPNS or WNS for a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a oa-current" href="dn655125(v=vs.105).html" aria-current="page">Implementing a Share target in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn655123(v=vs.105).html">Implementing appointment provider activation in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn655126(v=vs.105).html">Using MediaCapturePreviewSink to preview video in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn643752(v=vs.105).html">Upgrade calls from cellular to VoIP in a Windows Phone Silverlight 8.1 app</a></li></ul></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Implementing a Share target in a Windows Phone Silverlight 8.1 app</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>Setting up a Share target in a Windows Phone Silverlight 8.1 app is slightly different than setting up a Share target in a Windows Phone Store app. There are three key differences:</p>
+<ol>
+<li><p>In a Silverlight 8.1 app, the Share activation is handled by the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.shell.phoneapplicationservice.launching(v=VS.105)" data-linktype="external">Launching</a> event. The <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.shell.launchingeventargs(v=VS.105)" data-linktype="external">LaunchingEventArgs</a> must be cast to a <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.shell.sharelaunchingeventargs(v=VS.105)" data-linktype="external">ShareLaunchingEventArgs</a> to check whether the app was launched as a Share target. If it was, the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.shell.sharelaunchingeventargs(v=VS.105)" data-linktype="external">ShareLaunchingEventArgs</a> object will contain the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.shell.sharelaunchingeventargs.sharetargetactivatedeventargs(v=VS.105)" data-linktype="external">ShareTargetActivatedEventArgs</a> needed to complete the share.</p>
+<pre><code>private void Application_Launching(object sender, LaunchingEventArgs e)
+{
+    var shareEventArgs = e as ShareLaunchingEventArgs;
+    if(shareEventArgs != null)
+    {
+        this.ShareOperation = shareEventArgs.ShareTargetActivatedEventArgs.ShareOperation;
+    }
+}
+</code></pre>
+</li>
+<li><p>A URI mapper must be created so the Share target invocations can be mapped to the correct Share target page. Otherwise, the target app will not know what page to open when launched.</p>
+<pre><code>public class ShareUriMapper : UriMapperBase
+{ 
+    public override Uri MapUri(Uri uri)
+    {
+        if ((Application.Current as App).ShareOperation != null)
+        {
+            return new Uri(uri.ToString().Replace("MainPage", "ShareTargetPage"), UriKind.Relative);
+        }
+
+        return uri;
+    }
+}
+</code></pre>
+</li>
+<li><p>The URI mapper must be initialized as part of the root frame of the Silverlight 8.1 app in the InitalizeApplication method.</p>
+<pre><code>RootFrame.UriMapper = new ShareUriMapper();
+</code></pre>
+</li>
+<li><p>Silverlight 8.1 apps that declare themselves as a Share target should not call the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.tasks.sharestatustask(v=VS.105)" data-linktype="external">ShareStatusTask</a>, <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.tasks.sharelinktask(v=VS.105)" data-linktype="external">ShareLinkTask</a> or <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.tasks.sharemediatask(v=VS.105)" data-linktype="external">ShareMediaTask</a> APIs. Doing so may cause the app to appear as a potential target when using one of these APIs, which is not supported and will cause the app to crash.</p>
+</li>
+</ol>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn655125(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn655125(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn655125(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

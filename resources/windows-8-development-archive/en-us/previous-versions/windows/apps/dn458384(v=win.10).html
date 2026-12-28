@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multisampling in Windows Store apps - Multisampling in Windows Runtime apps - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="hh452744(v=win.10).html">Develop games</a><span class="oa-sep">&rsaquo;</span><span>Prepare your Windows Store DirectX game programming environment</span><span class="oa-sep">&rsaquo;</span><a href="hh465149(v=win.10).html">DirectX game development and sample walkthroughs</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a oa-ancestor" href="hh452744(v=win.10).html">Develop games</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Prepare your Windows Store DirectX game programming environment</span><ul class="oa-lvl"><li><a class="oa-a" href="dn166876(v=win.10).html">Prepare your Windows Store DirectX game programming environment</a></li><li><a class="oa-a" href="dn166862(v=win.10).html">Add Windows Store features for DirectX 11 games</a></li><li><a class="oa-a" href="hh452788(v=win.10).html">Prepare your Windows game for publishing</a></li><li><a class="oa-a" href="dn166872(v=win.10).html">Port from DirectX 9 to Windows Store</a></li><li><a class="oa-a" href="dn166874(v=win.10).html">Port from OpenGL ES 2.0 to Direct3D 11.1</a></li><li><a class="oa-a oa-ancestor" href="hh465149(v=win.10).html">DirectX game development and sample walkthroughs</a><ul class="oa-lvl"><li><a class="oa-a" href="jj554502(v=win.10).html">Get started with DirectX game development</a></li><li><a class="oa-a" href="hh780567(v=win.10).html">Walkthrough: create a simple Windows Store game with DirectX</a></li><li><a class="oa-a" href="dn448913(v=win.10).html">Swap chain scaling and overlays</a></li><li><a class="oa-a" href="dn448914(v=win.10).html">Reduce latency with DXGI 1.3 swap chains</a></li><li><a class="oa-a oa-current" href="dn458384(v=win.10).html" aria-current="page">Multisampling in Windows Store apps</a></li><li><a class="oa-a" href="dn458383(v=win.10).html">Handling device removed scenarios in Direct3D 11</a></li></ul></li><li><a class="oa-a" href="hh465158(v=win.10).html">JavaScript support for Windows Store games</a></li><li><a class="oa-a" href="jj712230(v=win.10).html">Reversi, a Windows Store game in XAML, C#, and C++</a></li><li><a class="oa-a" href="dn194515(v=win.10).html">Additional game programming resources</a></li><li><a class="oa-a" href="dn344644(v=win.10).html">Windows 8.1 x86 and x64 graphics driver availability status</a></li></ul></li></ul></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Multisampling in Windows Runtime apps</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Learn how to use multisampling in Windows Runtime apps built with Direct3D. Multisampling, also known as multi-sample antialiasing, is a graphics technique used to reduce the appearance of aliased edges. It works by drawing more pixels than are actually in the final render target, then averaging values to maintain the appearance of a "partial" edge in certain pixels. For a detailed description of how multisampling actually works in Direct3D see <a href="https://msdn.microsoft.com/en-us/library/Cc627092" data-linktype="external">Multisample Anti-Aliasing Rasterization Rules</a>.</p>
+<p>This walkthrough uses code from the <a href="https://go.microsoft.com/fwlink/p/?linkid=327562" data-linktype="external">Multisampling Demo instructional sample</a>.</p>
+<h2 id="multisampling-and-the-flip-model-swap-chain">Multisampling and the flip model swap chain</h2>
+<p>Windows Runtime apps that use DirectX must use flip model swap chains. Flip model swap chains don't support multisampling directly, but multisampling can still be applied in a different way by rendering the scene to a multisampled render target view, and then resolving the multisampled render target to the back buffer before presenting. This article explains the steps required to add multisampling to your Windows Runtime apps.</p>
+<h3 id="how-to-use-multisampling">How to use multisampling</h3>
+<p>Direct3D feature levels guarantee support for specific, minimum sample count capabilities, and guarantee certain buffer formats will be available that support multisampling. Graphics devices often support a wider range of formats and sample counts than the minimum required. Multisampling support can be determined at run-time by checking feature support for multisampling with specific DXGI formats, and then checking the sample counts you can use with each supported format.</p>
+<ol>
+<li>Call <a href="https://msdn.microsoft.com/en-us/library/Ff476497" data-linktype="external"><strong>ID3D11Device::CheckFeatureSupport</strong></a> to find out which DXGI formats can be used with multisampling. Supply the render target formats your game can use. The render target and resolve target must both use the same format, so check for both <a href="https://msdn.microsoft.com/en-us/library/Ff476134" data-linktype="external"><strong>D3D11_FORMAT_SUPPORT_MULTISAMPLE_RENDERTARGET</strong></a> and <strong>D3D11_FORMAT_SUPPORT_MULTISAMPLE_RESOLVE</strong>.</li>
+</ol>
+<p><strong>Feature level 9:</strong> Although feature level 9 devices <a href="https://msdn.microsoft.com/en-us/library/Ff471324" data-linktype="external">guarantee support for multisampled render target formats</a>, support is not guaranteed for multisample resolve targets. So this check is necessary before trying to use the multisampling technique described in this topic.</p>
+<pre><code>The following code checks multisampling support for all the DXGI\_FORMAT values:
+
+``` cpp
+// Determine format support for multisampling
+for (UINT i = 1; i &lt; DXGI_FORMAT_MAX; i++)
+{
+    DXGI_FORMAT inFormat = safe_cast&lt;DXGI_FORMAT&gt;(i);
+    UINT formatSupport = 0;
+    HRESULT hr = m_d3dDevice-&gt;CheckFormatSupport(inFormat, &amp;formatSupport);
+
+    if ((formatSupport &amp; D3D11_FORMAT_SUPPORT_MULTISAMPLE_RESOLVE) &amp;&amp;
+        (formatSupport &amp; D3D11_FORMAT_SUPPORT_MULTISAMPLE_RENDERTARGET)
+        )
+    {
+        m_supportInfo-&gt;SetFormatSupport(i, true);
+    }
+    else
+    {
+        m_supportInfo-&gt;SetFormatSupport(i, false);
+    }
+}
+```
+</code></pre>
+<ol start="2">
+<li><p>For each supported format, query for sample count support by calling <a href="https://msdn.microsoft.com/en-us/library/Ff476499" data-linktype="external"><strong>ID3D11Device::CheckMultisampleQualityLevels</strong></a>.</p>
+<p>The following code checks sample size support for supported DXGI formats:</p>
+<pre><code class="lang-cpp">// Find available sample sizes for each supported format
+for (unsigned int i = 0; i &lt; DXGI_FORMAT_MAX; i++)
+{
+    for (unsigned int j = 1; j &lt; MAX_SAMPLES_CHECK; j++)
+    {
+        UINT numQualityFlags;
+
+        HRESULT test = m_d3dDevice-&gt;CheckMultisampleQualityLevels(
+            (DXGI_FORMAT) i,
+            j,
+            &amp;numQualityFlags
+            );
+
+        if (SUCCEEDED(test) &amp;&amp; (numQualityFlags &gt; 0))
+        {
+            m_supportInfo-&gt;SetSampleSize(i, j, 1);
+            m_supportInfo-&gt;SetQualityFlagsAt(i, j, numQualityFlags);
+        }
+    }
+}
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;Use <a href="https://msdn.microsoft.com/en-us/library/Dn280494" data-linktype="external"><strong>ID3D11Device2::CheckMultisampleQualityLevels1</strong></a> instead if you need to check multisample support for tiled resource buffers.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>Create a buffer and render target view with the desired sample count. Use the same DXGI_FORMAT, width, and height as the swap chain, but specify a sample count greater than 1 and use a multisampled texture dimension (<strong>D3D11_RTV_DIMENSION_TEXTURE2DMS</strong> for example). If necessary, you can re-create the swap chain with new settings that are optimal for multisampling.</p>
+<p>The following code creates a multisampled render target:</p>
+<pre><code class="lang-cpp">float widthMulti = m_d3dRenderTargetSize.Width;
+float heightMulti = m_d3dRenderTargetSize.Height;
+
+D3D11_TEXTURE2D_DESC offScreenSurfaceDesc;
+ZeroMemory(&amp;offScreenSurfaceDesc, sizeof(D3D11_TEXTURE2D_DESC));
+
+offScreenSurfaceDesc.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
+offScreenSurfaceDesc.Width = static_cast&lt;UINT&gt;(widthMulti);
+offScreenSurfaceDesc.Height = static_cast&lt;UINT&gt;(heightMulti);
+offScreenSurfaceDesc.BindFlags = D3D11_BIND_RENDER_TARGET;
+offScreenSurfaceDesc.MipLevels = 1;
+offScreenSurfaceDesc.ArraySize = 1;
+offScreenSurfaceDesc.SampleDesc.Count = m_sampleSize;
+offScreenSurfaceDesc.SampleDesc.Quality = m_qualityFlags;
+
+// Create a surface that's multisampled
+DX::ThrowIfFailed(
+    m_d3dDevice-&gt;CreateTexture2D(
+    &amp;offScreenSurfaceDesc,
+    nullptr,
+    &amp;m_offScreenSurface)
+    );
+
+// Create a render target view 
+CD3D11_RENDER_TARGET_VIEW_DESC renderTargetViewDesc(D3D11_RTV_DIMENSION_TEXTURE2DMS);
+DX::ThrowIfFailed(
+    m_d3dDevice-&gt;CreateRenderTargetView(
+    m_offScreenSurface.Get(),
+    &amp;renderTargetViewDesc,
+    &amp;m_d3dRenderTargetView
+    )
+    );
+</code></pre>
+</li>
+<li><p>The depth buffer must have the same width, height, sample count, and texture dimension to match the multisampled render target.</p>
+<p>The following code creates a multisampled depth buffer:</p>
+<pre><code class="lang-cpp">// Create a depth stencil view for use with 3D rendering if needed.
+CD3D11_TEXTURE2D_DESC depthStencilDesc(
+    DXGI_FORMAT_D24_UNORM_S8_UINT,
+    static_cast&lt;UINT&gt;(widthMulti),
+    static_cast&lt;UINT&gt;(heightMulti),
+    1, // This depth stencil view has only one texture.
+    1, // Use a single mipmap level.
+    D3D11_BIND_DEPTH_STENCIL,
+    D3D11_USAGE_DEFAULT,
+    0,
+    m_sampleSize,
+    m_qualityFlags
+    );
+
+ComPtr&lt;ID3D11Texture2D&gt; depthStencil;
+DX::ThrowIfFailed(
+    m_d3dDevice-&gt;CreateTexture2D(
+    &amp;depthStencilDesc,
+    nullptr,
+    &amp;depthStencil
+    )
+    );
+
+CD3D11_DEPTH_STENCIL_VIEW_DESC depthStencilViewDesc(D3D11_DSV_DIMENSION_TEXTURE2DMS);
+DX::ThrowIfFailed(
+    m_d3dDevice-&gt;CreateDepthStencilView(
+    depthStencil.Get(),
+    &amp;depthStencilViewDesc,
+    &amp;m_d3dDepthStencilView
+    )
+    );
+</code></pre>
+</li>
+<li><p>Now is a good time to create the viewport, because the viewport width and height must also match the render target.</p>
+<p>The following code creates a viewport:</p>
+<pre><code class="lang-cpp">// Set the 3D rendering viewport to target the entire window.
+m_screenViewport = CD3D11_VIEWPORT(
+    0.0f,
+    0.0f,
+    widthMulti / m_scalingFactor,
+    heightMulti / m_scalingFactor
+    );
+
+m_d3dContext-&gt;RSSetViewports(1, &amp;m_screenViewport);
+</code></pre>
+</li>
+<li><p>Render each frame to the multisampled render target. When rendering is complete, call <a href="https://msdn.microsoft.com/en-us/library/Ff476474" data-linktype="external"><strong>ID3D11DeviceContext::ResolveSubresource</strong></a> before presenting the frame. This instructs Direct3D to peform the multisampling operation, computing the value of each pixel for display and placing the result in the back buffer. The back buffer then contains the final anti-aliased image and can be presented.</p>
+<p>The following code resolves the subresource before presenting the frame:</p>
+<pre><code class="lang-cpp">if (m_sampleSize &gt; 1)
+{
+    unsigned int sub = D3D11CalcSubresource(0, 0, 1);
+
+    m_d3dContext-&gt;ResolveSubresource(
+        m_backBuffer.Get(),
+        sub,
+        m_offScreenSurface.Get(),
+        sub,
+        DXGI_FORMAT_B8G8R8A8_UNORM
+        );
+}
+
+// The first argument instructs DXGI to block until VSync, putting the application
+// to sleep until the next VSync. This ensures we don't waste any cycles rendering
+// frames that will never be displayed to the screen.
+hr = m_swapChain-&gt;Present(1, 0);
+</code></pre>
+</li>
+</ol>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn458384(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn458384(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn458384(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

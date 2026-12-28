@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to provide fingerprint (biometric) authentication - How to provide fingerprint (biometric) authentication (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229572(v=win.10).html">Managing user info</a><span class="oa-sep">&rsaquo;</span><span>Authentication and User Identity</span><span class="oa-sep">&rsaquo;</span><a href="hh750301(v=win.10).html">Authentication and User Identity</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a oa-ancestor" href="br229572(v=win.10).html">Managing user info</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Authentication and User Identity</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750301(v=win.10).html">Authentication and User Identity</a><ul class="oa-lvl"><li><a class="oa-a" href="hh465069(v=win.10).html">How to store user credentials</a></li><li><a class="oa-a" href="dn596094(v=win.10).html">Quickstart: Connecting to an online identity provider (Phone)</a></li><li><a class="oa-a" href="dn448945(v=win.10).html">Quickstart: Connecting to an online identity provider (Windows)</a></li><li><a class="oa-a" href="dn448947(v=win.10).html">Quickstart: Sharing user certificates between Windows Store apps</a></li><li><a class="oa-a" href="dn439317(v=win.10).html">Quickstart: Using the Accounts Settings flyout pane</a></li><li><a class="oa-a oa-current" href="dn448944(v=win.10).html" aria-current="page">How to provide fingerprint (biometric) authentication</a></li><li><a class="oa-a" href="dn456355(v=win.10).html">How to authenticate with smart cards and virtual smart cards</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Managing user contacts and appointments</span></li><li><span class="oa-a oa-nolink">Wallet for Windows Phone Store apps</span></li></ul></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to provide fingerprint (biometric) authentication (XAML)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>You can enhance the security of your app by including a request for fingerprint (biometric) authentication when the user must consent to a particular action.</p>
+<p>For example, you can require fingerprint authentication before authorizing an in-app purchase, or access to restricted resources. Fingerprint authentication is managed using the <a href="https://msdn.microsoft.com/en-us/library/Dn279134" data-linktype="external"><strong>UserConsentVerifier</strong></a> class in the <a href="https://msdn.microsoft.com/en-us/library/Hh701356" data-linktype="external"><strong>Windows.Security.Credentials.UI</strong></a> namespace.</p>
+<h3 id="technologies">Technologies</h3>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/Hh701356" data-linktype="external"><strong>Windows.Security.Credentials.UI</strong></a></li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="check-the-device-for-a-fingerprint-reader">Check the device for a fingerprint reader</h3>
+<p>To find out whether the device has a fingerprint reader, call the <a href="https://msdn.microsoft.com/en-us/library/Dn279138" data-linktype="external"><strong>UserConsentVerifier.CheckAvailabilityAsync</strong></a> method. Even if a device supports fingerprint authentication, your app should still provide users with an option in Settings to enable or disable it. For more info about creating this setting, see <a href="hh770543(v=win.10).html" data-linktype="relative-path">Adding app settings</a>.</p>
+<p>The following example shows a method that checks to see if the current computer supports fingerprint authentication, and returns a message with the result.</p>
+<pre><code class="lang-csharp">public async System.Threading.Tasks.Task&lt;string&gt; CheckFingerprintAvailability()
+{
+    string returnMessage = "";
+
+    try
+    {
+        // Check the availability of fingerprint authentication.
+        var ucvAvailability = await Windows.Security.Credentials.UI.UserConsentVerifier.CheckAvailabilityAsync();
+
+        switch (ucvAvailability)
+        {
+            case Windows.Security.Credentials.UI.UserConsentVerifierAvailability.Available:
+                returnMessage = "Fingerprint verification is available.";
+                break;
+            case Windows.Security.Credentials.UI.UserConsentVerifierAvailability.DeviceBusy:
+                returnMessage = "Biometric device is busy.";
+                break;
+            case Windows.Security.Credentials.UI.UserConsentVerifierAvailability.DeviceNotPresent:
+                returnMessage = "No biometric device found.";
+                break;
+            case Windows.Security.Credentials.UI.UserConsentVerifierAvailability.DisabledByPolicy:
+                returnMessage = "Biometric verification is disabled by policy.";
+                break;
+            case Windows.Security.Credentials.UI.UserConsentVerifierAvailability.NotConfiguredForUser:
+                returnMessage = "The user has no fingerprints registered. Please add a fingerprint to the " +
+                                "fingerprint database and try again.";
+                break;
+            default:
+                returnMessage = "Fingerprints verification is currently unavailable.";
+                break;
+        }
+    }
+    catch (Exception ex)
+    {
+        returnMessage = "Fingerprint authentication availability check failed: " + ex.ToString();
+    }
+
+    return returnMessage;
+}
+</code></pre>
+<h3 id="request-user-consent-for-a-fingerprint-scan">Request user consent for a fingerprint scan</h3>
+<p>To request user consent from a fingerprint scan, call the <a href="https://msdn.microsoft.com/en-us/library/Dn279139" data-linktype="external"><strong>UserConsentVerifier.RequestVerificationAsync</strong></a> method. For fingerprint authentication to work, the user must have previously added a fingerprint "signature" to the fingerprint database.</p>
+<p>When you call the <a href="https://msdn.microsoft.com/en-us/library/Dn279139" data-linktype="external"><strong>UserConsentVerifier.RequestVerificationAsync</strong></a>, the user is presented with a modal dialog requesting a fingerprint scan. You can supply a message to the <strong>UserConsentVerifier.RequestVerificationAsync</strong> method that will be displayed to the user as part of the modal dialog, as shown in the following image.</p>
+<p><img src="images/dn448944.fingerprint(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h3 id="example-request-consent-and-return-authentication-result">Example: Request consent and return authentication result</h3>
+<p>Here is a method that requests fingerprint verification, and returns a message with the result.</p>
+<pre><code class="lang-csharp">private async System.Threading.Tasks.Task&lt;string&gt; RequestConsent(string userMessage)
+{
+    string returnMessage;
+
+    if (String.IsNullOrEmpty(userMessage))
+    {
+        userMessage = "Please provide fingerprint verification.";
+    }
+
+    try
+    {
+        // Request the logged on user's consent via fingerprint swipe.
+        var consentResult = await Windows.Security.Credentials.UI.UserConsentVerifier.RequestVerificationAsync(userMessage);
+
+        switch (consentResult)
+        {
+            case Windows.Security.Credentials.UI.UserConsentVerificationResult.Verified:
+                returnMessage = "Fingerprint verified.";
+                break;
+            case Windows.Security.Credentials.UI.UserConsentVerificationResult.DeviceBusy:
+                returnMessage = "Biometric device is busy.";
+                break;
+            case Windows.Security.Credentials.UI.UserConsentVerificationResult.DeviceNotPresent:
+                returnMessage = "No biometric device found.";
+                break;
+            case Windows.Security.Credentials.UI.UserConsentVerificationResult.DisabledByPolicy:
+                returnMessage = "Biometric verification is disabled by policy.";
+                break;
+            case Windows.Security.Credentials.UI.UserConsentVerificationResult.NotConfiguredForUser:
+                returnMessage = "The user has no fingerprints registered. Please add a fingerprint to the " +
+                                "fingerprint database and try again.";
+                break;
+            case Windows.Security.Credentials.UI.UserConsentVerificationResult.RetriesExhausted:
+                returnMessage = "There have been too many failed attempts. Fingerprint authentication canceled.";
+                break;
+            case Windows.Security.Credentials.UI.UserConsentVerificationResult.Canceled:
+                returnMessage = "Fingerprint authentication canceled.";
+                break;
+            default:
+                returnMessage = "Fingerprint authentication is currently unavailable.";
+                break;
+        }
+    }
+    catch (Exception ex)
+    {
+        returnMessage = "Fingerprint authentication failed: " + ex.ToString();
+    }
+
+    return returnMessage;
+}
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=303650" data-linktype="external">UserConsentVerifier sample</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn279134" data-linktype="external"><strong>UserConsentVerifier</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh701356" data-linktype="external"><strong>Windows.Security.Credentials.UI</strong></a></p>
+<p><a href="hh750301(v=win.10).html" data-linktype="relative-path">Authentication and User Identity</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn448944(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn448944(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn448944(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

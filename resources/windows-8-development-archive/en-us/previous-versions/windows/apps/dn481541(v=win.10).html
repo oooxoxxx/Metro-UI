@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work with shaders and shader resources - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a><span class="oa-sep">&rsaquo;</span><a href="dn481529(v=win.10).html">Get started developing a simple DirectX game for the Windows Store</a><span class="oa-sep">&rsaquo;</span><a href="dn481536(v=win.10).html">Use the Microsoft Visual Studio 2013 DirectX templates</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a><ul class="oa-lvl"><li><a class="oa-a" href="hh974581(v=win.10).html">Create your first Windows Runtime app using C# or Visual Basic</a></li><li><a class="oa-a" href="br211385(v=win.10).html">Create your first Windows Runtime app using JavaScript</a></li><li><a class="oa-a" href="hh974580(v=win.10).html">Create your first Windows Runtime app using C++</a></li><li><a class="oa-a oa-ancestor" href="br229580(v=win.10).html">Create your first Windows Store app using DirectX</a><ul class="oa-lvl"><li><a class="oa-a" href="hh465061(v=win.10).html">Prerequisites for developing a Windows Store app using DirectX</a></li><li><a class="oa-a oa-ancestor" href="dn481529(v=win.10).html">Get started developing a simple DirectX game for the Windows Store</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn481536(v=win.10).html">Use the Microsoft Visual Studio 2013 DirectX templates</a><ul class="oa-lvl"><li><a class="oa-a" href="dn481540(v=win.10).html">Work with the DirectX app template's device resources</a></li><li><a class="oa-a" href="dn481534(v=win.10).html">Understand the DirectX app template's rendering pipeline</a></li><li><a class="oa-a oa-current" href="dn481541(v=win.10).html" aria-current="page">Work with shaders and shader resources</a></li></ul></li><li><a class="oa-a" href="dn481538(v=win.10).html">Use the WDC DirectX game learning template</a></li></ul></li><li><a class="oa-a" href="hh465077(v=win.10).html">How to set up your DirectX Windows Store app to display a view</a></li><li><a class="oa-a" href="jj126138(v=win.10).html">Roadmap for Windows Store apps using DirectX and C++</a></li></ul></li><li><a class="oa-a" href="br211384(v=win.10).html">Build a Universal Windows 8 app</a></li><li><a class="oa-a" href="hh465051(v=win.10).html">Download, build, and run the Windows SDK samples</a></li></ul></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Work with shaders and shader resources</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>It's time to learn how to work with shaders and shader resources in developing your Microsoft DirectX game for Windows&nbsp;8. We've seen how the <strong>DirectX app</strong> template sets up the graphics device and resources, and perhaps you've even started modifying its pipeline. So now let's look at the pixel and vertex shaders that the template provides.</p>
+<p>If you aren't familiar with shader languages, a quick discussion is in order. Shaders are small, low-level programs that are compiled and run at specific stages in the graphics pipeline. Their specialty is very fast floating-point mathematical operations. The most common shader programs are:</p>
+<ul>
+<li><strong>Vertex shader</strong>—Executed for each vertex in a scene. This shader operates on vertex buffer elements provided to it by the calling app, and minimally results in a 4-component position vector that will be rasterized into a pixel position.</li>
+<li><strong>Pixel shader</strong>—Executed for each pixel in a render target. This shader receives rasterized coordinates from previous shader stages (in the simplest pipelines, this would be the vertex shader) and returns a color (or other 4-component value) for that pixel position, which is then written into a render target.</li>
+</ul>
+<p>The <strong>DirectX app</strong> template provides very basic examples of these two types of shaders as SimpleVertexShader.hlsl and SimplePixelShader.hlsl.</p>
+<p>Shader programs are written in Microsoft High Level Shader Language (HLSL).HLSL syntax looks a lot like C, but without the pointers. Shader programs must be very compact and efficient. If your shader compiles to too many instructions, it cannot be run and an error is returned.</p>
+<p>In Direct3D, shaders are not compiled at run time; they are always compiled to CSO files when the rest of the program is compiled. When you compile your app with Microsoft Visual Studio&nbsp;2013, the HLSL files are compiled to CSO (.cso) files that your app must load. Make sure you include these CSO files with your app when you package it; they are assets just like meshes and textures.</p>
+<h2 id="understand-hlsl-semantics">Understand HLSL semantics</h2>
+<p>It's important to take a moment to discuss HLSL semantics before we continue, because they are often a point of confusion for new Direct3D developers. HLSL semantics are strings that identify a value passed between the app and a shader program. Although they can be any of a variety of possible strings, the best practice is to use a string like <code>POSITION</code> or <code>COLOR</code> that indicates the usage. You assign these semantics when you are constructing a constant buffer or input layout. You can also append a number between 0 and 7 to the semantic so that you use separate registers for similar values. For example: COLOR0, COLOR1, COLOR2...</p>
+<p>Semantics that are prefixed with "SV_" are <em>system value</em> semantics that are written to by your shader program; your game itself (running on the CPU) cannot modify them. Typically, these semantics contain values that are inputs or outputs from another shader stage in the graphics pipeline, or that are generated entirely by the GPU.</p>
+<p>Additionally, <code>SV_</code> semantics have different behaviors when they are used to specify input to or output from a shader stage. For example, <code>SV_POSITION</code> (output) contains the vertex data transformed during the vertex shader stage, and <code>SV_POSITION</code> (<em>input</em>) contains the pixel position values interpolated during rasterization.</p>
+<p>Here are a few common HLSL semantics:</p>
+<ul>
+<li><code>POSITION</code>(<em>n</em>) for vertex buffer data. <code>SV_POSITION</code> provides a pixel position to the pixel shader and cannot be written by your game.</li>
+<li><code>NORMAL</code>(<em>n</em>) for normal data provided by the vertex buffer.</li>
+<li><code>TEXCOORD</code>(<em>n</em>) for texture UV coordinate data supplied to a shader.</li>
+<li><code>COLOR</code>(n) for RGBA color data supplied to a shader. Note that it is treated identically to coordinate data; the semantic simply helps you identify that it is color data.</li>
+<li><code>SV_Target</code>[n] for writing from a pixel shader to a target texture or other pixel buffer.</li>
+</ul>
+<p>We'll see some examples of HLSL semantics as we review the code from SimpleVertexShader.hlsl and SimplePixelShader.hlsl.</p>
+<h2 id="read-from-the-constant-buffers">Read from the constant buffers</h2>
+<p>Any shader can read from a constant buffer if that buffer is attached to its stage as a resource. In the <strong>DirectX app</strong>, only the vertex shader (SimpleVertexShader.hlsl) has a constant buffer available to it.</p>
+<p>The constant buffer is declared in two places: in the C++ code (ShaderStructures.h), and in the corresponding HLSL files that will access it (again, SimpleVertexShader.hlsl.)</p>
+<p>Here's how the constant buffer is declared in the C++ code.</p>
+<pre><code class="lang-cpp">// Constant buffer used to send model-view-projection (MVP) matrices to the vertex shader.
+    struct ModelViewProjectionConstantBuffer
+    {
+        DirectX::XMFLOAT4X4 model;
+        DirectX::XMFLOAT4X4 view;
+        DirectX::XMFLOAT4X4 projection;
+    };
+</code></pre>
+<p>When declaring the structure for the constant buffer in your C++ code, ensure that all of the data is correctly aligned along 16-byte boundaries. The easiest way to do this is to use <a href="https://msdn.microsoft.com/en-us/library/Hh437833" data-linktype="external">DirectXMath</a> types, like <strong>XMFLOAT4</strong> or <strong>XMFLOAT4X4</strong>, as seen in the example code. For more information about constant buffer alignment and packing, see <a href="https://msdn.microsoft.com/en-us/library/Bb509632" data-linktype="external">Packing Rules for Constant Variables</a>.</p>
+<p>Now, here's how the constant buffer is declared in the vertex shader HLSL.</p>
+<pre><code>// A constant buffer that stores the three basic column-major matrices for composing geometry.
+cbuffer ModelViewProjectionConstantBuffer : register(b0)
+{
+    matrix model;
+    matrix view;
+    matrix projection;
+};
+</code></pre>
+<p>All buffers—constant, texture, sampler, or other—must have a register defined so the GPU can access them. Each shader stage allows up to 15 constant buffers, and each buffer can hold up to 4,096 constant variables. The register-usage declaration syntax is as follows:</p>
+<ul>
+<li><strong>b</strong>*#*: A register for a constant buffer (<strong>cbuffer</strong>).</li>
+<li><strong>t</strong>*#*: A register for a texture buffer (<strong>tbuffer</strong>).</li>
+<li><strong>s</strong>*#*: A register for a sampler. (A sampler defines the lookup behavior for texels in the texture resource.)</li>
+</ul>
+<p>For example, the HLSL for a pixel shader might take a texture and a sampler as input with a declaration like this.</p>
+<pre><code>Texture2D simpleTexture : register(t0);
+SamplerState simpleSampler : register(s0);
+</code></pre>
+<h2 id="read-from-the-vertex-buffers">Read from the vertex buffers</h2>
+<p>The vertex buffer supplies the triangle data for the scene objects to the vertex shader(s). As with the constant buffer, the vertex buffer is first declared in the C++ code of the <strong>DirectX app</strong> template, using similar packing rules.</p>
+<pre><code class="lang-cpp">    // Used to send per-vertex data to the vertex shader.
+    struct VertexPositionColor
+    {
+        DirectX::XMFLOAT3 pos;
+        DirectX::XMFLOAT3 color;
+    };
+</code></pre>
+<p>However, there is no standard for the format of vertex data. The template provides a simple input layout that describes the format of a vertex to the vertex shader. If you add data to the vertex format when modifying the template code, be sure to update the input layout as well, or the shader will not be able to interpret it. For example, the original layout from the template is implemented like this.</p>
+<pre><code>static const D3D11_INPUT_ELEMENT_DESC vertexDesc [] =
+        {
+            { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+            { "COLOR", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0 }
+        };
+
+DX::ThrowIfFailed(
+            m_deviceResources-&gt;GetD3DDevice()-&gt;CreateInputLayout(
+                vertexDesc,
+                ARRAYSIZE(vertexDesc),
+                &amp;fileData[0],
+                fileData.size(),
+                &amp;m_inputLayout
+                )
+);
+</code></pre>
+<p>You might modify it to a vertex that's defined like this.</p>
+<pre><code class="lang-cpp">    // Used to send per-vertex data to the vertex shader.
+    struct VertexPositionColor
+    {
+        DirectX::XMFLOAT3 pos;
+        DirectX::XMFLOAT3 normal;
+  DirectX::XMFLOAT3 tangent;
+    };
+</code></pre>
+<p>In that case, you'd modify the input-layout definition like this.</p>
+<pre><code>static const D3D11_INPUT_ELEMENT_DESC vertexDesc [] =
+        {
+            { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+            { "NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+   { "TANGENT", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0 }
+        };
+
+DX::ThrowIfFailed(
+            m_deviceResources-&gt;GetD3DDevice()-&gt;CreateInputLayout(
+                vertexDesc,
+                ARRAYSIZE(vertexDesc),
+                &amp;fileData[0],
+                fileData.size(),
+                &amp;m_inputLayout
+                )
+);
+</code></pre>
+<p>Each of the input-layout element definitions is prefixed with a string, like "POSITION" or "NORMAL"—that is, a semantic. It's like a handle that helps the GPU identify that element when processing the vertex. Choose common, meaningful names for your vertex elements.</p>
+<p>Just as with the constant buffer, SimpleVertexBuffer.hlsl has a corresponding buffer defined for the incoming vertex element. Note how the semantics match between the input layout definition and this HLSL buffer declaration. However, <code>COLOR</code> has a "0" appended to it. It isn't necessary to add the 0 if you have only one <code>COLOR</code> element declared in the layout, but it's a good practice to append it to any more color elements you choose to add in the future.</p>
+<pre><code>struct VertexShaderInput
+{
+    float3 pos : POSITION;
+    float3 color : COLOR0;
+};
+</code></pre>
+<h2 id="pass-data-between-shaders">Pass data between shaders</h2>
+<p>Shaders take input types and return output types from their main functions upon execution. For the vertex shader in the template, the input type is the VertexShaderInput structure (defined in the previous section). Vertex shader input should always match the definition of the vertex buffer input layout.</p>
+<p>The vertex shader returns a PixelShaderInput structure, which must minimally contain the 4-component (float4) final vertex position. This position value must have the system value semantic, <code>SV_POSITION</code>, declared for it, so the GPU knows to rasterize that position to a pixel value. In the template, a color value is also returned and is interpolated between adjacent vertex color values during rasterization.</p>
+<pre><code>// Per-pixel color data passed through to the pixel shader as output from the vertex shader.
+struct PixelShaderInput
+{
+    float4 pos : SV_POSITION;
+    float3 color : COLOR0;
+};
+</code></pre>
+<h2 id="review-the-vertex-shader">Review the vertex shader</h2>
+<p>The template's vertex shader is very simple: take in a vertex (position and color), transform the position from model coordinates into perspective projected coordinates, and return it (along with the color) to the vertex shader. The color value is used to determine the interpolated pixel color value provided to the pixel shader. Interpolation is the default behavior when rasterizing output values, and is essential in particular for the correct processing of output vector data (light vectors, per-vertex normals and tangents, and others).</p>
+<pre><code>// Simple shader to do vertex processing on the GPU.
+PixelShaderInput main(VertexShaderInput input)
+{
+    PixelShaderInput output;
+    float4 pos = float4(input.pos, 1.0f);
+
+    // Transform the vertex position into projected space.
+    pos = mul(pos, model);
+    pos = mul(pos, view);
+    pos = mul(pos, projection);
+    output.pos = pos;
+
+    // Pass the color through without modification.
+    output.color = input.color;
+
+    return output;
+}
+</code></pre>
+<p>A more complex vertex shader, such as one that sets up an object's vertices for Phong shading, might look more like this.</p>
+<pre><code>// A constant buffer that stores the three basic column-major matrices for composing geometry.
+cbuffer ModelViewProjectionConstantBuffer : register(b0)
+{
+    matrix model;
+    matrix view;
+    matrix projection;
+};
+
+cbuffer LightConstantBuffer : register(b1)
+{
+    float4 lightPos;
+};
+
+struct VertexShaderInput
+{
+    float3 pos : POSITION;
+    float3 normal : NORMAL;
+};
+
+// Per-pixel color data passed through the pixel shader.
+
+struct PixelShaderInput
+{
+    float4 position : SV_POSITION; 
+    float3 outVec : POSITION0;
+    float3 outNormal : NORMAL0;
+    float3 outLightVec : POSITION1;
+};
+
+PixelShaderInput main(VertexShaderInput input)
+{
+    // Inefficient -- doing this only for instruction. Normally, you would
+ // premultiply them on the CPU and place them in the cbuffer.
+    matrix mvMatrix = mul(model, view);
+    matrix mvpMatrix = mul(mvMatrix, projection);
+
+    PixelShaderInput output;
+
+    float4 pos = float4(input.pos, 1.0f);
+    float4 normal = float4(input.normal, 1.0f);
+    float4 light = float4(lightPos.xyz, 1.0f);
+
+    // 
+    float4 eye = float4(0.0f, 0.0f, -2.0f, 1.0f);
+
+    // Transform the vertex position into projected space.
+    output.gl_Position = mul(pos, mvpMatrix);
+    output.outNormal = mul(normal, mvMatrix).xyz;
+    output.outVec = -(eye - mul(pos, mvMatrix)).xyz;
+    output.outLightVec = mul(light, mvMatrix).xyz;
+
+    return output;
+}
+</code></pre>
+<h2 id="review-the-pixel-shader">Review the pixel shader</h2>
+<p>The pixel shader (defined in SimplePixelShader.hlsl) is quite possibly the absolute minimum amount of code you can have in a viable pixel shader. It takes the interpolated pixel color data generated by rasterization and returns it as output, where it will be written to a render target. How boring!</p>
+<pre><code>// A pass-through function for the (interpolated) color data.
+float4 main(PixelShaderInput input) : SV_TARGET
+{
+    return float4(input.color, 1.0f);
+}
+</code></pre>
+<p>The important part is the <code>SV_TARGET</code> system-value semantic on the main function. It indicates that the output is to be written to the primary render target, which is the texture buffer supplied to the swap chain for display.</p>
+<p>An example of a more complex pixel shader to perform Phong shading might look like this.</p>
+<pre><code>cbuffer MaterialConstantBuffer : register(b2)
+{
+    float4 lightColor;
+    float4 Ka;
+    float4 Kd;
+    float4 Ks;
+    float4 shininess;
+};
+
+struct PixelShaderInput
+{
+    float4 position : SV_POSITION;
+    float3 outVec : POSITION0;
+    float3 normal : NORMAL0;
+    float3 light : POSITION1;
+};
+
+float4 main(PixelShaderInput input) : SV_TARGET
+{
+    float3 L = normalize(input.light);
+    float3 V = normalize(input.outVec);
+    float3 R = normalize(reflect(L, input.normal));
+
+    float4 diffuse = Ka + (lightColor * Kd * max(dot(input.normal, L), 0.0f));
+    diffuse = saturate(diffuse);
+
+    float4 specular = Ks * pow(max(dot(R, V), 0.0f), shininess.x - 50.0f);
+    specular = saturate(specular);
+
+    float4 finalColor = diffuse + specular;
+
+    return finalColor;
+}
+</code></pre>
+<p>In this extended example, the pixel shader takes its own constant buffers that contain light and material information. The input layout in the vertex shader would be expanded to include normal data, and the output from that vertex shader would include transformed vectors for the vertex, the light, and the vertex normal in the view coordinate system.</p>
+<p>If you have texture buffers and samplers with assigned registers (<strong>t</strong> and <strong>s</strong>, respectively), you can access them in the pixel shader also.</p>
+<pre><code>Texture2D simpleTexture : register(t0);
+SamplerState simpleSampler : register(s0);
+
+struct PixelShaderInput
+{
+    float4 pos : SV_POSITION;
+    float3 norm : NORMAL;
+    float2 tex : TEXCOORD0;
+};
+
+float4 SimplePixelShader(PixelShaderInput input) : SV_TARGET
+{
+    float3 lightDirection = normalize(float3(1, -1, 0));
+    float4 texelColor = simpleTexture.Sample(simpleSampler, input.tex);
+    float lightMagnitude = 0.8f * saturate(dot(input.norm, -lightDirection)) + 0.2f;
+    return texelColor * lightMagnitude;
+}
+</code></pre>
+<p>Shaders are very powerful tools that can be used to generate procedural resources like shadow maps or noise textures. In fact, advanced techniques require that you think of textures more abstractly, not as visual elements but as buffers. They hold data like height information, or other data that can be sampled in the final pixel shader pass or in that particular frame as part of a multi-stage effects pass. Multi-sampling is a powerful tool and the backbone of many modern visual effects.</p>
+<h2 id="next-steps">Next steps</h2>
+<p>Hopefully, you're comfortable with the <strong>DirectX app</strong> template at this point and are ready to start working on your project. Here are some links to help answer other questions you may have about Windows Store game development with DirectX and C++:</p>
+<ul>
+<li><a href="hh452744(v=win.10).html" data-linktype="relative-path">Developing games</a></li>
+<li><a href="dn481538(v=win.10).html" data-linktype="relative-path">Use the WDC DirectX game learning template</a></li>
+<li><a href="dn166876(v=win.10).html" data-linktype="relative-path">Prepare your Windows Store DirectX game programming environment</a></li>
+<li><a href="dn166877(v=win.10).html" data-linktype="relative-path">Use Visual Studio tools for DirectX game programming</a></li>
+<li><a href="dn166862(v=win.10).html" data-linktype="relative-path">Add Windows Store features for DirectX 11 games</a></li>
+<li><a href="hh465149(v=win.10).html" data-linktype="relative-path">DirectX game development and sample walkthroughs</a></li>
+<li><a href="hh452788(v=win.10).html" data-linktype="relative-path">Prepare your Windows game for publishing</a></li>
+<li><a href="dn263154(v=win.10).html" data-linktype="relative-path">Package your Windows Store DirectX game</a></li>
+<li><a href="dn194515(v=win.10).html" data-linktype="relative-path">Additional game programming resources</a></li>
+</ul>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="dn481536(v=win.10).html" data-linktype="relative-path">Use the Microsoft Visual Studio 2013 DirectX templates</a></p>
+<p><a href="dn481540(v=win.10).html" data-linktype="relative-path">Work with the DirectX app template's device resources</a></p>
+<p><a href="dn481534(v=win.10).html" data-linktype="relative-path">Understand the DirectX app template's rendering pipeline</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn481541(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn481541(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn481541(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

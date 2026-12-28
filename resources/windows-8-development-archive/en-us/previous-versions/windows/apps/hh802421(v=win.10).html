@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deriving keys - Deriving keys (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229562(v=win.10).html">Working with data and files</a><span class="oa-sep">&rsaquo;</span><span>Encrypting data and working with certificates</span><span class="oa-sep">&rsaquo;</span><a href="hh464985(v=win.10).html">Encrypting data and working with certificates</a><span class="oa-sep">&rsaquo;</span><a href="hh802431(v=win.10).html">Working with cryptographic keys</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a oa-ancestor" href="br229562(v=win.10).html">Working with data and files</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Data binding</span></li><li><span class="oa-a oa-nolink">Managing app data</span></li><li><span class="oa-a oa-nolink">Accessing data and files</span></li><li><span class="oa-a oa-nolink">Using JavaScript Object Notation (JSON)</span></li><li><span class="oa-a oa-nolink">Transferring a file from a network resource</span></li><li><span class="oa-a oa-nolink">Sharing and exchanging data</span></li><li><span class="oa-a oa-ancestor oa-nolink">Encrypting data and working with certificates</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh464985(v=win.10).html">Encrypting data and working with certificates</a><ul class="oa-lvl"><li><a class="oa-a" href="hh802425(v=win.10).html">Manipulating cryptographic data</a></li><li><a class="oa-a" href="hh802424(v=win.10).html">Hashing data</a></li><li><a class="oa-a oa-ancestor" href="hh802431(v=win.10).html">Working with cryptographic keys</a><ul class="oa-lvl"><li><a class="oa-a" href="hh802430(v=win.10).html">Using symmetric keys</a></li><li><a class="oa-a" href="hh802429(v=win.10).html">Using asymmetric keys</a></li><li><a class="oa-a oa-current" href="hh802421(v=win.10).html" aria-current="page">Deriving keys</a></li></ul></li><li><a class="oa-a" href="hh465034(v=win.10).html">Using the data protection API</a></li><li><a class="oa-a" href="hh465041(v=win.10).html">Working with certificates</a></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Deriving keys (XAML)</h1>
+<p>It is often necessary to derive additional keys from a shared secret. You can use the <a href="https://msdn.microsoft.com/en-us/library/BR241518" data-linktype="external"><strong>KeyDerivationAlgorithmProvider</strong></a> class and one of the following specialized methods in the <a href="https://msdn.microsoft.com/en-us/library/BR241524" data-linktype="external"><strong>KeyDerivationParameters</strong></a> class to derive keys.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR241525" data-linktype="external"><strong>BuildForPbkdf2</strong></a></td>
+<td>Creates a KeyDerivationParameters object for use in the password-based key derivation function 2 (PBKDF2).</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR241526" data-linktype="external"><strong>BuildForSP800108</strong></a></td>
+<td>Creates a KeyDerivationParameters object for use in a counter mode, hash-based message authentication code (HMAC) key derivation function.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/BR241527" data-linktype="external"><strong>BuildForSP80056a</strong></a></td>
+<td>Creates a KeyDerivationParameters object for use in the SP800-56A key derivation function.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>The following example shows how to use the <a href="https://msdn.microsoft.com/en-us/library/BR241525" data-linktype="external"><strong>BuildForPbkdf2</strong></a> method to derive a key.</p>
+<pre><code>using Windows.Security.Cryptography;
+using Windows.Security.Cryptography.Core;
+using Windows.Storage.Streams;
+
+namespace SampleKeyDerivationAlgorithm
+{
+    sealed partial class SampleKeyDerivationProviderApp : Application
+    {
+        public SampleKeyDerivationProviderApp()
+        {
+            // Initialize the Application.
+            this.InitializeComponent();
+
+            // Derive key material from a password-based key derivation function.
+            String strKdfAlgName = KeyDerivationAlgorithmNames.Pbkdf2Sha256;
+            UInt32 targetKeySize = 32;
+            UInt32 iterationCount = 10000;
+            IBuffer buffKeyMatl = this.SampleDeriveKeyMaterialPbkdf(
+                strKdfAlgName,
+                targetKeySize,
+                iterationCount);
+
+            // Create a key.
+            CryptographicKey key = this.SampleCreateKDFKey(
+                strKdfAlgName,
+                buffKeyMatl);
+        }
+
+        public IBuffer SampleDeriveKeyMaterialPbkdf(
+            String strAlgName,
+            UInt32 targetKeySize,
+            UInt32 iterationCount)
+        {
+
+            // Open the specified algorithm.
+            KeyDerivationAlgorithmProvider objKdfProv = KeyDerivationAlgorithmProvider.OpenAlgorithm(strAlgName);
+
+            // Demonstrate how to retrieve the algorithm name.
+            String strAlgUsed = objKdfProv.AlgorithmName;
+
+            // Create a buffer that contains the secret used during derivation.
+            String strSecret = "MyPassword";
+            IBuffer buffSecret = CryptographicBuffer.ConvertStringToBinary(strSecret, BinaryStringEncoding.Utf8);
+
+            // Create a random salt value.
+            IBuffer buffSalt = CryptographicBuffer.GenerateRandom(32);
+
+            // Create the derivation parameters.
+            KeyDerivationParameters pbkdf2Params = KeyDerivationParameters.BuildForPbkdf2(buffSalt, iterationCount);
+
+            // Create a key from the secret value.
+            CryptographicKey keyOriginal = objKdfProv.CreateKey(buffSecret);
+
+            // Derive a key based on the original key and the derivation parameters.
+            IBuffer keyMaterial = CryptographicEngine.DeriveKeyMaterial(
+                keyOriginal,
+                pbkdf2Params,
+                targetKeySize);
+
+            // Demonstrate checking the iteration count.
+            UInt32 iterationCountOut = pbkdf2Params.IterationCount;
+
+            // Demonstrate returning the derivation parameters to a buffer.
+            IBuffer buffParams = pbkdf2Params.KdfGenericBinary;
+
+            // return the KDF key material.
+            return keyMaterial;
+        }
+
+        public CryptographicKey SampleCreateKDFKey(
+            String strAlgName,
+            IBuffer buffKeyMaterial)
+        {
+            // Create a KeyDerivationAlgorithmProvider object and open the specified algorithm.
+            KeyDerivationAlgorithmProvider objKdfAlgProv = KeyDerivationAlgorithmProvider.OpenAlgorithm(strAlgName);
+
+            // Create a key by using the KDF parameters.
+            CryptographicKey key = objKdfAlgProv.CreateKey(buffKeyMaterial);
+
+            return key;
+        }
+    }
+}
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh802421(v=win.10).html" data-linktype="relative-path">Deriving keys</a></p>
+<p><a href="hh802430(v=win.10).html" data-linktype="relative-path">Using symmetric keys</a></p>
+<p><a href="hh802431(v=win.10).html" data-linktype="relative-path">Working with cryptographic keys</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh802421(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh802421(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh802421(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

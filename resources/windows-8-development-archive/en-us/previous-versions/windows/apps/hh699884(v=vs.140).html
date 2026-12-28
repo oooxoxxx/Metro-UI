@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using JavaScript - Using JavaScript in the Bing Maps Trip Optimizer sample - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><a href="hh441572(v=vs.140).html">Windows Runtime components</a><span class="oa-sep">&rsaquo;</span><a href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a oa-ancestor" href="hh441572(v=vs.140).html">Windows Runtime components</a><ul class="oa-lvl"><li><a class="oa-a" href="hh441569(v=vs.140).html">Creating Windows Runtime Components in C++</a></li><li><a class="oa-a" href="hh755833(v=vs.140).html">Walkthrough: Creating a basic Windows Runtime component in C++ and calling it from JavaScript or C#</a></li><li><a class="oa-a" href="br230301(v=vs.140).html">Creating Windows Runtime Components in C# and Visual Basic</a></li><li><a class="oa-a" href="hh779077(v=vs.140).html">Walkthrough: Creating a simple component in C# or Visual Basic and calling it from JavaScript</a></li><li><a class="oa-a oa-ancestor" href="hh699893(v=vs.140).html">Developing Bing Maps Trip Optimizer, a Windows Store app in JavaScript and C++</a><ul class="oa-lvl"><li><a class="oa-a" href="hh699889(v=vs.140).html">Overview</a></li><li><a class="oa-a oa-current" href="hh699884(v=vs.140).html" aria-current="page">Using JavaScript</a></li><li><a class="oa-a" href="hh699891(v=vs.140).html">Using C++</a></li><li><a class="oa-a" href="hh699886(v=vs.140).html">Interoperating between JavaScript and C++</a></li><li><a class="oa-a" href="hh924764(v=vs.140).html">Migrating existing code</a></li></ul></li><li><a class="oa-a" href="dn169426(v=vs.140).html">Raising Events in Windows Runtime Components</a></li></ul></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Using JavaScript in the Bing Maps Trip Optimizer sample</h1>
+
+					<p>&nbsp;</p>
+<p>The HTML and JavaScript portion of Bing Maps Trip Optimizer defines the user interface. The UI collects locations from the user and displays the shortest route among all locations on a Bing Maps AJAX control. This document describes how the JavaScript portion of the app is organized, and how the local context and the web context communicate with each other. It also describes some of the key migration points to keep in mind.</p>
+<p>The JavaScript portion uses standard CSS, HTML, and JavaScript to define the UI. This document doesn't explain these elements in detail. But it does explain the elements that make a JavaScript web app different from a JavaScript Windows 8.x Store app.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>The sample code that corresponds to this document is found in the <a href="https://go.microsoft.com/fwlink/?linkid=238189" data-linktype="external">Bing Maps trip optimizer sample</a>.</p>
+</div>
+<h2 id="in-this-article">In this article</h2>
+<ul>
+<li><p><a href="">The local context and the web context</a></p>
+</li>
+<li><p><a href="">Referencing the web context from the local context</a></p>
+</li>
+<li><p><a href="">Communication between contexts</a></p>
+</li>
+<li><p><a href="">Migration from ActiveX</a></p>
+</li>
+<li><p><a href="">Next steps</a></p>
+</li>
+</ul>
+<h2 id="the-local-context-and-the-web-context">The local context and the web context</h2>
+<p>A Windows 8.x Store app using JavaScript contains at least one HTML page. That page, and any other pages you include in the app itself, generally run in the app's local context. When you use an <strong>iframe</strong> to navigate to a remote page, that page runs in the web context and has limited access to your system. For more info about the different restrictions and features available to pages in the local and web contexts, see .<a href="">0902FD81-A27D-4098-A0D6-0CEFACE2278C</a></p>
+<p>Bing Maps Trip Optimizer separates the UI into two pairs of HTML, CSS, and JavaScript files. We felt that separating code that references the Windows Runtime from code that references the web made the app easier to maintain. The files default.html, default.css, and default.js reference the Windows Runtime—this includes the custom C++ Windows Runtime component—but do not access the web. default.html, default.css, and default.js represent the main page of the app. The files web.html, web.css, and web.js access the web, but do not access the Windows Runtime. The content of web.html is an inline frame of the local context.</p>
+<p>The following illustration shows the relationship between the local context and the web context. How these contexts communicate is discussed later in this document.</p>
+<p><img src="images/hh699884.1ebe69df-851a-4fa1-8d0c-bc1ec93a4d2f(vs.140).jpeg" alt="" data-linktype="relative-path"></p>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><img src="images/hh699884.s-e6f6a65cf14f462597b64ac058dbe1d0-system-media-system-caps-security(vs.140).jpeg" data-linktype="relative-path"> Security Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Maintaining web code in a separate module also helps increase the security of an app. When possible, validate data that you receive in the local context from the web context so that you can minimize the chance of security vulnerabilities such as buffer overrun.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="referencing-the-web-context-from-the-local-context">Referencing the web context from the local context</h2>
+<p>The <strong>body</strong> tag of the local context (default.html) defines an inline frame (<strong>iframe</strong>) tag that holds the web context (web.html).</p>
+<pre><code class="lang-html">&lt;iframe id="mapFrame" src="ms-appx-web:///html/web.html" style="position: absolute; left: 0px; width: 100%; top: 0px; height: 100%; overflow: hidden"&gt;&lt;/iframe&gt;
+</code></pre>
+<p>When you reference a code file in your JavaScript Windows 8.x Store app, it's important to use this syntax:</p>
+<p>src="ms-appx-web://&lt;package-name&gt;/&lt;file-name&gt;"</p>
+<p>You can omit the &lt;package-name&gt; part if the target file is part of the same package as the calling file. You can find the package name in the application manifest. To do so, in Visual Studio, open the package.appxmanifest file and choose the <strong>Packaging</strong> tab. For more information about the navigation features that are new to Windows 8.x Store apps written in JavaScript, see .<a href="">7657CFA0-C71F-44F2-AAA2-AF571CC3E31B</a></p>
+<h2 id="communication-between-contexts">Communication between contexts</h2>
+<p>The local context and the web context use cross-document messaging to communicate. Before the contexts can communicate, they must first register for messaging events. Both default.html and web.html specify an <strong>onLoad</strong> function for the <strong>onload</strong> property of the <strong>body</strong> tag. Both <strong>onLoad</strong> functions call the <a href="https://msdn.microsoft.com/en-us/library/Ff975245" data-linktype="external">addEventListener</a> method to listen to events of the type <strong>message</strong> and route those messages to the <strong>receiveMessage</strong> function. The following example shows the <strong>onLoad</strong> function for the local context.</p>
+<pre><code class="lang-javascript">function onLoad() {
+    "use strict";
+    window.addEventListener("message", receiveMessage, false);
+}
+</code></pre>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>Bing Maps Trip Optimizer uses cross-document messaging because one context can't directly access the DOM of another context.</p>
+</div>
+<p>After the contexts register for messaging events, they can use the <a href="https://go.microsoft.com/fwlink/p/?linkid=238137" data-linktype="external">postMessage</a> method to communicate. This method sends a cross-document message that's routed to the message event handler, the <strong>receiveMessage</strong> function, of the other context. Because cross-document messages are text-based, the app and web contexts use the <a href="https://msdn.microsoft.com/en-us/library/Cc836459" data-linktype="external">JSON.stringify</a> function to serialize messages into JSON text. When a context receives a message, it calls the <a href="https://msdn.microsoft.com/en-us/library/Cc836466" data-linktype="external">JSON.parse</a> function to deserialize the fields back from the JSON text.</p>
+<p>To illustrate how the contexts communicate, consider how the web context communicates to the local context to initialize the custom C++ Windows Runtime component. (Recall that the web context can't interact with the Windows Runtime component directly). The <strong>onLoad</strong> function that's defined in the web context, web.js, is called during initialization.</p>
+<p><strong>web.js</strong></p>
+<pre><code class="lang-javascript">// Called when the page loads.
+function onLoad() {
+    "use strict";
+    // Hook to main frame for incoming messages.
+    window.addEventListener("message", receiveMessage, false);
+
+    // Disable input.
+    disableElement(inputArea, true);
+
+    // Load the C++ component.
+    optimizerLoad();
+
+    // Load a default map.
+    Microsoft.Maps.loadModule('Microsoft.Maps.Overlays.Style', {
+        callback: function () {
+
+            map = new Microsoft.Maps.Map(document.getElementById("mapDiv"), {
+                mapTypeId: "r",
+                center: new Microsoft.Maps.Location(45.5, -80.5),
+                zoom: 4,
+                enableClickableLogo: false,
+                enableSearchLogo: false,
+                customizeOverlays: true,
+                showBreadcrumb: true
+            });
+        }
+    });
+
+    // Reset waypoints.
+    resetWaypoints();
+}
+</code></pre>
+<p>The <strong>onLoad</strong> function calls the <strong>optimizerLoad</strong> function. The <strong>optimizerLoad</strong> function communicates to the local context to initialize the C++ Windows Runtime component.</p>
+<p><strong>web.js</strong></p>
+<pre><code class="lang-javascript">function optimizerLoad() {
+    "use strict";
+    var message = { "invoke": "load" };
+    window.parent.postMessage(JSON.stringify(message), "*");
+}
+</code></pre>
+<p>We initiate the loading of the Windows Runtime component from the web context instead of directly from the local context to ensure that both contexts are loaded before the Windows Runtime component is created.</p>
+<p>The <strong>receiveMessage</strong> function in the local context parses the message and routes the call to the appropriate message handler. In this case, the <strong>invoke</strong> field of the deserialized JavaScript object is "load"; therefore, the local context calls the <strong>optimizerLoad</strong> function.</p>
+<p><strong>default.js</strong></p>
+<pre><code class="lang-javascript">function receiveMessage(message) {
+    "use strict";
+    // Verify event origin.
+    if (message.origin !== "ms-appx-web://microsoft.sdksamples.tripoptimizer.js") {
+        return;
+    }
+
+    var data = JSON.parse(message.data);
+    if (data.invoke === "load") {
+        optimizerLoad();
+    } else if (data.invoke === "optimizeTrip") {
+        optimizerOptimizeTrip(
+            data.locations,
+            data.travelMode,
+            data.optimize,
+            data.bingMapsKey,
+            data.alpha,
+            data.beta,
+            data.rho,
+            data.iterations,
+            data.parallel);
+    } else if (data.invoke === "cancel") {
+        optimizerCancel();
+    } else if (data.invoke === "alert") {
+            // Show message dialog.            
+            new Windows.UI.Popups.MessageDialog(data.message).showAsync().then();
+    }
+}
+</code></pre>
+<p>The details of the <strong>optimizerLoad</strong> function in the local context are explained in <a href="hh699886(v=vs.140).html" data-linktype="relative-path">Interoperating between JavaScript and C++ in the Bing Maps Trip Optimizer sample</a>.</p>
+<h2 id="migration-from-activex">Migration from ActiveX</h2>
+<p>For information about how we migrated from the ActiveX version of Bing Maps Trip Optimizer to a Windows 8.x Store app, see <a href="hh924764(v=vs.140).html" data-linktype="relative-path">Migrating existing code in the Bing Maps Trip Optimizer sample</a>.</p>
+<h2 id="next-steps">Next steps</h2>
+<p>Read <a href="hh699891(v=vs.140).html" data-linktype="relative-path">Using C++ in the Bing Maps Trip Optimizer sample</a> to learn how Bing Maps Trip Optimizer uses C++ to perform computationally intensive operations and thereby improve overall performance.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="">72CE58AA-D870-47B6-A25B-4EE5850D460A</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh699884(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh699884(v=vs.140)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh699884(v=vs.140).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

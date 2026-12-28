@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows Phone Runtime API - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="ff626516(v=vs.105).html">Windows Phone API reference</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a oa-ancestor" href="ff626516(v=vs.105).html">Windows Phone API reference</a><ul class="oa-lvl"><li><a class="oa-a" href="jj207211(v=vs.105).html">.NET API for Windows Phone</a></li><li><a class="oa-a" href="jj207198(v=vs.105).html">Win32 and COM API for Windows Phone 8</a></li><li><a class="oa-a oa-current" href="jj207212(v=vs.105).html" aria-current="page">Windows Phone Runtime API</a></li></ul></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Windows Phone Runtime API</h1>
+<p>July 21, 2014</p>
+<p><strong>Applies to:</strong> Windows Phone 8 and Windows Phone Silverlight 8.1 only</p>
+<p>&nbsp;</p>
+<p>This topic provides an overview of the Windows Phone Runtime API.</p>
+<p>This topic contains the following sections.</p>
+<ul>
+<li><a href="">Understanding the Windows Phone Runtime API documentation</a></li>
+<li><a href="">Windows Runtime API adopted from Windows&nbsp;8&nbsp;</a></li>
+<li><a href="">Phone additions to Windows Runtime API adopted from Windows&nbsp;8&nbsp;</a></li>
+<li><a href="">Phone-only Windows Phone Runtime API</a></li>
+<li>Related Topics</li>
+</ul>
+<p>&nbsp;</p>
+<h2 id="understanding-the-windows-phone-runtime-api-documentation">Understanding the Windows Phone Runtime API documentation</h2>
+<h3 id="how-to-identify-supported-api">How to identify supported API</h3>
+<p>When viewing the Windows Phone Runtime API documentation, check the <strong>Requirements</strong> section of each document to see whether the API is supported on Windows Phone. If the API is supported, you will see an entry in the Requirements table called <strong>Minimum supported phone</strong> and the value of this entry will indicate the minimum phone OS version that supports this API. If the API is not supported, there will be no Minimum supported phone entry in the Requirements section of the API.</p>
+<p>The following is an example of what the Requirements section looks like when an API is not supported. Notice there is no <strong>Minimum supported phone</strong> entry.</p>
+<p><img src="images/jj207212.api_screenshot_notimplementedapi(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p>The following is an example of what the Requirements section looks like when an API is supported on Windows Phone. Notice the <strong>Minimum supported phone</strong> entry.</p>
+<p><img src="images/jj207212.api_screenshot_implementedapi(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<h3 id="how-to-identify-api-that-are-not-implemented">How to identify API that are not implemented</h3>
+<p>Windows&nbsp;8 and Windows&nbsp;Phone&nbsp;8 share many APIs. Some of the API are supported, but not implemented on the phone. Calling the API that are not implemented will throw an exception. In Visual Studio, if you try to use an API that is not implemented, IntelliSense will indicate that the API is not implemented on the phone. The following is an example of what you will see when you activate IntelliSense for an API that is not implemented.</p>
+<p><img src="images/jj207212.api_screenshot_notimplintelli(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<p>We’ve also added a note to the remarks section of each API that we haven’t implemented on Windows&nbsp;Phone&nbsp;8. The following is an example of the remark you’ll see for an API that is not implemented on Windows&nbsp;Phone&nbsp;8.</p>
+<p><img src="images/jj207212.api_screenshot_notimplremark(en-us,vs.105).png" alt="" data-linktype="relative-path"></p>
+<h3 id="javascript-code-examples-target-windows8">JavaScript code examples target Windows&nbsp;8&nbsp;</h3>
+<p>Because this API documentation is shared with Windows&nbsp;8, you may see code examples written in JavaScript. JavaScript is not supported in Windows&nbsp;Phone&nbsp;8. You can use the C++, C# or VB code examples when available.</p>
+<h2 id="windows-runtime-api-adopted-from-windows8">Windows Runtime API adopted from Windows&nbsp;8&nbsp;</h2>
+<p>This section lists the subset of Windows Runtime APIs that have been adopted for Windows&nbsp;Phone&nbsp;8.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Namespace</p></th>
+<th><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Windows.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.isuspendingdeferral(v=VS.105)" data-linktype="external">ISuspendingDeferral</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.isuspendingeventargs(v=VS.105)" data-linktype="external">ISuspendingEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.isuspendingoperation(v=VS.105)" data-linktype="external">ISuspendingOperation</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.package(v=VS.105)" data-linktype="external">Package</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.packageid(v=VS.105)" data-linktype="external">PackageId</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.packageversion(v=VS.105)" data-linktype="external">PackageVersion</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.suspendingdeferral(v=VS.105)" data-linktype="external">SuspendingDeferral</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.suspendingeventargs(v=VS.105)" data-linktype="external">SuspendingEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.suspendingoperation(v=VS.105)" data-linktype="external">SuspendingOperation</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.activationkind(v=VS.105)" data-linktype="external">ActivationKind</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.applicationexecutionstate(v=VS.105)" data-linktype="external">ApplicationExecutionState</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.iactivatedeventargs(v=VS.105)" data-linktype="external">IActivatedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.ilaunchactivatedeventargs(v=VS.105)" data-linktype="external">ILaunchActivatedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.ipickerreturnedactivatedeventargs.htm(v=VS.105)" data-linktype="external">IPickerReturnedActivatedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.launchactivatedeventargs(v=VS.105)" data-linktype="external">LaunchActivatedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.pickerreturnedactivatedeventargs.htm(v=VS.105)" data-linktype="external">PickerReturnedActivatedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.splashscreen(v=VS.105)" data-linktype="external">SplashScreen</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.core.coreapplication(v=VS.105)" data-linktype="external">CoreApplication</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.core.coreapplicationview(v=VS.105)" data-linktype="external">CoreApplicationView</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.core.iframeworkview(v=VS.105)" data-linktype="external">IFrameworkView</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.core.iframeworkviewsource(v=VS.105)" data-linktype="external">IFrameworkViewSource</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.DataTransfer</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.datatransfer.datapackage(v=VS.105)" data-linktype="external">DataPackage</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.DataTransfer</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.datatransfer.datapackageoperation(v=VS.105)" data-linktype="external">DataPackageOperation</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.DataTransfer</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.datatransfer.datapackagepropertyset(v=VS.105)" data-linktype="external">DataPackagePropertySet</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.DataTransfer</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.datatransfer.datapackagepropertysetview(v=VS.105)" data-linktype="external">DataPackagePropertySetView</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.DataTransfer</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.datatransfer.datapackageview(v=VS.105)" data-linktype="external">DataPackageView</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.DataTransfer</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.datatransfer.dataproviderdeferral(v=VS.105)" data-linktype="external">DataProviderDeferral</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.DataTransfer</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.datatransfer.dataproviderhandler(v=VS.105)" data-linktype="external">DataProviderHandler</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.DataTransfer</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.datatransfer.dataproviderrequest(v=VS.105)" data-linktype="external">DataProviderRequest</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.DataTransfer</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.datatransfer.datarequest(v=VS.105)" data-linktype="external">DataRequest</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.DataTransfer</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.datatransfer.datarequestdeferral(v=VS.105)" data-linktype="external">DataRequestDeferral</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.DataTransfer</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.datatransfer.datarequestedeventargs(v=VS.105)" data-linktype="external">DataRequestedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.DataTransfer</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.datatransfer.datatransfermanager(v=VS.105)" data-linktype="external">DataTransferManager</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.DataTransfer</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.datatransfer.operationcompletedeventargs(v=VS.105)" data-linktype="external">OperationCompletedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.DataTransfer</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.datatransfer.targetapplicationchoseneventargs(v=VS.105)" data-linktype="external">TargetApplicationChosenEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.currentapp(v=VS.105)" data-linktype="external">CurrentApp</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.licensechangedeventhandler(v=VS.105)" data-linktype="external">LicenseChangedEventHandler</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.licenseinformation(v=VS.105)" data-linktype="external">LicenseInformation</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.listinginformation(v=VS.105)" data-linktype="external">ListingInformation</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.productlicense(v=VS.105)" data-linktype="external">ProductLicense</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.productlisting(v=VS.105)" data-linktype="external">ProductListing</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.producttype.htm(v=VS.105)" data-linktype="external">ProductType</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.civicaddress(v=VS.105)" data-linktype="external">CivicAddress</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.geocoordinate(v=VS.105)" data-linktype="external">Geocoordinate</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.geocoordinatesatellitedata.htm(v=VS.105)" data-linktype="external">GeocoordinateSatelliteData</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.geolocator(v=VS.105)" data-linktype="external">Geolocator</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.geoposition(v=VS.105)" data-linktype="external">Geoposition</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.positionaccuracy(v=VS.105)" data-linktype="external">PositionAccuracy</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.positionchangedeventargs(v=VS.105)" data-linktype="external">PositionChangedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.positionsource.htm(v=VS.105)" data-linktype="external">PositionSource</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.positionstatus(v=VS.105)" data-linktype="external">PositionStatus</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.statuschangedeventargs(v=VS.105)" data-linktype="external">StatusChangedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.input.keyboardcapabilities(v=VS.105)" data-linktype="external">KeyboardCapabilities</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.input.mousecapabilities(v=VS.105)" data-linktype="external">MouseCapabilities</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.input.mousedelta(v=VS.105)" data-linktype="external">MouseDelta</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.input.mousedevice(v=VS.105)" data-linktype="external">MouseDevice</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.input.mouseeventargs(v=VS.105)" data-linktype="external">MouseEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.input.pointerdevice(v=VS.105)" data-linktype="external">PointerDevice</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.input.pointerdevicetype(v=VS.105)" data-linktype="external">PointerDeviceType</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.input.pointerdeviceusage(v=VS.105)" data-linktype="external">PointerDeviceUsage</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.input.touchcapabilities(v=VS.105)" data-linktype="external">TouchCapabilities</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.accelerometer(v=VS.105)" data-linktype="external">Accelerometer</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.accelerometerreading(v=VS.105)" data-linktype="external">AccelerometerReading</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.accelerometerreadingchangedeventargs(v=VS.105)" data-linktype="external">AccelerometerReadingChangedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.accelerometershakeneventargs(v=VS.105)" data-linktype="external">AccelerometerShakenEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.compass(v=VS.105)" data-linktype="external">Compass</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.compassreading(v=VS.105)" data-linktype="external">CompassReading</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.compassreadingchangedeventargs(v=VS.105)" data-linktype="external">CompassReadingChangedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.gyrometer(v=VS.105)" data-linktype="external">Gyrometer</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.gyrometerreading(v=VS.105)" data-linktype="external">GyrometerReading</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.gyrometerreadingchangedeventargs(v=VS.105)" data-linktype="external">GyrometerReadingChangedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.inclinometer(v=VS.105)" data-linktype="external">Inclinometer</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.inclinometerreading(v=VS.105)" data-linktype="external">InclinometerReading</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.inclinometerreadingchangedeventargs(v=VS.105)" data-linktype="external">InclinometerReadingChangedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.orientationsensor(v=VS.105)" data-linktype="external">OrientationSensor</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.orientationsensorreading(v=VS.105)" data-linktype="external">OrientationSensorReading</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.orientationsensorreadingchangedeventargs(v=VS.105)" data-linktype="external">OrientationSensorReadingChangedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.sensorquaternion(v=VS.105)" data-linktype="external">SensorQuaternion</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Sensors</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.sensors.sensorrotationmatrix(v=VS.105)" data-linktype="external">SensorRotationMatrix</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.asyncactioncompletedhandler.htm(v=VS.105)" data-linktype="external">AsyncActionCompletedHandler</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.asyncactionprogresshandler%601.htm(v=VS.105)" data-linktype="external">AsyncActionProgressHandler</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.asyncactionwithprogresscompletedhandler%601.htm(v=VS.105)" data-linktype="external">AsyncActionWithProgressCompletedHandler</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.asyncoperationcompletedhandler%601.htm(v=VS.105)" data-linktype="external">AsyncOperationCompletedHandler</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.asyncoperationprogresshandler%602.htm(v=VS.105)" data-linktype="external">AsyncOperationProgressHandler</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.asyncoperationwithprogresscompletedhandler%602.htm(v=VS.105)" data-linktype="external">AsyncOperationWithProgressCompletedHandler</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.asyncstatus.htm(v=VS.105)" data-linktype="external">AsyncStatus</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.datetime.htm(v=VS.105)" data-linktype="external">DateTime</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.eventhandler%601.htm(v=VS.105)" data-linktype="external">EventHandler</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.eventregistrationtoken.htm(v=VS.105)" data-linktype="external">EventRegistrationToken</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.hresult.htm(v=VS.105)" data-linktype="external">HResult</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.iasyncaction.htm(v=VS.105)" data-linktype="external">IAsyncAction</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.iasyncactionwithprogress%601.htm(v=VS.105)" data-linktype="external">IAsyncActionWithProgress</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.iasyncinfo.htm(v=VS.105)" data-linktype="external">IAsyncInfo</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.iasyncoperation%601.htm(v=VS.105)" data-linktype="external">IAsyncOperation</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.iasyncoperationwithprogress%602.htm(v=VS.105)" data-linktype="external">IAsyncOperationWithProgress</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.iclosable.htm(v=VS.105)" data-linktype="external">IClosable</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.igetactivationfactory.htm(v=VS.105)" data-linktype="external">IGetActivationFactory</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.ipropertyvalue.htm(v=VS.105)" data-linktype="external">IPropertyValue</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.ireference%601.htm(v=VS.105)" data-linktype="external">IReference</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.ireferencearray%601.htm(v=VS.105)" data-linktype="external">IReferenceArray</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.iwwwformurldecoderentry.htm(v=VS.105)" data-linktype="external">IWwwFormUrlDecoderEntry</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.point.htm(v=VS.105)" data-linktype="external">Point</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.propertytype.htm(v=VS.105)" data-linktype="external">PropertyType</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.propertyvalue.htm(v=VS.105)" data-linktype="external">PropertyValue</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.rect.htm(v=VS.105)" data-linktype="external">Rect</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.size.htm(v=VS.105)" data-linktype="external">Size</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.timespan.htm(v=VS.105)" data-linktype="external">TimeSpan</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.typedeventhandler%602.htm(v=VS.105)" data-linktype="external">TypedEventHandler</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.uri.htm(v=VS.105)" data-linktype="external">Uri</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.wwwformurldecoder.htm(v=VS.105)" data-linktype="external">WwwFormUrlDecoder</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.collectionchange(v=VS.105)" data-linktype="external">CollectionChange</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.iiterable%601(v=VS.105)" data-linktype="external">IIterable&lt;(Of &lt;(T&gt;)&gt;)</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.iiterator%601(v=VS.105)" data-linktype="external">IIterator&lt;(Of &lt;(T&gt;)&gt;)</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.ikeyvaluepair%602(v=VS.105)" data-linktype="external">IKeyValuePair&lt;(Of &lt;(K, V&gt;)&gt;)</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.imap%602(v=VS.105)" data-linktype="external">IMap&lt;(Of &lt;(K, V&gt;)&gt;)</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.imapchangedeventargs%601(v=VS.105)" data-linktype="external">IMapChangedEventArgs&lt;(Of &lt;(K&gt;)&gt;)</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.imapview%602(v=VS.105)" data-linktype="external">IMapView&lt;(Of &lt;(K, V&gt;)&gt;)</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.iobservablemap%602(v=VS.105)" data-linktype="external">IObservableMap&lt;(Of &lt;(K, V&gt;)&gt;)</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.iobservablevector%601(v=VS.105)" data-linktype="external">IObservableVector&lt;(Of &lt;(T&gt;)&gt;)</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.ipropertyset(v=VS.105)" data-linktype="external">IPropertySet</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.ivector%601(v=VS.105)" data-linktype="external">IVector&lt;(Of &lt;(T&gt;)&gt;)</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.ivectorchangedeventargs(v=VS.105)" data-linktype="external">IVectorChangedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.ivectorview%601(v=VS.105)" data-linktype="external">IVectorView&lt;(Of &lt;(T&gt;)&gt;)</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.mapchangedeventhandler%602(v=VS.105)" data-linktype="external">MapChangedEventHandler&lt;(Of &lt;(K, V&gt;)&gt;)</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.propertyset(v=VS.105)" data-linktype="external">PropertySet</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Collections</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.collections.vectorchangedeventhandler%601(v=VS.105)" data-linktype="external">VectorChangedEventHandler&lt;(Of &lt;(T&gt;)&gt;)</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Diagnostics</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.diagnostics.erroroptions(v=VS.105)" data-linktype="external">ErrorOptions</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Diagnostics</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.diagnostics.ierrorreportingsettings(v=VS.105)" data-linktype="external">IErrorReportingSettings</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Diagnostics</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.diagnostics.runtimebrokererrorsettings(v=VS.105)" data-linktype="external">RuntimeBrokerErrorSettings</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.activatableattribute(v=VS.105)" data-linktype="external">ActivatableAttribute</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.allowmultipleattribute(v=VS.105)" data-linktype="external">AllowMultipleAttribute</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.attributetargets(v=VS.105)" data-linktype="external">AttributeTargets</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.attributeusageattribute(v=VS.105)" data-linktype="external">AttributeUsageAttribute</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.composableattribute(v=VS.105)" data-linktype="external">ComposableAttribute</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.compositiontype(v=VS.105)" data-linktype="external">CompositionType</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.defaultattribute(v=VS.105)" data-linktype="external">DefaultAttribute</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.defaultoverloadattribute(v=VS.105)" data-linktype="external">DefaultOverloadAttribute</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.dualapipartitionattribute(v=VS.105)" data-linktype="external">DualApiPartitionAttribute</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.exclusivetoattribute(v=VS.105)" data-linktype="external">ExclusiveToAttribute</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.gcpressureamount(v=VS.105)" data-linktype="external">GCPressureAmount</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.gcpressureattribute(v=VS.105)" data-linktype="external">GCPressureAttribute</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.guidattribute(v=VS.105)" data-linktype="external">GuidAttribute</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.hasvariantattribute(v=VS.105)" data-linktype="external">HasVariantAttribute</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.lengthisattribute(v=VS.105)" data-linktype="external">LengthIsAttribute</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.marshalingbehaviorattribute(v=VS.105)" data-linktype="external">MarshalingBehaviorAttribute</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.marshalingtype(v=VS.105)" data-linktype="external">MarshalingType</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.museattribute(v=VS.105)" data-linktype="external">MuseAttribute</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.overloadattribute(v=VS.105)" data-linktype="external">OverloadAttribute</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.overridableattribute(v=VS.105)" data-linktype="external">OverridableAttribute</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.protectedattribute(v=VS.105)" data-linktype="external">ProtectedAttribute</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.rangeattribute(v=VS.105)" data-linktype="external">RangeAttribute</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.staticattribute(v=VS.105)" data-linktype="external">StaticAttribute</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.threadingattribute(v=VS.105)" data-linktype="external">ThreadingAttribute</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.threadingmodel(v=VS.105)" data-linktype="external">ThreadingModel</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.variantattribute(v=VS.105)" data-linktype="external">VariantAttribute</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.versionattribute(v=VS.105)" data-linktype="external">VersionAttribute</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Foundation.Metadata</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.foundation.metadata.webhosthiddenattribute(v=VS.105)" data-linktype="external">WebHostHiddenAttribute</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Graphics.Display</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.graphics.display.displayorientations(v=VS.105)" data-linktype="external">DisplayOrientations</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Graphics.Display</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.graphics.display.displayproperties(v=VS.105)" data-linktype="external">DisplayProperties</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Graphics.Display</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.graphics.display.displaypropertieseventhandler(v=VS.105)" data-linktype="external">DisplayPropertiesEventHandler</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Graphics.Display</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.graphics.display.resolutionscale(v=VS.105)" data-linktype="external">ResolutionScale</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Management.Deployment</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.management.deployment.deploymentprogress(v=VS.105)" data-linktype="external">DeploymentProgress</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Management.Deployment</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.management.deployment.deploymentprogressstate(v=VS.105)" data-linktype="external">DeploymentProgressState</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Management.Deployment</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.management.deployment.packageinstallstate(v=VS.105)" data-linktype="external">PackageInstallState</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.endpointpair(v=VS.105)" data-linktype="external">EndpointPair</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.hostname(v=VS.105)" data-linktype="external">HostName</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.hostnamesortoptions(v=VS.105)" data-linktype="external">HostNameSortOptions</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.hostnametype(v=VS.105)" data-linktype="external">HostNameType</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.connectioncost(v=VS.105)" data-linktype="external">ConnectionCost</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.connectionprofile(v=VS.105)" data-linktype="external">ConnectionProfile</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.dataplanstatus(v=VS.105)" data-linktype="external">DataPlanStatus</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.dataplanusage(v=VS.105)" data-linktype="external">DataPlanUsage</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.datausage(v=VS.105)" data-linktype="external">DataUsage</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.ipinformation(v=VS.105)" data-linktype="external">IPInformation</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.lanidentifier(v=VS.105)" data-linktype="external">LanIdentifier</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.lanidentifierdata(v=VS.105)" data-linktype="external">LanIdentifierData</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.networkadapter(v=VS.105)" data-linktype="external">NetworkAdapter</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.networkauthenticationtype(v=VS.105)" data-linktype="external">NetworkAuthenticationType</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.networkconnectivitylevel(v=VS.105)" data-linktype="external">NetworkConnectivityLevel</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.networkcosttype(v=VS.105)" data-linktype="external">NetworkCostType</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.networkencryptiontype(v=VS.105)" data-linktype="external">NetworkEncryptionType</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.networkinformation(v=VS.105)" data-linktype="external">NetworkInformation</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.networkitem(v=VS.105)" data-linktype="external">NetworkItem</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.networksecuritysettings(v=VS.105)" data-linktype="external">NetworkSecuritySettings</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.networkstatuschangedeventhandler(v=VS.105)" data-linktype="external">NetworkStatusChangedEventHandler</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.networktypes(v=VS.105)" data-linktype="external">NetworkTypes</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.proxyconfiguration(v=VS.105)" data-linktype="external">ProxyConfiguration</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Connectivity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.connectivity.roamingstates(v=VS.105)" data-linktype="external">RoamingStates</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Proximity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.proximity.connectionrequestedeventargs(v=VS.105)" data-linktype="external">ConnectionRequestedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Proximity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.proximity.devicearrivedeventhandler(v=VS.105)" data-linktype="external">DeviceArrivedEventHandler</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Proximity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.proximity.devicedepartedeventhandler(v=VS.105)" data-linktype="external">DeviceDepartedEventHandler</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Proximity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.proximity.messagereceivedhandler(v=VS.105)" data-linktype="external">MessageReceivedHandler</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Proximity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.proximity.messagetransmittedhandler(v=VS.105)" data-linktype="external">MessageTransmittedHandler</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Proximity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.proximity.peerdiscoverytypes(v=VS.105)" data-linktype="external">PeerDiscoveryTypes</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Proximity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.proximity.peerfinder(v=VS.105)" data-linktype="external">PeerFinder</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Proximity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.proximity.peerinformation(v=VS.105)" data-linktype="external">PeerInformation</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Proximity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.proximity.proximitydevice(v=VS.105)" data-linktype="external">ProximityDevice</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Proximity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.proximity.proximitymessage(v=VS.105)" data-linktype="external">ProximityMessage</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Proximity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.proximity.triggeredconnectionstatechangedeventargs(v=VS.105)" data-linktype="external">TriggeredConnectionStateChangedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Proximity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.proximity.triggeredconnectstate(v=VS.105)" data-linktype="external">TriggeredConnectState</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.bandwidthstatistics(v=VS.105)" data-linktype="external">BandwidthStatistics</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.datagramsocket(v=VS.105)" data-linktype="external">DatagramSocket</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.datagramsocketcontrol(v=VS.105)" data-linktype="external">DatagramSocketControl</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.datagramsocketinformation(v=VS.105)" data-linktype="external">DatagramSocketInformation</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.datagramsocketmessagereceivedeventargs(v=VS.105)" data-linktype="external">DatagramSocketMessageReceivedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.roundtriptimestatistics(v=VS.105)" data-linktype="external">RoundTripTimeStatistics</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.socketerror(v=VS.105)" data-linktype="external">SocketError</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.socketerrorstatus(v=VS.105)" data-linktype="external">SocketErrorStatus</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.socketmessagetype(v=VS.105)" data-linktype="external">SocketMessageType</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.socketprotectionlevel(v=VS.105)" data-linktype="external">SocketProtectionLevel</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.socketqualityofservice(v=VS.105)" data-linktype="external">SocketQualityOfService</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.streamsocket(v=VS.105)" data-linktype="external">StreamSocket</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.streamsocketcontrol(v=VS.105)" data-linktype="external">StreamSocketControl</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.streamsocketinformation(v=VS.105)" data-linktype="external">StreamSocketInformation</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.streamsocketlistener(v=VS.105)" data-linktype="external">StreamSocketListener</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.streamsocketlistenerconnectionreceivedeventargs(v=VS.105)" data-linktype="external">StreamSocketListenerConnectionReceivedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.streamsocketlistenercontrol(v=VS.105)" data-linktype="external">StreamSocketListenerControl</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Sockets</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.sockets.streamsocketlistenerinformation(v=VS.105)" data-linktype="external">StreamSocketListenerInformation</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Security.Authentication.OnlineId</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.security.authentication.onlineid.credentialprompttype(v=VS.105)" data-linktype="external">CredentialPromptType</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Security.Authentication.OnlineId</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.security.authentication.onlineid.onlineidauthenticator(v=VS.105)" data-linktype="external">OnlineIdAuthenticator</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Security.Authentication.OnlineId</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.security.authentication.onlineid.onlineidserviceticket(v=VS.105)" data-linktype="external">OnlineIdServiceTicket</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Security.Authentication.OnlineId</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.security.authentication.onlineid.onlineidserviceticketrequest(v=VS.105)" data-linktype="external">OnlineIdServiceTicketRequest</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Security.Authentication.OnlineId</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.security.authentication.onlineid.signoutuseroperation(v=VS.105)" data-linktype="external">SignOutUserOperation</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Security.Authentication.OnlineId</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.security.authentication.onlineid.userauthenticationoperation(v=VS.105)" data-linktype="external">UserAuthenticationOperation</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Security.Authentication.OnlineId</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.security.authentication.onlineid.useridentity(v=VS.105)" data-linktype="external">UserIdentity</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.applicationdata(v=VS.105)" data-linktype="external">ApplicationData</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.applicationdatacontainer(v=VS.105)" data-linktype="external">ApplicationDataContainer</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.applicationdatacreatedisposition(v=VS.105)" data-linktype="external">ApplicationDataCreateDisposition</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.applicationdatalocality(v=VS.105)" data-linktype="external">ApplicationDataLocality</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.applicationdatasetversionhandler(v=VS.105)" data-linktype="external">ApplicationDataSetVersionHandler</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.creationcollisionoption(v=VS.105)" data-linktype="external">CreationCollisionOption</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileaccessmode(v=VS.105)" data-linktype="external">FileAccessMode</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileattributes(v=VS.105)" data-linktype="external">FileAttributes</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.istoragefile(v=VS.105)" data-linktype="external">IStorageFile</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.istoragefolder(v=VS.105)" data-linktype="external">IStorageFolder</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.istorageitem(v=VS.105)" data-linktype="external">IStorageItem</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.istorageitemproperties(v=VS.105)" data-linktype="external">IStorageItemProperties</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.istreamedfiledatarequest(v=VS.105)" data-linktype="external">IStreamedFileDataRequest</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.knownfolders(v=VS.105)" data-linktype="external">KnownFolders</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.namecollisionoption(v=VS.105)" data-linktype="external">NameCollisionOption</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.setversiondeferral(v=VS.105)" data-linktype="external">SetVersionDeferral</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.setversionrequest(v=VS.105)" data-linktype="external">SetVersionRequest</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.storagedeleteoption(v=VS.105)" data-linktype="external">StorageDeleteOption</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.storagefile(v=VS.105)" data-linktype="external">StorageFile</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.storagefolder(v=VS.105)" data-linktype="external">StorageFolder</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.storageitemtypes(v=VS.105)" data-linktype="external">StorageItemTypes</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.storagestreamtransaction(v=VS.105)" data-linktype="external">StorageStreamTransaction</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streamedfiledatarequest(v=VS.105)" data-linktype="external">StreamedFileDataRequest</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streamedfiledatarequestedhandler(v=VS.105)" data-linktype="external">StreamedFileDataRequestedHandler</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streamedfilefailuremode(v=VS.105)" data-linktype="external">StreamedFileFailureMode</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.FileProperties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileproperties.basicproperties(v=VS.105)" data-linktype="external">BasicProperties</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.FileProperties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileproperties.documentproperties(v=VS.105)" data-linktype="external">DocumentProperties</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.FileProperties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileproperties.imageproperties(v=VS.105)" data-linktype="external">ImageProperties</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.FileProperties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileproperties.istorageitemextraproperties(v=VS.105)" data-linktype="external">IStorageItemExtraProperties</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.FileProperties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileproperties.musicproperties(v=VS.105)" data-linktype="external">MusicProperties</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.FileProperties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileproperties.photoorientation(v=VS.105)" data-linktype="external">PhotoOrientation</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.FileProperties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileproperties.propertyprefetchoptions(v=VS.105)" data-linktype="external">PropertyPrefetchOptions</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.FileProperties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileproperties.storageitemcontentproperties(v=VS.105)" data-linktype="external">StorageItemContentProperties</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.FileProperties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileproperties.storageitemthumbnail(v=VS.105)" data-linktype="external">StorageItemThumbnail</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.FileProperties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileproperties.thumbnailmode(v=VS.105)" data-linktype="external">ThumbnailMode</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.FileProperties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileproperties.thumbnailoptions(v=VS.105)" data-linktype="external">ThumbnailOptions</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.FileProperties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileproperties.thumbnailtype(v=VS.105)" data-linktype="external">ThumbnailType</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.FileProperties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileproperties.videoorientation(v=VS.105)" data-linktype="external">VideoOrientation</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.FileProperties</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.fileproperties.videoproperties(v=VS.105)" data-linktype="external">VideoProperties</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Pickers</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.pickers.fileextensionvector(v=VS.105)" data-linktype="external">FileExtensionVector</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Pickers</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.pickers.fileopenpicker(v=VS.105)" data-linktype="external">FileOpenPicker</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Pickers</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.pickers.pickerlocationid(v=VS.105)" data-linktype="external">PickerLocationId</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Pickers</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.pickers.pickerviewmode(v=VS.105)" data-linktype="external">PickerViewMode</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Search</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.search.commonfilequery(v=VS.105)" data-linktype="external">CommonFileQuery</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Search</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.search.commonfolderquery(v=VS.105)" data-linktype="external">CommonFolderQuery</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Search</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.search.datestackoption(v=VS.105)" data-linktype="external">DateStackOption</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Search</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.search.folderdepth(v=VS.105)" data-linktype="external">FolderDepth</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Search</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.search.indexedstate(v=VS.105)" data-linktype="external">IndexedState</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Search</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.search.indexeroption(v=VS.105)" data-linktype="external">IndexerOption</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Search</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.search.istoragefolderqueryoperations(v=VS.105)" data-linktype="external">IStorageFolderQueryOperations</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Search</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.search.istoragequeryresultbase(v=VS.105)" data-linktype="external">IStorageQueryResultBase</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Search</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.search.queryoptions(v=VS.105)" data-linktype="external">QueryOptions</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Search</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.search.sortentry(v=VS.105)" data-linktype="external">SortEntry</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Search</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.search.storagefilequeryresult(v=VS.105)" data-linktype="external">StorageFileQueryResult</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Search</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.search.storagefolderqueryresult(v=VS.105)" data-linktype="external">StorageFolderQueryResult</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Search</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.search.storageitemqueryresult(v=VS.105)" data-linktype="external">StorageItemQueryResult</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.buffer(v=VS.105)" data-linktype="external">Buffer</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.byteorder(v=VS.105)" data-linktype="external">ByteOrder</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.datareader(v=VS.105)" data-linktype="external">DataReader</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.datareaderloadoperation(v=VS.105)" data-linktype="external">DataReaderLoadOperation</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.datawriter(v=VS.105)" data-linktype="external">DataWriter</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.datawriterstoreoperation(v=VS.105)" data-linktype="external">DataWriterStoreOperation</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.fileinputstream(v=VS.105)" data-linktype="external">FileInputStream</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.fileoutputstream(v=VS.105)" data-linktype="external">FileOutputStream</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.filerandomaccessstream(v=VS.105)" data-linktype="external">FileRandomAccessStream</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.ibuffer(v=VS.105)" data-linktype="external">IBuffer</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.ibufferfactory(v=VS.105)" data-linktype="external">IBufferFactory</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.icontenttypeprovider(v=VS.105)" data-linktype="external">IContentTypeProvider</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.idatareader(v=VS.105)" data-linktype="external">IDataReader</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.idatawriter(v=VS.105)" data-linktype="external">IDataWriter</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.iinputstream(v=VS.105)" data-linktype="external">IInputStream</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.iinputstreamreference(v=VS.105)" data-linktype="external">IInputStreamReference</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.inputstreamoptions(v=VS.105)" data-linktype="external">InputStreamOptions</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.ioutputstream(v=VS.105)" data-linktype="external">IOutputStream</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.irandomaccessstream(v=VS.105)" data-linktype="external">IRandomAccessStream</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.irandomaccessstreamreference(v=VS.105)" data-linktype="external">IRandomAccessStreamReference</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.irandomaccessstreamwithcontenttype(v=VS.105)" data-linktype="external">IRandomAccessStreamWithContentType</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.randomaccessstream(v=VS.105)" data-linktype="external">RandomAccessStream</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.randomaccessstreamreference(v=VS.105)" data-linktype="external">RandomAccessStreamReference</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage.Streams</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.streams.unicodeencoding(v=VS.105)" data-linktype="external">UnicodeEncoding</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.System</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.launcher(v=VS.105)" data-linktype="external">Launcher</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.System</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.launcheroptions(v=VS.105)" data-linktype="external">LauncherOptions</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.System</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.launcheruioptions(v=VS.105)" data-linktype="external">LauncherUIOptions</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.System</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.processorarchitecture(v=VS.105)" data-linktype="external">ProcessorArchitecture</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.System</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.virtualkey(v=VS.105)" data-linktype="external">VirtualKey</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.System</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.virtualkeymodifiers(v=VS.105)" data-linktype="external">VirtualKeyModifiers</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.System.Display</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.display.displayrequest(v=VS.105)" data-linktype="external">DisplayRequest</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.System.Threading</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.threading.threadpool(v=VS.105)" data-linktype="external">ThreadPool</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.System.Threading</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.threading.threadpooltimer(v=VS.105)" data-linktype="external">ThreadPoolTimer</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.System.Threading</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.threading.timerdestroyedhandler(v=VS.105)" data-linktype="external">TimerDestroyedHandler</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.System.Threading</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.threading.timerelapsedhandler(v=VS.105)" data-linktype="external">TimerElapsedHandler</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.System.Threading</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.threading.workitemhandler(v=VS.105)" data-linktype="external">WorkItemHandler</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.System.Threading</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.threading.workitemoptions(v=VS.105)" data-linktype="external">WorkItemOptions</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.System.Threading</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.threading.workitempriority(v=VS.105)" data-linktype="external">WorkItemPriority</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.System.Threading.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.threading.core.preallocatedworkitem(v=VS.105)" data-linktype="external">PreallocatedWorkItem</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.System.Threading.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.threading.core.signalhandler(v=VS.105)" data-linktype="external">SignalHandler</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.System.Threading.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.system.threading.core.signalnotifier(v=VS.105)" data-linktype="external">SignalNotifier</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.color.htm(v=VS.105)" data-linktype="external">Color</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.acceleratorkeyeventargs(v=VS.105)" data-linktype="external">AcceleratorKeyEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.automationproviderrequestedeventargs(v=VS.105)" data-linktype="external">AutomationProviderRequestedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.characterreceivedeventargs(v=VS.105)" data-linktype="external">CharacterReceivedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.coreacceleratorkeyeventtype(v=VS.105)" data-linktype="external">CoreAcceleratorKeyEventType</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.coreacceleratorkeys(v=VS.105)" data-linktype="external">CoreAcceleratorKeys</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corecursor(v=VS.105)" data-linktype="external">CoreCursor</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corecursortype(v=VS.105)" data-linktype="external">CoreCursorType</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.coredispatcher(v=VS.105)" data-linktype="external">CoreDispatcher</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.coredispatcherpriority(v=VS.105)" data-linktype="external">CoreDispatcherPriority</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corephysicalkeystatus(v=VS.105)" data-linktype="external">CorePhysicalKeyStatus</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.coreprocesseventsoption(v=VS.105)" data-linktype="external">CoreProcessEventsOption</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.coreproximityevaluation(v=VS.105)" data-linktype="external">CoreProximityEvaluation</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.coreproximityevaluationscore(v=VS.105)" data-linktype="external">CoreProximityEvaluationScore</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corevirtualkeystates(v=VS.105)" data-linktype="external">CoreVirtualKeyStates</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow(v=VS.105)" data-linktype="external">CoreWindow</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindowactivationstate(v=VS.105)" data-linktype="external">CoreWindowActivationState</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindoweventargs(v=VS.105)" data-linktype="external">CoreWindowEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindowflowdirection(v=VS.105)" data-linktype="external">CoreWindowFlowDirection</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindowresizemanager(v=VS.105)" data-linktype="external">CoreWindowResizeManager</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.dispatchedhandler(v=VS.105)" data-linktype="external">DispatchedHandler</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.icoreacceleratorkeys(v=VS.105)" data-linktype="external">ICoreAcceleratorKeys</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.icorewindow(v=VS.105)" data-linktype="external">ICoreWindow</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.icorewindoweventargs(v=VS.105)" data-linktype="external">ICoreWindowEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.idledispatchedhandler(v=VS.105)" data-linktype="external">IdleDispatchedHandler</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.idledispatchedhandlerargs(v=VS.105)" data-linktype="external">IdleDispatchedHandlerArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.iinitializewithcorewindow(v=VS.105)" data-linktype="external">IInitializeWithCoreWindow</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.inputenabledeventargs(v=VS.105)" data-linktype="external">InputEnabledEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.keyeventargs(v=VS.105)" data-linktype="external">KeyEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.pointereventargs(v=VS.105)" data-linktype="external">PointerEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.touchhittestingeventargs(v=VS.105)" data-linktype="external">TouchHitTestingEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.visibilitychangedeventargs(v=VS.105)" data-linktype="external">VisibilityChangedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.windowactivatedeventargs(v=VS.105)" data-linktype="external">WindowActivatedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.windowsizechangedeventargs(v=VS.105)" data-linktype="external">WindowSizeChangedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.crossslidethresholds(v=VS.105)" data-linktype="external">CrossSlideThresholds</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.crossslidingeventargs(v=VS.105)" data-linktype="external">CrossSlidingEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.crossslidingstate(v=VS.105)" data-linktype="external">CrossSlidingState</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.draggingeventargs(v=VS.105)" data-linktype="external">DraggingEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.draggingstate(v=VS.105)" data-linktype="external">DraggingState</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.edgegesture(v=VS.105)" data-linktype="external">EdgeGesture</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.edgegestureeventargs(v=VS.105)" data-linktype="external">EdgeGestureEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.edgegesturekind(v=VS.105)" data-linktype="external">EdgeGestureKind</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.gesturerecognizer(v=VS.105)" data-linktype="external">GestureRecognizer</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.gesturesettings(v=VS.105)" data-linktype="external">GestureSettings</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.holdingeventargs(v=VS.105)" data-linktype="external">HoldingEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.holdingstate(v=VS.105)" data-linktype="external">HoldingState</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.ipointerpointtransform(v=VS.105)" data-linktype="external">IPointerPointTransform</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.manipulationcompletedeventargs(v=VS.105)" data-linktype="external">ManipulationCompletedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.manipulationdelta(v=VS.105)" data-linktype="external">ManipulationDelta</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.manipulationinertiastartingeventargs(v=VS.105)" data-linktype="external">ManipulationInertiaStartingEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.manipulationstartedeventargs(v=VS.105)" data-linktype="external">ManipulationStartedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.manipulationupdatedeventargs(v=VS.105)" data-linktype="external">ManipulationUpdatedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.manipulationvelocities(v=VS.105)" data-linktype="external">ManipulationVelocities</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.mousewheelparameters(v=VS.105)" data-linktype="external">MouseWheelParameters</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.pointerpoint(v=VS.105)" data-linktype="external">PointerPoint</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.pointerpointproperties(v=VS.105)" data-linktype="external">PointerPointProperties</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.pointerupdatekind(v=VS.105)" data-linktype="external">PointerUpdateKind</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.pointervisualizationsettings(v=VS.105)" data-linktype="external">PointerVisualizationSettings</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.righttappedeventargs(v=VS.105)" data-linktype="external">RightTappedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.input.tappedeventargs(v=VS.105)" data-linktype="external">TappedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Popups</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.popups.placement(v=VS.105)" data-linktype="external">Placement</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.ViewManagement</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.viewmanagement.handpreference(v=VS.105)" data-linktype="external">HandPreference</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.ViewManagement</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.viewmanagement.inputpane(v=VS.105)" data-linktype="external">InputPane</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.ViewManagement</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.viewmanagement.inputpanevisibilityeventargs(v=VS.105)" data-linktype="external">InputPaneVisibilityEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.ViewManagement</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.viewmanagement.uielementtype(v=VS.105)" data-linktype="external">UIElementType</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.ViewManagement</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.viewmanagement.uisettings(v=VS.105)" data-linktype="external">UISettings</a></p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="phone-additions-to-windows-runtime-api-adopted-from-windows8">Phone additions to Windows Runtime API adopted from Windows&nbsp;8&nbsp;</h2>
+<p>This table lists the phone additions to Windows Runtime API adopted from Windows&nbsp;8.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Namespace</p></th>
+<th><p>Type/Member</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Windows.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.package.getthumbnailtoken.htm(v=VS.105)" data-linktype="external">PackageGetThumbnailToken()()()</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.package.installdate.htm(v=VS.105)" data-linktype="external">PackageInstallDate()()()</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.package.launch(system.string).htm(v=VS.105)" data-linktype="external">PackageLaunch(String)</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.packageid.author.htm(v=VS.105)" data-linktype="external">PackageIdAuthor()()()</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.packageid.productid.htm(v=VS.105)" data-linktype="external">PackageIdProductId()()()</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.ipickerreturnedactivatedeventargs.htm(v=VS.105)" data-linktype="external">IPickerReturnedActivatedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.ipickerreturnedactivatedeventargs.pickeroperationid.htm(v=VS.105)" data-linktype="external">IPickerReturnedActivatedEventArgsPickerOperationId()()()</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.pickerreturnedactivatedeventargs.htm(v=VS.105)" data-linktype="external">PickerReturnedActivatedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.pickerreturnedactivatedeventargs.kind.htm(v=VS.105)" data-linktype="external">PickerReturnedActivatedEventArgsKind()()()</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.pickerreturnedactivatedeventargs.pickeroperationid.htm(v=VS.105)" data-linktype="external">PickerReturnedActivatedEventArgsPickerOperationId()()()</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.pickerreturnedactivatedeventargs.previousexecutionstate.htm(v=VS.105)" data-linktype="external">PickerReturnedActivatedEventArgsPreviousExecutionState()()()</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Activation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.activation.pickerreturnedactivatedeventargs.splashscreen.htm(v=VS.105)" data-linktype="external">PickerReturnedActivatedEventArgsSplashScreen()()()</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.currentapp.loadlistinginformationbykeywordsasync(windows.foundation.collections.iiterable%601).htm(v=VS.105)" data-linktype="external">M:Windows.ApplicationModel.Store.CurrentApp.LoadListingInformationByKeywordsAsync(Windows.Foundation.Collections.IIterable`1)</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.currentapp.loadlistinginformationbyproductidsasync(windows.foundation.collections.iiterable%601).htm(v=VS.105)" data-linktype="external">M:Windows.ApplicationModel.Store.CurrentApp.LoadListingInformationByProductIdsAsync(Windows.Foundation.Collections.IIterable`1)</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.currentapp.reportproductfulfillment(system.string).htm(v=VS.105)" data-linktype="external">CurrentAppReportProductFulfillment(String)</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.productlicense.isconsumable.htm(v=VS.105)" data-linktype="external">ProductLicenseIsConsumable()()()</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.productlisting.description.htm(v=VS.105)" data-linktype="external">ProductListingDescription()()()</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.productlisting.imageuri.htm(v=VS.105)" data-linktype="external">ProductListingImageUri()()()</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.productlisting.keywords.htm(v=VS.105)" data-linktype="external">ProductListingKeywords()()()</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.productlisting.producttype.htm(v=VS.105)" data-linktype="external">ProductListingProductType()()()</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.productlisting.tag.htm(v=VS.105)" data-linktype="external">ProductListingTag()()()</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.ApplicationModel.Store</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.applicationmodel.store.producttype.htm(v=VS.105)" data-linktype="external">ProductType</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.geocoordinate.positionsource.htm(v=VS.105)" data-linktype="external">GeocoordinatePositionSource()()()</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.geocoordinate.satellitedata.htm(v=VS.105)" data-linktype="external">GeocoordinateSatelliteData()()()</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.geocoordinatesatellitedata.htm(v=VS.105)" data-linktype="external">GeocoordinateSatelliteData</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.geocoordinatesatellitedata.horizontaldilutionofprecision.htm(v=VS.105)" data-linktype="external">GeocoordinateSatelliteDataHorizontalDilutionOfPrecision()()()</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.geocoordinatesatellitedata.positiondilutionofprecision.htm(v=VS.105)" data-linktype="external">GeocoordinateSatelliteDataPositionDilutionOfPrecision()()()</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.geocoordinatesatellitedata.verticaldilutionofprecision.htm(v=VS.105)" data-linktype="external">GeocoordinateSatelliteDataVerticalDilutionOfPrecision()()()</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.geolocator.desiredaccuracyinmeters.htm(v=VS.105)" data-linktype="external">GeolocatorDesiredAccuracyInMeters()()()</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Devices.Geolocation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.devices.geolocation.positionsource.htm(v=VS.105)" data-linktype="external">PositionSource</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Networking.Proximity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.proximity.peerinformation.hostname.htm(v=VS.105)" data-linktype="external">PeerInformationHostName()()()</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Networking.Proximity</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.networking.proximity.peerinformation.servicename.htm(v=VS.105)" data-linktype="external">PeerInformationServiceName()()()</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.knownfolders.cameraroll.htm(v=VS.105)" data-linktype="external">KnownFoldersCameraRoll()()()</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.knownfolders.savedpictures.htm(v=VS.105)" data-linktype="external">KnownFoldersSavedPictures()()()</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.pickers.fileopenpicker.picksinglefileasync(v=VS.105)" data-linktype="external">FileOpenPicker..::.PickSingleFileAsync</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.pickers.fileopenpicker.picksinglefileasync(system.string).htm(v=VS.105)" data-linktype="external">FileOpenPickerPickSingleFileAsync(String)</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Storage</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.storage.pickers.fileopenpicker.resumepicksinglefileasync.htm(v=VS.105)" data-linktype="external">FileOpenPickerResumePickSingleFileAsync()()()</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.iskeyboardinputenabled.htm(v=VS.105)" data-linktype="external">CoreWindowIsKeyboardInputEnabled()()()</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.ui.core.corewindow.keyboardinputbuffer.htm(v=VS.105)" data-linktype="external">CoreWindowKeyboardInputBuffer()()()</a></p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="phone-only-windows-phone-runtime-api">Phone-only Windows Phone Runtime API</h2>
+<p>This table lists the set of Windows Phone Runtime API that we’ve added specifically for the phone, including API for speech, VoIP and other phone-oriented features.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Namespace</p></th>
+<th><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Windows.Phone.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.applicationmodel.applicationprofile.htm(v=VS.105)" data-linktype="external">ApplicationProfile</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.ApplicationModel</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.applicationmodel.applicationprofilemodes.htm(v=VS.105)" data-linktype="external">ApplicationProfileModes</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Devices.Notification</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.devices.notification.vibrationdevice.htm(v=VS.105)" data-linktype="external">VibrationDevice</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Devices.Power</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.devices.power.battery.htm(v=VS.105)" data-linktype="external">Battery</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Graphics.Interop</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.graphics.interop.idrawingsurfacebackgroundcontentprovider.htm(v=VS.105)" data-linktype="external">IDrawingSurfaceBackgroundContentProvider</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Graphics.Interop</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.graphics.interop.idrawingsurfacecontentprovider.htm(v=VS.105)" data-linktype="external">IDrawingSurfaceContentProvider</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Input.Interop</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.input.interop.drawingsurfacemanipulationhost.htm(v=VS.105)" data-linktype="external">DrawingSurfaceManipulationHost</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Input.Interop</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.input.interop.idrawingsurfacemanipulationhandler.htm(v=VS.105)" data-linktype="external">IDrawingSurfaceManipulationHandler</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Management.Deployment</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.management.deployment.installationmanager.htm(v=VS.105)" data-linktype="external">InstallationManager</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Management.Deployment</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.management.deployment.packageinstallresult.htm(v=VS.105)" data-linktype="external">PackageInstallResult</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.audiovideocapturedevice.htm(v=VS.105)" data-linktype="external">AudioVideoCaptureDevice</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.autofocusparameters.htm(v=VS.105)" data-linktype="external">AutoFocusParameters</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.autofocusrange.htm(v=VS.105)" data-linktype="external">AutoFocusRange</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.cameracaptureaudioformat.htm(v=VS.105)" data-linktype="external">CameraCaptureAudioFormat</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.cameracaptureframe.htm(v=VS.105)" data-linktype="external">CameraCaptureFrame</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.cameracapturepropertyrange.htm(v=VS.105)" data-linktype="external">CameraCapturePropertyRange</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.cameracapturesequence.htm(v=VS.105)" data-linktype="external">CameraCaptureSequence</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.cameracapturevideoformat.htm(v=VS.105)" data-linktype="external">CameraCaptureVideoFormat</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.camerafocusstatus.htm(v=VS.105)" data-linktype="external">CameraFocusStatus</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.camerascenemode.htm(v=VS.105)" data-linktype="external">CameraSceneMode</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.camerasensorlocation.htm(v=VS.105)" data-linktype="external">CameraSensorLocation</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.capturefailedeventargs.htm(v=VS.105)" data-linktype="external">CaptureFailedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.flashstate.htm(v=VS.105)" data-linktype="external">FlashState</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.focusilluminationmode.htm(v=VS.105)" data-linktype="external">FocusIlluminationMode</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.frameacquiredeventargs.htm(v=VS.105)" data-linktype="external">FrameAcquiredEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.h264encoderlevel.htm(v=VS.105)" data-linktype="external">H264EncoderLevel</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.h264encoderprofile.htm(v=VS.105)" data-linktype="external">H264EncoderProfile</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.icameracapturedevice.htm(v=VS.105)" data-linktype="external">ICameraCaptureDevice</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.knowncameraaudiovideoproperties.htm(v=VS.105)" data-linktype="external">KnownCameraAudioVideoProperties</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.knowncamerageneralproperties.htm(v=VS.105)" data-linktype="external">KnownCameraGeneralProperties</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.knowncameraphotoproperties.htm(v=VS.105)" data-linktype="external">KnownCameraPhotoProperties</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.photocapturedevice.htm(v=VS.105)" data-linktype="external">PhotoCaptureDevice</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.vendorspecificdataeventargs.htm(v=VS.105)" data-linktype="external">VendorSpecificDataEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.videotorchmode.htm(v=VS.105)" data-linktype="external">VideoTorchMode</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Media.Capture</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.capture.whitebalancepreset.htm(v=VS.105)" data-linktype="external">WhiteBalancePreset</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Media.Devices</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.devices.audioroutingendpoint.htm(v=VS.105)" data-linktype="external">AudioRoutingEndpoint</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Media.Devices</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.devices.audioroutingmanager.htm(v=VS.105)" data-linktype="external">AudioRoutingManager</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Media.Devices</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.media.devices.availableaudioroutingendpoints.htm(v=VS.105)" data-linktype="external">AvailableAudioRoutingEndpoints</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Networking.NetworkOperators</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.networking.networkoperators.interceptedsmsmessage.htm(v=VS.105)" data-linktype="external">InterceptedSmsMessage</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Networking.NetworkOperators</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.networking.networkoperators.smsinterceptor.htm(v=VS.105)" data-linktype="external">SmsInterceptor</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Networking.Voip</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.networking.voip.callanswereventargs.htm(v=VS.105)" data-linktype="external">CallAnswerEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Networking.Voip</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.networking.voip.callrejecteventargs.htm(v=VS.105)" data-linktype="external">CallRejectEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Networking.Voip</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.networking.voip.callstatechangeeventargs.htm(v=VS.105)" data-linktype="external">CallStateChangeEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Networking.Voip</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.networking.voip.mutechangeeventargs.htm(v=VS.105)" data-linktype="external">MuteChangeEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Networking.Voip</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.networking.voip.voipcallcoordinator.htm(v=VS.105)" data-linktype="external">VoipCallCoordinator</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Networking.Voip</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.networking.voip.voipcallmedia.htm(v=VS.105)" data-linktype="external">VoipCallMedia</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Networking.Voip</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.networking.voip.voipcallrejectreason.htm(v=VS.105)" data-linktype="external">VoipCallRejectReason</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Networking.Voip</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.networking.voip.voipcallstate.htm(v=VS.105)" data-linktype="external">VoipCallState</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Networking.Voip</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.networking.voip.voipphonecall.htm(v=VS.105)" data-linktype="external">VoipPhoneCall</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.PersonalInformation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.contactaddress.htm(v=VS.105)" data-linktype="external">ContactAddress</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.PersonalInformation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.contactchangerecord.htm(v=VS.105)" data-linktype="external">ContactChangeRecord</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.PersonalInformation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.contactchangetype.htm(v=VS.105)" data-linktype="external">ContactChangeType</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.PersonalInformation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.contactinformation.htm(v=VS.105)" data-linktype="external">ContactInformation</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.PersonalInformation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.contactqueryoptions.htm(v=VS.105)" data-linktype="external">ContactQueryOptions</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.PersonalInformation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.contactqueryresult.htm(v=VS.105)" data-linktype="external">ContactQueryResult</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.PersonalInformation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.contactqueryresultordering.htm(v=VS.105)" data-linktype="external">ContactQueryResultOrdering</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.PersonalInformation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.contactstore.htm(v=VS.105)" data-linktype="external">ContactStore</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.PersonalInformation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.contactstoreapplicationaccessmode.htm(v=VS.105)" data-linktype="external">ContactStoreApplicationAccessMode</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.PersonalInformation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.contactstoresystemaccessmode.htm(v=VS.105)" data-linktype="external">ContactStoreSystemAccessMode</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.PersonalInformation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.icontactinformation.htm(v=VS.105)" data-linktype="external">IContactInformation</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.PersonalInformation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.knowncontactproperties.htm(v=VS.105)" data-linktype="external">KnownContactProperties</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.PersonalInformation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.storedcontact.htm(v=VS.105)" data-linktype="external">StoredContact</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.PersonalInformation</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.vcardformat.htm(v=VS.105)" data-linktype="external">VCardFormat</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.PersonalInformation.Provisioning</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.provisioning.contactpartnerprovisioningmanager.htm(v=VS.105)" data-linktype="external">ContactPartnerProvisioningManager</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.PersonalInformation.Provisioning</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.personalinformation.provisioning.messagepartnerprovisioningmanager.htm(v=VS.105)" data-linktype="external">MessagePartnerProvisioningManager</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.installedspeechrecognizers.htm(v=VS.105)" data-linktype="external">InstalledSpeechRecognizers</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.semanticproperty.htm(v=VS.105)" data-linktype="external">SemanticProperty</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechaudioproblemoccurredeventargs.htm(v=VS.105)" data-linktype="external">SpeechAudioProblemOccurredEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechgrammar.htm(v=VS.105)" data-linktype="external">SpeechGrammar</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechgrammarprobability.htm(v=VS.105)" data-linktype="external">SpeechGrammarProbability</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechgrammarset.htm(v=VS.105)" data-linktype="external">SpeechGrammarSet</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechpredefinedgrammar.htm(v=VS.105)" data-linktype="external">SpeechPredefinedGrammar</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechrecognitionaudioproblem.htm(v=VS.105)" data-linktype="external">SpeechRecognitionAudioProblem</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechrecognitionconfidence.htm(v=VS.105)" data-linktype="external">SpeechRecognitionConfidence</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechrecognitionresult.htm(v=VS.105)" data-linktype="external">SpeechRecognitionResult</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechrecognitionresultdetail.htm(v=VS.105)" data-linktype="external">SpeechRecognitionResultDetail</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechrecognitionuiresult.htm(v=VS.105)" data-linktype="external">SpeechRecognitionUIResult</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechrecognitionuistatus.htm(v=VS.105)" data-linktype="external">SpeechRecognitionUIStatus</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechrecognizer.htm(v=VS.105)" data-linktype="external">SpeechRecognizer</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechrecognizeraudiocapturestate.htm(v=VS.105)" data-linktype="external">SpeechRecognizerAudioCaptureState</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechrecognizeraudiocapturestatechangedeventargs.htm(v=VS.105)" data-linktype="external">SpeechRecognizerAudioCaptureStateChangedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechrecognizerinformation.htm(v=VS.105)" data-linktype="external">SpeechRecognizerInformation</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechrecognizersettings.htm(v=VS.105)" data-linktype="external">SpeechRecognizerSettings</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechrecognizerui.htm(v=VS.105)" data-linktype="external">SpeechRecognizerUI</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Speech.Recognition</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.recognition.speechrecognizeruisettings.htm(v=VS.105)" data-linktype="external">SpeechRecognizerUISettings</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Speech.Synthesis</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.synthesis.installedvoices.htm(v=VS.105)" data-linktype="external">InstalledVoices</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Speech.Synthesis</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.synthesis.speechbookmarkreachedeventargs.htm(v=VS.105)" data-linktype="external">SpeechBookmarkReachedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Speech.Synthesis</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.synthesis.speechstartedeventargs.htm(v=VS.105)" data-linktype="external">SpeechStartedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Speech.Synthesis</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.synthesis.speechsynthesizer.htm(v=VS.105)" data-linktype="external">SpeechSynthesizer</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Speech.Synthesis</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.synthesis.voicegender.htm(v=VS.105)" data-linktype="external">VoiceGender</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Speech.Synthesis</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.synthesis.voiceinformation.htm(v=VS.105)" data-linktype="external">VoiceInformation</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Speech.VoiceCommands</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.voicecommands.voicecommandservice.htm(v=VS.105)" data-linktype="external">VoiceCommandService</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.Speech.VoiceCommands</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.speech.voicecommands.voicecommandset.htm(v=VS.105)" data-linktype="external">VoiceCommandSet</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.Storage.SharedAccess</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.storage.sharedaccess.sharedstorageaccessmanager.htm(v=VS.105)" data-linktype="external">SharedStorageAccessManager</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.System</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.system.systemprotection.htm(v=VS.105)" data-linktype="external">SystemProtection</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.System.Analytics</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.system.analytics.hostinformation.htm(v=VS.105)" data-linktype="external">HostInformation</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.System.Memory</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.system.memory.memorymanager.htm(v=VS.105)" data-linktype="external">MemoryManager</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.System.Power</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.system.power.powermanager.htm(v=VS.105)" data-linktype="external">PowerManager</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.System.Power</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.system.power.powersavingmode.htm(v=VS.105)" data-linktype="external">PowerSavingMode</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.System.Profile</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.system.profile.retailmode.htm(v=VS.105)" data-linktype="external">RetailMode</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.System.UserProfile</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.system.userprofile.lockscreen.htm(v=VS.105)" data-linktype="external">LockScreen</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.System.UserProfile</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.system.userprofile.lockscreenmanager.htm(v=VS.105)" data-linktype="external">LockScreenManager</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.System.UserProfile</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.system.userprofile.lockscreenrequestresult.htm(v=VS.105)" data-linktype="external">LockScreenRequestResult</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.System.UserProfile.GameServices.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.system.userprofile.gameservices.core.gameservice.htm(v=VS.105)" data-linktype="external">GameService</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.System.UserProfile.GameServices.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.system.userprofile.gameservices.core.gameservicegameoutcome.htm(v=VS.105)" data-linktype="external">GameServiceGameOutcome</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.System.UserProfile.GameServices.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.system.userprofile.gameservices.core.gameservicepropertycollection.htm(v=VS.105)" data-linktype="external">GameServicePropertyCollection</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.System.UserProfile.GameServices.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.system.userprofile.gameservices.core.gameservicescorekind.htm(v=VS.105)" data-linktype="external">GameServiceScoreKind</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.ui.core.coreinputscope.htm(v=VS.105)" data-linktype="external">CoreInputScope</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.ui.core.coreselectionchangedeventargs.htm(v=VS.105)" data-linktype="external">CoreSelectionChangedEventArgs</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.ui.core.coretextchangedeventargs.htm(v=VS.105)" data-linktype="external">CoreTextChangedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.UI.Core</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.ui.core.keyboardinputbuffer.htm(v=VS.105)" data-linktype="external">KeyboardInputBuffer</a></p></td>
+</tr>
+<tr class="even">
+<td><p>Windows.Phone.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.ui.input.backpressedeventargs.htm(v=VS.105)" data-linktype="external">BackPressedEventArgs</a></p></td>
+</tr>
+<tr class="odd">
+<td><p>Windows.Phone.UI.Input</p></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/windows.phone.ui.input.hardwarebuttons.htm(v=VS.105)" data-linktype="external">HardwareButtons</a></p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">See Also</h2>
+<h4 id="other-resources">Other Resources</h4>
+<p><a href="ff626516(v=vs.105).html" data-linktype="relative-path">Windows Phone API reference</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj207212(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj207212(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj207212(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

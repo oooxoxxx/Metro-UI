@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URI schemes - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750302(v=win.10).html">Platform basics</a><span class="oa-sep">&rsaquo;</span><span>App resources and localization</span><span class="oa-sep">&rsaquo;</span><a href="hh710212(v=win.10).html">App resources and localization</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750302(v=win.10).html">Platform basics</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App capability declarations</span></li><li><span class="oa-a oa-nolink">App contracts and extensions</span></li><li><span class="oa-a oa-ancestor oa-nolink">App resources and localization</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh710212(v=win.10).html">App resources and localization</a><ul class="oa-lvl"><li><a class="oa-a" href="jj552947(v=win.10).html">Resource Management System</a></li><li><a class="oa-a oa-current" href="jj655406(v=win.10).html" aria-current="page">URI schemes</a></li><li><a class="oa-a" href="jj673578(v=win.10).html">Language matching</a></li><li><a class="oa-a" href="jj236471(v=win.10).html">NumeralSystem values</a></li><li><a class="oa-a" href="dn263115(v=win.10).html">International fonts</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">App data storage</span></li><li><span class="oa-a oa-nolink">File access and permissions</span></li></ul></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>URI schemes</h1>
+<p>You can use URI (Uniform Resource Identifier) schemes to refer to app files that come from the app's package, data folders, or resources.</p>
+<h2 id="ms-appx-web">ms-appx(-web)</h2>
+<p>Use the ms-appx and ms-appx-web schemes to refer to app files that come from the app's package (see <a href="hh464929(v=win.10).html" data-linktype="relative-path">App packages and deployment</a>). Such files are typically static images, data, code, and layout files. The ms-appx-web scheme references these same files, but in the web compartment. See <a href="hh781229(v=win.10).html" data-linktype="external">How to load file resources</a> for common usage.</p>
+<h3 id="scheme-name">Scheme name</h3>
+<p>The URI scheme name is the string "ms-appx"</p>
+<pre><code>ms-appx://
+</code></pre>
+<p>or "ms-appx-web".</p>
+<pre><code>ms-appx-web://
+</code></pre>
+<p>The scheme name follows typical URI rules (<a href="https://go.microsoft.com/fwlink/p/?linkid=263444" data-linktype="external">RFC 3986</a>) for normalization and resource retrieval for schemes. The scheme name is US-ASCII case insensitive and the normalized form of the scheme name is lowercase.</p>
+<h3 id="hierarchical-part">Hierarchical Part</h3>
+<p>This URI scheme defines its hierarchical part per <a href="https://go.microsoft.com/fwlink/p/?linkid=263444" data-linktype="external">RFC 3986</a> as the authority and path components of the URI:</p>
+<pre><code>URI         = scheme ":" hier-part [ "?" query ] [ "#" fragment ]
+hier-part   = "//" authority path-abempty
+            / path-absolute
+            / path-rootless
+            / path-empty
+</code></pre>
+<h3 id="authority">Authority</h3>
+<p>The authority is a US-ASCII case insensitive identifier of the entity that owns the files.</p>
+<p>The URI or IRI (Internationalized resource identifier) authority for the ms-appx(-web) scheme is the package identity name (see <a href="hh464929(v=win.10).html" data-linktype="relative-path">App packages and deployment</a>) that is defined in the package manifest. It is therefore limited in both the IRI and URI form to the set of characters allowed in a package identity name. The package name is limited to those in the current running app's package dependency graph.</p>
+<pre><code>ms-appx://Contoso.MyApp/
+ms-appx-web://Contoso.MyApp/
+</code></pre>
+<p>If any other characters are given in the authority, then retrieval and comparison fail.</p>
+<p>The value for the authority, when the given authority is blank, is the currently running app's package:</p>
+<pre><code>ms-appx:///
+ms-appx-web:///
+</code></pre>
+<p>The normal form for the authority is the package identity name in lowercase, according to US-ASCII case insensitivity. For example,</p>
+<pre><code>document.location // Returns ms-appx://contoso.myapp/default.html
+</code></pre>
+<p>Thus, during retrieval of the resource, the authority can be lowercase or uppercase, but either way it refers to the same resource.</p>
+<p><strong>User Info and Port</strong></p>
+<p>The ms-appx scheme, unlike other popular schemes, does not define a user info or port component. Since "@" and ":" are not allowed as valid authority values, lookup will fail if they are included. Each of the following fails:</p>
+<pre><code>// Examples of schemes that fail:
+ms-appx://john@contoso.myapp/default.html
+ms-appx://john:password@contoso.myapp/default.html
+ms-appx://contoso.myapp:8080/default.html
+ms-appx://john:password@contoso.myapp:8080/default.html
+</code></pre>
+<h3 id="path">Path</h3>
+<p>The path component matches the generic <a href="https://go.microsoft.com/fwlink/p/?linkid=263444" data-linktype="external">RFC 3986</a> syntax and supports non-ASCII characters in IRIs.</p>
+<p>The path component defines the logical or physical file path of a file. That file is in a folder associated with the installed location of the app package, for an app specified by the authority.</p>
+<p>The path component may define a logical, rather than physical, resource. In this case the actual resource returned during retrieval is determined by using content negotiation at runtime. This determination is based on the current state of the system, to identify the most appropriate resource. If the path component instead refers to a physical file path and not a logical one, the physical file asset is retrieved without any content negotiation.</p>
+<p>For example, the app's languages, the system's display settings, and the user's contrast settings may be taken into account when determining the actual resource value to be retrieved:</p>
+<pre><code>ms-appx://contoso.myapp/images/logo.png
+</code></pre>
+<p>The above may actually retrieve a file within the Contoso.myapp package named</p>
+<pre><code>images/fr-FR/logo.scale-100_contrast-white.png
+</code></pre>
+<p>You may refer directly to the physical image as well if necessary:</p>
+<pre><code>&lt;img src="/images/fr-FR/logo.scale-100_contrast-white.png" /&gt;
+</code></pre>
+<p>See <a href="hh781229(v=win.10).html" data-linktype="external">How to load file resources</a> for an introduction to commonly used values.</p>
+<p>The path component of ms-appx(-web) is, like generic URIs, case sensitive. However, when the underlying file system by which the resource is accessed is case insensitive, such as for NTFS, the retrieval of the resource is done case-insensitively.</p>
+<p>The normalized form of the URI maintains case and percent-decodes <a href="https://go.microsoft.com/fwlink/p/?linkid=263444" data-linktype="external">RFC 3986</a> unreserved characters.</p>
+<p>The characters "?", "#", "/", "*", and '”' (the double-quote character) must be percent-encoded in a path to represent data such as a file or folder names. All percent-encoded characters are decoded before retrieval. Thus to retrieve a file named Hello#World.html, use</p>
+<pre><code>ms-appx:///Hello%23World.html
+</code></pre>
+<h3 id="query">Query</h3>
+<p>Query parameters are ignored during retrieval of resources. The normalized form of query parameters maintains case. Query parameters are not ignored during comparison.</p>
+<p>Developers of particular components layered above this URI parsing may choose to use the query parameters as they see fit. For example, the app host may retrieve a particular HTML file while ignoring the query parameters. But, the code running in the page may still use the query parameters as state to render something specific on the page.</p>
+<h3 id="fragment">Fragment</h3>
+<p>The fragment component is ignored by the scheme-specific processing of URIs. During resource retrieval and comparison, the fragment component has no bearing. However, layers above specific implementation may interpret the fragment to retrieve a secondary resource.</p>
+<p>For example, the app host may process ms-appx URIs, where a navigation goes to a ms-appx: URI and scrolls to an anchor point identified by the fragment, but the specific URLMon implementation of ms-appx: is responsible only for retrieving the HTML page, ignoring the fragment.</p>
+<h3 id="comparison">Comparison</h3>
+<p>Comparison occurs byte for byte after normalization of all IRI components.</p>
+<h2 id="ms-appdata">ms-appdata</h2>
+<p>Use the ms-appdata scheme to refer to app files that come from the app's local, roaming, and temporary data folders. See <a href="hh781229(v=win.10).html" data-linktype="external">How to load file resources</a> for common usage, and <a href="hh464917(v=win.10).html" data-linktype="relative-path">Accessing app data with the Windows Runtime</a> for more on app data.</p>
+<h3 id="scheme-name-1">Scheme name</h3>
+<p>The URI scheme name is the string "ms-appdata".</p>
+<pre><code>ms-appdata://
+</code></pre>
+<p>The URI scheme follows typical IRI rules for normalization and resource retrieval for schemes. The scheme name is US-ASCII case insensitive, and the normalized form of the scheme name is lowercase.</p>
+<h3 id="hierarchical-part-1">Hierarchical Part</h3>
+<p>This URI scheme defines its hierarchical part per <a href="https://go.microsoft.com/fwlink/p/?linkid=263444" data-linktype="external">RFC 3986</a> as the authority and path components of the URI:</p>
+<pre><code>URI         = scheme ":" hier-part [ "?" query ] [ "#" fragment ]
+hier-part   = "//" authority path-abempty
+            / path-absolute
+            / path-rootless
+            / path-empty
+</code></pre>
+<h3 id="authority-1">Authority</h3>
+<p>The authority for the ms-appdata URI is the package identity name (see <a href="hh464929(v=win.10).html" data-linktype="relative-path">App packages and deployment</a>) defined in the package manifest. The package name is limited to the current running app's package.</p>
+<pre><code>ms-appdata://Contoso.MyApp/
+</code></pre>
+<p>If any other characters are given in the authority, then retrieval and comparison fail.</p>
+<p>The value for the authority, when the given authority is blank, is the currently running app's package:</p>
+<pre><code>ms-appdata:///
+</code></pre>
+<p>The normal form for the authority is the package identity name in lowercase, according to US-ASCII case insensitivity.</p>
+<p><strong>User Info and Port</strong></p>
+<p>The ms-appdata scheme, unlike other popular schemes, does not define a user info or port component. Since "@" and ":" are not allowed as valid authority values, lookup will fail if they are included. Each of the following fails:</p>
+<pre><code>// Examples of schemes that fail:
+ms-appdata://john@contoso.myapp/local/data.xml
+ms-appdata://john:password@contoso.myapp/local/data.xml
+ms-appdata://contoso.myapp:8080/local/data.xml
+ms-appdata://john:password@contoso.myapp:8080/local/data.xml
+</code></pre>
+<h3 id="path-1">Path</h3>
+<p>Within the <a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>Windows.Storage.ApplicationData</strong></a> location are three reserved folders for local, roaming, and temporary state storage. The ms-appdata scheme allows access to files and folders in those locations. The first segment of the path component must specify the particular folder in the following fashion. Thus the "path-empty" form of "hier-part" is not legal.</p>
+<p>Local folder:</p>
+<pre><code>ms-appdata:///local/
+</code></pre>
+<p>Temporary folder:</p>
+<pre><code>ms-appdata:///temp/
+</code></pre>
+<p>Roaming folder:</p>
+<pre><code>ms-appdata:///roaming/
+</code></pre>
+<p>The path component of ms-appdata is, like generic URIs, case sensitive. However, when the underlying file system by which the resource is accessed is case insensitive, such as for NTFS, the retrieval of the resource is done case-insensitively.</p>
+<p>The normalized form of the URI maintains case and percent-decodes <a href="https://go.microsoft.com/fwlink/p/?linkid=263444" data-linktype="external">RFC 3986</a> unreserved characters.</p>
+<p>The characters "?", "#", "/", "*", and '”' (the double-quote character) must be percent-encoded in a path to represent data such as a file or folder names. All percent-encoded characters are decoded before retrieval. Thus to retrieve a file named Hello#World.xml, use</p>
+<pre><code>ms-appdata:///Hello%23World.xml
+</code></pre>
+<p>Retrieval of the resource and identification of the top level path segment are handled after normalization of dots (".././b/c"). Therefore, URIs cannot dot themselves out of one of the reserved folders. Thus, the following URI s not allowed:</p>
+<pre><code>ms-appdata:///local/../hello/logo.png
+</code></pre>
+<p>but this URI is allowed:</p>
+<pre><code>ms-appdata:///local/../roaming/logo.png
+</code></pre>
+<h3 id="query-1">Query</h3>
+<p>Query parameters are ignored during retrieval of resources. The normalized form of the query parameters maintains case. Query parameters are not ignored during comparison.</p>
+<p>Developers of particular components layered above this URI parsing may choose to use the query parameters as they see fit. For example, the app host may retrieve a particular image while ignoring the query parameters, but the code running in the page may use the query parameters as state to render something specific on the page.</p>
+<h3 id="fragment-1">Fragment</h3>
+<p>The fragment component is ignored by the scheme-specific processing of URIs. During resource retrieval and comparison, the fragment component has no bearing. However, layers above specific implementation may interpret the fragment to retrieve a secondary resource.</p>
+<h2 id="ms-resource">ms-resource</h2>
+<p>Use the ms-resource scheme to refer to app resources, which are typically string resources. This scheme is typically used in conjunction with the <a href="https://msdn.microsoft.com/en-us/library/BR206022" data-linktype="external"><strong>Windows.ApplicationModel.Resources</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR225039" data-linktype="external"><strong>Windows.ApplicationModel.Resources.Core</strong></a>, or <a href="br229779(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Resources</strong></a> APIs to do lookup of resources in PRI files (see <a href="jj552947(v=win.10).html" data-linktype="relative-path">Resource Management System</a>). See <a href="hh465248(v=win.10).html" data-linktype="external">How to load string resources</a> for common usage patterns.</p>
+<h3 id="scheme-name-2">Scheme name</h3>
+<p>The URI scheme name is the string "ms-resource".</p>
+<pre><code>ms-resource://
+</code></pre>
+<p>The URI scheme follows typical URI rules for normalization and resource retrieval for schemes. The scheme name is US-ASCII case insensitive and the normalized form of the scheme is lowercase.</p>
+<h3 id="hierarchical-part-2">Hierarchical Part</h3>
+<p>This URI scheme defines its hierarchical part per <a href="https://go.microsoft.com/fwlink/p/?linkid=263444" data-linktype="external">RFC 3986</a> as the authority and path components of the URI:</p>
+<pre><code>URI         = scheme ":" hier-part [ "?" query ] [ "#" fragment ]
+hier-part   = "//" authority path-abempty
+            / path-absolute
+            / path-rootless
+            / path-empty
+</code></pre>
+<h3 id="authority-2">Authority</h3>
+<p>The authority for the ms-resource URI is the top-level resource map defined in the PRI, which typically corresponds to the package identity name (see <a href="hh464929(v=win.10).html" data-linktype="relative-path">App packages and deployment</a>) defined in the package manifest. For Windows Store apps, the resource map name is limited to the names in the current running app's package dependency graph.</p>
+<pre><code>ms-resource://Contoso.MyApp/
+ms-resource://Microsoft.WinJS.1.0/
+</code></pre>
+<p>If any other characters are given in the authority, retrieval and comparison fail.</p>
+<p>The value for the hostname, when the given hostname is blank, is the case sensitive package name of the currently running app:</p>
+<pre><code>ms-resource:///
+</code></pre>
+<p>The authority is case sensitive and the normalized form maintains its case. Lookup of a resource, however, does so case-insensitively.</p>
+<p><strong>User Info and Port</strong></p>
+<p>The ms-resource scheme, unlike other popular schemes, does not define a user info or port component. Since "@" and ":" are not allowed as valid authority values, lookup will fail if they are included. Each of the following fails:</p>
+<pre><code>// Examples of schemes that fail:
+ms-resource://john@contoso.myapp/Resources/String1
+ms-resource://john:password@contoso.myapp/Resources/String1
+ms-resource://contoso.myapp:8080/Resources/String1
+ms-resource://john:password@contoso.myapp:8080/Resources/String1
+</code></pre>
+<h3 id="path-2">Path</h3>
+<p>The path identifies the hierarchical location of the <a href="https://msdn.microsoft.com/en-us/library/BR206089" data-linktype="external"><strong>ResourceMap</strong></a> subtree (see <a href="jj552947(v=win.10).html" data-linktype="relative-path">Resource Management System</a>) and the <a href="https://msdn.microsoft.com/en-us/library/BR206042" data-linktype="external"><strong>NamedResource</strong></a> within it. Typically, this corresponds to the filename (excluding extension) of the resource file and the name of the resource within it. For example, for a file named resources.resjson that contains</p>
+<pre><code>{
+    "String1" : "Hello World"
+}
+</code></pre>
+<p>the following ms-resource URI can be used:</p>
+<pre><code>ms-resource:///resources/String1
+</code></pre>
+<p>The path component of ms-resource is, like generic URIs, case sensitive. However, the underlying retrieval does a <a href="https://msdn.microsoft.com/en-us/library/BR224628" data-linktype="external"><strong>CompareStringOrdinal</strong></a> with <em>ignoreCase</em> set as true case insensitive retrieval.</p>
+<p>The normalized form of the URI maintains case.</p>
+<p>The characters "?", "#", "/", "*", and '”' (the double-quote character) must be percent-encoded in a path to represent data such as a file or folder names. All percent-encoded characters are decoded before retrieval. Thus to retrieve a file named Hello#World.xml, use</p>
+<pre><code>ms-appdata:///Hello%23World.xml
+</code></pre>
+<h3 id="query-2">Query</h3>
+<p>Query parameters are not ignored during comparison. Query parameters are compared case sensitively. Query parameters are ignored during retrieval of resources.</p>
+<p>Developers of particular components layered above this URI parsing may choose to use the query parameters as they see fit.</p>
+<h3 id="fragment-2">Fragment</h3>
+<p>The fragment component is ignored by the scheme-specific processing of URIs. During resource retrieval and comparison, the fragment component has no bearing. However, layers above specific implementation may interpret the fragment to retrieve a secondary resource.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=263444" data-linktype="external">RFC 3986: Uniform Resource Identifier (URI): Generic Syntax</a></p>
+<p><a href="hh781229(v=win.10).html" data-linktype="external">How to load file resources</a></p>
+<p><a href="hh465248(v=win.10).html" data-linktype="external">How to load string resources</a></p>
+<p><a href="hh464917(v=win.10).html" data-linktype="relative-path">Accessing app data with the Windows Runtime</a></p>
+<p><a href="hh464929(v=win.10).html" data-linktype="relative-path">App packages and deployment</a></p>
+<p><a href="jj552947(v=win.10).html" data-linktype="relative-path">Resource Management System</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR206022" data-linktype="external"><strong>Windows.ApplicationModel.Resources</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR225039" data-linktype="external"><strong>Windows.ApplicationModel.Resources.Core</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>Windows.Storage.ApplicationData</strong></a></p>
+<p><a href="br229779(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Resources</strong></a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj655406(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj655406(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj655406(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

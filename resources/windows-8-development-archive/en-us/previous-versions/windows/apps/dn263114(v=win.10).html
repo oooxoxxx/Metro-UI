@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retarget your Windows Store app to Windows 8.1 - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>Porting Windows Runtime apps to Windows Phone 8.1</span><span class="oa-sep">&rsaquo;</span><a href="dn263113(v=win.10).html">Porting Windows Store apps to Windows 8.1</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span><ul class="oa-lvl"><li><a class="oa-a" href="dn596093(v=win.10).html">Porting Windows Runtime apps to Windows Phone 8.1</a></li><li><a class="oa-a oa-ancestor" href="dn263113(v=win.10).html">Porting Windows Store apps to Windows 8.1</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn263114(v=win.10).html" aria-current="page">Retarget your Windows Store app to Windows 8.1</a></li><li><a class="oa-a" href="dn263110(v=win.10).html">API changes for Windows 8.1 (Windows Store apps using C#/VB/C++ and XAML)</a></li><li><a class="oa-a" href="dn263112(v=win.10).html">API changes for Windows 8.1 (Windows Store apps using JavaScript and HTML)</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Retarget your Windows Store app to Windows 8.1</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>To port your Windows Store app to Windows&nbsp;8.1, you must retarget your projects and update your code. For the smoothest transition, we recommend that you perform the following steps.</p>
+<ul>
+<li>Step 1: Copy your solution.</li>
+<li>Step 2: Retarget your projects.</li>
+<li>Step 3: Fix errors that relate to file paths and extension SDKs.</li>
+<li>Step 4: Update your code to target new APIs and features.</li>
+<li>Step 5: Service the Windows&nbsp;8 version of your app.</li>
+</ul>
+<p><strong>Note</strong>&nbsp;&nbsp;To retarget your project, you must be running Windows&nbsp;8.1. After you retarget your project, you won't be able to open that project on a computer that runs Windows&nbsp;8.</p>
+<p>&nbsp;</p>
+<h2 id="step-1-copy-your-solution">Step 1: Copy your solution</h2>
+<p>If you want to continue to update the Windows&nbsp;8 version of your app, we recommend that you copy your solution before you retarget it.</p>
+<p>If you’re managing your solution in version control, we recommend that you create a branch for the Windows&nbsp;8 version of your app. Then, you can retarget the solution in the main branch.</p>
+<p>If you’re not using version control, we recommend that you copy your solution to another folder and then retarget that copy of the solution.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To create a branch in Team Foundation Service (for solutions in version control)</strong></p>
+<ol>
+<li><p>In <strong>Source Control Explorer</strong>, open the shortcut menu for the branch or folder that contains the solution files of the app that you want to retarget, and then choose <strong>Branch</strong>.</p>
+<p>The <strong>Branch</strong> dialog box appears.</p>
+</li>
+<li><p>In the <strong>Target</strong> box, specify the path of the new branch.</p>
+</li>
+<li><p>(Optional) In the <strong>Branch from version</strong> section, specify whether to branch from the most recent version, a version from a specific date, or a specific changeset.</p>
+</li>
+<li><p>Choose the <strong>Branch</strong> button.</p>
+<p>See <a href="https://go.microsoft.com/fwlink/p/?linkid=303964" data-linktype="external">Branch Folders and Files</a>.</p>
+</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To create a folder (for solutions that aren't in version control)</strong></p>
+<ol>
+<li><p>Copy your solution folder to a place on your computer that makes sense to you.</p>
+</li>
+<li><p>Rename the original folder with a name that makes sense (for example, <em>SolutionName</em>_8.1).</p>
+</li>
+<li><p>If your solution references projects that are outside of your solution folder, copy them to a location that makes sense (for example, next to the <em>SolutionName</em>_8.1 folder).</p>
+</li>
+</ol>
+<h2 id="step-2-retarget-your-projects">Step 2: Retarget your projects</h2>
+<p>Change the target of each project in your solution from Windows&nbsp;8 to Windows&nbsp;8.1.</p>
+<ol>
+<li><p>If you're managing your files in version control, make sure to check out the entire solution.</p>
+</li>
+<li><p>Open your solution in Microsoft Visual Studio&nbsp;2013.</p>
+<ul>
+<li>If you're opening your solution in Microsoft Visual Studio Express&nbsp;2013 for Windows, your solution won't load. In the next step, you'll retarget the projects in your solution.</li>
+<li>If you're opening your solution in Microsoft Visual Studio Professional&nbsp;2013, Microsoft Visual Studio Premium 2013 Preview, or Microsoft Visual Studio Ultimate&nbsp;2013, your solution loads but still targets Windows&nbsp;8.</li>
+</ul>
+</li>
+<li><p>In <strong>Solution Explorer</strong>, open the shortcut menu for the solution, and then choose <strong>Retarget Windows Store projects to Windows 8.1</strong>.</p>
+</li>
+<li><p>In the <strong>Project and Solution Changes</strong> dialog box that appears, select each project that you want to retarget, and then choose the <strong>OK</strong> button.</p>
+<p>The selected projects now target Windows&nbsp;8.1.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;You can also retarget projects individually by opening the shortcut menu of a project, and then choosing <strong>Retarget to Windows 8.1</strong>.</p>
+<p>&nbsp;</p>
+</li>
+</ol>
+<h2 id="step-3-fix-errors-that-relate-to-file-paths-and-extension-sdks">Step 3: Fix errors that relate to file paths and extension SDKs</h2>
+<h3 id="fix-errors-that-relate-to-file-paths">Fix errors that relate to file paths</h3>
+<p>If your solution contains absolute paths to files in other projects, you might have to fix those paths so that they reference files in the versions that you created in Step 1: Create a copy of your solution.</p>
+<p>When you build a project, errors and warnings might appear in the <strong>Error List</strong> and the <strong>Output Window</strong> if your project refers to files by using paths that are no longer valid (e.g. APPX1639: File '<strong>Windows.props</strong>' not found) and you can identify and fix file paths by using these errors and warnings. We recommend that you use relative paths whenever possible.</p>
+<h3 id="fix-errors-that-relate-to-extension-sdks">Fix errors that relate to extension SDKs</h3>
+<p>Errors might appear if your project references extension SDKs that were authored in C++ and created for Windows&nbsp;8 . That's because those SDKs depend on the Microsoft Visual C++ Runtime Package v11.0, and that package might not be installed on your computer.</p>
+<p>To resolve these errors, install the Tools for Maintaining Store apps for Windows&nbsp;8. Those tools install the Microsoft Visual C++ Runtime Package v11.0 on your computer. For more information, see To add the Tools for Maintaining Store apps for Windows&nbsp;8.</p>
+<p>If you still receive errors after you have installed the tools, remove your project’s reference to the extension SDK. Then, open the <strong>Reference Manager</strong> dialog box and add the reference that SDK back to the project.</p>
+<p>In some cases, you can obtain an updated version of an extension SDK that is compatible with Windows&nbsp;8.1. If a compatible version of an SDK isn't yet available for download, and errors still appear when you build your project, refer to the Visual Studio readme file for guidance about how you can temporarily resolve the issue so that you can compile and run your app on your development computer.</p>
+<h2 id="step-4-update-your-code-to-target-new-apis-and-features">Step 4: Update your code to target new APIs and features</h2>
+<p>Many APIs and features that were previously available in Windows&nbsp;8 have been changed. In some cases, they've been replaced by new APIs and features. As you compile and test your app, you might encounter warnings that you’ll have to fix. For a complete list of changed API and features, see the following topics:</p>
+<ul>
+<li><a href="dn263110(v=win.10).html" data-linktype="relative-path">API changes for Windows&nbsp;8.1 (Windows Store apps using C#/VB/C++ and XAML)</a>.</li>
+<li><a href="dn263112(v=win.10).html" data-linktype="relative-path">API changes for Windows&nbsp;8.1 (Windows Store apps using JavaScript and HTML)</a>.</li>
+</ul>
+<p>Project templates for Windows Store apps have changed because Windows&nbsp;8.1 offers new ways to accomplish certain scenarios. Visual Studio doesn't modify the structure or contents of your solution, so your solution might contain files that wouldn't be present in a new project that targets Windows&nbsp;8.1. Your solution might continue to run successfully, but we recommend that you investigate how to optimize your app for Windows&nbsp;8.1 and apply new best practices. For more information, see <a href="https://go.microsoft.com/fwlink/p/?linkid=306708" data-linktype="external">Windows&nbsp;8 to Windows&nbsp;8.1 for XAML developers</a>.</p>
+<p>For general information about the structure of project templates that you can use to build Windows Store apps in Visual Studio&nbsp;2013, see the following topics:</p>
+<ul>
+<li><a href="hh758331(v=win.10).html" data-linktype="relative-path">JavaScript project templates</a>.</li>
+<li><a href="hh768232(v=win.10).html" data-linktype="relative-path">C#, VB, and C++ project templates</a>.</li>
+</ul>
+<h2 id="step-5-service-the-windows8-version-of-your-app">Step 5: Service the Windows&nbsp;8 version of your app</h2>
+<p>If you're managing your solution in version control, we recommend that you service the Windows&nbsp;8 version of your app by updating files in the branch that you created in Step 1: Create a copy of your solution.</p>
+<p>If you aren't using version control, we recommend that you service the Windows&nbsp;8 version of your app by updating files in the original folder (not the copy).</p>
+<p>You can service the Windows&nbsp;8 version of your app by using any of the following versions of Visual Studio if you also install the Tools for Maintaining Store apps for Windows&nbsp;8.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Version of Visual Studio</th>
+<th>Required Operating System</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Visual Studio Professional&nbsp;2013</td>
+<td>Windows&nbsp;8.1</td>
+</tr>
+<tr class="even">
+<td>Microsoft Visual Studio&nbsp;Premium 2013</td>
+<td>Windows&nbsp;8.1</td>
+</tr>
+<tr class="odd">
+<td>Visual Studio Ultimate&nbsp;2013</td>
+<td>Windows&nbsp;8.1</td>
+</tr>
+<tr class="even">
+<td>Microsoft Visual Studio&nbsp;2012</td>
+<td>Windows&nbsp;8.1 or Windows&nbsp;8</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p><strong>Note</strong>&nbsp;&nbsp;You can't use Visual Studio&nbsp;2013 on a computer running Windows&nbsp;8 to maintain the Windows&nbsp;8 version of your app even if you install the Tools for Maintaining Store apps for Windows&nbsp;8.</p>
+<p>&nbsp;</p>
+<p>When you install any of these editions of Visual Studio, make sure that the <strong>Tools for Maintaining Store apps for Windows&nbsp;8</strong> check box is selected. If you don't, an error will appear when you open the project for the Windows&nbsp;8 version of your app, and you'll have to add the tools.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>To add the Tools for Maintaining Store apps for Windows&nbsp;8</strong></p>
+<ol>
+<li><p>In Control Panel, open <strong>Programs and Features</strong>, choose the item that represents your installation of Visual Studio, and then choose the <strong>Change</strong> button.</p>
+</li>
+<li><p>In the setup wizard for Visual Studio, choose the <strong>Continue</strong> button, and then choose the <strong>Modify</strong> button.</p>
+</li>
+<li><p>In the <strong>Optional features to install</strong> list, select the <strong>Tools for Maintaining Store apps for Windows&nbsp;8</strong> check box, and then choose the <strong>Update</strong> button.</p>
+</li>
+</ol>
+<p>You can't service the Windows&nbsp;8 version of your app by using Visual Studio Express&nbsp;2013 for Windows. That version of the app won’t load in that version of Visual Studio until you retarget the solution to Windows&nbsp;8.1.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263114(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn263114(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn263114(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

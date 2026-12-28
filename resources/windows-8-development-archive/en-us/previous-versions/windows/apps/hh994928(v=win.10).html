@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to resume an app - How to resume an app (DirectX and C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><span>How tos (DirectX)</span><span class="oa-sep">&rsaquo;</span><a href="jj262109(v=win.10).html">How tos (DirectX)</a><span class="oa-sep">&rsaquo;</span><a href="hh994930(v=win.10).html">Launching and resuming apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-ancestor oa-nolink">How tos (DirectX)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj262109(v=win.10).html">How tos (DirectX)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994923(v=win.10).html">Developing for feature levels</a></li><li><a class="oa-a" href="hh994935(v=win.10).html">Writing code for Windows Store apps</a></li><li><a class="oa-a" href="hh994920(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh994932(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a oa-ancestor" href="hh994930(v=win.10).html">Launching and resuming apps</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994927(v=win.10).html">How to activate an app</a></li><li><a class="oa-a" href="hh994929(v=win.10).html">How to suspend an app</a></li><li><a class="oa-a oa-current" href="hh994928(v=win.10).html" aria-current="page">How to resume an app</a></li></ul></li><li><a class="oa-a" href="jj852088(v=win.10).html">Direct2D printing from apps</a></li></ul></li></ul></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to resume an app (DirectX and C++)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>This topic shows how to restore important application data when the system resumes your Windows Runtime app using DirectX with C++.</p>
+<h2 id="register-the-resuming-event-handler">Register the resuming event handler</h2>
+<p>Register to handle the <a href="https://msdn.microsoft.com/library/br205859" data-linktype="external"><strong>CoreApplication::Resuming</strong></a> event, which indicates that the user switched away from your app and then back to it.</p>
+<p>Add this code to your implementation of the <a href="https://msdn.microsoft.com/library/hh700495" data-linktype="external"><strong>IFrameworkView::Initialize</strong></a> method of your view provider (named <strong>DirectXApp</strong> in the example):</p>
+<pre><code class="lang-cpp">using namespace concurrency;
+using namespace Windows::ApplicationModel;
+using namespace Windows::ApplicationModel::Activation;
+using namespace Windows::ApplicationModel::Core;
+using namespace Windows::UI::Core;
+using namespace Windows::UI::ViewManagement;
+
+MyViewProvider::MyViewProvider() :
+    // class fields
+    // ...
+    bool m_visible;
+    bool m_windowsClosed;
+{
+
+}
+
+void MyViewProvider::Initialize(
+    _In_ CoreApplicationView^ applicationView
+    )
+{
+
+   // ...
+
+   CoreApplication::Resuming +=
+       ref new EventHandler&lt;Platform::Object^&gt;(this, &amp;MyViewProvider::OnResuming);
+
+   // ...
+}
+</code></pre>
+<h2 id="refresh-displayed-content-after-suspension">Refresh displayed content after suspension</h2>
+<p>When your app handles the Resuming event, it has the opportunity to refresh its displayed content. Restore any app you have saved with your handler for <a href="https://msdn.microsoft.com/library/br205860" data-linktype="external"><strong>CoreApplication::Suspending</strong></a>, and restart processing. Game devs: if you've suspended your audio engine, now's the time to restart it.</p>
+<pre><code class="lang-cpp">void MyViewProvider::OnResuming(
+    _In_ Platform::Object^ /* sender */,
+    _In_ Platform::Object^ /* args */
+    )
+{
+    // restore app state, restart rendering/processing and refresh the display
+}
+</code></pre>
+<p>This callback occurs as an event message processed by the <a href="https://msdn.microsoft.com/en-us/library/BR208211" data-linktype="external"><strong>CoreDispatcher</strong></a> for the app's <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a>. This callback will not be invoked if you do not call <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher::ProcessEvents</strong></a> from your app's main loop (implemented in the <a href="https://msdn.microsoft.com/library/hh700505" data-linktype="external"><strong>IFrameworkView::Run</strong></a> method of your view provider).</p>
+<pre><code>// m_visible and m_windowsClose are class-level bool variables on MyViewProvider.
+
+// ...
+
+void MyViewProvider::Run()
+{
+    // your app's main loop!
+    while (!m_windowClosed) // the app window is NOT closed
+    {
+        if (m_visible) // and if the app window is visible
+        {
+            CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(
+                                                           CoreProcessEventsOption::ProcessAllIfPresent
+                                                           );
+        }
+        else 
+        {
+            CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(
+                                                           CoreProcessEventsOption::ProcessOneAndAllPending
+                                                           );
+        }
+    }
+}
+</code></pre>
+<h2 id="remarks">Remarks</h2>
+<p>The system suspends your app whenever the user switches to another app or to the desktop. The system resumes your app whenever the user switches back to it. When the system resumes your app, the content of your variables and data structures is the same as it was before the system suspended the app. The system restores the app exactly where it left off, so that it appears to the user as if it's been running in the background. However, the app may have been suspended for a significant amount of time, so it should refresh any displayed content that might have changed while the app was suspended, and restart any rendering or audio processing threads. If you've saved any game state data during a previous suspend event, restore it now.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh994929(v=win.10).html" data-linktype="relative-path">How to suspend an app (DirectX and C++)</a></p>
+<p><a href="hh994927(v=win.10).html" data-linktype="relative-path">How to activate an app (DirectX and C++)</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external">Guidelines for app suspend and resume</a></p>
+<p><a href="hh464925(v=win.10).html" data-linktype="relative-path">Application lifecycle (Store apps)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994928(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994928(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh994928(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

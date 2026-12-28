@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecting with WebSockets - Connecting with WebSockets (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229573(v=win.10).html">Connecting to networks and web services</a><span class="oa-sep">&rsaquo;</span><span>Connecting with WebSockets</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a oa-ancestor" href="br229573(v=win.10).html">Connecting to networks and web services</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Adding support for networking</span></li><li><span class="oa-a oa-nolink">Connecting to web services</span></li><li><span class="oa-a oa-nolink">Connecting with sockets</span></li><li><span class="oa-a oa-ancestor oa-nolink">Connecting with WebSockets</span><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh994396(v=win.10).html" aria-current="page">Connecting with WebSockets</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994397(v=win.10).html">How to connect with a MessageWebSocket</a></li><li><a class="oa-a" href="hh994398(v=win.10).html">How to connect with a StreamWebSocket</a></li><li><a class="oa-a" href="hh994400(v=win.10).html">How to use advanced WebSocket controls</a></li><li><a class="oa-a" href="hh994399(v=win.10).html">How to secure WebSocket connections with TLS/SSL</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Using Windows Live Services to personalize apps</span></li><li><span class="oa-a oa-nolink">Connecting to mobile services</span></li><li><span class="oa-a oa-nolink">Proximity and tapping</span></li><li><span class="oa-a oa-nolink">Accessing network connection state and managing network costs</span></li><li><span class="oa-a oa-nolink">Accessing and managing syndicated content</span></li></ul></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Connecting with WebSockets (XAML)</h1>
+<p>Use the <a href="https://msdn.microsoft.com/library/br226960" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a> namespace provided in the Windows Runtime environment to enable your Windows Store app to send and receive data using WebSockets for low-latency, secure, real-time bi-directional communication.</p>
+<h2 id="what-are-websockets">What are WebSockets?</h2>
+<p>The <a href="https://go.microsoft.com/fwlink/p/?linkid=240293" data-linktype="external">WebSocket Protocol</a> defines a mechanism for fast, secure two-way communication between a client and a server over the web. Data is transferred immediately over a full-duplex single socket connection, allowing messages to be sent and received from both endpoints in real time. WebSockets are ideal for use in Windows Store apps that include real-time gaming, instant social network notifications, up-to-date displays of stock or weather information, and other apps requiring secure and fast data transfer.</p>
+<p>To establish a WebSocket connection, a specific, HTTP-based handshake is exchanged between the client and the server. If successful, the application-layer protocol is "upgraded" from HTTP to WebSockets, using the previously established TCP connection. Once this occurs, HTTP is completely out of the picture; data can be sent or received using the WebSocket protocol by both endpoints, until the WebSocket connection is closed.</p>
+<p><strong>Important</strong>&nbsp;&nbsp;A client cannot use WebSockets to transfer data unless the server also uses the WebSocket protocol. If the server does not support WebSockets, you must use another method of data transfer.</p>
+<p>&nbsp;</p>
+<p>Windows&nbsp;8 provides support for both client and server use of WebSockets. The <a href="https://msdn.microsoft.com/library/br226960" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a> namespace defines two types of WebSocket objects for use by clients in Windows Store apps: <a href="https://msdn.microsoft.com/en-us/library/BR226842" data-linktype="external"><strong>MessageWebSocket</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR226923" data-linktype="external"><strong>StreamWebSocket</strong></a>. The table below describes the two types of WebSockets.</p>
+<table>
+<thead>
+<tr class="header">
+<th><a href="https://msdn.microsoft.com/en-us/library/BR226842" data-linktype="external"><strong>MessageWebSocket</strong></a></th>
+<th><a href="https://msdn.microsoft.com/en-us/library/BR226923" data-linktype="external"><strong>StreamWebSocket</strong></a></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Suitable for typical scenarios where messages are not extremely large.</td>
+<td>Suitable for scenarios in which large files (such as photos or movies) are being transferred.</td>
+</tr>
+<tr class="even">
+<td>Enables notification that an entire WebSocket message has been received.</td>
+<td>Allows sections of a message to be read with each read operation.</td>
+</tr>
+<tr class="odd">
+<td>Supports both UTF-8 and binary messages.</td>
+<td>Supports only binary messages.</td>
+</tr>
+<tr class="even">
+<td>Somewhat comparable to a UDP socket (<a href="https://msdn.microsoft.com/library/br241319" data-linktype="external"><strong>DatagramSocket</strong></a>).</td>
+<td>Somewhat comparable to a TCP socket (<a href="https://msdn.microsoft.com/library/br226882" data-linktype="external"><strong>StreamSocket</strong></a>).</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="developer-audience">Developer audience</h2>
+<p>Developers using VB/C#/C++ and XAML interested in creating Windows Runtime apps that connect to a web service using WebSockets.</p>
+<p>The following information applies to Windows Runtime apps written in C++/XAML and apps using the .NET Framework&nbsp;4.5 in C# or Visual Basic.</p>
+<p>For more information on how to connect to a web service using WebSockets for Windows Runtime apps written in JavaScript and HTML, see <a href="hh761442(v=win.10).html" data-linktype="external">Connecting with WebSockets Windows Runtime app using JavaScript</a>.</p>
+<h2 id="in-this-section">In this section</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Topic</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="hh994397(v=win.10).html" data-linktype="relative-path">How to connect with a MessageWebSocket</a></td>
+<td><p>Details the requirements and specific steps for using a MessageWebSocket to send and receive data from a web server.</p></td>
+</tr>
+<tr class="even">
+<td><a href="hh994398(v=win.10).html" data-linktype="relative-path">How to connect with a StreamWebSocket</a></td>
+<td><p>Details the requirements and specific steps for using a StreamWebSocket to send and receive data from a web server.</p></td>
+</tr>
+<tr class="odd">
+<td><a href="hh994400(v=win.10).html" data-linktype="relative-path">How to use advanced WebSocket controls</a></td>
+<td><p>Explains how to use advanced socket controls to set options on a WebSocket object.</p></td>
+</tr>
+<tr class="even">
+<td><a href="hh994399(v=win.10).html" data-linktype="relative-path">How to secure WebSocket connections with TLS/SSL</a></td>
+<td><p>Explains how to secure WebSocket connections with Transport Layer Security (TLS)/Secure Sockets Layer (SSL).</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="learn-about-similar-and-related-features">Learn about similar and related features</h2>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="hh770532(v=win.10).html" data-linktype="external">How to configure network capabilities</a></td>
+<td><p>Explains the network isolation feature and how to configure network isolation capabilities to fully control network access for a Windows Store app.</p></td>
+</tr>
+<tr class="even">
+<td><a href="hh452977(v=win.10).html" data-linktype="external">Making network connections with sockets</a></td>
+<td><p>Details the requirements and specific steps for using sockets to send and receive data from a network resource.</p></td>
+</tr>
+<tr class="odd">
+<td><a href="hh452752(v=win.10).html" data-linktype="external">Adding support for networking</a></td>
+<td><p>Contains information on adding support for networking to your app.</p></td>
+</tr>
+<tr class="even">
+<td><a href="hh770534(v=win.10).html" data-linktype="external">Troubleshoot and debug network connections</a></td>
+<td><p>Provides suggestions and information to help troubleshoot connection issues.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Other</strong></p>
+<p><a href="hh770532(v=win.10).html" data-linktype="external">How to configure network capabilities</a></p>
+<p><a href="br229583(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C# or Visual Basic</a></p>
+<p><a href="hh465037(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C++</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR226842" data-linktype="external"><strong>MessageWebSocket</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR226923" data-linktype="external"><strong>StreamWebSocket</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br226960" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=239964" data-linktype="external">WebSocket sample</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994396(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994396(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh994396(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

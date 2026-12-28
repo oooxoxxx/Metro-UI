@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementing appointment provider activation in a Windows Phone Silverlight 8.1 app - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><span class="oa-sep">&rsaquo;</span><a href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a oa-ancestor" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642486(v=vs.105).html">Migrating your Windows Phone 8 app to a Windows Runtime XAML app</a></li><li><a class="oa-a" href="dn655121(v=vs.105).html">What's next for Windows Phone 8 developers</a></li><li><a class="oa-a oa-ancestor" href="dn642082(v=vs.105).html">Windows Phone Silverlight 8.1 apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn642080(v=vs.105).html">Supported features for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn642084(v=vs.105).html">Platform compatibility and breaking changes for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn655124(v=vs.105).html">Differences in Windows Phone 8.1 feature behavior for Windows Phone Silverlight 8.1 apps</a></li><li><a class="oa-a" href="dn642081(v=vs.105).html">Upgrade Windows Phone 8 apps to Windows Phone Silverlight 8.1</a></li><li><a class="oa-a" href="dn655122(v=vs.105).html">Prepare your Windows Phone Silverlight 8.1 app for publishing</a></li><li><a class="oa-a" href="dn642083(v=vs.105).html">Implementing contact bindings in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn642079(v=vs.105).html">Implementing online media extensibility in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn744304(v=vs.105).html">Integrating with the Me card in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn642086(v=vs.105).html">Continue your Windows Phone Silverlight 8.1 app after calling a file picker</a></li><li><a class="oa-a" href="dn642085(v=vs.105).html">Choosing MPNS or WNS for a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn655125(v=vs.105).html">Implementing a Share target in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a oa-current" href="dn655123(v=vs.105).html" aria-current="page">Implementing appointment provider activation in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn655126(v=vs.105).html">Using MediaCapturePreviewSink to preview video in a Windows Phone Silverlight 8.1 app</a></li><li><a class="oa-a" href="dn643752(v=vs.105).html">Upgrade calls from cellular to VoIP in a Windows Phone Silverlight 8.1 app</a></li></ul></li><li><a class="oa-a" href="ff402529(v=vs.105).html">Getting started with developing for Windows Phone 8</a></li><li><a class="oa-a" href="hh202915(v=vs.105).html">Design library for Windows Phone</a></li><li><a class="oa-a" href="ff402551(v=vs.105).html">Developing apps for Windows Phone 8</a></li><li><a class="oa-a" href="jj247547(v=vs.105).html">Testing apps for Windows Phone 8</a></li><li><a class="oa-a" href="hh202939(v=vs.105).html">Monetizing apps for Windows Phone 8</a></li><li><a class="oa-a" href="ff967549(v=vs.105).html">Concepts and architecture for Windows Phone 8</a></li><li><a class="oa-a" href="ff626516(v=vs.105).html">Windows Phone API reference</a></li></ul></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Implementing appointment provider activation in a Windows Phone Silverlight 8.1 app</h1>
+<p>[ This article is for Windows Phone 8 developers. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>. ]</p>
+<p>Starting with Windows&nbsp;Phone&nbsp;8.1, your Windows&nbsp;Phone app can create and manage calendars that the user can view in the built-in Calendar app and even other apps if you allow it. When you create your app calendars, you can choose whether you want the system to show details for appointments in the calendar or if you want your app to be launched to show details for the appointment. If your app is a Windows Phone Silverlight 8.1 app, the code you write to support being activated to show appointment details is different than it is for a Windows Phone Store app. This topic shows you how to modify a Silverlight 8.1 to support appointment provider activation. Other aspects of implementing app calendars are the same for both app types. For more information on implementing this feature, see <a href="dn631243(v=win.10).html" data-linktype="relative-path">Quickstart: Managing app calendars (Windows Phone Store apps using C#/VB/C++ and XAML)</a>.</p>
+<h2 id="walkthrough-of-the-silverlight-81-appointment-provider-activation-code">Walkthrough of the Silverlight 8.1 appointment provider activation code</h2>
+<p>The following steps show you how to modify a Silverlight 8.1 app to support appointment provider activation.</p>
+<h3 id="add-the-appointments-provider-extension-to-your-app-manifest">Add the appointments provider extension to your app manifest</h3>
+<p>The Package.appmanifest file is used to tell the system that your app supports appointment provider activation. Add the following Extension element to the to your manifest file. You will need to add this code manually, not through the designer. To do this, in <strong>Solution Explorer</strong>, right-click on Package.appmanifest and select <strong>View code</strong>. Then paste the following XML into your Extensions element. If the Extensions element doesn’t already exist, create one inside the Application tag.</p>
+<pre><code>&lt;m2:Extension Category="windows.appointmentsProvider"&gt;
+  &lt;m2:AppointmentsProvider&gt;
+    &lt;m2:AppointmentsProviderLaunchActions&gt;
+      &lt;m3:LaunchAction Verb="showAppointmentDetails" /&gt;
+    &lt;/m2:AppointmentsProviderLaunchActions&gt;
+  &lt;/m2:AppointmentsProvider&gt;
+&lt;/m2:Extension&gt;
+</code></pre>
+<table>
+<colgroup>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><img src="images/jj206940.alert_caution(en-us,vs.105).gif" title="Important note" class="note" data-linktype="relative-path"><strong>Important Note:</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>You must also set the <a href="https://go.microsoft.com/fwlink/p/?linkid=394888" data-linktype="external">SummaryCardView</a> property of your app calendar to AppointmentSummaryCardView.App for your app to be launched to show appointment details.</p></td>
+</tr>
+</tbody>
+</table>
+<h3 id="add-using-directives-to">Add using directives to</h3>
+<p>The rest of the code in this topic is placed in the your app’s App.xaml.cs file, where the app lifetime events are located. In order to access the APIs you should include the following namespaces in the file.</p>
+<pre><code class="lang-csharp">using Windows.ApplicationModel.Activation;
+using Windows.ApplicationModel.Appointments.AppointmentsProvider;
+</code></pre>
+<h3 id="declare-a-class-variable-to-store-the-appointment-activation-event-args">Declare a class variable to store the appointment activation event args</h3>
+<p>Declare a class variable to store an <a href="https://go.microsoft.com/fwlink/p/?linkid=394937" data-linktype="external">AppointmentsProviderShowAppointmentDetailsActivatedEventArgs</a> so that you can use it from different methods within the file.</p>
+<pre><code class="lang-csharp">public AppointmentsProviderShowAppointmentDetailsActivatedEventArgs ShowApptDetailsEventArgs { get; private set; }
+</code></pre>
+<h3 id="implement-the-launching-event-handler">Implement the Launching event handler</h3>
+<p>When the system launches your app to show appointment details, the <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.shell.phoneapplicationservice.launching(v=VS.105)" data-linktype="external">Launching</a> event is raised. In the handler for this event, check to see if the event args is an instance of <a href="https://msdn.microsoft.com/en-us/library/microsoft.phone.shell.phoneappointmentsproviderlaunchingeventargs(v=VS.105)" data-linktype="external">PhoneAppointmentsProviderLaunchingEventArgs</a>. If it is, check to see what the Verb property of the <a href="https://go.microsoft.com/fwlink/p/?linkid=394923" data-linktype="external">IAppointmentsProviderActivatedEventArgs</a> is. If that value is ShowAppointmentDetails, then store the args object in the class variable we created in the previous step.</p>
+<pre><code class="lang-csharp">private void Application_Launching(object sender, LaunchingEventArgs e)
+{
+    if (e is PhoneAppointmentsProviderLaunchingEventArgs)
+    {
+        var apptArgs = e as PhoneAppointmentsProviderLaunchingEventArgs;
+
+        if (apptArgs.AppointmentsProviderActivatedEventArgs.Verb == 
+            AppointmentsProviderLaunchActionVerbs.ShowAppointmentDetails)
+        {
+            ShowApptDetailsEventArgs = apptArgs.AppointmentsProviderActivatedEventArgs 
+                as AppointmentsProviderShowAppointmentDetailsActivatedEventArgs;
+        }
+        else
+        {
+            Terminate();
+        }
+    }
+
+}
+</code></pre>
+<div class="WARNING">
+<p>Warning</p>
+<p>If your app is suspended when the user taps on an appointment owned by your app, the suspended instance of your app is terminated and a new instance is launched to handle the activation.</p>
+</div>
+<h3 id="create-a-urimapper">Create a UriMapper</h3>
+<p>Next, define a new class that inherits from the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.urimapperbase(v=VS.105)" data-linktype="external">UriMapperBase</a> class. You implement this class to map a requested Uri, which for this scenario will be the one launched by the System, and optionally navigate to a different page instead, in this case it will be the page in your app that shows appointment details. In the <a href="https://msdn.microsoft.com/en-us/library/system.windows.navigation.urimapperbase.mapuri(system.uri)(v=VS.105)" data-linktype="external">MapUri(Uri)</a> method, check to see if the <a href="https://go.microsoft.com/fwlink/p/?linkid=394937" data-linktype="external">AppointmentsProviderShowAppointmentDetailsActivatedEventArgs</a> is null. If it’s not, then you know that this is an appointment details activation. Get the details of the appointment to be shown out of the provided args object and navigate to a new Uri, passing in the details as query string parameters. Be sure to set the <a href="https://go.microsoft.com/fwlink/p/?linkid=394937" data-linktype="external">AppointmentsProviderShowAppointmentDetailsActivatedEventArgs</a> to null so that subsequent navigations won’t be redirected.</p>
+<pre><code class="lang-csharp">public class CustomUriMapper : UriMapperBase
+{
+
+    public override Uri MapUri(Uri uri)
+    {
+        if ((Application.Current as App).ShowApptDetailsEventArgs != null)
+        {
+            var args = (Application.Current as App).ShowApptDetailsEventArgs;
+
+            var paramString = String.Format("localId={0}&amp;instanceStartDate={1}", 
+                args.LocalId,
+                args.InstanceStartDate);
+
+            paramString = System.Net.HttpUtility.UrlEncode(paramString);
+
+            (Application.Current as App).ShowApptDetailsEventArgs = null;
+
+            RootFrame.Navigate(new Uri("/AppointmentDetails.xaml?" + paramString, UriKind.Relative));
+        }
+
+        return uri;
+    }
+}
+</code></pre>
+<h3 id="attach-the-urimapper-to-the-rootframe">Attach the UriMapper to the RootFrame</h3>
+<p>In the InitializePhoneApplication method, provided by the app template, attach the UriMapper you created to the RootFrame object. This registers your Uri mapper to be used when navigations occur in your app.</p>
+<pre><code class="lang-csharp">RootFrame.UriMapper = new CustomUriMapper();
+</code></pre>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn655123(v=vs.105)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn655123(v=vs.105)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn655123(v=vs.105).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handling multiple promises - Handling multiple promises (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Asynchronous programming (Windows Runtime apps)</span><span class="oa-sep">&rsaquo;</span><a href="hh464924(v=win.10).html">Asynchronous programming (Windows Runtime apps)</a><span class="oa-sep">&rsaquo;</span><a href="hh700330(v=win.10).html">Asynchronous programming in JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Asynchronous programming (Windows Runtime apps)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh464924(v=win.10).html">Asynchronous programming (Windows Runtime apps)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh770843(v=win.10).html">Asynchronous programming in .NET</a></li><li><a class="oa-a oa-ancestor" href="hh700330(v=win.10).html">Asynchronous programming in JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="hh700339(v=win.10).html">Quickstart: Using promises</a></li><li><a class="oa-a" href="hh700337(v=win.10).html">How to handle errors with promises</a></li><li><a class="oa-a" href="jj150586(v=win.10).html">How to cancel a promise</a></li><li><a class="oa-a" href="hh974350(v=win.10).html">Troubleshooting Windows Runtime errors</a></li><li><a class="oa-a" href="hh700334(v=win.10).html">Chaining promises</a></li><li><a class="oa-a" href="jj128292(v=win.10).html">Using a timeout with a promise</a></li><li><a class="oa-a oa-current" href="jj676790(v=win.10).html" aria-current="page">Handling multiple promises</a></li></ul></li><li><a class="oa-a" href="hh780559(v=win.10).html">Asynchronous programming in C++</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Handling multiple promises (HTML)</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>You can use <a href="br211774(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Promise.join</strong></a> to handle multiple promises.</p>
+<p><a href="br211774(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Promise.join</strong></a> allows you to handle the promises one at a time, if necessary, and also to do further handling after all the promises are completed.</p>
+<p>In this topic, you'll learn how to join multiple promises and iterate over the results.</p>
+<h2 id="to-create-the-project">To create the project</h2>
+<p>In Windows Runtime apps , you need to add certain capabilities, such as accessing a particular library on your hard drive or accessing the network, if you want to perform them. For more info about capabilities, see <a href="hh464936(v=win.10).html" data-linktype="relative-path">App capability declarations</a>.</p>
+<ul>
+<li>Create a blankJavaScript app.</li>
+</ul>
+<h2 id="to-join-promises">To join promises</h2>
+<p>To demonstrate how to join promises, we'll set up a simple app that starts requesting Web pages when you click the <strong>Start</strong> button and stops it when you click the <strong>Stop</strong> button.</p>
+<ol>
+<li><p>In the app you just created, open "default.html " and add <strong>Start</strong> and <strong>Stop</strong> buttons.</p>
+<pre><code class="lang-html">&lt;button id="start"&gt;Start&lt;/button&gt;
+&lt;button id="stop"&gt;Stop&lt;/button&gt;
+</code></pre>
+</li>
+<li><p>Add a DIV element to report on the files uploaded, and give it an ID of "outputDiv".</p>
+<pre><code class="lang-html">&lt;div id="outputDiv"&gt;&lt;/div&gt;
+</code></pre>
+</li>
+<li><p>In the <strong>app.onactivated</strong> event handler in "default.js" (/js/default.js), add event handlers for the <strong>Start</strong> and <strong>Stop</strong> buttons to start and cancel the upload process.</p>
+<pre><code class="lang-javascript">app.onactivated = function (args) {
+    document.getElementById("start").addEventListener("click", startUpload, false);
+    document.getElementById("stop").addEventListener("click", stopUpload, false); 
+ };
+</code></pre>
+</li>
+<li><p>Create the event handlers.</p>
+<pre><code class="lang-javascript">function startUpload() { }
+function stopUpload() { }
+</code></pre>
+</li>
+<li><p>To handle multiple promises, you use <a href="br211774(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Promise.join</strong></a>, which takes a set of promises and itself returns a promise. You can use <a href="https://msdn.microsoft.com/en-us/library/Ff679976" data-linktype="external"><strong>Array.map</strong></a> to return the array of promises used in <strong>WinJS.Promise.join</strong>. In the <strong>Array.map</strong> callback function, you return the promise that results from creating and starting the file upload.</p>
+<p>In this example, you notify the app when a request has been completed by writing to the DIV, and you report errors in the same place.</p>
+<pre><code class="lang-javascript">// This variable is used to cancel the upload operation.
+var downloading = null;
+
+function startUpload() {
+
+    var urls = [
+        "https://www.microsoft.com",
+        "https://www.msdn.microsoft.com",
+        "https://www.windows.microsoft.com",
+        "https://www.office.microsoft.com"
+    ];
+
+    var xhrs = urls.map(function (url) {
+        return WinJS.xhr({ url: url });
+    });
+
+    downloading = WinJS.Promise.join(xhrs).
+        then(function (files) {
+            for (var file in files) {
+                picDiv.textContent = files[file].responseText;
+            }
+        });
+}
+</code></pre>
+</li>
+<li><p>Try running the app now. You should see the <strong>Start</strong> and <strong>Stop</strong> buttons. If you click the <strong>Start</strong> button, the raw HTML of the Web pages should be displayed. The <strong>Stop</strong> button, of course, still doesn't do anything. You'll see how to cancel the process in the next section.</p>
+</li>
+</ol>
+<h2 id="to-cancel-the-promises">To cancel the promises</h2>
+<p>You can cancel the process by simply calling <a href="br211667(v=win.10).html" data-linktype="relative-path"><strong>cancel</strong></a> on the upload process you created in the previous section.</p>
+<ol>
+<li><p>Use the upload variable that you created in the previous code example to call <a href="br211667(v=win.10).html" data-linktype="relative-path"><strong>cancel</strong></a>.</p>
+<pre><code class="lang-javascript">function stopUpload() {
+    if (uploading) {
+        uploading.cancel();
+    }
+}
+</code></pre>
+</li>
+<li><p>Try running the app again. You should be able to start the upload process by using the <strong>Start</strong> button and stop it by using the <strong>Stop</strong> button.</p>
+</li>
+</ol>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj676790(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj676790(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj676790(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

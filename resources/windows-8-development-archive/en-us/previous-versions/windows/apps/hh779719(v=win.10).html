@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge overview - Badge overview (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Tiles, badges, and notifications</span><span class="oa-sep">&rsaquo;</span><a href="hh779725(v=win.10).html">Tiles, badges, and notifications</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Tiles, badges, and notifications</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh779725(v=win.10).html">Tiles, badges, and notifications</a><ul class="oa-lvl"><li><a class="oa-a" href="hh779724(v=win.10).html">Tile and tile notification overview</a></li><li><a class="oa-a oa-current" href="hh779719(v=win.10).html" aria-current="page">Badge overview</a></li><li><a class="oa-a" href="hh465372(v=win.10).html">Secondary tiles overview</a></li><li><a class="oa-a" href="hh779727(v=win.10).html">Toast notification overview</a></li><li><a class="oa-a" href="hh781198(v=win.10).html">Tile and toast visual assets</a></li><li><a class="oa-a" href="hh831183(v=win.10).html">Globalization and accessibility for tile and toast notifications</a></li><li><a class="oa-a" href="hh779720(v=win.10).html">Lock screen overview</a></li><li><a class="oa-a" href="hh779722(v=win.10).html">Sending notifications</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Testing your app for accessibility (Windows Phone)</span></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Badge overview (Windows Runtime apps)</h1>
+<p>A notification badge conveys summary or status information specific to your app. They can be numeric (1-99) or one of a set of system-provided glyphs. Examples of information best conveyed through a badge include network connection status in an online game, user status in a messaging app, number of unread mails in a mail app, and number of new posts in a social media app. Badges can be displayed on all tile sizes. On Windows, they appear in the lower-right corner of the tile (lower-left corner on a computer set to a right-to-left (RTL) language). On Windows Phone 8.1, they appear in the upper-right corner of the tile (upper-left corner on a computer set to a right-to-left (RTL) language).</p>
+<p>The following image shows a tile with a numeric badge displaying the number 12 to indicate 12 unread mails.</p>
+<p><img src="images/hh779719.tile_with_badge(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p><strong>Note</strong>&nbsp;&nbsp;You cannot provide your own badge image; only system-provided badge images can be used.</p>
+<p>&nbsp;</p>
+<h2 id="specifying-a-badge">Specifying a badge</h2>
+<p>A badge is specified as XML content in a <a href="https://msdn.microsoft.com/en-us/library/BR208537" data-linktype="external"><strong>badge update notification</strong></a>. Its elements are defined in the <a href="https://msdn.microsoft.com/en-us/library/BR212851" data-linktype="external">badge schema</a>.</p>
+<h2 id="badge-content-options">Badge content options</h2>
+<h3 id="numeric-badges">Numeric badges</h3>
+<p>A badge can display any number from 1 to 99. Any value greater than 99 displays "99+" instead of the actual number. A value of 0 clears the badge from the tile.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>Badge</th>
+<th>XML</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A number from 1 to 99. A value of 0 is equivalent to the glyph value "none" and will clear the badge.</td>
+<td><img src="images/hh779719.badge_3(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="1"/&gt;</code></td>
+</tr>
+<tr class="even">
+<td>Any number greater than 99.</td>
+<td><img src="images/hh779719.badge_1(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="100"/&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="glyph-badges">Glyph badges</h3>
+<p>Instead of a number, a badge can display one of a non-extensible set of status glyphs.</p>
+<ul>
+<li>Windows glyphs</li>
+<li>Windows Phone glyphs</li>
+</ul>
+<h3 id="windows-glyphs">Windows glyphs</h3>
+<p>The available glyphs for use with Windows are shown here, together with their XML equivalent in the badge template.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Status</th>
+<th>Glyph</th>
+<th>XML</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>none</td>
+<td>No badge shown</td>
+<td><code>&lt;badge value="none"/&gt;</code></td>
+</tr>
+<tr class="even">
+<td>activity</td>
+<td><img src="images/hh779719.badge_4(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="activity"/&gt;</code></td>
+</tr>
+<tr class="odd">
+<td>alarm</td>
+<td><img src="images/hh779719.badge_15(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="alarm"/&gt;</code></td>
+</tr>
+<tr class="even">
+<td>alert</td>
+<td><img src="images/hh779719.badge_10(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="alert"/&gt;</code></td>
+</tr>
+<tr class="odd">
+<td>attention</td>
+<td><img src="images/hh779719.attentionbadge(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="attention"/&gt;</code></td>
+</tr>
+<tr class="even">
+<td>available</td>
+<td><img src="images/hh779719.badge_11(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="available"/&gt;</code></td>
+</tr>
+<tr class="odd">
+<td>away</td>
+<td><img src="images/hh779719.badge_12(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="away"/&gt;</code></td>
+</tr>
+<tr class="even">
+<td>busy</td>
+<td><img src="images/hh779719.badge_13(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="busy"/&gt;</code></td>
+</tr>
+<tr class="odd">
+<td>error</td>
+<td><img src="images/hh779719.badge_9(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="error"/&gt;</code></td>
+</tr>
+<tr class="even">
+<td>newMessage</td>
+<td><img src="images/hh779719.badge_5(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="newMessage"/&gt;</code></td>
+</tr>
+<tr class="odd">
+<td>paused</td>
+<td><img src="images/hh779719.badge_7(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="paused"/&gt;</code></td>
+</tr>
+<tr class="even">
+<td>playing</td>
+<td><img src="images/hh779719.badge_6(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="playing"/&gt;</code></td>
+</tr>
+<tr class="odd">
+<td>unavailable</td>
+<td><img src="images/hh779719.badge_14(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="unavailable"/&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="windows-phone-glyphs">Windows Phone glyphs</h3>
+<p>As of Windows Phone 8.1, the available glyphs for use with Windows Phone are shown here, together with their XML equivalent in the badge template. If you send one of the other Windows-supported glyphs, the badge on the phone, if showing, will clear.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Status</th>
+<th>Glyph</th>
+<th>XML</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>none</td>
+<td>No badge shown</td>
+<td><code>&lt;badge value="none"/&gt;</code></td>
+</tr>
+<tr class="even">
+<td>alert</td>
+<td><img src="images/hh779719.badge_10(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="alert"/&gt;</code></td>
+</tr>
+<tr class="odd">
+<td>attention</td>
+<td><img src="images/hh779719.attentionbadge(en-us,win.10).png" data-linktype="relative-path"></td>
+<td><code>&lt;badge value="attention"/&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>For more information on when and how to use a numeric badge versus a glyph badge, see <a href="https://msdn.microsoft.com/en-us/library/Hh465403" data-linktype="external">Guidelines and checklist for tiles and badges</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=231469" data-linktype="external">App tiles and badges sample</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR212851" data-linktype="external">Badge XML schema</a></p>
+<p><a href="hh700418(v=win.10).html" data-linktype="external">How to send a glyph or numeric badge in a local notification</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh761467" data-linktype="external">How to clear a badge</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465403" data-linktype="external">Guidelines and checklist for tiles and badges</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779719(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779719(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh779719(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

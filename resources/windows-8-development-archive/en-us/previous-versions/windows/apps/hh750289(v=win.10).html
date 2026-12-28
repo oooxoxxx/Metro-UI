@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The app object and DirectX - The app object and DirectX (Windows Runtime apps using DirectX with C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Windows Runtime core application and window objects</span><span class="oa-sep">&rsaquo;</span><a href="hh750291(v=win.10).html">Windows Runtime core application and window objects</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Tiles, badges, and notifications</span></li><li><span class="oa-a oa-nolink">Testing your app for accessibility (Windows Phone)</span></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-ancestor oa-nolink">Windows Runtime core application and window objects</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750291(v=win.10).html">Windows Runtime core application and window objects</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh750289(v=win.10).html" aria-current="page">The app object and DirectX</a></li><li><a class="oa-a" href="hh831182(v=win.10).html">The app object and out-of-process servers</a></li><li><a class="oa-a" href="hh825871(v=win.10).html">DirectX and XAML interop</a></li><li><a class="oa-a" href="hh750290(v=win.10).html">Application threading and DirectX</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>The app object and DirectX (Windows Runtime apps using DirectX with C++)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Windows Store apps with DirectX (mostly games) don't use many of the new Windows UI user interface elements and objects. Rather, because they run at a lower level in the Windows Runtime stack, they must interoperate with the user interface framework in a more fundamental way: by accessing and interoperating with the app object directly. Learn when and how this interoperation occurs, and how you, as a DirectX developer, can effectively use this model in the development of your Windows Store apps.</p>
+<h2 id="the-important-core-user-interface-namespaces">The important core user interface namespaces</h2>
+<p>First, let's note the Windows Runtime namespaces that you must include (with <strong>using</strong>) in your Windows Store apps. We get into the details in a bit.</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br205865" data-linktype="external"><strong>Windows.ApplicationModel.Core</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br224766" data-linktype="external"><strong>Windows.ApplicationModel.Activation</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br208383" data-linktype="external"><strong>Windows.UI.Core</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br241814" data-linktype="external"><strong>Windows.System</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br226021" data-linktype="external"><strong>Windows.Foundation</strong></a></li>
+</ul>
+<p><strong>Note</strong>&nbsp;&nbsp;If you are not developing a Windows Store app using DirectX with C++, use the user interface components provided in the JavaScript- or XAML-specific libraries and namespaces instead of the types provided in these namespaces.</p>
+<p>&nbsp;</p>
+<h2 id="the-windows-runtime-app-object">The Windows Runtime app object</h2>
+<p>In your Windows Store app, you want to get a window and a view provider from which you can get a view and to which you can connect your swap chain (your display buffers). You can also hook this view into the window-specific events for your running app. To get the parent window for the app object, defined by the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> type, create a type that implements <a href="https://msdn.microsoft.com/library/hh700482" data-linktype="external"><strong>IFrameworkViewSource</strong></a>, as we did in the previous code snippet.</p>
+<p>Here's the basic set of steps to get a window using the core user interface framework:</p>
+<ol>
+<li><p>Create a type that implements <a href="https://msdn.microsoft.com/library/hh700478" data-linktype="external"><strong>IFrameworkView</strong></a>. This is your view.</p>
+<p>In this type, define:</p>
+<ul>
+<li>An <a href="https://msdn.microsoft.com/library/hh700495" data-linktype="external"><strong>Initialize</strong></a> method that takes an instance of <a href="https://msdn.microsoft.com/library/br225017" data-linktype="external"><strong>CoreApplicationView</strong></a> as a parameter. You can get an instance of this type by calling <a href="https://msdn.microsoft.com/library/br225020" data-linktype="external"><strong>CoreApplication.CreateNewView</strong></a>. The app object calls it when the app is launched.</li>
+<li>A <a href="https://msdn.microsoft.com/library/hh700509" data-linktype="external"><strong>SetWindow</strong></a> method that takes an instance of <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> as a parameter. You can get an instance of this type by accessing the <a href="https://msdn.microsoft.com/library/br225019" data-linktype="external"><strong>CoreWindow</strong></a> property on your new <a href="https://msdn.microsoft.com/library/br225017" data-linktype="external"><strong>CoreApplicationView</strong></a> instance.</li>
+<li>A <a href="https://msdn.microsoft.com/library/hh700501" data-linktype="external"><strong>Load</strong></a> method that takes a string for an entry point as the sole parameter. The app object provides the entry point string when you call this method. This is where you set up resources. You create your device resources here. The app object calls it when the app is launched.</li>
+<li>A <a href="https://msdn.microsoft.com/library/hh700505" data-linktype="external"><strong>Run</strong></a> method that activates the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> object and starts the window event dispatcher. The app object calls it when the app's process starts.</li>
+<li>An <a href="https://msdn.microsoft.com/library/hh700523" data-linktype="external"><strong>Uninitialize</strong></a> method that cleans up the resources set up in the call to <a href="https://msdn.microsoft.com/library/hh700501" data-linktype="external"><strong>Load</strong></a>. The app object calls this method when the app is closed.</li>
+</ul>
+</li>
+<li><p>Create a type that implements <a href="https://msdn.microsoft.com/library/hh700482" data-linktype="external"><strong>IFrameworkViewSource</strong></a>. This is your view provider.</p>
+<p>In this type, define:</p>
+<ul>
+<li>A method named <a href="https://msdn.microsoft.com/library/hh700491" data-linktype="external"><strong>CreateView</strong></a> that returns an instance of your <a href="https://msdn.microsoft.com/library/hh700478" data-linktype="external"><strong>IFrameworkView</strong></a> implementation, as created in step 1.</li>
+</ul>
+</li>
+<li><p>Pass an instance of the view provider to <a href="https://msdn.microsoft.com/en-us/library/Hh440859" data-linktype="external"><strong>CoreApplication.Run</strong></a> from <strong>main</strong>.</p>
+</li>
+</ol>
+<p>With those basics in mind, let's look at more options you have to extend this approach.</p>
+<h2 id="core-user-interface-types">Core user interface types</h2>
+<p>Here are other core user interface types in the Windows Runtime that you might find helpful:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br225017" data-linktype="external"><strong>Windows.ApplicationModel.Core.CoreApplicationView</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>Windows.UI.Core.CoreWindow</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR208211" data-linktype="external"><strong>Windows.UI.Core.CoreDispatcher</strong></a></li>
+</ul>
+<p>You can use these types to access your app's view, specifically, the bits that draw the contents of the app's parent window, and handle the events fired for that window. The app window's process is an <em>application single-threaded apartment</em> (ASTA) that is isolated and that handles all callbacks.</p>
+<p>Your app's view is generated by the view provider for your app window, and in most cases will be implemented by a specific framework package or the system itself, so you don't need to implement it yourself. For DirectX, you need to implement a thin view provider, as discussed previously. There is a specific 1-to-1 relationship between the following components and behaviors:</p>
+<ul>
+<li>An app's view, which is represented by the <a href="https://msdn.microsoft.com/library/br225017" data-linktype="external"><strong>CoreApplicationView</strong></a> type, and which defines the method(s) for updating the window.</li>
+<li>An ASTA, the attribution of which defines the threading behavior of the app. You cannot create instances of COM STA-attributed types on an ASTA.</li>
+<li>A view provider, which your app obtains from the system or which you implement.</li>
+<li>A parent window, which is represented by the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> type.</li>
+<li>Sourcing for all activation events. Both views and windows have separate activation events.</li>
+</ul>
+<p>In summary, the app object provides a view provider factory. It creates a view provider and instantiates a parent window for the app. The view provider defines the app's view for the parent window of the app. Now, let's discuss the specifics of the view and the parent window.</p>
+<h2 id="coreapplicationview-behaviors-and-properties">CoreApplicationView behaviors and properties</h2>
+<p><a href="https://msdn.microsoft.com/library/br225017" data-linktype="external"><strong>CoreApplicationView</strong></a> represents the current app view. The app singleton creates the app view during initialization, but the view remains dormant until it is activated. You can get the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> that displays the view by accessing the <a href="https://msdn.microsoft.com/library/br225019" data-linktype="external"><strong>CoreApplicationView.CoreWindow</strong></a> property on it, and you can handle activation and deactivation events for the view by registering delegates with the <a href="https://msdn.microsoft.com/library/br225018" data-linktype="external"><strong>CoreApplicationView.Activated</strong></a> event.</p>
+<h2 id="corewindow-behaviors-and-properties">CoreWindow behaviors and properties</h2>
+<p>The parent window, which is a <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> instance, is created and passed to the view provider when the app object initializes. If the app has a window to display, it displays it; otherwise, it simply initializes the view.</p>
+<p><a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> provides a number of events specific to input and basic window behaviors. You can handle these events by registering your own delegates with them.</p>
+<p>You can also obtain the window event dispatcher for the window by accessing the <a href="https://msdn.microsoft.com/library/br208264" data-linktype="external"><strong>CoreWindow.Dispatcher</strong></a> property, which provides an instance of <a href="https://msdn.microsoft.com/en-us/library/BR208211" data-linktype="external"><strong>CoreDispatcher</strong></a>.</p>
+<h2 id="coredispatcher-behaviors-and-properties">CoreDispatcher behaviors and properties</h2>
+<p>You can determine the threading behavior of event dispatching for a window with the <a href="https://msdn.microsoft.com/en-us/library/BR208211" data-linktype="external"><strong>CoreDispatcher</strong></a> type. On this type, there's one particularly important method: the <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher.ProcessEvents</strong></a> method, which starts window event processing. Calling this method with the wrong option for your app can lead to all sorts of unexpected event processing behaviors.</p>
+<table>
+<thead>
+<tr class="header">
+<th>CoreProcessEventsOption option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/library/br208217" data-linktype="external"><strong>CoreProcessEventsOption.ProcessOneAndAllPending</strong></a></td>
+<td>Dispatch all currently available events in the queue. If no events are pending, wait for the next new event.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/library/br208217" data-linktype="external"><strong>CoreProcessEventsOption.ProcessOneIfPresent</strong></a></td>
+<td>Dispatch one event if it is pending in the queue. If no events are pending, don't wait for a new event to be raised but instead return immediately.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/library/br208217" data-linktype="external"><strong>CoreProcessEventsOption.ProcessUntilQuit</strong></a></td>
+<td>Wait for new events and dispatch all available events. Continue this behavior until the window is closed or the application calls the <a href="https://msdn.microsoft.com/library/br208260" data-linktype="external"><strong>Close</strong></a> method on the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> instance.</td>
+</tr>
+<tr class="even">
+<td><a href="https://msdn.microsoft.com/library/br208217" data-linktype="external"><strong>CoreProcessEventsOption.ProcessAllIfPresent</strong></a></td>
+<td>Dispatch all currently available events in the queue. If no events are pending, return immediately.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Windows Store apps using DirectX should use the <a href="https://msdn.microsoft.com/library/br208217" data-linktype="external"><strong>CoreProcessEventsOption.ProcessAllIfPresent</strong></a> option to prevent blocking behaviors that might interrupt graphics updates.</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh750289(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh750289(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh750289(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

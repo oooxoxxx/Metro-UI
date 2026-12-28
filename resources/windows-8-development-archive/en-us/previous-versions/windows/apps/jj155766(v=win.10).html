@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion and device orientation for complex apps - Motion and device orientation for complex apps (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750300(v=win.10).html">Device and sensors overviews</a><span class="oa-sep">&rsaquo;</span><span>Motion and device orientation</span><span class="oa-sep">&rsaquo;</span><a href="jj155768(v=win.10).html">Motion and device orientation</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a oa-ancestor" href="hh750300(v=win.10).html">Device and sensors overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Motion and device orientation</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj155768(v=win.10).html">Motion and device orientation</a><ul class="oa-lvl"><li><a class="oa-a" href="jj155767(v=win.10).html">Motion and device orientation for simple apps</a></li><li><a class="oa-a oa-current" href="jj155766(v=win.10).html" aria-current="page">Motion and device orientation for complex apps</a><ul class="oa-lvl"><li><a class="oa-a" href="jj155771(v=win.10).html">Retrieving gyrometer data in complex apps</a></li><li><a class="oa-a" href="jj155769(v=win.10).html">Retrieving compass data in complex apps</a></li><li><a class="oa-a" href="jj155773(v=win.10).html">Retrieving quaternion data in complex apps</a></li></ul></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Device protocol APIs (USB, Bluetooth, HID)</span></li><li><span class="oa-a oa-nolink">Guidance on using the App Specific Hardware ID (ASHWID) to implement per-device app logic</span></li></ul></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Motion and device orientation for complex apps (Windows Runtime apps)</h1>
+<p>A complex app relies primarily on the Windows Runtime&nbsp;<a href="https://msdn.microsoft.com/library/br206371" data-linktype="external"><strong>OrientationSensor</strong></a> class when it’s available. This class requires a sensor hardware and firmware implementation that combines an <a href="https://msdn.microsoft.com/library/br225687" data-linktype="external"><strong>Accelerometer</strong></a>, a <a href="https://msdn.microsoft.com/library/br225718" data-linktype="external"><strong>Gyrometer</strong></a>, and a magnetometer.</p>
+<p>When the <a href="https://msdn.microsoft.com/library/br206371" data-linktype="external"><strong>OrientationSensor</strong></a> class isn’t available, an app has several fallback options. One is to rely on Euler angles derived from the accelerometer and magnetometer data.</p>
+<h2 id="quaternion-data">Quaternion data</h2>
+<p>Quaternion data requires an accelerometer and a magnetometer (or compass) at a minimum. Depending on the app, it may also require a gyrometer to give a “fluid” appearance to changes in view. When three sensors are used, the quaternion involves a total of nine axes. A quaternion can be most easily understood as a rotation of a point [x,y,z] about an arbitrary axis (in contrast to a rotation matrix, which represents rotations around three axes). The mathematics behind quaternions are fairly exotic because they involve the geometric properties of complex numbers and mathematical properties of imaginary numbers; however, working with them is simple, and a framework like DirectX supports them.</p>
+<h2 id="complex-app-example-car-racing-game">Complex app example: car-racing game</h2>
+<p>One example of a complex app is a car-racing game, which uses changes in the inclinometer’s yaw (or alpha) value to steer the car on the track. In addition, this sort of game can use the quaternion data to enforce a “natural” view from the camera (or user’s perspective). For example, if the car makes a sudden or radical turn, the camera adjustment is gradual.</p>
+<p><img src="images/jj155766.complex_app-racing(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h2 id="other-complex-apps">Other Complex apps</h2>
+<p>Examples of other complex apps are augmented-reality or first-person shooter games. These apps rely extensively on the quaternion, or the rotation matrix, to affect the device orientation. In a first-person shooter game you can emulate a camera on the user’s helmet or head. By integrating the quaternion data directly with the camera’s viewpoint, the result is an immersive user experience.</p>
+<p><img src="images/jj155766.complex_app-shooter(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj155766(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj155766(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj155766(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

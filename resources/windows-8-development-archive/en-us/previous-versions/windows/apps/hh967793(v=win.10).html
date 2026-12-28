@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom namespaces and WinJS.Namespace - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Writing code using the Windows Library for JavaScript</span><span class="oa-sep">&rsaquo;</span><a href="hh967792(v=win.10).html">Writing code using the Windows Library for JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-ancestor oa-nolink">Writing code using the Windows Library for JavaScript</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh967792(v=win.10).html">Writing code using the Windows Library for JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="dn465795(v=win.10).html">Quickstart: Schedule tasks using WinJS</a></li><li><a class="oa-a" href="dn439318(v=win.10).html">Quickstart: Use the dispose model in WinJS</a></li><li><a class="oa-a" href="hh967790(v=win.10).html">Custom types and WinJS.Class</a></li><li><a class="oa-a oa-current" href="hh967793(v=win.10).html" aria-current="page">Custom namespaces and WinJS.Namespace</a></li><li><a class="oa-a" href="hh967789(v=win.10).html">WinJS mixins</a></li><li><a class="oa-a" href="hh967791(v=win.10).html">Event capture and bubbling with DOM events</a></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Custom namespaces and WinJS.Namespace</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p><img src="images/hh464906.windows_and_phone(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The <a href="br212667(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Namespace.define</strong></a> function allows you to create your own namespace as a way of organizing your code.</p>
+<p>When you create a type or other element in a namespace, you reference it from outside the namespace by using its qualified name: <em>Namespace.Type</em>.</p>
+<p>You should define your elements before you define the namespace, and simply add references to these elements in the namespace definition. If you define your elements inside the namespace definition, you may try to use the <strong>this</strong> keyword to refer to other members of the namespace when <strong>this</strong> refers to something else.</p>
+<p>In general, the best way to define namespace members is to do so inside a module closure, defining the namespace elements first and then adding them to the namespace definition. The members must be defined before they are added to the namespace definition.</p>
+<pre><code class="lang-javascript">(function () {
+     var Robot = WinJS.Class.define(function (name) {
+            this.name = name;
+        },
+        { modelName: "" },
+        { harmsHumans: false, obeysOrders: true }
+    );
+
+    WinJS.Namespace.define("Robotics", {
+        Robot: Robot
+    });
+})();
+</code></pre>
+<p>In other code, you can call these members as follows:</p>
+<pre><code class="lang-javascript">var myRobot = new Robotics.Robot("Sam");
+var harm = Robotics.Robot.harmsHumans;
+</code></pre>
+<p>You should not to refer to the namespace before it is defined. If you do so, as in the code below, you get the error "<em>namespace name</em> is undefined."</p>
+<pre><code class="lang-javascript">
+var Robot = WinJS.Class.define(function (name) {
+         this.name = name;
+    },
+    { modelName: "" },
+    { harmsHumans: false, obeysOrders: true }
+ );
+
+// Don't do this.
+var myRobot = new Robotics.Robot("mike");
+
+WinJS.Namespace.define("Robotics", {
+    Robot: Robot 
+});
+</code></pre>
+<p>You can add properties to a namespace multiple times if you need to. You might want to define a function in a different file from the one in which the rest of the namespace elements are defined. Or you might want to reuse a function in several namespaces. In the following code, <a href="br212667(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Namespace.define</strong></a> is called twice to add the <code>getAllRobots</code> function and the <code>findRobot</code> function to the <code>Robotics</code> namespace.</p>
+<pre><code class="lang-javascript">var Robot =  WinJS.Class.define( function(name) {
+        this.name = name;
+});
+        
+function getAllRobots() {
+    return allRobots;
+}
+
+var allRobots = [
+    new Robot("mike"),
+    new Robot("ellen")
+];
+
+WinJS.Namespace.define("Robotics", {
+    Robot: Robot,
+    getAllRobots: getAllRobots
+});
+
+function findRobot(robotName) {
+    for (var i in allRobots) {
+        if (allRobots[i].name == robotName) {
+            return llRobots[i];
+        }
+    }
+}
+
+WinJS.Namespace.define("Robotics", {
+    findRobot: findRobot
+});
+</code></pre>
+<h2 id="nesting-namespaces">Nesting namespaces</h2>
+<p>You can create nested namespaces by defining individual namespaces with dot notation, for example "Robotics.Search". It's not a good idea to use a lot of nesting in your code, because nesting can make the code very complex. Here's an example of a nested namespace:</p>
+<pre><code class="lang-javascript">var Robot =  WinJS.Class.define( function(name) {
+        this.name = name;
+});
+
+function findRobot(robotName) {
+    for (var i in allRobots) {
+        if (allRobots[i].name == robotName) {
+            return allRobots[i];
+        }
+    }
+}
+
+var allRobots = [
+    new Robot("mike"),
+    new Robot("ellen")
+];
+
+function getAllRobots() {
+    return allRobots;
+}
+
+WinJS.Namespace.define("Robotics", {
+    Robot: Robot
+});
+    
+WinJS.Namespace.define("Robotics.Search", {
+    findRobot: findRobot
+});
+
+var robot = Robotics.Search.findRobot("mike");
+</code></pre>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh967793(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh967793(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh967793(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using the query builder pattern - Using the query builder pattern in Hilo (Windows Store apps using JavaScript and HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="dn263104(v=win.10).html">End-to-end samples</a><span class="oa-sep">&rsaquo;</span><span>Developing Hilo (JavaScript and HTML)</span><span class="oa-sep">&rsaquo;</span><a href="jj674095(v=win.10).html">Developing Hilo (JavaScript and HTML)</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a oa-ancestor" href="dn263104(v=win.10).html">End-to-end samples</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Doto Azure Mobile Services sample</span></li><li><span class="oa-a oa-nolink">Developing reader apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">Developing Hilo (JavaScript and HTML)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj674095(v=win.10).html">Developing Hilo (JavaScript and HTML)</a><ul class="oa-lvl"><li><a class="oa-a" href="jj674097(v=win.10).html">Getting started with Hilo</a></li><li><a class="oa-a" href="jj649740(v=win.10).html">Async programming patterns and tips</a></li><li><a class="oa-a" href="jj674098(v=win.10).html">Using a separated presentation pattern</a></li><li><a class="oa-a oa-current" href="jj674100(v=win.10).html" aria-current="page">Using the query builder pattern</a></li><li><a class="oa-a" href="jj674101(v=win.10).html">Working with tiles and the splash screen</a></li><li><a class="oa-a" href="jj649741(v=win.10).html">Creating and navigating between pages</a></li><li><a class="oa-a" href="jj674099(v=win.10).html">Using controls</a></li><li><a class="oa-a" href="jj851096(v=win.10).html">Working with data sources</a></li><li><a class="oa-a" href="jj851097(v=win.10).html">Using touch</a></li><li><a class="oa-a" href="jj851093(v=win.10).html">Handling suspend, resume, and activation</a></li><li><a class="oa-a" href="jj851094(v=win.10).html">Improving performance</a></li><li><a class="oa-a" href="jj851095(v=win.10).html">Testing and deploying Windows Store apps</a></li><li><a class="oa-a" href="jj863142(v=win.10).html">Meet the Hilo JavaScript team</a></li><li><a class="oa-a" href="jj863143(v=win.10).html">Hilo table of contents</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Developing Hilo (C++ and XAML)</span></li><li><span class="oa-a oa-nolink">Developing a Windows Store business app (C#, XAML, and Prism)</span></li></ul></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Using the query builder pattern in Hilo (Windows Store apps using JavaScript and HTML)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p><strong>From:</strong> <a href="jj674095(v=win.10).html" data-linktype="relative-path"><strong>Developing an end-to-end Windows Store app using JavaScript: Hilo</strong></a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=259136" data-linktype="external"><img src="images/jj674098.pnp-logo-small(en-us,win.10).png" alt="" data-linktype="relative-path"></a></p>
+<p><a href="jj674098(v=win.10).html" data-linktype="relative-path">Previous page</a> | <a href="jj674101(v=win.10).html" data-linktype="relative-path">Next page</a></p>
+<p>Hilo implements a combination of the builder pattern and the query object pattern to construct query objects for data access to the Windows file system.</p>
+<h2 id="download">Download</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=264980" data-linktype="external"><img src="images/jj674098.download-hilo(en-us,win.10).png" alt="" data-linktype="relative-path"></a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=272314" data-linktype="external"><img src="images/jj674098.download-book(en-us,win.10).png" alt="" data-linktype="relative-path"></a></p>
+<p>After you download the code, see <a href="jj674097(v=win.10).html" data-linktype="relative-path">Getting started with Hilo</a> for instructions.</p>
+<h2 id="you-will-learn">You will learn</h2>
+<ul>
+<li>How to implement the builder pattern for a Windows Store app built using JavaScript.</li>
+<li>How to implement the query object pattern for a Windows Store app built using JavaScript.</li>
+<li>How to prefetch properties to optimize performance.</li>
+<li>How to create and execute a file system query.</li>
+</ul>
+<h2 id="applies-to">Applies to</h2>
+<ul>
+<li>Windows Runtime for Windows&nbsp;8</li>
+<li>Windows Library for JavaScript</li>
+<li>JavaScript</li>
+</ul>
+<h2 id="the-builder-pattern">The builder pattern</h2>
+<p>The builder pattern is an object creation pattern in which you provide input to construct a complex object in multiple steps. Depending on input, the object may vary in its representation. In Hilo, we construct a query builder object whose only function is to build a query object, which encapsulates a query. All of the pages in Hilo need access to the local picture folder to display images, so the query builder settings are particular to a Windows file system query.</p>
+<p>Hilo\Hilo\month\month.js</p>
+<pre><code class="lang-javascript">this.queryBuilder = new Hilo.ImageQueryBuilder();
+</code></pre>
+<p>When we create the query builder, default builder options specific to a file system query are set in the constructor. After you create a query builder, you can call its particular members to set options that are specific to the page and query. The following code specifies that the query builder object will create a query object that</p>
+<ul>
+<li>Is bindable to the UI</li>
+<li>Includes a prefetch call on a file property</li>
+<li>Is limited to six items in the query result</li>
+</ul>
+<p>Hilo\Hilo\hub\hubPresenter.js</p>
+<pre><code class="lang-javascript">this.queryBuilder
+    .bindable(true)
+    .prefetchOptions(["System.ItemDate"])
+    .count(maxImageCount);
+</code></pre>
+<p>The chained functions in the preceding code demonstrate the fluent coding style, which is supported because the builder pattern used in Hilo implements the fluent interface. The fluent interface enables a coding style that flows easily, partly through the implementation of carefully named methods. In the query builder object, each function in the chain returns itself (the query builder object). This enables the fluent coding style. For information on the fluent interface, see <a href="http://www.martinfowler.com/bliki/fluentinterface.html" data-linktype="external">FluentInterface</a>.</p>
+<p>Once you have set desired options on the query builder, we use the settings to create a <a href="https://msdn.microsoft.com/library/br207995" data-linktype="external"><strong>Windows.Storage.Search.QueryOptions</strong></a> object. We then build the query by passing the query options object as an argument to <a href="https://msdn.microsoft.com/library/br211591" data-linktype="external"><strong>createFileQueryWithOptions</strong></a>. Finally, to execute the query we call <a href="https://msdn.microsoft.com/library/br208053" data-linktype="external"><strong>getFilesAsync</strong></a>. We will show an example of building and executing a query in the Code Walkthrough.</p>
+<p>For general information on the builder pattern, see <a href="http://en.wikipedia.org/wiki/builder_pattern" data-linktype="external">Builder pattern</a>.</p>
+<p>[Top]</p>
+<h2 id="the-query-object-pattern">The query object pattern</h2>
+<p>In the query object pattern, you define a query by using a bunch of properties, and then execute the query. You can change options on the query builder and then use the builder to create a new query object. The following code shows the constructor function for the internally-defined query object. The passed-in settings are used to build a file query (<strong>_buildQueryOptions</strong> and <strong>_buildFileQuery</strong>).</p>
+<p>Hilo\Hilo\imageQueryBuilder.js</p>
+<pre><code class="lang-javascript">function QueryObjectConstructor(settings) {
+    // Duplicate and the settings by copying them
+    // from the original, to a new object. This is
+    // a shallow copy only.
+    //
+    // This prevents the original queryBuilder object
+    // from modifying the settings that have been
+    // sent to this query object.
+    var dupSettings = {};
+    Object.keys(settings).forEach(function (key) {
+        dupSettings[key] = settings[key];
+    });
+
+    this.settings = dupSettings;
+
+    // Build the query options.
+    var queryOptions = this._buildQueryOptions(this.settings);
+    this._queryOptionsString = queryOptions.saveToString();
+
+    if (!this.settings.folder.createFileQueryWithOptions) {
+        var folder = supportedFolders[this.settings.folderKey];
+        if (!folder) {
+            // This is primarily to help any developer who has to extend Hilo.
+            // If they add support for a new folder, but forget to register it
+            // at the head of this module then this error should help them
+            // identify the problem quickly.
+            throw new Error("Attempted to deserialize a query for an unknown folder: " + settings.folderKey);
+        }
+        this.settings.folder = folder;
+    }
+
+    this.fileQuery = this._buildFileQuery(queryOptions);
+},
+</code></pre>
+<p>The query object pattern also makes it easy to serialize and deserialize the query. You do this by using methods on the query object, typically with corresponding names. For general info on the query object pattern, see <a href="http://martinfowler.com/eaacatalog/queryobject.html" data-linktype="external">Query Object</a>.</p>
+<p>In developing Hilo, we changed our initial implementation of the repository pattern to the query object pattern. The main difference between the repository pattern and the query object pattern is that in the repository pattern you create an abstraction of your data source and call methods such as <strong>getImagesByType</strong>. Whereas, with the query object pattern, you set properties on the query builder, and then simply build a query based on the current state of the builder.</p>
+<p>We changed to the query object pattern mainly for two reasons. First, we found we were building different query objects with a lot of the same code and default values in different pages. Second, we were adding repository functions that were no longer generic. The following code shows an example of one specialized repository function that we removed from Hilo.</p>
+<pre><code class="lang-javascript">   getQueryForMonthAndYear: function(monthAndYear){   
+       var options = this.getQueryOptions();   
+       options.applicationSearchFilter = 'taken: ' + monthAndYear;   
+       return options.saveToString();   
+   },
+</code></pre>
+<p>We felt that adding page-specific functions to the repository made the code too brittle, so we chose instead to streamline the implementation by using a query builder.</p>
+<p>[Top]</p>
+<h2 id="code-walkthrough">Code walkthrough</h2>
+<p>The code defines the query builder class in imageQueryBuilder.js. The code also exposes the query builder object, <strong>Hilo.ImageQueryBuilder</strong>, for use in the app by using <a href="br212667(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Namespace.define</strong></a>.</p>
+<p>Hilo\Hilo\imageQueryBuilder.js</p>
+<pre><code class="lang-javascript">WinJS.Namespace.define("Hilo", {
+    ImageQueryBuilder: ImageQueryBuilder
+});
+</code></pre>
+<p>In Hilo, a particular page can request a query builder by first creating a new <strong>ImageQueryBuilder</strong> object. Typically, we create the query builder in each page's <a href="hh770590(v=win.10).html" data-linktype="relative-path"><strong>ready</strong></a> function.</p>
+<p>Hilo\Hilo\month\month.js</p>
+<pre><code class="lang-javascript">this.queryBuilder = new Hilo.ImageQueryBuilder();
+</code></pre>
+<p>Once we create the query builder, we pass it to the page's presenter. For more info on the Model-View-Presenter pattern we used to create different views, see <a href="jj674098(v=win.10).html" data-linktype="relative-path">Using a separated presentation pattern</a>.</p>
+<p>Hilo\Hilo\month\month.js</p>
+<pre><code class="lang-javascript">this.presenter = new Hilo.month.MonthPresenter(loadingIndicator, this.semanticZoom, this.zoomInListView, zoomOutListView, hiloAppBar, this.queryBuilder);
+</code></pre>
+<p>When you create the query builder object, the constructor for the query builder calls <strong>reset</strong> to set the default values.</p>
+<p>Hilo\Hilo\imageQueryBuilder.js</p>
+<pre><code class="lang-javascript">function ImageQueryBuilderConstructor() {
+    this.reset();
+},
+</code></pre>
+<p>In the <strong>reset</strong> function of the query builder object, we set all the default values, such as the source file folder and the supported files types.</p>
+<p>Hilo\Hilo\imageQueryBuilder.js</p>
+<pre><code class="lang-javascript">reset: function () {
+    this._settings = {};
+    this._set("fileTypes", [".jpg", ".jpeg", ".tiff", ".png", ".bmp", ".gif"]);
+    this._set("prefetchOption", fileProperties.PropertyPrefetchOptions.imageProperties);
+
+    this._set("thumbnailOptions", fileProperties.ThumbnailOptions.useCurrentScale);
+    this._set("thumbnailMode", fileProperties.ThumbnailMode.picturesView);
+    this._set("thumbnailSize", 256);
+
+    this._set("sortOrder", commonFileQuery.orderByDate);
+    this._set("indexerOption", search.IndexerOption.useIndexerWhenAvailable);
+    this._set("startingIndex", 0);
+    this._set("bindable", false);
+
+    return this;
+},
+</code></pre>
+<p>The values are added to the array in the <strong>_set</strong> method.</p>
+<p>Hilo\Hilo\imageQueryBuilder.js</p>
+<pre><code class="lang-javascript">_set: function (key, value) {
+    this._settings[key] = value;
+}
+</code></pre>
+<p>After you create a query builder, you can set additional options on the builder to match the desired query. For example, in the hub page, we set options in the following code. These options specify the type of builder as bindable, set a prefetch option for the item date (<a href="https://msdn.microsoft.com/en-us/library/Bb760745" data-linktype="external"><strong>System.ItemDate</strong></a>), and set the count to six. The count value indicates that the hub page will display only six images total.</p>
+<p>Hilo\Hilo\hub\hubPresenter.js</p>
+<pre><code class="lang-javascript">this.queryBuilder
+    .bindable(true)
+    .prefetchOptions(["System.ItemDate"])
+    .count(maxImageCount);
+</code></pre>
+<p>When we call <strong>bindable</strong>, we simply add a new "bindable" setting to the array of the query builder’s settings. We will use this property later to create bindable objects that wrap the returned file system objects. For more info, see Making the file system objects observable.</p>
+<p>Hilo\Hilo\imageQueryBuilder.js</p>
+<pre><code class="lang-javascript">bindable: function (bindable) {
+    // `!!` is a JavaScript coersion trick to convert any value
+    // in to a true boolean value. 
+    //
+    // When checking equality and boolean values, JavaScript 
+    // coerces `undefined`, `null`, `0`, `""`, and `false` into 
+    // a boolean value of `false`. All other values are coerced 
+    // into a boolean value of `true`.
+    //
+    // The first ! then, negates the coerced value. For example,
+    // a value of "" (empty string) will be coerced in to `false`.
+    // Therefore `!""` will return `true`. 
+    //
+    // The second ! then inverts the negated value to the
+    // correct boolean form, as a true boolean value. For example,
+    // `!!""` returns `false` and `!!"something"` returns true.
+    this._set("bindable", !!bindable);
+    return this;
+},
+</code></pre>
+<p>When you perform file operations with the Windows Runtime, it can be helpful to instruct Windows Runtime to optimize the retrieval of specific file properties. You do this by setting prefetch options on a query. Here, we take the passed in <a href="https://msdn.microsoft.com/en-us/library/Bb760745" data-linktype="external"><strong>System.ItemDate</strong></a> parameter and set the query builder’s <strong>prefetchOption</strong> property to the same value. Initially, we just set the prefetch properties on the query builder, as shown here. We will use this value later when we build the query.</p>
+<p>Hilo\Hilo\imageQueryBuilder.js</p>
+<pre><code class="lang-javascript">prefetchOptions: function (attributeArray) {
+    this._set("prefetchOption", fileProperties.PropertyPrefetchOptions.none);
+    this._set("prefetchAttributes", attributeArray);
+    return this;
+},
+</code></pre>
+<p>Once the query builder’s options are set, we call <strong>build</strong> to build the actual query. We pass in a <a href="https://msdn.microsoft.com/library/br227151" data-linktype="external"><strong>Windows.Storage.KnownFolders</strong></a> object to specify the file system folder set.</p>
+<p>Hilo\Hilo\hub\hubPresenter.js</p>
+<pre><code class="lang-javascript">var query = this.queryBuilder.build(this.folder);
+</code></pre>
+<p>The <strong>build</strong> method creates a new internally defined query object. In the query object’s constructor function, <strong>QueryObjectConstructor</strong>, we attach the query builder’s settings.</p>
+<p>Hilo\Hilo\imageQueryBuilder.js</p>
+<pre><code class="lang-javascript">function QueryObjectConstructor(settings) {
+    // Duplicate and the settings by copying them
+    // from the original, to a new object. This is
+    // a shallow copy only.
+    //
+    // This prevents the original queryBuilder object
+    // from modifying the settings that have been
+    // sent to this query object.
+    var dupSettings = {};
+    Object.keys(settings).forEach(function (key) {
+        dupSettings[key] = settings[key];
+    });
+
+    this.settings = dupSettings;
+
+    // Build the query options.
+    var queryOptions = this._buildQueryOptions(this.settings);
+    this._queryOptionsString = queryOptions.saveToString();
+
+    if (!this.settings.folder.createFileQueryWithOptions) {
+        var folder = supportedFolders[this.settings.folderKey];
+        if (!folder) {
+            // This is primarily to help any developer who has to extend Hilo.
+            // If they add support for a new folder, but forget to register it
+            // at the head of this module then this error should help them
+            // identify the problem quickly.
+            throw new Error("Attempted to deserialize a query for an unknown folder: " + settings.folderKey);
+        }
+        this.settings.folder = folder;
+    }
+
+    this.fileQuery = this._buildFileQuery(queryOptions);
+},
+</code></pre>
+<p>From the constructor, the query object calls <strong>_buildQueryOptions</strong>. This function turns the query builder settings into a valid <a href="https://msdn.microsoft.com/library/br207995" data-linktype="external"><strong>Windows.Storage.Search.QueryOptions</strong></a> object. It is here that we set prefetch options to optimize performance. For the Hub page, we pass the <a href="https://msdn.microsoft.com/en-us/library/Bb760745" data-linktype="external"><strong>ItemDate</strong></a> property as the second parameter in <a href="https://msdn.microsoft.com/library/hh973319" data-linktype="external"><strong>setPropertyPrefetch</strong></a>.</p>
+<p>Hilo\Hilo\hub\hub.js</p>
+<pre><code class="lang-javascript">_buildQueryOptions: function (settings) {
+    var queryOptions = new search.QueryOptions(settings.sortOrder, settings.fileTypes);
+    queryOptions.indexerOption = settings.indexerOption;
+
+    queryOptions.setPropertyPrefetch(settings.prefetchOption, settings.prefetchAttributes);
+
+    if (this.settings.monthAndYear) {
+        queryOptions.applicationSearchFilter = translateToAQSFilter(settings.monthAndYear);
+    }
+
+    return queryOptions;
+},
+</code></pre>
+<p>The prefetched item date is not used directly in the hub view. The hub view doesn’t care about dates, and just displays the first six images. But in hub.js we will use the item date to set the correct index value on an image before passing to other pages, such as the details page. Windows Runtime handles retrieval of the item date on demand in a separate asynchronous operation. This is a relatively slow operation that is performed one file at a time. By prefetching the item dates before we get the actual images, we could improve performance.</p>
+<p>For the month page, we also set a prefetch option on the thumbnails (<a href="https://msdn.microsoft.com/library/hh973320" data-linktype="external"><strong>setThumbnailPrefetch</strong></a>). For more info on prefetching thumbnails, see <a href="jj851094(v=win.10).html" data-linktype="relative-path">Improving performance</a>.</p>
+<p>When creating your own apps, you will want to test prefetch options when you interact with the file system, to see whether you can improve performance.</p>
+<p>After calling <strong>_buildQueryOptions</strong>, the query object constructor then calls <strong>_buildFileQuery</strong>. This function converts the <a href="https://msdn.microsoft.com/library/br207995" data-linktype="external"><strong>QueryOptions</strong></a> object to a Windows Runtime file query by using <a href="https://msdn.microsoft.com/library/br211591" data-linktype="external"><strong>Windows.Storage.StorageFolder.createFileQueryWithOptions</strong></a></p>
+<p>Hilo\Hilo\imageQueryBuilder.js</p>
+<pre><code class="lang-javascript">_buildFileQuery: function (queryOptions) {
+    return this.settings.folder.createFileQueryWithOptions(queryOptions);
+},
+</code></pre>
+<p>We then execute the query. In the Hub page, the code to execute the query looks like this.</p>
+<p>Hilo\Hilo\hub\hubPresenter.js</p>
+<pre><code class="lang-javascript">return query.execute()
+    .then(function (items) {
+        if (items.length === 0) {
+            self.displayLibraryEmpty();
+        } else {
+            self.bindImages(items);
+            self.animateEnterPage();
+        }
+    });
+</code></pre>
+<p>In the execute call, we use <a href="https://msdn.microsoft.com/library/br208053" data-linktype="external"><strong>getFilesAsync</strong></a> to actually retrieve the images. We then check whether the <strong>bindable</strong> property was set in the query. If bindable is set, this means we need to wrap returned <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> objects to make them usable for binding to the UI. For info on wrapping the file system object for binding to the UI, see Making the file system objects observable.</p>
+<p>Hilo\Hilo\imageQueryBuilder.js</p>
+<pre><code class="lang-javascript">execute: function () {
+    var start, count;
+    var queryPromise;
+
+    switch (arguments.length) {
+        case (0):
+            start = this.settings.startingIndex;
+            count = this.settings.count;
+            break;
+        case (1):
+            start = arguments[0];
+            count = 1;
+            break;
+        case (2):
+            start = arguments[0];
+            count = arguments[1];
+            break;
+        default:
+            throw new Error("Unsupported number of arguments passed to `query.execute`.");
+    }
+
+    if (count) {
+        // Limit the query to a set number of files to be returned, which accounts
+        // for both the `count(n)` and `imageAt(n)` settings from the query builder.
+        queryPromise = this.fileQuery.getFilesAsync(start, count);
+    } else {
+        queryPromise = this.fileQuery.getFilesAsync();
+    }
+
+    if (this.settings.bindable) {
+        // Create `Hilo.Picture` objects instead of returning `StorageFile` objects
+        queryPromise = queryPromise.then(this._createViewModels);
+    }
+
+    return queryPromise;
+},
+</code></pre>
+<p>When the query result is returned in the completed promise, we call <strong>bindImages</strong>. The main job of this function is to associate the ungrouped index value for each returned image to a group index value that is month-based. It then requests binding to the UI by using <strong>setDataSource</strong>.</p>
+<p>Hilo\Hilo\hub\hubPresenter.js</p>
+<pre><code class="lang-javascript">bindImages: function (items) {
+    this.dataSource = items;
+
+    if (items.length &gt; 0) {
+        items[0].className = items[0].className + " first";
+    }
+
+    // We need to know the index of the image with respect to
+    // to the group (month/year) so that we can select it
+    // when we navigate to the detail page.
+    var lastGroup = "";
+    var indexInGroup = 0;
+    items.forEach(function (item) {
+        var group = item.itemDate.getMonth() + " " + item.itemDate.getFullYear();
+        if (group !== lastGroup) {
+            lastGroup = group;
+            indexInGroup = 0;
+        }
+
+        item.groupIndex = indexInGroup;
+        indexInGroup++;
+    });
+
+    this.listview.setDataSource(items);
+},
+</code></pre>
+<p>The Hub page uses a WinJS<a href="hh700774(v=win.10).html" data-linktype="relative-path"><strong>Binding.List</strong></a> for its data source. For info on data sources used in Hilo, see <a href="jj851096(v=win.10).html" data-linktype="relative-path">Working with data sources</a>.</p>
+<p>[Top]</p>
+<h2 id="making-the-file-system-objects-observable">Making the file system objects observable</h2>
+<p>Objects returned from the file system, aren’t in a format that’s bindable (observable) to controls such as <a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>ListView</strong></a> and <a href="br211711(v=win.10).html" data-linktype="relative-path"><strong>FlipView</strong></a>. This is because Windows Runtime is not mutable. There is a WinJS utility for making an object observable, but this utility tries to change the object by wrapping it in a proxy. When returned <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a> objects need to be bound to the UI, they are set as "bindable" in the query builder. For bindable objects, the <strong>execute</strong> function in the query object calls <strong>_createViewModels</strong>. This maps the file system objects to <strong>Hilo.Picture</strong> objects.</p>
+<p>Hilo\Hilo\imageQueryBuilder.js</p>
+<pre><code class="lang-javascript">_createViewModels: function (files) {
+    return WinJS.Promise.as(files.map(Hilo.Picture.from));
+}
+</code></pre>
+<p>The code here shows the constructor function for a <strong>Picture</strong> object. In this function, string values are added to the object as properties. After the properties are set, they can be used for binding to the UI. For example, the <strong>url</strong> property is set by calling the app’s URL cache (not shown). The cache calls <a href="https://msdn.microsoft.com/en-us/library/Hh453196" data-linktype="external"><strong>URL.createObjectURL</strong></a>. <strong>createObjectURL</strong> takes as input a blob of binary data (a passed-in thumbnail) and returns a string URL.</p>
+<p>Hilo\Hilo\Picture.js</p>
+<pre><code class="lang-javascript">function PictureConstructor(file) {
+    var self = this;
+
+    this.addUrl = this.addUrl.bind(this);
+
+    this.storageFile = file;
+    this.urlList = {};
+    this.isDisposed = false;
+
+    this._initObservable();
+    this.addProperty("name", file.name);
+    this.addProperty("isCorrupt", false);
+    this.addProperty("url", "");
+    this.addProperty("src", "");
+    this.addProperty("itemDate", "");
+    this.addProperty("className", "thumbnail");
+
+    this.loadFileProperties();
+    this.loadUrls();
+},
+</code></pre>
+<p><strong>Tip</strong>&nbsp;&nbsp;Before navigating to a new page, you need to release objects that you created by using <a href="https://msdn.microsoft.com/en-us/library/Hh453196" data-linktype="external"><strong>URL.createObjectURL</strong></a>. This avoids a potential memory leak. You can do this by using <strong>URL.revokeObjectURL</strong>, which in Hilo is called in urlCache.js (not shown). For info on finding memory leaks and other performance tips, see <a href="jj851094(v=win.10).html" data-linktype="relative-path">Improving performance</a> and <a href="https://msdn.microsoft.com/en-us/library/JJ819176" data-linktype="external">Analyzing memory usage data</a>.</p>
+<p>&nbsp;</p>
+<p>[Top]</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj674100(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj674100(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj674100(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

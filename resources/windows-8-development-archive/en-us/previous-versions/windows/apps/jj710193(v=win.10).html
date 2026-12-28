@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use functions as work item delegates - How to use functions as work item delegates (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Using the thread pool in Windows Runtime apps</span><span class="oa-sep">&rsaquo;</span><a href="hh465290(v=win.10).html">Using the thread pool in Windows Runtime apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-ancestor oa-nolink">Using the thread pool in Windows Runtime apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465290(v=win.10).html">Using the thread pool in Windows Runtime apps</a><ul class="oa-lvl"><li><a class="oa-a" href="jj248677(v=win.10).html">Quickstart: Submitting a work item to the thread pool</a></li><li><a class="oa-a" href="jj248675(v=win.10).html">How to submit a work item using a timer</a></li><li><a class="oa-a" href="jj248676(v=win.10).html">How to create a periodic work item</a></li><li><a class="oa-a" href="jj248673(v=win.10).html">How to create and use pre-allocated work items</a></li><li><a class="oa-a" href="jj248674(v=win.10).html">How to respond to named events and semaphores</a></li><li><a class="oa-a oa-current" href="jj710193(v=win.10).html" aria-current="page">How to use functions as work item delegates</a></li><li><a class="oa-a" href="jj248672(v=win.10).html">Best practices for using the thread pool</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to use functions as work item delegates (XAML)</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Learn how to use functions (and function objects) as work item delegates.</p>
+<p>The topics in this section use lambdas to show how to run code in thread pool work items, but your app can also delegate the work to functions (and function objects).</p>
+<h2 id="what-you-need-to-know">What you need to know</h2>
+<h3 id="technologies">Technologies</h3>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/hh965390" data-linktype="external"><strong>Windows.System.Threading.Core namespace</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br208383" data-linktype="external"><strong>Windows.UI.Core namespace</strong></a></li>
+</ul>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>This topic builds on the example shown in <a href="jj248676(v=win.10).html" data-linktype="relative-path">How to create a periodic work item</a>.</li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="using-functions-as-work-item-delegates-in-c">Using functions as work item delegates in C#</h3>
+<p>In C#, using a function as a delegate (instead of a lambda) is simple. Define the function with the correct footprint - in this case, <a href="https://msdn.microsoft.com/library/br230596" data-linktype="external"><strong>TimerElapsedHandler</strong></a> - and create the handler using the name of the delegate function.</p>
+<ol>
+<li><p>The following function defines a work item for use with a timer:</p>
+<pre><code class="lang-csharp">void WorkItemDelegate(ThreadPoolTimer source)
+{
+    // 
+    // TODO: Work
+    // 
+
+    String text = "Periodic delegate work item called\n\n";
+
+    // 
+    // Update the UI thread by using the UI core dispatcher.
+    // 
+    Dispatcher.RunAsync(CoreDispatcherPriority.High,
+        () =&gt;
+        {
+            // 
+            // UI components can be accessed within this scope.
+            // 
+            OutputBlock.Text += text;
+        });
+}
+</code></pre>
+</li>
+<li><p>The following code creates a work item using the delegate function:</p>
+<pre><code class="lang-csharp">TimeSpan period = new TimeSpan(0, 0, 30);
+
+var handler = new TimerElapsedHandler(WorkItemDelegate);
+
+ThreadPoolTimer PeriodicTimer = ThreadPoolTimer.CreatePeriodicTimer(handler, period);
+</code></pre>
+</li>
+</ol>
+<h3 id="using-functions-as-work-item-delegates-in-c-1">Using functions as work item delegates in C++</h3>
+<p>In C++, you can use a function pointer or a functor instead of a lambda. A function pointer is static and it won't have access to any of the resources local to your UI class. Since a functor is a class, it can store references to objects like the UI Core Dispatcher and UI elements that need to be updated by the work item.</p>
+<ol>
+<li><p>Set up the functor class with the necessary properties and an operator() function:</p>
+<pre><code class="lang-cpp">// 
+// WorkItemFunctor.h
+// 
+
+#pragma once
+
+namespace DelegatesExample
+{
+
+    class WorkItemFunctor
+    {
+    public:
+
+        //
+        // The constructor takes references to the CoreDispatcher and a
+        // XAML TextBlock.
+        //
+
+        WorkItemFunctor(Windows::UI::Core::CoreDispatcher ^ dispatch, 
+                        Windows::UI::Xaml::Controls::TextBlock ^ block) 
+            : Dispatcher(dispatch)
+            , OutputTextBlock(block)
+        {
+        }
+
+
+        // 
+        // This function will be called when the work item runs.
+        // 
+
+        void operator()(Windows::System::Threading::ThreadPoolTimer^ source) const;
+
+    private:
+
+        Windows::UI::Core::CoreDispatcher      ^ Dispatcher;
+        Windows::UI::Xaml::Controls::TextBlock ^ OutputTextBlock;
+    };
+
+}
+</code></pre>
+</li>
+<li><p>When the work item runs, the operator() function is called, so do the work in that function:</p>
+<pre><code class="lang-cpp">// 
+// WorkItemFunctor.cpp
+// 
+
+#include "pch.h"
+#include "WorkItemFunctor.h"
+
+using namespace DelegatesExample;
+
+using namespace Platform;
+using namespace Windows::Foundation;
+using namespace Windows::UI::Xaml::Controls;
+using namespace Windows::UI::Core;
+using namespace Windows::System::Threading;
+
+
+void WorkItemFunctor::operator()(ThreadPoolTimer^ source) const
+{
+
+    // 
+    // This example updates a text block by appending a string, to show the
+    // use of dispatched UI updates from a functor class.
+    // 
+
+    String ^ text = "Periodic delegate work item called\n\n";
+
+
+    // 
+    // Update the UI thread by using the UI core dispatcher.
+    // 
+
+    Dispatcher-&gt;RunAsync(CoreDispatcherPriority::High,
+        ref new DispatchedHandler([=]()
+        {
+            // 
+            // UI components can be accessed within this scope.
+            // 
+            OutputTextBlock-&gt;Text += text;
+        }));
+}
+</code></pre>
+</li>
+<li><p>The functor is initialized with the core dispatcher and a text block, then the work item is created:</p>
+<pre><code class="lang-cpp">WorkItemFunctor func(Dispatcher, OutputBlock);
+auto handler = ref new TimerElapsedHandler(func);
+
+TimeSpan period;
+period.Duration = 30 * 10000000; // 10,000,000 ticks per second
+
+ThreadPoolTimer ^ PeriodicTimer = ThreadPoolTimer::CreatePeriodicTimer(handler, period);
+</code></pre>
+</li>
+</ol>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="jj248677(v=win.10).html" data-linktype="relative-path">Quickstart: Submitting a work item to the thread pool</a></p>
+<p><a href="jj248675(v=win.10).html" data-linktype="relative-path">How to submit a work item using a timer</a></p>
+<p><a href="jj248676(v=win.10).html" data-linktype="relative-path">How to create a periodic work item</a></p>
+<p><a href="jj248673(v=win.10).html" data-linktype="relative-path">How to create and use pre-allocated work items</a></p>
+<p><a href="jj248674(v=win.10).html" data-linktype="relative-path">How to respond to named events and semaphores</a></p>
+<p><a href="jj248672(v=win.10).html" data-linktype="relative-path">Best practices for using the thread pool</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj710193(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj710193(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj710193(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

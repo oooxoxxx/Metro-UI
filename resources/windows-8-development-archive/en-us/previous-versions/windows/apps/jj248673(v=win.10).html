@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to create and use pre-allocated work items - How to create and use pre-allocated work items (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Using the thread pool in Windows Runtime apps</span><span class="oa-sep">&rsaquo;</span><a href="hh465290(v=win.10).html">Using the thread pool in Windows Runtime apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-ancestor oa-nolink">Using the thread pool in Windows Runtime apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465290(v=win.10).html">Using the thread pool in Windows Runtime apps</a><ul class="oa-lvl"><li><a class="oa-a" href="jj248677(v=win.10).html">Quickstart: Submitting a work item to the thread pool</a></li><li><a class="oa-a" href="jj248675(v=win.10).html">How to submit a work item using a timer</a></li><li><a class="oa-a" href="jj248676(v=win.10).html">How to create a periodic work item</a></li><li><a class="oa-a oa-current" href="jj248673(v=win.10).html" aria-current="page">How to create and use pre-allocated work items</a></li><li><a class="oa-a" href="jj248674(v=win.10).html">How to respond to named events and semaphores</a></li><li><a class="oa-a" href="jj710193(v=win.10).html">How to use functions as work item delegates</a></li><li><a class="oa-a" href="jj248672(v=win.10).html">Best practices for using the thread pool</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to create and use pre-allocated work items (XAML)</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Learn how to guarantee the availability of a work item by allocating resources for it ahead of time.</p>
+<p>Sometimes work items accomplish critical work, but resource allocation isn't always guaranteed (for example when memory pressure occurs). You can guarantee the availability of a work item by using the <a href="https://msdn.microsoft.com/library/hh965374" data-linktype="external"><strong>PreallocatedWorkItem</strong></a> class to create it in advance. Once the <strong>PreallocatedWorkItem</strong> is created, the work item it represents is "on standby" and ready to be submitted to the thread pool.</p>
+<h3 id="technologies">Technologies</h3>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/hh965390" data-linktype="external"><strong>Windows.System.Threading.Core namespace</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br208383" data-linktype="external"><strong>Windows.UI.Core namespace</strong></a></li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-create-the-preallocatedworkitem">Step 1: Create the PreallocatedWorkItem</h3>
+<p>Create a new <a href="https://msdn.microsoft.com/library/hh965374" data-linktype="external"><strong>PreallocatedWorkItem</strong></a> object and supply a lambda to do the work. Once it is created, you have a guarantee that the <strong>PreallocatedWorkItem</strong> can be submitted to the thread pool.</p>
+<p>The following example creates a <a href="https://msdn.microsoft.com/library/hh965374" data-linktype="external"><strong>PreallocatedWorkItem</strong></a> in a constructor. Since the work item represents a critical task, this example uses a try-catch block to check whether the work item was successfully created:</p>
+<pre><code class="lang-csharp">private PreallocatedWorkItem ReadyWorkItem;
+
+public ExamplePage()
+    {
+        this.InitializeComponent();
+
+        try {
+
+            ReadyWorkItem = new PreallocatedWorkItem((source) =&gt;
+                {
+                    // 
+                    // TODO: Critical task
+                    // 
+                    
+                    // 
+                    // Update the UI thread by using the UI core dispatcher.
+                    // 
+                    Dispatcher.RunAsync(CoreDispatcherPriority.High,
+                        () =&gt;
+                        {
+                            // 
+                            // If appropriate, you can still access the
+                            // UI thread from a pre-allocated work item.
+                            //
+
+                            // Work completed successfully.
+
+                        });
+                });
+
+        } catch (Exception ex) {
+
+            Debug.WriteLine("Pre-allocated work item could not be created.");
+        }
+    }
+</code></pre>
+<pre><code class="lang-cpp">ExamplePage::ExamplePage()
+{
+    InitializeComponent();
+
+    try {
+
+        ReadyWorkItem1 = ref new PreallocatedWorkItem(
+            ref new WorkItemHandler([this](IAsyncAction ^ operation)
+            {
+                // 
+                // TODO: Critical task
+                // 
+                    
+                // 
+                // Update the UI thread by using the UI core dispatcher.
+                // 
+                Dispatcher-&gt;RunAsync(CoreDispatcherPriority::High,
+                    ref new Windows::UI::Core::DispatchedHandler([this]()
+                    {
+                        // 
+                        // If appropriate, you can still access the UI thread
+                        // from a pre-allocated work item.
+                        //
+
+                        // Work completed successfully.
+
+                    }));
+            }));
+
+    } catch (Exception^ ex) {
+
+         OutputDebugString(L"Pre-allocated work item could not be created.");
+    }
+}
+</code></pre>
+<h3 id="step-2-submit-the-preallocatedworkitem">Step 2: Submit the PreallocatedWorkItem</h3>
+<p>To submit the work item, call the <a href="https://msdn.microsoft.com/library/hh965379" data-linktype="external"><strong>RunAsync</strong></a> method on the <a href="https://msdn.microsoft.com/library/hh965374" data-linktype="external"><strong>PreallocatedWorkItem</strong></a>.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;You can only submit a <a href="https://msdn.microsoft.com/library/hh965374" data-linktype="external"><strong>PreallocatedWorkItem</strong></a> once. Subsequent attempts to call <a href="https://msdn.microsoft.com/library/hh965379" data-linktype="external"><strong>RunAsync</strong></a> will throw an <strong>InvalidOperationException</strong>.</p>
+<p>&nbsp;</p>
+<p>The following example submits the <a href="https://msdn.microsoft.com/library/hh965374" data-linktype="external"><strong>PreallocatedWorkItem</strong></a> from a destructor. It checks for an exception in case the work item was already submitted:</p>
+<pre><code class="lang-csharp">public ~ExamplePage ()
+{
+    if (ReadyWorkItem != null)
+    {
+        try
+        {
+            ReadyWorkItem.RunAsync();
+        }
+        catch (InvalidOperationException ex)
+        {
+            Debug.WriteLine("Pre-allocated work item was already submitted.");
+        }
+    }
+}
+</code></pre>
+<pre><code class="lang-cpp">ExamplePage::~ExamplePage()
+{
+    if (ReadyWorkItem1)
+    {
+        try
+        {
+            ReadyWorkItem1-&gt;RunAsync();
+        }
+        catch (Platform::Exception ^ ex)
+        {
+            OutputDebugString(L"Pre-allocated work item was already submitted.");
+        }
+    }
+}
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="jj248677(v=win.10).html" data-linktype="relative-path">Quickstart: Submitting a work item to the thread pool</a></p>
+<p><a href="jj248675(v=win.10).html" data-linktype="relative-path">How to submit a work item using a timer</a></p>
+<p><a href="jj248676(v=win.10).html" data-linktype="relative-path">How to create a periodic work item</a></p>
+<p><a href="jj248674(v=win.10).html" data-linktype="relative-path">How to respond to named events and semaphores</a></p>
+<p><a href="jj710193(v=win.10).html" data-linktype="relative-path">How to use functions as work item delegates</a></p>
+<p><a href="jj248672(v=win.10).html" data-linktype="relative-path">Best practices for using the thread pool</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj248673(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj248673(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj248673(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

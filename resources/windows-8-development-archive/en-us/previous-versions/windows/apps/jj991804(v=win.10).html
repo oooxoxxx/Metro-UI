@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to retrieve and change Direct2D print settings - How to retrieve and change Direct2D print settings (DirectX) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><span>How tos (DirectX)</span><span class="oa-sep">&rsaquo;</span><a href="jj262109(v=win.10).html">How tos (DirectX)</a><span class="oa-sep">&rsaquo;</span><a href="jj852088(v=win.10).html">Direct2D printing from apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-ancestor oa-nolink">How tos (DirectX)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj262109(v=win.10).html">How tos (DirectX)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994923(v=win.10).html">Developing for feature levels</a></li><li><a class="oa-a" href="hh994935(v=win.10).html">Writing code for Windows Store apps</a></li><li><a class="oa-a" href="hh994920(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh994932(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="hh994930(v=win.10).html">Launching and resuming apps</a></li><li><a class="oa-a oa-ancestor" href="jj852088(v=win.10).html">Direct2D printing from apps</a><ul class="oa-lvl"><li><a class="oa-a" href="jj863493(v=win.10).html">Quickstart: Add printing to your app</a></li><li><a class="oa-a" href="jj991803(v=win.10).html">How to format content for Direct2D printing</a></li><li><a class="oa-a oa-current" href="jj991804(v=win.10).html" aria-current="page">How to retrieve and change Direct2D print settings</a></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to retrieve and change Direct2D print settings (DirectX)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Here's how to get and set Direct2D print settings in your Windows Store apps using C++ and DirectX.</p>
+<p>Your app specifies what print options are available to the user—at load time and at print time— by using the <a href="https://msdn.microsoft.com/en-us/library/BR226449" data-linktype="external"><strong>PrintTaskOptions</strong></a> class, as shown in <a href="hh849590(v=win.10).html" data-linktype="relative-path">How to change standard options in the print preview UI</a>. <strong>PrintTaskOptions</strong> specifies the user’s choices when it renders content for preview and for printing, as shown in <a href="jj991803(v=win.10).html" data-linktype="relative-path">How to format content for printing</a>.</p>
+<p>In addition, your app also has direct access to three properties of the print job when creating the Direct2D print control using <a href="https://msdn.microsoft.com/en-us/library/JJ841160" data-linktype="external"><strong>ID2D1Device.CreatePrintControl</strong></a>. You set these properties by using the <a href="https://msdn.microsoft.com/en-us/library/Hh847949" data-linktype="external"><strong>D2D1_PRINT_CONTROL_PROPERTIES</strong></a> structure to affect how the Direct2D print control handles certain Direct2D commands. Here are those three properties.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Property</td>
+<td>Description</td>
+</tr>
+<tr class="even">
+<td><strong>D2D1_PRINT_CONTROL_PROPERTIES.fontSubset</strong></td>
+<td>Sets the font subset mode for the Direct2D print control. <em>Font subsetting</em> is a technique the app can use to embed in a document only a subset of the characters in the font, reducing the size of the files sent to the printer and speeding up print time. Can be one of the <a href="https://msdn.microsoft.com/en-us/library/Hh871442" data-linktype="external"><strong>D2D1_PRINT_FONT_SUBSET_MODE</strong></a> enumeration values.</td>
+</tr>
+<tr class="odd">
+<td><strong>D2D1_PRINT_CONTROL_PROPERTIES.rasterDpi</strong></td>
+<td>Sets the rasterization resolution (in dpi) for the Direct2D print control. When the Direct2D print control needs to rasterize Direct2D commands during Direct2D-to-XPS conversion, it uses this resolution for the rasterization. Can be one of the following:
+<ul>
+<li><p>150</p>
+<p>The default value if no value is specified. This balances printing quality and printing performance best in most cases.</p></li>
+<li><p>Above 150</p>
+<p>Higher dpi values mean better printing quality but lower performance. A dpi value greater than 300 is not recommended because it will not increase printing quality on paper in a visually noticeable way.</p></li>
+<li><p>Below 150</p>
+<p>Lower dpi values mean better performance but lower quality.</p></li>
+</ul></td>
+</tr>
+<tr class="even">
+<td><strong>D2D1_PRINT_CONTROL_PROPERTIES.colorSpace</strong></td>
+<td>Sets the color space for the Direct2D print control. Color space affects the Direct2D print control in drawing simple geometries with solid color brushes and in drawing Direct2D bitmaps.
+<ul>
+<li><p><strong>D2D1_COLOR_SPACE_SRGB</strong></p>
+<p>The default value if no value is specified.</p></li>
+<li><p><strong>D2D1_COLOR_SPACE_SCRGB</strong></p>
+<p>Choose this option to specify a larger color gamut.</p></li>
+</ul>
+<p></p>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;The Direct2D print control does not support the <strong>D2D1_COLOR_SPACE_CUSTOM</strong> value. Using it causes creation of the Direct2D print control to fail.
+</div>
+<div>
+&nbsp;
+</div></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="what-you-need-to-know">What you need to know</h2>
+<h3 id="technologies">Technologies</h3>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/Dd370990" data-linktype="external">Direct2D</a></li>
+<li><a href="jj852088(v=win.10).html" data-linktype="relative-path">Direct2D printing from Windows Store apps</a></li>
+</ul>
+<h3 id="prerequisites">Prerequisites</h3>
+<p>You must:</p>
+<ul>
+<li>Be familiar with C++, Direct2D APIs, Windows events, and event handling.</li>
+<li>Have Microsoft Visual Studio installed.</li>
+<li>Have a printer installed (or use the Microsoft XPS Document Writer).</li>
+<li>Have an app in which you want to change print settings. If you don't have your own app, you can download the <a href="https://go.microsoft.com/fwlink/p/?linkid=272437" data-linktype="external">Direct2D printing for Windows Store apps sample</a> and use that.
+<strong>Note</strong>&nbsp;&nbsp;You can find all of the code examples mentioned here in the <a href="https://go.microsoft.com/fwlink/p/?linkid=272437" data-linktype="external">Direct2D printing for Windows Store apps sample</a>.
+&nbsp;</li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-open-your-apps-source-code-for-editing">Step 1: Open your app's source code for editing</h3>
+<p>This step shows you how to open the <a href="https://go.microsoft.com/fwlink/p/?linkid=272437" data-linktype="external">Direct2D printing for Windows Store apps sample</a>. If you are using your own app, just open hat in Visual Studio and skip to the next step.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The code examples shown in this tutorial refer to the <a href="https://go.microsoft.com/fwlink/p/?linkid=272437" data-linktype="external">Direct2D printing for Windows Store apps sample</a>. You might need to add more code from the sample app to use these examples in your own app.</p>
+<p>&nbsp;</p>
+<ol>
+<li>Go to the <a href="https://go.microsoft.com/fwlink/p/?linkid=272437" data-linktype="external">Direct2D printing for Windows Store apps sample</a> and download the C++ example to your computer.</li>
+<li>In Visual Studio, click <strong>File</strong> &gt; <strong>Open Project</strong> and go to the folder that contains the solution file of the sample app that you just downloaded.</li>
+<li>Select the D2DPrinting solution file and click <strong>Open</strong>.</li>
+</ol>
+<h3 id="step-2-build-and-test-the-app">Step 2: Build and test the app</h3>
+<ol>
+<li>Click <strong>Build</strong> &gt; <strong>Build Solution</strong> to build the app you are working on. Make sure that there are no error messages in the <strong>Output</strong> pane at the bottom of the screen.</li>
+<li>Click <strong>Debug</strong> &gt; <strong>Start Without Debugging</strong>.</li>
+<li>Verify that, after a few seconds, the D2DPrinting app starts.</li>
+<li>If the app runs without error, return to Visual Studio and click <strong>Debug</strong> &gt; <strong>Stop Debugging</strong>.</li>
+</ol>
+<h3 id="step-3-set-available-printing-options">Step 3: Set available printing options</h3>
+<ul>
+<li>Set the print options by using the <a href="https://msdn.microsoft.com/en-us/library/BR226449" data-linktype="external"><strong>PrintTaskOptions</strong></a> class. To do this, follow the steps from <a href="hh849590(v=win.10).html" data-linktype="relative-path">How to change standard options in the print preview UI</a>. Here the app tells Windows what printing options are available to the user based on the printer that the user chose.</li>
+</ul>
+<h3 id="step-4-get-print-settings">Step 4: Get print settings</h3>
+<ol>
+<li><p>If you have not already done so, create a method called <code>CDocumentSource::MakeDocument</code>. In that method, create a <a href="https://msdn.microsoft.com/en-us/library/BR226449" data-linktype="external"><strong>PrintTaskOptions</strong></a> object and a <a href="https://msdn.microsoft.com/en-us/library/BR226433" data-linktype="external"><strong>PrintPageDescription</strong></a> object to get the print settings. This example uses the <strong>PrintTaskOptions</strong> to get print settings and the <strong>PrintPageDescription</strong> object to get the description of the first page.</p>
+<pre><code class="lang-cpp">IFACEMETHODIMP
+CDocumentSource::MakeDocument(
+    _In_ IInspectable*                docOptions,
+    _In_ IPrintDocumentPackageTarget* docPackageTarget
+    )
+{
+        // ...
+        // Get print settings from PrintTaskOptions for printing, such as page description, which contains page size, printable area, DPI.
+        PrintTaskOptions^ option = reinterpret_cast&lt;PrintTaskOptions^&gt;(docOptions);
+        PrintPageDescription pageDesc = option-&gt;GetPageDescription(1); 
+
+        // ...
+
+}
+</code></pre>
+</li>
+<li><p>Create a <a href="https://msdn.microsoft.com/en-us/library/Hh847949" data-linktype="external"><strong>D2D1_PRINT_CONTROL_PROPERTIES</strong></a> structure and set the print-control properties using the settings from <a href="https://msdn.microsoft.com/en-us/library/BR226433" data-linktype="external"><strong>PrintPageDescription</strong></a>. In this example, <strong>rasterDPI</strong> is set for all unsupported Direct2D commands or options, and <strong>colorSpace</strong> is set for vector graphics. The <strong>fontSubset</strong> property is a subset for the glyphs that are actually used for printing; the example sends and discards font resources after every five pages.</p>
+<pre><code class="lang-cpp">
+
+
+
+    D2D1_PRINT_CONTROL_PROPERTIES printControlProperties;
+
+    // DPI for rasterization of all unsupported D2D commands or options    
+    printControlProperties.rasterDPI  = 
+        (float)(min(pageDesc.DpiX, pageDesc.DpiY)); 
+
+    // Color space for vector graphics in D2D print control.
+    printControlProperties.colorSpace = D2D1_COLOR_SPACE_SRGB;                  
+
+    // Subset for used glyphs, send and discard font resource after every five pages.
+    printControlProperties.fontSubset = D2D1_PRINT_FONT_SUBSET_MODE_DEFAULT;    
+</code></pre>
+</li>
+<li><p>Finally, close the print control even if the <code>AddPage()</code> method from within <code>PrintPage()</code> fails, like this.</p>
+<pre><code class="lang-cpp">       HRESULT hrClose = m_renderer-&gt;ClosePrintControl();
+</code></pre>
+</li>
+</ol>
+<h2 id="remarks">Remarks</h2>
+<p>To learn how to improve the performance of Direct2D printing in your app, see <a href="https://msdn.microsoft.com/en-us/library/Dd372260" data-linktype="external">Improving the performance of Direct2D apps (Windows)</a>. To learn how your app can format print content or handle errors, see <a href="jj991803(v=win.10).html" data-linktype="relative-path">How to format content for Direct2D printing</a> and the <a href="https://go.microsoft.com/fwlink/p/?linkid=272437" data-linktype="external">Direct2D app printing sample</a>, respectively.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="jj852088(v=win.10).html" data-linktype="relative-path">Direct2D printing from Windows Store apps</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh973242" data-linktype="external">Printing and Command Lists</a></p>
+<p><a href="hh465196(v=win.10).html" data-linktype="relative-path">Printing</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dd372260" data-linktype="external">Improving the performance of Direct2D apps (Windows)</a></p>
+<p><a href="jj863493(v=win.10).html" data-linktype="relative-path">Quickstart: Add Direct2D printing to your app</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj991804(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj991804(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj991804(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

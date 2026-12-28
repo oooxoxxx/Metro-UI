@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walkthrough: Reader app (DirectX and XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="dn263104(v=win.10).html">End-to-end samples</a><span class="oa-sep">&rsaquo;</span><span>Developing reader apps</span><span class="oa-sep">&rsaquo;</span><a href="jj552954(v=win.10).html">Developing reader apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a oa-ancestor" href="dn263104(v=win.10).html">End-to-end samples</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Doto Azure Mobile Services sample</span></li><li><span class="oa-a oa-ancestor oa-nolink">Developing reader apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj552954(v=win.10).html">Developing reader apps</a><ul class="oa-lvl"><li><a class="oa-a" href="hh780610(v=win.10).html">Walkthrough: Reader app (JavaScript and HTML)</a></li><li><a class="oa-a" href="hh974582(v=win.10).html">Walkthrough: Create a blog reader (JavaScript and HTML)</a></li><li><a class="oa-a oa-current" href="jj552955(v=win.10).html" aria-current="page">Walkthrough: Reader app (DirectX and XAML)</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Developing Hilo (JavaScript and HTML)</span></li><li><span class="oa-a oa-nolink">Developing Hilo (C++ and XAML)</span></li><li><span class="oa-a oa-nolink">Developing a Windows Store business app (C#, XAML, and Prism)</span></li></ul></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Walkthrough: Reader app (DirectX and XAML)</h1>
+
+					<p>Apps that incorporate a reading experience are quickly becoming popular as tablet PCs become more prevalent. Here we show you how to create a rich document reader app with <a href="jj262109(v=win.10).html" data-linktype="relative-path">DirectX</a>, C++, and <a href="hh700354(v=win.10).html" data-linktype="relative-path">XAML</a>. We cover the structure, technologies and best practices for this type of app, including how to use a <a href="https://msdn.microsoft.com/en-us/library/Hh848328" data-linktype="external"><strong>Virtual Surface Image Source</strong></a> to interoperate between DirectX drawing code and XAML surface management, use <a href="https://msdn.microsoft.com/en-us/library/Dd368038" data-linktype="external">DirectWrite</a> to load fonts, use <a href="https://msdn.microsoft.com/en-us/library/Ee719655" data-linktype="external">WIC</a> to load images, and to apply <a href="https://msdn.microsoft.com/en-us/library/Hh706327" data-linktype="external">Direct2D image effects</a> to images.</p>
+<p>We walk through much of the code for the <a href="https://go.microsoft.com/fwlink/p/?linkid=231515" data-linktype="external">DirectX Magazine app sample with XAML interop</a> and look at the different components that make up the app.</p>
+<h2 id="magazine-sample-structure">Magazine sample structure</h2>
+<p>The files in the sample can be split into three groups, XML, <a href="hh700354(v=win.10).html" data-linktype="relative-path">XAML</a>, and <a href="jj262109(v=win.10).html" data-linktype="relative-path">DirectX</a>. The files in the XML group are responsible for representing each of the tags in the XML file that holds all the info about an article. The files in the XAML group are responsible for setting up the XAML elements and working with the <a href="https://msdn.microsoft.com/en-us/library/Hh848328" data-linktype="external"><strong>Virtual Surface Image Source</strong></a>. Finally, the files in the DirectX group are responsible for things like the <a href="https://msdn.microsoft.com/en-us/library/Dd368038" data-linktype="external">DirectWrite</a> custom font loading, <a href="https://msdn.microsoft.com/en-us/library/Hh706327" data-linktype="external">Direct2D image effects</a>, and <a href="https://msdn.microsoft.com/en-us/library/Ee719655" data-linktype="external">WIC</a> image decoding.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BindableProperty</td>
+<td>XAML</td>
+</tr>
+<tr class="even">
+<td>ContentImageSource</td>
+<td>XAML</td>
+</tr>
+<tr class="odd">
+<td>Design</td>
+<td>XML</td>
+</tr>
+<tr class="even">
+<td>Document</td>
+<td>XML</td>
+</tr>
+<tr class="odd">
+<td>Element</td>
+<td>XML</td>
+</tr>
+<tr class="even">
+<td>FontFileStream</td>
+<td>DirectX</td>
+</tr>
+<tr class="odd">
+<td>FontLoader</td>
+<td>DirectX</td>
+</tr>
+<tr class="even">
+<td>Image</td>
+<td>XML</td>
+</tr>
+<tr class="odd">
+<td>ImageFile</td>
+<td>XML</td>
+</tr>
+<tr class="even">
+<td>ImageFrame</td>
+<td>XML</td>
+</tr>
+<tr class="odd">
+<td>Layer</td>
+<td>XML</td>
+</tr>
+<tr class="even">
+<td>List</td>
+<td>XML</td>
+</tr>
+<tr class="odd">
+<td>Page</td>
+<td>XML</td>
+</tr>
+<tr class="even">
+<td>PageModel</td>
+<td>XAML</td>
+</tr>
+<tr class="odd">
+<td>PageRoll</td>
+<td>XML</td>
+</tr>
+<tr class="even">
+<td>Rectangle</td>
+<td>XML</td>
+</tr>
+<tr class="odd">
+<td>Resource</td>
+<td>XML</td>
+</tr>
+<tr class="even">
+<td>Story</td>
+<td>XML</td>
+</tr>
+<tr class="odd">
+<td>Text</td>
+<td>XML</td>
+</tr>
+<tr class="even">
+<td>TextFrame</td>
+<td>XML</td>
+</tr>
+<tr class="odd">
+<td>TreeIterator</td>
+<td>XML</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="virtual-surface-image-source">Virtual Surface Image Source</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh848328" data-linktype="external"><strong>Virtual Surface Image Source (VSIS)</strong></a> is a <a href="hh700354(v=win.10).html" data-linktype="relative-path">XAML</a> managed rendering surface that is very useful when you want to write an app that involves panning and zooming. This surface is like any other bitmap source in <a href="jj262109(v=win.10).html" data-linktype="relative-path">DirectX</a>, except for the fact that XAML manages the interactions between DirectX and the image source.</p>
+<p>When you want to use a <a href="https://msdn.microsoft.com/en-us/library/Hh848328" data-linktype="external"><strong>VSIS</strong></a> in your app, you must:</p>
+<ul>
+<li>Determine the size of the content.</li>
+<li>Create the <a href="https://msdn.microsoft.com/en-us/library/Hh848328" data-linktype="external"><strong>VSIS</strong></a> that is the size of the image.</li>
+<li>Set the <a href="https://msdn.microsoft.com/en-us/library/Hh404534" data-linktype="external">DXGI</a> device as device on the <a href="https://msdn.microsoft.com/en-us/library/Hh848328" data-linktype="external"><strong>VSIS</strong></a>.</li>
+<li>Register the image source callback so you receive messages when you need to render content.</li>
+</ul>
+<p>The code here shows how to perform these steps.</p>
+<pre><code class="lang-cpp">    // Measure the content and store its size.
+    Measure(&amp;m_contentSize);
+
+    // Create an image source at the initial pixel size.
+    m_imageSource = ref new VirtualSurfaceImageSource(m_contentSize.cx, m_contentSize.cy);
+
+    ComPtr&lt;IUnknown&gt; unknown(reinterpret_cast&lt;IUnknown*&gt;(m_imageSource));
+    unknown.As(&amp;m_imageSourceNative);
+
+    auto renderer = m_document-&gt;GetRenderer();
+
+    // Set DXGI device to the image source
+    ComPtr&lt;IDXGIDevice&gt; dxgiDevice;
+    renderer-&gt;GetDXGIDevice(&amp;dxgiDevice);
+    m_imageSourceNative-&gt;SetDevice(dxgiDevice.Get());
+
+    // Register image source's update callback so update can be made to it.
+    m_imageSourceNative-&gt;RegisterForUpdatesNeeded(this);
+</code></pre>
+<p>Now, you have a <a href="https://msdn.microsoft.com/en-us/library/Hh848328" data-linktype="external"><strong>VSIS</strong></a> and your class is registered to receive callback info from the virtual surface. Next, you must implement the callback methods that the <strong>VSIS</strong> calls when you need to update the content.</p>
+<p>When the user manipulates the <a href="https://msdn.microsoft.com/en-us/library/Hh848328" data-linktype="external"><strong>VSIS</strong></a> by scrolling through its content, the <strong>VSIS</strong> calls the <a href="https://msdn.microsoft.com/en-us/library/Hh848337" data-linktype="external"><strong>UpdatesNeeded</strong></a> method of your registered class. So, you must implement the <strong>UpdatesNeeded</strong> callback method.</p>
+<p>The code here shows you how to implement the <a href="https://msdn.microsoft.com/en-us/library/Hh848337" data-linktype="external"><strong>UpdatesNeeded</strong></a> callback method and the <strong>Draw</strong> helper method. When the <a href="https://msdn.microsoft.com/en-us/library/Hh848328" data-linktype="external"><strong>VSIS</strong></a> calls this callback method on the <a href="https://msdn.microsoft.com/en-us/library/Hh848336" data-linktype="external"><em>ContentImageSource</em></a> class, the method retrieves the updated rect that the <strong>VSIS</strong> is rendering using the **VSIS<a href="https://msdn.microsoft.com/en-us/library/Hh848329" data-linktype="external"><strong>GetUpdateRectCount</strong></a> method. You then call into the draw method with this updated area.</p>
+<pre><code class="lang-cpp">// This method is called when the framework needs to update region managed by
+// the virtual surface image source.
+HRESULT STDMETHODCALLTYPE ContentImageSource::UpdatesNeeded()
+{
+    HRESULT hr = S_OK;
+
+    try
+    {
+        ULONG drawingBoundsCount = 0;
+
+        DX::ThrowIfFailed(
+            m_imageSourceNative-&gt;GetUpdateRectCount(&amp;drawingBoundsCount)
+            );
+
+        std::unique_ptr&lt;RECT[]&gt; drawingBounds(new RECT[drawingBoundsCount]);
+
+        DX::ThrowIfFailed(
+            m_imageSourceNative-&gt;GetUpdateRects(drawingBounds.get(), drawingBoundsCount)
+            );
+
+        // This code doesn't try to coalesce multiple drawing bounds into one. Although that
+        // extra process  reduces the number of draw calls, it requires the virtual surface
+        // image source to manage non-uniform tile size, which requires it to make extra copy
+        // operations to the compositor. By using the drawing bounds it directly returns, which are
+        //  non-overlapping  tiles of the same size, the compositor can use these tiles directly,
+        // which can greatly reduce the amount of memory needed by the virtual surface image source.
+        // This results in more draw calls, but Direct2D can accommodate them
+        // without significant impact on presentation frame rate.
+        for (ULONG i = 0; i &lt; drawingBoundsCount; ++i)
+        {
+            if (Draw(drawingBounds[i]))
+            {
+                // Drawing isn't complete. This can happen when the content is still being
+                // asynchronously loaded. Inform the image source to invalidate the drawing
+                // bounds so that it calls back to redraw.
+                DX::ThrowIfFailed(
+                    m_imageSourceNative-&gt;Invalidate(drawingBounds[i])
+                    );
+            }
+        }
+    }
+    catch (Platform::Exception^ exception)
+    {
+        hr = exception-&gt;HResult;
+    }
+
+    return hr;
+}
+
+bool ContentImageSource::Draw(RECT const&amp; drawingBounds)
+{
+    ComPtr&lt;IDXGISurface&gt; dxgiSurface;
+    POINT surfaceOffset = {0};
+
+    DX::ThrowIfFailed(
+        m_imageSourceNative-&gt;BeginDraw(
+            drawingBounds,
+            &amp;dxgiSurface,
+            &amp;surfaceOffset
+            )
+        );
+
+    auto renderer = m_document-&gt;GetRenderer();
+
+    ComPtr&lt;ID2D1DeviceContext&gt; d2dDeviceContext;
+    renderer-&gt;GetD2DDeviceContext(&amp;d2dDeviceContext);
+
+    ComPtr&lt;ID2D1Bitmap1&gt; bitmap;
+    DX::ThrowIfFailed(
+        d2dDeviceContext-&gt;CreateBitmapFromDxgiSurface(
+            dxgiSurface.Get(),
+            nullptr,
+            &amp;bitmap
+            )
+        );
+
+    // Begin the drawing batch
+    d2dDeviceContext-&gt;BeginDraw();
+
+    // Scale content design coordinate to the display coordinate,
+    // then translate the drawing to the designated place on the surface.
+    D2D1::Matrix3x2F transform =
+        D2D1::Matrix3x2F::Scale(
+            m_document-&gt;DesignToDisplayWidth(1.0f),
+            m_document-&gt;DesignToDisplayHeight(1.0f)
+            ) *
+        D2D1::Matrix3x2F::Translation(
+            static_cast&lt;float&gt;(surfaceOffset.x - drawingBounds.left),
+            static_cast&lt;float&gt;(surfaceOffset.y - drawingBounds.top)
+            );
+
+    // Prepare to draw content. This is the appropriate time for content element
+    // to draw to an intermediate if there is any. It is important for performance
+    // reason that you don't call SetTarget too often. Preparing the intermediates
+    // upfront reduces the number of times the render target switches back and forth.
+    bool needRedraw = m_content-&gt;PrepareToDraw(
+        m_document,
+        transform
+        );
+
+    if (!needRedraw)
+    {
+        // Set the render target to surface given by the framework
+        d2dDeviceContext-&gt;SetTarget(bitmap.Get());
+
+        d2dDeviceContext-&gt;SetTransform(D2D1::IdentityMatrix());
+
+        // Constrain the drawing to the designated portion of the surface
+        d2dDeviceContext-&gt;PushAxisAlignedClip(
+            D2D1::RectF(
+                static_cast&lt;float&gt;(surfaceOffset.x),
+                static_cast&lt;float&gt;(surfaceOffset.y),
+                static_cast&lt;float&gt;(surfaceOffset.x + (drawingBounds.right - drawingBounds.left)),
+                static_cast&lt;float&gt;(surfaceOffset.y + (drawingBounds.bottom - drawingBounds.top))
+                ),
+            D2D1_ANTIALIAS_MODE_ALIASED
+            );
+
+        // The Clear call must follow the PushAxisAlignedClip call.
+        // Placing the Clear call before the clip is set violates the contract of the
+        // virtual surface image source in that the app draws outside the
+        // designated portion of the surface the image source hands over to it. This
+        // violation won't actually cause the content to spill outside the designated
+        // area because the image source will safeguard it. But this extra protection
+        // has a runtime cost associated with it, and in some drivers this cost can be
+        // very expensive. So the best performance strategy here is to never create a
+        // situation where this protection is required. Not drawing outside the appropriate
+        // clip does that the right way.
+        d2dDeviceContext-&gt;Clear(D2D1::ColorF(0, 0));
+
+        // Draw the content
+        needRedraw = m_content-&gt;Draw(
+            m_document,
+            transform
+            );
+
+        d2dDeviceContext-&gt;PopAxisAlignedClip();
+
+        d2dDeviceContext-&gt;SetTarget(nullptr);
+    }
+
+    // End the drawing
+    DX::ThrowIfFailed(
+        d2dDeviceContext-&gt;EndDraw()
+        );
+
+    // Submit the completed drawing to the framework
+    DX::ThrowIfFailed(
+        m_imageSourceNative-&gt;EndDraw()
+        );
+
+    return needRedraw;
+}
+</code></pre>
+<p>With the callbacks implemented, your app now receives info from the <a href="https://msdn.microsoft.com/en-us/library/Hh848328" data-linktype="external"><strong>VSIS</strong></a> about the region that you need to draw. Your draw function just needs to get this rect, and draw to the <strong>VSIS</strong> in the right area. By implementing these two callbacks, and registering the class with the <strong>VSIS</strong>, the app can render to the virtual surface and update the necessary area when the user manipulates the content to reveal more of the surface.</p>
+<h2 id="content-loading-and-data-binding-with-xml">Content loading and data binding with XML</h2>
+<p>The info that our app displays in the magazine is all stored in the <em>Sample.story</em> file. This file is an XML document that contains info about the article content, header, font face, background image, and other attributes. Each important piece of info that the app needs to digest has a tag. By using the tags, you can easily expand the articles, create objects from that tagged info, and bind that data to the <a href="hh700354(v=win.10).html" data-linktype="relative-path">XAML</a> in your app.</p>
+<p>Because the info in the <em>.story</em> file is in a custom XML schema, the class in <em>TreeIterator.h</em> helps parse this XML data and puts it into the specialized classes of the app.</p>
+<p>Here is an example of the info that’s held in the <em>.story</em> file the app uses.</p>
+<pre><code class="lang-xml">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;story&gt;
+    &lt;resource&gt;
+        &lt;image name="grasshopper-image" file="grasshopper.jpg"/&gt;
+        &lt;image name="butterfly-image" file="butterfly.jpg"/&gt;
+        &lt;text name="section" font-family="Arial" font-stretch="2" font-size="22"&gt;A BUG'S LIFE&lt;/text&gt;
+        &lt;text name="grasshopper-title" font-family="Gill Sans" font-stretch="3" font-weight="700" font-size="70"&gt;GRASSHOPPER&lt;/text&gt;
+        &lt;text name="grasshopper-quote" font-family="Pericles" font-size="18"&gt;a slender plant-eating flying and jumping insect that produces a buzzing sound by rubbing its back legs against its forewings&lt;/text&gt;
+        &lt;text name="grasshopper-body" font-family="Kootenay" font-size="16"&gt;&lt;bold&gt;LOREM&lt;/bold&gt; ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui.
+In hac habitasse platea dictumst. Curabitur at lacus ac velit ornare lobortis. Curabitur a felis in nunc fringilla tristique. Morbi mattis ullamcorper velit. Phasellus gravida semper nisi. Nullam vel sem. Pellentesque libero tortor, tincidunt et, tincidunt eget, semper nec, quam. Sed hendrerit. Morbi ac felis. Nunc egestas, augue at pellentesque laoreet, felis eros vehicula leo, at malesuada velit leo quis pede. Donec interdum, metus et hendrerit aliquet, dolor diam sagittis ligula, eget egestas libero turpis vel mi. Nunc nulla. Fusce risus nisl, viverra et, tempor et, pretium in, sapien. Donec venenatis vulputate lorem.&lt;/text&gt;
+</code></pre>
+<p>As the XML snippet shows, the tags for the info correspond directly to some of the XML classes that in the app. When the iterator parses the XML file, for each tag, a class of the same name is created and stores the info from within the tag.</p>
+<p>After we have all our info out of the XML file and into the app, you bind the data to elements on the UI. This data binding exists in two places, in the <a href="hh700354(v=win.10).html" data-linktype="relative-path">XAML</a> markup for the page, and in the cpp file that accompanies the XAML markup page. In this example, it exists in <em>MainPage.xaml</em> and <em>MainPage.cpp</em>.</p>
+<p>In the <a href="hh700354(v=win.10).html" data-linktype="relative-path">XAML</a> markup create instances of the <a href="https://msdn.microsoft.com/en-us/library/BR242678" data-linktype="external"><strong>FlipView</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR242348" data-linktype="external"><strong>DataTemplate</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/BR209527" data-linktype="external"><strong>ScrollViewer</strong></a> classes. Then, bind the info to those XAML markup items. This is the XAML markup code for these elements.</p>
+<pre><code class="lang-xaml">&lt;FlipView x:Name="FlipView" ManipulationMode="TranslateInertia"&gt;
+        &lt;FlipView.ItemTemplate&gt;
+            &lt;DataTemplate&gt;
+                &lt;ScrollViewer ZoomMode="Disabled" VerticalScrollMode="Enabled" IsVerticalRailEnabled="True"&gt;
+                    &lt;ScrollViewer.Background&gt;
+                        &lt;ImageBrush ImageSource="{Binding Background}"/&gt;
+                    &lt;/ScrollViewer.Background&gt;
+                    &lt;Image 
+                        Source="{Binding Content}" 
+                        Width="{Binding ContentWidth}" 
+                        Height="{Binding ContentHeight}" 
+                        HorizontalAlignment="Left"
+                        /&gt;
+                &lt;/ScrollViewer&gt;
+            &lt;/DataTemplate&gt;
+        &lt;/FlipView.ItemTemplate&gt;
+    &lt;/FlipView&gt;
+</code></pre>
+<p>The code here shows that the background and image all have data bindings that correspond to the data in the XML source. Now, you need to populate these bindings with the info you have. You place the code in the cpp file of the same name. Here is the code in <em>MainPage.cpp</em> that helps with the data binding.</p>
+<pre><code class="lang-cpp">void MainPage::DocumentLoaded(_In_ Document^ document)
+{
+    // Parse the document into an element tree.
+    document-&gt;Parse();
+
+    auto contentRoot = document-&gt;GetContentRoot();
+
+    if (contentRoot != nullptr)
+    {
+        // Create a collection of content element to bind to the view
+        auto items = ref new Platform::Collections::Vector&lt;Platform::Object^&gt;();
+
+        auto pageContent = contentRoot-&gt;GetFirstChild();
+
+        while (pageContent != nullptr)
+        {
+            items-&gt;Append(ref new PageModel(pageContent, document));
+
+            pageContent = pageContent-&gt;GetNextSibling();
+        }
+
+        FlipView-&gt;ItemsSource = items;
+
+        // Load the saved document state if any
+        LoadState(ApplicationData::Current-&gt;LocalSettings-&gt;Values);
+
+        m_document = document;
+    }
+}
+</code></pre>
+<p>The code here parses the XML document and then creates a vector of content elements in order to bind them to the <a href="hh700354(v=win.10).html" data-linktype="relative-path">XAML</a> elements in the UI.</p>
+<h2 id="custom-font-loading">Custom font loading</h2>
+<p>To use custom fonts in this <a href="jj262109(v=win.10).html" data-linktype="relative-path">DirectX</a> app, you must implement an asynchronous font loader and collection in <a href="https://msdn.microsoft.com/en-us/library/Dd368038" data-linktype="external">DirectWrite</a>. In a DirectX app, if you want to provide a custom font to use on text elements, you need to use DirectWrite to get the new fonts that aren’t installed on the user's system. In the sample, the code that loads and makes these new fonts available is found in the <a href="https://msdn.microsoft.com/en-us/library/Dd371081" data-linktype="external"><strong>FontFileStream</strong></a> and <strong>FontLoader</strong> classes.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/Dd371081" data-linktype="external"><strong>FontFileStream</strong></a> class is an implementation of the <strong>IDWriteFontFileStream</strong> interface and takes the actual font file and loads it into a form that the app can digest. This involves methods that handle reading file fragments, releasing file fragments, getting the file size, and getting the last edited time.</p>
+<p>This is the code for reading and releasing the font file fragment.</p>
+<pre><code class="lang-cpp">HRESULT STDMETHODCALLTYPE FontFileStream::ReadFileFragment(
+    _Outptr_result_bytebuffer_(fragmentSize) void const** fragmentStart,
+    UINT64 fileOffset,
+    UINT64 fragmentSize,
+    _Out_ void** fragmentContext
+    )
+{
+    // The loader is responsible for doing a bounds check.
+    if (    fileOffset &lt;= m_data-&gt;Length
+        &amp;&amp;  fragmentSize + fileOffset &lt;= m_data-&gt;Length
+        )
+    {
+        *fragmentStart = m_data-&gt;Data + static_cast&lt;ULONG&gt;(fileOffset);
+        *fragmentContext = nullptr;
+        return S_OK;
+    }
+    else
+    {
+        *fragmentStart = nullptr;
+        *fragmentContext = nullptr;
+        return E_FAIL;
+    }
+}
+
+void STDMETHODCALLTYPE FontFileStream::ReleaseFileFragment(
+    _In_ void* fragmentContext
+    )
+{
+}
+</code></pre>
+<p>This is the code for retrieving the size of the file and the last edited time.</p>
+<pre><code class="lang-cpp">HRESULT STDMETHODCALLTYPE FontFileStream::GetFileSize(
+    _Out_ UINT64* fileSize
+    )
+{
+    *fileSize = m_data-&gt;Length;
+    return S_OK;
+}
+
+HRESULT STDMETHODCALLTYPE FontFileStream::GetLastWriteTime(
+    _Out_ UINT64* lastWriteTime
+    )
+{
+    // The concept of last write time does not apply to this loader.
+    *lastWriteTime = 0;
+    return E_NOTIMPL;
+}
+</code></pre>
+<p>After all the pieces are in place and you can access the info in the font file, you must write the code that allows you to construct a custom font collection and font objects from the file stream. This code can be found in the <em>FontLoader.cpp</em> file.</p>
+<p>First, you need a function that loads and enumerates the fonts that you want to use. The code here is for the <strong>LoadAsync</strong> function that looks in the fonts directory in the Magazine sample and enumerates a list of the <em>.ttf</em> font files in the directory.</p>
+<pre><code class="lang-cpp">task&lt;void&gt; FontLoader::LoadAsync()
+{
+    // Locate the "fonts" subfolder within the document folder
+    return task&lt;void&gt;([this]()
+    {
+        task&lt;StorageFolder^&gt;(m_location-&gt;GetFolderAsync("fonts")).then([=](StorageFolder^ folder)
+        {
+            // Enumerate a list of .TTF files in the storage location
+            auto filters = ref new Platform::Collections::Vector&lt;Platform::String^&gt;();
+            filters-&gt;Append(".ttf");
+
+            auto queryOptions = ref new QueryOptions(CommonFileQuery::DefaultQuery, filters);
+            auto queryResult = folder-&gt;CreateFileQueryWithOptions(queryOptions);
+
+            return queryResult-&gt;GetFilesAsync();
+
+        }).then([=](IVectorView&lt;StorageFile^&gt;^ files)
+        {
+            m_fontFileCount = files-&gt;Size;
+
+            std::vector&lt;task&lt;IBuffer^&gt;&gt; tasks;
+
+            for (uint32 i = 0; i &lt; m_fontFileCount; ++i)
+            {
+                auto file = dynamic_cast&lt;StorageFile^&gt;(files-&gt;GetAt(i));
+
+                tasks.push_back(task&lt;IBuffer^&gt;(FileIO::ReadBufferAsync(file)));
+            }
+
+            return when_all(tasks.begin(), tasks.end());
+
+        }).then([=](std::vector&lt;IBuffer^&gt; buffers)
+        {
+            for each (IBuffer^ buffer in buffers)
+            {
+                auto fileData = ref new Platform::Array&lt;byte&gt;(buffer-&gt;Length);
+                DataReader::FromBuffer(buffer)-&gt;ReadBytes(fileData);
+
+                ComPtr&lt;FontFileStream&gt; fontFileStream(new FontFileStream(fileData));
+                m_fontFileStreams.push_back(fontFileStream);
+            }
+
+        }).wait();
+    });
+}
+</code></pre>
+<p>Now, write another method that takes the font collection key that is passed in when <a href="https://msdn.microsoft.com/en-us/library/Dd368038" data-linktype="external">DirectWrite</a> creates a custom font collection. This method takes this value and returns a font file enumerator.</p>
+<pre><code class="lang-cpp">HRESULT STDMETHODCALLTYPE FontLoader::CreateEnumeratorFromKey(
+    _In_ IDWriteFactory* factory,
+    _In_reads_bytes_(fontCollectionKeySize) void const* fontCollectionKey,
+    uint32 fontCollectionKeySize,
+    _Outptr_ IDWriteFontFileEnumerator** fontFileEnumerator
+    )
+{
+    *fontFileEnumerator = ComPtr&lt;IDWriteFontFileEnumerator&gt;(this).Detach();
+    return S_OK;
+}
+</code></pre>
+<p>This method takes in the same collection key and returns a stream for the font file.</p>
+<pre><code class="lang-cpp">HRESULT STDMETHODCALLTYPE FontLoader::CreateStreamFromKey(
+    _In_reads_bytes_(fontFileReferenceKeySize) void const* fontFileReferenceKey,
+    uint32 fontFileReferenceKeySize,
+    _Outptr_ IDWriteFontFileStream** fontFileStream
+    )
+{
+    if (fontFileReferenceKeySize != sizeof(size_t))
+    {
+        return E_INVALIDARG;
+    }
+
+    size_t fontFileStreamIndex = *(static_cast&lt;size_t const*&gt;(fontFileReferenceKey));
+
+    *fontFileStream = ComPtr&lt;IDWriteFontFileStream&gt;(m_fontFileStreams.at(fontFileStreamIndex).Get()).Detach();
+
+    return S_OK;
+}
+</code></pre>
+<p>The next 2 methods are helper methods. The first function moves to the next font file in the file stream, and the other works as a simple getter for the current font file. Here is the code for these 2 methods.</p>
+<pre><code class="lang-cpp">HRESULT STDMETHODCALLTYPE FontLoader::MoveNext(OUT BOOL* hasCurrentFile)
+{
+    *hasCurrentFile = FALSE;
+
+    if (m_fontFileStreamIndex &lt; m_fontFileCount)
+    {
+        DX::ThrowIfFailed(
+            m_dwriteFactory-&gt;CreateCustomFontFileReference(
+                &amp;m_fontFileStreamIndex,
+                sizeof(size_t),
+                this,
+                &amp;m_currentFontFile
+                )
+            );
+
+        *hasCurrentFile = TRUE;
+        ++m_fontFileStreamIndex;
+    }
+
+    return S_OK;
+}
+
+HRESULT STDMETHODCALLTYPE FontLoader::GetCurrentFontFile(OUT IDWriteFontFile** currentFontFile)
+{
+    *currentFontFile = ComPtr&lt;IDWriteFontFile&gt;(m_currentFontFile.Get()).Detach();
+    return S_OK;
+}
+</code></pre>
+<p>With our code complete, you now have a functioning font file loader that works asynchronously with the app. These 2 classes work together to enumerate the files on the system, load them into a font file stream, and create a custom font collection with these fonts that you can use.</p>
+<h2 id="best-practices-for-using-vsis">Best practices for using VSIS</h2>
+<p>Windows&nbsp;8 supports <a href="https://msdn.microsoft.com/en-us/library/Hh848322" data-linktype="external"><strong>Surface Image Source</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/Hh848328" data-linktype="external"><strong>Virtual Surface Image Source</strong></a> when you want to perform <a href="jj262109(v=win.10).html" data-linktype="relative-path">DirectX</a> and <a href="hh700354(v=win.10).html" data-linktype="relative-path">XAML</a> interoperation, but which one to use depends on what you want to do.</p>
+<p>There are 3 main scenarios that have each have an option for <a href="hh700354(v=win.10).html" data-linktype="relative-path">XAML</a> interoperation.</p>
+<ul>
+<li>To draw an element like a texture as a bitmap in your app.</li>
+<li>To draw a bitmap that is larger than the screen, so it requires panning.</li>
+<li>To improve performance of touch manipulation.</li>
+</ul>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh848322" data-linktype="external"><strong>Surface Image Source</strong></a> is good if you need to manage a static image or update the content of the <strong>SIS</strong> occasionally. A good example of when <strong>SIS</strong> is useful is if you want to draw a bitmap as a <a href="hh700354(v=win.10).html" data-linktype="relative-path">XAML</a> UI element. This element may need to be updated to display different info, but is largely static. <strong>SIS</strong> works well because the updates that your app makes to the <strong>SIS</strong> is synched up with the XAML UI thread, so typically it works best in scenarios where it needs to be as performant as the UI in the app.</p>
+<p>But if you need a large bitmap or <a href="jj262109(v=win.10).html" data-linktype="relative-path">DirectX</a> content area that needs to be directly manipulated scrolled or panned) then use a <a href="https://msdn.microsoft.com/en-us/library/Hh848328" data-linktype="external"><strong>VSIS</strong></a>. A <strong>VSIS</strong> is useful when the info you want to display doesn’t fit on the screen or element. An example of good use for a <strong>VSIS</strong> is a reading app with scrollable text, or a mapping app that requires panning and zooming to explore the map.</p>
+<p>If none of these scenarios match your apps use case, then <a href="https://msdn.microsoft.com/en-us/library/Hh848328" data-linktype="external"><strong>VSIS</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/Hh848322" data-linktype="external"><strong>SIS</strong></a> might not be right for your app. Specifically, if performance is a huge concern for your app, the <a href="https://msdn.microsoft.com/en-us/library/Hh702626" data-linktype="external"><strong>SwapChainBackgroundPanel</strong></a> element in <a href="hh700354(v=win.10).html" data-linktype="relative-path">XAML</a> may be best. For more info see <strong>Windows.UI::Xaml::Controls::SwapChainBackgroundPanel</strong>.</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj552955(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj552955(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj552955(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

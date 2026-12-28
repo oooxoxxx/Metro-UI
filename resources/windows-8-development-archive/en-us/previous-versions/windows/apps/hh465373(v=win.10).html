@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features and restrictions by context - Features and restrictions by context (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Writing code for Windows Runtime apps (HTML)</span><span class="oa-sep">&rsaquo;</span><a href="hh770842(v=win.10).html">Writing code for Windows Runtime apps (HTML)</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-ancestor oa-nolink">Writing code for Windows Runtime apps (HTML)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh770842(v=win.10).html">Writing code for Windows Runtime apps (HTML)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh780660(v=win.10).html">Coding basic apps</a></li><li><a class="oa-a" href="hh781215(v=win.10).html">How to reference content</a></li><li><a class="oa-a" href="hh465380(v=win.10).html">HTML, CSS, and JavaScript features and differences</a></li><li><a class="oa-a" href="hh700404(v=win.10).html">HTML and DOM API changes list</a></li><li><a class="oa-a oa-current" href="hh465373(v=win.10).html" aria-current="page">Features and restrictions by context</a></li><li><a class="oa-a" href="hh465388(v=win.10).html">Making HTML safer: details for toStaticHTML</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Features and restrictions by context (HTML)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Learn about the features available to pages in the local and web contexts.</p>
+<p>A Windows Runtime app using JavaScript contains at least one HTML page. That page, and any other pages you include in the app itself, generally run in the app's local context. When you use an <a href="https://msdn.microsoft.com/en-us/library/Hh465955" data-linktype="external"><strong>iframe</strong></a> to navigate to a remote page, that page runs in the web context and has limited access to your system.</p>
+<p>You can use the <a href="https://msdn.microsoft.com/en-us/library/BR211416" data-linktype="external"><strong>ApplicationContentUriRules</strong></a> section of the app's package manifest to give a page in the web context access to your system's geolocation devices (if your app has permission to access this functionality), as well as access to the clipboard.</p>
+<h2 id="general-features-and-restrictions">General features and restrictions</h2>
+<p>This table describes some of the features and restrictions that are available depending on whether the page is running in the local or web context.</p>
+<table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Local context</th>
+<th>Web context</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Windows Runtime</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Windows Library for JavaScript</td>
+<td>Yes</td>
+<td>Yes*
+<p>(See the Windows Library for JavaScript in the web context section for details.)</p></td>
+</tr>
+<tr class="odd">
+<td>JavaScript URIs
+<p>(<em>attribute</em><code>="javascript:</code><em>code</em><code>"</code>)</p></td>
+<td>No
+<p>A URI can refer to defined JavaScript functions (<code>attribute="myFunction()"</code>), but can't be a JavaScript statement ( <code>attribute="javascript: 2 + 2;"</code>).</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Data URIs ("data:" ) for fonts</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>External script references (&lt;script src="http://*" /&gt; )</td>
+<td>No
+<p>Script must come from locally packaged content.</p></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>window.close</td>
+<td>Yes
+<div class="alert">
+<strong>Important</strong>&nbsp;&nbsp;While you can technically use window.close in a local context, we don't recommend it. It will generate an error and cause the Windows Store to reject the app.
+</div>
+<div>
+&nbsp;
+</div></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Cross-domain XHR requests</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Automatic <a href="https://msdn.microsoft.com/en-us/library/Hh466094" data-linktype="external"><strong>toStaticHTML</strong></a> validation</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msdn.microsoft.com/en-us/library/Hh767297" data-linktype="external">Application Cache</a></td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Cross-domain XHR requests</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="windows-library-for-javascript-in-the-web-context">Windows Library for JavaScript in the web context</h2>
+<p>Although you can use WinJS in the web context, some of its APIs work differently because the web context does not have access the Windows Runtime. Here are some of the APIs that are affected:</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>API</th>
+<th>Behavior changes in the web context</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="br229670(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.AppBar</strong></a></td>
+<td><ul>
+<li>Does not automatically provide the correct default strings for the current culture. In the web context, the control displays en-us strings.</li>
+<li>Does not listen to Windows Runtime events.</li>
+</ul></td>
+</tr>
+<tr class="even">
+<td><a href="br211837(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.ListView</strong></a></td>
+<td><ul>
+<li>Does not use user-customizable system metrics and animation settings. Intead, the control falls back to default WinJS settings.</li>
+</ul></td>
+</tr>
+<tr class="odd">
+<td><a href="br211895(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.Rating</strong></a></td>
+<td><ul>
+<li>Does not automatically provide the correct default strings for the current culture. In the web context, the control displays en-us strings.</li>
+</ul></td>
+</tr>
+<tr class="even">
+<td><a href="hh701253(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.SettingsFlyout</strong></a></td>
+<td><ul>
+<li>This control is not available in the web context.</li>
+</ul></td>
+</tr>
+<tr class="odd">
+<td><a href="br212650(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.StorageDataSource</strong></a></td>
+<td><ul>
+<li>This data source is not available in the web context.</li>
+</ul></td>
+</tr>
+<tr class="even">
+<td><a href="hh701411(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.ToggleSwitch</strong></a></td>
+<td><ul>
+<li>Does not automatically provide the correct default strings for the current culture. In the web context, the control displays en-us strings.</li>
+</ul></td>
+</tr>
+<tr class="odd">
+<td><a href="br229763(v=win.10).html" data-linktype="relative-path"><strong>WinJS.UI.Tooltip</strong></a></td>
+<td><ul>
+<li>Does not use user-customizable system metrics and animation settings. Intead, the control falls back to default WinJS settings.</li>
+<li>Does not get the user's handedness. The control assumes the user is right-handed.</li>
+</ul></td>
+</tr>
+</tbody>
+</table>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465373(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465373(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh465373(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

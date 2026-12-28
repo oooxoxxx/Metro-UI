@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asynchronous programming in C++ - Asynchronous programming in C++ (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Asynchronous programming (Windows Runtime apps)</span><span class="oa-sep">&rsaquo;</span><a href="hh464924(v=win.10).html">Asynchronous programming (Windows Runtime apps)</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Asynchronous programming (Windows Runtime apps)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh464924(v=win.10).html">Asynchronous programming (Windows Runtime apps)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh770843(v=win.10).html">Asynchronous programming in .NET</a></li><li><a class="oa-a" href="hh700330(v=win.10).html">Asynchronous programming in JavaScript</a></li><li><a class="oa-a oa-current" href="hh780559(v=win.10).html" aria-current="page">Asynchronous programming in C++</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Asynchronous programming in C++ (Windows Runtime apps)</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>This article describes the recommended way to consume asynchronous methods in Visual&nbsp;C++ component extensions (C++/CX) by using the <code>task</code> class that's defined in the <code>concurrency</code> namespace in ppltasks.h.</p>
+<p>Also consider reading <a href="jj160321(v=win.10).html" data-linktype="relative-path">Async programming patterns and tips in Hilo (Windows Store apps using C++ and XAML)</a> to learn how we used the Concurrency Runtime to implement asynchronous operations in Hilo, a Windows Runtime app using C++ and XAML.</p>
+<h2 id="windows-runtime-asynchronous-types">Windows Runtime asynchronous types</h2>
+<p>The Windows Runtime features a well-defined model for calling asynchronous methods and provides the types that you need to consume such methods. If you are not familiar with the Windows Runtime asynchronous model, read <a href="hh464924(v=win.10).html" data-linktype="relative-path">Asynchronous Programming</a> before you read the rest of this article.</p>
+<p>Although you can consume the asynchronous Windows Runtime APIs directly in C++, the preferred approach is to use the <a href="https://msdn.microsoft.com/en-us/library/Hh750113" data-linktype="external"><strong>task class</strong></a> and its related types and functions, which are contained in the <a href="https://msdn.microsoft.com/en-us/library/Dd492819" data-linktype="external"><strong>concurrency</strong></a> namespace and defined in <code>&lt;ppltasks.h&gt;</code>. The <strong>concurrency::task</strong> class is a general-purpose type, but when the <strong>/ZW</strong> compiler switch—which is required for Windows Runtime apps and components—is used, the task class encapsulates the Windows Runtime asynchronous types so that it's easier to:</p>
+<ul>
+<li><p>chain multiple asynchronous and synchronous operations together</p>
+</li>
+<li><p>handle exceptions in task chains</p>
+</li>
+<li><p>perform cancellation in task chains</p>
+</li>
+<li><p>ensure that individual tasks run in the appropriate thread context or apartment</p>
+</li>
+</ul>
+<p>This article provides basic guidance about how to use the <strong>task</strong> class with the Windows Runtime asynchronous APIs. For more complete documentation about <strong>task</strong> and its related methods including <a href="https://msdn.microsoft.com/en-us/library/Hh913025" data-linktype="external"><strong>create_task</strong></a>, see <a href="https://msdn.microsoft.com/en-us/library/Dd492427" data-linktype="external">Task Parallelism (Concurrency Runtime)</a>. For more information about how to create asynchronous public methods for consumption by JavaScript or other Windows Runtime-compatible languages, see <a href="https://msdn.microsoft.com/en-us/library/Hh750082" data-linktype="external">Creating Asynchronous Operations in C++ for Windows Runtime apps</a>.</p>
+<h2 id="consuming-an-async-operation-by-using-a-task">Consuming an async operation by using a task</h2>
+<p>The following example shows how to use the task class to consume an <strong>async</strong> method that returns an <a href="https://msdn.microsoft.com/library/br206598" data-linktype="external"><strong>IAsyncOperation</strong></a> interface and whose operation produces a value. Here are the basic steps:</p>
+<ol>
+<li><p>Call the <code>create_task</code> method and pass it the <strong>IAsyncOperation^</strong> object.</p>
+</li>
+<li><p>Call the member function <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> on the task and supply a lambda that will be invoked when the asynchronous operation completes.</p>
+</li>
+</ol>
+<!-- end list -->
+<pre><code class="lang-cpp">#include &lt;ppltasks.h&gt;
+using namespace concurrency;
+using namespace Windows::Devices::Enumeration;
+...
+    void App::TestAsync()
+{    
+    //Call the *Async method that starts the operation.
+    IAsyncOperation&lt;DeviceInformationCollection^&gt;^ deviceOp =
+        DeviceInformation::FindAllAsync();
+
+    // Explicit construction. (Not recommended)
+    // Pass the IAsyncOperation to a task constructor.
+    // task&lt;DeviceInformationCollection^&gt; deviceEnumTask(deviceOp);
+
+    // Recommended:
+    auto deviceEnumTask = create_task(deviceOp);
+
+    // Call the task’s .then member function, and provide
+    // the lambda to be invoked when the async operation completes.
+    deviceEnumTask.then( [this] (DeviceInformationCollection^ devices ) 
+    {       
+        for(int i = 0; i &lt; devices-&gt;Size; i++)
+        {
+            DeviceInformation^ di = devices-&gt;GetAt(i);
+            // Do something with di...          
+        }       
+    }); // end lambda
+    // Continue doing work or return...
+}
+</code></pre>
+<p>The task that's created and returned by the <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> function is known as a <em>continuation</em>. The input argument (in this case) to the user-provided lambda is the result that the task operation produces when it completes. It's the same value that would be retrieved by calling <a href="https://msdn.microsoft.com/library/br206600" data-linktype="external"><strong>IAsyncOperation::GetResults</strong></a> if you were using the <strong>IAsyncOperation</strong> interface directly.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> method returns immediately, and its delegate doesn't run until the asynchronous work completes successfully. In this example, if the asynchronous operation causes an exception to be thrown, or ends in the canceled state as a result of a cancellation request, the continuation will never execute. Later, we’ll describe how to write continuations that execute even if the previous task was cancelled or failed.</p>
+<p>Although you declare the task variable on the local stack, it manages its lifetime so that it is not deleted until all of its operations complete and all references to it go out of scope, even if the method returns before the operations complete.</p>
+<h2 id="creating-a-chain-of-tasks">Creating a chain of tasks</h2>
+<p>In asynchronous programming, it's common to define a sequence of operations, also known as <em>task chains</em>, in which each continuation executes only when the previous one completes. In some cases, the previous (or <em>antecedent</em>) task produces a value that the continuation accepts as input. By using the <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> method, you can create task chains in an intuitive and straightforward manner; the method returns a <strong>task&lt;T&gt;</strong> where <strong>T</strong> is the return type of the lambda function. You can compose multiple continuations into a task chain: <code>myTask.then(…).then(…).then(…);</code></p>
+<p>Task chains are especially useful when a continuation creates a new asynchronous operation; such a task is known as an asynchronous task. The following example illustrates a task chain that has two continuations. The initial task acquires the handle to an existing file, and when that operation completes, the first continuation starts up a new asynchronous operation to delete the file. When that operation completes, the second continuation runs, and outputs a confirmation message.</p>
+<pre><code class="lang-cpp">#include &lt;ppltasks.h&gt;
+using namespace concurrency;
+...
+void App::DeleteWithTasks(String^ fileName)
+{    
+    using namespace Windows::Storage;
+    StorageFolder^ localFolder = ApplicationData::Current::LocalFolder;
+    auto getFileTask = create_task(localFolder-&gt;GetFileAsync(fileName));
+
+    getFileTask.then([](StorageFile^ storageFileSample) -&gt;IAsyncAction^ {       
+        return storageFileSample-&gt;DeleteAsync();
+    }).then([](void) {
+        OutputDebugString(L"File deleted.");
+    });
+}
+</code></pre>
+<p>The previous example illustrates four important points:</p>
+<ul>
+<li><p>The first continuation converts the <a href="https://msdn.microsoft.com/library/br206580" data-linktype="external"><strong>IAsyncAction^</strong></a> object to a <strong>task&lt;void&gt;</strong> and returns the <strong>task</strong>.</p>
+</li>
+<li><p>The second continuation performs no error handling, and therefore takes <strong>void</strong> and not <strong>task&lt;void&gt;</strong> as input. It is a value-based continuation.</p>
+</li>
+<li><p>The second continuation doesn't execute until the <a href="https://msdn.microsoft.com/library/br227199" data-linktype="external"><strong>DeleteAsync</strong></a> operation completes.</p>
+</li>
+<li><p>Because the second continuation is value-based, if the operation that was started by the call to <a href="https://msdn.microsoft.com/library/br227199" data-linktype="external"><strong>DeleteAsync</strong></a> throws an exception, the second continuation doesn't execute at all.</p>
+</li>
+</ul>
+<p><strong>Note</strong>&nbsp;&nbsp;Creating a task chain is just one of the ways to use the <strong>task</strong> class to compose asynchronous operations. You can also compose operations by using join and choice operators <strong>&amp;&amp;</strong> and <strong>||</strong>. For more information, see <a href="https://msdn.microsoft.com/en-us/library/Dd492427" data-linktype="external">Task Parallelism (Concurrency Runtime)</a>.</p>
+<p>&nbsp;</p>
+<h2 id="lambda-function-return-types-and-task-return-types">Lambda function return types and task return types</h2>
+<p>In a task continuation, the return type of the lambda function is wrapped in a <strong>task</strong> object. If the lambda returns a <strong>double</strong>, then the type of the continuation task is <strong>task&lt;double&gt;</strong>. However, the task object is designed so that it doesn't produce needlessly nested return types. If a lambda returns an <strong>IAsyncOperation&lt;SyndicationFeed^&gt;^</strong>, the continuation returns a <strong>task&lt;SyndicationFeed^&gt;</strong>, not a <strong>task&lt;task&lt;SyndicationFeed^&gt;&gt;</strong> or <strong>task&lt;IAsyncOperation&lt;SyndicationFeed^&gt;^&gt;^</strong>. This process is known as <em>asynchronous unwrapping</em> and it also ensures that the asynchronous operation inside the continuation completes before the next continuation is invoked.</p>
+<p>In the previous example, notice that the task returns a <strong>task&lt;void&gt;</strong> even though its lambda returned an <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a> object. The following table summarizes the type conversions that occur between a lambda function and the enclosing task:</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p>lambda return type</p></td>
+<td><p><code>.then</code> return type</p></td>
+</tr>
+<tr class="even">
+<td><p>TResult</p></td>
+<td><p>task&lt;TResult&gt;</p></td>
+</tr>
+<tr class="odd">
+<td><p>IAsyncOperation&lt;TResult&gt;^</p></td>
+<td><p>task&lt;TResult&gt;</p></td>
+</tr>
+<tr class="even">
+<td><p>IAsyncOperationWithProgress&lt;TResult, TProgress&gt;^</p></td>
+<td><p>task&lt;TResult&gt;</p></td>
+</tr>
+<tr class="odd">
+<td><p>IAsyncAction^</p></td>
+<td><p>task&lt;void&gt;</p></td>
+</tr>
+<tr class="even">
+<td><p>IAsyncActionWithProgress&lt;TProgress&gt;^</p></td>
+<td><p>task&lt;void&gt;</p></td>
+</tr>
+<tr class="odd">
+<td><p>task&lt;TResult&gt;</p></td>
+<td><p>task&lt;TResult&gt;</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="canceling-tasks">Canceling tasks</h2>
+<p>It is often a good idea to give the user the option to cancel an asynchronous operation. And in some cases you might have to cancel an operation programmatically from outside the task chain. Although each *<strong>Async</strong> return type has a <a href="https://msdn.microsoft.com/en-us/library/BR206588" data-linktype="external"><strong>Cancel</strong></a> method that it inherits from <a href="https://msdn.microsoft.com/en-us/library/BR206587" data-linktype="external"><strong>IAsyncInfo</strong></a>, it's awkward to expose it to outside methods. The preferred way to support cancellation in a task chain is to use a <a href="https://msdn.microsoft.com/en-us/library/Hh749985" data-linktype="external"><strong>cancellation_token_source</strong></a> to create a <a href="https://msdn.microsoft.com/en-us/library/Hh749975" data-linktype="external"><strong>cancellation_token</strong></a>, and then pass the token to the constructor of the initial task. If an asynchronous task is created with a cancellation token, and <a href="https://msdn.microsoft.com/en-us/library/Hh750076" data-linktype="external"><strong>cancellation_token_source::cancel</strong></a> is called, the task automatically calls <strong>Cancel</strong> on the <strong>IAsync*</strong> operation and passes the cancellation request down its continuation chain. The following pseudocode demonstrates the basic approach.</p>
+<pre><code class="lang-cpp">//Class member:
+cancellation_token_source m_fileTaskTokenSource;
+
+// Cancel button event handler:
+m_fileTaskTokenSource.cancel();
+
+// task chain
+auto getFileTask2 = create_task(documentsFolder-&gt;GetFileAsync(fileName), 
+                                m_fileTaskTokenSource.get_token());
+//getFileTask2.then ...
+</code></pre>
+<p>When a task is canceled, a <a href="https://msdn.microsoft.com/en-us/library/Hh750106" data-linktype="external"><strong>task_canceled</strong></a> exception is propagated down the task chain. Value-based continuations will simply not execute, but task-based continuations will cause the exception to be thrown when <a href="https://msdn.microsoft.com/en-us/library/Hh750017" data-linktype="external"><strong>task::get</strong></a> is called. If you have an error-handling continuation, make sure that it catches the <strong>task_canceled</strong> exception explicitly. (This exception is not derived from <a href="https://msdn.microsoft.com/en-us/library/Hh755825" data-linktype="external"><strong>Platform::Exception</strong></a>.)</p>
+<p>Cancellation is cooperative. If your continuation does some long-running work beyond just invoking a Windows Runtime method, then it is your responsibility to check the state of the cancellation token periodically and stop execution if it is canceled. After you clean up all resources that were allocated in the continuation, call <a href="https://msdn.microsoft.com/en-us/library/Hh749945" data-linktype="external"><strong>cancel_current_task</strong></a> to cancel that task and propagate the cancellation down to any value-based continuations that follow it. Here's another example: you can create a task chain that represents the result of a <a href="https://msdn.microsoft.com/en-us/library/BR207871" data-linktype="external"><strong>FileSavePicker</strong></a> operation. If the user chooses the <strong>Cancel</strong> button, the <a href="https://msdn.microsoft.com/en-us/library/BR206588" data-linktype="external"><strong>IAsyncInfo::Cancel</strong></a> method is not called. Instead, the operation succeeds but returns <strong>nullptr</strong>. The continuation can test the input parameter and call <strong>cancel_current_task</strong> if the input is <strong>nullptr</strong>.</p>
+<p>For more information, see <a href="https://msdn.microsoft.com/en-us/library/Dd984117" data-linktype="external">Cancellation in the PPL</a></p>
+<h2 id="handling-errors-in-a-task-chain">Handling errors in a task chain</h2>
+<p>If you want a continuation to execute even if the antecedent was canceled or threw an exception, then make the continuation a task-based continuation by specifying the input to its lambda function as a <strong>task&lt;TResult&gt;</strong> or <strong>task&lt;void&gt;</strong> if the lambda of the antecedent task returns an <a href="https://msdn.microsoft.com/library/br206580" data-linktype="external"><strong>IAsyncAction^</strong></a>.</p>
+<p>To handle errors and cancellation in a task chain, you don't have to make every continuation task-based or enclose every operation that might throw within a <code>try…catch</code> block. Instead, you can add a task-based continuation at the end of the chain and handle all errors there. Any exception—this includes a <a href="https://msdn.microsoft.com/en-us/library/Hh750106" data-linktype="external"><strong>task_canceled</strong></a> exception—will propagate down the task chain and bypass any value-based continuations, so that you can handle it in the error-handling task-based continuation. We can rewrite the previous example to use an error-handling task-based continuation:</p>
+<pre><code class="lang-cpp">#include &lt;ppltasks.h&gt;
+void App::DeleteWithTasksHandleErrors(String^ fileName)
+{    
+    using namespace Windows::Storage;
+    using namespace concurrency;
+
+    StorageFolder^ documentsFolder = KnownFolders::DocumentsLibrary;
+    auto getFileTask = create_task(documentsFolder-&gt;GetFileAsync(fileName));
+
+    getFileTask.then([](StorageFile^ storageFileSample)
+    {       
+        return storageFileSample-&gt;DeleteAsync();
+    })
+
+    .then([](task&lt;void&gt; t) 
+    {
+
+        try
+        {
+            t.get();
+            // .get() didn't throw, so we succeeded.
+            OutputDebugString(L"File deleted.");
+        }
+        catch (Platform::COMException^ e)
+        {
+            //Example output: The system cannot find the specified file.
+            OutputDebugString(e-&gt;Message-&gt;Data());
+        }
+
+    });
+}
+</code></pre>
+<p>In a task-based continuation, we call the member function <a href="https://msdn.microsoft.com/en-us/library/Hh750017" data-linktype="external"><strong>task::get</strong></a> to get the results of the task. We still have to call <strong>task::get</strong> even if the operation was an <a href="https://msdn.microsoft.com/library/br206580" data-linktype="external"><strong>IAsyncAction</strong></a> that produces no result because <strong>task::get</strong> also gets any exceptions that have been transported down to the task. If the input task is storing an exception, it is thrown at the call to <strong>task::get</strong>. If you don't call <strong>task::get</strong>, or don't use a task-based continuation at the end of the chain, or don't catch the exception type that was thrown, then an <strong>unobserved_task_exception</strong> is thrown when all references to the task have been deleted.</p>
+<p>Only catch the exceptions that you can handle. If your app encounters an error that you can't recover from, it's better to let the app crash than to let it continue to run in an unknown state. Also, in general, don't attempt to catch the <strong>unobserved_task_exception</strong> itself. This exception is mainly intended for diagnostic purposes. When <strong>unobserved_task_exception</strong> is thrown, it usually indicates a bug in the code. Often the cause is either an exception that should be handled, or an unrecoverable exception that's caused by some other error in the code.</p>
+<h2 id="managing-the-thread-context">Managing the thread context</h2>
+<p>The UI of a Windows Runtime app runs in a single-threaded apartment (STA). A task whose lambda returns either an <a href="https://msdn.microsoft.com/library/br206580" data-linktype="external"><strong>IAsyncAction</strong></a> or <a href="https://msdn.microsoft.com/library/br206598" data-linktype="external"><strong>IAsyncOperation</strong></a> is apartment-aware. If the task is created in the STA, then all of its continuations will run also run in it by default, unless you specify otherwise. In other words, the entire task chain inherits apartment-awareness from the parent task. This behavior helps simplify interactions with UI controls, which can only be accessed from the STA.</p>
+<p>For example, in a Windows Runtime app, in the member function of any class that represents a XAML page, you can populate a <a href="https://msdn.microsoft.com/en-us/library/BR242868" data-linktype="external"><strong>ListBox</strong></a> control from within a <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> method without having to use the <a href="https://msdn.microsoft.com/en-us/library/BR208211" data-linktype="external"><strong>Dispatcher</strong></a> object.</p>
+<pre><code class="lang-cpp">#include &lt;ppltasks.h&gt;
+void App::SetFeedText()
+{    
+    using namespace Windows::Web::Syndication;
+    using namespace concurrency;
+    String^ url = "https://windowsteamblog.com/windows_phone/b/wmdev/atom.aspx";
+    SyndicationClient^ client = ref new SyndicationClient();
+    auto feedOp = client-&gt;RetrieveFeedAsync(ref new Uri(url));
+
+    create_task(feedOp).then([this]  (SyndicationFeed^ feed) 
+    {
+        m_TextBlock1-&gt;Text = feed-&gt;Title-&gt;Text;
+    });
+}
+</code></pre>
+<p>If a task doesn't return an <a href="https://msdn.microsoft.com/library/br206580" data-linktype="external"><strong>IAsyncAction</strong></a> or <a href="https://msdn.microsoft.com/library/br206598" data-linktype="external"><strong>IAsyncOperation</strong></a>, then it's not apartment-aware and, by default, its continuations are run on the first available background thread.</p>
+<p>You can override the default thread context for either kind of task by using the overload of <a href="https://msdn.microsoft.com/en-us/library/Hh750044" data-linktype="external"><strong>task::then</strong></a> that takes a <a href="https://msdn.microsoft.com/en-us/library/Hh749968" data-linktype="external"><strong>task_continuation_context</strong></a>. For example, in some cases, it might be desirable to schedule the continuation of an apartment-aware task on a background thread. In such a case, you can pass <a href="https://msdn.microsoft.com/en-us/library/Hh750036" data-linktype="external"><strong>task_continuation_context::use_arbitrary</strong></a> to schedule the task’s work on the next available thread in a multi-threaded apartment. This can improve the performance of the continuation because its work doesn't have to be synchronized with other work that's happening on the UI thread.</p>
+<p>The following example demonstrates when it's useful to specify the <a href="https://msdn.microsoft.com/en-us/library/Hh750036" data-linktype="external"><strong>task_continuation_context::use_arbitrary</strong></a> option, and it also shows how the default continuation context is useful for synchronizing concurrent operations on non-thread-safe collections. In this code, we loop through a list of URLs for RSS feeds, and for each URL, we start up an async operation to retrieve the feed data. We can’t control the order in which the feeds are retrieved, and we don't really care. When each <a href="https://msdn.microsoft.com/en-us/library/BR210642" data-linktype="external"><strong>RetrieveFeedAsync</strong></a> operation completes, the first continuation accepts the <a href="https://msdn.microsoft.com/en-us/library/BR243485" data-linktype="external"><strong>SyndicationFeed^</strong></a> object and uses it to initialize an app-defined <code>FeedData^</code> object. Because each of these operations is independent from the others, we can potentially speed things up by specifying the <strong>task_continuation_context::use_arbitrary</strong> continuation context. However, after each <code>FeedData</code> object is initialized, we have to add it to a <a href="https://msdn.microsoft.com/en-us/library/Hh441570" data-linktype="external"><strong>Vector</strong></a>, which is not a thread-safe collection. Therefore, we create a continuation and specify <a href="https://msdn.microsoft.com/en-us/library/Hh750085" data-linktype="external"><strong>task_continuation_context::use_current</strong></a> to ensure that all the calls to <a href="https://msdn.microsoft.com/library/br206632" data-linktype="external"><strong>Append</strong></a> occur in the same Application Single-Threaded Apartment (ASTA) context. Because <a href="https://msdn.microsoft.com/en-us/library/Hh750077" data-linktype="external"><strong>task_continuation_context::use_default</strong></a> is the default context, we don’t have to specify it explicitly, but we do so here for the sake of clarity.</p>
+<pre><code class="lang-cpp">#include &lt;ppltasks.h&gt;
+void App::InitDataSource(Vector&lt;Object^&gt;^ feedList, vector&lt;wstring&gt; urls)
+{
+                using namespace concurrency;
+    SyndicationClient^ client = ref new SyndicationClient();
+
+    std::for_each(std::begin(urls), std::end(urls), [=,this] (std::wstring url)
+    {
+        // Create the async operation. feedOp is an 
+        // IAsyncOperationWithProgress&lt;SyndicationFeed^, RetrievalProgress&gt;^
+        // but we don’t handle progress in this example.
+
+        auto feedUri = ref new Uri(ref new String(url.c_str()));
+        auto feedOp = client-&gt;RetrieveFeedAsync(feedUri);
+
+        // Create the task object and pass it the async operation.
+        // SyndicationFeed^ is the type of the return value
+        // that the feedOp operation will eventually produce.
+
+        // Then, initialize a FeedData object by using the feed info. Each
+        // operation is independent and does not have to happen on the
+        // UI thread. Therefore, we specify use_arbitrary.
+        create_task(feedOp).then([this]  (SyndicationFeed^ feed) -&gt; FeedData^
+        {
+            return GetFeedData(feed);
+        }, task_continuation_context::use_arbitrary())
+
+        // Append the initialized FeedData object to the list
+        // that is the data source for the items collection.
+        // This all has to happen on the same thread.
+        // By using the use_default context, we can append 
+        // safely to the Vector without taking an explicit lock.
+        .then([feedList] (FeedData^ fd)
+        {
+            feedList-&gt;Append(fd);
+            OutputDebugString(fd-&gt;Title-&gt;Data());
+        }, task_continuation_context::use_default())
+
+        // The last continuation serves as an error handler. The
+        // call to get() will surface any exceptions that were raised
+        // at any point in the task chain.
+        .then( [this] (task&lt;void&gt; t)
+        {
+            try
+            {
+                t.get();
+            }
+            catch(Platform::InvalidArgumentException^ e)
+            {
+                //TODO handle error.
+                OutputDebugString(e-&gt;Message-&gt;Data());
+            }
+        }); //end task chain
+
+    }); //end std::for_each
+}
+</code></pre>
+<p>Nested tasks, which are new tasks that are created inside a continuation, don't inherit apartment-awareness of the initial task.</p>
+<h2 id="handing-progress-updates">Handing progress updates</h2>
+<p>Methods that support <a href="https://msdn.microsoft.com/en-us/library/BR206594" data-linktype="external"><strong>IAsyncOperationWithProgress</strong></a> or <a href="https://msdn.microsoft.com/library/br206581" data-linktype="external"><strong>IAsyncActionWithProgress</strong></a> provide progress updates periodically while the operation is in progress, before it completes. Progress reporting is independent from the notion of tasks and continuations. You just supply the delegate for the object’s <a href="https://msdn.microsoft.com/library/br206584" data-linktype="external"><strong>Progress</strong></a> property. A typical use of the delegate is to update a progress bar in the UI.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh750082" data-linktype="external">Creating Asynchronous Operations in C++ for Windows Store apps</a></p>
+<p><a href="https://msdn.microsoft.com/library/windows/apps/hh699871.aspx" data-linktype="external">Visual C++ Language Reference</a></p>
+<p><a href="hh700360(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C++</a></p>
+<p><a href="hh464924(v=win.10).html" data-linktype="relative-path">Asynchronous Programming</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dd492427" data-linktype="external">Task Parallelism (Concurrency Runtime)</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh750113" data-linktype="external"><strong>task class</strong></a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh780559(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh780559(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh780559(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

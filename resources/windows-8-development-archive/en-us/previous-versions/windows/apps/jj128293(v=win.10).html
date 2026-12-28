@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creating an app bar or Setting - Creating an app bar or Setting (DirectX and C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><span>How tos (DirectX)</span><span class="oa-sep">&rsaquo;</span><a href="jj262109(v=win.10).html">How tos (DirectX)</a><span class="oa-sep">&rsaquo;</span><a href="hh994920(v=win.10).html">Creating a UI</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-ancestor oa-nolink">How tos (DirectX)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj262109(v=win.10).html">How tos (DirectX)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994923(v=win.10).html">Developing for feature levels</a></li><li><a class="oa-a" href="hh994935(v=win.10).html">Writing code for Windows Store apps</a></li><li><a class="oa-a oa-ancestor" href="hh994920(v=win.10).html">Creating a UI</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994917(v=win.10).html">Adding controls and content</a></li><li><a class="oa-a oa-current" href="jj128293(v=win.10).html" aria-current="page">Creating an app bar or Setting</a></li></ul></li><li><a class="oa-a" href="hh994932(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a" href="hh994930(v=win.10).html">Launching and resuming apps</a></li><li><a class="oa-a" href="jj852088(v=win.10).html">Direct2D printing from apps</a></li></ul></li></ul></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Creating an app bar or Setting (DirectX and C++)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>The app bar and Settings are a fundamental part of any Windows Store app. In a Windows Store app using DirectX with C++ without XAML interop, however, you must provide an implementation of the app bar and Setting charms yourself. In this topic, we discuss general methods to create an app bar or Setting in DirectX.</p>
+<p>You put your app-specific commands in the app bar and any system-specific commands in the Setting charms. If you are creating a Windows Store apps that implements the UI framework directly through the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> object in C++ and DirectX, and want a consistent app bar, you will need to explicitly render it in your app's code.</p>
+<h2 id="the-app-bar-and-settings-in-directx-apps">The app bar and Settings in DirectX apps</h2>
+<p>In Windows&nbsp;8, the app bar can provide additional app UI in a consistent and natural way. It is invoked in any of 3 standard ways:</p>
+<ul>
+<li>Make a vertical edge gesture; that is, swipe up with a finger or stylus from the bottom of the screen, or swipe down from the top.</li>
+<li>Right-click with the right mouse button.</li>
+<li>Press the Windows key and the Z key together (Win+Z) on the keyboard.</li>
+</ul>
+<p>Settings (charms) are invoked in the following ways:</p>
+<ul>
+<li>Make a horizontal edge gesture; that is, swipe left with a finger or stylus from the right of the screen.</li>
+<li>Press the Windows key and the C key together (Win+C) on the keyboard.</li>
+</ul>
+<p>For Windows Store apps that use HTML or XAML for the UI framework, an app bar control is provided as part of that framework.</p>
+<h3 id="creating-an-app-bar-or-setting-with-the-edgegesture-class">Creating an app bar or Setting with the EdgeGesture class</h3>
+<p>The <a href="https://msdn.microsoft.com/library/hh701600" data-linktype="external"><strong>EdgeGesture</strong></a> class has events that fire when the user performs a swipe gesture. A swipe gesture occurs in two ways:</p>
+<ul>
+<li>For touch input, the user presses the surface and makes a slide movement.</li>
+<li>For mouse input, the user clicks the left mouse button and hold it while making a slide movement.</li>
+</ul>
+<p>The following code example shows how to register for and handle an edge gesture:</p>
+<pre><code class="lang-cpp">// register handler for edge gesture completion events
+Windows::Devices::Input::EdgeGesture::GetForCurrentView()-&gt;Completed +=
+        ref new TypedEventHandler&lt;EdgeGesture^, EdgeGestureEventArgs^&gt;(this, &amp;MyEdgeUIController::OnCompleted);
+</code></pre>
+<pre><code class="lang-cpp">void MyEdgeUIController::OnCompleted(
+    _In_ Windows::Devices::Input::EdgeGesture^ userEdgeGesture,
+    _In_ Windows::Devices::Input::EdgeGestureEventArgs^ args
+    )
+{
+    // determine the gesture and draw the corresponding app bar or charm(s)
+}
+</code></pre>
+<p>The <a href="https://msdn.microsoft.com/library/hh701622" data-linktype="external"><strong>EdgeGesture::Completed</strong></a> occurs as a result of either touch or keyboard input. In the case of keyboard input (Win+Z or Win+C), this is the only event that fires. In the case of touch input, it occurs when the user lifts his or her finger at the end of the swipe and is preceded by the <a href="https://msdn.microsoft.com/library/hh701634" data-linktype="external"><strong>EdgeGesture::Starting</strong></a> event.</p>
+<h3 id="drawing-an-app-bar-or-setting">Drawing an app bar or Setting</h3>
+<p>Once you have determined that the user intended to invoke the app bar or charm from your Windows Store app using DirectX, you must draw the app bar or Setting. You should create and draw a bitmap with Direct2D and DirectWrite that represents the app bar or Setting into the overlay for your app, and process any touch or mouse events that occur in that bitmap's region of the screen while it is drawn.</p>
+<p>The following code demonstrates how you can add a Setting with the <a href="https://msdn.microsoft.com/en-us/library/BR241883" data-linktype="external"><strong>SettingsCommand</strong></a> type.</p>
+<pre><code class="lang-cpp">using namespace Windows::UI::ApplicationSettings;
+    SettingsPane::GetForCurrentView()-&gt;CommandsRequested += ref new TypedEventHandler&lt;SettingsPane^,SettingsPaneCommandsRequestedEventArgs^&gt;(
+    [=](SettingsPane^ sender, SettingsPaneCommandsRequestedEventArgs^ args)
+    {
+        using namespace Windows::UI::Popups;
+        args-&gt;Request-&gt;ApplicationCommands-&gt;Append(
+            ref new SettingsCommand(
+                "MySettingName",
+                "Setting Name Here",
+                ref new UICommandInvokedHandler(
+                    [=](IUICommand^ command)
+                    {
+                        // show results of settings selection
+                    })
+                )
+            );
+    });
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465302" data-linktype="external">Guidelines and checklist for app bars (Windows Store apps)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj128293(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj128293(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj128293(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

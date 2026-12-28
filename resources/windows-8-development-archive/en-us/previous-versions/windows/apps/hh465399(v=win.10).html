@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developing connected applications - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><span>White papers</span><span class="oa-sep">&rsaquo;</span><a href="hh465413(v=win.10).html">White papers</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">White papers</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465413(v=win.10).html">White papers</a><ul class="oa-lvl"><li><a class="oa-a" href="dn785189(v=win.10).html">Create a universal Windows app to access SAP data by using SAP Gateway for Microsoft</a></li><li><a class="oa-a" href="dn640582(v=win.10).html">Using network loopback in side-loaded Windows Store apps</a></li><li><a class="oa-a" href="dn630195(v=win.10).html">Brokered Windows Runtime Components for side-loaded Windows Store apps</a></li><li><a class="oa-a oa-current" href="hh465399(v=win.10).html" aria-current="page">Developing connected applications</a></li><li><a class="oa-a" href="hh849625(v=win.10).html">Developing secure apps</a></li><li><a class="oa-a" href="dn449150(v=win.10).html">Developing a Human Interface Device (HID) app</a></li><li><a class="oa-a" href="hh465408(v=win.10).html">Windows Store apps using JavaScript versus traditional web apps</a></li><li><a class="oa-a" href="hh465404(v=win.10).html">The touch keyboard</a></li><li><a class="oa-a" href="jj856306(v=win.10).html">Managed desktop apps and Windows Runtime</a></li><li><a class="oa-a" href="dn466732(v=win.10).html">Supporting Encrypted Media Extensions with Microsoft PlayReady DRM in web browsers</a></li></ul></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Developing connected applications</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>This paper provides a set of network considerations that every connected Windows Store app should know about.</p>
+<h2 id="introduction">Introduction</h2>
+<p>Windows&nbsp;8 introduces the new Windows Runtime with a simple yet powerful set of APIs that developers can use for building apps in C++, C# or JavaScript. One of the important properties of Windows Store apps is that most of them will be "connected".</p>
+<p>This document defines a connected (or network-aware) app as a Windows Store app that wishes to use the network for any purpose. Every connected app will need to follow the guidelines below in order to provide a predictable and enjoyable experience for users.</p>
+<h2 id="selecting-the-right-network-capability">Selecting the right network capability</h2>
+<p>Apps must declare network isolation capabilities in order to have access to network resources. Use the following checklist to ensure that network isolation is configured for your app.</p>
+<ul>
+<li>Determine the direction of network access required by your app. This can be outbound client-initiated requests, inbound unsolicited requests, or a combination of both.</li>
+<li>Determine the type of network resources that your app will communicate with. Consider if your app needs to communicate with trusted resources on a home network, a work network, the Internet, or a combination of these network types.</li>
+<li>Configure the minimum-required networking isolation capabilities in the app manifest. This can be accomplished using the Microsoft Visual Studio Express&nbsp;2012 for Windows&nbsp;8 during app development.</li>
+<li>Deploy and run your app to test it using the network isolation tools provided for troubleshooting.</li>
+</ul>
+<p>The capabilities declared are enforced by Windows. Apps should use the principle of least privilege and only add capabilities they need. The following table details the network isolation capabilities.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Network Capability</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Internet (Client)</p></td>
+<td><p>Provides outbound access to the Internet and networks in public locations, like airports and coffee shops. Most apps that require Internet access should declare this capability.</p>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>Declared as <strong>internetClient</strong> in the app manifest.</p>
+</div>
+<div>
+&nbsp;
+</div></td>
+</tr>
+<tr class="even">
+<td><p>Internet (Client &amp; Server)</p></td>
+<td><p>Provides inbound and outbound access to the Internet and networks in public places like airports and coffee shops. Inbound access to critical ports are always blocked.</p>
+<p>This capability is a superset of the Internet (Client) capability; there is no need to declare both.</p>
+<div class="alert">
+<strong>Note</strong>&nbsp;&nbsp;
+<p>Declared as <strong>internetClientServer</strong> in the app manifest.</p>
+</div>
+<div>
+&nbsp;
+</div></td>
+</tr>
+<tr class="odd">
+<td><p>Private Networks (Client &amp; Server)</p></td>
+<td><p>Provides inbound and outbound network access at locations trusted by the user, like at home or work. Inbound access to critical ports are always blocked.</p>
+<p>Declared as <strong>privateNetworkClientServer</strong> in the app manifest.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>Other certificates that may be required for your connected app include those that provide device proximity awareness or shared user certificates. For more information on network isolation and declaring capabilities, see <a href="hh770532(v=win.10).html" data-linktype="external">How to configure network isolation capabilities</a>.</p>
+<h2 id="selecting-the-right-api">Selecting the right API</h2>
+<p>The Windows Runtime provides support for a variety of networking APIs for communicating with remote endpoints on the Internet or on private networks. For cases where a specific higher-level protocol is not available to the developer through an API, the Windows Runtime also supports TCP and UDP sockets (along with multicast) to enable developers to implement other higher-layer protocols.</p>
+<p><strong>Who is impacted?</strong></p>
+<p>All Windows Store apps that need to send or receive data on the network are impacted.</p>
+<p><strong>Guidance</strong></p>
+<p>First, determine the functionality you want your app to have. If the functionality falls into one of the feature areas below, then use these APIs directly.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>APIs</th>
+<th>Functionality</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/BR210609" data-linktype="external"><strong>Windows.Web.AtomPub</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR243632" data-linktype="external"><strong>Windows.Web.Syndication</strong></a></p></td>
+<td><p>APIs for retrieving feeds in the RSS or Atom formats across multiple versions. The Windows Runtime also supports the Atom Publication Protocol, enabling the publication of Atom collections. Additionally, these APIs make it easy to implement support for newer formats such as OData.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/en-us/library/BR207242" data-linktype="external"><strong>Windows.Networking.BackgroundTransfer</strong></a></p></td>
+<td><p>APIs used for uninterrupted, cost-aware, and resume-able downloading/uploading of content, even when the calling application is not in the foreground. This API supports download using HTTP, HTTPS, and FTP protocols.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="br229787(v=win.10).html" data-linktype="relative-path"><strong>XMLHTTPRequest</strong></a> (JavaScript), <a href="https://go.microsoft.com/fwlink/p/?linkid=239962" data-linktype="external">HttpClient</a> (C#), <a href="https://msdn.microsoft.com/en-us/library/Hh831163" data-linktype="external">IXHR2</a> (C++).</p></td>
+<td><p>APIs used to interact with RESTful web services and other HTTP-based protocols.</p></td>
+</tr>
+<tr class="even">
+<td><p><a href="https://msdn.microsoft.com/library/br241250" data-linktype="external"><strong>Windows.Networking.Proximity</strong></a></p></td>
+<td><p>APIs used to detect close proximity between two devices after which applications can trigger network communication between them using Socket APIs.</p></td>
+</tr>
+<tr class="odd">
+<td><p><a href="https://msdn.microsoft.com/library/br207928" data-linktype="external"><strong>Windows.Storage.Pickers</strong></a></p></td>
+<td><p>APIs used to communicate with remote file shares (such as saving a file to a remote file share) must use the file picker APIs.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>If an API with the functionality you want to include isn't listed above, use the new <a href="https://msdn.microsoft.com/library/br226960" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a> APIs. However, apps that use these APIs will need to consider the following:</p>
+<ul>
+<li><p>Windows&nbsp;8 introduces a new type of socket, called a "WebSocket". Here are some considerations that will help you decide when to use the various types of sockets (UDP, TCP, or Websockets).</p>
+<ul>
+<li><p>If you are connecting to a service that uses a protocol that is not supported by the APIs described in this section, like SMTP, MAPI, or telnet, use TCP or UDP sockets.</p>
+</li>
+<li><p>If you need to connect to another device on the same local network, use TCP or UDP sockets.</p>
+</li>
+<li><p>If you need a simple request and response protocol that can communicate through HTTP proxies, then use the REST APIs described above. (C++, C#, JavaScript).</p>
+</li>
+<li><p>If you are creating an app that requires socket-like semantics (asynchronous, bi-directional) to connect across the web (including through HTTP proxies) to a new service you are also creating – use WebSockets.</p>
+</li>
+</ul>
+</li>
+<li><p>Use names to address endpoints. Avoid using IP addresses (including IP literals in <a href="https://msdn.microsoft.com/library/br225998" data-linktype="external"><strong>URIs</strong></a>) to address endpoints because IP addresses can change, whereas the name typically does not. Using a name will generally ensure that you connect to the current IP address for the endpoint.</p>
+</li>
+<li><p>Windows APIs traditionally use Unicode strings as the native format (including for <a href="https://msdn.microsoft.com/library/br207113" data-linktype="external"><strong>HostNames</strong></a> and <a href="https://msdn.microsoft.com/library/br225998" data-linktype="external"><strong>URIs</strong></a>). However, a given protocol can require a different format; make sure to convert strings to whatever format the protocol requires using the <a href="https://msdn.microsoft.com/library/br208119" data-linktype="external"><strong>DataReader</strong></a>/<a href="https://msdn.microsoft.com/library/br208154" data-linktype="external"><strong>DataWriter</strong></a> class methods to do this.</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/br207113" data-linktype="external"><strong>HostNames</strong></a> and <a href="https://msdn.microsoft.com/library/br225998" data-linktype="external"><strong>URIs</strong></a> must be implemented as class objects, not as strings, when comparing for equality because the rules of equality are different for objects.</p>
+</li>
+<li><p>Register for network change notifications, and follow the guidelines as detailed in Reacting to network status changes.</p>
+</li>
+</ul>
+<h2 id="adapting-app-behavior-for-metered-networks">Adapting app behavior for metered networks</h2>
+<p>Metered networks have existed for a while on the Internet. For example, most ISPs have a cap (usually quite a large cap) on the amount of data users can transfer per month. More recently, the increasing popularity of mobile broadband technologies has made the problem more acute in that either exceeding the data cap or roaming can result in significant monetary charges to the user. Consequently, apps need to monitor available network resources and behave appropriately.</p>
+<p>The table below lists possible connection costs defined by <a href="https://msdn.microsoft.com/library/br207244" data-linktype="external"><strong>Windows.Networking.Connectivity.ConnectionCost</strong></a>.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>ApproachingDataLimit</p></td>
+<td><p>Gets a value that indicates if a connection is approaching the usage allowance specified by the data plan.</p></td>
+</tr>
+<tr class="even">
+<td><p>NetworkCostType</p></td>
+<td><p>Gets a value that indicates the current network cost for a connection.</p>
+<ul>
+<li><p><strong>Unrestricted:</strong> Use of this network connection is unlimited. It has unrestricted usage charges and capacity constraints.</p></li>
+<li><p><strong>Fixed:</strong> Use of this network connection is unrestricted up to a specific limit.</p></li>
+<li><p><strong>Variable:</strong> Use of this network connection is metered on a per-byte basis.</p></li>
+<li><p><strong>Unknown:</strong> Cost information is not available for this network connection.</p></li>
+</ul></td>
+</tr>
+<tr class="odd">
+<td><p>OverDataLimit</p></td>
+<td><p>Gets a value that indicates if the connection has exceeded the usage allowance specified by the data plan.</p></td>
+</tr>
+<tr class="even">
+<td><p>Roaming</p></td>
+<td><p>Gets a value that indicates whether the connection is connected to a network outside of the home provider.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p><strong>Who is impacted?</strong></p>
+<p>In general, all apps (especially those that transfer large amounts of data) need to follow the guidance below:</p>
+<p>Users will be able to determine the amount of bandwidth that each application is using. Improper use of metered network bandwidth can influence the reputation of your app and company.</p>
+<p><strong>Guidance</strong></p>
+<p>Apps that connect to destinations on the Internet should obtain cost information about the network on which they are sending and receiving data using <a href="https://msdn.microsoft.com/library/br207296" data-linktype="external"><strong>GetInternetConnectionProfile</strong></a>. Depending on the data transfer limitations set by the carrier, use the following guidelines:</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Behavior</th>
+<th>Guidelines</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Normal</td>
+<td><p>In normal scenarios, the app should not implement restrictions. The connection should be treated as 'Unlimited' in cost, and unrestricted by usage charges and capacity constraints.</p>
+<p>If the <strong>NetworkCostType</strong> is "Unrestricted" or "Unknown" and the <a href="https://msdn.microsoft.com/library/br207244" data-linktype="external"><strong>ConnectionCost</strong></a> is not "Roaming" then the app should implement normal behavior.</p>
+<p>Examples:</p>
+<ul>
+<li><p>The media player app can play an entire HD movie.</p></li>
+<li><p>An app can download a large file without any restrictions or prompts.</p></li>
+</ul></td>
+</tr>
+<tr class="even">
+<td>Conservative</td>
+<td><p>In conservative scenarios, the app should implement restrictions for optimizing network usage to handle operations on metered networks.</p>
+<p>If the <strong>NetworkCostType</strong> is "Fixed" or "Variable" and the <a href="https://msdn.microsoft.com/library/br207244" data-linktype="external"><strong>ConnectionCost</strong></a> is not "Roaming" or "OverDataLimit" then the app should implement conservative behavior.</p>
+<p>Examples:</p>
+<ul>
+<li><p>The media player app can play movies in lower resolutions.</p></li>
+<li><p>An app can delay non-critical downloads.</p></li>
+<li><p>An app can avoid pre-fetching of information over a network.</p></li>
+<li><p>Email apps can switch to a header-only mode when receiving email messages.</p></li>
+</ul></td>
+</tr>
+<tr class="odd">
+<td>Opt-In</td>
+<td><p>In opt-in scenarios, the app should handle exceptional cases where the network access cost is substantially higher than plan cost. For example, when a user is roaming, a mobile carrier can charge a significantly higher rate.</p>
+<p>If the <a href="https://msdn.microsoft.com/library/br207244" data-linktype="external"><strong>ConnectionCost</strong></a> is "Roaming" or "OverDataLimit" then the app should implement opt-in behavior.</p>
+<p>Examples:</p>
+<ul>
+<li><p>The app should prompt the user to access the network.</p></li>
+<li><p>The app should suspend all background data network activities.</p></li>
+</ul></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="reacting-to-network-status-changes">Reacting to network status changes</h2>
+<p>When Windows&nbsp;8 detects new networks, it will automatically provide new connectivity options. For instance, if a user is using a 3G network to stream data and later comes into range of a Wi-Fi network, the new connectivity option will be available for the app to leverage if it makes sense to do so.</p>
+<p>In any mobile device scenario, networks can come and go. A 3G network could go out of range within a user’s home or garage while Wi-Fi is still available; similarly, Wi-Fi may go out of range when a user leaves his home. Additionally, there may be times when no network is available. Given the proliferation of Wi-Fi and mobile broadband networks, such network changes (networks coming, going, or not being available) will be common. Connections do not automatically switch over to a new network seamlessly; the application needs to get involved. Note that the default policy in Windows&nbsp;8 is to pick the unrestricted network over the metered network and the faster network over the slower network.</p>
+<p><strong>Who is impacted?</strong></p>
+<p>All Windows Store apps that use a network are impacted, and not following these guidelines can result in a poor user experience any time network changes occur.</p>
+<p><strong>Guidance</strong></p>
+<p>All Windows Store apps should do the follow these steps:</p>
+<ol>
+<li><p>If the connection the app was using is no longer available (indicated by an error):</p>
+<ol>
+<li><p>Check the cost of connecting to the Internet.</p>
+</li>
+<li><p>Retry the operation. If this fails, then wait for another <a href="https://msdn.microsoft.com/library/br207299" data-linktype="external"><strong>NetworkStatusChanged</strong></a> notification.</p>
+</li>
+</ol>
+</li>
+<li><p>Check the cost of connecting to the Internet and then adapt behavior as recommended in earlier Adapting behavior for metered networks.</p>
+</li>
+<li><p>Register for network status change notifications (onNetworkStatusChanged).</p>
+</li>
+<li><p>Start the network operation using one of the APIs described in Selecting the right API.</p>
+</li>
+<li><p>A network status changed notification indicates that the available cost or connectivity options may have changed. When this notification is received do the following:</p>
+<ol>
+<li><p>Check the cost of connecting to the Internet. If the cost characteristic has changed (free -&gt; cost, or cost -&gt; free), then retry the network operation. Windows&nbsp;8 will automatically use the best network/lowest cost network available. On retrying, if the network operation succeeds, then cancel the original network operation.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Advanced developers may also choose to optimize app behavior when retrying network operations. For example, you may want to replace an existing connection with a new connection over a higher speed network. In this scenario, a developer can use the Sockets APIs (<a href="https://msdn.microsoft.com/library/br226899" data-linktype="external"><strong>BandwidthStatistics</strong></a>) to determine whether to switch.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>If the cost characteristic of connecting to the Internet has not changed, but a cost-related notification is received, like &gt;80% cap consumed, variable cost, roaming, and so on, then adapt behavior.</p>
+</li>
+</ol>
+</li>
+</ol>
+<h2 id="debugging-and-troubleshooting-connected-apps">Debugging and troubleshooting connected apps</h2>
+<p>Network glitches can cause apps to stop responding, crash, or show non-actionable dialog boxes and confusing error messages to the users. Debugging these errors can be difficult because errors can occur anywhere within the networking stack.</p>
+<p><strong>Who is impacted?</strong></p>
+<p>All Windows Store apps that use the network either directly (using sockets) or indirectly (using an API that eventually uses the network) are impacted. The ideal situation is for the operating system to automatically handle error conditions on behalf of the developer and when that does not work, apps should be prepared to deal with errors.</p>
+<p><strong>Guidance</strong></p>
+<p>Windows Store apps need to do the following:</p>
+<ul>
+<li><p>When a networking error happens, retry the operation if appropriate. For instance, do not retry the operation if authentication fails, but retry the operation if the network you were communicating on went away because another one may be available. Many errors simply go away when the operation is retried. On retrying, follow the guidelines specified earlier in Reacting to network status changes.</p>
+</li>
+<li><p>Ensure that you use asynchronous APIs so that there is no blocking call on the UI thread. In other words, if a networking operation takes a long time to complete or there is an error, your application should not stop responding. Do not emulate synchronous behavior on top of the asynchronous nature of the Windows Runtime.</p>
+</li>
+<li><p>Ideally, have a model for handling errors planned in advance. Think through how to expose error information to the user as you design your app. For example, Outlook uses a discreet network indicator; Communicator has a "replace the whole UI" scheme; Internet Explorer includes a task-oriented dialog box for downloads that displays network errors. Catch exceptions for cases where an exception is thrown, understand each of the error strings, and appropriately inform the user.</p>
+</li>
+<li><p>Test your app in various networking environments with activities like disconnecting or reconnecting to your network, suspending or resuming, or switching from one network to another.</p>
+</li>
+<li><p>When you are testing your app and find errors that are not immediately obvious, enable <a href="https://go.microsoft.com/fwlink/p/?linkid=263678" data-linktype="external">ETW tracing</a>.</p>
+</li>
+</ul>
+<h2 id="resources">Resources</h2>
+<p>The following documentation provides guidance and API details for Windows Runtime features described in this topic:</p>
+<p><strong>Feature implementation guidance</strong></p>
+<p><a href="hh452752(v=win.10).html" data-linktype="external">Adding support for networking</a></p>
+<p><a href="hh761502(v=win.10).html" data-linktype="external">Connecting to a web service</a></p>
+<p><a href="hh452977(v=win.10).html" data-linktype="external">Connecting to network services</a></p>
+<p><a href="hh761442(v=win.10).html" data-linktype="external">Connecting to a web socket service</a></p>
+<p><a href="hh452983(v=win.10).html" data-linktype="external">Accessing connection and data plan information</a></p>
+<p><a href="hh761434(v=win.10).html" data-linktype="external">Transferring a file from a network resource</a></p>
+<p><a href="hh452973(v=win.10).html" data-linktype="external">Accessing and managing syndicated content</a></p>
+<p><strong>Code samples</strong></p>
+<ul>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=245979" data-linktype="external">Connecting with web sockets sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=243037" data-linktype="external">StreamSocket sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=242550" data-linktype="external">HttpClient sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=243039" data-linktype="external">ControlChannelTrigger TCP socket sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=245065" data-linktype="external">XML HTTP Request 2 GET sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=245066" data-linktype="external">XML HTTP Request 2 POST sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=227013" data-linktype="external">Network Information sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=245064" data-linktype="external">Background Transfer Download sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=245980" data-linktype="external">Mobile broadband account and device management sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=245981" data-linktype="external">Mobile broadband account provisioning sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=245062" data-linktype="external">Syndication sample</a></li>
+<li><a href="https://go.microsoft.com/fwlink/p/?linkid=245061" data-linktype="external">AtomPub sample</a></li>
+</ul>
+<p><strong>Namespace documentation</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR207242" data-linktype="external"><strong>Windows.Networking.BackgroundTransfer</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br207308" data-linktype="external"><strong>Windows.Networking.Connectivity</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br241250" data-linktype="external"><strong>Windows.Networking.Proximity</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br226960" data-linktype="external"><strong>Windows.Networking.Sockets</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br207928" data-linktype="external"><strong>Windows.Storage.Picker</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR210609" data-linktype="external"><strong>Windows.Web.AtomPub</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh700530" data-linktype="external"><strong>Windows.Data.Html</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR243632" data-linktype="external"><strong>Windows.Web.Syndication</strong></a></p>
+<p><a href="https://msdn.microsoft.com/library/br225998" data-linktype="external"><strong>Windows.Foundation</strong></a> (Uri Class)</p>
+<p><a href="https://msdn.microsoft.com/library/br207113" data-linktype="external"><strong>Windows.Networking</strong></a> (HostName Class)</p>
+<p><a href="https://msdn.microsoft.com/library/br241791" data-linktype="external"><strong>Windows.Storage.Streams</strong></a> (DataReader/DataWriter Classes)</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465399(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh465399(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh465399(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

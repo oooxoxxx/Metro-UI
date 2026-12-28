@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handling suspend, resume, and activation - Handling suspend, resume, and activation in Hilo (Windows Store apps using C++ and XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="dn263104(v=win.10).html">End-to-end samples</a><span class="oa-sep">&rsaquo;</span><span>Developing Hilo (C++ and XAML)</span><span class="oa-sep">&rsaquo;</span><a href="jj160316(v=win.10).html">Developing Hilo (C++ and XAML)</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a" href="hh452744(v=win.10).html">Develop games</a></li><li><a class="oa-a oa-ancestor" href="dn263104(v=win.10).html">End-to-end samples</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Doto Azure Mobile Services sample</span></li><li><span class="oa-a oa-nolink">Developing reader apps</span></li><li><span class="oa-a oa-nolink">Developing Hilo (JavaScript and HTML)</span></li><li><span class="oa-a oa-ancestor oa-nolink">Developing Hilo (C++ and XAML)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj160316(v=win.10).html">Developing Hilo (C++ and XAML)</a><ul class="oa-lvl"><li><a class="oa-a" href="jj591365(v=win.10).html">Getting started with Hilo</a></li><li><a class="oa-a" href="jj160320(v=win.10).html">Designing Hilo's UX</a></li><li><a class="oa-a" href="jj160326(v=win.10).html">Writing modern C++ code</a></li><li><a class="oa-a" href="jj160321(v=win.10).html">Async programming patterns</a></li><li><a class="oa-a" href="jj160314(v=win.10).html">Working with tiles and the splash screen</a></li><li><a class="oa-a" href="jj160324(v=win.10).html">Using the MVVM pattern</a></li><li><a class="oa-a" href="jj554127(v=win.10).html">Using the Repository pattern</a></li><li><a class="oa-a" href="jj160315(v=win.10).html">Creating and navigating between pages</a></li><li><a class="oa-a" href="jj160312(v=win.10).html">Using controls</a></li><li><a class="oa-a" href="jj160325(v=win.10).html">Using touch</a></li><li><a class="oa-a oa-current" href="jj160318(v=win.10).html" aria-current="page">Handling suspend, resume, and activation</a></li><li><a class="oa-a" href="jj160323(v=win.10).html">Improving performance</a></li><li><a class="oa-a" href="jj160322(v=win.10).html">Testing and deploying apps</a></li><li><a class="oa-a" href="jj591364(v=win.10).html">Meet the Hilo team</a></li><li><a class="oa-a" href="jj851098(v=win.10).html">DirectX quickstart</a></li><li><a class="oa-a" href="jj591366(v=win.10).html">Hilo table of contents</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Developing a Windows Store business app (C#, XAML, and Prism)</span></li></ul></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Handling suspend, resume, and activation in Hilo (Windows Store apps using C++ and XAML)</h1>
+<p><strong>From:</strong> <a href="jj160316(v=win.10).html" data-linktype="relative-path"><strong>Developing an end-to-end Windows Store app using C++ and XAML: Hilo</strong></a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=259136" data-linktype="external"><img src="images/jj674098.pnp-logo-small(en-us,win.10).png" alt="" data-linktype="relative-path"></a></p>
+<p><a href="jj160325(v=win.10).html" data-linktype="relative-path">Previous page</a> | <a href="jj160323(v=win.10).html" data-linktype="relative-path">Next page</a></p>
+<p>Hilo provides examples of how to suspend and resume an app that uses C++ and XAML. You can use these examples to write an app that fully manages its execution life cycle. Suspension can happen at any time, and when it does you need to save your app's data so that the app can resume correctly.</p>
+<h2 id="download">Download</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=254477" data-linktype="external"><img src="images/jj674098.download-hilo(en-us,win.10).png" alt="" data-linktype="relative-path"></a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=272383" data-linktype="external"><img src="images/jj674098.download-book(en-us,win.10).png" alt="" data-linktype="relative-path"></a></p>
+<p>After you download the code, see <a href="jj591365(v=win.10).html" data-linktype="relative-path">Getting started with Hilo</a> for instructions.</p>
+<h2 id="you-will-learn">You will learn</h2>
+<ul>
+<li>How the app's activation history affects its behavior.</li>
+<li>How to implement support for suspend and resume using C++ and XAML.</li>
+</ul>
+<h2 id="applies-to">Applies to</h2>
+<ul>
+<li>Windows Runtime for Windows&nbsp;8</li>
+<li>Visual&nbsp;C++ component extensions (C++/CX)</li>
+<li>XAML</li>
+</ul>
+<h2 id="tips-for-implementing-suspendresume">Tips for implementing suspend/resume</h2>
+<p>You should design your app to suspend correctly when the user switches away from it, or when there is a low power state. You should also design the app to resume correctly when the user switches back to it, or when Windows leaves the low power state. Here are some points to remember.</p>
+<ul>
+<li>Save application data when the app is being suspended.</li>
+<li>Resume your app to the state the user left it in, rather than starting afresh.</li>
+<li>Allow views and view models to save and restore state that is relevant to each. For example, if the user has typed text into a text box but has not yet tabbed out of the text box, you may want to save the partially entered text as view state. In Hilo, only view models need to save state.</li>
+<li>Release exclusive resources when the app is being suspended.</li>
+<li>When the app resumes, update the UI if the content has changed.</li>
+<li>When the app resumes after it was terminated, use the saved application data to restore the app state.</li>
+</ul>
+<p>See <a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external">Guidelines for app suspend and resume (Windows Store apps)</a>.</p>
+<p>[Top]</p>
+<h2 id="understanding-possible-execution-states">Understanding possible execution states</h2>
+<p>Which events occur when you activate an app depends on the app’s execution history. There are five cases to consider. The cases correspond to the values of the <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external"><strong>Windows::ActivationModel::Activation::ApplicationExecutionState</strong></a> enumeration.</p>
+<ul>
+<li><strong>NotRunning</strong></li>
+<li><strong>Terminated</strong></li>
+<li><strong>ClosedByUser</strong></li>
+<li><strong>Suspended</strong></li>
+<li><strong>Running</strong></li>
+</ul>
+<p>Here’s a diagram that shows how Windows determines the app’s execution state. In the diagram, the blue rectangles indicate that the app is not loaded into system memory. The white rectangles indicate that the app is in memory. The dashed arcs are changes that occur without any notification to your running app. The solid arcs are actions that include app notification.</p>
+<p><img src="images/jj160318.suspend-resume-simplified-states(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The execution state depends on the app’s history. For example, when the user launches the app for the first time after installing it or after restarting Windows, the previous execution state is <strong>NotRunning</strong>, and the state after activation is <strong>Running</strong>. The activation event arguments include a <a href="https://msdn.microsoft.com/library/br224734" data-linktype="external"><strong>PreviousExecutionState</strong></a> property that tells you the state your app was in before it was activated.</p>
+<p>If the user switches to a different app or if the system enters a low power mode of operation, Windows notifies the app that it is being suspended. At this time, you must save the navigation state and all user data that represents the user’s session. You should also free exclusive system resources such as open files and network connections.</p>
+<p>Windows allows 5 seconds for the app to handle the <strong>Suspending</strong> event. If the <strong>Suspending</strong> event handler does not complete within that amount of time, Windows assumes that the app has stopped responding and terminates it.</p>
+<p>After the app responds to the <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Suspending</strong></a> event, its state is <strong>Suspended</strong>. If the user switches back to the app, Windows resumes it and allows it to run again.</p>
+<p>Windows may terminate the app (without notification) after it has been suspended. For example, if the system is low on resources it might decide to reclaim resources that are held by suspended apps. If the user launches your app after Windows has terminated it, the app’s previous execution state at the time of activation is <strong>Terminated</strong>.</p>
+<p>You can use the previous execution state to determine whether your app needs to restore the data that it saved when it was last suspended, or whether you must load your app's default data. In general, if the app crashes or the user closes it, restarting the app should take the user to the app’s default initial navigation state. When an app determines that it is activated after being terminated, it should load the application data that it saved during suspension so that the app appears as it did when it was suspended. You can see how this works in the code walkthrough of Hilo's support for suspend and resume on this page.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;When the app is in suspended, but hasn’t yet been terminated, you can resume the app without restoring any state. The app will still be in memory. In this situation, you might need to reacquire resources and update the UI to reflect any changes to the environment that have occurred while the app was suspended. For example, Hilo updates its view of the user's Pictures when resuming from the suspended state.</p>
+<p>&nbsp;</p>
+<p>See <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external">ApplicationExecutionState enumeration</a> for more info about each of the possible previous execution states. See <a href="hh464925(v=win.10).html" data-linktype="relative-path">Application lifecycle (Windows Store apps)</a> for a description of the suspend/resume process. You may also want to consult <a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external">Guidelines for app suspend and resume (Windows Store apps)</a> for info on the recommended user experience for suspend and resume.</p>
+<p>[Top]</p>
+<h2 id="implementation-approaches-for-suspend-and-resume-in-c-and-xaml">Implementation approaches for suspend and resume in C++ and XAML</h2>
+<p>For Windows Store apps such as Hilo that use a Visual Studio project template, implementing suspend/resume involves four components of the system.</p>
+<ul>
+<li><strong>Windows Core</strong>. The <a href="https://msdn.microsoft.com/library/br225017" data-linktype="external"><strong>Windows::ApplicationModel::Core::CoreApplicationView</strong></a> class’s <a href="https://msdn.microsoft.com/en-us/library/Hh438373" data-linktype="external"><strong>Activated</strong></a> event allows an app to receive activation-related notifications.</li>
+<li><strong>XAML</strong>. The <a href="https://msdn.microsoft.com/en-us/library/BR242324" data-linktype="external"><strong>Windows::UI::Xaml::Application</strong></a> class provides the <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> method that your app’s <strong>App</strong> class should override to perform application initialization and to display its initial content. XAML’s <strong>Application</strong> class invokes the <strong>OnLaunched</strong> method when the user starts the app. When you create a new project for a Windows Store app using one of the Microsoft Visual Studio project templates for C++ and XAML, Visual Studio creates an <strong>App</strong> class that derives from <strong>Windows::UI::Xaml::Application</strong> and overrides the <strong>OnLaunched</strong> method. You can specialize the code that Visual Studio creates, or use it without changes.</li>
+<li><strong>Visual Studio template classes</strong>. When you create a new project for a Windows Store app, Visual Studio creates several classes for you in the Common solution folder. One of these classes is the <strong>SuspensionManager</strong> class. This class provides methods that work with the <a href="https://msdn.microsoft.com/en-us/library/BR242324" data-linktype="external"><strong>Windows::UI::Xaml::Application</strong></a> class to make it convenient to save and restore app state. The <strong>SuspensionManager</strong> class interacts with the <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Windows::UI::Xaml::Frame</strong></a> class to save and restore the app’s navigation stack for you. The <strong>SuspensionManager</strong> class interacts with the <strong>LayoutAwarePage</strong> template class to integrate saving page state at the appropriate times.</li>
+<li><strong>Your app’s page classes</strong>. Hilo saves navigation state with each invocation of their <a href="https://msdn.microsoft.com/en-us/library/BR227507" data-linktype="external"><strong>OnNavigatedFrom</strong></a> method. Hilo pages delegate saving state to their associated view model classes. Hilo view models implement the <strong>LoadState</strong> and <strong>SaveState</strong> methods.</li>
+</ul>
+<p><strong>Note</strong>&nbsp;&nbsp;Hilo does not directly interact with the <a href="https://msdn.microsoft.com/library/br225017" data-linktype="external"><strong>CoreApplicationView</strong></a> class’s activation-related events. We mention them here in case your app needs access to these lower-level notifications.</p>
+<p>&nbsp;</p>
+<p><strong>Note</strong>&nbsp;&nbsp;A user can activate an app through a variety of contracts and extensions. The <a href="https://msdn.microsoft.com/en-us/library/BR242324" data-linktype="external"><strong>Application</strong></a> class only calls the <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> method in the case of a normal launch. See the <strong>Windows::UI::Xaml::Application</strong> class for more info about how to detect other kinds of activation events. In Hilo we only needed to handle normal launch.</p>
+<p>&nbsp;</p>
+<p>The rest of this page is a walkthrough of how Hilo implements suspend and resume by using these layers of the system.</p>
+<p>[Top]</p>
+<h2 id="code-walkthrough-of-suspend">Code walkthrough of suspend</h2>
+<p>This diagram shows the interaction of the classes that implement the suspend operation in Hilo.</p>
+<p><img src="images/jj160318.suspend-resume-save-state(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>When Hilo starts, it registers a handler for the <a href="https://msdn.microsoft.com/en-us/library/BR242341" data-linktype="external"><strong>Suspending</strong></a> event that is provided by the <a href="https://msdn.microsoft.com/en-us/library/BR242324" data-linktype="external"><strong>Application</strong></a> base class.</p>
+<p>App.xaml.cpp</p>
+<pre><code class="lang-cpp">Suspending += ref new SuspendingEventHandler(this, &amp;App::OnSuspending);
+</code></pre>
+<p>Windows invokes the <strong>App::OnSuspending</strong> event handler before it suspends the app. Hilo uses the event handler to save relevant app and user data to persistent storage.</p>
+<p>App.xaml.cpp</p>
+<pre><code class="lang-cpp">void App::OnSuspending(Object^ sender, SuspendingEventArgs^ e)
+{
+    (void) sender; // Unused parameter
+    assert(IsMainThread());
+
+    auto deferral = e-&gt;SuspendingOperation-&gt;GetDeferral();
+    HiloPage::IsSuspending = true;
+    SuspensionManager::SaveAsync().then([=](task&lt;void&gt; antecedent)
+    {
+        HiloPage::IsSuspending = false;
+        antecedent.get();
+        deferral-&gt;Complete();
+    });
+}
+</code></pre>
+<p>Hilo's <strong>Suspending</strong> event’s handler is asynchronous. If a <strong>Suspending</strong> event’s handler is asynchronous, it must notify its caller when its work has finished. To do this, the handler invokes the <a href="https://msdn.microsoft.com/en-us/library/BR242306" data-linktype="external"><strong>GetDeferral</strong></a> method that returns a <a href="https://msdn.microsoft.com/library/br224684" data-linktype="external"><strong>SuspendingDeferral</strong></a> object and calls this object's <a href="https://msdn.microsoft.com/library/br224685" data-linktype="external"><strong>Complete</strong></a> method at the end of the async operation.</p>
+<p>The <strong>SuspensionManager</strong> class’s <strong>SaveAsync</strong> method persists the app’s navigation and user data to disk. After the save operation has finished, a continuation task notifies the deferral object that the app is ready to be suspended.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;In Hilo, we defined the <strong>HiloPage::IsSuspending</strong> static property to establish context when the app receives callbacks from the <strong>SaveAsync</strong> method. We need to know if the <strong>OnNavigatedFrom</strong> method is called in the case of normal operation, or if it is being called while saving state for suspend/resume. For example, when the user navigates away from a page, the app sometimes needs to disconnect event handlers to that page. We don't want to disconnect event handlers when suspending.</p>
+<p>&nbsp;</p>
+<p>The <strong>SaveAsync</strong> method of the <strong>SuspensionManager</strong> class writes the current session state to disk. The <strong>SaveAsync</strong> method calls the <a href="https://msdn.microsoft.com/en-us/library/Hh750339" data-linktype="external"><strong>GetNavigationState</strong></a> method of each registered <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> object. In Hilo, there is only a registered frame, and it corresponds to the current page. The <strong>GetNavigationState</strong> method invokes <a href="https://msdn.microsoft.com/en-us/library/BR227507" data-linktype="external"><strong>OnNavigatedFrom</strong></a> method of the frame’s associated page object.</p>
+<p>In Hilo, each page is an instance of the <strong>HiloPage</strong> class. Here is this class's <strong>OnNavigatedFrom</strong> method.</p>
+<p>HiloPage.cpp</p>
+<pre><code class="lang-cpp">void Hilo::HiloPage::OnNavigatedFrom(Windows::UI::Xaml::Navigation::NavigationEventArgs^ e)
+{
+    ViewModelBase^ viewModel = dynamic_cast&lt;ViewModelBase^&gt;(DataContext);
+    if (!HiloPage::IsSuspending) 
+    {        
+        // Since we never receive destructs, this is the only place to unsubscribe.
+        DetachNavigationHandlers(viewModel);
+        viewModel-&gt;OnNavigatedFrom(e);
+    }
+
+   LayoutAwarePage::OnNavigatedFrom(e);
+}
+</code></pre>
+<p>The <strong>OnNavigatedFrom</strong> method of the <strong>HiloPage</strong> class updates the view models and then invokes the <strong>OnNavigatedFrom</strong> method of its base class, <strong>LayoutAwarePage</strong>.</p>
+<p>LayoutAwarePage.cpp</p>
+<pre><code class="lang-cpp">void LayoutAwarePage::OnNavigatedFrom(NavigationEventArgs^ e)
+{
+    auto frameState = SuspensionManager::SessionStateForFrame(Frame);
+    auto pageState = ref new Map&lt;String^, Object^&gt;();
+    SaveState(pageState);
+    frameState-&gt;Insert(_pageKey, pageState);
+}
+</code></pre>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/BR227507" data-linktype="external"><strong>OnNavigatedFrom</strong></a> method of the <strong>LayoutAwarePage</strong> class gets an object from the suspension manager and sets it as the value of the <strong>frameState</strong> variable. This object implements the <a href="https://msdn.microsoft.com/en-us/library/BR205834" data-linktype="external"><strong>Windows::Foundation::Collections::IMap&lt;String^, Object^&gt;</strong></a> interface. It represents all of the state that has been collected so far during the <strong>SaveAsync</strong> operation. Next, the code calls the page’s <strong>SaveState</strong> method to augment the frameState object with information for the current page.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;The <a href="https://msdn.microsoft.com/en-us/library/BR227507" data-linktype="external"><strong>OnNavigatedFrom</strong></a> method is called during the suspend operation but also for ordinary navigation while the app is running. Hilo also uses the <strong>SaveState</strong> and <strong>LoadState</strong> methods to support navigating back to a known state. For example, after the user crops an image and returns to the image view page, restoring the state on navigation lets the image view page display the correct photo.</p>
+<p>&nbsp;</p>
+<p>Here is the <strong>SaveState</strong> method.</p>
+<p>HiloPage.cpp</p>
+<pre><code class="lang-cpp">void HiloPage::SaveState(IMap&lt;String^, Object^&gt;^ pageState)
+{
+    auto vm = dynamic_cast&lt;ViewModelBase^&gt;(DataContext);
+    if (vm != nullptr)
+    {
+        auto vmStateMap = ref new Map&lt;String^, Object^&gt;();
+        vm-&gt;SaveState(vmStateMap);
+
+        pageState-&gt;Insert(viewModelStateKey, vmStateMap);
+    }
+}
+</code></pre>
+<p>In Hilo, the page delegates the saving of state to its associated view model, and uses a single key/value pair for the entire page's data. For example, if the currently displayed page is the image view page, the applicable method is the <strong>SaveState</strong> method of Hilo's <strong>ImageViewModel</strong> class.</p>
+<p>ImageViewModel.cpp</p>
+<pre><code class="lang-cpp">void ImageViewModel::SaveState(IMap&lt;String^, Object^&gt;^ stateMap)
+{
+    if (m_currentPhotoImage != nullptr)
+    {
+        std::wstringstream stringSerialization;
+        stringSerialization &lt;&lt; m_monthDate.UniversalTime ;
+
+        stateMap-&gt;Insert(FilePathMapKey, m_currentPhotoImage-&gt;Path);
+        stateMap-&gt;Insert(FileDateMapKey, ref new String(stringSerialization.str().c_str()));
+        stateMap-&gt;Insert(QueryMapKey, m_query);
+    }
+}
+</code></pre>
+<p>This code shows how the image view model class saves three pieces of information: the path and name of the current image, the date of the current month group, and the query that was used. Other view models save states that are relevant to their operations.</p>
+<p>You can use any serialization technique that you want, but the end result must be converted into a <a href="https://msdn.microsoft.com/en-us/library/Hh748265" data-linktype="external"><strong>Platform::Object^</strong></a> reference. You can choose any keys that you want for the key/value pairs. Just be sure to use keys that are unique within the current page, and use the same keys when you later restore the data.</p>
+<p>[Top]</p>
+<h2 id="code-walkthrough-of-resume">Code walkthrough of resume</h2>
+<p>When an app is resumed from the <strong>Suspended</strong> state, it enters the <strong>Running</strong> state and continues from where it was when it was suspended. No application data is lost, as it was stored in memory, so most apps don't need to do anything when they are resumed.</p>
+<p>It is possible that the app being resumed has been suspended for hours or even days. So, if the app has content or network connections that may have gone stale, these should be refreshed when the app resumes. When an app is suspended, it does not receive network or file event items that it registered to receive. These events are not queued, but are simply ignored. In this situation, your app should test the network or file status when it resumes. The app might also refresh location-dependent state such as a map position.</p>
+<p>If an app registered an event handler for the <a href="https://msdn.microsoft.com/en-us/library/BR242339" data-linktype="external"><strong>Resuming</strong></a> event, it is called when the app resumes from the <strong>Suspended</strong> state. You can refresh your content by using this event handler. Hilo subscribes to the <strong>Resuming</strong> event to refresh its view of Pictures.</p>
+<p>App.xaml.cpp</p>
+<pre><code class="lang-cpp">Resuming += ref new EventHandler&lt;Platform::Object^&gt;(this, &amp;App::OnResume);
+</code></pre>
+<p>Here is the <strong>App::OnResume</strong> member function.</p>
+<p>App.xaml.cpp</p>
+<pre><code class="lang-cpp">void App::OnResume(Object^ sender, Platform::Object^ e)
+{
+    (void) sender; // Unused parameter
+    (void) e;      // Unused parameter
+    assert(IsMainThread());
+
+    if (m_repository != nullptr)
+    {
+        // Hilo does not receive data change events when suspended. Create these events on resume.
+        m_repository-&gt;NotifyAllObservers();
+    }
+}
+</code></pre>
+<p>This code tells the app's file respository object that it should generate data-change events for view models that need to respond to file system changes. Hilo doesn't attempt to detect data changes that occurred while it was suspended.</p>
+<p>[Top]</p>
+<h2 id="code-walkthrough-of-activation-after-app-termination">Code walkthrough of activation after app termination</h2>
+<p>If Windows has terminated a suspended app, the <a href="https://msdn.microsoft.com/en-us/library/BR242324" data-linktype="external"><strong>Application</strong></a> base class calls the <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> method when the app becomes active again. This diagram shows the interaction of classes in Hilo that restore the app after it has been terminated.</p>
+<p><img src="images/jj160318.suspend-resume-load-state(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Hilo’s <strong>App</strong> class overrides the <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a> method of <a href="https://msdn.microsoft.com/en-us/library/BR242324" data-linktype="external"><strong>Windows::UI::Xaml::Application</strong></a> base class. When your <strong>App</strong> class’s <strong>OnLaunched</strong> method runs, its argument is a <a href="https://msdn.microsoft.com/library/br224731" data-linktype="external"><strong>LaunchActivatedEventArgs</strong></a> object. This object contains an <a href="https://msdn.microsoft.com/library/br224694" data-linktype="external"><strong>ApplicationExecutionState</strong></a> enumeration that tells you the app’s previous execution state. Here's the code.</p>
+<p>App.xaml.cpp</p>
+<pre><code class="lang-cpp">void App::OnLaunched(LaunchActivatedEventArgs^ args)
+{
+    assert(IsMainThread());
+    auto rootFrame = dynamic_cast&lt;Frame^&gt;(Window::Current-&gt;Content);
+
+    // Do not repeat app initialization when the Window already has content,
+    // just ensure that the window is active
+    if (rootFrame == nullptr)
+    {
+        // Create a Frame to act as the navigation context and associate it with
+        // a SuspensionManager key. See https://go.microsoft.com/fwlink/?LinkId=267280 for more info 
+        // on Hilo's implementation of suspend/resume.
+        rootFrame = ref new Frame();
+        SuspensionManager::RegisterFrame(rootFrame, "AppFrame");
+
+        auto prerequisite = task&lt;void&gt;([](){});
+        if (args-&gt;PreviousExecutionState == ApplicationExecutionState::Terminated)
+        {
+            // Restore the saved session state only when appropriate, scheduling the
+            // final launch steps after the restore is complete
+            prerequisite = SuspensionManager::RestoreAsync();
+        }
+        prerequisite.then([=](task&lt;void&gt; prerequisite)
+        {
+            try
+            {
+                prerequisite.get();
+            }
+            catch (Platform::Exception^)
+            {
+                //Something went wrong restoring state.
+                //Assume there is no state and continue
+            }
+
+            if (rootFrame-&gt;Content == nullptr)
+            {
+                // When the navigation stack isn't restored navigate to the first page,
+                // configuring the new page by passing required information as a navigation
+                // parameter.  See https://go.microsoft.com/fwlink/?LinkId=267278 for a walkthrough of how 
+                // Hilo creates pages and navigates to pages.
+                if (!rootFrame-&gt;Navigate(TypeName(MainHubView::typeid)))
+                {
+                    throw ref new FailureException((ref new LocalResourceLoader())-&gt;GetString("ErrorFailedToCreateInitialPage"));
+                }
+            }
+
+            // Place the frame in the current Window
+            Window::Current-&gt;Content = rootFrame;
+            // Ensure the current window is active
+            Window::Current-&gt;Activate();
+
+        }, task_continuation_context::use_current());
+    }
+    else
+    {
+        if (rootFrame-&gt;Content == nullptr)
+        {
+            // When the navigation stack isn't restored navigate to the first page,
+            // configuring the new page by passing required information as a navigation
+            // parameter. See https://go.microsoft.com/fwlink/?LinkId=267278 for a walkthrough of how 
+            // Hilo creates pages and navigates to pages.
+            if (!rootFrame-&gt;Navigate(TypeName(MainHubView::typeid)))
+            {
+                throw ref new FailureException((ref new LocalResourceLoader())-&gt;GetString("ErrorFailedToCreateInitialPage"));
+            }
+        }
+        // Ensure the current window is active
+        Window::Current-&gt;Activate();
+    }
+
+    // Schedule updates to the tile. See https://go.microsoft.com/fwlink/?LinkId=267275 for
+    // info about how Hilo manages tiles.
+    m_tileUpdateScheduler = std::make_shared&lt;TileUpdateScheduler&gt;();
+    m_tileUpdateScheduler-&gt;ScheduleUpdateAsync(m_repository, m_exceptionPolicy);
+}
+</code></pre>
+<p>The code checks its argument to see whether the previous state was <strong>Terminated</strong>. If so, the method calls the <strong>SuspensionManager</strong> class's <strong>RestoreAsync</strong> method to recover saved settings from the _sessionState.dat file.</p>
+<p>The <strong>RestoreAsync</strong> method reads the saved state info and then calls the <a href="https://msdn.microsoft.com/en-us/library/Hh750340" data-linktype="external"><strong>SetNavigationState</strong></a> method for each registered frame that was previously saved. See Code walkthrough of suspend on this page to see how the save happens.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/Hh750340" data-linktype="external"><strong>SetNavigationState</strong></a> method of each frame calls the <a href="https://msdn.microsoft.com/en-us/library/BR227508" data-linktype="external"><strong>OnNavigatedTo</strong></a> method of its associated page. Here is how the <strong>HiloPage</strong> class overrides the <strong>OnNavigatedTo</strong> method.</p>
+<p>HiloPage.cpp</p>
+<pre><code class="lang-cpp">void HiloPage::OnNavigatedTo(NavigationEventArgs^ e)
+{
+    
+    ViewModelBase^ viewModel = dynamic_cast&lt;ViewModelBase^&gt;(DataContext);
+    this-&gt;AttachNavigationHandlers(viewModel);
+    if (viewModel != nullptr)
+    {
+        viewModel-&gt;OnNavigatedTo(e);
+    }
+
+    LayoutAwarePage::OnNavigatedTo(e);
+}
+</code></pre>
+<p>The Hilo page calls the <strong>OnNavigatedTo</strong> method of its associated view model. For example, if the currently displayed page is the image view page, the applicable method is the <strong>OnNavigatedTo</strong> method of Hilo's <strong>ImageViewModel</strong> class. Here is the code.</p>
+<p>ImageViewModel.cpp</p>
+<pre><code class="lang-cpp">void ImageViewModel::OnNavigatedTo(NavigationEventArgs^ e)
+{
+    auto data = dynamic_cast&lt;String^&gt;(e-&gt;Parameter);
+    ImageNavigationData imageData(data);
+    Initialize(imageData.GetFilePath(), imageData.GetMonthGroupDate(), imageData.GetDateQuery());
+}
+</code></pre>
+<p>In this example, the code extracts the saved navigation information from the argument and updates the view model.</p>
+<p>After the view model's <strong>OnNavigatedTo</strong> method has finished, the <strong>HiloPage</strong> object invokes the <strong>OnNavigatedTo</strong> method of its base class, <strong>LayoutAwarePage.</strong></p>
+<p>LayoutAwarePage.cpp</p>
+<pre><code class="lang-cpp">void LayoutAwarePage::OnNavigatedTo(NavigationEventArgs^ e)
+{
+    // Returning to a cached page through navigation shouldn't trigger state loading
+    if (_pageKey != nullptr) return;
+
+    auto frameState = SuspensionManager::SessionStateForFrame(Frame);
+    _pageKey = "Page-" + Frame-&gt;BackStackDepth;
+
+    if (e-&gt;NavigationMode == NavigationMode::New)
+    {
+        // Clear existing state for forward navigation when adding a new page to the
+        // navigation stack
+        auto nextPageKey = _pageKey;
+        int nextPageIndex = Frame-&gt;BackStackDepth;
+        while (frameState-&gt;HasKey(nextPageKey))
+        {
+            frameState-&gt;Remove(nextPageKey);
+            nextPageIndex++;
+            nextPageKey = "Page-" + nextPageIndex;
+        }
+
+        // Pass the navigation parameter to the new page
+        LoadState(e-&gt;Parameter, nullptr);
+    }
+    else
+    {
+        // Pass the navigation parameter and preserved page state to the page, using
+        // the same strategy for loading suspended state and recreating pages discarded
+        // from cache
+        LoadState(e-&gt;Parameter, safe_cast&lt;IMap&lt;String^, Object^&gt;^&gt;(frameState-&gt;Lookup(_pageKey)));
+    }
+}
+</code></pre>
+<p>The <strong>LayoutAwarePage</strong> gets the previously saved state for the page from the <strong>SuspensionManager</strong> class. It then calls the page's <strong>LoadState</strong> method to deserialize the page's saved state and restore it. Here is the code for the <strong>LoadState</strong> method from the <strong>HiloPage</strong> class and the <strong>ImageViewModel</strong> class.</p>
+<p>HiloPage.cpp</p>
+<pre><code class="lang-cpp">void HiloPage::LoadState(Object^ navigationParameter, IMap&lt;String^, Object^&gt;^ pageState)
+{
+    auto vm = dynamic_cast&lt;ViewModelBase^&gt;(DataContext);
+    if (vm != nullptr &amp;&amp; pageState != nullptr)
+    {
+        IMap&lt;String^, Object^&gt;^ state = nullptr;
+        state = dynamic_cast&lt;IMap&lt;String^, Object^&gt;^&gt;(pageState-&gt;Lookup(viewModelStateKey));
+
+        vm-&gt;LoadState(state);
+    }
+}
+</code></pre>
+<p>ImageViewModel.cpp</p>
+<pre><code class="lang-cpp">void ImageViewModel::LoadState(IMap&lt;String^, Object^&gt;^ stateMap)
+{
+    if (stateMap != nullptr)
+    {
+        auto filePath = dynamic_cast&lt;String^&gt;(stateMap-&gt;Lookup(FilePathMapKey));
+
+        auto fileDateString = dynamic_cast&lt;String^&gt;(stateMap-&gt;Lookup(FileDateMapKey));
+        DateTime fileDate;
+        fileDate.UniversalTime = _wtoi64(fileDateString-&gt;Data());
+
+        auto query = dynamic_cast&lt;String^&gt;(stateMap-&gt;Lookup(QueryMapKey));
+
+        Initialize(filePath, fileDate, query);
+    }
+}
+</code></pre>
+<p>This code deserializes the previously saved information for the image view model. You can compare it with the code that originally saved the data, which appears above in Code walkthrough of suspend on this page.</p>
+<p>[Top]</p>
+<h2 id="other-ways-to-exit-the-app">Other ways to exit the app</h2>
+<p>Apps do not contain UI for closing the app, but users can choose to close an app by pressing Alt+F4, dragging the app from the Start Page, or selecting the <strong>Close</strong> context menu. When an app has been closed using any of these methods, it enters the <strong>NotRunning</strong> state for approximately 10 seconds and then transitions to the <strong>ClosedByUser</strong> state.</p>
+<p>Apps shouldn't close themselves programmatically as part of normal execution. When you close an app programmatically, Windows treats this as an app crash. The app enters the <strong>NotRunning</strong> state and remains there until the user activates it again.</p>
+<p>Your app must follow the system crash experience, which is to simply return to the Start Page.</p>
+<p>Here’s a diagram that shows how Windows determines the app’s execution state. Windows takes app crashes and user close actions into account, as well as the suspend or resume state. In the diagram, the blue rectangles indicate that the app is not loaded into system memory. The white rectangles indicate that the app is in memory. The dashed arcs are changes that occur without any notification to your running app. The solid arcs are actions that include app notification.</p>
+<p><img src="images/jj160318.suspend-resume-execution-states(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>[Top]</p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj160318(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj160318(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj160318(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn about the Reversi C++ game engine - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br211375(v=win.10).html">In-depth guidance</a><span class="oa-sep">&rsaquo;</span><a href="hh452744(v=win.10).html">Develop games</a><span class="oa-sep">&rsaquo;</span><span>Prepare your Windows Store DirectX game programming environment</span><span class="oa-sep">&rsaquo;</span><a href="jj712230(v=win.10).html">Reversi, a Windows Store game in XAML, C#, and C++</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a oa-ancestor" href="br211375(v=win.10).html">In-depth guidance</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Porting Windows Runtime apps to Windows Phone 8.1</span></li><li><span class="oa-a oa-nolink">Port your app to the Windows Runtime</span></li><li><a class="oa-a oa-ancestor" href="hh452744(v=win.10).html">Develop games</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Prepare your Windows Store DirectX game programming environment</span><ul class="oa-lvl"><li><a class="oa-a" href="dn166876(v=win.10).html">Prepare your Windows Store DirectX game programming environment</a></li><li><a class="oa-a" href="dn166862(v=win.10).html">Add Windows Store features for DirectX 11 games</a></li><li><a class="oa-a" href="hh452788(v=win.10).html">Prepare your Windows game for publishing</a></li><li><a class="oa-a" href="dn166872(v=win.10).html">Port from DirectX 9 to Windows Store</a></li><li><a class="oa-a" href="dn166874(v=win.10).html">Port from OpenGL ES 2.0 to Direct3D 11.1</a></li><li><a class="oa-a" href="hh465149(v=win.10).html">DirectX game development and sample walkthroughs</a></li><li><a class="oa-a" href="hh465158(v=win.10).html">JavaScript support for Windows Store games</a></li><li><a class="oa-a oa-ancestor" href="jj712230(v=win.10).html">Reversi, a Windows Store game in XAML, C#, and C++</a><ul class="oa-lvl"><li><a class="oa-a" href="jj883732(v=win.10).html">Use the Model-View-ViewModel (MVVM) pattern</a></li><li><a class="oa-a" href="jj712233(v=win.10).html">Learn how the Reversi sample uses Windows Store app features</a></li><li><a class="oa-a" href="jj712232(v=win.10).html">Understand the Reversi app structure</a></li><li><a class="oa-a oa-current" href="dn342942(v=win.10).html" aria-current="page">Learn about the Reversi C++ game engine</a></li></ul></li><li><a class="oa-a" href="dn194515(v=win.10).html">Additional game programming resources</a></li><li><a class="oa-a" href="dn344644(v=win.10).html">Windows 8.1 x86 and x64 graphics driver availability status</a></li></ul></li></ul></li><li><a class="oa-a" href="dn263104(v=win.10).html">End-to-end samples</a></li><li><span class="oa-a oa-nolink">Developing PlayReady Windows Store and Web Apps</span></li><li><span class="oa-a oa-nolink">White papers</span></li></ul></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Learn about the Reversi C++ game engine</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>The Reversi sample now supports pluggable game engines. The solution now defines an <code>IGame</code> interface and includes a C++ Windows Runtime Component project that contains a game engine that is written entirely in ISO standard C++, and a C++/CX wrapper class that implements <code>IGame</code>.</p>
+<p>You can compile the solution using either the C# Windows Runtime component in the <code>ReversiGameComponentCS</code> project, or the C++ Windows Runtime component in <code>ReversiGameComponentCPP</code>. The new <code>GameFactory</code> class can be conditionally compiled to create either the C++ engine or the C# engine depending on whether you define CSHARP. For more information, see <a href="jj712232(v=win.10).html" data-linktype="relative-path">Understand the Reversi app structure: The model layer</a>.</p>
+<p>The standard C++ game engine has no dependencies on the Windows Runtime Type system or C++/CX syntax. We’ve created this C++ implementation for two basic purposes (besides the fact that it was fun):</p>
+<ul>
+<li>to demonstrate how to add new standard C++ code, or port existing C++ code, into a Windows Store app.</li>
+<li>To briefly compare C++ and C++/CX coding idioms with C# idioms, for developers whose background is primarily in .NET.</li>
+</ul>
+<p>For a general introduction to the sample, see <a href="jj712230(v=win.10).html" data-linktype="relative-path">Reversi, a Windows Store game in XAML, C#, and C++</a>. To see how specific features are used in the sample, see <a href="jj712233(v=win.10).html" data-linktype="relative-path">Learn how the Reversi sample uses Windows Store app features</a>. To understand how the various features work together as a whole, see <a href="jj712232(v=win.10).html" data-linktype="relative-path">Understand the Reversi app structure</a>.</p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=264997" data-linktype="external">Download the Reversi sample app</a> or <a href="https://go.microsoft.com/fwlink/p/?linkid=267546" data-linktype="external">browse the source code</a>.</p>
+<h2 id="background">Background</h2>
+<p>In general, C++ code for Windows Store appsWindows Store app that doesn’t have to interoperate with the Windows Runtime type system can and should be written in ISO standard C++, not C++/CX. If you have existing portable code in standard C++, you can add it to a Windows Store appWindows Store app or to a Windows Runtime component. C++/CX code can coexist with and consume any standard C++ types and constructs that are supported by the Visual C++ compiler, as well as Windows Runtime types (ref classes, delegates, etc). It’s all C++ and no wrapper is required for C++/CX to standard C++ interoperation. However, to make standard C++ code available to Windows Store appsWindows Store apps and components that are written in C#, Visual Basic, or JavaScript, then you need to write an interface in C++/CX that’s callable through the Windows Runtime type system, and if necessary translate between standard C++ types and the Windows Runtime types.</p>
+<h2 id="packaging-standard-c-code">Packaging standard C++ code</h2>
+<p>You have several options for using standard C++ code from a Windows Store appWindows Store app or component:</p>
+<ul>
+<li>Add the source files directly to the project. A ref class can consume a standard C++ class or template as a private member or local variable and pass it around in private class methods. It can also call free functions. That is the approach used in the Reversi sample.</li>
+<li>As a static library. You can make new static library projects for Windows Store appsWindows Store apps, and you can also drop in existing libs, with some restrictions. For more information, see Static libraries (C++/CX).</li>
+<li>As a DLL. You can also invoke a standard C++ DLL from a Windows Store appWindows Store app or component, with some restrictions. For more information, see DLLs (C++/CX).</li>
+</ul>
+<h2 id="wrapping-standard-c-code-in-a-ccx-interface">Wrapping standard C++ code in a C++/CX interface</h2>
+<p>In the C# <code>ReversiGameComponent</code> project, the <code>Game</code> class in Game.cs contains both the <code>IGame</code> interface and the implementation of the game engine. In <code>ReversiGameComponentCPP</code>, the <code>ReversiGameWrapper</code> ref class in game.h and game.cpp implements the <code>IGame</code> interface, and is written in C++/CX. The game engine is implemented in standard C++ in the <code>ReversiGameEngine</code> class in ReversiGameEngine.h/.cpp.</p>
+<p>The C# client creates an instance of the <code>ReversiGameWrapper</code> class and calls its <code>IGame</code> methods. The wrapper class crates an instance of the <code>ReversiGameEngine</code> class and forwards the calls to it to do the actual work.</p>
+<p>The C++ code in ReversiGameEngine.h /.cpp has no dependencies on the Windows Runtime type system. The code itself is closely based on the C# game engine (in Game.cs) and does not attempt to significantly re-architect it. The method names are also mostly the same. This allows for easier comparison between the C# and the modern C++ ways of doing things.</p>
+<h2 id="enabling-serialization-of-ccx-types-in-a-c-client-app">Enabling serialization of C++/CX types in a C# client app</h2>
+<p>The Windows Runtime does not define a serialization API for saving app state. A C# client app can use the convenient <code>SuspensionManager</code> class that is auto-generated in a Visual Studio project. In a C# project, this class uses the .NET <strong>DataContractSerializer</strong> to enable serialization. But <strong>DataContractSerializer</strong> understands only .NET types and the built-in types such as int and float. It cannot serialize C++/CX or Windows Runtime types. When you use a C++/CX Windows Runtime Component in a C# or Microsoft Visual BasicWindows Store appWindows Store app, and that component contains state that you need to save if the app is terminated, you can either write your code so that all state is stored in the built-in scalar types which are serializable by <strong>DataContractSerializer</strong>, or you can wrap the C++/CX class inside a .NET wrapper class. In Reversi we chose the latter approach and that is the purpose of the <code>CLRSerializableCPPGame</code> class, which implements <code>IGame</code>.</p>
+<h2 id="type-conversions">Type conversions</h2>
+<p>The <code>ReversiGameWrapper</code> class is written in C++/CX and it implements the <code>ReversiGameModel::IGame</code> interface. That interface uses some Windows Runtime helper types as method parameters, including the <code>Space</code>, <code>Score</code> classes and the <code>State</code> enum. The standard C++ code defines corresponding types as regular C++ structs <code>ReversiSpace</code> and <code>ReversiScore</code> and a standard C++ enum <code>ReversiState</code>. When the <code>ReversiGameWrapper</code> class receives a WinRT type from the C# client, for example a <code>Space</code> object, it can’t just cast that type to a <code>ReversiSpace</code> and pass it to the engine. It must instead construct a <code>ReversiSpace</code> from the data members of the WinRT <code>Space</code>. So it would be more precise to talk about type marshaling or type translation, rather than type conversion between WinRT and standard C++.</p>
+<p>The built-in types (int, bool, float, etc) require no conversion, and we can use those to construct both the WinRT helper types and the standard C++ types. The following example shows a standard <code>ReversiSpace</code> being constructed from the <code>ISpace</code>^ <code>move</code> object that was passed in from C#.</p>
+<pre><code class="lang-cpp">// ReversiGamewrapper class
+bool ReversiGameWrapper::IsValidMove(ISpace^ move)
+{
+    if (move == nullptr)
+    {
+        return m_Game-&gt;IsValidMove(ReversiSpace(-1, -1));        
+    }
+
+    return m_Game-&gt;IsValidMove(ReversiSpace(move-&gt;Row, move-&gt;Column));
+}
+
+// ReversiGameEngine class
+bool ReversiGameEngine::IsValidMove(const ReversiSpace&amp; move) const
+{
+    return move.Column != -1 ? 
+        IsValidMoveSpace(m_board, GetCurrentPlayer(), move) : 
+        IsPassValid(GetCurrentPlayer());
+}
+</code></pre>
+<p>Of course there is a cost to this conversion, which varies depending on the specific types involved. If the methods were on a super-critical hot path, we could perhaps avoid the cost by simply passing the row and column values to the engine class. But then we would have to consider whether the resulting code would be more difficult to understand, test, and maintain.</p>
+<h2 id="properties">Properties</h2>
+<p>The <code>IGame</code> interface defines properties which the <code>ReversiGameWrapper</code> class must implement. For most simple properties in <code>ReversiGameWrapper</code>, the implementation is simply to call through to the inner class:</p>
+<pre><code class="lang-cpp">// ReversiGameWrapper class
+property ReversiGameModel::State Winner
+{
+    virtual ReversiGameModel::State get() 
+    {
+        return static_cast&lt;ReversiGameModel::State&gt; ( m_Game-&gt;GetWinner());
+    }
+}
+
+// ReversiGameEngine class
+ReversiState GetWinner() { return GetWinner(m_board); }
+ReversiState ReversiGameEngine::GetWinner(ReversiBoard&amp; board) const
+{
+    auto score = GetScore(board);
+    if (!IsGameOver(board) || score.PlayerOne == score.PlayerTwo) 
+    {
+        return ReversiState::None;
+    }
+    return score.PlayerOne &gt; score.PlayerTwo ? ReversiState::One : ReversiState::Two;
+}
+</code></pre>
+<p>Standard C++ doesn’t have the concept of a property, and the use of public fields is never a good idea in a big class like <code>ReversiGameEngine</code>. Data members are declared as private fields, and, when necessary, public accessor methods are also defined. Fields in <code>ReversiGameEngine</code> such as <code>m_board</code>, <code>m_rowCount</code> and <code>m_columnCount</code>, don’t have public accessors because they aren’t needed. The <code>ReversiGameWrapper</code> instance captures values for its <code>RowCount</code> and <code>ColumnCount</code> properties when the app starts up, and these values never change. We keep <code>m_board</code> private by declaring public parameterless methods that call private methods that take a board as parameter. We need that parameter internally because sometimes the board passed in will be a copy used in the AI evaluation, not the actual game board. As much as possible, we want to hide the <code>ReversiGameEngine</code> internals from the wrapper class.</p>
+<p>There is typically not much performance penalty for simple properties. However, properties that expose arrays or collections are very expensive to construct and to access and should be avoided. The <code>Board</code> property, which is required by the <code>IGame</code> interface to support data-binding functionality in the C# app, looks like this (only the getter is shown here):</p>
+<pre><code class="lang-cpp">// ReversiGamewrapper class
+using namespace WFC = Windows::Foundation::Collections;
+
+property WFC::IVector&lt;WFC::IVector&lt;ReversiGameModel::State&gt;^&gt;^  Board
+{
+    virtual WFC::IVector&lt;WFC::IVector&lt;ReversiGameModel::State&gt;^&gt;^ get();
+    virtual void set(WFC::IVector&lt;WFC::IVector&lt;ReversiGameModel::State&gt;^&gt;^);
+}
+IVector&lt;IVector&lt;State&gt;^&gt;^ Game::Board::get()
+{
+    Vector&lt;IVector&lt;State&gt;^&gt;^ boardAsVector = ref new Vector&lt;IVector&lt;State&gt;^&gt;();
+    for (int row = 0; row &lt; RowCount; ++row)
+    {
+        auto v = ref new Vector&lt;State&gt;();
+        for (int col = 0; col &lt; ColumnCount; ++col)
+           {
+               v-&gt;Append(static_cast&lt;State&gt; (m_Game-&gt;GetAt(row, col)));
+        }
+           boardAsVector-&gt;Append(v);
+    }
+    return boardAsVector;
+}
+</code></pre>
+<p>The <code>IGame</code> board is a two-dimensional <code>IVector&lt;Vector&lt;State&gt;&gt;</code> and the C++ board is a one-dimensional <code>std::vector&lt;ReversiState&gt;</code>. Even if the client just wants to access a single element, say the space at Row 3, Column 4, if it were to ask for <code>Board[3][4]</code>, the wrapper class would first have to create the entire collection. Obviously this is very inefficient, especially if we don’t actually need the entire board. As much as possible we avoid exposing arrays and collections as properties. If you just need to access a single element, it is better to provide an API to do that. The <code>IGame</code> interface provides the <code>GetSpaceState</code> method for this purpose. In C++/CX we can simply call through to a corresponding method on the engine class to quickly get the desired element.</p>
+<pre><code class="lang-cpp">// ReversiGameWrapper class
+State Game::GetSpaceState(int row, int column)
+{
+    return static_cast&lt;State&gt;(m_Game-&gt;GetAt(row, column));
+}
+
+// ReversiGameEngine class
+ReversiState ReversiGameEngine::GetAt(size_t row, size_t col) 
+{
+    size_t spaceNumber = row * m_columnCount + col;
+    if (spaceNumber &lt; 0 || spaceNumber &gt;= m_board.size())
+    {
+        throw runtime_error("Invalid board position.");
+    }
+    return m_board[spaceNumber];
+}
+</code></pre>
+<h2 id="asynchronous-operations">Asynchronous operations</h2>
+<p>The <code>IGame</code> interface defines some methods that return an <strong>IAsyncOperation</strong> or <strong>IAsyncAction</strong>. The easiest way to implement these in the <code>ReversiGameWrapper</code> class is to use the <strong>create_async</strong> method, and then just call into the <code>ReversiGameEngine</code> class inside the lambda expression:</p>
+<pre><code class="lang-cpp">/// &lt;summary&gt;
+/// Performs an AI move using the specified search depth and an optional cancellation token.
+/// &lt;/summary&gt;
+/// &lt;param name="searchDepth"&gt;The AI search depth to use.&lt;/param&gt;
+/// &lt;param name="cancellationToken"&gt;A token that the caller can use to cancel the move.&lt;/param&gt;
+Windows::Foundation::IAsyncAction^ ReversiGameWrapper::AiMoveAsync(int searchDepth)
+{
+    return create_async([this, searchDepth](cancellation_token token)
+    {
+        auto ShouldCancel = [token]()
+        {
+            if (token.is_canceled())
+            {
+                cancel_current_task();
+            }
+        };
+        m_Game.Move(m_Game.GetBestMove(searchDepth, ShouldCancel));
+    });
+}
+</code></pre>
+<p>The <code>ReversiGameEngine</code> class itself does not define any asynchronous operations. There is no need for it to, because the wrapper class calls the method on a worker thread.</p>
+<h2 id="exceptions">Exceptions</h2>
+<p>The <code>ReversiGameEngine</code> class throws exceptions of type <strong>std::logic_error</strong> but we never try to handle them in the wrapper class because they always signal a programming error that should be fixed during the development phase. If we did want to handle them in the <code>ReversiGameWrapper</code> class we could do so. But to pass the exception from <code>ReversiGameWrapper</code> on to client code across the application binary interface (ABI) , we would have to catch the <strong>runtime_error</strong>, swallow it, and throw a new <strong>Platform::Exception</strong> object. A C# or JavaScript client has no idea what a <strong>std::exception</strong> is. Those exceptions, if not handled in your standard C++ or C++/CX code, will bring down the process.</p>
+<h2 id="comparing-c-to-standard-c-in-the-reversi-game-engine">Comparing C# to standard C++ in the Reversi game engine</h2>
+<p>If you examine the <code>ReversiGameEngine</code> class you will see that in many ways modern C++ is not very different from .NET or Java code. We use standard library containers ("collections") and algorithms for searching and sorting, rather than rolling our own, for strings we use the <strong>std::wstring</strong> class rather than raw character arrays, we use range-based for-loops (similar to <strong>foreach</strong>) when appropriate, and we throw exceptions rather than returning error codes.</p>
+<p>The following sections call out some specific code examples for comparison:</p>
+<h3 id="passing-by-value-vs-by-reference">Passing by value vs. by reference</h3>
+<p>In Reversi, the game board is naturally represented as a container (called collections in .NET) of elements that represent the board spaces. Many class methods take the board as a parameter. We can’t always just use the member variable <code>m_board</code> because it represents the current state of the actual game, and sometimes a method needs to operate on a hypothetical board when evaluating potential moves. In both C# and C++, parameter arguments are passed by value by default. In C# when you pass a complex object by value, it is only the reference that is copied. In C++, when you pass any object, by default the entire object is copied. This can be quite expensive for containers with lots of elements, and it can also lead to unexpected results If the method is supposed to modify the board member variable. In C++, we have to explicitly pass the board by reference (by appending “&amp;” to the type) to avoid unnecessary copy operations.</p>
+<pre><code class="lang-csharp">private static bool IsBoardFilled(IList&lt;IList&lt;State&gt;&gt; board)
+</code></pre>
+<pre><code class="lang-cpp">bool IsBoardFilled(const ReversiBoard&amp; board);
+</code></pre>
+<p>Note that when when the input parameter is marked as const, the C++ compiler will raise an error if the method attempts to modify the argument that is passed in. In the C# example, the method can modify the content of the board. This isn’t allowed in the C++ signature because of const. In the case of the game board, for example, we always pass it by const reference except in the one case where we do need to pass a copy of the board.</p>
+<h3 id="object-initialization">Object Initialization</h3>
+<p><strong>Member initialization syntax</strong></p>
+<p>C++ uses member initialization syntax when constructing objects. In the following C++/CX example, a member initializer is used to initialize <code>m_Game</code>. The <code>RowCount</code> and <code>ColumnCount</code> properties are initialized via assignment, because C++ member initialization doesn’t support properties, which are a Windows Runtime concept.</p>
+<pre><code class="lang-cpp">ReversiGameWrapper::ReversiGameWrapper() : m_Game(ReversiGameEngine(8, 8 ))
+{
+    // Trivial properties (those without explicit backing fields) 
+    // must be initialized via assignment.
+    RowCount = 8;
+    ColumnCount = 8;
+}
+</code></pre>
+<p>The <code>ReversiGameEngine</code> class initializes <code>m_columnCount</code> and <code>m_rowCount</code> using member initializer syntax because they are simply fields.</p>
+<pre><code class="lang-cpp">ReversiGameEngine::ReversiGameEngine(int rowCount, int columnCount): 
+    m_columnCount(columnCount), m_rowCount(rowCount), m_randomGenerator(rd())
+{           
+    // ...
+
+    InitializeBoard();
+}
+</code></pre>
+<p><strong>Brace initialization</strong></p>
+<p><code>m_Directions</code> is a vector that holds structs of type <code>ReversiSpace</code>, which represent the directions of play from any given spot on the board: up, down, diagonal, right, left. We initialize the vector in the same statement where it is declared by providing an initializer list. The outer braces indicate that the vector is to be initialized using brace semantics, the next braces represent the implicit initializer list, and each set of inner braces represent one <code>ReversiSpace</code> object. This statement invokes the vector constructor that takes a <strong>std::initializer_list&lt;T&gt;</strong> as an argument.</p>
+<pre><code class="lang-cpp">std::vector&lt;ReversiSpace&gt; m_Directions = { { { -1, -1 }, { -1, 0 }, { -1, 1 },
+                                             { 0, -1 },             { 0, 1 },
+                                             { 1, -1 }, { 1, 0 }, { 1, 1 } } };
+</code></pre>
+<p><strong>Stack allocation</strong></p>
+<p>The <code>ReversiGameEngine</code> class doesn’t create any “garbage” or heap-allocated objects. The <strong>new</strong> keyword is never used. The entire game is implemented using only automatic variables which are allocated on the stack and destroyed automatically when they go out of scope. C++ doesn’t have the concept of value types and reference types; you can declare local variables of complex types directly on the stack. For cases when you need to create an object on the heap, so that its lifetime is not tied to its local scope, the C++ standard library provides the <strong>shared_ptr&lt;T&gt;</strong> and <strong>unique_ptr&lt;T&gt;</strong> smart pointer types.</p>
+<p>The following example shows a variable of <code>std::vector&lt;ReversiSpace&gt;</code>. The variable is default constructed on the stack, and then its methods are invoked using the dot operator. Note that the input parameter <code>ReversiBoard</code> is a typedef (alias) for <code>vector&lt;ReversiSpace&gt;</code>, defined in ReversiGameEngine.h. We use this typedef name whenever we are passing a vector that represents the entire board, as a way of documenting the intent of the code.</p>
+<pre><code class="lang-cpp">vector&lt;ReversiSpace&gt; ReversiGameEngine::GetValidMoveSpaces(
+    const ReversiBoard&amp; board, ReversiState  player, size_t&amp; size) const
+{  
+    vector&lt;ReversiSpace&gt; validSpaces; 
+    for (int row = 0; row &lt; m_rowCount; ++row)
+    {
+        for (int col = 0; col &lt; m_columnCount; ++col)
+        {
+            ReversiSpace reversiMove(row, col);
+            if (IsValidMoveSpace(board, player, reversiMove))
+            {
+                validSpaces.push_back(reversiMove);
+            }
+        }
+    }
+
+    size += validSpaces.size();
+    return validSpaces;     
+}
+</code></pre>
+<p>Inside the loop, <code>ReversiSpace</code> objects are constructed using the constructor that takes two ints. Those objects are then copied and the copy is appended to the vector. The original goes out of scope and is destroyed on each inner loop iteration.</p>
+<p>When <code>validSpaces</code> is returned to the caller, the Named-Return-Value-Optimization feature in C++ will attempt to avoid making an unnecessary copy of the object, if possible.</p>
+<h3 id="range-for-vs-foreach">Range for vs. foreach</h3>
+<p>The C# <strong>foreach</strong> loop is familiar</p>
+<pre><code class="lang-csharp">foreach (var direction in Directions) {... }
+</code></pre>
+<p>In C++ the analogous construct is the <strong>range for</strong> loop, which is analogous to <strong>foreach</strong> in C#. <strong>auto</strong> in C++ is analogous to <strong>var</strong> in C#. <code>dir</code> is the iteration variable that will successively hold each element in the source container <code>m_Directions</code>. In this example, the iteration variable <code>dir</code> is passed in by reference to avoid making a copy, and <strong>const</strong> is used to ensure that the element itself is not modified.</p>
+<pre><code class="lang-cpp">for (const auto&amp; dir : m_Directions) {}
+</code></pre>
+<h3 id="collections-and-containers">Collections and containers</h3>
+<p>In standard C++ the <strong>std::vector&lt;T&gt;</strong> class is analogous to the <strong>System.Collections.Generic.List&lt;T&gt;</strong> object in .NET. <strong>std::map&lt;K,T&gt;</strong> is analogous to <strong>System.Collections.Generic.Dictionary&lt;K,T&gt;</strong>. They provides the usual member functions that you would expect. For example, to get the number of elements, you call <code>Moves.Count</code> in C#, or <code>moves.size()</code> in C++.</p>
+<p>What makes C++ containers unique is the concept of iterators, which are non-member objects that point to individual elements in the container. You use iterators to loop over all or some specified subrange of elements. You can store iterators to a specific element in a container. Containers have methods that return iterators to the first element and the end, which is one past the last element. In this example, we define a sub-range of elements from another container, as defined by the two iterators that we pass in, the one returned by <code>begin(m_Moves)</code> and by the <code>end</code> variable. We then copy that range of elements into the <code>newMoves</code> vector:</p>
+<pre><code class="lang-cpp">if (turnCount &lt; moveCount)
+{
+    // ...
+    auto end = begin(m_Moves) + turnCount;
+    newMoves.assign(begin(m_Moves), end);
+    m_Moves.clear();
+}
+</code></pre>
+<p>If we don't need to store the subrange of elements in a new vector, we can store iterators to the beginning and end of the subrange in the original vector and just use those as needed. Most functions that operate on containers have an overload that takes two iterators to define the source sequence.</p>
+<h3 id="lambda-expressions">Lambda Expressions</h3>
+<p>In C#, the input parameters to the lambda expression are located on the left side of the =&gt; operator. On the right side is the expression to execute.</p>
+<pre><code class="lang-csharp">var bestValue = moveEvaluations.Max(eval =&gt; eval.Item2);
+</code></pre>
+<p>In C++, a lambda expression begins with square brackets that specify which variables to “capture” in the lambda expression. Often this is used to capture the this pointer to enable the lambda to refer to member variables. In this particular snippet no variables are captured and so the brackets are empty. This is followed by parentheses that contain the input parameters. The expression itself is enclosed in curly braces.</p>
+<pre><code class="lang-cpp">auto bestPair = max_element(moveEvaluations.begin(), moveEvaluations.end(),
+    [] (const pair&lt;ReversiSpace, int&gt;&amp; elem1, const pair&lt;ReversiSpace, int&gt;&amp; elem2)
+{
+    return elem1.second &lt; elem2.second;
+});
+</code></pre>
+<h3 id="searching-collections">Searching collections</h3>
+<p>The following sections compare the C# vs. C++ way of performing various tasks in Reversi:</p>
+<p><strong>Determine whether a map contains a specified key:</strong></p>
+<p>Assume that <code>AllSpaces</code> is a .NET Dictionary type, which has a <strong>ContainsKey</strong> method:</p>
+<pre><code class="lang-csharp">if (AllSpaces.ContainsKey(boardDimensions)) {...}
+</code></pre>
+<p>The <strong>std::map</strong> class has a member function <strong>find()</strong> that returns an iterator that points to the element if a match is found, or the <strong>end</strong> iterator if no match is found. This is a common pattern in standard library search algorithms.</p>
+<pre><code class="lang-cpp">if (m_allSpaces.find(boardDimensions) == m_allSpaces.end())
+</code></pre>
+<p><strong>Find all the items in a list that match a condition, and copy them into a new collection.</strong></p>
+<p>C# can use the LINQ query operator <strong>where</strong> to find matches in a sequence.</p>
+<pre><code class="lang-csharp">var bestMoves =
+   (from moveEvaluation in moveEvaluations
+    where moveEvaluation.Item2 == bestValue
+    select moveEvaluation.Item1).ToArray();
+</code></pre>
+<p>In this example, <code>moveEvaluations</code> is a <code>std::vector&lt;ReversiState&gt;</code>. We can use a range-based <strong>for</strong> loop to evaluate elements and copy them into a new vector. We don’t need to convert the new vector to an array as in the C# code, because it is essentially already an array internally.</p>
+<pre><code class="lang-cpp">vector&lt;ReversiSpace&gt; bestMoves;
+for (const auto&amp; e : moveEvaluations)
+{       
+    if (e.second == bestValue)
+    {
+       bestMoves.push_back(e.first);
+    }
+}
+</code></pre>
+<p><strong>Find the element with the maximum value:</strong></p>
+<pre><code class="lang-csharp">var bestValue = moveEvaluations.Max(eval =&gt; eval.Item2);
+</code></pre>
+<p><strong>std::max_element</strong> is a C++ standard library free function, which means it is not defined as a member variable of any class. This overload takes two iterators that specify the range of elements in a container, and the lambda expression specifies a custom comparison function. We use the free functions cbegin and cend to return const iterators, because we are only reading from the source container, not modifying its elements.</p>
+<pre><code class="lang-cpp">auto bestPair = max_element(cbegin(moveEvaluations), cend(moveEvaluations),
+    [] (const pair&lt;ReversiSpace, int&gt;&amp; elem1, const pair&lt;ReversiSpace, int&gt;&amp; elem2)
+{
+    return elem1.second &lt; elem2.second;
+});
+</code></pre>
+<p><strong>Determine whether a sequence contains any elements:</strong></p>
+<pre><code class="lang-csharp">GetValidMoveSpaces(board, State.Two).Any()
+</code></pre>
+<p>The <strong>std::vector::empty()</strong> method returns <strong>true</strong> if the vector has no elements.</p>
+<pre><code class="lang-cpp">GetValidMoveSpaces(board, ReversiState::Two).empty()
+</code></pre>
+<p><strong>Split a string</strong></p>
+<p>In .NET you can use the <strong>String.Split</strong> method to split a string on a specified separator.</p>
+<pre><code class="lang-csharp">// Example call: game.Move("13,01,00,03,02,23,33")             
+foreach (var move in moves.Split(','))
+{
+    if (move.Equals("--")) 
+    {
+         await PassAsync();
+    }
+    else
+    {
+        var row = Int32.Parse(move[0].ToString());
+        var column = Int32.Parse(move[1].ToString());
+        await MoveAsync(row, column);
+    }
+}
+</code></pre>
+<p>In C++, you can use the <strong>std::wsregex_token_iterator</strong> in a similar way to split strings. You first construct the object, passing in the source string, the regular expression object, and the value -1 to specify that you want to view the entire string from the last separator (or beginning of string) to the current one. After it has been constructed, the iterator points to the beginning of the sequence of tokens (or matches) that were created according to the regular expression. The code then loops over those tokens until the <strong>end</strong> iterator is reached.</p>
+<pre><code class="lang-cpp">// Example call: game.Move("13,01,00,03,02,23,33") 
+
+// The character to split on.
+const wregex r(L",");
+
+// Iterate over each 2-character token in the split string.
+for (wsregex_token_iterator i(moves.begin(), moves.end(), r, -1), end; i != end; ++i)
+{
+    if (*i == L"--")
+    {
+        Pass();
+    }
+    else
+    {
+        // Convert each character to an int.
+        wchar_t digit = i-&gt;str()[0];
+        int row = stoi(&amp;digit);
+        digit = i-&gt;str()[1];
+        int col = stoi(&amp;digit);
+
+        // Perform the move.
+        Move(row, col);
+    }
+}
+</code></pre>
+<p>There are other ways to split strings using regular expressions. This approach is the closest stylistically to C#.</p>
+<p><strong>Random Numbers</strong></p>
+<p>In .NET, the <strong>Random</strong> object is used to generate random numbers.</p>
+<pre><code class="lang-csharp">// Member variable
+private static readonly Random m_random = new Random();
+
+// Method scope
+return bestMoves[_random.Next(bestMoves.Length)];
+</code></pre>
+<p>The C++ standard library provides several random number generators, each with its own distinct characteristics. In <code>ReversiGameEngine</code> we use the <strong>std::mt19937mersenne_twister</strong> random number generator.</p>
+<pre><code class="lang-cpp">// Member variable
+std::mt19937 m_randomGenerator;
+
+// Initialize in class constructor
+// by passing in a random_device instance
+ReversiGameEngine::ReversiGameEngine() : m_randomGenerator(random_device())
+{ ... }
+
+// At method scope:
+// Create the distribution with a range
+// and call it, passing in the generator
+uniform_int_distribution&lt;int&gt; uid(0, len - 1);
+return bestMoves[uid(m_randomGenerator)];     
+</code></pre>
+<p><strong>Null values</strong></p>
+<p>In C# an object reference or a nullable value type can have a value of <strong>null</strong>.</p>
+<pre><code class="lang-csharp">return MoveAsync((ISpace)null);
+</code></pre>
+<p>In C++/CX a ref class or ref struct (or a nullable value type in VS2013) can have a value of <strong>nullptr</strong>.</p>
+<pre><code class="lang-cpp">Vector&lt;ISpace^&gt;^ vec = ref new Vector&lt;ISpace^&gt;();
+vec-&gt;Append(static_cast&lt;ISpace^&gt;(nullptr));
+</code></pre>
+<p>In standard C++, a pointer type may be assigned a value of <strong>nullptr</strong>.</p>
+<pre><code class="lang-cpp">Obj* p = new Object();
+if (p == nullptr) { ... } 
+</code></pre>
+<p>In the <code>ReversiGameEngine</code>, we declare all <code>ReversiSpace</code> objects on the stack. A stack-allocated object can’t have a value of <strong>nullptr</strong>, so we represent a “pass” not as <strong>nullptr</strong> but as <code>ReversiSpace(-1,-1)</code>.</p>
+<pre><code class="lang-cpp">ReversiSpaces ReversiGameEngine::Pass()
+{ 
+    return Move(ReversiSpace(-1, -1) ); 
+}
+</code></pre>
+<p><strong>Conclusion</strong></p>
+<p>We’ve highlighted the major differences between the C# and C++ implementations of the Reversi game engine. The rest of the C++ code should be relatively straightforward and easy to read if you have a background in C#.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=264997" data-linktype="external">Reversi sample app</a></p>
+<p><a href="jj712230(v=win.10).html" data-linktype="relative-path">Reversi, a Windows Store game in XAML, C#, and C++</a></p>
+<p><a href="jj883732(v=win.10).html" data-linktype="relative-path">Use the Model-View-ViewModel (MVVM) pattern</a></p>
+<p><a href="jj712233(v=win.10).html" data-linktype="relative-path">Learn how the Reversi sample uses Windows Store app features</a></p>
+<p><a href="jj712232(v=win.10).html" data-linktype="relative-path">Understand the Reversi app structure</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn342942(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn342942(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn342942(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

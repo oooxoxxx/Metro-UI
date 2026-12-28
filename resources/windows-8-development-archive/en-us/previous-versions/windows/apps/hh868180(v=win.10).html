@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart - Quickstart: Adding search to an app (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229564(v=win.10).html">Creating a UI</a><span class="oa-sep">&rsaquo;</span><span>Adding search</span><span class="oa-sep">&rsaquo;</span><a href="jj130767(v=win.10).html">Adding search</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a oa-ancestor" href="br229564(v=win.10).html">Creating a UI</a><ul class="oa-lvl"><li><a class="oa-a" href="hh767283(v=win.10).html">Defining layouts and navigation</a></li><li><span class="oa-a oa-nolink">Adding controls and content</span></li><li><span class="oa-a oa-nolink">Animating your UI</span></li><li><span class="oa-a oa-ancestor oa-nolink">Adding search</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj130767(v=win.10).html">Adding search</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh868180(v=win.10).html" aria-current="page">Quickstart</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Adding app settings</span></li><li><span class="oa-a oa-nolink">Adding app help</span></li><li><span class="oa-a oa-nolink">Adding a splash screen</span></li><li><span class="oa-a oa-nolink">Working with tiles, badges, and toast notifications</span></li><li><a class="oa-a" href="hh921077(v=vs.140).html">Creating a UI by using XAML Designer</a></li></ul></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Quickstart: Adding search to an app (XAML)</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Most users will rely on search to find what they're looking for. For example, if your app plays media files, users will expect to be able to search for a specific song or video; if your app is a cooking app, users will expect to search for specific recipes or ingredients.</p>
+<p>With a little planning, it's not that difficult to add search to your app. Here's what you need:</p>
+<ul>
+<li>A data source to search. You need some sort of catalog or inventory of items that users might want to search for. The more descriptive you can make this inventory, the better your search results will be.</li>
+<li>A control for entering search queries. Windows provides a <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a> control that your app can use. The <strong>SearchBox</strong> provides an input area for entering queries, a search button for executing the search, and events for handling search queries. It even provides some search suggestions automatically.</li>
+<li>A page for displaying search results. Microsoft Visual Studio provides the <strong>Search Results Page</strong> template that creates a lot of the code you need to handle search queries and display results.</li>
+</ul>
+<p>This quickstart tells you how to use these items to add search functionality to your app.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>We assume that you can add controls to a basic Windows Store app using C++, C#, or Visual Basic. For instructions on adding controls, see <a href="hh465336(v=win.10).html" data-linktype="relative-path">Quickstart: Adding controls and handling events</a>.</li>
+<li>You should be familiar with working with data sources and data binding. For instructions, see <a href="jj655409(v=win.10).html" data-linktype="relative-path">Adding data to a project template</a>.</li>
+</ul>
+<h3 id="set-up-your-data">Set up your data</h3>
+<p>When the user enters a search query, your app searches for items that user might be looking for. The data your app searches could take several forms: it might be an XML file, JavaScript Object Notation (JSON) data, a database, a web service, or files in the file system.</p>
+<p>The examples in this quickstart use the sample data provided when you create a new project in Microsoft Visual Studio.</p>
+<p>When you use Visual Studio to create a new <strong>Grid app</strong>, <strong>Hub app</strong>, or <strong>Split app</strong>, it creates a folder named DataModel that contains a JSON file that contains sample data and a code file that provides objects for accessing the JSON data.</p>
+<p><img src="images/hh868180.newhubapp(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The code files define three classes:</p>
+<ul>
+<li><strong>SampleDataItem</strong>: An individual data item.</li>
+<li><strong>SampleDataGroup</strong>: A group of <strong>SampleDataItem</strong> objects.</li>
+<li><strong>SampleDataSource</strong>: A collection of <strong>SampleDataGroup</strong> objects.</li>
+</ul>
+<p>The data itself is defined in the JSON file and is organized into groups and items. Here's an example of what the data looks like:</p>
+<pre><code>{"Groups":[
+  {
+    "UniqueId": "Group-1",
+    "Title": "Group Title: 1",
+    "Subtitle": "Group subtitle: 1",
+    "ImagePath": "Assets/DarkGray.png",
+    "Description" : "Group Description: Lorem ipsum dolor sit amet...",
+    "Items":
+    [
+      {
+        "UniqueId": "Group-1-Item-1",
+        "Title": "Item Title: 1",
+        "Subtitle": "Item Subtitle: 1",
+        "ImagePath": "Assets/LightGray.png",
+        "Description" : "Item Description: Pellentesque porta, mauris... neque tortor ac erat.",
+        "Content" : "Curabitur class..."
+      },
+      {
+        "UniqueId": "Group-1-Item-2",
+        "Title": "Item Title: 2",
+        "Subtitle": "Item Subtitle: 2",
+        "ImagePath": "Assets/DarkGray.png",
+        "Description" : "Item Description: Pellentesque porta, mauris... neque tortor ac erat.",
+        "Content" : "Curabitur class..."
+      },
+</code></pre>
+<p>(For more info about working with data, see <a href="jj655409(v=win.10).html" data-linktype="relative-path">Adding data to a project template</a>.)</p>
+<p>Of course, you'll want to use your own data when implementing Search in your app, but creating an initial version that uses this sample data can help you get familiar with Search and may give you some ideas as to how to structure your own data to make it searchable.</p>
+<h3 id="add-a-search-results-page">Add a search results page</h3>
+<p>The search results page processes search queries and displays the result. Let's add one to your project.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Add the Search Results Page item</strong></p>
+<ol>
+<li>In the <strong>Solution Explorer</strong>, right-click on the project node to open the project shortcut menu, and then click <strong>Add</strong> &gt; <strong>New Item</strong>. The <strong>Add New Item</strong> dialog box appears.</li>
+<li>In the center pane of the <strong>Add New Item</strong> dialog box, click <strong>Search Results Page</strong>. For this example, change the name to SearchResultsPageExample.xaml.</li>
+<li>Click the <strong>Add</strong> button. (You might get a notification that Visual Studio needs to add some files; click <strong>Yes</strong> to add them automatically.)</li>
+</ol>
+<p>Visual Studio creates the SearchResultsPageExample.xaml and an accompanying code-behind file, SearchResultsPageExample.xaml.cs.</p>
+<p>Let's take a look at the SearchResultsPageExample.xaml file. Here are some of the more important items it contains:</p>
+<ul>
+<li><code>resultsViewSource</code>, a <a href="https://msdn.microsoft.com/en-us/library/BR209833" data-linktype="external"><strong>CollectionViewSource</strong></a> resource whose <a href="https://msdn.microsoft.com/en-us/library/BR209835" data-linktype="external"><strong>Source</strong></a> is bound to the "Results" property of the <code>DefaultViewModel</code>. (The <code>DefaultViewModel</code> is defined on each page; for more info, see <a href="jj655409(v=win.10).html" data-linktype="relative-path">Adding data to a project template</a>.) To display results, we set the <code>DefaultViewModel["Results"]</code> to a list that contains the results.</li>
+<li><code>filtersViewSource</code>, a <a href="https://msdn.microsoft.com/en-us/library/BR209833" data-linktype="external"><strong>CollectionViewSource</strong></a> resource whose <a href="https://msdn.microsoft.com/en-us/library/BR209835" data-linktype="external"><strong>Source</strong></a> is bound to the "Filters" property of the <code>DefaultViewModel</code>.</li>
+<li><code>filtersItemsControl</code>, an <a href="https://msdn.microsoft.com/en-us/library/BR242803" data-linktype="external"><strong>ItemsControl</strong></a> that is bound to <code>filtersViewSource</code>. This <strong>ItemsControl</strong> displays your search filters.</li>
+<li><code>resultsGridView</code>, a <a href="https://msdn.microsoft.com/en-us/library/BR242705" data-linktype="external"><strong>GridView</strong></a> that is bound to <code>resultsViewSource</code>. This <strong>GridView</strong> displays your search results.</li>
+<li>A <a href="https://msdn.microsoft.com/en-us/library/BR209021" data-linktype="external"><strong>VisualStateManager</strong></a> with two <a href="https://msdn.microsoft.com/en-us/library/BR209007" data-linktype="external"><strong>VisualState</strong></a> definitions: one for "ResultsFound", and one for "NoResultsFound". When the visual state is set to "NoResultsFound", the <strong>VisualStateManager</strong> hides the <code>resultsGridView</code> control and displays some text that says "No results match your search" instead.</li>
+</ul>
+<p>The SearchResultsPageExample.xaml.cs contains two methods that we'll modify: <code>navigationHelper_LoadState</code> and <code>Filter_Checked</code>.</p>
+<h3 id="add-a-searchbox">Add a SearchBox</h3>
+<p>We still have work to do on the search results page, but first, let's add a <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a> to our app. Having a <strong>SearchBox</strong> will make it easier for us to test our search results page as we implement it.</p>
+<p>A <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a> lets the user enter queries. It can also display suggestions.</p>
+<p>To add a <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a> to your app, just add this markup to a XAML page:</p>
+<pre><code class="lang-xaml">&lt;SearchBox
+    Height="35" Width="270"
+    Margin="0, 25, 25, 0" /&gt;
+</code></pre>
+<p>(You don't have to set the <a href="https://msdn.microsoft.com/en-us/library/BR208718" data-linktype="external"><strong>Height</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR208751" data-linktype="external"><strong>Width</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/BR208724" data-linktype="external"><strong>Margin</strong></a> to these values, but these settings work well for most apps.)</p>
+<p>Where should you place your search box? We recommend putting a search box on each page of your app so users can easily search whenever they want to. If space is an issue, you can put the search box in a top app bar.</p>
+<p>Usually, the best location to put your <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a> is in the upper-right corner of the page. Most pages that you create from a Visual Studio template (such as the <strong>Basic Page</strong> template) have a <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a> that contains the page title and a back button:</p>
+<pre><code class="lang-xaml">&lt;!-- Back button and page title --&gt;
+&lt;Grid&gt;
+    &lt;Grid.ColumnDefinitions&gt;
+        &lt;ColumnDefinition Width="120"/&gt;
+        &lt;ColumnDefinition Width="*"/&gt;
+    &lt;/Grid.ColumnDefinitions&gt;
+    &lt;Button x:Name="backButton" Margin="39,59,39,0" 
+                Command="{Binding NavigationHelper.GoBackCommand, ElementName=pageRoot}"
+                Style="{StaticResource NavigationBackButtonNormalStyle}"
+                VerticalAlignment="Top"
+                AutomationProperties.Name="Back"
+                AutomationProperties.AutomationId="BackButton"
+                AutomationProperties.ItemType="Navigation Button"/&gt;
+    &lt;TextBlock x:Name="pageTitle" Text="{StaticResource AppName}" 
+                Style="{StaticResource HeaderTextBlockStyle}" Grid.Column="1" 
+                IsHitTestVisible="false" TextWrapping="NoWrap" 
+                VerticalAlignment="Bottom" Margin="0,0,30,40"/&gt;
+&lt;/Grid&gt;
+</code></pre>
+<p>Add an a third column to the <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a>, set its <a href="https://msdn.microsoft.com/en-us/library/BR209346" data-linktype="external"><strong>Width</strong></a> to <a href="https://msdn.microsoft.com/en-us/library/BR208754" data-linktype="external"><strong>Auto</strong></a>, add your <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a>, and set its <a href="https://msdn.microsoft.com/en-us/library/Hh759774" data-linktype="external"><strong>Grid.Column</strong></a> to "2":</p>
+<pre><code class="lang-xaml">&lt;!-- Back button and page title --&gt;
+&lt;Grid&gt;
+    &lt;Grid.ColumnDefinitions&gt;
+        &lt;ColumnDefinition Width="120"/&gt;
+        &lt;ColumnDefinition Width="*"/&gt;
+        &lt;ColumnDefinition Width="Auto"/&gt;
+    &lt;/Grid.ColumnDefinitions&gt;
+    &lt;Button x:Name="backButton" Margin="39,59,39,0" 
+                Command="{Binding NavigationHelper.GoBackCommand, ElementName=pageRoot}"
+                Style="{StaticResource NavigationBackButtonNormalStyle}"
+                VerticalAlignment="Top"
+                AutomationProperties.Name="Back"
+                AutomationProperties.AutomationId="BackButton"
+                AutomationProperties.ItemType="Navigation Button"/&gt;
+    &lt;TextBlock x:Name="pageTitle" Text="{StaticResource AppName}" 
+                Style="{StaticResource HeaderTextBlockStyle}" Grid.Column="1" 
+                IsHitTestVisible="false" TextWrapping="NoWrap" 
+                VerticalAlignment="Bottom" Margin="0,0,30,40"/&gt;
+    &lt;SearchBox
+        Grid.Column="2"
+        Height="35" Width="270"  Margin="0,25,25,0" /&gt;
+&lt;/Grid&gt;
+</code></pre>
+<p><img src="images/hh868180.basicpagewithsearchbox(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The examples in this quickstart use a hub app template. Let's walk through adding a <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a> to a hub page in more detail.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Add a SearchBox to a hub page</strong></p>
+<ol>
+<li><p>Open the XAML file for your hub page and go to the markup that defines the <a href="https://msdn.microsoft.com/en-us/library/Dn251843" data-linktype="external"><strong>Hub</strong></a> control (this page is usually named HubPage.xaml).</p>
+</li>
+<li><p>Set the <a href="https://msdn.microsoft.com/en-us/library/Dn251843" data-linktype="external"><strong>Hub</strong></a> control's <a href="https://msdn.microsoft.com/en-us/library/BR209417" data-linktype="external"><strong>HorizontalContentAlignment</strong></a> to <a href="https://msdn.microsoft.com/en-us/library/BR208765" data-linktype="external"><strong>Stretch</strong></a>.</p>
+<pre><code class="lang-xaml">&lt;Hub SectionHeaderClick="Hub_SectionHeaderClick" HorizontalContentAlignment="Stretch"&gt;
+</code></pre>
+</li>
+<li><p>In the <a href="https://msdn.microsoft.com/en-us/library/Dn251843" data-linktype="external"><strong>Hub</strong></a> control's <a href="https://msdn.microsoft.com/en-us/library/Dn251928" data-linktype="external"><strong>Header</strong></a>:</p>
+<ol>
+<li><p>Add a third column to the <a href="https://msdn.microsoft.com/en-us/library/BR242704" data-linktype="external"><strong>Grid</strong></a> and set its <a href="https://msdn.microsoft.com/en-us/library/BR209346" data-linktype="external"><strong>Width</strong></a> to <a href="https://msdn.microsoft.com/en-us/library/BR208754" data-linktype="external"><strong>Auto</strong></a>.</p>
+</li>
+<li><p>Add a <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a>.</p>
+<ul>
+<li>Set the <a href="https://msdn.microsoft.com/en-us/library/Hh759774" data-linktype="external"><strong>Grid.Column</strong></a> property of the <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a> to "2".</li>
+<li>Give it a name. This example uses "mySearchBox".</li>
+<li>Set its <a href="https://msdn.microsoft.com/en-us/library/BR208718" data-linktype="external"><strong>Height</strong></a> to 35 pixels and its <a href="https://msdn.microsoft.com/en-us/library/BR208751" data-linktype="external"><strong>Width</strong></a> to 200 pixels.</li>
+<li>Set its <a href="https://msdn.microsoft.com/en-us/library/Dn252795" data-linktype="external"><strong>PlaceholderText</strong></a> to "Search".</li>
+<li>Set its <a href="https://msdn.microsoft.com/en-us/library/Dn252799" data-linktype="external"><strong>QuerySubmitted</strong></a> event to "SearchBox_QuerySubmitted".</li>
+</ul>
+</li>
+</ol>
+<!-- end list -->
+<pre><code class="lang-xaml">            &lt;Hub.Header&gt;
+                &lt;!-- Back button and page title --&gt;
+                &lt;Grid&gt;
+                    &lt;Grid.ColumnDefinitions&gt;
+                        &lt;ColumnDefinition Width="80"/&gt;
+                        &lt;ColumnDefinition Width="*"/&gt;
+                        &lt;ColumnDefinition Width="Auto" /&gt;
+                    &lt;/Grid.ColumnDefinitions&gt;
+                    &lt;Button  x:Name="backButton" Style="{StaticResource NavigationBackButtonNormalStyle}"
+                        Margin="-1,-1,39,0" 
+                        VerticalAlignment="Top"
+                        Command="{Binding NavigationHelper.GoBackCommand, ElementName=pageRoot}"
+                        AutomationProperties.Name="Back"
+                        AutomationProperties.AutomationId="BackButton"
+                        AutomationProperties.ItemType="Navigation Button"/&gt;
+                    &lt;TextBlock x:Name="pageTitle" Text="{StaticResource AppName}" Style="{StaticResource HeaderTextBlockStyle}" Grid.Column="1" 
+                        VerticalAlignment="Top" IsHitTestVisible="false" TextWrapping="NoWrap" /&gt;
+                    &lt;SearchBox
+                        x:Name="mySearchBox"
+                        Grid.Column="2"
+                        Height="35" Width="270"
+                        PlaceholderText="Search" 
+                        QuerySubmitted="SearchBox_QuerySubmitted"/&gt;
+                &lt;/Grid&gt;
+            &lt;/Hub.Header&gt;
+</code></pre>
+</li>
+</ol>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Handle the QuerySubmitted event</strong></p>
+<ol>
+<li><p>Open the hub page's code-behind file (HubPage.xaml.cs). Create a <a href="https://msdn.microsoft.com/en-us/library/Dn252799" data-linktype="external"><strong>QuerySubmitted</strong></a> event handler for your <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a> and name it <code>SearchBox_QuerySubmitted</code>.</p>
+<pre><code class="lang-csharp">        private void SearchBox_QuerySubmitted(SearchBox sender, SearchBoxQuerySubmittedEventArgs args)
+        {
+
+        }
+</code></pre>
+</li>
+<li><p>Use the event handler to navigate to your new search results page.</p>
+<pre><code class="lang-csharp">        private void SearchBox_QuerySubmitted(SearchBox sender, SearchBoxQuerySubmittedEventArgs args)
+        {
+             this.Frame.Navigate(typeof(SearchResultsPageExample), args.QueryText);
+        }
+</code></pre>
+</li>
+</ol>
+<p>Here's what the hub page should look like:</p>
+<p><img src="images/hh868180.hubpagesearchbox(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>Let's try it out. Type a test query into the <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a> and press Enter.</p>
+<p><img src="images/hh868180.testquery(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/Dn252799" data-linktype="external"><strong>QuerySubmitted</strong></a> event handler that you wrote navigates to the search results page, passing the query you entered.</p>
+<p><img src="images/hh868180.testqueryresults(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>It doesn't display any search results, but our search results page is working. In the next steps, we'll update the page to actually search our data for matches. But before we do, go back to the search box and enter your query again. Before you finish typing the query a second time, it should show up as a suggestion:</p>
+<p><img src="images/hh868180.testquery2(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>One of the neat features of the <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a> is that it automatically uses your search history to provide suggestions. You'll learn more about how to customize suggestions in a later step.</p>
+<h3 id="search-your-data">Search your data</h3>
+<p>It's time to go back to our search results page. The search results page processes search queries and displays the results. In this step, you write code to process incoming queries and prepare a list of results.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Import your data and define your search results</strong></p>
+<ol>
+<li><p>Open SearchResultsPageExample.xaml.cs, the code-behind file for your search results page.</p>
+</li>
+<li><p>At the top of the page, add a reference to your data classes. As we mentioned previously, our examples use the sample data that Visual Studio created for us when we created a new app. These classes belong to the <em>&lt;ApplicationNamespace&gt;</em><strong>.Data</strong> namespace.</p>
+<pre><code class="lang-csharp">// Change this to &lt;YourApplicationNamespace&gt;.Data
+using SearchBoxAndPageExample.Data;
+</code></pre>
+</li>
+<li><p>In your <strong>SearchResultsPageExample</strong> class, create a property for storing and displaying results. This example uses a <a href="https://msdn.microsoft.com/en-us/library/system.collections.generic.dictionary%602(v=Win.10)" data-linktype="external"><strong>Dictionary</strong></a> to store results.</p>
+<pre><code class="lang-csharp">public Dictionary&lt;String, IEnumerable&lt;SampleDataItem&gt;&gt; AllResultsCollection { get; set; }
+</code></pre>
+</li>
+</ol>
+<p>When your app navigates to your search results page, it calls the page's <code>navigationHelper_LoadState</code> method, a method that Visual Studio created for you. Right now, that code doesn't do much. In the next steps, you replace it with your own code for searching your data.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Implement your search logic</strong></p>
+<ol>
+<li><p>In the SearchResultsPageExample.xaml.cs file, go to the <code>navigationHelper_LoadState</code> method and delete the code it contains.</p>
+</li>
+<li><p>Make the <code>navigationHelper_LoadState</code> method asynchronous by adding the <strong>async</strong> keyword.</p>
+<pre><code class="lang-csharp">        private async void navigationHelper_LoadState(object sender, LoadStateEventArgs e)
+        {
+</code></pre>
+</li>
+<li><p>When your app navigates to your search results page, it passes the search query as a navigation parameter. Retrieve the query text from the <code>NavigationParameter</code> property of the <code>LoadStateEventArgs</code> parameter, <em>e</em>. (The <code>LoadStateEventArgs</code> class is defined in NavigationHelper.cs, one of the helper files included in your project when you create a grid, hub, or split app.)</p>
+<pre><code class="lang-csharp">            var queryText = e.NavigationParameter as String;
+</code></pre>
+</li>
+<li><p>Initialize the results list and create a variable for tracking the total number of matching items.</p>
+<pre><code class="lang-csharp">            // Initialize the results list.
+            AllResultsCollection = new Dictionary&lt;string, IEnumerable&lt;SampleDataItem&gt;&gt;();
+
+            // Keep track of the number of matching items. 
+            var totalMatchingItems = 0;
+</code></pre>
+</li>
+<li><p>Each time we find a matching item, we'll add the matching item's group to a list of filters. The <strong>Search Results Page</strong> template creates a <code>Filter</code> class for you. Let's create a <a href="https://msdn.microsoft.com/en-us/library/system.collections.generic.list%601(v=Win.10)" data-linktype="external"><strong>List</strong></a> of <code>Filter</code> objects. When we find matching items, we'll add the items' groups to the filter list.</p>
+<pre><code class="lang-csharp">            var filterList = new List&lt;Filter&gt;();
+</code></pre>
+</li>
+<li><p>Next, we search our data and store results. First, get all the groups that contain your data.</p>
+<pre><code class="lang-csharp">
+            var groups = await SampleDataSource.GetGroupsAsync();
+</code></pre>
+</li>
+<li><p>Now create a <strong>foreach</strong> loop to iterate through each group so you can check their items for matches.</p>
+<pre><code class="lang-csharp">            foreach (var group in groups)
+            {
+</code></pre>
+</li>
+<li><p>Inside the <strong>foreach</strong> loop:</p>
+<ol>
+<li><p>Each group in our data class, <code>SampleDataGroup</code>, contains an <code>Items</code> property that returns an <a href="https://msdn.microsoft.com/en-us/library/system.collections.objectmodel.observablecollection%601(v=Win.10)" data-linktype="external"><strong>ObservableCollection</strong></a> of <code>SampleDataItem</code> objects. You can use the <a href="https://msdn.microsoft.com/en-us/library/system.linq.enumerable.where%60%601(system.collections.generic.ienumerable%7b%60%600%7d%2csystem.func%7b%60%600%2csystem.boolean%7d)(v=Win.10)" data-linktype="external"><strong>Where</strong></a> method to search this collection for matches.</p>
+<p>This example performs a case-insensitive search for items whose title contains the query and stores the returned collection of matching items in a variable named <code>matchingItems</code>. This example only checks the title of each item; it could also check additional data, such as the subtitle or description.</p>
+<pre><code class="lang-csharp">
+                var matchingItems = group.Items.Where(
+                    item =&gt; 
+                        item.Title.IndexOf(
+                            queryText, StringComparison.CurrentCultureIgnoreCase) &gt; -1); 
+</code></pre>
+<p>This example uses the <a href="https://msdn.microsoft.com/en-us/library/system.string.indexof(system.string%2csystem.stringcomparison)(v=Win.10)" data-linktype="external"><strong>IndexOf(String, StringComparison)</strong></a> method to perform the string comparison. We use this overload so that we can specify a culture-sensitive, case-insensitive search. Making the search culture sensitive will help your code work better with more languages.</p>
+<p><strong>Tip</strong>&nbsp;&nbsp;</p>
+<p>This example only checks one field of our data for query matches, the title field. A real app might search multiple fields, such as a subtitle or description, for matches.</p>
+<p>&nbsp;</p>
+<p><strong>Tip</strong>&nbsp;&nbsp;</p>
+<p>One way to improve the user experience is to track the relevancy of search requests and sort the results by relevance. For example, you might assign each matched item a certain number of points depending on the quality of the match: 5 points for a match in the title field, 2 points for a match in the subtitle field, and 1 point for a match in the description field. Before you present the results, sort them so that items with the most points appear first.</p>
+<p>&nbsp;</p>
+</li>
+<li><p>Find out how many matches there are. If we found matches, add the matching items to the results list and add the group to the filter list.</p>
+<pre><code class="lang-csharp">
+                int numberOfMatchingItems = matchingItems.Count();
+                totalMatchingItems += numberOfMatchingItems;
+                if (numberOfMatchingItems &gt; 0)
+                {
+                    AllResultsCollection.Add(group.Title, matchingItems);
+                    filterList.Add(new Filter(group.Title, numberOfMatchingItems));
+                }
+            }
+</code></pre>
+</li>
+</ol>
+</li>
+<li><p>Being able to filter by group is nice, but users might want to view all the search results at once. Add an entry for "All" to the beginning of the filter list.</p>
+<pre><code class="lang-csharp">            // Create an entry for "All" for viewing all search results. 
+            filterList.Insert(0, new Filter("All", totalMatchingItems, true));
+</code></pre>
+</li>
+<li><p>The sample results page has a <code>DefaultViewModel</code> property that is bound to the default <a href="https://msdn.microsoft.com/en-us/library/BR208713" data-linktype="external"><strong>DataContext</strong></a> of the page. The <code>DefaultViewModel</code> is a type of dictionary that you can use to store objects that affect the page's UI. Use this property to display filters and the original query: set the <code>DefaultViewModel</code> object's "QueryText" to the original query text, set the "Filters" to your "filterList", and set "ShowFilters" to <strong>true</strong>.</p>
+<pre><code class="lang-csharp">            // Communicate results through the view model
+            this.DefaultViewModel["QueryText"] = '\u201c' + queryText + '\u201d';
+            this.DefaultViewModel["Filters"] = filterList;
+            this.DefaultViewModel["ShowFilters"] = true;
+        }
+</code></pre>
+<p>Here's the complete code for the updated method:</p>
+<pre><code class="lang-csharp">        private async void navigationHelper_LoadState(object sender, LoadStateEventArgs e)
+        {
+            var queryText = e.NavigationParameter as String;
+
+            // Initialize the results list.
+            AllResultsCollection = new Dictionary&lt;string, IEnumerable&lt;SampleDataItem&gt;&gt;();
+
+            // Keep track of the number of matching items. 
+            var totalMatchingItems = 0;
+
+            var filterList = new List&lt;Filter&gt;();
+
+            var groups = await SampleDataSource.GetGroupsAsync();
+            foreach (var group in groups)
+            {
+                var matchingItems = group.Items.Where(
+                    item =&gt; 
+                        item.Title.IndexOf(
+                            queryText, StringComparison.CurrentCultureIgnoreCase) &gt; -1); 
+                int numberOfMatchingItems = matchingItems.Count();
+                totalMatchingItems += numberOfMatchingItems; 
+                if (numberOfMatchingItems &gt; 0)
+                {
+                    AllResultsCollection.Add(group.Title, matchingItems);
+                    filterList.Add(new Filter(group.Title, numberOfMatchingItems));
+                }
+            }
+
+            // Create an entry for "All" for viewing all search results. 
+            filterList.Insert(0, new Filter("All", totalMatchingItems, true));
+
+            // Communicate results through the view model
+            this.DefaultViewModel["QueryText"] = '\"' + queryText + '\"';
+            this.DefaultViewModel["Filters"] = filterList;
+            this.DefaultViewModel["ShowFilters"] = true;
+
+        }
+</code></pre>
+</li>
+</ol>
+<p>Run the app and search for "Item". The app displays the number of hits found for each group, but it doesn't actually display any search results:</p>
+<p><img src="images/hh868180.results2(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h3 id="display-search-results">Display search results</h3>
+<p>The <code>navigationHelper_LoadState</code> method searches for items and stores the matching results and filters, but it's the <code>Filter_Checked</code> event handler that actually displays the results. When the user selects a filter, this method displays the results that match that filter.</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Update the <code>Filter_Checked</code> method</strong></p>
+<ol>
+<li><p>In your code-behind file for the search results page, go to the <code>Filter_Checked</code> method and delete the template-generated code it contains.</p>
+<pre><code class="lang-csharp">        void Filter_Checked(object sender, RoutedEventArgs e)
+        {
+
+        }
+</code></pre>
+</li>
+<li><p>The filters list is a set of radio buttons. Find out which filter was selected by retrieving the <a href="https://msdn.microsoft.com/en-us/library/BR208713" data-linktype="external"><strong>DataContext</strong></a> of the radio button that fired the event.</p>
+<pre><code class="lang-csharp">        void Filter_Checked(object sender, RoutedEventArgs e)
+        {
+            var filter = (sender as FrameworkElement).DataContext as Filter;
+</code></pre>
+</li>
+<li><p>The SearchResultsPageExample.xaml file contains a <a href="https://msdn.microsoft.com/en-us/library/BR209833" data-linktype="external"><strong>CollectionViewSource</strong></a> named <code>filtersViewSource</code>. This data source is bound to our filters list. When the user selects a radio button, use the <a href="https://msdn.microsoft.com/en-us/library/BR209863" data-linktype="external"><strong>MoveCurrentTo</strong></a> method to select the current filter.</p>
+<pre><code class="lang-csharp">            // Mirror the change into the CollectionViewSource.
+            if (filtersViewSource.View != null)
+            {
+                filtersViewSource.View.MoveCurrentTo(filter);
+            }
+</code></pre>
+</li>
+<li><p>Make sure the filter isn't null, then set its <code>Active</code> property to <strong>true</strong>. Our XAML file binds the <a href="https://msdn.microsoft.com/en-us/library/Dn299297" data-linktype="external"><strong>IsChecked</strong></a> state of the radio button to the filter's <code>Active</code> property, so updating this property ensures that the radio button appears checked.</p>
+<pre><code class="lang-csharp">            // Determine which filter was selected
+            if (filter != null)
+            {
+                // Mirror the results into the corresponding Filter object to allow the
+                // RadioButton representation used when not snapped to reflect the change
+                filter.Active = true;
+</code></pre>
+</li>
+<li><p>We use the filter to determine which items in the results collection to display. If the "all" filter was selected, display all the items.</p>
+<pre><code class="lang-csharp">                if (filter.Name.Equals("All"))
+                {
+                    var tempResults = new List&lt;SampleDataItem&gt;();
+
+                    // Add the items from each group to the temporary results
+                    // list. 
+                    foreach (var group in AllResultsCollection)
+                    {
+                        tempResults.AddRange(group.Value);
+
+                    }
+                    // Display the items.
+                    this.DefaultViewModel["Results"] = tempResults;
+                }
+</code></pre>
+</li>
+<li><p>Otherwise, we display the items that belong to the selected filter.</p>
+<pre><code class="lang-csharp">                else if (AllResultsCollection.ContainsKey(filter.Name))
+                {
+                    this.DefaultViewModel["Results"] =
+                      new List&lt;SampleDataItem&gt;(AllResultsCollection[filter.Name]);
+                }
+</code></pre>
+</li>
+<li><p>Verify that we actually have results to display. If we do, change the page's state to the "ResultsFound" state. Otherwise, we change the page's state to "NoResultsFound".</p>
+<pre><code class="lang-csharp">                // Ensure results are found
+                object results;
+                ICollection resultsCollection;
+                if (this.DefaultViewModel.TryGetValue("Results", out results) &amp;&amp;
+                    (resultsCollection = results as ICollection) != null &amp;&amp;
+                    resultsCollection.Count != 0)
+                {
+                    VisualStateManager.GoToState(this, "ResultsFound", true);
+                    return;
+                }
+            }
+
+            // Display informational text when there are no search results.
+            VisualStateManager.GoToState(this, "NoResultsFound", true);
+        }
+</code></pre>
+</li>
+</ol>
+<p>Here's the complete code for the <code>Filter_Checked</code> method.</p>
+<pre><code class="lang-csharp">        void Filter_Checked(object sender, RoutedEventArgs e)
+        {
+            // Retrieve the data context of the sender (the selected radio button).
+            // This gives us the selected Filter object. 
+            var filter = (sender as FrameworkElement).DataContext as Filter;
+
+            // Mirror the change into the CollectionViewSource.
+            // This is most likely not needed.
+            if (filtersViewSource.View != null)
+            {
+                filtersViewSource.View.MoveCurrentTo(filter);
+            }
+
+            // Determine which filter was selected
+            if (filter != null)
+            {
+                // Mirror the results into the corresponding Filter object to allow the
+                // RadioButton representation used when not snapped to reflect the change
+                filter.Active = true;
+
+                // TODO: Respond to the change in active filter by setting this.DefaultViewModel["Results"]
+                //       to a collection of items with bindable Image, Title, Subtitle, and Description properties
+
+                if (filter.Name.Equals("All"))
+                {
+                    var tempResults = new List&lt;SampleDataItem&gt;();
+
+                    // Add the items from each group to the temporary results
+                    // list. 
+                    foreach (var group in AllResultsCollection)
+                    {
+                        tempResults.AddRange(group.Value);
+
+                    }
+
+                    // Display the items.
+                    this.DefaultViewModel["Results"] = tempResults;
+                }
+                else if (AllResultsCollection.ContainsKey(filter.Name))
+                {
+                    this.DefaultViewModel["Results"] =
+                      new List&lt;SampleDataItem&gt;(AllResultsCollection[filter.Name]);
+                }
+
+                // Ensure results are found
+                object results;
+                ICollection resultsCollection;
+                if (this.DefaultViewModel.TryGetValue("Results", out results) &amp;&amp;
+                    (resultsCollection = results as ICollection) != null &amp;&amp;
+                    resultsCollection.Count != 0)
+                {
+                    VisualStateManager.GoToState(this, "ResultsFound", true);
+                    return;
+                }
+            }
+
+            // Display informational text when there are no search results.
+            VisualStateManager.GoToState(this, "NoResultsFound", true);
+        }
+</code></pre>
+<p>Run the app and search for "Item-1" (if you're using your own data, search for something you know will get hits).</p>
+<p><img src="images/hh868180.searchresults(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h3 id="optional-update-the-gridview-controls-itemtemplate">(Optional) Update the GridView control's ItemTemplate</h3>
+<p>SearchResultsPageExample.xaml uses a <a href="https://msdn.microsoft.com/en-us/library/BR242705" data-linktype="external"><strong>GridView</strong></a> to display search results. The template-generated code for the <strong>GridView</strong> control's <a href="https://msdn.microsoft.com/en-us/library/BR242830" data-linktype="external"><strong>ItemTemplate</strong></a> is designed to work with the sample data source that Visual Studio creates for you; it expects the following fields in each data item: "Image", "Title", "Subtitle", and "Description".</p>
+<p>If your data items have different fields, you need to modify the <a href="https://msdn.microsoft.com/en-us/library/BR242830" data-linktype="external"><strong>ItemTemplate</strong></a>. For instructions on modifying the <strong>ItemTemplate</strong>, see <a href="hh780650(v=win.10).html" data-linktype="relative-path">Quickstart: Adding ListView and GridView controls</a>.</p>
+<h3 id="optional-add-search-suggestions">(Optional) Add search suggestions</h3>
+<p>Search suggestions are displayed under the search box in the search pane. Suggestions are important because they save users' time and give valuable hints about the kinds of things users can search for in your app.</p>
+<p>You can get suggestions from several sources:</p>
+<ul>
+<li>You can define them yourself. For example, you could create a list of car manufacturers.</li>
+<li>You can get them from Windows if your app searches local files.</li>
+<li>You can get them from a web service or server.</li>
+</ul>
+<p>For user experience guidelines for displaying suggestions, see <a href="https://msdn.microsoft.com/en-us/library/Hh465233" data-linktype="external">Guidelines and checklist for search</a>.</p>
+<p>You can use <a href="https://msdn.microsoft.com/en-us/library/BR225052" data-linktype="external"><strong>LocalContentSuggestionSettings</strong></a> to add suggestions, based on local files from Windows, in only a few lines of code. Alternatively, you can register for the search box control's <a href="https://msdn.microsoft.com/en-us/library/Dn252809" data-linktype="external"><strong>SuggestionsRequested</strong></a> event and build your own list of suggestions that is made up of suggestions you retrieved from another source (like a locally-defined list or a web service). This quickstart shows you how to handle the <strong>SuggestionsRequested</strong> event.</p>
+<p>For code examples that show how to add search suggestions, download the <a href="https://go.microsoft.com/fwlink/p/?linkid=310082" data-linktype="external">SearchBox control sample</a>. The sample demonstrates how to add search suggestions by using all three possible sources, and how to add suggestions for East Asian languages by using alternate forms of the query text generated by an Input Method Editor (IME). (We recommend using query text alternatives if your app will be used by Japanese or Chinese users.)</p>
+<p><img src="images/dn629634.wedge(en-us,win.10).gif" alt="" data-linktype="relative-path"><strong>Handle the SuggestionsRequested event</strong></p>
+<ol>
+<li><p>It's likely that your app will have multiple <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a> controls; let's define a single static event handler in your SearchResultsPageExample.xaml.cs file that they can all use. Add this code after the <code>Filter_Checked</code> method.</p>
+<pre><code class="lang-csharp">        public async static void SearchBox_SuggestionsRequested(
+            SearchBox sender, 
+            SearchBoxSuggestionsRequestedEventArgs args)
+        {
+</code></pre>
+</li>
+<li><p>If you want to respond to the <a href="https://msdn.microsoft.com/en-us/library/Dn252809" data-linktype="external"><strong>SuggestionsRequested</strong></a> event asynchronously (and we do), you must obtain a <a href="https://msdn.microsoft.com/en-us/library/Dn263312" data-linktype="external"><strong>SearchSuggestionsRequestDeferral</strong></a> object before you edit the suggestion list.</p>
+<pre><code class="lang-csharp">            // This object lets us edit the SearchSuggestionCollection asynchronously. 
+            var deferral = args.Request.GetDeferral();
+</code></pre>
+</li>
+<li><p>The system automatically provides some search suggestions, such as previous searches the user performed. Let's add our search suggestions to whatever the system provides.</p>
+<pre><code class="lang-csharp">            try { 
+
+                // Retrieve the system-supplied suggestions.
+                var suggestions = args.Request.SearchSuggestionCollection;
+</code></pre>
+</li>
+<li><p>Iterate through each item in your data and check for matches. When we find a match, append the matching item's title to the search suggestions collection.</p>
+<pre><code class="lang-csharp">                var groups = await SampleDataSource.GetGroupsAsync();
+                foreach (var group in groups)
+                {
+                    var matchingItems = group.Items.Where(
+                        item =&gt; item.Title.StartsWith(
+                            args.QueryText, StringComparison.CurrentCultureIgnoreCase));
+
+                    foreach (var item in matchingItems)
+                    {
+                        suggestions.AppendQuerySuggestion(item.Title);
+                    }
+                }
+
+</code></pre>
+</li>
+<li><p>The <a href="https://msdn.microsoft.com/en-us/library/Dn263278" data-linktype="external"><strong>SearchBoxSuggestionsRequestEventArgs.LinguisticDetails.QueryTextAlternatives</strong></a> property provides additional suggestions for users entering text in an IME. Using these suggestions improves the search experience for users of East Asian languages. Let's check the query text alternatives for strings that contain the original query and add them to our search suggestion list.</p>
+<pre><code class="lang-csharp">                foreach (string alternative in args.LinguisticDetails.QueryTextAlternatives)
+                {
+                    if (alternative.StartsWith(
+                        args.QueryText, StringComparison.CurrentCultureIgnoreCase))
+                    {
+                        suggestions.AppendQuerySuggestion(alternative); 
+                    }
+                }
+            }
+</code></pre>
+</li>
+<li><p>Finally, use the <a href="https://msdn.microsoft.com/en-us/library/Dn263312" data-linktype="external"><strong>SearchSuggestionsRequestDeferral</strong></a> to let the system know that we've finished editing the suggestions list.</p>
+<pre><code class="lang-csharp">            finally {
+                deferral.Complete();
+            }
+
+        }
+</code></pre>
+<p>That's all the code we need for our search suggestion event handler. Here's the complete <code>SearchBox_SuggestionsRequested</code> method:</p>
+<pre><code class="lang-csharp">        public async static void SearchBox_SuggestionsRequested(
+            SearchBox sender, 
+            SearchBoxSuggestionsRequestedEventArgs args)
+        {
+
+            // This object lets us edit the SearchSuggestionCollection asynchronously. 
+            var deferral = args.Request.GetDeferral();
+
+            try { 
+
+                // Retrieve the system-supplied suggestions.
+                var suggestions = args.Request.SearchSuggestionCollection;
+
+                var groups = await SampleDataSource.GetGroupsAsync();
+                foreach (var group in groups)
+                {
+                    var matchingItems = group.Items.Where(
+                        item =&gt; item.Title.StartsWith(
+                            args.QueryText, StringComparison.CurrentCultureIgnoreCase));
+
+                    foreach (var item in matchingItems)
+                    {
+                        suggestions.AppendQuerySuggestion(item.Title);
+                    }
+                }
+
+                foreach (string alternative in args.LinguisticDetails.QueryTextAlternatives)
+                {
+                    if (alternative.StartsWith(
+                        args.QueryText, StringComparison.CurrentCultureIgnoreCase))
+                    {
+                        suggestions.AppendQuerySuggestion(alternative); 
+                    }
+                }
+            }
+            finally {
+                deferral.Complete();
+            }
+
+        }
+</code></pre>
+</li>
+<li><p>Now let's register the event with our <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a>.</p>
+<p>Because this event handler is static, we can't set the event handler in XAML. Instead, open the code-behind file for the page that contains your <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a> and use the page's constructor to register for the event.</p>
+<pre><code class="lang-csharp">        public HubPage()
+        {
+            this.InitializeComponent();
+            this.navigationHelper = new NavigationHelper(this);
+            this.navigationHelper.LoadState += navigationHelper_LoadState;
+
+            // Register for the SuggestsRequested event.
+            mySearchBox.SuggestionsRequested += SearchResultsPageExample.SearchBox_SuggestionsRequested;
+
+        }
+</code></pre>
+</li>
+</ol>
+<h3 id="implementing-the-search-contract-for-previous-versions-of-windows">Implementing the Search contract (for previous versions of Windows)</h3>
+<p>Prior to Windows&nbsp;8.1, apps used the Search charm to provide in-app search. Developers implemented the Search contract and used the <a href="https://msdn.microsoft.com/en-us/library/BR225058" data-linktype="external"><strong>SearchPane</strong></a> API to handle queries and obtain suggestions and results.</p>
+<p>Although we continue to fully support the Windows&nbsp;8 Search contract and the <a href="https://msdn.microsoft.com/en-us/library/BR225058" data-linktype="external"><strong>SearchPane</strong></a> API, as of Windows&nbsp;8.1, we recommend using the <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a> control instead of the <strong>SearchPane</strong>. Apps that use the <strong>SearchBox</strong> don't need to implement the Search contract.</p>
+<p>Should an app ever use the <a href="https://msdn.microsoft.com/en-us/library/BR225058" data-linktype="external"><strong>SearchPane</strong></a> and Search contract? If you don't expect users to search your app very much, you can use the <strong>SearchPane</strong> and Search contract. We recommend that you use a button with the Search glyph (Segoe UI Symbol 0xE0094 at 15pt) in your app that users can click to activate the search pane. To see code that implements the <strong>SearchPane</strong> and the Search contract, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=286780" data-linktype="external">Search contract sample</a>.</p>
+<h2 id="summary-and-next-steps">Summary and next steps</h2>
+<p>You used the <a href="https://msdn.microsoft.com/en-us/library/Dn252771" data-linktype="external"><strong>SearchBox</strong></a> control and the <strong>Search Results Page</strong> to add search to your app.</p>
+<p>For guidelines to help you design and create a good search experience for your users, see <a href="https://msdn.microsoft.com/en-us/library/Hh465233" data-linktype="external">Guidelines and checklist for search</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=310082" data-linktype="external">SearchBox control sample</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465233" data-linktype="external">Guidelines and checklist for search</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh868180(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh868180(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh868180(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App data storage - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750302(v=win.10).html">Platform basics</a><span class="oa-sep">&rsaquo;</span><span>App data storage</span></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750302(v=win.10).html">Platform basics</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App capability declarations</span></li><li><span class="oa-a oa-nolink">App contracts and extensions</span></li><li><span class="oa-a oa-nolink">App resources and localization</span></li><li><span class="oa-a oa-ancestor oa-nolink">App data storage</span><ul class="oa-lvl"><li><a class="oa-a" href="hh464925(v=win.10).html">App lifecycle</a></li><li><a class="oa-a" href="hh464929(v=win.10).html">App packages and deployment</a></li><li><a class="oa-a" href="jj553522(v=win.10).html">App and user data</a></li><li><a class="oa-a oa-current" href="hh464917(v=win.10).html" aria-current="page">App data storage</a></li><li><a class="oa-a" href="jj553412(v=win.10).html">App data and IndexedDB</a></li></ul></li><li><span class="oa-a oa-nolink">File access and permissions</span></li></ul></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>App data storage</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>App data is mutable data that is specific to a particular app. It includes runtime state, user preferences, and other settings. App data is created, read, updated, and deleted when the app is running.</p>
+<p>We recommend that Windows Runtime apps use app data stores for settings and files that are specific to each app and user. The system manages the data stores for an app, ensuring that they are kept isolated from other apps and other users. The system also preserves the contents of these data stores when the user installs an update to your app and removes the contents of these data stores completely and cleanly when your app is uninstalled.</p>
+<p>The <a href="https://go.microsoft.com/fwlink/p/?linkid=231478" data-linktype="external">application data sample</a> shows how to use the Windows Runtime app data APIs to store and retrieve data that is specific to each user and Windows Runtime app.</p>
+<p><strong>Important note about app data:</strong> The lifetime of the app data is tied to the lifetime of the app. If the app is removed, all of the app data will be lost as a consequence. Don't use app data to store user data or anything that users might perceive as valuable and irreplaceable. We recommend that the user's libraries and OneDrive be used to store this sort of information. App data is ideal for storing app-specific user preferences, settings, and favorites.</p>
+<h2 id="app-data-storage-1">App data storage</h2>
+<p>When an app is installed, the system gives it its own per-user data stores for app data such as settings and files. You don't need to know where or how this data exists, because the system is responsible for managing the physical storage. Just use the app data API, which makes it easy for you to work with your app data.</p>
+<p>These are the data stores:</p>
+<ul>
+<li><p><em>local</em><br>
+Data that exists on the current device and is backed up in the cloud.</p>
+</li>
+<li><p><em>roaming</em><br>
+Data that exists on all devices on which the user has installed the app.</p>
+</li>
+<li><p><em>temporary</em><br>
+Data that could be removed by the system at any time.</p>
+</li>
+<li><p><em>localcache</em><br>
+Persistent data that exists only on the current device.</p>
+</li>
+</ul>
+<p>If your app is removed, these data stores are deleted.</p>
+<p>You can optionally version the app data for your app. This would enable you to create a future version of your app that changes the format of its app data without causing compatibility problems with the previous version of your app. The app checks the version of the app data in the data store, and if the version is less than the version the app expects, the app should update the app data to the new format and update the version. For more info, see the <a href="https://msdn.microsoft.com/library/br241630" data-linktype="external"><strong>Application.Version</strong></a> property and the <a href="https://msdn.microsoft.com/library/hh701429" data-linktype="external"><strong>ApplicationData.SetVersionAsync</strong></a> method.</p>
+<h2 id="app-settings">App settings</h2>
+<p>Settings in the app data store are stored in the registry. When you use the app data API, registry access is transparent. Within its app data store, each app has a root container for settings. Your app can add settings and new containers to the root container. Create new containers to help you organize your settings. Note that containers can be nested up to 32 levels deep, with no restriction on the breadth of the tree.</p>
+<p>Use composite settings to easily handle atomic updates of interdependent settings. The system ensures the integrity of composite settings during concurrent access and roaming. Composite settings are optimized for small amounts of data, and performance can be poor if you use them for large data sets.</p>
+<p>App settings can be local or roaming. The settings that your app adds to the local data store are present only on the local device. The system automatically synchronizes settings your app adds to the roaming data store on all devices on which the user has installed the app.</p>
+<p>Most of the <a href="https://msdn.microsoft.com/en-us/library/BR205768" data-linktype="external">Windows Runtime data types</a> are supported for app settings:</p>
+<ul>
+<li><strong>UInt8</strong>, <strong>Int16</strong>, <strong>UInt16</strong>, <strong>Int32</strong>, <strong>UInt32</strong>, <strong>Int64</strong>, <strong>UInt64</strong>, <strong>Single</strong>, <strong>Double</strong></li>
+<li><strong>Boolean</strong></li>
+<li><strong>Char16</strong>, <strong>String</strong></li>
+<li><a href="https://msdn.microsoft.com/library/br206576" data-linktype="external"><strong>DateTime</strong></a>, <a href="https://msdn.microsoft.com/library/br225996" data-linktype="external"><strong>TimeSpan</strong></a></li>
+<li><strong>GUID</strong>, <a href="https://msdn.microsoft.com/library/br225870" data-linktype="external"><strong>Point</strong></a>, <a href="https://msdn.microsoft.com/library/br225995" data-linktype="external"><strong>Size</strong></a>, <a href="https://msdn.microsoft.com/library/br225994" data-linktype="external"><strong>Rect</strong></a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR241588" data-linktype="external"><strong>ApplicationDataCompositeValue</strong></a></li>
+</ul>
+<p>Note that there is no binary type. If you need to store binary data, use an app file.</p>
+<p>You can't directly assign other types of objects to app data. You can serialize data to one of the supported data types, for example you can serialize your data as JSON and store it as a string, but you need to handle the serialization.</p>
+<p>The system ensures that the size of the data written matches the size of the data type. The system does not validate the data, so you must check whether the data has changed between the time you write it and read it back.</p>
+<h2 id="app-files">App files</h2>
+<p>Files in the app data store are stored in the file system. Apps can use files in the app data store just as they use files in the AppData part of the user's profile in Windows 7. Within its app data store, each app has system-defined root directories: one for local files, one for roaming files, and one for temporary files. Your app can add new files and new directories to the root directory. Create new directories to help you organize your files. Note that directories in the app data store can be nested up to 32 levels deep, with no restriction on the breadth of the tree.</p>
+<p>App files can be local or roaming. The files that your app adds to the local data store are present only on the local device. The system automatically synchronizes files your app adds to the roaming data store on all devices on which the user has installed the app.</p>
+<h2 id="local-app-data">Local app data</h2>
+<p>Local app data should be used for any information that needs to be preserved between app sessions and is not suitable type or size wise, for roaming app data. Data that is not applicable on other devices should be stored here as well. There are no general size restriction on local data stored. Location is available via the<a href="https://msdn.microsoft.com/library/br241621" data-linktype="external"><strong>localFolder</strong></a> property. Use the local app data store for data that it does not make sense to roam and for large data sets.</p>
+<p>For example code, see:</p>
+<ul>
+<li><a href="hh465118(v=win.10).html" data-linktype="external">Quickstart: Local app data (JavaScript)</a></li>
+<li><a href="hh700361(v=win.10).html" data-linktype="relative-path">Quickstart: Local app data (C#/VB/C++)</a></li>
+</ul>
+<h2 id="roaming-app-data">Roaming app data</h2>
+<p>If you use roaming data in your app, your users can easily keep your app's app data in sync across multiple devices. If a user installs your app on multiple devices, the OS keeps the app data in sync, reducing the amount of setup work that the user needs to do for your app on their second device. Roaming also enables your users to continue a task, such as composing a list, right where they left off even on a different device. The OS replicates roaming data to the cloud when it is updated, and synchronizes the data to the other devices on which the app is installed.</p>
+<p>The OS limits the size of the app data that each app may roam. See <a href="https://msdn.microsoft.com/library/br241625" data-linktype="external"><strong>ApplicationData.RoamingStorageQuota | roamingStorageQuota</strong></a>. If the app hits this limit, none of the app's app data will be replicated to the cloud until the app's total roamed app data is less than the limit again. For this reason, it is a best practice to use roaming data only for user preferences, links, and small data files.</p>
+<p>Typically, an app does not expect its data to change. However, roaming app data can change at any time. An app should register to handle the <a href="https://msdn.microsoft.com/library/br241620" data-linktype="external"><strong>DataChanged | datachanged</strong></a> event, which occurs whenever roaming app data changes.</p>
+<p>If the app data on a device is updated to a new version because the user installed a newer version of the app, its app data is copied to the cloud. The system does not update app data to other devices on which the user has the app installed until the app is updated on those devices as well.</p>
+<p>Roaming data for an app is available in the cloud as long as it is accessed by the user from some device within the required time interval. If the user does not run an app for longer than this time interval, its roaming data is removed from the cloud. If a user uninstalls an app, its roaming data isn't automatically removed from the cloud, it's preserved. If the user reinstalls the app within the time interval, the roaming data is synchronized from the cloud. The current policy specifies that this time interval is 30 days. Location is available via the <a href="https://msdn.microsoft.com/library/br241623" data-linktype="external"><strong>roamingFolder</strong></a> property.</p>
+<p>The operating system roams app data opportunistically and doesn't guarantee an instant sync. In scenarios where a user is offline or on a high latency network, roaming could be delayed significantly. For important, time critical settings a special high priority settings unit is available that provides more frequent updates. It is limited to one specific settings unit that must be named “HighPriority”. It can be a composite, but the total size is limited to 8KB. This limit is not enforced and the setting unit or setting composite will be treated as a regular setting unit or a composite in case the limit is exceeded.</p>
+<p>For example code, see:</p>
+<ul>
+<li><a href="hh465123(v=win.10).html" data-linktype="external">Quickstart: Roaming app data (JavaScript)</a></li>
+<li><a href="hh700362(v=win.10).html" data-linktype="relative-path">Quickstart: Roaming app data (C#/VB/C++)</a></li>
+</ul>
+<p>For guidelines, see <a href="https://msdn.microsoft.com/en-us/library/Hh465094" data-linktype="external">Guidelines for roaming app data</a>.</p>
+<h2 id="temporary-app-data">Temporary app data</h2>
+<p>The temporary app data store works like a cache. Its files do not roam and could be removed at any time. The System Maintenance task can automatically delete data stored at this location at any time. The user can also clear files from the temporary data store using Disk Cleanup. Temporary app data can be used for storing temporary information during an app session. There is no guarantee that this data will persist beyond the end of the app session as the system might reclaim the used space if needed. Location is available via <a href="https://msdn.microsoft.com/library/br241629" data-linktype="external"><strong>temporaryFolder</strong></a> property.</p>
+<p>For example code, see:</p>
+<ul>
+<li><a href="hh465130(v=win.10).html" data-linktype="external">Quickstart: Temporary app data (JavaScript)</a></li>
+<li><a href="hh700363(v=win.10).html" data-linktype="relative-path">Quickstart: Temporary app data (C#/VB/C++)</a></li>
+</ul>
+<h2 id="app-data-programming-interfaces">App data programming interfaces</h2>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br227346" data-linktype="external"><strong>Windows.Storage</strong></a> namespace</li>
+<li><a href="https://msdn.microsoft.com/library/br241587" data-linktype="external"><strong>Windows.Storage.ApplicationData</strong></a> class</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR241588" data-linktype="external"><strong>Windows.Storage.ApplicationDataCompositeValue</strong></a> class</li>
+<li><a href="https://msdn.microsoft.com/library/br241599" data-linktype="external"><strong>Windows.Storage.ApplicationDataContainer</strong></a> class</li>
+<li><a href="https://msdn.microsoft.com/en-us/library/BR241600" data-linktype="external"><strong>Windows.Storage.ApplicationDataContainerSettings</strong></a> class</li>
+<li><a href="br229774(v=win.10).html" data-linktype="relative-path"><strong>WinJS.Application</strong></a> namespace</li>
+</ul>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Guidelines</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465094" data-linktype="external">Guidelines for roaming app data</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh770544" data-linktype="external">Guidelines for app settings</a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=226738" data-linktype="external">Application settings sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=231478" data-linktype="external">Application data sample</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464917(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh464917(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh464917(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

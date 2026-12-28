@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to handle URI activation - How to handle URI activation (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="hh770837(v=win.10).html">Launching, resuming and multitasking</a><span class="oa-sep">&rsaquo;</span><span>Auto-launching with AutoPlay</span><span class="oa-sep">&rsaquo;</span><a href="hh779673(v=win.10).html">Auto-launching with file and URI associations</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a oa-ancestor" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">How to activate an app</span></li><li><span class="oa-a oa-ancestor oa-nolink">Auto-launching with AutoPlay</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh779673(v=win.10).html">Auto-launching with file and URI associations</a><ul class="oa-lvl"><li><a class="oa-a" href="hh779669(v=win.10).html">How to handle file activation</a></li><li><a class="oa-a oa-current" href="hh779670(v=win.10).html" aria-current="page">How to handle URI activation</a></li><li><a class="oa-a" href="hh779671(v=win.10).html">How to launch the default app for a file</a></li><li><a class="oa-a" href="hh779672(v=win.10).html">How to launch the default app for a URI</a></li><li><a class="oa-a" href="dn741261(v=win.10).html">How to launch the Settings app (XAML)</a></li></ul></li><li><a class="oa-a" href="hh452741(v=win.10).html">Auto-launching with AutoPlay</a></li></ul></li><li><span class="oa-a oa-nolink">Transferring data in the background</span></li><li><span class="oa-a oa-nolink">Supporting your app with background tasks</span></li></ul></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to handle URI activation (XAML)</h1>
+
+					<p>An app can register to become the default handler for a certain Uniform Resource Identifier (URI) scheme name. Both desktop apps and Windows Runtime apps can register to be a default handler for a URI scheme name. If the user chooses your app as the default handler for a URI scheme name, your app will be activated every time that type of URI is launched.</p>
+<p>We recommend that you only register for a URI scheme name if you expect to handle all URI launches for that type of URI scheme. If you do choose to register for a URI scheme name, you must provide the end user with the functionality that is expected when your app is activated for that URI scheme. For example, an app that registers for the mailto: URI scheme name should open to a new e-mail message so that the user can compose a new e-mail. For more info on URI associations, see <a href="https://msdn.microsoft.com/en-us/library/Hh700321" data-linktype="external">Guidelines and checklist for file types and URIs</a>.</p>
+<p>These steps show how to register for a custom URI scheme name, alsdk://, and how to activate your app when the user launches a alsdk:// URI.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>In Windows Phone Store apps, certain URIs and file extensions are reserved for use by built-in apps and the operating system. Attempts to register your app with a reserved URI or file extension will be ignored. For more information, see the list on this page.</p>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-specify-the-extension-point-in-the-package-manifest">Step 1: Specify the extension point in the package manifest</h3>
+<p>The app receives activation events only for the URI scheme names listed in the package manifest. Here's how you indicate that your app handles the <code>alsdk</code>URI scheme name.</p>
+<ol>
+<li><p>Double click to open package.appxmanifest in Solution Explorer.</p>
+<p>Here is a brief description of each of the fields that you may fill in the package manifest:</p>
+</li>
+</ol>
+<table>
+    <colgroup>
+    <col>
+    <col>
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th>Field</th>
+    <th>Description</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td><p><span id="Logo"></span><span id="logo"></span><span id="LOGO"></span><strong>Logo</strong></p></td>
+    <td><p>Specify the logo that is used to identify the URI scheme name in the <a href="https://msdn.microsoft.com/en-us/library/Cc144154" data-linktype="external">Set Default Programs</a> on the <strong>Control Panel</strong>. If no Logo is specified, the small logo for the app is used.</p></td>
+    </tr>
+    <tr class="even">
+    <td><p><span id="Display_Name"></span><span id="display_name"></span><span id="DISPLAY_NAME"></span><strong>Display Name</strong></p></td>
+    <td><p>Specify the display name to identify the URI scheme name in the <a href="https://msdn.microsoft.com/en-us/library/Cc144154" data-linktype="external">Set Default Programs</a> on the <strong>Control Panel</strong>.</p></td>
+    </tr>
+    <tr class="odd">
+    <td><p><span id="Name"></span><span id="name"></span><span id="NAME"></span><strong>Name</strong></p></td>
+    <td><p>Choose a name for the Uri scheme.</p>
+    <div class="alert">
+    <strong>Note</strong>&nbsp;&nbsp;The Name must be in all lower case letters.
+    </div>
+    <div>
+    &nbsp;
+    </div>
+    <p><strong>Reserved and forbidden file types</strong></p>
+    <p>Here are alphabetic lists of Uri schemes that you can't register for your app because they are either reserved or forbidden:</p>
+    <p><strong>Note</strong>&nbsp;&nbsp;</p>
+    <p><strong>For Windows Store apps</strong></p>
+    <p><strong>application.manifest</strong>, <strong>application.reference</strong>, <strong>batfile</strong>, <strong>blob</strong>, <strong>cerfile</strong>, <strong>chm.file</strong>, <strong>cmdfile</strong>, <strong>comfile</strong>, <strong>cplfile</strong>, <strong>dllfile</strong>, <strong>drvfile</strong>, <strong>exefile</strong>, <strong>explorer.assocactionid.burnselection</strong>, <strong>explorer.assocactionid.closesession</strong>, <strong>explorer.assocactionid.erasedisc</strong>, <strong>explorer.assocactionid.zipselection</strong>, <strong>explorer.assocprotocol.search-ms</strong>, <strong>explorer.burnselection</strong>, <strong>explorer.closesession</strong>, <strong>explorer.erasedisc</strong>, <strong>explorer.zipselection</strong>, <strong>file</strong>, <strong>fonfile</strong>, <strong>hlpfile</strong>, <strong>htafile</strong>, <strong>inffile</strong> , <strong>insfile</strong>, <strong>internetshortcut</strong>, <strong>jsefile</strong>, <strong>lnkfile</strong>, <strong>microsoft.powershellscript.1</strong>, <strong>ms-accountpictureprovider</strong>, <strong>ms-appdata</strong>, <strong>ms-appx</strong>, <strong>ms-autoplay</strong>, <strong>msi.package</strong>, <strong>msi.patch</strong>, <strong>ms-windows-store</strong>, <strong>ocxfile</strong>, <strong>piffile</strong>, <strong>regfile</strong>, <strong>scrfile</strong>, <strong>scriptletfile</strong>, <strong>shbfile</strong>, <strong>shcmdfile</strong>, <strong>shsfile</strong>,<strong>smb</strong>, <strong>sysfile</strong>, <strong>ttffile</strong>,<strong>unknown</strong>, <strong>usertileprovider</strong>,<strong>vbefile</strong>,<strong>vbsfile</strong>, <strong>windows.gadget</strong>,<strong>wsffile</strong>, <strong>wsfile</strong>,<strong>wshfile</strong></p>
+    <p><strong>Note</strong>&nbsp;&nbsp;</p>
+    <p><strong>For Windows Phone Store apps</strong></p>
+    <p>Windows Phone reserves the following Uri schemes for built-in apps.</p>
+    <p>bing, callto, dtmf, http, https, mailto, maps, ms-excel, ms-powerpoint, ms-settings-airplanemode, ms-settings-bluetooth, ms-settings-cellular, ms-settings-emailandaccounts, ms-settings-location, ms-settings-lock, ms-settings-wifi, ms-word, office, onenote, tel, wallet, xbls, zune</p>
+    <p>Windows Phone reserves the following Uri schemes for the operating system.</p>
+    <p>Explorer.AssocActionId.BurnSelection, Explorer.AssocActionId.CloseSession, Explorer.AssocActionId.EraseDisc, Explorer.AssocActionId.ZipSelection, Explorer.AssocProtocol.search-ms, Explorer.BurnSelection, Explorer.CloseSession, Explorer.EraseDisc, Explorer.ZipSelection, File, Iehistory, Ierss, Javascript, Jscript, LDAP, Res, rlogin, StickyNotes, telnet, tn3270, Vbscript, windowsmediacenterapp, windowsmediacenterssl, windowsmediacenterweb, WMP11.AssocProtocol.MMS</p></td>
+    </tr>
+    <tr class="even">
+    <td><p><span id="Desired_View__Windows-only_"></span><span id="desired_view__windows-only_"></span><span id="DESIRED_VIEW__WINDOWS-ONLY_"></span><strong>Desired View</strong> (Windows-only)</p></td>
+    <td><p>Specify the <strong>Desired View</strong> field to indicate the amount of space the app’s window needs when it is launched for the URI scheme name. The possible values for <strong>Desired View</strong> are <strong>Default</strong>, <strong>UseLess</strong>, <strong>UseHalf</strong>, <strong>UseMore</strong>, or <strong>UseMinimum</strong>.</p>
+    <div class="alert">
+    <strong>Note</strong>&nbsp;&nbsp;Windows takes into account multiple different factors when determining the target app's final window size, for example, the preference of the source app, the number of apps on screen, the screen orientation, and so on. Setting <strong>Desired View</strong> doesn't guarantee a specific windowing behavior for the target app.
+    </div>
+    <div>
+    &nbsp;
+    </div>
+    <p><strong>Windows&nbsp;8.1:&nbsp;&nbsp;Desired View</strong> is not supported until Windows&nbsp;8.1 and Windows Server&nbsp;2012&nbsp;R2.</p>
+    <p><strong>Windows Phone:&nbsp;&nbsp;Desired View</strong> isn't supported for Windows Phone.</p></td>
+    </tr>
+    </tbody>
+</table>
+    
+    &nbsp;
+<ol start="2">
+<li><p>Select the <strong>Declarations</strong> tab.</p>
+</li>
+<li><p>Select <strong>Protocol</strong> from the drop-down list and click <strong>Add</strong>.</p>
+</li>
+<li><p>Enter <code>alsdk</code> as the <strong>Name</strong>.</p>
+</li>
+<li><p>Enter “images\Icon.png” as the <strong>Logo</strong>.</p>
+</li>
+<li><p>Press Ctrl+S to save the change to package.appxmanifest.</p>
+</li>
+</ol>
+<p>This adds an <a href="https://msdn.microsoft.com/en-us/library/BR211400" data-linktype="external"><strong>Extension</strong></a> element like this one to the package manifest. The <strong>windows.protocol</strong> category indicates that the app handles the <code>alsdk</code> URI scheme name.</p>
+<pre><code class="lang-xml">&lt;Package xmlns="https://schemas.microsoft.com/appx/2010/manifest" xmlns:m2="https://schemas.microsoft.com/appx/2013/manifest"&gt;
+   &lt;Applications&gt;
+      &lt;Application Id="AutoLaunch.App"&gt;
+         &lt;Extensions&gt;
+            &lt;Extension Category="windows.protocol"&gt;
+               &lt;Protocol Name="alsdk" m2:DesiredView="useLess"/&gt;
+               &lt;Logo&gt;images\logo.png&lt;/Logo&gt;                                     
+               &lt;DisplayName&gt;SDK Sample URI Scheme&lt;/DisplayName&gt;
+            &lt;/Extension&gt;                      
+         &lt;/Extensions&gt;
+      &lt;/Application&gt;
+   &lt;/Applications&gt;
+&lt;/Package&gt;
+</code></pre>
+<h3 id="step-2-add-the-proper-icons">Step 2: Add the proper icons</h3>
+<p>Apps that become the default for a URI scheme name have their icons displayed in various places throughout the system, for example, in the Default programs control panel.</p>
+<p>We recommend that you include the proper icons with your project so that your logo looks great in all of these places. For a Windows Store app, include in your image folder 16/32/48/256 pixel versions for the small logo and icon sizes. For a Windows Phone Store app, include 63/129/336 pixel versions instead. Match the look of the app tile logo with the color plate baked in and have the logo extend to the edge without padding it. Test your icons on white backgrounds. For example icons, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=231484" data-linktype="external">Association launching sample</a>.</p>
+<p><img src="images/hh779669.seviewofimages(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h3 id="step-3-handle-the-activated-event">Step 3: Handle the activated event</h3>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/BR242330" data-linktype="external"><strong>OnActivated</strong></a> event handler receives all activation events. The <strong>Kind</strong> property indicates the type of activation event. This example is set up to handle <a href="https://msdn.microsoft.com/library/br224693" data-linktype="external"><strong>Protocol</strong></a> activation events.</p>
+<pre><code class="lang-csharp">public partial class App
+{
+   protected override void OnActivated(IActivatedEventArgs args)
+   {
+      if (args.Kind == ActivationKind.Protocol)
+      {
+         ProtocolActivatedEventArgs eventArgs = args as ProtocolActivatedEventArgs;
+
+         // TODO: Handle URI activation
+         // The received URI is eventArgs.Uri.AbsoluteUri
+      }
+   }
+}
+</code></pre>
+<pre><code>Protected Overrides Sub OnActivated(ByVal args As Windows.ApplicationModel.Activation.IActivatedEventArgs)
+   If args.Kind = ActivationKind.Protocol Then
+      ProtocolActivatedEventArgs eventArgs = args As ProtocolActivatedEventArgs
+
+      ' TODO: Handle URI activation
+      ' The received URI is eventArgs.Uri.AbsoluteUri
+   End If
+End Sub
+</code></pre>
+<pre><code class="lang-cpp">void App::OnActivated(Windows::ApplicationModel::Activation::IActivatedEventArgs^ args)
+{
+   if (args-&gt;Kind == Windows::ApplicationModel::Activation::ActivationKind::Protocol)
+   {
+      Windows::ApplicationModel::Activation::ProtocolActivatedEventArgs^ eventArgs = 
+          dynamic_cast&lt;Windows::ApplicationModel::Activation::ProtocolActivatedEventArgs^&gt;(args);
+      
+      // TODO: Handle URI activation  
+      // The received URI is eventArgs-&gt;Uri-&gt;RawUri
+   } 
+}
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>When launched via Protocol Contract, Windows Phone Store apps should make sure that Back button takes the user back to the screen that launched the app and not to the app's previous content.</p>
+<p>It is recommended that apps create a new XAML <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> for each activation event that opens a new page. This way, the navigation backstack for the new XAML <strong>Frame</strong> will not contain any previous content that the app might have on the current window when suspended. Apps that decide to use a single XAML <strong>Frame</strong> for Launch and File Contracts should clear the pages on the <strong>Frame</strong> navigation journal before navigating to a new page.</p>
+<p>When launched via Protocol activation, apps should consider including UI that allows the user to go back to the top page of the app.</p>
+<h2 id="remarks">Remarks</h2>
+<p>Any app or website can use your URI scheme name, including malicious ones. So any data that you get in the URI could come from an untrusted source. We recommend that you never perform a permanent action based on the parameters that you receive in the URI. For example, URI parameters could be used to launch the app to a user's account page, but we recommend that you never use them to directly modify the user's account.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;If you are creating a new URI scheme name for your app, be sure to follow the guidance in <a href="https://go.microsoft.com/fwlink/p/?linkid=266550" data-linktype="external">RFC 4395</a>. This ensures that your name meets the standards for URI schemes.</p>
+<p>&nbsp;</p>
+<p><strong>Note</strong>&nbsp;&nbsp;</p>
+<p>When launched via Protocol Contract, Windows Phone Store apps should make sure that Back button takes the user back to the screen that launched the app and not to the app's previous content.</p>
+<p>We recommend that apps create a new XAML <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> for each activation event that opens a new Uri target. This way, the navigation backstack for the new XAML <strong>Frame</strong> will not contain any previous content that the app might have on the current window when suspended.</p>
+<p>If you decide that you want your apps to use a single XAML <a href="https://msdn.microsoft.com/en-us/library/BR242682" data-linktype="external"><strong>Frame</strong></a> for Launch and Protocol Contracts, clear the pages on the <strong>Frame</strong> navigation journal before navigating to a new page. When launched via Protocol Contract, consider including UI into your apps that allows the user to go back to the top of the app.</p>
+<h2 id="complete-example">Complete example</h2>
+<p>See <a href="https://go.microsoft.com/fwlink/p/?linkid=231484" data-linktype="external">Association launching sample</a>.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Concepts</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Cc144154" data-linktype="external">Default Programs</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh848047" data-linktype="external">File Type and URI Associations Model</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=242534" data-linktype="external">Windows and Windows Server compatibility cookbook: Windows&nbsp;8, Windows&nbsp;8.1, and Windows Server&nbsp;2012 (User model information)</a></p>
+<p><strong>Tasks</strong></p>
+<p><a href="hh779672(v=win.10).html" data-linktype="relative-path">How to launch the default app for a URI</a></p>
+<p><a href="hh779669(v=win.10).html" data-linktype="relative-path">How to handle file activation</a></p>
+<p><strong>Guidelines</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh700321" data-linktype="external">Guidelines for file types and URIs</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR224742" data-linktype="external"><strong>Windows.ApplicationModel.Activation.ProtocolActivatedEventArgs</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR242330" data-linktype="external"><strong>Windows.UI.Xaml.Application.OnActivated</strong></a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779670(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779670(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh779670(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

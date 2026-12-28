@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to continue your Windows Phone app after calling an AndContinue method - How to continue your Windows Phone Store app after calling an AndContinue method - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>C#, VB, and C++ programming concepts for Windows Runtime apps</span><span class="oa-sep">&rsaquo;</span><a href="hh700352(v=win.10).html">C#, VB, and C++ programming concepts for Windows Runtime apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-ancestor oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh700352(v=win.10).html">C#, VB, and C++ programming concepts for Windows Runtime apps</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="dn631755(v=win.10).html" aria-current="page">How to continue your Windows Phone app after calling an AndContinue method</a></li><li><a class="oa-a" href="hh700353(v=win.10).html">Dependency properties overview</a></li><li><a class="oa-a" href="hh920267(v=win.10).html">Custom dependency properties</a></li><li><a class="oa-a" href="hh758282(v=win.10).html">Attached properties overview</a></li><li><a class="oa-a" href="hh965327(v=win.10).html">Custom attached properties</a></li><li><a class="oa-a" href="hh758286(v=win.10).html">Events and routed events overview</a></li><li><a class="oa-a" href="dn532194(v=win.10).html">Exception handling for Windows Runtime apps in C# or Visual Basic</a></li><li><a class="oa-a" href="dn535792(v=win.10).html">Cross-reference: Standard exceptions and error codes</a></li><li><a class="oa-a" href="hh700354(v=win.10).html">XAML overview</a></li><li><a class="oa-a" href="hh968442(v=win.10).html">ResourceDictionary and XAML resource references</a></li><li><a class="oa-a" href="dn518235(v=win.10).html">XAML theme resources reference</a></li></ul></li></ul></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to continue your Windows Phone Store app after calling an AndContinue method</h1>
+<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Certain memory-intensive API on Windows Phone 8.1 contain <strong>AndContinue</strong> methods. When you call an <strong>AndContinue</strong> method, your app is deactivated while the operation completes in order to conserve memory. On low-memory devices, your app might even be terminated. Because of this possibility, you have to call different methods in a Windows Phone Store app than you call in a Windows Store app to continue your app after these operations. The following table shows these methods.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Method to call from a Windows Store app</th>
+<th>Method to call from a Windows Phone Store app</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pick a file to open</td>
+<td><a href="https://msdn.microsoft.com/library/br207852" data-linktype="external"><strong>PickSingleFileAsync</strong></a></td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn652521" data-linktype="external"><strong>PickSingleFileAndContinue</strong></a></td>
+</tr>
+<tr class="even">
+<td>Pick a location and filename to save a file</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/BR207876" data-linktype="external"><strong>PickSaveFileAsync</strong></a></td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn652523" data-linktype="external"><strong>PickSaveFileAndContinue</strong></a></td>
+</tr>
+<tr class="odd">
+<td>Pick a folder</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/BR207885" data-linktype="external"><strong>PickSingleFolderAsync</strong></a></td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn652525" data-linktype="external"><strong>PickFolderAndContinue</strong></a></td>
+</tr>
+<tr class="even">
+<td>Connect to an online identity provider</td>
+<td><a href="https://msdn.microsoft.com/en-us/library/BR212066" data-linktype="external"><strong>AuthenticateAsync</strong></a></td>
+<td><a href="https://msdn.microsoft.com/en-us/library/Dn632425" data-linktype="external"><strong>AuthenticateAndContinue</strong></a></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>The example in this topic demonstrates how to continue your app after calling one of these methods.</p>
+<p>The solution depends on the following two things. The example uses two helper classes to reduce the amount of code you have to write each time your use a file picker or connect to an online identity provider.</p>
+<ul>
+<li><strong>Save and restore application state</strong>. The <strong>SuspensionManager</strong> class simplifies lifecycle management for your app. To get the <strong>SuspensionManager</strong> class, create a new Windows Phone 8.1 project that uses a project template other than the Blank App template. The SuspensionManager.cs file is in the Common folder of the project. To learn more about the <strong>SuspensionManager</strong> class in the context of a Windows Store app, see <a href="dn629636(v=win.10).html" data-linktype="relative-path">Part 2: Manage app lifecycle and state</a> of the Getting Started series.</li>
+<li><strong>Remember what the user was doing and finish the task when the app continues</strong>. The custom <strong>ContinuationManager</strong> class includes interfaces and methods that make it easier to continue your app.</li>
+</ul>
+<p><strong>Tip</strong>&nbsp;&nbsp;To see a complete example of this solution, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=394122" data-linktype="external">File picker sample</a>.</p>
+<p>&nbsp;</p>
+<p><strong>Important</strong>&nbsp;&nbsp;Complete code for the custom <strong>ContinuationManager</strong> helper class and for the app.xaml.cs file that calls the 2 helper classes is shown later in this topic. If you copy these files into your project, make sure you update the namespace in each file to match the namespace of your project.</p>
+<p>&nbsp;</p>
+<h2 id="instructions">Instructions</h2>
+<h3 id="to-continue-your-app">To continue your app</h3>
+<ol>
+<li><p>Include the <strong>SuspensionManager</strong> helper class in your project. This class simplifies lifecycle management for your app. The complete code for the <strong>SuspensionManager</strong> class is shown at the bottom of this topic.</p>
+</li>
+<li><p>Include a helper class like the <strong>ContinuationManager</strong> class in your project. This class includes interfaces and methods that make it easier to continue your app. To get the <strong>ContinuationManager</strong> class file, download the <a href="https://go.microsoft.com/fwlink/p/?linkid=394122" data-linktype="external">File picker sample</a>. The complete code for the <strong>ContinuationManager</strong> class is also shown at the bottom of this topic.</p>
+</li>
+<li><p>In the app.xaml.cs file, declare an instance of the <strong>ContinuationManager</strong> helper class at the class level.</p>
+<pre><code class="lang-csharp">        public ContinuationManager ContinuationManager { get; private set; }
+</code></pre>
+</li>
+<li><p>In the app.xaml.cs file, instantiate the instance of the <strong>ContinuationManager</strong> helper class in the <strong>OnActivated</strong> event handler.</p>
+<pre><code class="lang-csharp">        protected async override void OnActivated(IActivatedEventArgs e)
+        {
+            ...
+            ContinuationManager = new ContinuationManager();
+            ...
+        }
+</code></pre>
+</li>
+<li><p>Assume that one page of your app contains code that calls a <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> to pick an existing file. In this class, implement the corresponding interface from the <strong>ContinuationManager</strong> helper class. When your app uses a <strong>FileOpenPicker</strong>, the interface to implement is <strong>IFileOpenPickerContinuable</strong>.</p>
+<pre><code class="lang-csharp">    public sealed partial class Scenario1 : Page, IFileOpenPickerContinuable
+    {
+        ...
+    }
+</code></pre>
+</li>
+<li><p>Call the <strong>AndContinue</strong> method.</p>
+<p>For example, the following demonstrates calling <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>PickSingleFileAndContinue</strong></a>.</p>
+<pre><code class="lang-csharp">        private void PickAFileButton_Click(object sender, RoutedEventArgs e)
+        {
+            ...
+            FileOpenPicker openPicker = new FileOpenPicker();
+            openPicker.ViewMode = PickerViewMode.Thumbnail;
+            openPicker.SuggestedStartLocation = PickerLocationId.PicturesLibrary;
+            openPicker.FileTypeFilter.Add(".jpg");
+            openPicker.FileTypeFilter.Add(".jpeg");
+            openPicker.FileTypeFilter.Add(".png");
+
+            // Launch file open picker and caller app is suspended
+            // and may be terminated if required
+            openPicker.PickSingleFileAndContinue();
+        }
+</code></pre>
+</li>
+<li><p>Your app is suspended after calling the <strong>AndContinue</strong> method. The handler for the <strong>Application.Suspending</strong> event in the app.xaml.cs file calls the <strong>SaveAsync</strong> method of the <strong>SuspensionManager</strong> helper class to save application state.</p>
+</li>
+<li><p>The user completes a task, such as selecting a file using the <a href="https://msdn.microsoft.com/library/br207847" data-linktype="external"><strong>FileOpenPicker</strong></a> or entering credentials into the <a href="https://msdn.microsoft.com/en-us/library/BR227025" data-linktype="external"><strong>WebAuthenticationBroker</strong></a>. When they finish, your app is reactivated. In the app.xaml.cs file, in the <strong>OnActivated</strong> event handler, restore application state by calling the <strong>RestoreAsync</strong> method of the <strong>SuspensionManager</strong> helper class. Then check whether this activation is a continuation. If this activation is a continuation, call the <strong>Continue</strong> method of the <strong>ContinuationManager</strong> helper class.</p>
+<pre><code class="lang-csharp">        protected async override void OnActivated(IActivatedEventArgs e)
+        {
+            base.OnActivated(e);
+
+            continuationManager = new ContinuationManager();
+
+            Frame rootFrame = CreateRootFrame();
+            await RestoreStatusAsync(e.PreviousExecutionState);
+
+            if(rootFrame.Content == null)
+            {
+                rootFrame.Navigate(typeof(MainPage));
+            }
+
+            var continuationEventArgs = e as IContinuationActivatedEventArgs;
+            if (continuationEventArgs != null)
+            {
+                Frame scenarioFrame = MainPage.Current.FindName("ScenarioFrame") as Frame;
+                if (scenarioFrame != null)
+                {
+                    // Call ContinuationManager to handle continuation activation
+                    continuationManager.Continue(continuationEventArgs, scenarioFrame);
+                }
+            }
+
+            Window.Current.Activate();
+        }
+</code></pre>
+</li>
+<li><p>The <strong>switch</strong> statement in the <strong>ContinuationManager</strong> helper class determines what kind of reactivation is occurring.</p>
+<pre><code class="lang-csharp">        switch (args.Kind)
+        {
+            case ActivationKind.PickFileContinuation:
+                var fileOpenPickerPage = rootFrame.Content as IFileOpenPickerContinuable;
+                if (fileOpenPickerPage != null)
+                {
+                    fileOpenPickerPage.ContinueFileOpenPicker(args as FileOpenPickerContinuationEventArgs);
+                }
+                break;
+
+            case ActivationKind.PickSaveFileContinuation:
+                var fileSavePickerPage = rootFrame.Content as IFileSavePickerContinuable;
+                if (fileSavePickerPage != null)
+                {
+                    fileSavePickerPage.ContinueFileSavePicker(args as FileSavePickerContinuationEventArgs);
+                }
+                break;
+
+            case ActivationKind.PickFolderContinuation:
+                var folderPickerPage = rootFrame.Content as IFolderPickerContinuable;
+                if (folderPickerPage != null)
+                {
+                    folderPickerPage.ContinueFolderPicker(args as FolderPickerContinuationEventArgs);
+                }
+                break;
+
+            case ActivationKind.WebAuthenticationBrokerContinuation:
+                var wabPage = rootFrame.Content as IWebAuthenticationContinuable;
+                if (wabPage != null)
+                {
+                    wabPage.ContinueWebAuthentication(args as WebAuthenticationBrokerContinuationEventArgs);
+                }
+                break;
+        }
+</code></pre>
+</li>
+<li><p>Your app then calls a custom <strong>Continue</strong> method, such as <strong>ContinueFileOpenPicker</strong> or <strong>ContinueWebAuthentication.</strong>. You implement this <strong>Continue</strong> method in the same page of your app that called the <strong>AndContinue</strong> method. The<strong>Continue</strong> method processes the results of the operation. For more information on how to implement a specific continuation method, see the following topics:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/en-us/library/Dn652519" data-linktype="external"><strong>File picker</strong></a></li>
+<li><a href="dn596094(v=win.10).html" data-linktype="relative-path"><strong>Web authentication broker</strong></a></li>
+</ul>
+</li>
+</ol>
+<h3 id="to-debug-your-app-before-and-after-it-calls-the-andcontinue-method">To debug your app before and after it calls the AndContinue method</h3>
+<p>Follow these steps to test the case in which your app is terminated after calling the <strong>AndContinue</strong> method. These steps ensure that the debugger reattaches to your app after completing the operation and continuing.</p>
+<ol>
+<li>In Visual Studio, right-click on your project and select <strong>Properties</strong>.</li>
+<li>In Project Designer, on the <strong>Debug</strong> tab under <strong>Start action</strong>, enable <strong>Do not launch, but debug my code when it starts</strong>.</li>
+<li>Run your app with debugging. This deploys the app, but does not run it.</li>
+<li>Start your app manually. The debugger attaches to the app. If you have breakpoints in your code, the debugger stops at the breakpoints. When your app calls the <strong>AndContinue</strong> method, the debugger continues to run.</li>
+<li>If your app calls a file picker, wait until you have opened the file provider (for example, Phone, Photos, or OneDrive). If your app calls an online identity provider, wait until the authentication page opens.</li>
+<li>On the Debug Location toolbar, in the <strong>Process</strong> dropdown list, select the process for your app. In the Lifecycle Events dropdown list, select <strong>Suspend and Shutdown</strong> to terminate your app but leave the emulator running.</li>
+<li>After the <strong>AndContinue</strong> operation completes, the debugger reattaches to your app automatically when the app continues.</li>
+</ol>
+<h2 id="complete-code-for-the-continuationmanager-class-and-appxamlcs-file">Complete code for the ContinuationManager class and app.xaml.cs file</h2>
+<p>Here is the complete code for the custom ContinuationManager helper class. To get the ContinuationManager helper class, download the <a href="https://go.microsoft.com/fwlink/p/?linkid=394122" data-linktype="external">File picker sample</a>. If you copy this code into your project, make sure you update the namespace in the file to match the namespace of your project.</p>
+<pre><code class="lang-csharp">using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Windows.ApplicationModel.Activation;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+
+#if WINDOWS_PHONE_APP
+    /// &lt;summary&gt;
+    /// ContinuationManager is used to detect if the most recent activation was due
+    /// to a continuation such as the FileOpenPicker or WebAuthenticationBroker
+    /// &lt;/summary&gt;
+public class ContinuationManager
+{
+    IContinuationActivatedEventArgs args = null;
+    Guid id = Guid.Empty;
+
+    /// &lt;summary&gt;
+    /// Sets the ContinuationArgs for this instance. Using default Frame of current Window
+    /// Should be called by the main activation handling code in App.xaml.cs
+    /// &lt;/summary&gt;
+    /// &lt;param name="args"&gt;The activation args&lt;/param&gt;
+    internal void Continue(IContinuationActivatedEventArgs args)
+    {
+        Continue(args, Window.Current.Content as Frame);
+    }
+
+    /// &lt;summary&gt;
+    /// Sets the ContinuationArgs for this instance. Should be called by the main activation
+    /// handling code in App.xaml.cs
+    /// &lt;/summary&gt;
+    /// &lt;param name="args"&gt;The activation args&lt;/param&gt;
+    /// &lt;param name="rootFrame"&gt;The frame control that contains the current page&lt;/param&gt;
+    internal void Continue(IContinuationActivatedEventArgs args, Frame rootFrame)
+    {
+        if (args == null)
+            throw new ArgumentNullException("args");
+
+        if (this.args != null &amp;&amp; !handled)
+            throw new InvalidOperationException("Can't set args more than once");
+
+        this.args = args;
+        this.id = Guid.NewGuid();
+
+        if (rootFrame == null)
+            return;
+
+        switch (args.Kind)
+        {
+            case ActivationKind.PickFileContinuation:
+                var fileOpenPickerPage = rootFrame.Content as IFileOpenPickerContinuable;
+                if (fileOpenPickerPage != null)
+                {
+                    fileOpenPickerPage.ContinueFileOpenPicker(args as FileOpenPickerContinuationEventArgs);
+                }
+                break;
+
+            case ActivationKind.PickSaveFileContinuation:
+                var fileSavePickerPage = rootFrame.Content as IFileSavePickerContinuable;
+                if (fileSavePickerPage != null)
+                {
+                    fileSavePickerPage.ContinueFileSavePicker(args as FileSavePickerContinuationEventArgs);
+                }
+                break;
+
+            case ActivationKind.PickFolderContinuation:
+                var folderPickerPage = rootFrame.Content as IFolderPickerContinuable;
+                if (folderPickerPage != null)
+                {
+                    folderPickerPage.ContinueFolderPicker(args as FolderPickerContinuationEventArgs);
+                }
+                break;
+
+            case ActivationKind.WebAuthenticationBrokerContinuation:
+                var wabPage = rootFrame.Content as IWebAuthenticationContinuable;
+                if (wabPage != null)
+                {
+                    wabPage.ContinueWebAuthentication(args as WebAuthenticationBrokerContinuationEventArgs);
+                }
+                break;
+        }
+    }
+
+    /// &lt;summary&gt;
+    /// Retrieves the continuation args, if they have not already been retrieved, and 
+    /// prevents further retrieval via this property (to avoid accidentla double-usage)
+    /// &lt;/summary&gt;
+    public IContinuationActivatedEventArgs ContinuationArgs
+    {
+        get
+        {
+            return args;
+        }
+    }
+
+    /// &lt;summary&gt;
+    /// Unique identifier for this particular continuation. Most useful for components that 
+    /// retrieve the continuation data via &lt;see cref="GetContinuationArgs"/&gt; and need
+    /// to perform their own replay check
+    /// &lt;/summary&gt;
+    public Guid Id { get { return id; } }
+
+}
+
+/// &lt;summary&gt;
+/// Implement this interface if your page invokes the file open picker
+/// API.
+/// &lt;/summary&gt;
+interface IFileOpenPickerContinuable
+{
+    /// &lt;summary&gt;
+    /// This method is invoked when the file open picker returns picked
+    /// files
+    /// &lt;/summary&gt;
+    /// &lt;param name="args"&gt;Activated event args object that contains returned files from file open picker&lt;/param&gt;
+    void ContinueFileOpenPicker(FileOpenPickerContinuationEventArgs args);
+}
+
+/// &lt;summary&gt;
+/// Implement this interface if your page invokes the file save picker
+/// API
+/// &lt;/summary&gt;
+interface IFileSavePickerContinuable
+{
+    /// &lt;summary&gt;
+    /// This method is invoked when the file save picker returns saved
+    /// files
+    /// &lt;/summary&gt;
+    /// &lt;param name="args"&gt;Activated event args object that contains returned file from file save picker&lt;/param&gt;
+    void ContinueFileSavePicker(FileSavePickerContinuationEventArgs args);
+}
+
+/// &lt;summary&gt;
+/// Implement this interface if your page invokes the folder picker API
+/// &lt;/summary&gt;
+interface IFolderPickerContinuable
+{
+    /// &lt;summary&gt;
+    /// This method is invoked when the folder picker returns the picked
+    /// folder
+    /// &lt;/summary&gt;
+    /// &lt;param name="args"&gt;Activated event args object that contains returned folder from folder picker&lt;/param&gt;
+    void ContinueFolderPicker(FolderPickerContinuationEventArgs args);
+}
+
+/// &lt;summary&gt;
+/// Implement this interface if your page invokes the web authentication
+/// broker
+/// &lt;/summary&gt;
+interface IWebAuthenticationContinuable
+{
+    /// &lt;summary&gt;
+    /// This method is invoked when the web authentication broker returns
+    /// with the authentication result
+    /// &lt;/summary&gt;
+    /// &lt;param name="args"&gt;Activated event args object that contains returned authentication token&lt;/param&gt;
+    void ContinueWebAuthentication(WebAuthenticationBrokerContinuationEventArgs args);
+}
+
+#endif
+</code></pre>
+<p>Here is complete code for the app.xaml.cs file that uses the ContinuationManager and SuspensionManager helper classes. To get the app.xaml.cs file, download the <a href="https://go.microsoft.com/fwlink/p/?linkid=394122" data-linktype="external">File picker sample</a>. If you copy this code into your project, make sure you update the namespace in the file to match the namespace of your project.</p>
+<pre><code class="lang-csharp">// Copyright (c) Microsoft. All rights reserved.
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Runtime.InteropServices.WindowsRuntime;
+using Windows.ApplicationModel;
+using Windows.ApplicationModel.Activation;
+using Windows.Foundation;
+using Windows.Foundation.Collections;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Controls.Primitives;
+using Windows.UI.Xaml.Data;
+using Windows.UI.Xaml.Input;
+using Windows.UI.Xaml.Media;
+using Windows.UI.Xaml.Navigation;
+using SDKTemplate.Common;
+
+namespace SDKTemplate
+{
+    /// &lt;summary&gt;
+    /// Provides application-specific behavior to supplement the default Application class.
+    /// &lt;/summary&gt;
+    sealed partial class App : Application
+    {
+#if WINDOWS_PHONE_APP
+        ContinuationManager continuationManager;
+#endif
+        /// &lt;summary&gt;
+        /// Initializes the singleton Application object.  This is the first line of authored code
+        /// executed, and as such is the logical equivalent of main() or WinMain().
+        /// &lt;/summary&gt;
+        public App()
+        {
+            this.InitializeComponent();
+            this.Suspending += OnSuspending;
+        }
+
+        private Frame CreateRootFrame()
+        {
+            Frame rootFrame = Window.Current.Content as Frame;
+
+            // Do not repeat app initialization when the Window already has content,
+            // just ensure that the window is active
+            if (rootFrame == null)
+            {
+                // Create a Frame to act as the navigation context and navigate to the first page
+                rootFrame = new Frame();
+
+                // Set the default language
+                rootFrame.Language = Windows.Globalization.ApplicationLanguages.Languages[0];
+                rootFrame.NavigationFailed += OnNavigationFailed;
+
+                // Place the frame in the current Window
+                Window.Current.Content = rootFrame;
+            }
+
+            return rootFrame;
+        }
+
+        private async Task RestoreStatusAsync(ApplicationExecutionState previousExecutionState)
+        {
+            // Do not repeat app initialization when the Window already has content,
+            // just ensure that the window is active
+            if (previousExecutionState == ApplicationExecutionState.Terminated)
+            {
+                // Restore the saved session state only when appropriate
+                try
+                {
+                    await SuspensionManager.RestoreAsync();
+                }
+                catch (SuspensionManagerException)
+                {
+                    //Something went wrong restoring state.
+                    //Assume there is no state and continue
+                }
+            }
+        }
+
+#if WINDOWS_PHONE_APP
+        /// &lt;summary&gt;
+        /// Handle OnActivated event to deal with File Open/Save continuation activation kinds
+        /// &lt;/summary&gt;
+        /// &lt;param name="e"&gt;Application activated event arguments, it can be casted to proper sub-type based on ActivationKind&lt;/param&gt;
+        protected async override void OnActivated(IActivatedEventArgs e)
+        {
+            base.OnActivated(e);
+
+            continuationManager = new ContinuationManager();
+
+            Frame rootFrame = CreateRootFrame();
+            await RestoreStatusAsync(e.PreviousExecutionState);
+
+            if(rootFrame.Content == null)
+            {
+                rootFrame.Navigate(typeof(MainPage));
+            }
+
+            var continuationEventArgs = e as IContinuationActivatedEventArgs;
+            if (continuationEventArgs != null)
+            {
+                Frame scenarioFrame = MainPage.Current.FindName("ScenarioFrame") as Frame;
+                if (scenarioFrame != null)
+                {
+                    // Call ContinuationManager to handle continuation activation
+                    continuationManager.Continue(continuationEventArgs, scenarioFrame);
+                }
+            }
+
+            Window.Current.Activate();
+        }
+#endif
+
+        /// &lt;summary&gt;
+        /// Invoked when the application is launched normally by the end user.  Other entry points
+        /// will be used such as when the application is launched to open a specific file.
+        /// &lt;/summary&gt;
+        /// &lt;param name="e"&gt;Details about the launch request and process.&lt;/param&gt;
+        protected async override void OnLaunched(LaunchActivatedEventArgs e)
+        {
+            Frame rootFrame = CreateRootFrame();
+            await RestoreStatusAsync(e.PreviousExecutionState);
+
+            //MainPage is always in rootFrame so we don't have to worry about restoring the navigation state on resume
+            rootFrame.Navigate(typeof(MainPage), e.Arguments);
+
+            // Ensure the current window is active
+            Window.Current.Activate();
+        }
+
+        /// &lt;summary&gt;
+        /// Invoked when Navigation to a certain page fails
+        /// &lt;/summary&gt;
+        /// &lt;param name="sender"&gt;The Frame which failed navigation&lt;/param&gt;
+        /// &lt;param name="e"&gt;Details about the navigation failure&lt;/param&gt;
+        void OnNavigationFailed(object sender, NavigationFailedEventArgs e)
+        {
+            throw new Exception("Failed to load Page " + e.SourcePageType.FullName);
+        }
+
+        /// &lt;summary&gt;
+        /// Invoked when application execution is being suspended.  Application state is saved
+        /// without knowing whether the application will be terminated or resumed with the contents
+        /// of memory still intact.
+        /// &lt;/summary&gt;
+        /// &lt;param name="sender"&gt;The source of the suspend request.&lt;/param&gt;
+        /// &lt;param name="e"&gt;Details about the suspend request.&lt;/param&gt;
+        private async void OnSuspending(object sender, SuspendingEventArgs e)
+        {
+            var deferral = e.SuspendingOperation.GetDeferral();
+            await SuspensionManager.SaveAsync();
+            deferral.Complete();
+        }
+    }
+}
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="dn614994(v=win.10).html" data-linktype="relative-path">How to continue your Windows Phone app after calling a file picker</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=394122" data-linktype="external">File picker sample</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn631755(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn631755(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn631755(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

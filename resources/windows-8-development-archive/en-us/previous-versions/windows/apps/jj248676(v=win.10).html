@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to create a periodic work item - How to create a periodic work item (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Using the thread pool in Windows Runtime apps</span><span class="oa-sep">&rsaquo;</span><a href="hh465290(v=win.10).html">Using the thread pool in Windows Runtime apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-ancestor oa-nolink">Using the thread pool in Windows Runtime apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh465290(v=win.10).html">Using the thread pool in Windows Runtime apps</a><ul class="oa-lvl"><li><a class="oa-a" href="jj248677(v=win.10).html">Quickstart: Submitting a work item to the thread pool</a></li><li><a class="oa-a" href="jj248675(v=win.10).html">How to submit a work item using a timer</a></li><li><a class="oa-a oa-current" href="jj248676(v=win.10).html" aria-current="page">How to create a periodic work item</a></li><li><a class="oa-a" href="jj248673(v=win.10).html">How to create and use pre-allocated work items</a></li><li><a class="oa-a" href="jj248674(v=win.10).html">How to respond to named events and semaphores</a></li><li><a class="oa-a" href="jj710193(v=win.10).html">How to use functions as work item delegates</a></li><li><a class="oa-a" href="jj248672(v=win.10).html">Best practices for using the thread pool</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to create a periodic work item (XAML)</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Learn how to create a work item that repeats periodically.</p>
+<h3 id="technologies">Technologies</h3>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br229642" data-linktype="external"><strong>Windows.System.Threading namespace</strong></a></li>
+<li><a href="https://msdn.microsoft.com/library/br208383" data-linktype="external"><strong>Windows.UI.Core namespace</strong></a></li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-create-the-periodic-work-item">Step 1: Create the periodic work item</h3>
+<p>Use the <a href="https://msdn.microsoft.com/library/br230589" data-linktype="external"><strong>CreatePeriodicTimer</strong></a> method to create a periodic work item. Supply a lambda that accomplishes the work, and use the <em>period</em> parameter to specify the interval between submissions. The period is specified using a <a href="https://msdn.microsoft.com/library/br225996" data-linktype="external"><strong>TimeSpan</strong></a> structure. The work item will be resubmitted every time the period elapses, so make sure the period is long enough for work to complete.</p>
+<p><a href="https://msdn.microsoft.com/library/br230590" data-linktype="external"><strong>CreateTimer</strong></a> returns a <a href="https://msdn.microsoft.com/library/br230587" data-linktype="external"><strong>ThreadPoolTimer</strong></a> object. Store this object in case the timer needs to be canceled.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Avoid specifying a value of zero (or any value less than one millisecond) for the interval. This causes the periodic timer to behave as a single-shot timer instead.</p>
+<p>&nbsp;</p>
+<p><strong>Note</strong>&nbsp;&nbsp;You can use <a href="https://msdn.microsoft.com/en-us/library/Hh750317" data-linktype="external"><strong>CoreDispatcher.RunAsync</strong></a> to access the UI and show progress from the work item.</p>
+<p>&nbsp;</p>
+<p>The following example creates a work item that runs once every 60 seconds:</p>
+<pre><code class="lang-csharp">TimeSpan period = TimeSpan.FromSeconds(60);
+
+ThreadPoolTimer PeriodicTimer = ThreadPoolTimer.CreatePeriodicTimer((source) =&gt;
+    {
+        // 
+        // TODO: Work
+        // 
+        
+        // 
+        // Update the UI thread by using the UI core dispatcher.
+        // 
+        Dispatcher.RunAsync(CoreDispatcherPriority.High,
+            () =&gt;
+            {
+                // 
+                // UI components can be accessed within this scope.
+                // 
+
+            });
+
+    }, period);
+</code></pre>
+<pre><code class="lang-cpp">TimeSpan period;
+period.Duration = 60 * 10000000; // 10,000,000 ticks per second
+
+ThreadPoolTimer ^ PeriodicTimer = ThreadPoolTimer::CreatePeriodicTimer(
+        ref new TimerElapsedHandler([this](ThreadPoolTimer^ source)
+        {
+            // 
+            // TODO: Work
+            // 
+            
+            // 
+            // Update the UI thread by using the UI core dispatcher.
+            // 
+            Dispatcher-&gt;RunAsync(CoreDispatcherPriority::High,
+                ref new DispatchedHandler([this]()
+                {
+                    // 
+                    // UI components can be accessed within this scope.
+                    // 
+                        
+                }));
+
+        }), period);
+</code></pre>
+<h3 id="step-2-handle-cancellation-of-the-periodic-work-item-optional">Step 2: Handle cancellation of the periodic work item (optional)</h3>
+<p>If needed, you can handle cancellation of the periodic timer with a <a href="https://msdn.microsoft.com/library/hh967926" data-linktype="external"><strong>TimerDestroyedHandler</strong></a>. Use the <a href="https://msdn.microsoft.com/library/br230589" data-linktype="external"><strong>CreatePeriodicTimer</strong></a> overload to supply an additional lambda that handles cancellation of the periodic work item.</p>
+<p>The following example creates a periodic work item that repeats every 60 seconds and it also supplies a cancellation handler:</p>
+<pre><code class="lang-csharp">TimeSpan period = TimeSpan.FromSeconds(60);
+
+ThreadPoolTimer PeriodicTimer = ThreadPoolTimer.CreatePeriodicTimer((source) =&gt;
+    {
+        // 
+        // TODO: Work
+        // 
+        
+        // 
+        // Update the UI thread by using the UI core dispatcher.
+        // 
+        Dispatcher.RunAsync(CoreDispatcherPriority.High,
+            () =&gt;
+            {
+                // 
+                // UI components can be accessed within this scope.
+                // 
+
+            });
+    },
+    period,
+    (source) =&gt;
+    {
+        // 
+        // TODO: Handle periodic timer cancellation.
+        // 
+
+        // 
+        // Update the UI thread by using the UI core dispatcher.
+        // 
+        Dispatcher-&gt;RunAsync(CoreDispatcherPriority.High,
+            ()=&gt;
+            {
+                // 
+                // UI components can be accessed within this scope.
+                //                 
+
+                // Periodic timer cancelled.
+
+            }));
+    });
+</code></pre>
+<pre><code class="lang-cpp">TimeSpan period;
+period.Duration = 60 * 10000000; // 10,000,000 ticks per second
+
+ThreadPoolTimer ^ PeriodicTimer = ThreadPoolTimer::CreatePeriodicTimer(
+        ref new TimerElapsedHandler([this](ThreadPoolTimer^ source)
+        {
+            // 
+            // TODO: Work
+            // 
+                
+            // 
+            // Update the UI thread by using the UI core dispatcher.
+            // 
+            Dispatcher-&gt;RunAsync(CoreDispatcherPriority::High,
+                ref new DispatchedHandler([this]()
+                {
+                    // 
+                    // UI components can be accessed within this scope.
+                    // 
+
+                }));
+
+        }),
+        period,
+        ref new TimerDestroyedHandler([&amp;](ThreadPoolTimer ^ source)
+        {
+            // 
+            // TODO: Handle periodic timer cancellation.
+            // 
+
+            Dispatcher-&gt;RunAsync(CoreDispatcherPriority::High,
+                ref new DispatchedHandler([&amp;]()
+                {
+                    // 
+                    // UI components can be accessed within this scope.
+                    // 
+
+                    // Periodic timer cancelled.
+
+                }));
+        }));
+</code></pre>
+<h3 id="step-3-cancel-the-timer">Step 3: Cancel the timer</h3>
+<p>When necessary, call the <a href="https://msdn.microsoft.com/library/br230588" data-linktype="external"><strong>Cancel</strong></a> method to stop the periodic work item from repeating. If the work item is running when the periodic timer is cancelled it is allowed to complete. The <a href="https://msdn.microsoft.com/library/hh967926" data-linktype="external"><strong>TimerDestroyedHandler</strong></a> (if provided) is called when all instances of the periodic work item have completed.</p>
+<pre><code class="lang-csharp">PeriodicTimer.Cancel();
+</code></pre>
+<pre><code class="lang-cpp">PeriodicTimer-&gt;Cancel();
+</code></pre>
+<h2 id="remarks">Remarks</h2>
+<p>For information about single-use timers, see <a href="jj248675(v=win.10).html" data-linktype="relative-path">How to submit a work item using a timer</a>.</p>
+<p>See the <a href="https://go.microsoft.com/fwlink/p/?linkid=255387" data-linktype="external">thread pool sample</a> for a complete code sample that demonstrates work items, timer work items, and periodic work items.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="jj248677(v=win.10).html" data-linktype="relative-path">Quickstart: Submitting a work item to the thread pool</a></p>
+<p><a href="jj248675(v=win.10).html" data-linktype="relative-path">How to submit a work item using a timer</a></p>
+<p><a href="jj248673(v=win.10).html" data-linktype="relative-path">How to create and use pre-allocated work items</a></p>
+<p><a href="jj248674(v=win.10).html" data-linktype="relative-path">How to respond to named events and semaphores</a></p>
+<p><a href="jj710193(v=win.10).html" data-linktype="relative-path">How to use functions as work item delegates</a></p>
+<p><a href="jj248672(v=win.10).html" data-linktype="relative-path">Best practices for using the thread pool</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj248676(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj248676(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/jj248676(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

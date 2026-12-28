@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App state - App state, start to finish (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><span>App features, start to finish</span><span class="oa-sep">&rsaquo;</span><a href="dn632431(v=win.10).html">App features, start to finish</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">App features, start to finish</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn632431(v=win.10).html">App features, start to finish</a><ul class="oa-lvl"><li><a class="oa-a" href="dn440584(v=win.10).html">Flat navigation</a></li><li><a class="oa-a" href="dn440585(v=win.10).html">Hierarchical navigation</a></li><li><a class="oa-a" href="dn263191(v=win.10).html">App UI</a></li><li><a class="oa-a oa-current" href="dn369251(v=win.10).html" aria-current="page">App state</a></li><li><a class="oa-a" href="dn263198(v=win.10).html">File handling</a></li><li><a class="oa-a" href="dn263193(v=win.10).html">User interaction</a></li><li><a class="oa-a" href="dn535959(v=win.10).html">User interaction customization</a></li><li><a class="oa-a" href="dn263192(v=win.10).html">Media playback</a></li><li><a class="oa-a" href="dn342943(v=win.10).html">Geofencing</a></li></ul></li></ul></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a" href="br229562(v=win.10).html">Working with data and files</a></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>App state, start to finish (XAML)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>Save and restore app data and the UI state of your Windows Store app so that users can pick up right where they left off.</p>
+<p><img src="images/dn369251.appstatestill(en-us,win.10).jpg" alt="" data-linktype="relative-path"></p>
+<p>Many users spread their work and play across multiple devices and apps, so matching the life cycle of your Windows Store app with their increasingly dynamic lifestyle is more important than ever. Users now expect your app to remember many aspects of its state—not just the main content and basic user data—as they multitask on their device.</p>
+<p>For example, when users come back to your app after it has been suspended, they expect it to resume on the same page it was on when they left. They expect the page to be scrolled to the same position and all of its controls to be in the same state as before, including content, text and item selection, scroll position, and input focus. They also expect your app to remember the state of previously visited pages so that they can navigate back and forward as before.</p>
+<p>To make this experience possible, your app has to persist elements of the app state (like app settings and UI selections) through each of these stages of the app life cycle:</p>
+<ul>
+<li><p><strong>App suspension</strong></p>
+<p>An app is suspended when the user switches away from it or when Windows enters a low-power state. Most apps stop running when the user switches away from them.</p>
+</li>
+<li><p><strong>App termination</strong></p>
+<p>An app is considered terminated if the user decides to close it or if it crashes.</p>
+</li>
+<li><p><strong>App launch on a different device</strong></p>
+<p>Users who are signed in to another Windows&nbsp;8 device with the same Microsoft account that your app was activated with can deploy and launch your app on that device.</p>
+</li>
+</ul>
+<p>Many elements of app state, including most control property values, require little effort to save and restore. But preserving other kinds of app state requires more complex code or specialized techniques. For example, you can't save and roam a user password the same way you would the contents of regular text box. In general, you must balance tradeoffs between simplicity, security, performance, and data integrity, depending on your specific app requirements.</p>
+<p>Using guidelines, best practices, and code examples, we'll help you make the right choices about what elements of the app state to save and what techniques to use for the different kinds of state.</p>
+<p><strong>Tip</strong>&nbsp;&nbsp;Check out the <a href="https://go.microsoft.com/fwlink/p/?linkid=313941" data-linktype="external">App data sample</a> to see a comprehensive code example that shows basic types of app data and your options for storing and making it discoverable.</p>
+<p>&nbsp;</p>
+<h2 id="step-1-understand-the-windows-store-app-life-cycle">Step 1: Understand the Windows Store app life cycle</h2>
+<p>Before you can plan how your app will handle its data during a single app session or multiple app sessions, it's important to understand the end-to-end Windows Store app life cycle.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="images/dn263192.step_start(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="hh464925(v=win.10).html" data-linktype="relative-path">App lifecycle</a></p>
+<p>Learn about the life cycle of a Windows Store app, from the time it's deployed through its removal.</p></td>
+</tr>
+<tr class="even">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external"><strong>Guidelines for app suspend and resume</strong></a></p>
+<p>Get user-experience recommendations to help you design the suspend and resume behavior of your app.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="step-2-define-app-behavior-for-activation-suspend-and-resume-events">Step 2: Define app behavior for activation, suspend, and resume events</h2>
+<p>Define specific app behaviors for critical life-cycle events: app activation, suspension, and resume.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="hh465093(v=win.10).html" data-linktype="relative-path">How to activate an app</a></p>
+<p>Learn how to define the activation experience for your app.</p></td>
+</tr>
+<tr class="even">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="hh465115(v=win.10).html" data-linktype="relative-path">How to suspend an app</a></p>
+<p>Learn how to save important app data when the system suspends your app.</p></td>
+</tr>
+<tr class="odd">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="hh465110(v=win.10).html" data-linktype="relative-path">How to resume an app</a></p>
+<p>Learn how to refresh displayed content when the system resumes your app.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="step-3-identify-app-data-and-how-you-want-to-save-it">Step 3: Identify app data and how you want to save it</h2>
+<p>Learn about the different types of app data and your options for storing it. Understand the differences between local, roaming, and temporary app data storage so you can create a data experience that's perfect for your app and its users.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="jj553522(v=win.10).html" data-linktype="relative-path">App data</a></p>
+<p>Find out about the different types of app data and the different locations you can store it.</p></td>
+</tr>
+<tr class="even">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="hh464917(v=win.10).html" data-linktype="relative-path">Accessing app data with the Windows Runtime</a></p>
+<p>Learn about the local, roaming, and temporary data stores available to your app.</p></td>
+</tr>
+<tr class="odd">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/Dn369247" data-linktype="external">Guidelines for roaming app data</a></p>
+<p>Get user-experience recommendations to help you take best advantage of data roaming.</p></td>
+</tr>
+<tr class="even">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="hh700361(v=win.10).html" data-linktype="relative-path">Quickstart: Local app data</a></p>
+<p>Store and retrieve settings and files from the local app data store.</p></td>
+</tr>
+<tr class="odd">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="hh700362(v=win.10).html" data-linktype="relative-path">Quickstart: Roaming app data</a></p>
+<p>Store and retrieve settings and files from the roaming app data store.</p></td>
+</tr>
+<tr class="even">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="hh700363(v=win.10).html" data-linktype="relative-path">Quickstart: Temporary app data</a></p>
+<p>Store and retrieve settings and files from the temporary app data store.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="step-4-index-local-app-data-for-search">Step 4: Index local app data for search</h2>
+<p>Now that you've settled on your app's behavior and how to manage app data, it's time to make sure that all of the unique data provided by your app is discoverable via local search on a Windows&nbsp;8 PC.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="dn369249(v=win.10).html" data-linktype="relative-path">How to index app local data</a></p>
+<p>Find out how to make your local app data searchable.</p></td>
+</tr>
+<tr class="even">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="dn369250(v=win.10).html" data-linktype="relative-path">How to perform rich queries on app local data</a></p>
+<p>Learn how to search files in the app data store.</p></td>
+</tr>
+<tr class="odd">
+<td><img src="images/dn263192.step_regular(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="https://msdn.microsoft.com/en-us/library/JJ655410" data-linktype="external">Navigation model</a></p>
+<p>Understand how an app's navigation structure works with the app life cycle and data stores.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="step-5-wrap-it-up">Step 5: Wrap it up</h2>
+<p>Finally, confirm that your Windows Store app meets the primary Windows Store certification requirements. Make this part of your regular debugging and testing process to catch issues before you begin the Windows Store onboarding process.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="images/dn263192.step_storereq(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p><a href="hh694081(v=win.10).html" data-linktype="relative-path">Run the Windows App Certification Kit</a></p>
+<p>Recommended. This helps you make sure your app meets certification requirements. Run the Windows App Certification Kit whenever you add major functionality to your app.</p></td>
+</tr>
+<tr class="even">
+<td><img src="images/dn263192.step_stop(en-us,win.10).jpg" data-linktype="relative-path"></td>
+<td><p>You’re done! You’ve added important app state and data features to your Windows Store app to help create a reliably smooth user experience.</p></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h2 id="want-to-know-more">Want to know more?</h2>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh465427" data-linktype="external">Planning Windows Store apps</a></p>
+<p>Learn more about determining the experience you want to provide to your users.</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh465424" data-linktype="external">Index of UX Guidelines</a></p>
+<p>Browse the full list of user-experience guidelines.</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/en-us/library/Hh767284" data-linktype="external">Designing UX for apps</a></p>
+<p>Find out more about designing great user experiences.</p>
+</li>
+<li><p><a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Store app</a></p>
+<p>Follow this tutorial series if you're new to Windows Store app development and want to get started with your first app.</p>
+</li>
+<li><p><a href="dn263191(v=win.10).html" data-linktype="relative-path">Windows Store app UI, start to finish (XAML)</a></p>
+<p>Learn more about designing Windows Store app UI.</p>
+</li>
+<li><p><a href="br229583(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C# and Visual Basic</a> and <a href="hh700360(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C++</a></p>
+<p>Find lots more about creating Windows Store apps using C++, C#, or Visual Basic in general.</p>
+</li>
+</ul>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn369251(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn369251(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn369251(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

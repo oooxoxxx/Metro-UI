@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimize startup time - Minimize startup time (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Performance</span><span class="oa-sep">&rsaquo;</span><a href="hh750312(v=win.10).html">Performance</a><span class="oa-sep">&rsaquo;</span><a href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">Performance</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750312(v=win.10).html">Performance</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994633(v=win.10).html">General best practices for performance</a></li><li><a class="oa-a" href="dn391697(v=win.10).html">Plan for performance</a></li><li><a class="oa-a" href="hh465194(v=win.10).html">Best practices using JavaScript</a></li><li><a class="oa-a oa-ancestor" href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994635(v=win.10).html">Keep the UI thread responsive</a></li><li><a class="oa-a" href="hh994641(v=win.10).html">Optimize loading XAML</a></li><li><a class="oa-a" href="hh994638(v=win.10).html">Make animations smooth</a></li><li><a class="oa-a" href="hh994636(v=win.10).html">Keep your app fast when you use interop</a></li><li><a class="oa-a" href="hh994643(v=win.10).html">Improve garbage collection performance</a></li><li><a class="oa-a oa-current" href="hh994639(v=win.10).html" aria-current="page">Minimize startup time</a></li><li><a class="oa-a" href="hh994640(v=win.10).html">Minimize suspend/resume time</a></li><li><a class="oa-a" href="hh994634(v=win.10).html">Access the file system efficiently</a></li><li><a class="oa-a" href="hh994637(v=win.10).html">Load, store, and display large sets of data efficiently</a></li><li><a class="oa-a" href="dn465797(v=win.10).html">Update GridView and ListView items incrementally</a></li><li><a class="oa-a" href="dn465796(v=win.10).html">Improve GridView and ListView startup</a></li><li><a class="oa-a" href="hh994642(v=win.10).html">Optimize media resources</a></li><li><a class="oa-a" href="hh750311(v=win.10).html">Best practices for interop with Windows Runtime Components</a></li><li><a class="oa-a" href="hh771190(v=win.10).html">Best practices for your app's startup performance</a></li><li><a class="oa-a" href="dn391694(v=win.10).html">Tool: Visual Studio</a></li><li><a class="oa-a" href="dn391696(v=win.10).html">Tool: Windows Performance Toolkit</a></li></ul></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Minimize startup time (XAML)</h1>
+
+					<p>All but the simplest apps require a perceivable amount of time to load resources, parse XAML, set up data structures, and run logic at activation. Here we analyze the process of activation by breaking it into three phases. We also provide tips for reducing the time spent in each phase and techniques for making each phase of your Windows Store app using C++, C#, or Visual Basic for Windows&nbsp;8 more palatable to the user.</p>
+<p>The activation period is the time between when a user starts an app and the moment the app is functional. This is a critical time because it’s a user’s first impression of your app. They expect instant and continuous feedback from the system and apps. The system and the app are perceived to be broken or poorly designed when apps don't start quickly. Even worse, if an app takes too long to activate the Process Lifetime Manager (PLM) might kill it or the user might uninstall it.</p>
+<h2 id="improve-startup-perception">Improve startup perception</h2>
+<p>Let’s use a simple online game to identify each phase of startup and different techniques to give the user feedback throughout the process. For the game, an example of the first phase of activation is the time between when the user taps on the app’s tile and when the game starts running app code. During this time the system doesn’t have any content to display to the user to indicate that the correct app started. Providing a splash screen gives the system this very content. The game then informs the user that the first phase of activation has completed by replacing the static splash screen with its own UI when it begins running code.</p>
+<p>The second phase of activation encompasses creating and initializing structures critical for the app. If an app can quickly create its initial UI with the data available after the first phase of activation, the second phase is trivial and you can display the UI immediately. Otherwise we recommend that the app display a loading page while it is initialized.</p>
+<p>What the loading page looks like is up to you and can be as simple as displaying a progress bar or progress ring. The key action here is that the app indicates it is performing tasks before becoming responsive. In the case of the game, it would like to display its initial screen but that UI requires that some images and sounds be loaded from disk into memory. These tasks take a couple of seconds so the app reassures the user that it has not hung by replacing the splash screen with a loading page, which shows a simple animation related to the theme of the game.</p>
+<p>The third stage begins after the game has a minimal set of info to create an interactive UI, which replaces the loading page. At this point the only info available to the online game is the content that the app loaded from disk. The game can ship with enough content to create an interactive UI; but because it’s an online game it won’t be functional until it connects to the internet and downloads some additional info. Until it has all the info it needs to be functional, the user can interact with the UI and features that need additional data from the web should give some kind of feedback that content is still loading. It may take some time for an app to become fully functional, so it’s important that functionality be made available as soon as possible.</p>
+<p>Now that we identified the three stages of activation in the online game, let’s tie them to actual code.</p>
+<h3 id="phase-1">Phase 1</h3>
+<p>Before an app starts, it needs to tell the system what it wants to display as the splash screen. It does so by providing an image and background color to the SplashScreen element in an app’s manifest, as in the example. Windows displays this after the app begins activation.</p>
+<pre><code class="lang-xml">&lt;Package ...&gt;
+  ...
+  &lt;Applications&gt;
+    &lt;Application ...&gt;
+      &lt;VisualElements ...&gt;
+        ...
+        &lt;SplashScreen Image="Images\splashscreen.png" BackgroundColor="#000000" /&gt;
+        ...
+      &lt;/VisualElements&gt;
+    &lt;/Application&gt;
+  &lt;/Applications&gt;
+&lt;/Package&gt;
+</code></pre>
+<p>For more info, see <a href="hh973049(v=win.10).html" data-linktype="relative-path">Quickstart: Adding a splash screen</a>.</p>
+<p>Use the app’s constructor only to initialize data structures that are critical to the app. The constructor is called only the first time the app is run and not necessarily each time the app is activated. For example, the constructor isn't called for an app that has been run, placed in the background, and then activated via the search contract.</p>
+<h3 id="phase-2">Phase 2</h3>
+<p>There are a number of reasons for an app to be activated, each of which you may want to handle differently. You can override <a href="https://msdn.microsoft.com/en-us/library/BR242330" data-linktype="external"><strong>OnActivated</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Hh701797" data-linktype="external"><strong>OnCachedFileUpdaterActivated</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR242331" data-linktype="external"><strong>OnFileActivated</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Hh701799" data-linktype="external"><strong>OnFileOpenPickerActivated</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Hh701801" data-linktype="external"><strong>OnFileSavePickerActivated</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR242335" data-linktype="external"><strong>OnLaunched</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR242336" data-linktype="external"><strong>OnSearchActivated</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/Hh701806" data-linktype="external"><strong>OnShareTargetActivated</strong></a> methods to handle each reason of activation. One of the things that an app must do in these methods is create a UI, assign it to <a href="https://msdn.microsoft.com/en-us/library/BR209051" data-linktype="external"><strong>Window.Content</strong></a>, and then call <a href="https://msdn.microsoft.com/en-us/library/BR209046" data-linktype="external"><strong>Window.Activate</strong></a>. At this point the splash screen is replaced by the UI that the app created. This visual could either be loading screen or the app's actual UI if enough info is available at activation to create it.</p>
+<pre><code class="lang-csharp">public partial class App : Application
+{
+    // A handler for regular activation.
+    async protected override void OnLaunched(LaunchActivatedEventArgs args)
+    {
+        base.OnLaunched(args);
+
+        // Asynchronously restore state based on generic launch.
+
+        // Create the ExtendedSplash screen which serves as a loading page while the
+        // reader downloads the section information.
+        ExtendedSplash eSplash = new ExtendedSplash();
+
+        // Set the content of the window to the extended splash screen.
+        Window.Current.Content = eSplash;
+
+        // Notify the Window that the process of activation is completed
+        Window.Current.Activate();
+    }
+
+    // a different handler for activation via the search contract
+    async protected override void OnSearchActivated(SearchActivatedEventArgs args)
+    {
+        base.OnSearchActivated(args);
+
+        // Do an asynchronous restore based on Search activation
+
+        // the rest of the code is the same as the OnLaunched method
+    }
+}
+
+
+partial class ExtendedSplash : Page
+{
+    // This is the UIELement that's the game's home page.
+    private GameHomePage homePage;
+
+    public ExtendedSplash()
+    {
+        InitializeComponent();
+        homePage = new GameHomePage();
+    }
+
+    // Shown for demonstration purposes only.
+    // This is typically autogenerated by Visual Studio.
+    private void InitializeComponent()
+    {
+    }
+}
+</code></pre>
+<pre><code>Partial Public Class App
+    Inherits Application
+
+    ' A handler for regular activation.
+    Protected Overrides Async Sub OnLaunched(ByVal args As LaunchActivatedEventArgs)
+        MyBase.OnLaunched(args)
+
+        ' Asynchronously restore state based on generic launch.
+
+        ' Create the ExtendedSplash screen which serves as a loading page while the
+        ' reader downloads the section information.
+        Dim eSplash As New ExtendedSplash()
+
+        ' Set the content of the window to the extended splash screen.
+        Window.Current.Content = eSplash
+
+        ' Notify the Window that the process of activation is completed
+        Window.Current.Activate()
+    End Sub
+
+    ' a different handler for activation via the search contract
+    Protected Overrides Async Sub OnSearchActivated(ByVal args As SearchActivatedEventArgs)
+        MyBase.OnSearchActivated(args)
+
+        ' Do an asynchronous restore based on Search activation
+
+        ' the rest of the code is the same as the OnLaunched method
+    End Sub
+End Class
+
+
+Partial Friend Class ExtendedSplash
+    Inherits Page
+
+    Public Sub New()
+        InitializeComponent()
+
+        ' Downloading the data necessary for 
+        ' initial UI on a background thread.
+        Task.Run(Sub() DownloadData())
+    End Sub
+
+    Private Sub DownloadData()
+        ' Download data to populate the initial UI.
+
+        ' Create the first page. 
+        Dim firstPage As New MainPage()
+
+        ' Add the data just downloaded to the first page
+
+        ' Replace the loading page, which is currently 
+        ' set as the window’s content, with the initial UI for the app
+        Window.Current.Content = firstPage
+    End Sub
+
+    ' Shown for demonstration purposes only.
+    ' This is typically autogenerated by Visual Studio.
+    Private Sub InitializeComponent()
+    End Sub
+
+End Class 
+</code></pre>
+<p>Apps that display a loading page in the activation handler begin work to create the UI in the background. After that element has been created, its <a href="https://msdn.microsoft.com/en-us/library/BR208723" data-linktype="external"><strong>FrameworkElement.Loaded</strong></a> event occurs. In the event handler you replace the window's content, which is currently the loading screen, with the newly created home page.</p>
+<p>It’s critical that an app with an extended initialization period show a loading page. Aside from providing the sure feedback about the activation process, the process will be terminated if <a href="https://msdn.microsoft.com/en-us/library/BR209046" data-linktype="external"><strong>Window.Activate</strong></a> is not called within 15 seconds of the start of the activation process.</p>
+<pre><code class="lang-csharp">partial class GameHomePage : Page
+{
+    public GameHomePage()
+    {
+        InitializeComponent();
+
+        // add a handler to be called when the home page has been loaded
+        this.Loaded += ReaderHomePageLoaded;
+
+        // load the minimal amount of image and sound data from disk necessary to create the home page.        
+    }
+
+    void ReaderHomePageLoaded(object sender, RoutedEventArgs e)
+    {
+        // set the content of the window to the home page now that it’s ready to be displayed.
+        Window.Current.Content = this;
+    }
+
+    // Shown for demonstration purposes only.
+    // This is typically autogenerated by Visual Studio.
+    private void InitializeComponent()
+    {
+    }
+}
+</code></pre>
+<pre><code>Partial Friend Class GameHomePage
+    Inherits Page
+
+    Public Sub New()
+        InitializeComponent()
+
+        ' add a handler to be called when the home page has been loaded
+        AddHandler Me.Loaded, AddressOf ReaderHomePageLoaded
+
+        ' load the minimal amount of image and sound data from disk necessary to create the home page.        
+    End Sub
+
+    Private Sub ReaderHomePageLoaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        ' set the content of the window to the home page now that it’s ready to be displayed.
+        Window.Current.Content = Me
+    End Sub
+
+    ' Shown for demonstration purposes only.
+    ' This is typically autogenerated by Visual Studio.
+    Private Sub InitializeComponent()
+    End Sub
+End Class
+</code></pre>
+<p>For an example of using extended splash screens, see <a href="https://go.microsoft.com/fwlink/p/?linkid=234889" data-linktype="external">Splash screen sample</a>.</p>
+<h3 id="phase-3">Phase 3</h3>
+<p>Just because the app displayed the UI doesn't mean it is completely ready for use. In the case of our game, the UI is displayed with placeholders for features that require data from the internet. At this point the game downloads the additional data needed to make the app fully functional and progressively enables features as data is acquired.</p>
+<p>Sometimes much of the content needed for activation can be packaged with the app. Such is the case with a simple game. This makes the activation process quite simple. But many programs (such as news readers and photo viewers) must pull info from the web to become functional. This data can be large and take a fair amount of time to download. How the app gets this data during the activation process can have a huge impact on the perceived performance of an app.</p>
+<p>You could display a loading page, or worse, a splash screen, for minutes if an app tried to download an entire data set it needs for functionality in phase one or two of activation. This makes an app look like it’s hung or cause it to be terminated by the system. We recommend that an app download the minimal amount of data to show an interactive UI with placeholder elements in phase 2 and then progressively load data, which replaces the placeholder elements, in phase 3. For more info on dealing with data, see the section on efficiently loading, storing, and displaying data.</p>
+<p>How exactly an app reacts to each phase of startup is completely up to you, but providing the user as much feedback as possible (splash screen, loading screen, UI while data loads) makes the user feel as though an app, and the system as a whole, are fast.</p>
+<h2 id="minimize-managed-assemblies-in-the-startup-path">Minimize managed assemblies in the startup path</h2>
+<p>Reusable code often comes in the form of modules (DLLs) included in a project. Loading these modules requires accessing the disk, and as you can imagine, the cost of doing so can add up. This has the greatest impact on cold startup, but it can have an impact on warm startup, too. In the case of C# and Visual Basic, the CLR tries to delay that cost as much as possible by loading assemblies on demand. That is, the CLR doesn’t load a module until an executed method references it. So, reference only assemblies that are necessary to the launch of your app in startup code so that the CLR doesn’t load unnecessary modules. If you have unused code paths in your startup path that have unnecessary references, you can move these code paths to other methods to avoid the unnecessary loads.</p>
+<p>Another way to reduce module loads is to combine your app modules. Loading one large assembly typically takes less time than loading two small ones. This is not always possible, and you should combine modules only if it doesn't make a material difference to developer productivity or code reusability. You can use tools such as <a href="https://go.microsoft.com/fwlink/p/?linkid=251609" data-linktype="external">PerfView</a> or the <a href="https://msdn.microsoft.com/en-us/library/Ff191077" data-linktype="external">Windows Performance Analyzer (WPA)</a> to find out what modules are loaded on startup.</p>
+<h2 id="make-smart-web-requests">Make smart web requests</h2>
+<p>You can dramatically improve the loading time of an app by packaging its contents locally, including XAML, images, and any other files important to the app. Disk operations are faster than network operations. If an app needs a particular file at initialization, you can reduce the overall startup time by loading it from disk instead of retrieving it from a remote server.</p>
+<h2 id="measure-startup-time-with-and-without-ngen">Measure startup time with and without NGEN</h2>
+<p>An app written in C# or Visual Basic has different startup performance at first install and at steady state. When your app is first installed onto a user’s machine, it is executed using the CLR’s just-in-time (JIT) compiler. This means that the first time a method is executed it has to wait to be compiled. Later, a pre-compilation service (NGEN) pre-compiles all of the modules that have been loaded on a user’s machine. This typically runs within 24 hours of installation, but it could take longer depending on the usage patterns of the machine. After this service has run most methods no longer need to be JIT compiled, and your app benefits from improved startup performance. There can still be some methods that need to be JIT compiled at runtime, but there will be many fewer after the NGEN service has run.</p>
+<p>If you want to measure the startup performance of your app, then measure with both JIT and NGEN. You can run the NGEN task using Task Scheduler by entering the following at the command line:</p>
+<pre><code>schTasks /run /Tn "\Microsoft\Windows\.NET Framework\.NET Framework NGEN v4.0.30319
+</code></pre>
+<p>This pre-compiles any apps that ran at least once and are missing NGEN images, and may take a long time the first time it is run.</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994639(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994639(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh994639(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

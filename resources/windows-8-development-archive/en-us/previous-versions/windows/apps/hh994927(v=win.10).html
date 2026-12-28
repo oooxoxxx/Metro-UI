@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to activate an app - How to activate an app (DirectX and C++) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><span>How tos (DirectX)</span><span class="oa-sep">&rsaquo;</span><a href="jj262109(v=win.10).html">How tos (DirectX)</a><span class="oa-sep">&rsaquo;</span><a href="hh994930(v=win.10).html">Launching and resuming apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-ancestor oa-nolink">How tos (DirectX)</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="jj262109(v=win.10).html">How tos (DirectX)</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994923(v=win.10).html">Developing for feature levels</a></li><li><a class="oa-a" href="hh994935(v=win.10).html">Writing code for Windows Store apps</a></li><li><a class="oa-a" href="hh994920(v=win.10).html">Creating a UI</a></li><li><a class="oa-a" href="hh994932(v=win.10).html">Responding to user interaction</a></li><li><a class="oa-a oa-ancestor" href="hh994930(v=win.10).html">Launching and resuming apps</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="hh994927(v=win.10).html" aria-current="page">How to activate an app</a></li><li><a class="oa-a" href="hh994929(v=win.10).html">How to suspend an app</a></li><li><a class="oa-a" href="hh994928(v=win.10).html">How to resume an app</a></li></ul></li><li><a class="oa-a" href="jj852088(v=win.10).html">Direct2D printing from apps</a></li></ul></li></ul></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to activate an app (DirectX and C++)</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>This topic shows how to define the activation experience for a Windows Runtime app using DirectX with C++.</p>
+<h2 id="register-the-app-activation-event-handler">Register the app activation event handler</h2>
+<p>First, register to handle the <a href="https://msdn.microsoft.com/library/br225018" data-linktype="external"><strong>CoreApplicationView::Activated</strong></a> event, which is raised when your app is started and initialized by the operating system.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;For Windows Phone Store apps, this method is called each time the user launches the app from Start tile or app list, even when the app is currently suspended. Apps should check the activation parameters and decide whether to resume the previous experience or present a new screen when launched with new parameters.</p>
+<p>Add this code to your implementation of the <a href="https://msdn.microsoft.com/library/hh700495" data-linktype="external"><strong>IFrameworkView::Initialize</strong></a> method of your view provider (named <strong>MyViewProvider</strong> in the example):</p>
+<pre><code class="lang-cpp">using namespace concurrency;
+using namespace Windows::ApplicationModel;
+using namespace Windows::ApplicationModel::Activation;
+using namespace Windows::ApplicationModel::Core;
+using namespace Windows::UI::Core;
+using namespace Windows::UI::ViewManagement;
+
+MyViewProvider::MyViewProvider() :
+    // class fields
+    // ...
+    bool m_visible;
+    bool m_windowsClosed;
+{
+
+}
+
+void MyViewProvider::Initialize(
+    _In_ CoreApplicationView^ applicationView
+    )
+{
+
+   // ...
+
+    applicationView-&gt;Activated +=
+        ref new TypedEventHandler&lt;CoreApplicationView^, IActivatedEventArgs^&gt;(this, &amp;DirectXApp::OnActivated);
+
+   // ...
+
+}
+</code></pre>
+<h2 id="activate-the-corewindow-instance-for-the-app">Activate the CoreWindow instance for the app</h2>
+<p>When your app starts, you must obtain a reference to the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> for your app. <strong>CoreWindow</strong> contains the window event message dispatcher that your app uses to process window events. Obtain this reference in your callback for the app activation event by calling <a href="https://msdn.microsoft.com/library/hh701589" data-linktype="external"><strong>CoreWindow::GetForCurrentThread</strong></a>. Once you have obtained this reference, do the following:</p>
+<ul>
+<li>Create and attach an event handler for the main app window activation event, <a href="https://msdn.microsoft.com/library/br208255" data-linktype="external"><strong>CoreWindow::Activated</strong></a>. This event is fired when the main app window gains or loses focus.</li>
+<li>Activate the main app window by calling <a href="https://msdn.microsoft.com/library/br208254" data-linktype="external"><strong>CoreWindow::Activate</strong></a>.</li>
+</ul>
+<!-- end list -->
+<pre><code class="lang-cpp">void MyViewProvider::OnActivated(
+    _In_ CoreApplicationView^ /* applicationView */,
+    _In_ IActivatedEventArgs^ /* args */
+    )
+{
+    CoreWindow::GetForCurrentThread()-&gt;Activated +=
+        ref new TypedEventHandler&lt;CoreWindow^, WindowActivatedEventArgs^&gt;(this, &amp;MyViewProvider::OnWindowActivationChanged);
+    CoreWindow::GetForCurrentThread()-&gt;Activate();
+}
+</code></pre>
+<h2 id="handle-any-changes-to-the-main-app-window-state">Handle any changes to the main app window state</h2>
+<p>Now, implement a method to handle any changes in the state of main app window (<a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a>). In the following sample, you handle:</p>
+<ul>
+<li><a href="https://msdn.microsoft.com/library/br208226" data-linktype="external"><strong>CoreWindowActivationState::Deactivated</strong></a>—the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> has lost focus. Your app can move to background processing behaviors.</li>
+<li><a href="https://msdn.microsoft.com/library/br208226" data-linktype="external"><strong>CoreWindowActivationState::CodeActivated</strong></a> and <strong>CoreWindowActivationState::PointerActivated</strong>—the <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> has gained focus from either a call to <a href="https://msdn.microsoft.com/library/br208254" data-linktype="external"><strong>CoreWindow::Activate</strong></a> or user pointer interaction, respectively. Your app can start or resume foreground processing behaviors.</li>
+</ul>
+<p>The complete set of <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a> states are enumerated in <a href="https://msdn.microsoft.com/library/br208226" data-linktype="external"><strong>CoreWindowActivationState</strong></a>.</p>
+<pre><code class="lang-cpp">void MyViewProvider::OnWindowActivationChanged(
+    _In_ Windows::UI::Core::CoreWindow^ /* sender */,
+    _In_ Windows::UI::Core::WindowActivatedEventArgs^ args
+    )
+{
+    if (args-&gt;WindowActivationState == CoreWindowActivationState::Deactivated)
+    {
+        // CoreWindow does not have focus
+    }
+    else if (args-&gt;WindowActivationState == CoreWindowActivationState::CodeActivated
+        || args-&gt;WindowActivationState == CoreWindowActivationState::PointerActivated)
+    {
+        // CoreWindow has focus
+    }
+}
+</code></pre>
+<h2 id="start-processing-event-message-for-the-main-app-window">Start processing event message for the main app window</h2>
+<p>Your callbacks occur as event messages processed by the <a href="https://msdn.microsoft.com/en-us/library/BR208211" data-linktype="external"><strong>CoreDispatcher</strong></a> for the app's <a href="https://msdn.microsoft.com/library/br208225" data-linktype="external"><strong>CoreWindow</strong></a>. This callback will not be invoked if you do not call <a href="https://msdn.microsoft.com/en-us/library/BR208215" data-linktype="external"><strong>CoreDispatcher::ProcessEvents</strong></a> from your app's main loop (implemented in the <a href="https://msdn.microsoft.com/library/hh700505" data-linktype="external"><strong>IFrameworkView::Run</strong></a> method of your view provider).</p>
+<pre><code>// m_visible and m_windowsClose are class-level bool variables on MyViewProvider.
+
+// ...
+
+void MyViewProvider::Run()
+{
+    // your app's main loop!
+    while (!m_windowClosed) // the app window is NOT closed
+    {
+        if (m_visible) // and if the app window is visible
+        {
+            CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(
+                                                           CoreProcessEventsOption::ProcessAllIfPresent
+                                                           );
+        }
+        else 
+        {
+            CoreWindow::GetForCurrentThread()-&gt;Dispatcher-&gt;ProcessEvents(
+                                                           CoreProcessEventsOption::ProcessOneAndAllPending
+                                                           );
+        }
+    }
+}
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="hh994929(v=win.10).html" data-linktype="relative-path">How to suspend an app (DirectX and C++)</a></p>
+<p><a href="hh994928(v=win.10).html" data-linktype="relative-path">How to resume an app (DirectX and C++)</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465088" data-linktype="external">Guidelines for app suspend and resume</a></p>
+<p><a href="hh464925(v=win.10).html" data-linktype="relative-path">Application lifecycle (Store apps)</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994927(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh994927(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh994927(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

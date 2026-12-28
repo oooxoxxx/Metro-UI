@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store age ratings - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Content-restriction ratings</span><span class="oa-sep">&rsaquo;</span><a href="dn481554(v=win.10).html">Content-restriction ratings</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Tiles, badges, and notifications</span></li><li><span class="oa-a oa-nolink">Testing your app for accessibility (Windows Phone)</span></li><li><span class="oa-a oa-ancestor oa-nolink">Content-restriction ratings</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="dn481554(v=win.10).html">Content-restriction ratings</a><ul class="oa-lvl"><li><a class="oa-a" href="dn481558(v=win.10).html">Using content ratings</a></li><li><a class="oa-a oa-current" href="dn481556(v=win.10).html" aria-current="page">Store age ratings</a></li><li><a class="oa-a" href="dn481557(v=win.10).html">Supported content-rating boards</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Store age ratings</h1>
+<p>[ This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a> ]</p>
+<p>To select a suitable Store age rating for a piece of content, follow the guidance here.</p>
+<p><strong>Important</strong>&nbsp;&nbsp;This topic refers specifically to the <a href="https://msdn.microsoft.com/en-us/library/Dn265013" data-linktype="external"><strong>ContentRestrictions</strong></a> API. For info about the age rating process used when submitting apps to the Windows Store, see <a href="https://msdn.microsoft.com/en-us/library/Mt148562" data-linktype="external">Age ratings</a>.</p>
+<p>&nbsp;</p>
+<p>You can provide Store age ratings for content of any supported content category (<strong>game</strong>, <strong>application</strong>, <strong>movie</strong>, <strong>tv</strong>, <strong>music</strong>, <strong>general</strong>) if the age suitability of the content is known and if one of the following is true:</p>
+<ul>
+<li>The region doesn’t have a third-party rating board for the content’s category.</li>
+<li>The content doesn’t have the region’s third-party rating for the content’s category.</li>
+</ul>
+<p>For Windows Store apps, the Store age ratings you use with the <a href="https://msdn.microsoft.com/en-us/library/Dn265013" data-linktype="external"><strong>ContentRestrictions</strong></a> API should correspond to the appropriate age rating as described in Store age-rating definitions.</p>
+<p>To determine Store age ratings for other content categories, see Store age-rating definitions, and apply these rules:</p>
+<ul>
+<li><p>If the content doesn’t have any third-party ratings, review the Store age-rating definitions and select the rating that most closely reflects the age suitability of the content.</p>
+</li>
+<li><p>If the content has a third-party rating, select the Store age rating that is equal to the age suitability of the existing third-party rating. If such a Store age rating doesn’t exist, select the lowest Store age rating that is higher than the age suitability of the existing third-party rating.</p>
+<p>For example, if a movie has a <a href="http://www.bbfc.co.uk/" data-linktype="external">British Board of Film Classification</a> (BBFC) rating of 12, select a Store age rating of <strong>12+</strong>. If a movie has a BBFC rating of 15, select a Store age rating of <strong>16+</strong>. If content has multiple third-party ratings, you must assign the Store age rating that corresponds to the oldest audience. For more details about how to determine the age suitability of the third-party ratings, see the <a href="dn481558(v=win.10).html" data-linktype="relative-path"><strong>ageRatings object</strong></a>.</p>
+</li>
+<li><p>If the content’s resulting Store age rating is <strong>18+</strong>, don't provide any Store age rating for the content.</p>
+</li>
+</ul>
+<h3 id="store-age-rating-definitions">Store age-rating definitions</h3>
+<p><strong>Note</strong>&nbsp;&nbsp;The descriptions provided below do not correspond exactly to the age ratings used by the Windows Store. See <a href="https://msdn.microsoft.com/en-us/library/Mt148562" data-linktype="external">Age ratings</a> for more info on the process of rating your app in the Windows Store.</p>
+<p>&nbsp;</p>
+<ul>
+<li><p><strong>3+</strong></p>
+<p>Suitable for young children. These apps and content can contain minimal comic violence in non-realistic, cartoon form. The characters depicted in the app aren't similar to, or associated with, real people. There should be no content that might frighten young children, and they don’t contain any profanity, nudity, or reference to sexual activity. These apps don't include features that can access content or functionality unsuitable for young children, such as the uncontrolled sharing of info online.</p>
+</li>
+<li><p><strong>7+</strong></p>
+<p>Suitable for ages 7 and older. These apps and content are similar to the ones with the 3+ age rating. However, they can include content that might frighten younger children and can contain partial nudity, as long as the nudity doesn't suggest or show sexual activity. These apps don't include features that can access content or functionality unsuitable for young children, such as the uncontrolled sharing of info online.</p>
+</li>
+<li><p><strong>12+</strong></p>
+<p>Suitable for ages 12 and older. These apps and content can contain more nudity than the ones with the 7+ age rating, as long as the nudity doesn’t suggest or show sexual activity. They can include slightly graphic violence toward non-realistic characters, and non-graphic violence toward realistic human or animal characters. These apps and content can also include more profanity than is allowed in a 7+ app, but the profanity can’t be sexual in nature. These apps can include features that allow for uncontrolled access to online social networks, or the sharing of personal info with third parties, including other gamers and online acquaintances.</p>
+</li>
+<li><p><strong>16+</strong></p>
+<p>Suitable for ages 16 and older. These apps and content can depict realistic violence with minimal blood and can depict mild sexual activity. They can also contain drug, alcohol, and tobacco use and criminal activities, and more profanity than would be allowed in a 12+ app and content. These apps can include features that allow for uncontrolled access to online social networks, or the sharing of personal info with third parties, including other gamers and online acquaintances.</p>
+</li>
+<li><p><strong>18+</strong></p>
+<p>Suitable for adult-only audiences. These apps and content may include prolonged scenes of intense depictions of gross violence, and graphic sexual content.</p>
+</li>
+</ul>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="dn481558(v=win.10).html" data-linktype="relative-path">Using content ratings</a></p>
+<p><a href="dn481557(v=win.10).html" data-linktype="relative-path">Supported content-rating boards</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Dn265013" data-linktype="external"><strong>ContentRestrictions</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/ms711750" data-linktype="external">Family Safety</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn481556(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn481556(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/dn481556(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

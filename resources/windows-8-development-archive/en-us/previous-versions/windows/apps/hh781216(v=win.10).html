@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessing the file system efficiently - Accessing the file system efficiently (HTML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>Performance</span><span class="oa-sep">&rsaquo;</span><a href="hh750312(v=win.10).html">Performance</a><span class="oa-sep">&rsaquo;</span><a href="hh465194(v=win.10).html">Best practices using JavaScript</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-ancestor oa-nolink">Performance</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh750312(v=win.10).html">Performance</a><ul class="oa-lvl"><li><a class="oa-a" href="hh994633(v=win.10).html">General best practices for performance</a></li><li><a class="oa-a" href="dn391697(v=win.10).html">Plan for performance</a></li><li><a class="oa-a oa-ancestor" href="hh465194(v=win.10).html">Best practices using JavaScript</a><ul class="oa-lvl"><li><a class="oa-a" href="hh781223(v=win.10).html">The platform</a></li><li><a class="oa-a" href="hh849088(v=win.10).html">Reducing your app's loading time</a></li><li><a class="oa-a" href="hh781217(v=win.10).html">Executing code</a></li><li><a class="oa-a" href="hh781221(v=win.10).html">Optimizing your app's lifecycle</a></li><li><a class="oa-a" href="hh781219(v=win.10).html">Writing efficient JavaScript</a></li><li><a class="oa-a" href="hh781225(v=win.10).html">Working with state efficiently</a></li><li><a class="oa-a oa-current" href="hh781216(v=win.10).html" aria-current="page">Accessing the file system efficiently</a></li><li><a class="oa-a" href="hh781220(v=win.10).html">Managing layout efficiently</a></li><li><a class="oa-a" href="hh848311(v=win.10).html">Audio and video performance</a></li><li><a class="oa-a" href="hh849087(v=win.10).html">Animating</a></li><li><a class="oa-a" href="hh781218(v=win.10).html">Handling user input</a></li><li><a class="oa-a" href="hh781224(v=win.10).html">Using ListView</a></li><li><a class="oa-a" href="jj553524(v=win.10).html">Performance Analyzer for Windows Runtime apps using JavaScript</a></li><li><a class="oa-a" href="dn391693(v=win.10).html">Tool: Visual Studio</a></li><li><a class="oa-a" href="dn391695(v=win.10).html">Tool: Windows Performance Toolkit</a></li></ul></li><li><a class="oa-a" href="hh750313(v=win.10).html">Best practices using C++, C#, and Visual Basic</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Accessing the file system efficiently (HTML)</h1>
+
+					<p>The file system and media files are an important part of most apps, and also one of the most common sources of performance issues. Accessing media files can be expensive, because it takes memory and CPU cycles to store and decode or display the media. Learn how to improve the performance of your app when working with media files.</p>
+<h2 id="use-thumbnails-for-quick-rendering">Use thumbnails for quick rendering</h2>
+<p>Instead of scaling down a large version of an image to display as a thumbnail, use the Windows Runtime thumbnail APIs. Scaling down a full-size image is inefficient because the app must read and decode the full-size image and then spend additional time scaling it. The Windows Runtime provides a set of APIs backed by an efficient cache to allow the app to quickly get a smaller version of an image to use for a thumbnail. Using these APIs can improve code execution times by a few seconds and improve the visual quality of the thumbnail. Because these APIs cache the thumbnails, they can speed up subsequent launches of your app.</p>
+<p>This example prompts the user for an image and then displays the image.</p>
+<pre><code class="lang-javascript">// Pick an image file
+picker.pickSingleFileAsync()
+.then(function (file) {
+  var imgTag = document.getElementById("imageTag");
+  imgTag.src = URL.createObjectURL(file, false);
+});
+</code></pre>
+<p>The previous example works well when you want to render the image at, or near, its full size, but it's inefficient for displaying a thumbnail view of the image. The thumbnail APIs return a thumbnail version of the image that the app can decode and display much faster than the full-sized image. The next example uses the <a href="https://msdn.microsoft.com/library/br227210" data-linktype="external"><strong>getThumbnailAsync</strong></a> method to retrieve the image and create a thumbnail based on it.</p>
+<pre><code class="lang-javascript">// Pick an image file
+picker.pickSingleFileAsync()
+.then(function (file) {
+  var properties = Windows.Storage.FileProperties.ThumbnailMode;
+  return file.getThumbnailAsync(properties.singleItem, 1024);
+})
+.then(function (thumb) {
+  var imgTag = document.getElementById("imageTag");
+  imgTag.src = URL.createObjectURL(thumb, false);
+});
+</code></pre>
+<h2 id="use-the-right-thumbnail-size">Use the right thumbnail size</h2>
+<p>The system caches thumbnails at several different sizes. To improve performance and image quality, display thumbnails at one of their cached sizes so the app doesn't have to resize it. Here are the thumbnail sizes (in pixels) for the <a href="https://msdn.microsoft.com/library/br207809" data-linktype="external"><strong>SingleItem</strong></a> and <strong>PicturesView</strong> thumbnail modes:</p>
+<ul>
+<li><p><a href="https://msdn.microsoft.com/library/br207809" data-linktype="external"><strong>ThumbnailMode.SingleItem</strong></a>:</p>
+<p>16, 32, 48, 96, 256, 1024</p>
+</li>
+<li><p><a href="https://msdn.microsoft.com/library/br207809" data-linktype="external"><strong>ThumbnailMode.PicturesView</strong></a> (recommended for gallery apps):</p>
+<p>190, 266, 342, 532, 1026</p>
+</li>
+</ul>
+<h2 id="batch-requests-for-multiple-file-property-reads">Batch requests for multiple file property reads</h2>
+<p>When you want to access a large collection of files and you want to access property values other than the typical <a href="https://msdn.microsoft.com/library/br227220" data-linktype="external"><strong>name</strong></a>, <a href="https://msdn.microsoft.com/library/br227204" data-linktype="external"><strong>fileType</strong></a>, and <a href="https://msdn.microsoft.com/library/br227224" data-linktype="external"><strong>path</strong></a> properties, access them through the <a href="https://msdn.microsoft.com/en-us/library/BR207676" data-linktype="external"><strong>Windows.Storage.BulkAccess</strong></a> APIs. Using the <strong>Windows.Storage.BulkAccess</strong> can reduce read times by a few hundred milliseconds when processing a lot of files.</p>
+<p>The <a href="https://msdn.microsoft.com/en-us/library/BR207676" data-linktype="external"><strong>Windows.Storage.BulkAccess</strong></a> APIs combine multiple file operations into a single operation, making it faster to access multiple files and file properties. The <strong>Windows.Storage.BulkAccess</strong> APIs can dramatically improve the performance of apps that display a collection of items obtained from the file system, such as a collection of images.</p>
+<p>The next set of examples shows a few ways to access multiple files.</p>
+<p>The first example uses <a href="https://msdn.microsoft.com/library/br227273" data-linktype="external"><strong>Windows.Storage.StorageFolder.getFilesAsync</strong></a> to retrieve the name info for a set of files. This approach provides good performance, because the example accesses only the <a href="https://msdn.microsoft.com/library/br227220" data-linktype="external"><strong>name</strong></a> property.</p>
+<pre><code class="lang-javascript">var library = Windows.Storage.KnownFolders.picturesLibrary;
+library.getFilesAsync(Windows.Storage.Search.CommonFileQuery.orderByDate, start, page)
+.then(function (files) {
+    var count = files.length;
+    for (var i = 0; i &lt; count; i++) {
+        // The name property comes with every file
+        console.log(files[i].name);
+    }
+});
+</code></pre>
+<p>The second example uses <a href="https://msdn.microsoft.com/library/br227273" data-linktype="external"><strong>Windows.Storage.StorageFolder.getFilesAsync</strong></a> and then retrieves the image properties for each file. This approach provides poor performance.</p>
+<pre><code class="lang-javascript">// Do not use: inefficient code. 
+var library = Windows.Storage.KnownFolders.picturesLibrary;
+library.getFilesAsync(Windows.Storage.Search.CommonFileQuery.orderByDate, start, page)
+.then(function (files) {
+    var count = files.length;
+    for (var i = 0; i &lt; count; i++) {
+        // The dateTaken property is image specific and needs to be specially requested
+        files[i].properties.getImagePropertiesAsync().then(function (props) {
+            console.log(file.name + " - " + props.dateTaken);
+        });
+    });
+});
+
+</code></pre>
+<p>The third example uses <a href="https://msdn.microsoft.com/en-us/library/BR207618" data-linktype="external"><strong>Windows.Storage.BulkAccess.FileInformationFactory.getFilesAsync</strong></a> to obtain image property info about a set of files. This approach provides much better performance than the previous example.</p>
+<pre><code class="lang-javascript">var library = Windows.Storage.KnownFolders.picturesLibrary;
+var query = library.createFileQuery(Windows.Storage.Search.CommonFileQuery.orderByDate);
+var delayLoad = true; // Depends on if/when/how fast you want your thumbnails
+var access = new Windows.Storage.BulkAccess.FileInformationFactory(
+    query, Windows.Storage.FileProperties.ThumbnailMode.picturesView,
+    Math.max(app.settings.itemHeight, app.settings.itemWidth),
+    Windows.Storage.FileProperties.ThumbnailOptions.returnOnlyIfCached,
+    delayLoad);
+access.getFilesAsync(start, page).then(function (files) {
+    var count = files.length;
+    for (var i = 0; i &lt; count; i++) {
+        console.log(files[i].name + " - " + files[i].imageProperties.dateTaken);
+        // The more 'extra' properties you're accessing, the better the perf gains
+    }
+});
+</code></pre>
+<p>If you're performing multiple operations on <a href="https://msdn.microsoft.com/library/br227346" data-linktype="external"><strong>Windows.Storage</strong></a> objects such as <a href="https://msdn.microsoft.com/library/br241621" data-linktype="external"><strong>Windows.Storage.ApplicationData.Current.LocalFolder</strong></a>, create a local variable to reference that storage source so that you don't recreate intermediate objects each time you access it.</p>
+<p>Given the expensive cost of reading files, avoid reading files while the app is launching. Instead, enumerate the library after the app launches and consider caching the results if they are needed for each launch.</p>
+<h2 id="release-media-and-streams-when-youre-done">Release media and streams when you're done</h2>
+<p>Media files are some of the most common and expensive resources apps typically use. Because media file resources can greatly increase the size of your app's memory footprint, it's important to release the handle to media as soon as the app is finished using it. Releasing media streams that are unused can significantly reduce the memory footprint of your app and help it avoid getting terminated when it's suspended.</p>
+<p>For example, if your app is using a <a href="https://msdn.microsoft.com/en-us/library/Hh453178" data-linktype="external"><strong>Blob</strong></a>, be sure to call <a href="https://msdn.microsoft.com/en-us/library/Hh441186" data-linktype="external"><strong>URL.revokeObjectURL</strong></a> to revoke the URL for the <strong>Blob</strong> which releases the reference to the underlying stream.</p>
+<p>If your app is working with a <a href="https://msdn.microsoft.com/library/br241747" data-linktype="external"><strong>RandomAccessStream</strong></a> or an <a href="https://msdn.microsoft.com/library/br241718" data-linktype="external"><strong>IInputStream</strong></a> object, be sure to call the close method on the object when your app has finished using it, to release the underlying object.</p>
+<h2 id="revoke-all-urls-created-with-urlcreateobjecturl-to-avoid-memory-leaks">Revoke all URLs created with URL.createObjectURL to avoid memory leaks</h2>
+<p>A common way to load media for an <a href="https://msdn.microsoft.com/en-us/library/Hh441227" data-linktype="external"><strong>audio</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Hh465962" data-linktype="external"><strong>video</strong></a>, or <a href="https://msdn.microsoft.com/en-us/library/Hh466114" data-linktype="external"><strong>img</strong></a> element is to use the <a href="https://msdn.microsoft.com/en-us/library/Hh453196" data-linktype="external"><strong>URL.createObjectURL</strong></a> method to create a URL it can use. When you use this method, it tells the system to keep an internal reference to your media (which might be a <a href="https://msdn.microsoft.com/en-us/library/Hh453178" data-linktype="external"><strong>Blob</strong></a>, a <a href="https://msdn.microsoft.com/en-us/library/Hh453204" data-linktype="external"><strong>File</strong></a>, or a <a href="https://msdn.microsoft.com/library/br227171" data-linktype="external"><strong>StorageFile</strong></a>). The system uses this internal reference to stream the object to the appropriate element. But the system doesn't know when the data is need, so it keeps the internal reference until you tell it to release. It's easy to accidently retain unnecessary internal references, which can consume large amounts of memory.</p>
+<p>There are two ways to release your objects:</p>
+<ul>
+<li><p>You can revoke the URL explicitly by calling the <a href="https://msdn.microsoft.com/en-us/library/Hh441186" data-linktype="external"><strong>URL.revokeObjectURL</strong></a> method and passing it the URL.</p>
+</li>
+<li><p>You can tell the system to automatically revoke the URL after it's used once.</p>
+<p>If you are certain the URL will be read (by using it to set the <a href="https://msdn.microsoft.com/en-us/library/Hh780157" data-linktype="external"><strong>src</strong></a> attribute of a media element), you can set the <a href="https://msdn.microsoft.com/en-us/library/Hh453196" data-linktype="external"><strong>URL.createObjectURL</strong></a> method's second parameter, a property bag, with the <code>oneTimeOnly</code> property set to <strong>true</strong> to tell the system to automatically revoke the URL after the system finishes reading the object. For example:</p>
+<pre><code class="lang-javascript">var url = URL.createObjectURL(blob, {oneTimeOnly: true});
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;When using a non-reusable URL, make sure to use the URL to set the <code>src</code> attribute of an <a href="https://msdn.microsoft.com/en-us/library/Hh441227" data-linktype="external"><strong>audio</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/Hh465962" data-linktype="external"><strong>video</strong></a>, or <a href="https://msdn.microsoft.com/en-us/library/Hh466114" data-linktype="external"><strong>img</strong></a> element. Otherwise, the system won't release the internal reference. If you're not sure how or when the URL will be used, create the URL when it is needed or use <a href="https://msdn.microsoft.com/en-us/library/Hh441186" data-linktype="external"><strong>URL.revokeObjectURL</strong></a> to explicitly revoke the URL instead.</p>
+<p>&nbsp;</p>
+<p><strong>Note</strong>&nbsp;&nbsp;<a href="https://msdn.microsoft.com/en-us/library/Hh453178" data-linktype="external"><strong>Blob</strong></a> contents can only be printed in full fidelity when you use a reusable URL. So, if you want to print the contents of a <strong>Blob</strong>, don't set <code>oneTimeOnly</code> property to <strong>true</strong> when you call <a href="https://msdn.microsoft.com/en-us/library/Hh453196" data-linktype="external"><strong>URL.createObjectURL</strong></a>.</p>
+<p>&nbsp;</p>
+</li>
+</ul>
+<h2 id="create-media-elements-only-when-needed-and-use-a-poster-image">Create media elements only when needed, and use a poster image</h2>
+<p>Don't create media elements, such as the video element, until you're about to use them. Creating media elements requires considerable CPU and memory overhead, so create them as they're needed rather than creating them in bulk.</p>
+<p>When creating a <a href="https://msdn.microsoft.com/en-us/library/Hh465962" data-linktype="external"><strong>video</strong></a> element that doesn't play automatically, set the video element's <a href="https://msdn.microsoft.com/en-us/library/Hh453267" data-linktype="external"><strong>poster</strong></a> attribute. If you don't set the <strong>poster</strong> attribute, the media engine has to start decoding the video to render the first frame to obtain a poster image.</p>
+<p>Here's an example of how to set the <a href="https://msdn.microsoft.com/en-us/library/Hh453267" data-linktype="external"><strong>poster</strong></a> attribute.</p>
+<pre><code class="lang-html">&lt;video src = "video.h264" poster = "poster.png"&gt;&lt;/video&gt;
+</code></pre>
+<h2 id="use-the-ms-appdata-scheme-to-load-media">Use the ms-appdata:// scheme to load media</h2>
+<p>There are two common ways to load media stored in your app's data location: using the storage APIs and using the <code>ms-appdata://</code> scheme. The storage APIs go through a broker process to access the media in the app's data location, so they take longer to execute. Instead of using the storage APIs, use the <code>ms-appdata://</code> scheme, which loads the media in the same process and is much faster.</p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781216(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh781216(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh781216(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

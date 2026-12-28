@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock screen overview - Lock screen overview (Windows Runtime apps) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750303(v=win.10).html">User experience overviews</a><span class="oa-sep">&rsaquo;</span><span>Tiles, badges, and notifications</span><span class="oa-sep">&rsaquo;</span><a href="hh779725(v=win.10).html">Tiles, badges, and notifications</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a" href="hh750304(v=win.10).html">Programming concepts</a></li><li><a class="oa-a oa-ancestor" href="hh750303(v=win.10).html">User experience overviews</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Tiles, badges, and notifications</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh779725(v=win.10).html">Tiles, badges, and notifications</a><ul class="oa-lvl"><li><a class="oa-a" href="hh779724(v=win.10).html">Tile and tile notification overview</a></li><li><a class="oa-a" href="hh779719(v=win.10).html">Badge overview</a></li><li><a class="oa-a" href="hh465372(v=win.10).html">Secondary tiles overview</a></li><li><a class="oa-a" href="hh779727(v=win.10).html">Toast notification overview</a></li><li><a class="oa-a" href="hh781198(v=win.10).html">Tile and toast visual assets</a></li><li><a class="oa-a" href="hh831183(v=win.10).html">Globalization and accessibility for tile and toast notifications</a></li><li><a class="oa-a oa-current" href="hh779720(v=win.10).html" aria-current="page">Lock screen overview</a></li><li><a class="oa-a" href="hh779722(v=win.10).html">Sending notifications</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Testing your app for accessibility (Windows Phone)</span></li><li><span class="oa-a oa-nolink">Content-restriction ratings</span></li><li><span class="oa-a oa-nolink">Windows Runtime core application and window objects</span></li><li><span class="oa-a oa-nolink">User input</span></li></ul></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Lock screen overview (Windows Runtime apps)</h1>
+<p>This topic discusses the concepts and terminology for an app's presence on the lock screen. The lock screen is shown when you lock your device, as well as when you reboot the device or wake it from a sleep state. It is a user-customizable surface that both conveys information and protects the computer against unauthorized use.</p>
+<p>The Windows&nbsp;8 lock screen serves three basic purposes:</p>
+<ol>
+<li>Prevents accidental sign-in attempts on touch devices</li>
+<li>Provides a personalized surface for the user</li>
+<li>Displays lightweight information to the user:
+<ol>
+<li>Date and time</li>
+<li>Network and battery status</li>
+<li>Notifications from a limited set of apps</li>
+</ol>
+</li>
+</ol>
+<p>The following image shows the lock screen on a Windows device.</p>
+<p><img src="images/hh779720.lockscreen(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h2 id="lock-screen-contents">Lock screen contents</h2>
+<p>The lock screen contains a mix of system, user, and app content. A background image can be customized by the user through the device's <strong>Settings</strong>. A light transparent wash is applied to the selected image to increase the visibility of lock screen text and icons. Date and time are always shown and cannot be customized. The network icon is also always shown, while a battery icon is shown for devices running on a battery.</p>
+<p>An app can reflect three different types of information to the lock screen:</p>
+<ul>
+<li>The app tile's current badge</li>
+<li>The text from the app tile's most recent tile notification</li>
+<li>Toast notifications</li>
+</ul>
+<p>Multiple apps can have a lock screen presence at once. Each of those apps can show badges and toast, but only one of them can show the text of its latest tile notification, though without any accompanying images.</p>
+<p>As long as your app has been granted a tile or badge slot on the lock screen and is declared <a href="hh781238(v=win.10).html" data-linktype="external">toast capable</a> in the app's Package.appxmanifest file, any toast notifications sent by your app will appear on the lock screen when the device is locked. A toast shown on the lock screen includes both image (if present) and text. The toast is shown for the length of a <a href="https://msdn.microsoft.com/en-us/library/BR230846" data-linktype="external"><strong>long-duration toast</strong></a>.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;For Windows Phone Store apps, the toast is shown for the normal length of time.</p>
+<h2 id="should-your-app-be-on-the-lock-screen">Should your app be on the lock screen?</h2>
+<p>The lock screen is designed to show information that a user can take in with a glance. Users should not have to dwell on this screen to receive information. The best app candidates to be placed on the lock screen can convey understandable, context-free, summary information through only a badge and a logo icon. For example, a mail app that shows a badge with a count of unread messages would work well on the lock screen. An example badge showing the number 3 next to the star logo icon is shown in the image above.</p>
+<p>When a user places an app on their lock screen, they indicate that the information which the app provides is important to them, so the app should convey real-time information through the lock screen. For instance, a communication app informs the user when they've received a message or when they're receiving a call. The user should have confidence that they're seeing the latest status when they glance at their screen for updates.</p>
+<p>Lock screen content simply mirrors the content of the app's Start screen tile or badge and does not require any additional API calls. However, because on the lock screen the badge sits next to a logo image rather than on a tile and only the text portion of a tile update is shown, some context is lost, and this can be a factor in whether your app is a good candidate to be added to the lock screen.</p>
+<p>Careful consideration should be given to the possibility of your app being selected to show detailed status (tile notification content) on the lock screen. Images in the tile update are not displayed on the lock screen. Therefore, a social app that identifies the source of an update only through a contact's picture is not a good candidate to be shown on the lock screen because that context would be lost. However, an app with a text-driven calendar tile would work well.</p>
+<p>For more detailed information, see the lock screen section of <a href="https://msdn.microsoft.com/en-us/library/Hh465403" data-linktype="external">Guidelines and checklist for tiles and badges</a>.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Do not declare lock screen capabilities just to play sound or show information about what is playing—that happens automatically. This applies particularly to music players. Doing so would pointlessly occupy one of the limited lock screen slots, possibly blocking an app which actually needs that slot to function properly.</p>
+<p>&nbsp;</p>
+<h2 id="declaring-your-apps-lock-screen-capabilities">Declaring your app's lock screen capabilities</h2>
+<p>For your app to become a lock screen candidate, you must first declare its lock screen capabilities and elements in your app's Package.appxmanifest file. In that file's XML structure, this information is added to the <a href="https://msdn.microsoft.com/en-us/library/BR211471" data-linktype="external"><strong>VisualElements</strong></a> element, unless stated otherwise. However, in what follows, we assume that you are using the Microsoft Visual Studio manifest editor.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;These steps are detailed in <a href="hh700416(v=win.10).html" data-linktype="external">Quickstart: Showing tile and badge updates on the lock screen</a>.</p>
+<p>&nbsp;</p>
+<h3 id="lock-screen-tile-display-type">Lock screen tile display type</h3>
+<p>If you use the Visual Studio manifest editor, choose the appropriate <strong>Lock screen notifications</strong> option in the <strong>Application</strong> tab. The choices are:</p>
+<ul>
+<li><strong>Badge</strong>: Your app can show only a badge on the lock screen.</li>
+<li><strong>Badge and Tile Text</strong>: Your app can show both a badge and a detailed status on the lock screen.</li>
+</ul>
+<p>Selecting either option provides that toast notifications for your app will appear on the lock screen if toast is enabled for this user.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Setting the <strong>Lock screen notifications</strong> option doesn't place your app on the lock screen—only the user can do that—it just gives the user those possibilities.</p>
+<p>&nbsp;</p>
+<h3 id="badge-logo">Badge logo</h3>
+<p>When your app's badge is shown on the lock screen, it appears next to an icon for your app. This icon is specific to your badge and is provided through the manifest together with the logo images used by the app on the tile or in search results. An example is shown here: the star is the badge icon, the number 3 is the numeric badge itself.</p>
+<p><img src="images/hh779720.lock_screen_badge(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p>This icon must meet these requirements:</p>
+<ul>
+<li>Size: 24x24 pixels (for the 100% scale image)</li>
+<li>Type: .png</li>
+<li>Color: monochrome white</li>
+<li>Transparency: any</li>
+</ul>
+<p>If a tile is not currently displaying a badge, nothing, including the logo, is shown in the badge's slot on the lock screen.</p>
+<h3 id="wide-logo">Wide logo</h3>
+<p>When the lock screen displays text from a tile update, it does so only in a wide tile. Therefore, if you declared the <strong>Badge and Tile Text</strong> option, you must provide a wide logo for your app's tile or your manifest will be invalid and your app will not build. The wide logo is declared as a visual asset in your manifest as part of the default tile. For more information, see <a href="hh465437(v=win.10).html" data-linktype="external">Quickstart: Creating a default tile using the Microsoft Visual Studio manifest editor</a>.</p>
+<p>If the tile notification currently shown on the lock screen is removed, for instance by expiring, nothing is shown in its place until a new tile notification arrives.</p>
+<h3 id="background-task">Background task</h3>
+<p>An app with a lock screen presence must declare one of the following types of background tasks:</p>
+<ul>
+<li>Control Channel (Windows-only)</li>
+<li>Timer</li>
+<li>Push Notification</li>
+</ul>
+<p>Note that the app can run background tasks only if the user has placed that app on the lock screen.</p>
+<p>In Visual Studio, this value is set in the <strong>Declarations</strong> page of the manifest editor. Add the <strong>Background Tasks</strong> declaration, then select the specific background tasks from the <strong>Properties</strong> list that appears. If you are manually creating the manifest file, the background task is declared in the <a href="https://msdn.microsoft.com/en-us/library/BR211421" data-linktype="external"><strong>BackgroundTasks</strong></a> element, which is a child of the <a href="https://msdn.microsoft.com/en-us/library/BR211435" data-linktype="external"><strong>Extensions</strong></a> element.</p>
+<h3 id="secondary-tiles">Secondary tiles</h3>
+<p>In addition to the contents of your app's primary tile, your app's secondary tile content can also be reflected on the lock screen. Here's how:</p>
+<ul>
+<li><strong>Required</strong> Provide a badge logo through the <a href="https://msdn.microsoft.com/en-us/library/Hh967940" data-linktype="external"><strong>LockScreenBadgeLogo</strong></a> property. This badge logo should be a different image than the parent app's badge logo, but it must meet the same requirements.</li>
+<li><strong>Optional</strong> Set the <a href="https://msdn.microsoft.com/en-us/library/Hh967941" data-linktype="external"><strong>LockScreenDisplayBadgeAndTileText</strong></a> property to make the secondary tile eligible for the lock screen's detailed status slot.</li>
+</ul>
+<h2 id="prompting-the-user-to-place-your-app-tile-on-the-lock-screen">Prompting the user to place your app tile on the lock screen</h2>
+<p>Your app can ask the user to place the app on the lock screen through an API call (<a href="https://msdn.microsoft.com/en-us/library/Hh700485" data-linktype="external"><strong>requestAccessAsync</strong></a>). This presents a dialog box through which the user can select "allow" or "don't allow". In response to the user's choice, your app receives a value (from the <a href="https://msdn.microsoft.com/en-us/library/Hh700439" data-linktype="external"><strong>BackgroundAccessStatus</strong></a> enumeration) that is based both on the user's response and on the state of the other apps that the user has selected for their lock screen. This method can only be used for an app's primary tile; the user must manually add eligible secondary tiles to the lock screen.</p>
+<p>If all lock screen positions are already full when this request is made, the user is presented with a flyout that asks them to choose which of the currently selected apps the new one should replace. To display detailed status, the user must manually assign your app to that slot—it cannot be prompted for.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;An app is allowed to ask for lock screen access only once. The user can choose only one of the two options, so their preference will have been stated (although they can also dismiss the dialog without making a choice). Further calls to <a href="https://msdn.microsoft.com/en-us/library/Hh700485" data-linktype="external"><strong>requestAccessAsync</strong></a> will be ignored. The single exception to this is the case when all lock screen slots are full and the user doesn't choose to replace an existing app with the app that's requesting access. In that case, a subsequent call to <strong>requestAccessAsync</strong> again displays the confirmation UI. For more information, see <a href="https://msdn.microsoft.com/en-us/library/Hh700439" data-linktype="external"><strong>Windows.ApplicationModel.Background.BackgroundAccessStatus</strong></a>.</p>
+<p>&nbsp;</p>
+<h2 id="user-management-of-lock-screen-apps">User management of lock screen apps</h2>
+<p>The user is ultimately in control of what appears on their lock screen. They can manage which apps appear on their lock screen, the order they appear, and the single app that can display text updates. The user does this by through their device's <strong>Settings</strong>. The image below shows these settings on a Windows device. When the user clicks or touches one of the slots (the gray boxes), a flyout is shown listing all of the eligible apps and secondary tiles from which to choose.</p>
+<p><img src="images/hh779720.personalize(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p><strong>Note</strong>&nbsp;&nbsp;For Windows Store apps, the user can toggle an app's lock screen rights (and associated background access) in the <strong>Permissions</strong> section of the app's Settings pane, shown here. Note that this only applies to the app's primary tile. The user must manually add secondary tiles to the lock screen through the <strong>Personalize</strong> page in <strong>PC Settings</strong>. These settings are not available for Windows Phone Store apps.</p>
+<p><img src="images/hh779720.permissions(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<h2 id="sending-information-to-the-lock-screen">Sending information to the lock screen</h2>
+<p>Once your app is on the lock screen, there is no additional work required to route notifications to it. Windows simply routes badge updates, tile updates, and toasts normally and they appear on the lock screen when the lock screen is active. In fact, there is no way for your app to know whether it has a lock screen presence. Because it cannot change its behavior based on that information, careful consideration of that fact should be given when determining whether to ask for a lock screen slot at all.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Tile notifications shown on the lock screen do not use the <a href="hh465429(v=win.10).html" data-linktype="external">notification queue</a>. Only the most recent tile update appears on the lock screen.</p>
+<p>&nbsp;</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=239970" data-linktype="external">Lock screen app sample</a></p>
+<p><a href="hh700416(v=win.10).html" data-linktype="external">Quickstart: Showing tile and badge updates on the lock screen</a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh465403" data-linktype="external">Guidelines and checklist for tiles and badges</a></p>
+<p><a href="hh779719(v=win.10).html" data-linktype="relative-path">Badge overview</a></p>
+<p><a href="hh465439(v=win.10).html" data-linktype="external">Quickstart: Sending a tile update</a></p>
+<p><a href="hh465448(v=win.10).html" data-linktype="external">Quickstart: Sending a toast notification</a></p>
+<p><a href="hh465372(v=win.10).html" data-linktype="relative-path">Secondary tiles overview</a></p>
+<p><a href="hh465443(v=win.10).html" data-linktype="external">Quickstart: Pinning a secondary tile</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779720(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779720(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh779720(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Universal Windows Apps with the WinAppDeployCmd tool - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="hh454036(v=vs.140).html">Packaging apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a" href="br229566(v=win.10).html">How tos (XAML)</a></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a oa-ancestor" href="hh454036(v=vs.140).html">Packaging apps</a><ul class="oa-lvl"><li><a class="oa-a oa-current" href="mt203806(v=vs.140).html" aria-current="page">Install Universal Windows Apps with the WinAppDeployCmd tool</a></li></ul></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Install Universal Windows Apps with the WinAppDeployCmd tool</h1>
+<p>&nbsp;</p>
+<p>Windows 10 Application Deployment (WinAppDeployCmd) is a command line tool that can deploy a Universal Windows app from a Windows 10 machine to any Windows 10 Mobile device. Deploy an .appx package file to any Windows 10 device connected by USB or available on the same subnet. You don’t need to install Visual Studio or have access to the Visual Studio solution for the app. For example, if a developer provides you with an .appx file, you can deploy it from your Windows 10 machine to any Windows 10 Mobile devices for testing without needing Visual Studio or the Visual Studio solution for that app.</p>
+<p>You just need the <a href="https://dev.windows.com/downloads/windows-10-sdk" data-linktype="external">Windows 10 SDK</a> installed to run the WinAppDeployCmd tool from a command prompt or a script file. When you install an app with WinAppDeployCmd.exe, this uses the .appx file to sideload your app onto a Windows 10 Mobile device. This command does not install the certificate required for your app. To run the app, the Windows 10 Mobile device must be in <a href="https://msdn.microsoft.com/library/windows/apps/dn706236.aspx" data-linktype="external">developer mode</a> or already have the certificate installed.</p>
+<p>Before you can deploy your app to Windows 10 Mobile devices, <a href="hh454036(v=vs.140).html" data-linktype="relative-path">create a package</a> first.</p>
+<p>The WinAppDeployCmd.exe is located here on your Windows 10 machine: <strong>C:\Program Files (x86)\Windows Kits\10\bin\x86\WinAppDeployCmd.exe</strong> (based on your installation path for the SDK). First, connect your Windows 10 Mobile device to the same subnet or connect it directly to your Windows 10 machine with a USB connection. Then use the following syntax and examples for this command to deploy your .appx package:</p>
+<ul>
+<li><p><a href="">WinAppDeployCmd syntax and options</a></p>
+</li>
+<li><p><a href="">WinAppDeployCmd examples</a></p>
+</li>
+</ul>
+<p>This tool replaces the Windows 8.1 phone deployment tool AppDeployCmd.exe.</p>
+<h2 id="winappdeploycmd-syntax-and-options">WinAppDeployCmd syntax and options</h2>
+<p>Here is the possible syntax that you can use for <strong>WinAppDeployCmd.exe</strong>:</p>
+<pre><code>WinAppDeployCmd command -option &lt;argument&gt; ...
+    WinAppDeployCmd devices
+    WinAppDeployCmd devices &lt;x&gt;
+    WinAppDeployCmd install -file &lt;path&gt; -ip &lt;address&gt;
+    WinAppDeployCmd install -file &lt;path&gt; -guid &lt;address&gt; -pin &lt;p&gt;
+    WinAppDeployCmd install -file &lt;path&gt; -ip &lt;address&gt; -dependency &lt;a&gt; &lt;b&gt; ...
+    WinAppDeployCmd install -file &lt;path&gt; -guid &lt;address&gt; -dependency &lt;a&gt; &lt;b&gt; ...
+    WinAppDeployCmd uninstall -file &lt;path&gt;
+    WinAppDeployCmd uninstall -package &lt;name&gt;
+    WinAppDeployCmd update -file &lt;path&gt;
+    WinAppDeployCmd list -ip &lt;address&gt;
+    WinAppDeployCmd list -guid &lt;address&gt;
+</code></pre>
+<p>You can install or uninstall an app on the target device, or you can update an app that's already installed. To keep data or settings saved by an app that's already installed, use the <strong>update</strong> options instead of the <strong>install</strong> options.</p>
+<p>This table describes the commands for <strong>WinAppDeployCmd.exe</strong>.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Command</p></th>
+<th><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>devices</p></td>
+<td><p>Show the list of available network devices.</p></td>
+</tr>
+<tr class="even">
+<td><p>install</p></td>
+<td><p>Install a Windows 10 app package to the target device.</p></td>
+</tr>
+<tr class="odd">
+<td><p>update</p></td>
+<td><p>Update a Windows 10 app that is already installed on the target device.</p></td>
+</tr>
+<tr class="even">
+<td><p>list</p></td>
+<td><p>Show the list of apps installed on the specified target device.</p></td>
+</tr>
+<tr class="odd">
+<td><p>uninstall</p></td>
+<td><p>Uninstall the specified app package from the target device.</p></td>
+</tr>
+</tbody>
+</table>
+<p>This table describes the options for <strong>WinAppDeployCmd.exe</strong>.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Options</p></th>
+<th><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>-h (-help)</p></td>
+<td><p>Show the commands, options and arguments.</p></td>
+</tr>
+<tr class="even">
+<td><p>-ip</p></td>
+<td><p>IP address of the target device.</p></td>
+</tr>
+<tr class="odd">
+<td><p>-g (-guid)</p></td>
+<td><p>Unique identifier of the target device.</p></td>
+</tr>
+<tr class="even">
+<td><p>-d (-dependency)</p></td>
+<td><p>(Optional) Specifies the dependency path for each of the package dependencies. If no path is specified, the tool searches for dependencies in the root directory for the app package and the SDK directories.</p></td>
+</tr>
+<tr class="odd">
+<td><p>-f (-file)</p></td>
+<td><p>File path for the app package to install, update or uninstall.</p></td>
+</tr>
+<tr class="even">
+<td><p>-p (-package)</p></td>
+<td><p>The full package name for the app package to uninstall. (You can use the list command to find the full names for packages already installed on the device.)</p></td>
+</tr>
+<tr class="odd">
+<td><p>- pin</p></td>
+<td><p>A pin if it is required to establish a connection with the target device. (You will be prompted to retry with the -pin option if authentication is required.)</p></td>
+</tr>
+</tbody>
+</table>
+<p>This table describes the arguments for <strong>WinAppDeployCmd.exe</strong>.</p>
+<table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Argument</p></th>
+<th><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>&lt;x&gt;</p></td>
+<td><p>Timeout in seconds. (Default is 10)</p></td>
+</tr>
+<tr class="even">
+<td><p>&lt;address&gt;</p></td>
+<td><p>IP address or unique identifier of the target device.</p></td>
+</tr>
+<tr class="odd">
+<td><p>&lt;a&gt; &lt;b&gt; …</p></td>
+<td><p>Dependency path for each of the app package dependencies.</p></td>
+</tr>
+<tr class="even">
+<td><p>&lt;p&gt;</p></td>
+<td><p>An alpha-numeric pin shown in the device settings to establish a connection.</p></td>
+</tr>
+<tr class="odd">
+<td><p>&lt;path&gt;</p></td>
+<td><p>File system path.</p></td>
+</tr>
+<tr class="even">
+<td><p>&lt;name&gt;</p></td>
+<td><p>Full package name for the app package to uninstall.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="winappdeploycmd-examples">WinAppDeployCmd examples</h2>
+<p>Here are some examples of how to deploy from the command-line using the syntax for WinAppDeployCmd.exe.</p>
+<ul>
+<li><p>Shows the devices that are available for deployment. The command times out in 3 seconds.<br>
+<strong>WinAppDeployCmd devices 3</strong></p>
+</li>
+<li><p>Installs the app from the MyApp.appx package that is in your PC’s Downloads directory to a Windows 10 Mobile device with an IP address of 192.168.0.1, with a PIN of A1B2C3 to establish a connection with the device.<br>
+<strong>WinAppDeployCmd install -file "Downloads\MyApp.appx" -ip 192.168.0.1 -pin A1B2C3</strong></p>
+</li>
+<li><p>Uninstalls the specified package (based on its full name) from a Windows 10 Mobile device with an IP address of 192.168.0.1. You can use the list command to see the full names of any packages that are installed on a device.<br>
+<strong>WinAppDeployCmd uninstall -package Company.MyApp_1.0.0.1_x64__qwertyuiop -ip 192.168.0.1</strong></p>
+</li>
+<li><p>Updates the app that is already installed on the Windows 10 Mobile device with an IP address of 192.168.0.1 using the specified .appx package.<br>
+<strong>WinAppDeployCmd update -file "Downloads\MyApp.appx" -ip 192.168.0.1</strong></p>
+</li>
+</ul>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/mt203806(v=vs.140)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/mt203806(v=vs.140)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/mt203806(v=vs.140).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

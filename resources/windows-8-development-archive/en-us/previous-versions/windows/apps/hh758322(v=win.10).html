@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to create a master-details binding - How to bind to hierarchical data and create a master/details view (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229562(v=win.10).html">Working with data and files</a><span class="oa-sep">&rsaquo;</span><span>Data binding</span><span class="oa-sep">&rsaquo;</span><a href="hh758318(v=win.10).html">Data binding</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a oa-ancestor" href="br229562(v=win.10).html">Working with data and files</a><ul class="oa-lvl"><li><span class="oa-a oa-ancestor oa-nolink">Data binding</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh758318(v=win.10).html">Data binding</a><ul class="oa-lvl"><li><a class="oa-a" href="hh464965(v=win.10).html">Quickstart: Data binding to controls</a></li><li><a class="oa-a" href="hh758320(v=win.10).html">Data binding with XAML</a></li><li><a class="oa-a oa-current" href="hh758322(v=win.10).html" aria-current="page">How to create a master-details binding</a></li></ul></li></ul></li><li><span class="oa-a oa-nolink">Managing app data</span></li><li><span class="oa-a oa-nolink">Accessing data and files</span></li><li><span class="oa-a oa-nolink">Using JavaScript Object Notation (JSON)</span></li><li><span class="oa-a oa-nolink">Transferring a file from a network resource</span></li><li><span class="oa-a oa-nolink">Sharing and exchanging data</span></li><li><span class="oa-a oa-nolink">Encrypting data and working with certificates</span></li></ul></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>How to bind to hierarchical data and create a master/details view (XAML)</h1>
+
+					<p>You can make a multi-level master/details view of hierarchical data by binding list controls to <a href="https://msdn.microsoft.com/en-us/library/BR209833" data-linktype="external"><strong>CollectionViewSource</strong></a> instances.</p>
+<p>One common structure for Windows Runtime apps is to navigate to different details pages when a user makes a selection in a master list. This is useful when you want to provide a rich visual representation of each item at every level in a hierarchy. The <strong>Grid Application</strong> and <strong>Split Application</strong> templates in Visual Studio demonstrate how to use this technique.</p>
+<p>Another option is to display multiple levels of data on a single page. This is useful when you want to display a few simple lists that let people quickly drill down to an item of interest. This topic describes how to implement this technique by using multiple <a href="https://msdn.microsoft.com/en-us/library/BR209833" data-linktype="external"><strong>CollectionViewSource</strong></a> instances. These instances keep track of the current selection at each level.</p>
+<p>The following example creates a view of a sports hierarchy that is organized into lists for leagues, divisions, and teams, and includes a team details view. When you select an item from any list, the subsequent views update automatically.</p>
+<p><img src="images/hh758322.xaml_masterdetails(en-us,win.10).png" alt="" data-linktype="relative-path"></p>
+<p><strong>Roadmap:</strong> How does this topic relate to others? See:</p>
+<ul>
+<li><a href="br229583(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C# or Visual Basic</a></li>
+<li><a href="hh700360(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C++</a></li>
+</ul>
+<h3 id="prerequisites">Prerequisites</h3>
+<p>This topic assumes that you can create a basic Windows Runtime app using C++, C#, or Visual Basic. For instructions on creating your first Windows Runtime app, see <a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Store app using C# or Visual Basic</a>.</p>
+<h2 id="instructions">Instructions</h2>
+<h3 id="step-1-create-the-project">Step 1: Create the project</h3>
+<p>Create a new Windows Runtime app named "MasterDetailsBinding", by using the <strong>Blank Application</strong> template.</p>
+<h3 id="step-2-create-the-data-model">Step 2: Create the data model</h3>
+<p>Add a new class file to your project and replace its contents with the following code.</p>
+<p>This code shows a simple data model that also generates sample data for display in the designer and at run time.</p>
+<pre><code class="lang-csharp">using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace MasterDetailsBinding
+{
+    public class Team
+    {
+        public string Name { get; set; }
+        public int Wins { get; set; }
+        public int Losses { get; set; }
+    }
+
+    public class Division
+    {
+        public string Name { get; set; }
+        public IEnumerable&lt;Team&gt; Teams { get; set; }
+    }
+
+    public class League
+    {
+        public string Name { get; set; }
+        public IEnumerable&lt;Division&gt; Divisions { get; set; }
+    }
+
+    public class LeagueList : List&lt;League&gt;
+    {
+        public LeagueList()
+        {
+            this.AddRange(GetLeague().ToList());
+        }
+
+        public IEnumerable&lt;League&gt; GetLeague()
+        {
+            return from x in Enumerable.Range(1, 2) select new League
+            {
+                Name = "League " + x,
+                Divisions = GetDivisions(x).ToList()
+            };
+        }
+
+        public IEnumerable&lt;Division&gt; GetDivisions(int x)
+        {
+            return from y in Enumerable.Range(1, 3) select new Division
+            {
+                Name = String.Format("Division {0}-{1}", x, y),
+                Teams = GetTeams(x, y).ToList()
+            };
+        }
+
+        public IEnumerable&lt;Team&gt; GetTeams(int x, int y)
+        {
+            return from z in Enumerable.Range(1, 4) select new Team
+            {
+                Name = String.Format("Team {0}-{1}-{2}", x, y, z),
+                Wins = 25 - (x * y * z),
+                Losses = x * y * z
+            };
+        }
+    }
+}
+</code></pre>
+<h3 id="step-3-create-the-view">Step 3: Create the view</h3>
+<p>Replace the contents of the MainPage.xaml file with the following code.</p>
+<p>This code shows the XAML that defines the view. The XAML first declares the sample data source (the <code>local:LeagueList</code> element) and three <a href="https://msdn.microsoft.com/en-us/library/BR209833" data-linktype="external"><strong>CollectionViewSource</strong></a> instances, and binds them together in a chain. The subsequent controls can then bind to the appropriate <strong>CollectionViewSource</strong> depending on the level in the hierarchy.</p>
+<pre><code class="lang-xaml">&lt;Page
+    x:Class="MasterDetailsBinding.MainPage"
+    xmlns="https://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="https://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:MasterDetailsBinding"
+    xmlns:d="https://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="https://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"&gt;
+
+  &lt;Page.Resources&gt;
+
+    &lt;local:LeagueList x:Key="LeagueData"/&gt;
+    &lt;CollectionViewSource x:Name="Leagues" 
+      Source="{StaticResource LeagueData}"/&gt;
+    &lt;CollectionViewSource x:Name="Divisions"
+      Source="{Binding Divisions, Source={StaticResource Leagues}}"/&gt;
+    &lt;CollectionViewSource x:Name="Teams"
+      Source="{Binding Teams, Source={StaticResource Divisions}}"/&gt;
+
+    &lt;Style TargetType="TextBlock"&gt;
+      &lt;Setter Property="FontSize" Value="15"/&gt;
+      &lt;Setter Property="FontWeight" Value="Bold"/&gt;
+    &lt;/Style&gt;
+
+    &lt;Style TargetType="ListBox"&gt;
+      &lt;Setter Property="FontSize" Value="15"/&gt;
+    &lt;/Style&gt;
+
+    &lt;Style TargetType="ContentControl"&gt;
+      &lt;Setter Property="FontSize" Value="15"/&gt;
+    &lt;/Style&gt;
+
+  &lt;/Page.Resources&gt;
+
+  &lt;Grid Background="{StaticResource ApplicationPageBackgroundThemeBrush}"&gt;
+
+    &lt;StackPanel Orientation="Horizontal"&gt;
+
+      &lt;!-- All Leagues view --&gt;
+
+      &lt;StackPanel Margin="5"&gt;
+        &lt;TextBlock Text="All Leagues"/&gt;
+        &lt;ListBox ItemsSource="{Binding Source={StaticResource Leagues}}" 
+          DisplayMemberPath="Name"/&gt;
+      &lt;/StackPanel&gt;
+
+      &lt;!-- League/Divisions view --&gt;
+
+      &lt;StackPanel Margin="5"&gt;
+        &lt;TextBlock Text="{Binding Name, Source={StaticResource Leagues}}"/&gt;
+        &lt;ListBox ItemsSource="{Binding Source={StaticResource Divisions}}" 
+          DisplayMemberPath="Name"/&gt;
+      &lt;/StackPanel&gt;
+
+      &lt;!-- Division/Teams view --&gt;
+
+      &lt;StackPanel Margin="5"&gt;
+        &lt;TextBlock Text="{Binding Name, Source={StaticResource Divisions}}"/&gt;
+        &lt;ListBox ItemsSource="{Binding Source={StaticResource Teams}}" 
+          DisplayMemberPath="Name"/&gt;
+      &lt;/StackPanel&gt;
+
+      &lt;!-- Team view --&gt;
+
+      &lt;ContentControl Content="{Binding Source={StaticResource Teams}}"&gt;
+        &lt;ContentControl.ContentTemplate&gt;
+          &lt;DataTemplate&gt;
+            &lt;StackPanel Margin="5"&gt;
+              &lt;TextBlock Text="{Binding Name}" 
+                FontSize="15" FontWeight="Bold"/&gt;
+              &lt;StackPanel Orientation="Horizontal" Margin="10,10"&gt;
+                &lt;TextBlock Text="Wins:" Margin="0,0,5,0"/&gt;
+                &lt;TextBlock Text="{Binding Wins}"/&gt;
+              &lt;/StackPanel&gt;
+              &lt;StackPanel Orientation="Horizontal" Margin="10,0"&gt;
+                &lt;TextBlock Text="Losses:" Margin="0,0,5,0"/&gt;
+                &lt;TextBlock Text="{Binding Losses}"/&gt;
+              &lt;/StackPanel&gt;
+            &lt;/StackPanel&gt;
+          &lt;/DataTemplate&gt;          
+        &lt;/ContentControl.ContentTemplate&gt;
+      &lt;/ContentControl&gt;
+
+    &lt;/StackPanel&gt;
+
+  &lt;/Grid&gt;
+&lt;/Page&gt;
+</code></pre>
+<p>Whenever a binding specifies a property, it automatically uses the value from the currently selected item in the bound <a href="https://msdn.microsoft.com/en-us/library/BR209833" data-linktype="external"><strong>CollectionViewSource</strong></a>. For example, the <a href="https://msdn.microsoft.com/en-us/library/BR209365" data-linktype="external"><strong>ContentControl</strong></a> representing the team view has its <a href="https://msdn.microsoft.com/en-us/library/BR209366" data-linktype="external"><strong>Content</strong></a> property bound to the <code>Teams</code><strong>CollectionViewSource</strong>. However, the controls in the <a href="https://msdn.microsoft.com/en-us/library/BR242348" data-linktype="external"><strong>DataTemplate</strong></a> bind to properties of the <code>Team</code> class because the <strong>CollectionViewSource</strong> automatically supplies the currently selected team from the teams list.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><strong>Roadmaps</strong></p>
+<p><a href="br229583(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C# or Visual Basic</a></p>
+<p><a href="hh700360(v=win.10).html" data-linktype="relative-path">Roadmap for Windows Runtime apps using C++</a></p>
+<p><strong>Samples</strong></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=226854" data-linktype="external">XAML data binding sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=226564" data-linktype="external">XAML GridView grouping and SemanticZoom sample</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=228621" data-linktype="external">StorageDataSource and GetVirtualizedFilesVector sample</a></p>
+<p><strong>Reference</strong></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR209820" data-linktype="external"><strong>Binding</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR208713" data-linktype="external"><strong>DataContext</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR242362" data-linktype="external"><strong>DependencyProperty</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR209833" data-linktype="external"><strong>CollectionViewSource</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR242348" data-linktype="external"><strong>DataTemplate</strong></a></p>
+<p><strong>Concepts</strong></p>
+<p><a href="hh464965(v=win.10).html" data-linktype="relative-path">Quickstart: Data binding to controls</a></p>
+<p><a href="hh758320(v=win.10).html" data-linktype="relative-path">Data binding with XAML</a></p>
+<p><a href="hh758283(v=win.10).html" data-linktype="relative-path">Binding markup extension</a></p>
+<p><a href="jj569302(v=win.10).html" data-linktype="relative-path">Property-path syntax</a></p>
+<p><a href="hh758284(v=win.10).html" data-linktype="relative-path">RelativeSource markup extension</a></p>
+<p><a href="hh700353(v=win.10).html" data-linktype="relative-path">Dependency properties overview</a></p>
+<p><a href="hh920267(v=win.10).html" data-linktype="relative-path">Custom dependency properties</a></p>
+<p><a href="hh758282(v=win.10).html" data-linktype="relative-path">Attached properties overview</a></p>
+<p><a href="hh974581(v=win.10).html" data-linktype="relative-path">Create your first Windows Store app using C# or Visual Basic</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh758322(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh758322(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh758322(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

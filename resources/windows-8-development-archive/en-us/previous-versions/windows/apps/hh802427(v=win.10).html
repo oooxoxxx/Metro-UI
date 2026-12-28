@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protecting stream data - Protecting stream data (XAML) - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="dn726537(v=win.10).html">How to</a><span class="oa-sep">&rsaquo;</span><a href="br229566(v=win.10).html">How tos (XAML)</a><span class="oa-sep">&rsaquo;</span><a href="br229562(v=win.10).html">Working with data and files</a><span class="oa-sep">&rsaquo;</span><span>Encrypting data and working with certificates</span><span class="oa-sep">&rsaquo;</span><a href="hh464985(v=win.10).html">Encrypting data and working with certificates</a><span class="oa-sep">&rsaquo;</span><a href="hh465034(v=win.10).html">Using the data protection API</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a" href="br211361(v=win.10).html">Platform overviews</a></li><li><a class="oa-a oa-ancestor" href="dn726537(v=win.10).html">How to</a><ul class="oa-lvl"><li><a class="oa-a" href="bg124286(v=win.10).html">Using the tools</a></li><li><a class="oa-a oa-ancestor" href="br229566(v=win.10).html">How tos (XAML)</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">App features, start to finish</span></li><li><a class="oa-a" href="br229564(v=win.10).html">Creating a UI</a></li><li><span class="oa-a oa-nolink">Defining app resources</span></li><li><span class="oa-a oa-nolink">Responding to user interaction</span></li><li><a class="oa-a oa-ancestor" href="br229562(v=win.10).html">Working with data and files</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Data binding</span></li><li><span class="oa-a oa-nolink">Managing app data</span></li><li><span class="oa-a oa-nolink">Accessing data and files</span></li><li><span class="oa-a oa-nolink">Using JavaScript Object Notation (JSON)</span></li><li><span class="oa-a oa-nolink">Transferring a file from a network resource</span></li><li><span class="oa-a oa-nolink">Sharing and exchanging data</span></li><li><span class="oa-a oa-ancestor oa-nolink">Encrypting data and working with certificates</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh464985(v=win.10).html">Encrypting data and working with certificates</a><ul class="oa-lvl"><li><a class="oa-a" href="hh802425(v=win.10).html">Manipulating cryptographic data</a></li><li><a class="oa-a" href="hh802424(v=win.10).html">Hashing data</a></li><li><a class="oa-a" href="hh802431(v=win.10).html">Working with cryptographic keys</a></li><li><a class="oa-a oa-ancestor" href="hh465034(v=win.10).html">Using the data protection API</a><ul class="oa-lvl"><li><a class="oa-a" href="hh802426(v=win.10).html">Protecting static data</a></li><li><a class="oa-a oa-current" href="hh802427(v=win.10).html" aria-current="page">Protecting stream data</a></li></ul></li><li><a class="oa-a" href="hh465041(v=win.10).html">Working with certificates</a></li></ul></li></ul></li></ul></li><li><a class="oa-a" href="br229573(v=win.10).html">Connecting to networks and web services</a></li><li><a class="oa-a" href="br229572(v=win.10).html">Managing user info</a></li><li><a class="oa-a" href="hh770837(v=win.10).html">Launching, resuming and multitasking</a></li><li><span class="oa-a oa-nolink">Adding multimedia</span></li><li><a class="oa-a" href="br229563(v=win.10).html">Integrating devices, printers, and sensors</a></li><li><span class="oa-a oa-nolink">Adding trials, in-app products, and ads</span></li><li><span class="oa-a oa-nolink">Globalizing your app</span></li></ul></li><li><a class="oa-a" href="br229565(v=win.10).html">How tos (HTML)</a></li><li><span class="oa-a oa-nolink">How tos (DirectX)</span></li><li><a class="oa-a" href="hh454036(v=vs.140).html">Packaging apps</a></li><li><a class="oa-a" href="bg161304(v=win.10).html">Debugging and testing apps</a></li><li><a class="oa-a" href="br211375(v=win.10).html">In-depth guidance</a></li></ul></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Protecting stream data (XAML)</h1>
+<p>The following example shows how to use the <a href="https://msdn.microsoft.com/en-us/library/BR241564" data-linktype="external"><strong>ProtectStreamAsync</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR241566" data-linktype="external"><strong>UnprotectStreamAsync</strong></a> methods to asynchronously protect stream data to the current user's SID.</p>
+<pre><code>using Windows.Security.Cryptography;
+using Windows.Security.Cryptography.DataProtection;
+using Windows.Storage.Streams;
+using System.Threading.Tasks;
+
+namespace SampleProtectStreamAsync
+{
+
+    sealed partial class StreamDataProtectionApp : Application
+    {
+        public StreamDataProtectionApp()
+        {
+            // Initialize the application.
+            this.InitializeComponent();
+
+            // Protect a stream synchronously
+            this.ProtectData();
+         }
+
+        public async void ProtectData()
+        {
+            // Initialize function arguments.
+            String strDescriptor = "LOCAL=user";
+            String strLoremIpsum = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse elementum "
+                + "ullamcorper eros, vitae gravida nunc consequat sollicitudin. Vivamus lacinia, "
+                + "diam a molestie porttitor, sapien neque volutpat est, non suscipit leo dolor "
+                + "sit amet nisl. Praesent tincidunt tincidunt quam ut pharetra. Sed tincidunt "
+                + "sit amet nisl. Praesent tincidunt tincidunt quam ut pharetra. Sed tincidunt "
+                + "porttitor massa, at convallis dolor dictum suscipit. Nullam vitae lectus in "
+                + "lorem scelerisque convallis sed scelerisque orci. Praesent sed ligula vel erat "
+                + "eleifend tempus. Nullam dignissim aliquet mauris a aliquet. Nulla augue justo, "
+                + "posuere a consectetur ut, suscipit et sem. Proin eu libero ut felis tincidunt "
+                + "interdum. Curabitur vulputate eros nec sapien elementum ut dapibus eros "
+                + "dapibus. Suspendisse quis dui dolor, non imperdiet leo. In consequat, odio nec "
+                + "aliquam tincidunt, magna enim ultrices massa, ac pharetra est urna at arcu. "
+                + "Nunc suscipit, velit non interdum suscipit, lectus lectus auctor tortor, quis "
+                + "ultrices orci felis in dolor. Etiam congue pretium libero eu vestibulum. "
+                + "Mauris bibendum erat eleifend nibh consequat eu pharetra metus convallis. "
+                + "Morbi sem eros, venenatis vel vestibulum consequat, hendrerit rhoncus purus.";
+            BinaryStringEncoding encoding = BinaryStringEncoding.Utf16BE;
+
+            // Encrypt the data as a stream.
+            IBuffer buffProtected = await this.SampleDataProtectionStream(
+                strDescriptor,
+                strLoremIpsum,
+                encoding);
+
+            // Decrypt a data stream.
+            String strUnprotected = await this.SampleDataUnprotectStream(
+                buffProtected,
+                encoding);
+        }
+
+        public async Task&lt;IBuffer&gt; SampleDataProtectionStream(
+            String descriptor,
+            String strMsg,
+            BinaryStringEncoding encoding)
+        {
+            // Create a DataProtectionProvider object for the specified descriptor.
+            DataProtectionProvider Provider = new DataProtectionProvider(descriptor);
+
+            // Convert the input string to a buffer.
+            IBuffer buffMsg = CryptographicBuffer.ConvertStringToBinary(strMsg, encoding);
+
+            // Create a random access stream to contain the plaintext message.
+            InMemoryRandomAccessStream inputData = new InMemoryRandomAccessStream();
+
+            // Create a random access stream to contain the encrypted message.
+            InMemoryRandomAccessStream protectedData = new InMemoryRandomAccessStream();
+
+            // Retrieve an IOutputStream object and fill it with the input (plaintext) data.
+            IOutputStream outputStream = inputData.GetOutputStreamAt(0);
+            DataWriter writer = new DataWriter(outputStream);
+            writer.WriteBuffer(buffMsg);
+            await writer.StoreAsync();
+            await outputStream.FlushAsync();
+
+            // Retrieve an IInputStream object from which you can read the input data.
+            IInputStream source = inputData.GetInputStreamAt(0);
+
+            // Retrieve an IOutputStream object and fill it with encrypted data.
+            IOutputStream dest = protectedData.GetOutputStreamAt(0);
+            await Provider.ProtectStreamAsync(source, dest);
+            await dest.FlushAsync();
+
+            //Verify that the protected data does not match the original
+            DataReader reader1 = new DataReader(inputData.GetInputStreamAt(0));
+            DataReader reader2 = new DataReader(protectedData.GetInputStreamAt(0));
+            await reader1.LoadAsync((uint)inputData.Size);
+            await reader2.LoadAsync((uint)protectedData.Size);
+            IBuffer buffOriginalData = reader1.ReadBuffer((uint)inputData.Size);
+            IBuffer buffProtectedData = reader2.ReadBuffer((uint)protectedData.Size);
+
+            if (CryptographicBuffer.Compare(buffOriginalData, buffProtectedData))
+            {
+                throw new Exception("ProtectStreamAsync returned unprotected data");
+            }
+
+            // Return the encrypted data.
+            return buffProtectedData;
+        }
+
+        public async Task&lt;String&gt; SampleDataUnprotectStream(
+            IBuffer buffProtected,
+            BinaryStringEncoding encoding)
+        {
+            // Create a DataProtectionProvider object.
+            DataProtectionProvider Provider = new DataProtectionProvider();
+
+            // Create a random access stream to contain the encrypted message.
+            InMemoryRandomAccessStream inputData = new InMemoryRandomAccessStream();
+
+            // Create a random access stream to contain the decrypted data.
+            InMemoryRandomAccessStream unprotectedData = new InMemoryRandomAccessStream();
+
+            // Retrieve an IOutputStream object and fill it with the input (encrypted) data.
+            IOutputStream outputStream = inputData.GetOutputStreamAt(0);
+            DataWriter writer = new DataWriter(outputStream);
+            writer.WriteBuffer(buffProtected);
+            await writer.StoreAsync();
+            await outputStream.FlushAsync();
+
+            // Retrieve an IInputStream object from which you can read the input (encrypted) data.
+            IInputStream source = inputData.GetInputStreamAt(0);
+
+            // Retrieve an IOutputStream object and fill it with decrypted data.
+            IOutputStream dest = unprotectedData.GetOutputStreamAt(0);
+            await Provider.UnprotectStreamAsync(source, dest);
+            await dest.FlushAsync();
+
+            // Write the decrypted data to an IBuffer object.
+            DataReader reader2 = new DataReader(unprotectedData.GetInputStreamAt(0));
+            await reader2.LoadAsync((uint)unprotectedData.Size);
+            IBuffer buffUnprotectedData = reader2.ReadBuffer((uint)unprotectedData.Size);
+
+            // Convert the IBuffer object to a string using the same encoding that was
+            // used previously to conver the plaintext string (before encryption) to an
+            // IBuffer object.
+            String strUnprotected = CryptographicBuffer.ConvertBinaryToString(encoding, buffUnprotectedData);
+
+            // Return the decrypted data.
+            return strUnprotected;
+        }
+    }
+}
+</code></pre>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR241559" data-linktype="external"><strong>DataProtectionProvider</strong></a></p>
+<p><a href="hh465034(v=win.10).html" data-linktype="relative-path">Using the data protection API</a></p>
+
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh802427(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh802427(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh802427(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

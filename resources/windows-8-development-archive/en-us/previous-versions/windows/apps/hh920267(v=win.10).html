@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en-us" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom dependency properties - Windows 8 development</title>
+<link rel="stylesheet" href="../../../../static/assets/0.4.03638.8436-61c025a6/styles/site.css">
+<link rel="stylesheet" href="../../../../static/offline.css">
+</head>
+<body class="oa-body">
+<a class="oa-skip" href="#oa-main">Skip to article</a>
+<header class="oa-topbar">
+<a class="oa-brand" href="../../../../index.html">Windows 8 development</a>
+<nav class="oa-crumb" aria-label="Breadcrumb"><a href="mt244353(v=win.10).html">Windows 8 development</a><span class="oa-sep">&rsaquo;</span><a href="br211361(v=win.10).html">Platform overviews</a><span class="oa-sep">&rsaquo;</span><a href="hh750304(v=win.10).html">Programming concepts</a><span class="oa-sep">&rsaquo;</span><span>C#, VB, and C++ programming concepts for Windows Runtime apps</span><span class="oa-sep">&rsaquo;</span><a href="hh700352(v=win.10).html">C#, VB, and C++ programming concepts for Windows Runtime apps</a></nav>
+</header>
+<div class="oa-layout">
+<nav class="oa-sidebar" aria-label="Table of contents">
+<div class="oa-side-title">Contents</div><ul class="oa-lvl"><li><a class="oa-a" href="mt299041(v=win.10).html">Getting started with Windows 8 development</a></li><li><a class="oa-a oa-ancestor" href="br211361(v=win.10).html">Platform overviews</a><ul class="oa-lvl"><li><a class="oa-a" href="hh750302(v=win.10).html">Platform basics</a></li><li><a class="oa-a oa-ancestor" href="hh750304(v=win.10).html">Programming concepts</a><ul class="oa-lvl"><li><span class="oa-a oa-nolink">Asynchronous programming (Windows Runtime apps)</span></li><li><span class="oa-a oa-nolink">Using the thread pool in Windows Runtime apps</span></li><li><span class="oa-a oa-nolink">Performance</span></li><li><span class="oa-a oa-nolink">Cryptography and PKI</span></li><li><span class="oa-a oa-ancestor oa-nolink">C#, VB, and C++ programming concepts for Windows Runtime apps</span><ul class="oa-lvl"><li><a class="oa-a oa-ancestor" href="hh700352(v=win.10).html">C#, VB, and C++ programming concepts for Windows Runtime apps</a><ul class="oa-lvl"><li><a class="oa-a" href="dn631755(v=win.10).html">How to continue your Windows Phone app after calling an AndContinue method</a></li><li><a class="oa-a" href="hh700353(v=win.10).html">Dependency properties overview</a></li><li><a class="oa-a oa-current" href="hh920267(v=win.10).html" aria-current="page">Custom dependency properties</a></li><li><a class="oa-a" href="hh758282(v=win.10).html">Attached properties overview</a></li><li><a class="oa-a" href="hh965327(v=win.10).html">Custom attached properties</a></li><li><a class="oa-a" href="hh758286(v=win.10).html">Events and routed events overview</a></li><li><a class="oa-a" href="dn532194(v=win.10).html">Exception handling for Windows Runtime apps in C# or Visual Basic</a></li><li><a class="oa-a" href="dn535792(v=win.10).html">Cross-reference: Standard exceptions and error codes</a></li><li><a class="oa-a" href="hh700354(v=win.10).html">XAML overview</a></li><li><a class="oa-a" href="hh968442(v=win.10).html">ResourceDictionary and XAML resource references</a></li><li><a class="oa-a" href="dn518235(v=win.10).html">XAML theme resources reference</a></li></ul></li></ul></li><li><a class="oa-a" href="br230302(v=vs.140).html">.NET for Store apps overview</a></li><li><a class="oa-a" href="hh441572(v=vs.140).html">Windows Runtime components</a></li><li><span class="oa-a oa-nolink">Writing code for Windows Runtime apps (HTML)</span></li><li><span class="oa-a oa-nolink">Writing code using the Windows Library for JavaScript</span></li></ul></li><li><a class="oa-a" href="hh750303(v=win.10).html">User experience overviews</a></li><li><a class="oa-a" href="hh750300(v=win.10).html">Device and sensors overviews</a></li></ul></li><li><a class="oa-a" href="dn726537(v=win.10).html">How to</a></li><li><a class="oa-a" href="ff402535(v=vs.105).html">Windows Phone Silverlight development</a></li><li><a class="oa-a" href="mt502392(v=win.10).html">WinJS APIs</a></li></ul>
+</nav>
+<main class="oa-main" id="oa-main">
+<article class="content oa-article">
+<h1>Custom dependency properties</h1>
+
+					<p>[This article is for Windows 8.x and Windows Phone 8.x developers writing Windows Runtime apps. If you’re developing for Windows 10, see the <a href="https://go.microsoft.com/fwlink/p/?linkid=619133" data-linktype="external">latest documentation</a>]</p>
+<p>Here we explain how to define and implement your own dependency properties for a Windows Runtime app using C++, C#, or Visual Basic. We list reasons why app developers and component authors might want to create custom dependency properties. We describe the implementation steps for a custom dependency property, as well as some best practices that can improve performance, usability, or versatility of the dependency property.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>We assume that you have read the <a href="hh700353(v=win.10).html" data-linktype="relative-path">Dependency properties overview</a> and that you understand dependency properties from the perspective of a consumer of existing dependency properties. To follow the examples in this topic, you should also understand XAML and know how to write a basic Windows Runtime app using C++, C#, or Visual Basic.</p>
+<h2 id="what-is-a-dependency-property">What is a dependency property?</h2>
+<p>Dependency properties are properties that are registered with the Windows Runtime property system by calling the <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>DependencyProperty.Register</strong></a> method, and that are identified by a <a href="https://msdn.microsoft.com/en-us/library/BR242362" data-linktype="external"><strong>DependencyProperty</strong></a> identifier member on the defining class. You can enable what would otherwise be a common language runtime (CLR) or C++ property to support styling, data binding, animations, and default values by implementing it as a dependency property. Dependency properties can be used only by <a href="https://msdn.microsoft.com/en-us/library/BR242356" data-linktype="external"><strong>DependencyObject</strong></a> types. But <strong>DependencyObject</strong> is quite high in the class hierarchy, so the majority of classes that are intended for UI and presentation support can support dependency properties. For more information about dependency properties and some of the terminology and conventions used for describing them in this documentation, see <a href="hh700353(v=win.10).html" data-linktype="relative-path">Dependency properties overview</a>.</p>
+<p>Examples of dependency properties in the Windows Runtime are: <a href="https://msdn.microsoft.com/en-us/library/BR209395" data-linktype="external"><strong>Control.Background</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR208751" data-linktype="external"><strong>FrameworkElement.Width</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/BR209702" data-linktype="external"><strong>TextBox.Text</strong></a>, among many others. Each dependency property exposed by a class has a corresponding <strong>publicstaticreadonly</strong> property of type <a href="https://msdn.microsoft.com/en-us/library/BR242362" data-linktype="external"><strong>DependencyProperty</strong></a> that is exposed on that same class and that is the identifier for the dependency property. The identifier's name follows this convention: the name of the dependency property, with the string "Property" added to the end of the name. For example, the corresponding <strong>DependencyProperty</strong> identifier for the <strong>Control.Background</strong> property is <a href="https://msdn.microsoft.com/en-us/library/BR209396" data-linktype="external"><strong>Control.BackgroundProperty</strong></a>. The identifier stores the information about the dependency property as it was registered, and the identifier can then be used later for other operations involving the dependency property, such as calling <a href="https://msdn.microsoft.com/en-us/library/BR242361" data-linktype="external"><strong>SetValue</strong></a>.</p>
+<h2 id="property-wrappers">Property wrappers</h2>
+<p>Dependency properties typically have a wrapper implementation. Without the wrapper, the only way to get or set the properties would be to use the dependency property utility methods <a href="https://msdn.microsoft.com/en-us/library/BR242359" data-linktype="external"><strong>GetValue</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR242361" data-linktype="external"><strong>SetValue</strong></a> and to pass the identifier to them as a parameter. This is a rather unnatural usage for something that is ostensibly a property. But with the wrapper, your code and any other code that references the dependency property can use a straightforward object-property syntax that is natural for the language you're using.</p>
+<p>If you implement a custom dependency property yourself and want it to be public and easy to call, define the property wrappers too. The property wrappers are also useful for reporting basic information about the dependency property to reflection or static analysis processes. Specifically, the wrapper is where you place attributes such as <a href="https://msdn.microsoft.com/en-us/library/BR228011" data-linktype="external"><strong>ContentPropertyAttribute</strong></a>.</p>
+<h2 id="when-to-implement-a-property-as-a-dependency-property">When to implement a property as a dependency property</h2>
+<p>Whenever you implement a public read/write property on a class, as long as your class derives from <a href="https://msdn.microsoft.com/en-us/library/BR242356" data-linktype="external"><strong>DependencyObject</strong></a>, you have the option to make your property work as a dependency property. Sometimes the typical technique of backing your property with a private field is adequate. Defining your custom property as a dependency property is not always necessary or appropriate. The choice will depend on the scenarios that you intend your property to support.</p>
+<p>You might consider implementing your property as a dependency property when you want it to support one or more of these features of the Windows Runtime or of Windows Runtime apps:</p>
+<ul>
+<li>Setting the property through a <a href="https://msdn.microsoft.com/en-us/library/BR208849" data-linktype="external"><strong>Style</strong></a></li>
+<li>Acting as valid target property for data binding</li>
+<li>Supporting animated values through a <a href="https://msdn.microsoft.com/en-us/library/BR210490" data-linktype="external"><strong>Storyboard</strong></a></li>
+<li>Reporting when the previous value of the property has been changed by:
+<ul>
+<li>Actions taken by the property system itself</li>
+<li>The environment</li>
+<li>User actions</li>
+<li>Reading and writing styles</li>
+</ul>
+</li>
+</ul>
+<h2 id="checklist-for-defining-a-dependency-property">Checklist for defining a dependency property</h2>
+<p>Defining a dependency property can be thought of as a set of concepts. These concepts are not necessarily procedural steps, because several concepts can be addressed in a single line of code in the implementation. This list gives just a quick overview. We'll explain each concept in more detail later in this topic, and we'll show you example code in several languages.</p>
+<ul>
+<li><p>(Optional) Create property metadata for the dependency property. You need property metadata only if you want property-changed behavior, or a metadata-based default value that can be restored by calling <a href="https://msdn.microsoft.com/en-us/library/BR242357" data-linktype="external"><strong>ClearValue</strong></a>.</p>
+</li>
+<li><p>Register the property name with the property system (call <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>Register</strong></a>), specifying an owner type and the type of the property value. There's a required parameter for <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>Register</strong></a> that expects property metadata. Specify <strong>null</strong> for this, or specify the actual property metadata if you have declared any.</p>
+</li>
+<li><p>Define a <a href="https://msdn.microsoft.com/en-us/library/BR242362" data-linktype="external"><strong>DependencyProperty</strong></a> identifier as a <strong>publicstaticreadonly</strong> property member on the owner type.</p>
+</li>
+<li><p>Define a wrapper property, following the property accessor model that's used in the language you are implementing. The wrapper property name should match the <em>name</em> string that you used in <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>Register</strong></a>. Implement the <strong>get</strong> and <strong>set</strong> accessors to connect the wrapper with the dependency property that it wraps, by calling <a href="https://msdn.microsoft.com/en-us/library/BR242359" data-linktype="external"><strong>GetValue</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR242361" data-linktype="external"><strong>SetValue</strong></a> and passing your own property's identifier as a parameter.</p>
+</li>
+<li><p>(Optional) Place attributes such as <a href="https://msdn.microsoft.com/en-us/library/BR228011" data-linktype="external"><strong>ContentPropertyAttribute</strong></a> on the wrapper.</p>
+</li>
+</ul>
+<p><strong>Note</strong>&nbsp;&nbsp;If you are defining a custom attached property, you generally omit the wrapper. Instead, you write a different style of accessor that a XAML processor can use. See <a href="hh965327(v=win.10).html" data-linktype="relative-path">Custom attached properties</a>.</p>
+<p>&nbsp;</p>
+<h2 id="registering-the-property">Registering the property</h2>
+<p>For your property to be a dependency property, you must register the property into a property store maintained by the Windows Runtime property system. You must give the property a unique identifier to be used as the qualifier for later property-system operations. These operations might be internal operations, or your own code calling property-system APIs. To register the property, you call the <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>Register</strong></a> method.</p>
+<p>For Microsoft .NET languages (C# and Microsoft Visual Basic) you call <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>Register</strong></a> within the body of your class (inside the class, but outside any member definitions). The identifier is also provided by the <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>Register</strong></a> method call, as the return value. The <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>Register</strong></a> call is typically made outside of other member definitions because you use the return value to assign and create a <strong>publicstaticreadonly</strong> property of type <a href="https://msdn.microsoft.com/en-us/library/BR242362" data-linktype="external"><strong>DependencyProperty</strong></a> as part of your class. This property becomes the identifier for your dependency property. Here are examples of the <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>Register</strong></a> call.</p>
+<pre><code class="lang-csharp">public static readonly DependencyProperty LabelProperty = DependencyProperty.Register(
+  "Label",
+  typeof(String),
+  typeof(ImageWithLabelControl),
+  new PropertyMetadata(null)
+);
+</code></pre>
+<pre><code>Public Shared ReadOnly LabelProperty As DependencyProperty = 
+    DependencyProperty.Register("Label", 
+      GetType(String), 
+      GetType(ImageWithLabelControl), 
+      New PropertyMetadata(Nothing))
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;Registering the dependency property in a class body is the typical implementation, but you can also register a dependency property in the class static constructor. This approach may make sense if you need more than one line of code to initialize the dependency property.</p>
+<p>&nbsp;</p>
+<p>For C++, you have options for how you split the implementation between the header and the code file. The typical split is to declare the identifier itself as <strong>publicstatic</strong> property in the header, with a <strong>get</strong> implementation but no <strong>set</strong>. The <strong>get</strong> implementation refers to a private field, which is an uninitialized <a href="https://msdn.microsoft.com/en-us/library/BR242362" data-linktype="external"><strong>DependencyProperty</strong></a> instance. You can also declare the wrappers and the <strong>get</strong> and <strong>set</strong> implementations of the wrapper. In this case the header includes some minimal implementation. If the wrapper needs Windows Runtime attribution, attribute in the header too. Put the <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>Register</strong></a> call in the code file, within a helper function that only gets run when the app initializes the first time. Use the return value of <strong>Register</strong> to fill the static but uninitialized identifiers that you declared in the header, which you initially set to <strong>nullptr</strong> at the root scope of the implementation file.</p>
+<pre><code class="lang-cpp">//.h file
+//using namespace Windows::UI::Xaml::Controls;
+//using namespace Windows::UI::Xaml::Interop;
+//using namespace Windows::UI::Xaml;
+//using namespace Platform;
+
+public ref class ImageWithLabelControl sealed : public Control
+{  
+private:
+    static DependencyProperty^ _LabelProperty;
+...
+public:
+    static void RegisterDependencyProperties(); 
+    static property DependencyProperty^ LabelProperty
+    {
+        DependencyProperty^ get() {return _LabelProperty;}
+    }
+...
+};
+</code></pre>
+<pre><code class="lang-cpp">//.cpp file
+using namespace Windows::UI::Xaml;
+using namespace Windows::UI::Xaml.Interop;
+
+DependencyProperty^ ImageWithLabelControl::_LabelProperty = nullptr;
+
+// This function is called from the App constructor in App.xaml.cpp 
+// to register the properties
+void ImageWithLabelControl::RegisterDependencyProperties() 
+{ 
+    if (_LabelProperty == nullptr) 
+    { 
+        _LabelProperty = DependencyProperty::Register(
+          "Label", Platform::String::typeid, ImageWithLabelControl::typeid, nullptr); 
+    } 
+}
+</code></pre>
+<p><strong>Note</strong>&nbsp;&nbsp;For the C++ code, the reason why you have a private field and a public read-only property that surfaces the <a href="https://msdn.microsoft.com/en-us/library/BR242362" data-linktype="external"><strong>DependencyProperty</strong></a> is so that other callers who use your dependency property can also use property-system utility APIs that require the identifier to be public. If you keep the identifier private, people can't use these utility APIs. Examples of such API and scenarios include <a href="https://msdn.microsoft.com/en-us/library/BR242359" data-linktype="external"><strong>GetValue</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/BR242361" data-linktype="external"><strong>SetValue</strong></a> by choice, <a href="https://msdn.microsoft.com/en-us/library/BR242357" data-linktype="external"><strong>ClearValue</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR242358" data-linktype="external"><strong>GetAnimationBaseValue</strong></a>, <a href="https://msdn.microsoft.com/en-us/library/BR244257" data-linktype="external"><strong>SetBinding</strong></a>, and <a href="https://msdn.microsoft.com/en-us/library/BR208836" data-linktype="external"><strong>Setter.Property</strong></a>. You can't use a public field for this, because Windows Runtime compile rules don't allow public data members that use reference types like <strong>DependencyProperty</strong>.</p>
+<p>&nbsp;</p>
+<h2 id="dependency-property-name-conventions">Dependency property name conventions</h2>
+<p>There are naming conventions for dependency properties; follow them in all but exceptional circumstances. The dependency property itself has a basic name ("Label" in the preceding example) that is given as the first parameter of <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>Register</strong></a>. The name must be unique within each registering type, and the uniqueness requirement also applies to any inherited members. Dependency properties inherited through base types are considered to be part of the registering type already; names of inherited properties cannot be registered again.</p>
+<p><strong>Caution</strong>&nbsp;&nbsp;Although the name you provide here can be any string identifier that is valid in programming for your language of choice, you usually want to be able to set your dependency property in XAML too. To be set in XAML, the property name you choose must be a valid XAML name. For more info, see <a href="hh700354(v=win.10).html" data-linktype="relative-path">XAML overview</a>.</p>
+<p>&nbsp;</p>
+<p>When you create the identifier property, combine the name of the property as you registered it with the suffix "Property" ("LabelProperty", for example). This property is your identifier for the dependency property, and it is used as an input for the <a href="https://msdn.microsoft.com/en-us/library/BR242361" data-linktype="external"><strong>SetValue</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR242359" data-linktype="external"><strong>GetValue</strong></a> calls you make in your own property wrappers. It is also used by the property system and potentially by XAML processors.</p>
+<h2 id="implementing-the-wrapper">Implementing the wrapper</h2>
+<p>Your property wrapper should call <a href="https://msdn.microsoft.com/en-us/library/BR242359" data-linktype="external"><strong>GetValue</strong></a> in the <strong>get</strong> implementation, and <a href="https://msdn.microsoft.com/en-us/library/BR242361" data-linktype="external"><strong>SetValue</strong></a> in the <strong>set</strong> implementation.</p>
+<p><strong>Caution</strong>&nbsp;&nbsp;In all but exceptional circumstances, your wrapper implementations should perform only the <a href="https://msdn.microsoft.com/en-us/library/BR242359" data-linktype="external"><strong>GetValue</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR242361" data-linktype="external"><strong>SetValue</strong></a> operations. Otherwise, you'll get different behavior when your property is set via XAML versus when it is set via code. For efficiency, the XAML parser bypasses wrappers when setting dependency properties; whenever possible, it uses the registry of dependency properties.</p>
+<p>&nbsp;</p>
+<pre><code class="lang-csharp">public String Label
+{
+    get { return (String)GetValue(LabelProperty); }
+    set { SetValue(LabelProperty, value); }
+}
+</code></pre>
+<pre><code>Public Property Label() As String 
+    Get 
+        Return DirectCast(GetValue(LabelProperty), String) 
+    End Get 
+    Set(ByVal value As String) 
+        SetValue(LabelProperty, value) 
+    End Set 
+End Property
+</code></pre>
+<pre><code class="lang-cpp">//using namespace Platform;
+public:
+...
+  property String^ Label
+  {
+    String^ get() {
+      return (String^)GetValue(LabelProperty);
+    }
+    void set(String^ value) {
+      SetValue(LabelProperty, value); 
+    }
+  }
+</code></pre>
+<h2 id="property-metadata-for-a-custom-dependency-property">Property metadata for a custom dependency property</h2>
+<p>When property metadata is assigned to a dependency property, the same metadata is applied to that property for any instance of the property-owner type or its subclasses. In property metadata, you can specify two behaviors:</p>
+<ul>
+<li>A default value that the property system assigns to all cases of the property.</li>
+<li>A static callback method that is automatically invoked within the property system whenever a property value is detected.</li>
+</ul>
+<h3 id="calling-register-with-property-metadata">Calling Register with property metadata</h3>
+<p>In the previous examples of calling <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>DependencyProperty.Register</strong></a>, we passed a null value for the <em>propertyMetadata</em> parameter. To enable a dependency property to provide a default value or use a property-changed callback, you must define a <a href="https://msdn.microsoft.com/en-us/library/BR208771" data-linktype="external"><strong>PropertyMetadata</strong></a> instance that provides one or both of these capabilities.</p>
+<p>Typically you provide a <a href="https://msdn.microsoft.com/en-us/library/BR208771" data-linktype="external"><strong>PropertyMetadata</strong></a> as an inline-created instance, within the parameters for <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>DependencyProperty.Register</strong></a>.</p>
+<p><strong>Note</strong>&nbsp;&nbsp;If you are defining a <a href="https://msdn.microsoft.com/en-us/library/Hh701812" data-linktype="external"><strong>CreateDefaultValueCallback</strong></a> implementation, you must use the utility method <a href="https://msdn.microsoft.com/en-us/library/Hh702099" data-linktype="external"><strong>PropertyMetadata.Create</strong></a> rather than calling a <a href="https://msdn.microsoft.com/en-us/library/BR208771" data-linktype="external"><strong>PropertyMetadata</strong></a> constructor to define the <strong>PropertyMetadata</strong> instance.</p>
+<p>&nbsp;</p>
+<p>This next example modifies the previously shown <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>DependencyProperty.Register</strong></a> examples by referencing a <a href="https://msdn.microsoft.com/en-us/library/BR208771" data-linktype="external"><strong>PropertyMetadata</strong></a> instance with a <a href="https://msdn.microsoft.com/en-us/library/BR208770" data-linktype="external"><strong>PropertyChangedCallback</strong></a> value. The implementation of the "OnLabelChanged" callback will be shown later in this section.</p>
+<pre><code class="lang-csharp">public static readonly DependencyProperty LabelProperty = DependencyProperty.Register(
+  "Label",
+  typeof(String),
+  typeof(ImageWithLabelControl),
+  new PropertyMetadata(null,new PropertyChangedCallback(OnLabelChanged))
+);
+</code></pre>
+<pre><code>Public Shared ReadOnly LabelProperty As DependencyProperty = 
+    DependencyProperty.Register("Label", 
+      GetType(String), 
+      GetType(ImageWithLabelControl), 
+      New PropertyMetadata(
+        Nothing, new PropertyChangedCallback(AddressOf OnLabelChanged)))
+</code></pre>
+<pre><code class="lang-cpp">DependencyProperty^ ImageWithLabelControl::_LabelProperty = 
+    DependencyProperty::Register("Label", 
+    Platform::String::typeid,
+    ImageWithLabelControl::typeid, 
+    ref new PropertyMetadata(nullptr,
+      ref new PropertyChangedCallback(&amp;ImageWithLabelControl::OnLabelChanged))
+    );
+</code></pre>
+<h3 id="default-value">Default value</h3>
+<p>You can specify a default value for a dependency property such that the property always returns a particular default value when it is unset. This value can be different than the inherent default value for the type of that property.</p>
+<p>If a default value is not specified, the default value for a dependency property is null for a reference type, or the default of the type for a value type or language primitive (for example, 0 for an integer or an empty string for a string). The main reason for establishing a default value is that this value is restored when you call <a href="https://msdn.microsoft.com/en-us/library/BR242357" data-linktype="external"><strong>ClearValue</strong></a> on the property. Establishing a default value on a per-property basis might be more convenient than establishing default values in constructors, particularly for value types. However, for reference types, make sure that establishing a default value does not create an unintentional singleton pattern. For more info, see Best practices later in this topic</p>
+<p><strong>Note</strong>&nbsp;&nbsp;Do not register with a default value of <a href="https://msdn.microsoft.com/en-us/library/BR242371" data-linktype="external"><strong>UnsetValue</strong></a>. If you do, it will confuse property consumers and will have unintended consequences within the property system.</p>
+<p>&nbsp;</p>
+<h3 id="createdefaultvaluecallback">CreateDefaultValueCallback</h3>
+<p>In some scenarios, you are defining dependency properties for objects that are used on more than one UI thread. This might be the case if you are defining a data object that is used by multiple apps, or a control that you use in more than one app. You can enable the exchange of the object between different UI threads by providing a <a href="https://msdn.microsoft.com/en-us/library/Hh701812" data-linktype="external"><strong>CreateDefaultValueCallback</strong></a> implementation rather than a default value instance, which is tied to the thread that registered the property. Basically a <a href="https://msdn.microsoft.com/en-us/library/Hh701812" data-linktype="external"><strong>CreateDefaultValueCallback</strong></a> defines a factory for default values. The value returned by <strong>CreateDefaultValueCallback</strong> is always associated with the current UI <strong>CreateDefaultValueCallback</strong> thread that is using the object.</p>
+<p>To define metadata that specifies a <a href="https://msdn.microsoft.com/en-us/library/Hh701812" data-linktype="external"><strong>CreateDefaultValueCallback</strong></a>, you must call <a href="https://msdn.microsoft.com/en-us/library/Hh702115" data-linktype="external"><strong>PropertyMetadata.Create</strong></a> to return a metadata instance; the <a href="https://msdn.microsoft.com/en-us/library/BR208771" data-linktype="external"><strong>PropertyMetadata</strong></a> constructors do not have a signature that includes a <strong>CreateDefaultValueCallback</strong> parameter.</p>
+<p>The typical implementation pattern for a <a href="https://msdn.microsoft.com/en-us/library/Hh701812" data-linktype="external"><strong>CreateDefaultValueCallback</strong></a> is to create a new <a href="https://msdn.microsoft.com/en-us/library/BR242356" data-linktype="external"><strong>DependencyObject</strong></a> class, set the specific property value of each property of the <strong>DependencyObject</strong> to the intended default, and then return the new class as an <strong>Object</strong> reference via the return value of the <strong>CreateDefaultValueCallback</strong> method.</p>
+<h3 id="property-changed-callback-method">Property-changed callback method</h3>
+<p>You can define a property-changed callback method to define your property's interactions with other dependency properties, or to set an internal property or state of your object whenever the property changes. If your callback is invoked, the property system has determined that there is an effective property value change. Because the callback method is static, the <em>d</em> parameter of the callback is important because it tells you which instance of the class has reported a change. A typical implementation uses the <a href="https://msdn.microsoft.com/en-us/library/BR242364" data-linktype="external"><strong>NewValue</strong></a> property of the event data and processes that value in some manner, usually by performing some other change on the object passed as <em>d</em>. Additional responses to a property change are to reject the value reported by <strong>NewValue</strong>, to restore <a href="https://msdn.microsoft.com/en-us/library/BR242365" data-linktype="external"><strong>OldValue</strong></a>, or to set the value to a programmatic constraint applied to the <strong>NewValue</strong>.</p>
+<p>This next example shows a <a href="https://msdn.microsoft.com/en-us/library/BR208770" data-linktype="external"><strong>PropertyChangedCallback</strong></a> implementation. It implements the method you saw referenced in the previous <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>Register</strong></a> examples, as part of the construction arguments for the <a href="https://msdn.microsoft.com/en-us/library/BR208771" data-linktype="external"><strong>PropertyMetadata</strong></a>. The scenario addressed by this callback is that the class also has a calculated read-only property named "HasLabelValue" (implementation not shown). Whenever the "Label" property gets reevaluated, this callback method is invoked, and the callback enables the dependent calculated value to remain in synchronization with changes to the dependency property.</p>
+<pre><code class="lang-csharp">private static void OnLabelChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) {
+    ImageWithLabelControl iwlc = d as ImageWithLabelControl; //null checks omitted
+    String s = e.NewValue as String; //null checks omitted
+    if (s == String.Empty)
+    {
+        iwlc.HasLabelValue = false;
+    } else {
+        iwlc.HasLabelValue = true;
+    }
+}
+</code></pre>
+<pre><code>    Private Shared Sub OnLabelChanged(d As DependencyObject, e As DependencyPropertyChangedEventArgs)
+        Dim iwlc As ImageWithLabelControl = CType(d, ImageWithLabelControl) 'null checks omitted
+        Dim s As String = CType(e.NewValue,String) 'null checks omitted
+        If s Is String.Empty Then
+            iwlc.HasLabelValue = False
+        Else
+            iwlc.HasLabelValue = True
+        End If
+    End Sub
+</code></pre>
+<pre><code class="lang-cpp">static void OnLabelChanged(DependencyObject^ d, DependencyPropertyChangedEventArgs^ e)
+{
+    ImageWithLabelControl^ iwlc = (ImageWithLabelControl^)d;
+    Platform::String^ s = (Platform::String^)(e-&gt;NewValue);
+    if (s-&gt;IsEmpty()) {
+        iwlc-&gt;HasLabelValue=false;
+    }
+}
+</code></pre>
+<h3 id="property-changed-behavior-for-structures-and-enumerations">Property changed behavior for structures and enumerations</h3>
+<p>If the type of a <a href="https://msdn.microsoft.com/en-us/library/BR242362" data-linktype="external"><strong>DependencyProperty</strong></a> is an enumeration or a structure, the callback may be invoked even if the internal values of the structure or the enumeration value did not change. This is different from a system primitive such as a string where it only is invoked if the value changed. This is a side effect of box and unbox operations on these values that is done internally. If you have a <a href="https://msdn.microsoft.com/en-us/library/BR208770" data-linktype="external"><strong>PropertyChangedCallback</strong></a> method for a property where your value is an enumeration or structure, you need to compare the <a href="https://msdn.microsoft.com/en-us/library/BR242365" data-linktype="external"><strong>OldValue</strong></a> and <a href="https://msdn.microsoft.com/en-us/library/BR242364" data-linktype="external"><strong>NewValue</strong></a> by casting the values yourself and using the overloaded comparison operators that are available to the now-cast values. Or, if no such operator is available (which might be the case for a custom structure), you may need to compare the individual values. You would typically choose to do nothing if the result is that the values have not changed.</p>
+<pre><code class="lang-csharp">private static void OnVisibilityValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) {
+    if ((Visibility)e.NewValue != (Visibility)e.OldValue)
+    {
+        //value really changed, invoke your changed logic here
+    } // else this was invoked because of boxing, do nothing
+}
+</code></pre>
+<pre><code>Private Shared Sub OnVisibilityValueChanged(d As DependencyObject, e As DependencyPropertyChangedEventArgs)
+    If CType(e.NewValue,Visibility) != CType(e.OldValue,Visibility) Then
+        ' value really changed, invoke your changed logic here
+    End If
+    ' else this was invoked because of boxing, do nothing
+End Sub
+</code></pre>
+<pre><code class="lang-cpp">static void OnVisibilityValueChanged(DependencyObject^ d, DependencyPropertyChangedEventArgs^ e)
+{
+    if ((Visibility)e-&gt;NewValue != (Visibility)e-&gt;OldValue)
+    {
+        //value really changed, invoke your changed logic here
+    } 
+    // else this was invoked because of boxing, do nothing
+    }
+}
+</code></pre>
+<h2 id="best-practices">Best practices</h2>
+<p>Keep the following considerations in mind as best practices when as you define your custom dependency property.</p>
+<h3 id="dependencyobject-and-threading">DependencyObject and threading</h3>
+<p>All <a href="https://msdn.microsoft.com/en-us/library/BR242356" data-linktype="external"><strong>DependencyObject</strong></a> instances must be created on the UI thread which is associated with the current <a href="https://msdn.microsoft.com/en-us/library/BR209041" data-linktype="external"><strong>Window</strong></a> that is shown by a Windows Runtime app. Although each <strong>DependencyObject</strong> must be created on the main UI thread, the objects can be accessed using a dispatcher reference from other threads, by calling <a href="https://msdn.microsoft.com/en-us/library/BR230616" data-linktype="external"><strong>Dispatcher</strong></a>.</p>
+<p>The threading aspects of <a href="https://msdn.microsoft.com/en-us/library/BR242356" data-linktype="external"><strong>DependencyObject</strong></a> are relevant because it generally means that only code that runs on the UI thread can change or even read the value of a dependency property. Threading issues can usually be avoided in typical UI code that makes correct use of <strong>async</strong> patterns and background worker threads. You typically only run into <strong>DependencyObject</strong>-related threading issues if you are defining your own <strong>DependencyObject</strong> types and you attempt to use them for data sources or other scenarios where a <strong>DependencyObject</strong> isn't necessarily appropriate.</p>
+<h3 id="avoiding-unintentional-singletons">Avoiding unintentional singletons</h3>
+<p>An unintentional singleton can happen if you are declaring a dependency property that takes a reference type, and you call a constructor for that reference type as part of the code that establishes your <a href="https://msdn.microsoft.com/en-us/library/BR208771" data-linktype="external"><strong>PropertyMetadata</strong></a>. What happens is that all usages of the dependency property share just one instance of <strong>PropertyMetadata</strong> and thus try to share the single reference type you constructed. Any subproperties of that value type that you set through your dependency property then propagate to other objects in ways you probably don't intend.</p>
+<p>You can use class constructors to set initial values for a reference-type dependency property if you want a non-null value, but be aware that this would be considered a local value for purposes of <a href="hh700353(v=win.10).html" data-linktype="relative-path">dependency property precedence</a>. It might be more appropriate to use a template for this purpose, if your class supports templates. Another way to avoid a singleton pattern, but still provide a useful default, is to expose a static property on the reference type that provides a suitable default for the values of that class.</p>
+<h3 id="collection-type-dependency-properties">Collection-type dependency properties</h3>
+<p>Collection-type dependency properties have some additional implementation issues to consider.</p>
+<p>Collection-type dependency properties are relatively rare in the Windows Runtime API. In most cases, you can use collections where the items are a <a href="https://msdn.microsoft.com/en-us/library/BR242356" data-linktype="external"><strong>DependencyObject</strong></a> subclass, but the collection property itself is implemented as a conventional CLR or C++ property. This is because collections do not necessarily suit some typical scenarios where dependency properties are involved. For example:</p>
+<ul>
+<li>You do not typically animate a collection.</li>
+<li>You do not typically prepopulate the items in a collection with styles or a template.</li>
+<li>Although binding to collections is a major scenario, a collection does not need to be a dependency property to be a binding source. For binding targets, it is more typical to use subclasses of <a href="https://msdn.microsoft.com/en-us/library/BR242803" data-linktype="external"><strong>ItemsControl</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/BR242348" data-linktype="external"><strong>DataTemplate</strong></a> to support collection items, or to use view-model patterns. For more info about binding to and from collections, see <a href="hh758320(v=win.10).html" data-linktype="relative-path">Data binding with XAML</a>.</li>
+<li>Notifications for collection changes are better addressed through interfaces such as <strong>INotifyPropertyChanged</strong> or <strong>INotifyCollectionChanged</strong>, or by deriving the collection type from <a href="https://msdn.microsoft.com/en-us/library/system.collections.objectmodel.observablecollection%601(v=Win.10)" data-linktype="external"><strong>ObservableCollection</strong></a>.</li>
+</ul>
+<p>Nevertheless, scenarios for collection-type dependency properties do exist. The next three sections provide some guidance on how to implement a collection-type dependency property.</p>
+<h3 id="initializing-the-collection">Initializing the collection</h3>
+<p>When you create a dependency property, you can establish a default value by means of dependency property metadata. But be careful to not use a singleton static collection as the default value. Instead, you must deliberately set the collection value to a unique (instance) collection as part of class-constructor logic for the owner class of the collection property.</p>
+<h3 id="change-notifications">Change notifications</h3>
+<p>Defining the collection as a dependency property does not automatically provide change notification for the items in the collection by virtue of the property system invoking the "PropertyChanged" callback method. If you want notifications for collections or collection items—for example, for a data-binding scenario— implement the <strong>INotifyPropertyChanged</strong> or <strong>INotifyCollectionChanged</strong> interface. For more info, see <a href="hh758320(v=win.10).html" data-linktype="relative-path">Data binding with XAML</a>.</p>
+<h3 id="dependency-property-security-considerations">Dependency property security considerations</h3>
+<p>Declare dependency properties as public properties. Declare dependency property identifiers as public static read-only members. Even if you attempt to declare other access levels permitted by a language (such as <strong>protected</strong>), a dependency property can always be accessed through the identifier in combination with the property-system APIs. Declaring the dependency property identifier as internal or private will not work, because then the property system cannot operate properly.</p>
+<p>Wrapper properties are really just for convenience, Security mechanisms applied to the wrappers can be bypassed by calling <a href="https://msdn.microsoft.com/en-us/library/BR242359" data-linktype="external"><strong>GetValue</strong></a> or <a href="https://msdn.microsoft.com/en-us/library/BR242361" data-linktype="external"><strong>SetValue</strong></a> instead. So keep wrapper properties public; otherwise you just make your property harder for legitimate callers to use without providing any real security benefit.</p>
+<p>The Windows Runtime does not provide a way to register a custom dependency property as read-only.</p>
+<h3 id="dependency-properties-and-class-constructors">Dependency properties and class constructors</h3>
+<p>There is a general principle that class constructors should not call virtual methods. This is because constructors can be called to accomplish base initialization of a derived class constructor, and entering the virtual method through the constructor might occur when the object instance being constructed is not yet completely initialized. When you derive from any class that already derives from <a href="https://msdn.microsoft.com/en-us/library/BR242356" data-linktype="external"><strong>DependencyObject</strong></a>, remember that the property system itself calls and exposes virtual methods internally as part of its services. To avoid potential problems with run-time initialization, don't set dependency property values within constructors of classes.</p>
+<h3 id="registering-the-dependency-properties-for-ccx-apps">Registering the dependency properties for C++/CX apps</h3>
+<p>The implementation for registering a property in C++/CX is trickier than C#C#, both because of the separation into header and implementation file and also because initialization at the root scope of the implementation file is a bad practice. (Visual&nbsp;C++ component extensions (C++/CX) puts static initializer code from the root scope directly into <strong>DllMain</strong>, whereas C# compilers assign the static initializers to classes and thus avoid <strong>DllMain</strong> load lock issues.). The best practice here is to declare a helper function that does all your dependency property registration for a class, one function per class. Then for each custom class your app consumes, you'll have to reference the helper registration function that's exposed by each custom class you want to use. Call each helper registration function once as part of the <a href="https://msdn.microsoft.com/en-us/library/BR242325" data-linktype="external"><strong>Application constructor</strong></a> (<code>App::App()</code>), prior to <code>InitializeComponent</code>. That constructor only runs when the app is really referenced for the first time, it won't run again if a suspended app resumes, for example. Also, as seen in the previous C++ registration example, the <strong>nullptr</strong> check around each <a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>Register</strong></a> call is important: it's insurance that no caller of the function can register the property twice. A second registration call would probably crash your app without such a check because the property name would be a duplicate. You can see this implementation pattern in the <a href="https://go.microsoft.com/fwlink/p/?linkid=238581" data-linktype="external">XAML user and custom controls sample</a> if you look at the code for the C++/CX version of the sample.</p>
+<h2 id="related-topics">Related topics</h2>
+<p><a href="https://msdn.microsoft.com/en-us/library/BR242356" data-linktype="external"><strong>DependencyObject</strong></a></p>
+<p><a href="https://msdn.microsoft.com/en-us/library/Hh701829" data-linktype="external"><strong>DependencyProperty.Register</strong></a></p>
+<p><a href="hh700353(v=win.10).html" data-linktype="relative-path">Dependency properties overview</a></p>
+<p><a href="https://go.microsoft.com/fwlink/p/?linkid=238581" data-linktype="external">XAML user and custom controls sample</a></p>
+
+				
+</article>
+<footer class="oa-footer">
+<p>Online original: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh920267(v=win.10)">https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh920267(v=win.10)</a> &middot; <a href="../../../../../raw/en-us/previous-versions/windows/apps/hh920267(v=win.10).html">original HTML copy</a> &middot; <a href="../../../../index.html">table of contents</a></p>
+<p>Offline copy: external links open the live web and were not archived.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>
