@@ -1,34 +1,30 @@
-# Official Resources
+# Metro UI resource archive
 
-This directory groups the current and historical Metro UI resources used in this project.
+This collection is limited to Microsoft's Metro design era: Windows 8 / Windows Store apps and Windows Phone 7/8.
 
-## Current framework
+## Preserved Microsoft documents
 
-- `../lib/` - prebuilt Metro UI CSS, JavaScript, icons, and source maps
-- `../source/` - current framework source
-- `../examples/` - component examples from the upstream Metro UI repository
-- `../tests/` - upstream framework tests
+The archive retains these supplied Microsoft Metro-era PDFs:
 
-## Official repositories
+- `windows-design-guides/Windows/Windows 8 User experience guidelines (2012).pdf`
+- `windows-design-guides/Windows/ms-windows-8-design-guidelines.pdf` — *Windows 8 Design and coding guidelines* (2014, Windows 8.1), supplied by the user.
+- `windows-design-guides/Windows Mobile/UI Design and Interaction Guide for Windows Phone 7 (2.0, 2010).pdf`
+- `windows-design-guides/Windows Mobile/UI Design and Interaction Guide for Windows Phone 7 Series (pre-release, 2010).pdf`
 
-- `official/metroui-docs/` - current official documentation source
-- `official/Metro4-Examples/` - official Metro 4 example collection
-- `official/Metro4-React/` - official React integration
-- `official/metroui.astro/` - Astro integration
-- `official/panda/` - official Panda demo and templates
-- `official/Metro-UI-CSS-1/` through `official/Metro-UI-CSS-4/` - historical versions
+The Windows Phone 8 offline library at `windows-design-guides/Windows Mobile/Design library for Windows Phone 8 (2015)/` contains 565 archived HTML pages and supporting files. Its pages retain Microsoft Learn/MSDN source metadata. Start at `hh202915.html`; tile references include `jj662929.html`, `jj662925.html`, `jj662924.html`, and `jj662923.html`.
 
-## Microsoft design guidance
+## Additional Microsoft Metro-era sources
 
-`windows-design-guides/` contains the collected Windows 8, Windows 10 UWP, Windows Phone 7, Windows Phone 8, and Windows Mobile design-library materials.
+- [Windows 8 development archive](https://learn.microsoft.com/en-us/previous-versions/windows/apps/mt244353%28v%3Dwin.10%29) explicitly covers Windows 8.x and Windows Phone 8.x Windows Runtime apps.
+- [Windows SDK downloads archive](https://learn.microsoft.com/en-us/windows/apps/windows-sdk/downloads-archive) links the Windows 8 SDK, Windows Phone 7.1/8.0 SDKs, and legacy emulators. Microsoft warns that these installers are unsupported and may be vulnerable; use the archive for reference and testing only.
+- A local-only download cache of Windows 8, Windows 8.1, and Windows Phone SDK installers is documented in [`legacy-sdk-downloads/README.md`](legacy-sdk-downloads/README.md). The `.exe` and `.iso` files are ignored by Git and are not redistributed. The Windows Phone SDK 7.1 base installer remains unavailable from the current Microsoft download page.
+- [rg-adguard Microsoft file catalog](https://files.rg-adguard.net/) is a third-party filename/hash index, not a Microsoft website. Its FAQ says files are downloaded to its own server and may be assembled from original images and SVF patches. The catalog lists an English Windows Phone SDK 8.0 ISO and provides hashes; see `catalog.json`. Treat these as discovery metadata only, not proof that a downloaded file is authentic. The SDK detail page's SHA-256 is included for comparison, but this project has not downloaded or independently verified that ISO.
+- [Segoe UI font family](https://learn.microsoft.com/en-us/typography/font-list/segoe-ui) and the [Windows 8 font list](https://learn.microsoft.com/en-us/typography/fonts/windows_8_font_list) document the typeface used in Metro-era Windows experiences.
 
-## Official web references
+## Scope and rights
 
-- [Metro UI website](https://metroui.org.ua/)
-- [Metro UI v5 documentation](https://v5.metroui.org.ua/)
-- [Metro UI GitHub](https://github.com/olton/metroui)
-- [Metro UI NPM package](https://www.npmjs.com/package/@olton/metroui)
-- [Metro UI NuGet package](https://www.nuget.org/packages/metroui)
-- [Metro 4 v4 documentation](https://v4.metroui.org.ua/)
-- [Metro 4 v3 documentation](https://v3.metroui.org.ua/)
-- [Metro 4 v2 documentation](https://v2.metroui.org.ua/)
+The core collection includes Microsoft Metro-era original material and sources hosted by Microsoft. Third-party indexes are listed separately only as discovery aids; they are not treated as official sources or as verified copies.
+
+Microsoft documents, fonts, and SDKs remain subject to their own copyright and license terms. This repository does not grant redistribution rights or recommend installing unsupported SDKs.
+
+See [`catalog.json`](catalog.json) for the full source inventory and [`../index.html`](../index.html) for the browsable directory.

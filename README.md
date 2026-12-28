@@ -1,59 +1,19 @@
-# Metro UI Complete Resource Collection
+# Metro UI — Microsoft Design Archive
 
-This repository integrates the latest Metro UI framework with the official documentation, examples, integrations, historical releases, and Microsoft Windows design guidance collected in this project.
+This project is specifically about Microsoft's Metro design language and its Windows 8 / Windows Store and Windows Phone 7/8 era—not a general Windows or modern Fluent UI library.
 
-## Start here
+## Resources
 
-- Open `index.html` for a local Metro UI showcase.
-- Read `resources/README.md` for the complete resource map.
-- Use `UPSTREAM_README.md` for the original Metro UI project README.
-- Browse `examples/` for the framework's official component examples.
-- Browse `source/` and `lib/` for Metro UI source and prebuilt assets.
+- [`index.html`](index.html): browsable Metro UI resource directory.
+- [`resources/catalog.json`](resources/catalog.json): machine-readable list of Microsoft sources and archived documents.
+- [`resources/README.md`](resources/README.md): scope, provenance, and notes about the legacy archive.
+- [`resources/windows-design-guides/`](resources/windows-design-guides/): supplied Microsoft-authored Metro-era PDFs and the offline Windows Phone 8 design library.
 
-## Included collections
+## Microsoft Metro-era references
 
-| Collection | Location | Official source |
-|---|---|---|
-| Metro UI 5 source | `.` | https://github.com/olton/metroui |
-| Metro UI documentation | `resources/official/metroui-docs/` | https://github.com/olton/metroui-docs |
-| Metro 4 examples | `resources/official/Metro4-Examples/` | https://github.com/olton/Metro4-Examples |
-| Metro 4 for React | `resources/official/Metro4-React/` | https://github.com/olton/Metro4-React |
-| Metro UI Astro integration | `resources/official/metroui.astro/` | https://github.com/olton/metroui.astro |
-| Panda demo/templates | `resources/official/panda/` | https://github.com/olton/panda |
-| Metro UI CSS v1-v4 | `resources/official/Metro-UI-CSS-{1,2,3,4}/` | https://github.com/olton/Metro-UI-CSS-4 |
-| Windows design guides | `resources/windows-design-guides/` | Collected Microsoft design-library PDFs and HTML |
+- [Windows 8 UX guidelines (2012)](resources/windows-design-guides/Windows/Windows%208%20User%20experience%20guidelines%20(2012).pdf)
+- [Windows 8 / Windows Phone 8 development archive](https://learn.microsoft.com/en-us/previous-versions/windows/apps/mt244353%28v%3Dwin.10%29)
+- [Windows SDK and Windows Phone SDK downloads archive](https://learn.microsoft.com/en-us/windows/apps/windows-sdk/downloads-archive)
+- [Windows Phone 8 design library](resources/windows-design-guides/Windows%20Mobile/Design%20library%20for%20Windows%20Phone%208%20(2015)/hh202915.html)
 
-## Quick start
-
-Metro UI can be used directly from the prebuilt assets.
-
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="./lib/metro.css">
-    <link rel="stylesheet" href="./lib/icons.css">
-  </head>
-  <body>
-    <button class="button primary">Metro UI</button>
-    <script src="./lib/metro.js"></script>
-  </body>
-</html>
-```
-
-For the full development workflow, install dependencies and build:
-
-```powershell
-npm install
-npm run dev
-```
-
-## Snapshot
-
-This collection was assembled from official upstream repositories on 2026-12-27. Commit snapshots are recorded in `resources/catalog.json`.
-
-## License
-
-The Metro UI framework is MIT licensed. Historical and third-party resources retain their own licenses and source metadata. See each included repository and `LICENSE` before redistribution.
+Historical documents are preserved as Microsoft originals or linked through Microsoft's own archives. Their age and platform scope are identified so Metro-era guidance is not mistaken for current Windows design guidance.
